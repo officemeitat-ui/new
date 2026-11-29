@@ -4,10 +4,12 @@
 // Rechenkern: core/chat.js. Gespeichert in chat/chat.json (alle Rollen mit App-Ordner).
 
 import { todayISO } from '../../core/dates.js'
-import { messageProblem, messagesOf, mentionsMe, newMessage, newThread, pruneMessages, threadList, threadOfObject, unreadOf, isMe } from '../../core/chat.js'
+import { mentionTopics, messageProblem, messagesOf, mentionsMe, newMessage, newThread, pruneMessages, threadList, threadOfObject, unreadOf, isMe } from '../../core/chat.js'
 import { app, closeModal, openModal, persist, registerActions, registerModal, registerView, renderNow, toast } from '../context.js'
 import { registerTodo } from '../modals/todo.js'
 import { esc, ICON, modalFrame, options, uid, val } from '../shared.js'
+import { dienste, diensteVerfuegbar } from '../dienste.js'
+import { portalSettings } from '../staffplan.js'
 
 const D = () => {
   const d = (app.data.chat ||= { schema: 1, threads: [], messages: [] })
@@ -162,7 +164,11 @@ registerActions({
     const chk = messageProblem(t)
     if (chk.problem) return toast(chk.problem)
     const d = D()
-    d.messages.push(newMessage({ id: uid('m'), threadId: app.ui.chtThread, text: t, people: people(), by: me().name, email: me().email }))
+    const msg = newMessage({ id: uid('m'), threadId: app.ui.chtThread, text: t, people: people(), by: me().name, email: me().email })
+    d.messages.push(msg)
+    // Erwähnte mit Push-Thema („Plan am Handy“) bekommen einen Push ohne Inhalt (dienste.php)
+    const topics = mentionTopics(msg.mentions, app.data.employees || [], portalSettings().topics || {}, me())
+    if (topics.length && diensteVerfuegbar()) dienste('push', { an: topics, klick: `${location.origin}${location.pathname}#chat` }).catch(() => {})
     if (d.messages.length > 5200) d.messages = pruneMessages(d.messages, todayISO())
     persist()
     markRead(app.ui.chtThread)

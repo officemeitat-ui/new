@@ -36,6 +36,7 @@ export function testRule(url, method = 'GET', origin = 'https://app.example') {
   if (portal) return portal
   if (/(^|\/)dienste\.php$/.test(u.pathname)) {
     if (aktion === 'webhook-senden') return { art: 'webhook', status: 200, body: { gesendet: 0, ziele: 0, testbetrieb: true }, text: 'Webhook nicht gesendet (Testbetrieb).' }
+    if (aktion === 'push') return { art: 'push', status: 200, body: { gesendet: 0, testbetrieb: true }, text: 'Push nicht gesendet (Testbetrieb).' }
     if (['webhooks-einrichten', 'webhook-test', 'fehler-leeren'].includes(aktion)) return { art: 'webspace', status: 503, body: { type: 'error', error: { type: 'testbetrieb', message: TEST_TEXT } }, text: TEST_TEXT }
   }
   return null

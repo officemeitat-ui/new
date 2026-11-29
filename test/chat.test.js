@@ -38,3 +38,11 @@ test('Ungelesen, erwähnt, Liste, Objekt, Aufräumen', () => {
   assert.deepEqual(pruneMessages(old, '2026-11-29').map((m) => m.id), ['m1', 'm2', 'm3', 'm4'])
   assert.deepEqual(pruneMessages(msgs, '2026-11-29', { max: 2 }).map((m) => m.id), ['m4', 'm3'])
 })
+
+test('Push bei Erwähnung: Themen der Erwähnten, nicht ich selbst, je Thema einmal', async () => {
+  const { mentionTopics } = await import('../src/core/chat.js')
+  const emps = [{ id: 'e1', email: 'Anna@firma.at' }, { id: 'e2', email: 'ben@firma.at' }, { id: 'e3', email: 'ich@firma.at' }]
+  const topics = { e1: 'mp-aaaa1111', e3: 'mp-ich00000' }
+  assert.deepEqual(mentionTopics([{ name: 'Anna', email: 'anna@firma.at' }, { name: 'Ben', email: 'ben@firma.at' }, { name: 'Ich', email: 'ich@firma.at' }, { name: 'Anna', email: 'anna@firma.at' }], emps, topics, { email: 'ICH@firma.at' }), ['mp-aaaa1111'])
+  assert.deepEqual(mentionTopics([], emps, topics), [])
+})

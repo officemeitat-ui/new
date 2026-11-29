@@ -6010,6 +6010,7 @@ Unter Cleo KI → „Chat“ gibt es Gespräche je Objekt oder Thema, statt priv
 
 > Tipp: Den Chat lesen alle im Büro: keine Krankmeldungen, Löhne oder Codes.
 > Tipp: Neue Nachrichten kommen mit dem Abgleich (etwa alle 20 Sekunden).
+> Tipp: Wer mit @Name erwähnt wird und ein Push-Thema hat („Plan am Handy“), bekommt einen Push ohne Inhalt.
 > Tipp: Nachrichten werden nach 12 Monaten gelöscht.
 
 *alle Büro-Rollen*

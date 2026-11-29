@@ -4,7 +4,7 @@
 //  2. Fehler melden (Rolle genügt): E-Mail und lange Ziffern unkenntlich, höchstens 20 je Anfrage; Liste nur mit Vollzugriff.
 //  3. Webhooks einrichten (nur Vollzugriff): http nur im Testbetrieb, Geheimnis nur beim Anlegen ganz, Adresse gekürzt.
 //  4. Senden: nur aktive Ziele mit passendem Ereignis, Signatur HMAC-SHA256 stimmt, Vermerk in der Liste; Test an ein Ziel.
-//  5. Interne Adresse ohne Testbetrieb abgewiesen (zweiter Server ohne DIENSTE_LOKAL).
+//  5. Push bei Erwähnung: nur gültige Themen, fester Text; interne Adresse ohne Testbetrieb abgewiesen (zweiter Server).
 // Port 19901 (dienste.php), 19902 (Graph-Attrappe), 19903 (Empfänger), 19904 (dienste.php ohne Testbetrieb).
 import { spawn } from 'node:child_process'
 import { createHmac } from 'node:crypto'
@@ -42,7 +42,7 @@ const hook = createServer((req, res) => {
   })
 }).listen(HOOK)
 const env = { ...process.env, DIENSTE_ORDNER: join(dir, 'privat'), DIENSTE_CONFIG: join(dir, 'config.json'), DIENSTE_GRAPH_URL: `http://127.0.0.1:${GRAPH}/v1.0/me`, DIENSTE_GRAPH_GRUPPEN_URL: `http://127.0.0.1:${GRAPH}/v1.0/me/transitiveMemberOf`, NO_PROXY: '127.0.0.1,localhost', no_proxy: '127.0.0.1,localhost', TMPDIR: dir }
-const php = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', R], { env: { ...env, DIENSTE_LOKAL: '1' }, stdio: 'ignore' })
+const php = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', R], { env: { ...env, DIENSTE_LOKAL: '1', DIENSTE_NTFY: `http://127.0.0.1:${HOOK}/ntfy` }, stdio: 'ignore' })
 const php2 = spawn('php', ['-S', `127.0.0.1:${PORT2}`, '-t', R], { env, stdio: 'ignore' })
 await wait(1200)
 const api = async (aktion, { who, body, port = PORT, tok } = {}) => {
@@ -97,6 +97,15 @@ try {
   check('Test nur mit Vollzugriff', (await api('webhook-test', { who: 'ol', body: { id } })).status === 403)
   const log = (await api('webhooks', { who: 'chef' })).data?.log || []
   check('Vermerk der Sendungen (neueste zuerst)', log.length === 2 && log[0].ereignis === 'test' && log[0].ok === false && log[1].ok === true, JSON.stringify(log))
+
+  // ------------------------------------------------ Push bei Erwähnung im Chat (ntfy-Attrappe)
+  hookStatus = 200
+  const before = received.length
+  const push = await api('push', { who: 'ol', body: { an: ['mp-aaaa1111', 'mp-bbbb2222', 'böse thema', 'mp-aaaa1111'], klick: 'https://fremd.example/x' } })
+  const pushes = received.slice(before).filter((x) => x.url === '/ntfy')
+  const p0 = JSON.parse(pushes[0]?.body || '{}')
+  check('Push: zwei gültige Themen, fester Text ohne Namen, fremder Link weg', push.data?.gesendet === 2 && pushes.length === 2 && p0.title === 'Erwähnung im Chat' && !/Objektleitung/.test(pushes.map((x) => x.body).join()) && !p0.click, JSON.stringify(push.data) + ' ' + (pushes[0]?.body || ''))
+  check('Push ohne Rolle: 403', (await api('push', { who: 'fremd', body: { an: ['mp-aaaa1111'] } })).status === 403)
 
   // ------------------------------------------------ 5. ohne Testbetrieb: nur https, keine internen Adressen
   const http = await api('webhooks-einrichten', { port: PORT2, who: 'chef', body: { ziele: [{ name: 'X', url: 'http://example.com/a', aktiv: true }] } })

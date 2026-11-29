@@ -3774,7 +3774,7 @@ export const TOPICS = [
     q: ['chat', 'nachricht an kollegen', 'gespräch objekt', 'whatsapp gruppe ersetzen', 'erwähnen', 'internes chatten'],
     answer: 'Unter Cleo KI → „Chat“ gibt es Gespräche je Objekt oder Thema, statt privater WhatsApp-Gruppen. Mit @Name erwähnst du jemanden; Erwähnungen stehen in „Zu erledigen“. Aus dem Objektordner öffnet „Chat zum Objekt“ das Gespräch des Objekts.',
     steps: ['„Neues Gespräch“: Objekt wählen oder ein Thema eingeben.', 'Nachricht schreiben, „Senden“.', 'Erledigte Gespräche mit „Erledigt“ ablegen.'],
-    tips: ['Den Chat lesen alle im Büro: keine Krankmeldungen, Löhne oder Codes.', 'Neue Nachrichten kommen mit dem Abgleich (etwa alle 20 Sekunden).', 'Nachrichten werden nach 12 Monaten gelöscht.'],
+    tips: ['Den Chat lesen alle im Büro: keine Krankmeldungen, Löhne oder Codes.', 'Neue Nachrichten kommen mit dem Abgleich (etwa alle 20 Sekunden).', 'Wer mit @Name erwähnt wird und ein Push-Thema hat („Plan am Handy“), bekommt einen Push ohne Inhalt.', 'Nachrichten werden nach 12 Monaten gelöscht.'],
     related: ['objektordner', 'aufgaben'],
     roles: 'alle Büro-Rollen',
   },

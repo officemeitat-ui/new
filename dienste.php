@@ -22,6 +22,9 @@
 //                                                Liste = alle); höchstens 300 Sendungen am Tag; Kopf X-Cleanos-Signatur:
 //                                                sha256=<HMAC-SHA256 des Inhalts mit dem Geheimnis>, X-Cleanos-Ereignis
 //   dienste.php?aktion=webhook-test        (POST) { id } Testereignis an ein Ziel – nur Vollzugriff
+//   dienste.php?aktion=push                (POST) { an: [Push-Thema …], klick? } Push „Du wurdest im Chat erwähnt“ (ntfy,
+//                                                ohne Inhalt und ohne Namen) an höchstens 10 Themen; 200 am Tag; Server
+//                                                wie „Plan am Handy“ (privat/mitarbeiter.json → ntfy), sonst ntfy.sh
 // Für Tests: DIENSTE_ORDNER, DIENSTE_CONFIG, DIENSTE_GRAPH_URL, DIENSTE_GRAPH_GRUPPEN_URL, DIENSTE_LOKAL=1 (erlaubt
 // http und 127.0.0.1 als Ziel einer Attrappe).
 
@@ -41,6 +44,8 @@ const MAX_ZIELE = 10;
 const MAX_SENDUNGEN_TAG = 300;
 const MAX_DATEN = 16384;
 const EREIGNIS_MUSTER = '/^[a-z0-9_.-]{1,60}$/';
+const THEMA_MUSTER = '/^[A-Za-z0-9_-]{6,64}$/';
+const MAX_PUSH_TAG = 200;
 
 header('Cache-Control: no-store');
 
@@ -386,7 +391,7 @@ function webhook_status(): array
 $cfg = app_config();
 $aktion = (string) ($_GET['aktion'] ?? '');
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$erlaubt = ['fehler', 'fehler-liste', 'fehler-leeren', 'webhooks', 'webhooks-einrichten', 'webhook-senden', 'webhook-test'];
+$erlaubt = ['fehler', 'fehler-liste', 'fehler-leeren', 'webhooks', 'webhooks-einrichten', 'webhook-senden', 'webhook-test', 'push'];
 if (!in_array($aktion, $erlaubt, true)) {
     fehler(404, 'not_found_error', 'Unbekannte Aktion. Erlaubt: ' . implode(', ', $erlaubt) . '.');
 }
@@ -502,6 +507,47 @@ if ($aktion === 'webhooks-einrichten') {
     }
     // das Geheimnis ganz nur beim Anlegen bzw. Erneuern (für den Empfänger, der die Signatur prüft)
     antwort(webhook_status() + ($neu ? ['geheimnis' => $geheimnis] : []));
+}
+
+if ($aktion === 'push') {
+    $d = inhalt(4096);
+    $an = array_values(array_unique(array_filter(array_map('strval', array_slice((array) ($d['an'] ?? []), 0, 10)), fn ($t) => (bool) preg_match(THEMA_MUSTER, $t))));
+    if (!$an) {
+        antwort(['gesendet' => 0]);
+    }
+    $frei = nutzung(function (array &$n) use ($an) {
+        $frei = max(0, MAX_PUSH_TAG - (int) ($n['push'] ?? 0));
+        $n['push'] = (int) ($n['push'] ?? 0) + min($frei, count($an));
+        return $frei;
+    });
+    if ($frei < count($an)) {
+        fehler(429, 'rate_limit_error', 'Tagesgrenze für Push-Nachrichten erreicht.');
+    }
+    $server = '';
+    foreach (['mitarbeiter.json', 'kundenbereich.json'] as $f) {
+        $v = (string) (json_lesen(ordner() . '/' . $f)['ntfy'] ?? '');
+        if ($server === '' && preg_match('#^https://[a-z0-9.-]+(:\d+)?/?$#i', $v)) {
+            $server = rtrim($v, '/');
+        }
+    }
+    $server = getenv('DIENSTE_NTFY') ?: ($server ?: 'https://ntfy.sh');
+    $klick = (string) ($d['klick'] ?? '');
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    $klick = $klick !== '' && filter_var($klick, FILTER_VALIDATE_URL) && in_array(parse_url($klick, PHP_URL_SCHEME), ['https', 'http'], true) && strtolower((string) parse_url($klick, PHP_URL_HOST) . (parse_url($klick, PHP_URL_PORT) ? ':' . parse_url($klick, PHP_URL_PORT) : '')) === $host ? $klick : '';
+    $n = 0;
+    foreach ($an as $thema) {
+        // an den fremden Dienst nur ein fester Text: kein Name, kein Inhalt der Nachricht
+        $body = json_encode(array_filter(['topic' => $thema, 'title' => 'Erwähnung im Chat', 'message' => 'Du wurdest im Chat erwähnt. In der App unter Cleo KI → Chat.', 'priority' => 3, 'tags' => ['speech_balloon'], 'click' => $klick ?: null], fn ($v) => $v !== null), JSON_UNESCAPED_UNICODE);
+        $ch = curl_init($server);
+        curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_TIMEOUT => 8, CURLOPT_FOLLOWLOCATION => false, CURLOPT_HTTPHEADER => ['Content-Type: application/json']]);
+        curl_exec($ch);
+        $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        if ($code >= 200 && $code < 300) {
+            $n++;
+        }
+    }
+    antwort(['gesendet' => $n]);
 }
 
 if ($aktion === 'webhook-senden' || $aktion === 'webhook-test') {

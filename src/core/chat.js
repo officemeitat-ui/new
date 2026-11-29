@@ -82,3 +82,20 @@ export function pruneMessages(messages = [], today, { keepDays = KEEP_DAYS, max 
 
 /** Gespräch zu einem Objekt (das erste offene) oder null. */
 export const threadOfObject = (threads = [], objectId) => threads.find((t) => t.objectId === objectId && !t.closed) || null
+
+/**
+ * Push-Themen der erwähnten Personen (Plan am Handy → topics je Mitarbeiter-Kennung), ohne mich selbst: mentions
+ * [{ name, email }], employees [{ id, email }], topics { id: Thema }. Liefert die Themen (je höchstens einmal).
+ */
+export function mentionTopics(mentions = [], employees = [], topics = {}, me = {}) {
+  const mine = String(me.email || '').toLowerCase()
+  const out = []
+  for (const m of mentions || []) {
+    const mail = String(m?.email || '').toLowerCase()
+    if (!mail || mail === mine) continue
+    const emp = employees.find((e) => String(e.email || '').toLowerCase() === mail)
+    const t = emp && topics?.[emp.id]
+    if (t && !out.includes(t)) out.push(t)
+  }
+  return out
+}
