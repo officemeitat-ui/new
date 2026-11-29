@@ -9,6 +9,7 @@
 //    Werkzeuge; alte Werkzeug-Ordner einmal in ihre Reviere verschieben (Umzug, Objektliste aufteilen).
 // Aktionen und Dialoge mit dem Kürzel „acc-“.
 
+import { auditEvent } from '../../core/audit.js'
 import { todayISO } from '../../core/dates.js'
 import { accessSnippet, allRoles as rolesOf, MODULES, resolveAccess } from '../../core/access.js'
 import { KONTROLLE_LIST, kontrolleRevierList, moveRows, moveTarget, REVIER_TOOLS, revierName, revierSetup, splitObjectList } from '../../core/reviere.js'
@@ -297,6 +298,13 @@ async function runFix(paths) {
     }
   }
   app.ui.accReport = { at: new Date().toISOString(), lines }
+  // Änderungsprotokoll (core/audit.js): jeder gelungene Schritt als Vorgang unter „Stammdaten & Rechte“
+  const done = lines.filter((l) => l.ok)
+  if (done.length) {
+    for (const path of new Set(done.map((l) => l.path))) {
+      app.service?.audit?.('auditDaten', auditEvent({ who: { name: app.user?.name || '', email: app.user?.email || '' }, area: 'Rechte', what: 'SharePoint-Freigaben', label: path, text: done.filter((l) => l.path === path).map((l) => l.text).join('; ') }))
+    }
+  }
   // alles neu prüfen: auch nicht angehakte Ordner erben ggf. geänderte Rechte des Hauptordners
   await runAudit()
   const failed = lines.filter((l) => !l.ok).length

@@ -3405,3 +3405,10 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .liq-months { display: flex; flex-wrap: wrap; gap: 4px 14px; border: 1px solid var(--card-border); border-radius: var(--radius-card); padding: 8px 12px; margin: 12px 0; }
 .liq-uncertain, .liq-method { margin: 10px 0; }
 @media (max-width: 700px) { .liq-head { grid-template-columns: 1fr 1fr; } .liq-kw { grid-column: 1 / -1; } .liq-num { text-align: left; } }
+
+/* Änderungsprotokoll (views/aenderungen.js) */
+.aud-filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+.aud-filters .field { min-width: 8rem; }
+.aud-filters .aud-q { flex: 1 1 14rem; }
+.aud-fields { list-style: none; margin: 4px 0 0; padding: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+.aud-table td { vertical-align: top; }

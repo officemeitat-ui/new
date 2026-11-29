@@ -543,6 +543,9 @@ async function boot() {
       if (status === 'error') toast(`Speichern fehlgeschlagen: ${detail}`)
     },
     onSaved: (paths) => app.sync?.saved(paths),
+    // Änderungsprotokoll (core/audit.js): wer speichert, Namen der Mitarbeitenden für die Lohnvermerke
+    auditWho: () => ({ name: app.user?.name || (config.storage === 'sharepoint' ? '' : 'Browser'), email: app.user?.email || '' }),
+    auditNames: () => ({ employee: (id) => (app.data?.employees || []).find((e) => e.id === id)?.name || id }),
     onRemoteChange: (kind, changed) => {
       app.dataVersion = (app.dataVersion || 0) + 1
       clearUndo()

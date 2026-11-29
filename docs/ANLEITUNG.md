@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 449 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 450 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (117)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (85)
-- [Verwaltung](#verwaltung) (76)
+- [Verwaltung](#verwaltung) (77)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (41)
 - [Begriffe](#begriffe)
 
@@ -840,7 +840,7 @@ Im Veröffentlichen-Dialog steht unter „Seit der letzten Veröffentlichung ge�
 
 *In der App: Wochenübersicht*
 
-Jede Woche hat ein Änderungsprotokoll mit Zeitpunkt, Person und Änderung. Du findest es im Veröffentlichen-Dialog ganz unten unter „Änderungsprotokoll dieser Woche“.
+Jede Woche hat ein Änderungsprotokoll mit Zeitpunkt, Person und Änderung. Du findest es im Veröffentlichen-Dialog unten; Löhne, Rechnungen und Stammdaten stehen unter System → Änderungsprotokoll.
 
 1. „⋯“ → „Veröffentlichen“ öffnen.
 2. Unten „Änderungsprotokoll dieser Woche“ aufklappen.
@@ -4605,6 +4605,22 @@ Mehrarbeit (Teilzeit bis 40 h/Woche) ist zuschlagsfrei, wenn sie binnen 3 Monate
 > Tipp: Durchrechnung nur, wo es eine Vereinbarung gibt.
 
 ## Verwaltung
+
+### Änderungsprotokoll: wer hat was geändert
+
+*In der App: Änderungsprotokoll*
+
+Das „Änderungsprotokoll“ unter System zeigt, wer wann Lohnwerte, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Eingangsrechnungen oder das Kassenbuch geändert hat, mit Feld, altem und neuem Wert. Die App schreibt es beim Speichern selbst; jede Rolle sieht nur die Bereiche, deren Daten sie lesen darf.
+
+1. „Änderungsprotokoll“ unter System öffnen.
+2. Jahr, Bereich, Person oder Art wählen bzw. suchen (z. B. „Stundenlohn“).
+3. Mit „Export → CSV“ die gefilterten Einträge speichern.
+
+> Tipp: IBAN, Sozialversicherungsnummer und Geburtsdatum stehen nur maskiert drin.
+> Tipp: Rechnungsentwürfe zählen erst ab der Nummer.
+> Tipp: Jeden gespeicherten Stand einer Datei zeigt zusätzlich die Versionsgeschichte in SharePoint.
+
+*Vollzugriff, Buchhaltung, Lohnverrechnung, Personalverwaltung*
 
 ### Mitarbeitende anlegen und bearbeiten
 

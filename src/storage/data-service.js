@@ -81,6 +81,7 @@ import { emptyKeys } from '../core/keys.js'
 import { emptyMaterial } from '../core/material.js'
 import { emptyTrainings } from '../core/trainings.js'
 import { mergeDoc } from '../core/merge.js'
+import { AUDIT_KEYS, appendAudit, auditDiff, auditSpecOf } from '../core/audit.js'
 import { ConflictError } from './docstore-local.js'
 import { isNetworkError } from './offline.js'
 
@@ -185,6 +186,14 @@ export const YEAR_DOCS = {
     empty: () => ({ schema: 1, trips: [] }),
     lazy: true,
   },
+  // Änderungsprotokoll je Bereich (core/audit.js): eine Datei je Jahr im Ordner der Daten (gleiche Rechte); erst geladen,
+  // wenn das Protokoll gezeigt oder ein Vermerk geschrieben wird
+  ...Object.fromEntries(
+    Object.entries(AUDIT_KEYS).map(([key, prefix]) => [
+      key,
+      { prefix, list: 'entries', yearOf: (x) => String(x?.at || '').slice(0, 4), order: (a, b) => String(a.at).localeCompare(String(b.at)) || String(a.id).localeCompare(String(b.id)), empty: () => ({ schema: 1, entries: [] }), lazy: true },
+    ]),
+  ),
 }
 export const yearPath = (key, year) => `${YEAR_DOCS[key].prefix}${year}.json`
 /** Datei je Jahr: { key, year, …YEAR_DOCS[key] } oder null. */
@@ -263,6 +272,11 @@ export function dataRights(access) {
     // Kalkulation (Löhne, Margen): nur Vollzugriff – keine Regel, also nur mit access.all
     // Rechnungen, Kunden, Zahlungen: nur Fakturierung (Buchhaltung, Vollzugriff)
     [MODULE_DOCS.fakturierung.path, () => sees('fakturierung'), () => edits('fakturierung')],
+    // Änderungsprotokolle (core/audit.js): lesen wie die Daten des Bereichs, schreiben, wer dort speichert. Stammdaten:
+    // nur wer Mitarbeitende bzw. Regeln und Rechte verwaltet liest es (nicht jede Rolle, die die Stammdaten liest)
+    [AUDIT_KEYS.auditFak, () => sees('fakturierung'), () => edits('fakturierung')],
+    [AUDIT_KEYS.auditLohn, () => sees('auswertung') || edits('planung'), () => edits('planung', 'auswertung')],
+    [AUDIT_KEYS.auditDaten, () => sees('stammdaten', 'verwaltung'), () => edits('stammdaten', 'verwaltung', 'planung')],
     // Vertrieb: Fälle und Fotos der Besichtigung (vertrieb/fotos/…). Interessenten-Daten: nur wer den Vertrieb hat
     // (Vollzugriff, Objektleitung); Kunden, Angebote und Verträge liegen weiter in der Fakturierung (eigenes Recht)
     ['vertrieb/', () => sees('vertrieb'), () => edits('vertrieb')],
@@ -562,8 +576,11 @@ export class DataService {
    * blank:   Grunddaten (leere Listen, Regeln) für Personen ohne Zugriff auf die Stammdaten.
    * session: Kennung dieses Fensters (ungespeicherte Änderungen anderer Fenster bleiben unberührt).
    */
-  constructor(store, { onStatus = () => {}, onRemoteChange = () => {}, debounceMs = 800, local = null, rights = null, blank = () => ({}), session = Math.random().toString(36).slice(2), quickStart = false, onSaved = () => {}, onUploaded = null, onUploads = null } = {}) {
+  constructor(store, { onStatus = () => {}, onRemoteChange = () => {}, debounceMs = 800, local = null, rights = null, blank = () => ({}), session = Math.random().toString(36).slice(2), quickStart = false, onSaved = () => {}, onUploaded = null, onUploads = null, auditWho = null, auditNames = null } = {}) {
     this.onSaved = onSaved // nach erfolgreichem Speichern: Pfade (z. B. andere Fenster benachrichtigen)
+    this.auditWho = auditWho // () → { name, email }: Änderungsprotokoll (core/audit.js); ohne: kein Protokoll
+    this.auditNames = auditNames // () → { employee(id) }: Namen im Protokoll
+    this.auditQueue = new Map() // Bereich → Vermerke, deren Jahresdatei (noch) nicht geladen werden konnte
     this.onUploaded = onUploaded // (path, webUrl) → true/false: nachgeholte Datei im Modul vermerkt (ui/context.js: uploadDone)
     this.onUploads = onUploads // ({ done, left, failed }) nach jedem Nachholen: Stand der Warteschlange
     this.quickStart = quickStart // Start mit dem Stand im Gerät, Abgleich im Hintergrund (SharePoint)
@@ -1200,7 +1217,45 @@ export class DataService {
     return this.saving
   }
 
+  /**
+   * Änderungsprotokoll (core/audit.js): überwachte Dateien mit dem gespeicherten Stand vergleichen und die Vermerke an die
+   * Jahresdatei des Bereichs hängen (gleicher Ordner, gleiche Rechte), bevor gespeichert wird. Dieselbe Änderung (gleiche
+   * Kennung) steht nur einmal drin. Ist die Jahresdatei nicht ladbar (ohne Netz), warten die Vermerke bis zum nächsten
+   * Speichern – eine nicht geladene Datei würde sonst überschrieben.
+   */
+  async #audit() {
+    if (!this.auditWho || !this.data) return
+    const at = new Date().toISOString()
+    const year = at.slice(0, 4)
+    const byKey = new Map(this.auditQueue)
+    this.auditQueue = new Map()
+    for (const [path, doc] of this.#dirty()) {
+      const spec = auditSpecOf(path)
+      if (!spec || !this.base.has(path)) continue
+      const list = auditDiff(path, this.base.get(path), doc, { at, who: this.auditWho() || {}, names: this.auditNames?.() || {} })
+      if (list.length) byKey.set(spec.key, [...(byKey.get(spec.key) || []), ...list])
+    }
+    for (const [key, list] of byKey) {
+      const path = yearPath(key, year)
+      if (!this.rights.write(path) || this.denied.has(path)) continue
+      if (!this.years.has(path)) await this.ensureYears(key, [year]).catch(() => {})
+      if (!this.years.has(path)) {
+        this.auditQueue.set(key, list)
+        continue
+      }
+      this.data[key] = appendAudit(this.data[key] || [], list)
+    }
+  }
+
+  /** Vorgang ohne Datei-Vergleich ins Protokoll (z. B. Rechte in SharePoint geändert): wird mit dem nächsten Speichern geschrieben. */
+  audit(key, entry) {
+    if (!AUDIT_KEYS[key] || !entry) return
+    this.auditQueue.set(key, [...(this.auditQueue.get(key) || []), entry])
+    this.schedule()
+  }
+
   async #flush() {
+    await this.#audit()
     // Neues zuerst anlegen (Objekte, umgezogene Dateien), erst danach z. B. die Stammdaten ohne Objekte
     const first = (path) => (this.mustWrite.has(path) ? 0 : 1)
     // fester Stand je Datei: was während des Speicherns geändert wird, gilt danach als ungespeichert

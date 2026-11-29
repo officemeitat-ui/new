@@ -230,6 +230,25 @@ lazy(BUERO, {
   todo: ['sicherung'],
 })
 
+// aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
+lazy(BUERO, {
+  views: [
+    {
+      id: 'aenderungen',
+      order: 132,
+      label: 'Änderungsprotokoll',
+      group: 'stamm',
+      section: 'verwaltung',
+      module: '*',
+      noWeek: true,
+      available: () => !app.access || app.access.all || ['fakturierung', 'auswertung', 'stammdaten', 'verwaltung', 'einkauf'].some((m) => app.access.sees(m)),
+      icon: '<path d="M6 3.5h9l3 3v14H6z"/><path d="M9 9.5h6M9 13h6M9 16.5h3"/><circle cx="17" cy="17" r="3.2"/><path d="M17 15.6V17l1 .8"/>',
+      text: 'Wer hat wann Löhne, Rechnungen, Verträge oder Kundendaten geändert',
+    },
+  ],
+  actions: 'aud-filter aud-more aud-csv',
+})
+
 // wuensche.js: Dialog „Wünsche der Mitarbeitenden“ (Menü „⋯“ → Diese Woche)
 lazy(BUERO, { module: 'planung', modals: 'wishes', actions: 'wish-open wish-week wish-add wish-del' })
 // engpass.js: Dialog „Engpass-Vorschau“ (Menü „⋯“ → Diese Woche) und Hinweis in „Zu erledigen“
