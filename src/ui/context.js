@@ -115,30 +115,45 @@ export const VIEW_GROUPS = [
 /**
  * Menü-Abschnitte (Seitenleiste, Handy-Menü, Übersicht). Unabhängig von `group`, das die Rechte
  * bestimmt: eine Ansicht kann z. B. zur Einsatzplanung gehören (Rechte), im Menü aber unter
- * „Objekte & Kunden“ stehen. Eigene Ansichten geben `section` bei registerView mit.
+ * „Objektservice“ stehen. Eigene Ansichten geben `section` bei registerView mit.
  */
+// Zwölf Bereiche (Übersicht, Einsatzplanung, Personal, Lohn, Objektservice, Mattenservice, Winterdienst, Betriebsmittel,
+// Finanzen, Vertrieb, Cleo KI, System). Die Kennung „verwaltung“ heißt im Menü „System“ (ältere Einstellungen bleiben).
 export const NAV_SECTIONS = [
   ['start', ''],
-  ['planung', 'Planung'],
-  ['einsatz', 'Einsätze & Zeiten'],
-  ['objekte', 'Objekte & Kunden'],
-  ['betrieb', 'Material & Fuhrpark'],
+  ['planung', 'Einsatzplanung'],
+  ['personal', 'Personal'],
+  ['lohn', 'Lohn'],
+  ['objekte', 'Objektservice'],
+  ['matten', 'Mattenservice'],
+  ['winter', 'Winterdienst'],
+  ['betrieb', 'Betriebsmittel'],
   ['finanzen', 'Finanzen'],
-  ['verwaltung', 'Verwaltung'],
+  ['vertrieb', 'Vertrieb'],
+  ['ki', 'Cleo KI'],
+  ['verwaltung', 'System'],
 ]
+// frühere Abschnitte eigener Ansichten (section bei registerView) → heutiger Bereich
+const OLD_SECTIONS = { einsatz: 'planung' }
 const SECTION_OF_GROUP = { start: 'start', plan: 'planung', service: 'objekte', lager: 'betrieb', fuhrpark: 'betrieb', auswertung: 'finanzen', stamm: 'verwaltung' }
 // Reihenfolge im Menü (was man täglich braucht, zuerst); nicht genannte Ansichten kommen ans Ende ihres Abschnitts
 const NAV_ORDER = {
-  planung: ['week', 'timeline', 'termine', 'coverage', 'absences', 'objects', 'report'],
-  einsatz: ['zeiten', 'sheet', 'due', 'waste', 'wetter'],
-  objekte: ['reklamationen', 'vertrieb', 'nachweis', 'kundenbereich', 'zufriedenheit', 'schluessel', 'anlagen', 'regie', 'zaehler', 'kontrolle', 'qualitaet', 'objektmappe', 'matten', 'mw-uebersicht', 'mw-liegeplaetze', 'mw-kalender', 'mw-planung', 'mw-touren', 'mw-lieferscheine'],
-  betrieb: ['material', 'geraete', 'fahrzeuge'],
-  finanzen: ['fakturierung', 'kalkulation', 'controlling', 'rentabilitaet', 'payroll', 'overtime'],
-  verwaltung: ['staff', 'bewerber', 'eintritt', 'sites', 'assign', 'unterweisungen', 'mitteilungen', 'arbeitsschutz', 'rules', 'berechtigungen', 'system', 'sicherung'],
+  start: ['home', 'kennzahlen', 'aufgaben', 'mit-postfach'],
+  planung: ['week', 'timeline', 'termine', 'coverage', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'waste'],
+  personal: ['staff', 'absences', 'bewerber', 'eintritt', 'akte', 'unterweisungen', 'mitteilungen', 'arbeitsschutz'],
+  lohn: ['payroll', 'overtime'],
+  objekte: ['sites', 'reklamationen', 'nachweis', 'kundenbereich', 'zufriedenheit', 'schluessel', 'anlagen', 'regie', 'qualitaet', 'zaehler', 'kontrolle', 'objektmappe'],
+  matten: ['mw-uebersicht', 'mw-liegeplaetze', 'mw-kalender', 'mw-planung', 'mw-touren', 'mw-lieferscheine', 'mw-bestand', 'matten'],
+  winter: ['wetter'],
+  betrieb: ['material', 'geraete', 'fahrzeuge', 'fahrtenbuch'],
+  finanzen: ['fakturierung', 'einkauf', 'kassenbuch', 'umsatzsteuer', 'kalkulation', 'controlling', 'rentabilitaet'],
+  vertrieb: ['vertrieb'],
+  ki: ['assistenz', 'posteingang', 'anleitung'],
+  verwaltung: ['rules', 'berechtigungen', 'system', 'sicherung'],
 }
 const SECTION_OF_VIEW = Object.fromEntries(Object.entries(NAV_ORDER).flatMap(([s, ids]) => ids.map((id) => [id, s])))
-/** Menü-Abschnitt einer Ansicht. */
-export const sectionOf = (view) => view?.section || SECTION_OF_VIEW[view?.id] || SECTION_OF_GROUP[view?.group] || 'verwaltung'
+/** Menü-Abschnitt einer Ansicht: die zentrale Ordnung zuerst, dann der Abschnitt der Ansicht, dann ihre Gruppe. */
+export const sectionOf = (view) => SECTION_OF_VIEW[view?.id] || OLD_SECTIONS[view?.section] || view?.section || SECTION_OF_GROUP[view?.group] || 'verwaltung'
 export const sectionLabel = (id) => NAV_SECTIONS.find(([s]) => s === id)?.[1] || ''
 /** Sichtbare Ansichten nach Menü-Abschnitten: [{ id, label, views }], leere Abschnitte fehlen. */
 export function navSections(views = visibleViews()) {

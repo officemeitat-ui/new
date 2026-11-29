@@ -500,7 +500,7 @@ Oben neben der Kalenderwoche blätterst du mit den Pfeilen eine Woche vor oder z
 
 Die Zeitlinie zeigt einen Tag, je Person eine Zeile: Einsätze in Objektfarbe, Fahrten, Termine, Ist-Zeiten aus der Zeiterfassung als grüne Linie, Abwesenheiten und heute eine rote Jetzt-Linie. Leere Zeilen zeigen, wer für Vertretungen Zeit hat.
 
-1. „Zeitlinie“ unter „Planung“ öffnen.
+1. „Zeitlinie“ unter „Einsatzplanung“ öffnen.
 2. Oben den Tag wählen.
 3. Einen Balken anklicken, um Einsatz, Fahrt oder Termin zu öffnen.
 
@@ -738,7 +738,7 @@ Eine falsche Abwesenheit entfernst du unter „Abwesenheiten“ bei „Einträge
 
 Der Objektplan zeigt je Objekt und Leistung die Tage der Woche mit den eingeteilten Personen. „offen“ heißt nicht besetzt, entfallene Einsätze stehen mit Grund dabei. Ganz rechts steht die Stammkraft.
 
-1. „Objektplan“ unter „Planung“ öffnen.
+1. „Objektplan“ unter „Einsatzplanung“ öffnen.
 2. Oben ein Revier wählen.
 3. Einen Einsatz anklicken, um ihn zu besetzen oder zu ändern.
 
@@ -888,7 +888,7 @@ Mitarbeitende wünschen sich freie Tage, frühe oder späte Dienste oder mehr bz
 
 Die Zeiterfassung zeigt je Einsatz Plan, Kommen, Gehen, Ist-Stunden und Status: passt, später gekommen, früher gegangen, länger als geplant, noch nicht ausgestempelt, nicht eingestempelt oder ohne Einsatz laut Plan. Bei Abweichungen setzt „Ist übernehmen“ den Einsatz auf die erfassten Zeiten (erst dann zählen sie im Zeitkonto). Dazu Nachträge des Büros, Freigabe und die Monatsliste je Person.
 
-1. „Zeiterfassung“ unter „Einsätze & Zeiten“ öffnen.
+1. „Zeiterfassung“ unter „Einsatzplanung“ öffnen.
 2. Reiter „Woche“ oder „Monat je Person“ wählen.
 3. „Mehr ▾“ → „Jetzt abrufen“ holt neue Stempelungen sofort.
 
@@ -1096,7 +1096,7 @@ Hier stehen Leistungen, die nicht jede Woche stattfinden: 14-tägig, monatlich, 
 
 Der Müllplan zeigt je Objekt die Abfuhr der Woche und wer die Tonnen raus- und reinstellt. Ist jemand ohnehin im Objekt, erledigt die Person es mit (die Minuten werden angerechnet), sonst entsteht ein kurzer eigener Gang.
 
-1. „Müllplan“ unter „Einsätze & Zeiten“ öffnen.
+1. „Müllplan“ unter „Einsatzplanung“ öffnen.
 2. Offene Gänge mit „Müll-Gänge einteilen“ besetzen (oder mit „Woche planen“).
 3. Einen Gang mit „Öffnen“ ansehen oder ändern.
 
@@ -1109,7 +1109,7 @@ Der Müllplan zeigt je Objekt die Abfuhr der Woche und wer die Tonnen raus- und 
 
 Im Müllplan öffnet „Müllpläne je Person“ die Liste der Personen mit Müll-Gängen: je Person PDF oder WhatsApp, oder alle als ein PDF. Aufbau wie die bisherigen Word-Pläne: Orte, Datum der Woche, je Tag was raus und was zurück kommt, z. B. „Biomüll raus – Davisstraße 7, 9, 11“.
 
-1. „Müllplan“ unter „Einsätze & Zeiten“ öffnen und die Woche wählen.
+1. „Müllplan“ unter „Einsatzplanung“ öffnen und die Woche wählen.
 2. Offene Gänge mit „Müll-Gänge einteilen“ besetzen.
 3. „Müllpläne je Person“: je Person „PDF“ oder „WhatsApp“, unten „Alle als ein PDF“.
 
@@ -1151,7 +1151,7 @@ Häuser derselben Straße haben meist dieselben Abfuhrtage. Im Objekt-Dialog wä
 
 Die Ansicht zeigt je Revier Vorhersage und amtliche Warnungen von GeoSphere Austria für heute bis übermorgen: Temperatur, Niederschlag, Neuschnee, Böen, dazu Nowcast, Stundenverlauf und Niederschlagsradar. Darunter Winterdienst, Schnee-Alarm und Protokoll.
 
-1. „Wetter & Winterdienst“ unter „Einsätze & Zeiten“ öffnen.
+1. „Wetter & Winterdienst“ unter „Winterdienst“ öffnen.
 2. Oben den Ort als Reiter wählen.
 3. „Aktualisieren“ lädt neu.
 
@@ -1437,7 +1437,7 @@ Das PDF für den Kunden enthält Eingang, Mangel, Maßnahme, Ergebnis und Verlau
 
 Der Leistungsnachweis zeigt je Objekt und Monat, was laut Plan geleistet wurde: erbracht, entfällt (mit Grund), geplant oder nicht besetzt, dazu die gestempelten Zeiten und den Winterdienst laut Protokoll. Standard ist der Vormonat.
 
-1. „Leistungsnachweis“ unter „Objekte & Kunden“ öffnen.
+1. „Leistungsnachweis“ unter „Objektservice“ öffnen.
 2. Oben den Monat wählen.
 3. Beim Objekt „Ansehen“ klicken.
 4. Über „⋯“ „PDF herunterladen“ oder „Per E-Mail senden“.
@@ -1488,7 +1488,7 @@ Auf Wunsch steht im Leistungsnachweis je Einsatz die Checkliste vom Handy: „5 
 
 Der Vertrieb zeigt jede Anfrage als Karte in ihrer Stufe: Anfrage, Besichtigung geplant, Besichtigt, Kalkuliert, Angebot gesendet, Angenommen oder Abgelehnt. Je Fall stehen Interessent, Leistungsort, erwarteter Umsatz je Monat, Wahrscheinlichkeit, nächster Schritt und wer verantwortlich ist. Am PC ziehst du Karten in die nächste Spalte, am Handy ist es eine Liste.
 
-1. „Vertrieb“ unter „Objekte & Kunden“ öffnen.
+1. „Vertrieb“ im Menü öffnen.
 2. Eine Karte anklicken öffnet den Fall mit Besichtigung, Kalkulation, Angebot und Verlauf.
 3. Karte in eine andere Spalte ziehen oder über „⋯“ die Stufe ändern.
 
@@ -1572,7 +1572,7 @@ Ist das Angebot angenommen, führt „Auftrag anlegen“ Schritt für Schritt: I
 
 Im Kundenbereich bekommt jeder Kunde oder jedes Objekt einen persönlichen Link, ohne Anmeldung. Dort sieht der Kunde die Leistungsnachweise und den Winterdienst-Nachweis als PDF, die nächsten Termine im Objekt und kann eine Reklamation melden und ihren Stand verfolgen. Je Link legst du fest, was er zeigt.
 
-1. „Kundenbereich“ unter „Objekte & Kunden“ öffnen.
+1. „Kundenbereich“ unter „Objektservice“ öffnen.
 2. Beim ersten Mal „Einstellungen“ → „Kundenbereich ein“ → „Speichern und übertragen“.
 3. „Link anlegen“: Bezeichnung, Objekte und was der Link zeigt wählen.
 4. „Speichern und übertragen“ klicken.
@@ -1726,7 +1726,7 @@ Meldungen vom Aushang holt die App mit denen des Kundenbereichs ab. Daraus wird 
 
 Je Quartal erscheint im Kundenbereich jedes teilnehmenden Links eine kurze Umfrage: Zufriedenheit gesamt und je Frage (1 bis 5 Sterne), Weiterempfehlung (0 bis 10), Freitext und auf Wunsch ein Rückruf. Die App holt die Antworten ab und wertet sie je Kunde und je Objekt aus, mit Verlauf über die Quartale.
 
-1. „Kundenzufriedenheit“ unter „Objekte & Kunden“ öffnen.
+1. „Kundenzufriedenheit“ unter „Objektservice“ öffnen.
 2. Oben steht die laufende Runde mit Rücklauf, darunter die Auswertung.
 3. Mit „Kunde“ und „Objekt“ die Auswertung eingrenzen oder „Je Kunde“ bzw. „Je Objekt“ wählen.
 
@@ -1816,7 +1816,7 @@ Unter „Mehr“ → „Fragen und Einstellungen“ stehen die Frage zur Gesamtz
 
 Das Schlüsselbuch führt je Objekt alle Schlüssel, Transponder, Zutrittskarten und Fernbedienungen: wer sie hat und seit wann, mit Unterschrift und Quittung. Oben wählst du „je Objekt“ oder „je Person“.
 
-1. „Schlüsselbuch“ unter „Objekte & Kunden“ öffnen.
+1. „Schlüsselbuch“ unter „Objektservice“ öffnen.
 2. Oben „je Objekt“ oder „je Person“ wählen.
 3. Mit „Ausgeben“ und „Rückgabe“ Übergaben buchen.
 
@@ -1900,7 +1900,7 @@ Das Schlüsselbuch zeigt unter „Übergaben laut Plan (nächste 7 Tage)“, wer
 
 Je Objekt stehen die Anlagen mit Prüffrist, z. B. Feuerlöscher, Rauchwarnmelder, Notbeleuchtung, Spielplatz oder Lift: wer prüft, wann zuletzt, wann die nächste Prüfung fällig ist und ob Mängel offen sind. Filter nach Objekt, Revier, Art und Status.
 
-1. „Anlagen & Prüffristen“ unter „Objekte & Kunden“ öffnen.
+1. „Anlagen & Prüffristen“ unter „Objektservice“ öffnen.
 2. Oben nach Objekt, Revier, Art oder Status filtern, z. B. „mit Handlungsbedarf“.
 3. Eine Anlage anklicken: Daten und Verlauf aller Prüfungen.
 
@@ -1998,7 +1998,7 @@ Ist bei einer Anlage „verrechenbar“ mit Preis je Prüfung eingetragen, stehe
 
 Für Sonderleistungen nach Auftrag (Grundreinigung, Wasserschaden, Zusatzarbeiten) entsteht vor Ort ein Regiebericht: Stunden je Person, Material, Fotos vorher und nachher. Kunde oder Hausbetreuung unterschreibt am Handy, das PDF geht per E-Mail hinaus und liegt in SharePoint. Daraus wird mit einem Klick ein Rechnungsentwurf.
 
-1. „Regieberichte“ unter „Objekte & Kunden“ öffnen (am Handy „Regie“ in der Leiste unten).
+1. „Regieberichte“ unter „Objektservice“ öffnen (am Handy „Regie“ in der Leiste unten).
 2. „Regiebericht erfassen“ tippen und ausfüllen.
 3. „Weiter zur Unterschrift“ und unterschreiben lassen.
 4. Das PDF per E-Mail an den Kunden senden.
@@ -2060,7 +2060,7 @@ Beim Abschließen bucht die App das Material mit Lagerartikel als Abgang beim Ob
 
 Wasserzähler, Objektkontrolle, Objektdoku und Mattenwechsel laufen unverändert in der App, mit derselben Anmeldung. Sie speichern wie bisher selbst in ihren SharePoint-Ordnern. Welche du siehst, hängt von deiner Rolle ab.
 
-1. In der Seitenleiste unter „Objekte & Kunden“ das Werkzeug wählen.
+1. In der Seitenleiste unter „Objektservice“ bzw. „Mattenservice“ das Werkzeug wählen.
 2. Wie gewohnt arbeiten.
 3. Zum Schluss im Werkzeug „Abschließen“ klicken.
 
@@ -2089,7 +2089,7 @@ Die installierte App hält die Werkzeuge deiner Rolle im Gerät vor. Sie öffnen
 
 Im Werkzeug Wasserzähler erfasst du die Zählerstände je Quartal mit Fotos und erstellst den Bericht für die Hausverwaltung, auch den Jahreswechsel. „Abschließen“ legt Liste, Fotos und den PDF-Bericht des Quartals in SharePoint ab.
 
-1. „Wasserzähler“ unter „Objekte & Kunden“ öffnen.
+1. „Wasserzähler“ unter „Objektservice“ öffnen.
 2. Standort wählen und die Zählerstände mit Foto erfassen.
 3. „Abschließen“ klicken.
 
@@ -2101,7 +2101,7 @@ Im Werkzeug Wasserzähler erfasst du die Zählerstände je Quartal mit Fotos und
 
 Genormte Stichprobenmessung in Anlehnung an EN 13549: je Objekt Raumgruppen mit Anzahl Räume, die App zieht die Räume der Stichprobe, bewertet wird vor Ort am Handy. Ergebnis erfüllt oder nicht erfüllt, eine Qualitätskennzahl mit Verlauf je Objekt und ein Bericht als PDF für den Kunden.
 
-1. „Qualitätsmessung“ unter „Objekte & Kunden“ öffnen.
+1. „Qualitätsmessung“ unter „Objektservice“ öffnen.
 2. Ein Objekt anklicken: Raumgruppen, Verlauf und alle Messungen.
 3. „Messung starten“ für eine neue Stichprobe.
 
@@ -2264,7 +2264,7 @@ Mit der Umstellung wird das Modul der eine Weg für den Mattenwechsel: „Matten
 
 Die Matten-Übersicht zeigt neun Zahlen: heute fällig, geplante Touren, Touren in Durchführung, abgeschlossene Touren, überfällige und nicht durchgeführte Wechsel, nicht versendete Lieferscheine, fehlerhafte SharePoint-Übertragungen und offene Rechnungsentwürfe. Daneben die Touren von heute mit Fortschritt, die Ladeliste und die Woche.
 
-1. „Matten-Übersicht“ unter „Objekte & Kunden“ öffnen (am Handy „Überblick“ in der Leiste unten).
+1. „Matten-Übersicht“ unter „Mattenservice“ öffnen (am Handy „Überblick“ in der Leiste unten).
 2. Eine Kachel anklicken: sie öffnet Kalender, Tourenplanung, Touren, Lieferscheine oder Fakturierung mit dem passenden Filter.
 3. Unter „Heute“ eine Tour anklicken: Stopps und Fortschritt des Fahrers.
 4. In „Diese Woche“ einen Tag anklicken: der Kalender dieser Woche.
@@ -2320,7 +2320,7 @@ In den Kennzahlen steht für den Mattenwechsel: Wechsel je Monat (Soll laut Eins
 
 Der Matten-Bestand zeigt je Mattentyp: Lager sauber, beim Kunden (eigene Matten an aktiven Liegeplätzen), im Fahrzeug (schmutzig, wartet auf die Wäscherei), Wäscherei, gesamt, Schwund und ausgeschieden seit der Inventur, dazu den Mindestbestand mit Ampel. Gerechnet wird aus der Inventur, den Touren und den Buchungen.
 
-1. „Matten-Bestand“ unter „Objekte & Kunden“ öffnen.
+1. „Matten-Bestand“ unter „Mattenservice“ öffnen.
 2. In der Tabelle den Mattentyp suchen; die Ampel zeigt „reicht nicht“, „unter Mindestbestand“ oder „ausreichend“.
 3. Unten „Reicht der saubere Bestand?“ und den Verlauf der Buchungen ansehen.
 
@@ -2401,7 +2401,7 @@ Die App zählt die Ladelisten der Entwürfe und freigegebenen Touren der nächst
 
 Ein Liegeplatz ist die Stelle beim Kunden, an der Matten liegen, z. B. „Haupteingang“ oder „Stiege 2“. Die Liste zeigt je Kunde und Objekt: Liegeplatz, Matte, Stückzahl, Intervall und nächsten Wechsel. Das bisherige Werkzeug läuft daneben unverändert weiter.
 
-1. „Matten-Liegeplätze“ unter „Objekte & Kunden“ öffnen.
+1. „Matten-Liegeplätze“ unter „Mattenservice“ öffnen.
 2. Oben nach Kunde, Gebiet oder Status filtern, z. B. „zu prüfen“.
 3. Einen Liegeplatz anklicken: Matten, Intervall, Zugang und Zeitfenster.
 
@@ -2592,7 +2592,7 @@ Bestätigen, Fotos und Abschluss gehen auch ohne Netz: alles bleibt im Gerät, a
 
 Der Matten-Kalender zeigt die gespeicherten Einsätze je Tag, nach Gebiet und Objekt: Liegeplätze, Matten je Größe, Status in Farbe und unten je Tag die Ladeliste. Oben stehen überfällige und nachzuholende Einsätze. Umschalten zwischen Woche und Monat; am Handy ist es eine Tagesliste.
 
-1. „Matten-Kalender“ unter „Objekte & Kunden“ öffnen.
+1. „Matten-Kalender“ unter „Mattenservice“ öffnen.
 2. Oben „Woche“ oder „Monat“ wählen, mit den Pfeilen blättern.
 3. Einen Einsatz antippen: Details, Verschieben, Aussetzen, Nachholen.
 4. Im Monat einen Tag antippen zeigt seine Woche mit Ladeliste.
@@ -2805,7 +2805,7 @@ Der eingebaute Anbieter schätzt die Fahrzeiten aus der Luftlinie. Echte Fahrzei
 
 Je abgeschlossenem Stopp entsteht im Büro ein Lieferschein: ein Beleg der Fakturierung mit fortlaufender Nummer (z. B. LS-2026-000123), den tatsächlich gewechselten Matten je Liegeplatz, Bemerkungen und Unterschrift. Der Preis wird dabei eingefroren, im PDF steht er nicht. Zweimal erstellen ergibt keinen zweiten Lieferschein.
 
-1. „Matten-Lieferscheine“ unter „Objekte & Kunden“ öffnen (oder in „Zu erledigen“ auf „Öffnen“).
+1. „Matten-Lieferscheine“ unter „Mattenservice“ öffnen (oder in „Zu erledigen“ auf „Öffnen“).
 2. Unter „ohne Lieferschein“ die abgeschlossenen Stopps prüfen; mit „Ansehen“ Mengen, Abweichungen und Unterschrift.
 3. „Lieferscheine erstellen“ klicken (alle) oder einzelne markieren bzw. je Zeile erstellen.
 4. Danach senden: „An Kunden“, „An Büro“ oder „An beide“.
@@ -3029,7 +3029,7 @@ Je Link einschaltbar: Der Kunde sieht je Objekt, wann zuletzt gereinigt wurde (m
 
 Der Reiter „Bestand“ zeigt je Lager Melde- und Sollbestand, bestellte Mengen, Zustand (ok, nachbestellen, leer) und Lagerwert. Der Bestand wird immer aus den Buchungen gerechnet, deshalb stimmt er auch, wenn zwei gleichzeitig buchen.
 
-1. „Material & Lager“ unter „Material & Fuhrpark“ öffnen.
+1. „Material & Lager“ unter „Betriebsmittel“ öffnen.
 2. Reiter „Bestand“ wählen und oben suchen.
 3. „Export ▾“ → „Lagerbestand (CSV)“ für Excel.
 
@@ -3151,7 +3151,7 @@ Unter „Auswertung ▾“ → „Verbrauch“ siehst du den Verbrauch je Objekt
 
 Hier stehen die eigenen Reinigungsgeräte der Firma mit Inventarnummer, Art, Standort, Zustand und Prüfungen: Scheuersaugmaschinen, Sauger, Hochdruckreiniger, Einscheibenmaschinen, Leitern, Akkus. Filter nach Art, Standort, Zustand und Prüfung; ein Klick öffnet die Gerätekarte mit Verlauf.
 
-1. „Geräte & Maschinen“ unter „Material & Fuhrpark“ öffnen.
+1. „Geräte & Maschinen“ unter „Betriebsmittel“ öffnen.
 2. Oben filtern, z. B. Prüfung „fällig oder überfällig“ oder Zustand „außer Betrieb“.
 3. Ein Gerät anklicken: Gerätekarte mit Prüfarten, Reparaturen und Verlauf.
 
@@ -3253,7 +3253,7 @@ Der Reiter „Kosten“ zeigt je Gerät die Reparaturen und Kosten der letzten 1
 
 Hier führst du die Firmenfahrzeuge mit Fahrer/in, Werkstatt, Reifensätzen (Größe, Lagerort, DOT, Profiltiefe) und was montiert ist. Reiter: „Reifenwechsel“, „Service & Pickerl“, „Fahrtenbuch“ und „Kosten“.
 
-1. „Fahrzeuge & Reifen“ unter „Material & Fuhrpark“ öffnen.
+1. „Fahrzeuge & Reifen“ unter „Betriebsmittel“ öffnen.
 2. „+ Fahrzeug“ klicken.
 3. Kennzeichen, Fahrzeug, Art, Fahrer/in, Werkstatt und Reifen eintragen.
 4. „Speichern“ klicken.
@@ -4594,7 +4594,7 @@ Mehrarbeit (Teilzeit bis 40 h/Woche) ist zuschlagsfrei, wenn sie binnen 3 Monate
 
 Unter „Mitarbeitende“ pflegst du Name, Personalnummer, Revier/Team, E-Mail (Microsoft 365), Beschäftigung, Wochenstunden, Eintritt und Austritt, Urlaubsanspruch, Zeitkonto-Startsaldo, Lohn und Notiz, dazu Qualifikationen, Einschulung in Objekten und Verfügbarkeit.
 
-1. „Mitarbeitende“ unter „Verwaltung“ öffnen.
+1. „Mitarbeitende“ unter „Personal“ öffnen.
 2. „+ Mitarbeiter:in anlegen“ klicken oder bei einer Person „Bearbeiten“.
 3. Die Felder ausfüllen.
 4. „Speichern“ klicken.
@@ -4649,7 +4649,7 @@ Eintritt und Austritt (letzter Arbeitstag) stehen bei der Person; davor und dana
 
 Unter „Bewerbungen“ stehen alle Bewerber:innen mit Status (neu, Kontakt, Gespräch geplant, Probearbeit, Zusage, Absage, zurückgezogen), Quelle, gewünschten Stunden und Revier, Sprachen, Führerschein und Verfügbarkeit. Kacheln zeigen offene, ohne Rückmeldung und zu löschende Bewerbungen.
 
-1. „Bewerbungen“ unter „Verwaltung“ öffnen.
+1. „Bewerbungen“ unter „Personal“ öffnen.
 2. Oben nach Status, Quelle oder Revier filtern oder eine Kachel antippen.
 3. Eine Bewerbung mit „Öffnen“ ansehen: Status, Gespräch, Unterlagen, Verlauf.
 
@@ -4907,7 +4907,7 @@ Mit „Push einrichten“ bekommt die Person ein ntfy-Thema. Dann kommt eine Nac
 
 Unter „Objekte & Leistungen“ steht der Stammplan: je Objekt Name, Kurzname, Adresse, Koordinaten, Revier, Farbe, Budget, Objektinfo, Schlüssel, Müllplan und Winterdienst, darunter seine Leistungen.
 
-1. „Objekte & Leistungen“ unter „Verwaltung“ öffnen.
+1. „Objekte & Leistungen“ unter „Objektservice“ öffnen.
 2. „+ Objekt anlegen“ oder beim Objekt „Objekt bearbeiten“.
 3. Die Angaben eintragen.
 4. „Speichern“ klicken.
@@ -5035,7 +5035,7 @@ Ohne eingetragene Fahrt schätzt die App die Minuten aus den Koordinaten beider 
 
 In der Zuweisung bekommt jede Leistung ihre feste Person (Stammkraft). Je Leistung steht ein begründeter Vorschlag: passt zeitlich, hat die Qualifikation, hat Vertragsstunden frei, ist im Revier, kennt das Objekt. Die Auslastung zeigt je Person Vertrag gegen Stammplan.
 
-1. „Zuweisung“ unter „Verwaltung“ öffnen.
+1. „Zuweisung“ unter „Einsatzplanung“ öffnen.
 2. Optional „Nur Leistungen ohne Stammkraft“ wählen.
 3. Beim Vorschlag „Zuweisen“ klicken oder eine andere Person wählen.
 4. Danach teilt „Woche planen“ jede Woche automatisch ein.
@@ -5056,7 +5056,7 @@ In der Zuweisung bekommt jede Leistung ihre feste Person (Stammkraft). Je Leistu
 
 Die Matrix zeigt je Person und Art eine Ampel: grün gültig, gelb läuft in 30 Tagen ab, rot abgelaufen oder fehlt. Arten sind z. B. Sicherheitsunterweisung, Unterweisung Reinigungsmittel, Erste-Hilfe-Auffrischung, Führerscheinkontrolle und Aufenthaltstitel/Arbeitserlaubnis.
 
-1. „Unterweisungen & Fristen“ unter „Verwaltung“ öffnen.
+1. „Unterweisungen & Fristen“ unter „Personal“ öffnen.
 2. Mit „nur mit Handlungsbedarf“, Team und Suche filtern.
 3. Ein Feld anklicken, um Datum und „gültig bis“ einzutragen.
 
@@ -5194,7 +5194,7 @@ Ein abgelaufener Aufenthaltstitel ist im Plan ein Fehler (nicht einteilen), eine
 
 Unter „Mitteilungen“ schreibst du eine Nachricht auf Deutsch, optional mit PDF oder Bild, an alle, ein Revier/Team, ein Objekt oder einzelne Personen. Ohne Konto lesen sie sie am Handy in „Mein Plan“, mit Konto in der App. Je Mitteilung siehst du, wer gelesen oder bestätigt hat.
 
-1. „Mitteilungen“ unter „Verwaltung“ öffnen.
+1. „Mitteilungen“ unter „Personal“ öffnen.
 2. „Neue Mitteilung“: Titel, Text und bei Bedarf einen Anhang eintragen.
 3. Empfänger wählen: alle, Revier/Team, Objekt oder einzelne Personen.
 4. Wichtigkeit wählen: normal („Gelesen“) oder „Bestätigung nötig“ („Verstanden“).
@@ -5246,9 +5246,9 @@ Bei „Bestätigung nötig“ kannst du eine Art der Unterweisung wählen, z. B.
 
 *In der App: Arbeitsschutz*
 
-Unter „Verwaltung“ → „Arbeitsschutz“ gibt es drei Reiter: das Arbeitsstoffverzeichnis aus Material & Lager, die Betriebsanweisungen zum Aushängen und die Evaluierung je Arbeitsbereich mit Maßnahmen und Fristen. Alles Fachliche ist ein Vorschlag ohne Gewähr, keine Rechtsauskunft.
+Unter „Personal“ → „Arbeitsschutz“ gibt es drei Reiter: das Arbeitsstoffverzeichnis aus Material & Lager, die Betriebsanweisungen zum Aushängen und die Evaluierung je Arbeitsbereich mit Maßnahmen und Fristen. Alles Fachliche ist ein Vorschlag ohne Gewähr, keine Rechtsauskunft.
 
-1. „Arbeitsschutz“ unter „Verwaltung“ öffnen.
+1. „Arbeitsschutz“ unter „Personal“ öffnen.
 2. Reiter „Arbeitsstoffe“, „Betriebsanweisungen“ oder „Evaluierung“ wählen.
 3. Über „Mehr ▾“ das Arbeitsstoffverzeichnis oder die Evaluierung als PDF erstellen.
 
@@ -5347,7 +5347,7 @@ Die Betriebsanweisung ist mit einer Art der Unterweisung verknüpft (Vorgabe: Un
 
 Unter „Regeln & Feiertage“ stehen alle Werte, nach denen Markierungen und Automatik arbeiten: Arbeitszeitgrenzen, Ruhezeiten, Zuschläge, Steuerfreigrenzen, Geringfügigkeit, Automatik, Jugendschutz, Wetter, KV-Stundenlöhne, Fahrzeiten, Feiertage, betriebsfreie Tage und Qualifikationen.
 
-1. „Regeln & Feiertage“ unter „Verwaltung“ öffnen.
+1. „Regeln & Feiertage“ unter „System“ öffnen.
 2. Werte anpassen.
 3. „Regeln speichern“ klicken.
 
@@ -5411,7 +5411,7 @@ Unter „Regeln & Feiertage“ bei „KV-Stundenlöhne (€)“ stehen die Stund
 
 Die Ansicht „Berechtigungen“ zeigt, welche Rolle was sieht und ändern darf, welche Microsoft-Gruppe dahinter steht und welche SharePoint-Rechte jede Rolle je Ordner braucht, auch für die Werkzeuge. Unten steht deine eigene Anmeldung mit Gruppen.
 
-1. „Berechtigungen“ unter „Verwaltung“ öffnen.
+1. „Berechtigungen“ unter „System“ öffnen.
 2. Die Tabelle der Rollen lesen.
 3. Darunter die Rechte in SharePoint je Ordner.
 
@@ -5491,7 +5491,7 @@ Wer was sieht, regelt die IT über Microsoft-Gruppen in Entra ID, z. B. „App C
 
 Der Systemcheck prüft vom Browser aus Webspace (HTTPS, Sicherheitsregeln, gesperrter Ordner privat/, PHP), Schnee-Alarm und Plan am Handy (Einrichtungsdatei, Schlüssel, letzter Lauf der Cronjobs), Microsoft 365 und den KI-Assistenten. Je Punkt steht, was zu tun ist. Er ändert nichts.
 
-1. „Systemcheck“ unter „Verwaltung“ öffnen.
+1. „Systemcheck“ unter „System“ öffnen.
 2. Rote und gelbe Punkte lesen und abarbeiten.
 3. „Erneut prüfen“ klicken.
 4. „Bericht kopieren“ für IT oder Support.
@@ -5538,7 +5538,7 @@ Nach dem Einfügen einer Liste steht in der Ansicht 30 Minuten lang ein Hinweis 
 
 Der Reiter „Daten“ im Systemcheck zeigt je Bereich, was an Stammdaten fehlt: Mitarbeitende ohne Wochenstunden oder Handynummer, Objekte ohne Adresse oder Leistung, Absender und IBAN der Fakturierung, im Mattenwechsel Koordinaten, Preise, Betriebshof, Fahrer und geplante Einsätze. „Öffnen“ führt in die passende Ansicht.
 
-1. „Systemcheck“ unter „Verwaltung“ öffnen.
+1. „Systemcheck“ unter „System“ öffnen.
 2. Den Reiter „Daten“ wählen.
 3. Rote Punkte zuerst erledigen, dann die gelben Lücken; „Öffnen“ führt hin.
 4. „Bericht kopieren“ für die Übergabe.
@@ -5571,7 +5571,7 @@ Landet das Paket im Hauptordner der Homepage statt im Ordner von app.cleanos.at,
 
 Unter „Datensicherung“ (Verwaltung, nur Vollzugriff) lädst du alle Daten der App aus SharePoint als ZIP-Datei herunter, auf Wunsch mit PDFs und Fotos. Jede Datei hat eine Prüfsumme. „Sicherung prüfen“ kontrolliert eine ZIP-Datei und zeigt, was seither neuer, älter oder weg ist. Zurückgespielt wird nur, was du auswählst und bestätigst.
 
-1. „Datensicherung“ unter „Verwaltung“ öffnen.
+1. „Datensicherung“ unter „System“ öffnen.
 2. „Umfang ermitteln“ klicken; PDFs und Fotos bei Bedarf anhaken (die Größe steht dabei).
 3. „Sicherung herunterladen“ klicken und die ZIP-Datei an einem sicheren Ort ablegen.
 4. Zum Prüfen bei „Sicherung prüfen“ die ZIP-Datei wählen.
@@ -5746,7 +5746,7 @@ Steht oben „Nur lesen.“, darf deine Rolle in diesem Bereich nichts ändern; 
 
 ### Seitenleiste: Abschnitte und Zähler
 
-Die Seitenleiste ist gegliedert: Planung, Einsätze & Zeiten, Objekte & Kunden, Material & Fuhrpark, Finanzen, Verwaltung. Abschnitte lassen sich auf- und zuklappen (gemerkt je Gerät); zugeklappte zeigen die Summe ihrer Zähler. Der Abschnitt der offenen Ansicht bleibt immer offen.
+Die Seitenleiste hat zwölf Bereiche: Übersicht, Einsatzplanung, Personal, Lohn, Objektservice, Mattenservice, Winterdienst, Betriebsmittel, Finanzen, Vertrieb, Cleo KI und System. Abschnitte lassen sich auf- und zuklappen (gemerkt je Gerät); zugeklappte zeigen die Summe ihrer Zähler. Der Abschnitt der offenen Ansicht bleibt immer offen.
 
 1. Auf den Namen eines Abschnitts klicken zum Auf- oder Zuklappen.
 2. Einen Eintrag klicken öffnet die Ansicht.
@@ -5756,7 +5756,7 @@ Die Seitenleiste ist gegliedert: Planung, Einsätze & Zeiten, Objekte & Kunden, 
 
 ### Bereich oben anheften
 
-Mit dem Stern neben einem Eintrag (er erscheint beim Darüberfahren) heftest du einen Bereich oben unter „Angeheftet“ an. Noch einmal klicken löst ihn wieder.
+Mit dem Stern neben einem Eintrag (er erscheint beim Darüberfahren) heftest du einen Bereich oben unter „Favoriten“ an. Noch einmal klicken löst ihn wieder.
 
 1. Mit der Maus über den Eintrag in der Seitenleiste fahren.
 2. Auf den Stern klicken („Oben anheften“).

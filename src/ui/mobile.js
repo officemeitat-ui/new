@@ -367,7 +367,7 @@ function menuItems(c, items, fold) {
 
 /**
  * Bereiche des Menüs. Bei vielen Einträgen (Vollzugriff) ist jeder Bereich zugeklappt, außer dem der
- * offenen Ansicht; „Start“ und „Angeheftet“ bleiben immer offen. Bei wenigen Einträgen alles offen.
+ * offenen Ansicht; „Start“ und „Favoriten“ bleiben immer offen. Bei wenigen Einträgen alles offen.
  */
 function menuSections(c, sections, count) {
   const fold = collapsible(count)
@@ -398,7 +398,7 @@ function moreModal(c) {
   ].filter(Boolean)
   const visible = visibleViews()
   const pinned = pinnedViews(visible)
-  const sections = [...(pinned.length ? [{ id: 'pinned', label: 'Angeheftet', views: pinned }] : []), ...navSections(visible)]
+  const sections = [...(pinned.length ? [{ id: 'pinned', label: 'Favoriten', views: pinned }] : []), ...navSections(visible)]
   const views = menuSections(c, sections, visible.length)
   const install = isStandalone()
     ? '<p class="note">Als App installiert.</p>'

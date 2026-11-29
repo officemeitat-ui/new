@@ -66,7 +66,7 @@ export function sidebar(c, { foot = '' } = {}) {
   const logo = b.logo ? `<img class="brand-logo" src="${esc(b.logo)}" alt="${esc(b.name)}">` : ''
   const pinned = pinnedViews(views)
   const pinnedIds = new Set(pinned.map((v) => v.id))
-  const pinBlock = pinned.length ? `<div class="sb-group sb-pinned"><span class="sb-group-label">Angeheftet</span>${pinned.map((v) => navItem(c, v, { pinned: true })).join('')}</div>` : ''
+  const pinBlock = pinned.length ? `<div class="sb-group sb-pinned"><span class="sb-group-label">Favoriten</span>${pinned.map((v) => navItem(c, v, { pinned: true })).join('')}</div>` : ''
   const sections = navSections(views)
   const start = sections.filter((s) => !s.label).map(({ views: items }) => `<div class="sb-group">${items.map((v) => navItem(c, v, { pinned: pinnedIds.has(v.id) })).join('')}</div>`).join('')
   const nav = sections

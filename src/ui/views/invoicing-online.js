@@ -223,7 +223,7 @@ function shareModal(c, m) {
   const parts = []
   if (x.acceptance) parts.push(acceptanceHtml(x))
   else if (!check.ok && !active) parts.push(`<div class="banner warn-banner"><p>${check.consumer ? '<strong>Verbraucher.</strong> ' : ''}${esc(check.reason)}</p></div>`)
-  if (!ready && !x.acceptance) parts.push('<div class="banner warn-banner"><p>Die Online-Annahme läuft über den Kundenbereich (kunden.php am Webspace). Er ist für dich noch nicht eingerichtet: unter „Objekte & Kunden → Kundenbereich → Einstellungen“ einschalten und übertragen (Vollzugriff oder eine Rolle mit Reklamationen).</p></div>')
+  if (!ready && !x.acceptance) parts.push('<div class="banner warn-banner"><p>Die Online-Annahme läuft über den Kundenbereich (kunden.php am Webspace). Er ist für dich noch nicht eingerichtet: unter „Objektservice → Kundenbereich → Einstellungen“ einschalten und übertragen (Vollzugriff oder eine Rolle mit Reklamationen).</p></div>')
   if (active && !x.acceptance) {
     parts.push(`<div class="form-grid"><label class="field wide"><span>Link für den Kunden</span><input type="text" id="ang-url" readonly value="${esc(urlOf(o))}"></label></div>
       <p>Übertragen am ${esc(when(o.publishedAt))}, gilt bis <strong>${esc(deDate(x.validUntil))}</strong>. Danach zeigt die Seite „abgelaufen“.</p>`)
@@ -262,7 +262,7 @@ registerActions(
       if (!x) return
       const check = onlineCheck(x, { customer: custOf(x.customerId), today: todayISO(), settings: S() })
       if (!check.ok) return toast(check.reason)
-      if (!portalReady()) return toast('Zuerst den Kundenbereich einrichten: „Objekte & Kunden → Kundenbereich → Einstellungen“.')
+      if (!portalReady()) return toast('Zuerst den Kundenbereich einrichten: „Objektservice → Kundenbereich → Einstellungen“.')
       el.disabled = true
       toast('Überträgt …')
       try {

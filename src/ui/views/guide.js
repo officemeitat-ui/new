@@ -5,12 +5,22 @@
 
 import { GLOSSARY, TOPICS } from '../../help/topics.js'
 import { search } from '../../help/match.js'
-import { app, NAV_SECTIONS, registerActions, registerView, renderNow, VIEWS, visibleViews } from '../context.js'
+import { app, registerActions, registerView, renderNow, VIEWS, visibleViews } from '../context.js'
 import { cleo } from '../mascot.js'
 import { seasonOutfit } from '../season.js'
 import { esc, ICON } from '../shared.js'
 
-export const CHAPTERS = [...NAV_SECTIONS.map(([id, label]) => [id, label || 'Start & Übersicht']), ['allgemein', 'Bedienung & Allgemeines']]
+// Kapitel der Anleitung (eigene Einteilung der Hilfe-Themen, unabhängig von den Bereichen im Menü)
+export const CHAPTERS = [
+  ['start', 'Start & Übersicht'],
+  ['planung', 'Einsatzplanung'],
+  ['einsatz', 'Einsätze & Zeiten'],
+  ['objekte', 'Objektservice & Mattenservice'],
+  ['betrieb', 'Betriebsmittel'],
+  ['finanzen', 'Finanzen & Lohn'],
+  ['verwaltung', 'Personal & System'],
+  ['allgemein', 'Bedienung & Allgemeines'],
+]
 const BOOK = '<path d="M4 4.5h6.5A2.5 2.5 0 0 1 13 7v13a2 2 0 0 0-2-2H4zM20 4.5h-6.5A2.5 2.5 0 0 0 11 7v13a2 2 0 0 1 2-2h7z"/><path d="M15.5 9h2.5M15.5 12h2.5"/>'
 
 const viewLabel = (id) => VIEWS.find((v) => v.id === id)?.label || ''
