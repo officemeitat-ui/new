@@ -87,7 +87,7 @@ async function loadRemote() {
     await reportErrors()
     E.remote = (await dienste('fehler-liste')).eintraege || []
   } catch (err) {
-    E.error = err.message
+    E.error = err.message || 'Fehler'
   }
   E.loading = false
   if (app.ui.view === 'system') renderNow()

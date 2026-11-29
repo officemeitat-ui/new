@@ -336,6 +336,15 @@ function senden(array $ziel, string $geheimnis, string $ereignis, array $daten, 
     }
     $body = json_encode(['ereignis' => $ereignis, 'zeit' => date('c'), 'id' => bin2hex(random_bytes(8)), 'von' => $person['name'] ?: $person['upn'], 'daten' => $daten], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     $ch = curl_init((string) $ziel['url']);
+    // die eben geprüfte Adresse festhalten: keine zweite Namensauflösung auf eine interne Adresse (DNS-Rebinding)
+    $host = (string) parse_url((string) $ziel['url'], PHP_URL_HOST);
+    if (getenv('DIENSTE_LOKAL') !== '1' && !filter_var(trim($host, '[]'), FILTER_VALIDATE_IP)) {
+        $ip = (gethostbynamel($host) ?: [])[0] ?? '';
+        if ($ip === '' || !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return ['ok' => false, 'status' => 0, 'fehler' => 'Interne Adressen sind nicht erlaubt.'];
+        }
+        curl_setopt($ch, CURLOPT_RESOLVE, [$host . ':' . ((int) (parse_url((string) $ziel['url'], PHP_URL_PORT) ?: 443)) . ':' . $ip]);
+    }
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_POST => true,

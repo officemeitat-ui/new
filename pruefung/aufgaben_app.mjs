@@ -17,7 +17,8 @@ try {
   // ------------------------------------------------ 1. Browser-Modus
   const A = await openApp(browser, 19807, { errors })
   const nav = await A.state(() => [...new Set([...document.querySelectorAll('nav [data-view], .sidebar [data-view]')].map((e) => e.dataset.view))])
-  check('Menü: „Aufgaben“ gleich nach der Übersicht', nav.indexOf('aufgaben') === nav.indexOf('home') + 1, nav.slice(0, 6).join(', '))
+  // Bereich „Übersicht“: Übersicht, Kennzahlen, Aufgaben (context.js → NAV_ORDER.start)
+  check('Menü: „Aufgaben“ im Bereich Übersicht (nach Übersicht und Kennzahlen)', nav.indexOf('aufgaben') > nav.indexOf('home') && nav.indexOf('aufgaben') <= nav.indexOf('home') + 2, nav.slice(0, 6).join(', '))
   await A.view('aufgaben')
   await A.waitFor(async () => /Angebot Autohaus Maxglan nachfassen/.test(await A.text('main')), 15000)
   let t = await A.text('main')

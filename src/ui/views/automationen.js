@@ -182,8 +182,10 @@ async function loadHooks() {
   H.error = ''
   try {
     H.data = await dienste('webhooks')
+    H.data.ziele ||= []
+    H.data.log ||= []
   } catch (err) {
-    H.error = err.message
+    H.error = err.message || 'Fehler'
   }
   H.loading = false
   if (app.ui.view === 'automationen') renderNow()
