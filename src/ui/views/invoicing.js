@@ -132,6 +132,8 @@ import { batchBanner, docButtons, docExtras, laeufeHooks, laeufeMenu, laeufeTodo
 import { prepareRecurring } from '../../core/vertraege.js'
 import { contractsFlag, contractsTab, customerContractCount, customerContractsTab, recContractField, recStepPill } from './invoicing-vertraege.js'
 import { offerStateChanged, onlineBadge, onlineButtons, onlineExtras, onlineSettingsHtml, readOnlineSettings } from './invoicing-online.js'
+// Fassungen, Vertragsdokument, Online-Unterschrift und VPI von Statistik Austria (registriert sich bei den Verträgen)
+import './invoicing-vertrag-online.js'
 import { customerPayTab, readCustomerPay, readSepaSettings, sepaSettingsHtml } from './invoicing-sepa.js'
 import { fillHooks, termsTab, textFieldHead, textMenu, textsTab } from './invoicing-texte.js'
 import { canMail } from '../modals/send.js'
@@ -530,8 +532,8 @@ function recurringTab() {
       ${ed ? `<button class="btn primary" data-action="fak-run" data-ym="${ym}" ${due.size ? '' : 'disabled'}>Monatslauf: ${plural(due.size, 'Entwurf', 'Entwürfe')} erstellen</button><span class="spacer"></span><button class="btn small" data-action="fak-rec-open">${ICON.plus} Dauerauftrag</button>` : ''}</div>
     ${rows ? `<div class="table-wrap"><table class="data"><thead><tr><th>Dauerauftrag</th><th>Kunde</th><th>Rhythmus</th><th>Laufzeit</th><th class="num">netto je Abrechnung</th><th>Wertsicherung</th><th>Stand</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="empty">Noch keine Daueraufträge. Typisch: Unterhaltsreinigung je Objekt monatlich, Glasreinigung quartalsweise.</p>'}
     <h3>Indexzahlen (${esc(S().indexName)})</h3>
-    <p class="muted">Monatswerte laut Statistik Austria eintragen. Der Monatslauf vergleicht den letzten Wert vor dem Abrechnungsmonat mit der Basis des Auftrags und passt die Preise an, sobald die Schwelle erreicht ist (dann um die ganze Veränderung; der neue Wert wird die Basis).</p>
-    <div class="filters">${ed ? `<label class="field inline"><span>Monat</span><input type="month" id="fak-idx-month" value="${addDays(firstOfMonth(todayISO()), -1).slice(0, 7)}"></label><label class="field inline"><span>Wert</span><input type="text" inputmode="decimal" id="fak-idx-value" placeholder="z. B. 131,4" style="width:7rem"></label><button class="btn small" data-action="fak-idx-add">Eintragen</button>` : ''}</div>
+    <p class="muted">Monatswerte laut Statistik Austria eintragen oder holen (über den Webspace bzw. aus der CSV-Datei). Der Monatslauf vergleicht den letzten Wert vor dem Abrechnungsmonat mit der Basis des Auftrags und passt die Preise an, sobald die Schwelle erreicht ist (dann um die ganze Veränderung; der neue Wert wird die Basis).</p>
+    <div class="filters">${ed ? `<label class="field inline"><span>Monat</span><input type="month" id="fak-idx-month" value="${addDays(firstOfMonth(todayISO()), -1).slice(0, 7)}"></label><label class="field inline"><span>Wert</span><input type="text" inputmode="decimal" id="fak-idx-value" placeholder="z. B. 131,4" style="width:7rem"></label><button class="btn small" data-action="fak-idx-add">Eintragen</button><span class="spacer"></span><button class="btn small" data-action="fvo-vpi" title="Open-Data-Datei des VPI 2020 über den Webspace (vpi.php)">Von Statistik Austria holen</button><label class="btn small">CSV einlesen<input type="file" accept=".csv,text/csv,text/plain" data-change="fvo-vpi-file" hidden></label>` : ''}</div>
     ${idx.length ? `<p>${idx.map(([m, v]) => `<span class="pill">${esc(monthLabel(m))}: ${String(v).replace('.', ',')}${ed ? ` <button class="link-btn" data-action="fak-idx-del" data-ym="${m}" title="Entfernen">×</button>` : ''}</span>`).join(' ')}</p>` : ''}`
 }
 

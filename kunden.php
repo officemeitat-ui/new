@@ -1382,7 +1382,7 @@ if (in_array($aktion, ['einrichten', 'speichern', 'datei', 'meldungen', 'meldung
             $sig = (string) $daten['sig'];
             $pdf = ($a['sig'] ?? '') === $sig && is_file(angebot_pdf($id)) ? (string) ($a['pdfSha256'] ?? '') : '';
             $a = [
-                'id' => $id, 'hash' => $hash, 'nummer' => kurz($daten['nummer'], 40), 'datum' => datum_gueltig($daten['datum'] ?? ''), 'gueltigBis' => $gueltig,
+                'id' => $id, 'hash' => $hash, 'art' => ($daten['art'] ?? '') === 'vertrag' ? 'vertrag' : 'angebot', 'nummer' => kurz($daten['nummer'], 40), 'datum' => datum_gueltig($daten['datum'] ?? ''), 'gueltigBis' => $gueltig,
                 'titel' => kurz($daten['titel'] ?? '', 160), 'empfaenger' => kurz($daten['empfaenger'] ?? '', 120),
                 'netto' => betrag($daten['netto'] ?? 0), 'ust' => betrag($daten['ust'] ?? 0), 'brutto' => betrag($daten['brutto'] ?? 0),
                 'verbraucher' => !empty($daten['verbraucher']), 'name' => pdf_name($daten['name'] ?? null, 'Angebot.pdf'), 'sig' => $sig,
@@ -1820,6 +1820,11 @@ if ($angebotCode !== '' && !isset($_GET['k']) && !isset($_POST['k'])) {
     }
     $nr = (string) ($a['nummer'] ?? '');
     $summe = betrag_text((float) ($a['brutto'] ?? 0));
+    // Vertrag zum Unterschreiben (art „vertrag“, Fakturierung → Verträge) oder Angebot zum Annehmen
+    $vertrag = ($a['art'] ?? '') === 'vertrag';
+    $W = $vertrag
+        ? ['wort' => 'Vertrag', 'den' => 'den Vertrag', 'summe' => 'Monatlich', 'bis' => 'Unterschreiben bis', 'h2' => 'Vertrag unterschreiben', 'unter' => 'Passt alles? Dann können Sie den Vertrag hier verbindlich unterschreiben.', 'knopf' => 'Vertrag verbindlich unterschreiben', 'erledigt' => 'Unterschrieben', 'erledigt_text' => 'unterschrieben', 'von' => 'Unterschrieben von', 'danke' => 'Danke! Ihre Unterschrift ist bei uns eingegangen.', 'danach' => 'Sie bekommen den unterschriebenen Vertrag von uns. Das PDF ist genau die Fassung, die Sie unterschrieben haben.', 'unterschrift' => 'Unterschrift', 'app' => 'Fakturierung → Verträge', 'push' => 'Vertrag online unterschrieben: ', 'ihr' => 'Ihr Vertrag']
+        : ['wort' => 'Angebot', 'den' => 'das Angebot', 'summe' => 'Summe', 'bis' => 'Gültig bis', 'h2' => 'Angebot annehmen', 'unter' => 'Passt alles? Dann können Sie das Angebot hier verbindlich annehmen.', 'knopf' => 'Angebot verbindlich annehmen', 'erledigt' => 'Angenommen', 'erledigt_text' => 'angenommen', 'von' => 'Angenommen von', 'danke' => 'Danke! Ihre Annahme ist bei uns eingegangen.', 'danach' => 'Wir melden uns mit der Auftragsbestätigung. Das PDF ist genau das Angebot, das Sie angenommen haben.', 'unterschrift' => 'Unterschrift (optional)', 'app' => 'Fakturierung → Angebote', 'push' => 'Angebot online angenommen: ', 'ihr' => 'Ihr Angebot'];
     $fehler = '';
     $eingabe = [];
     if ($aktion === 'annehmen' && $methode === 'POST') {
@@ -1832,13 +1837,15 @@ if ($angebotCode !== '' && !isset($_GET['k']) && !isset($_POST['k'])) {
         }
         $eingabe = ['name' => kurz($_POST['name'] ?? '', 80), 'funktion' => kurz($_POST['funktion'] ?? '', 80), 'zustimmung' => !empty($_POST['zustimmung']), 'unterschrift' => trim((string) ($_POST['unterschrift'] ?? ''))];
         if ($abgelaufen) {
-            $fehler = 'Dieses Angebot ist abgelaufen und lässt sich nicht mehr annehmen.';
+            $fehler = $vertrag ? 'Die Frist zum Unterschreiben ist abgelaufen. Bitte wenden Sie sich an uns.' : 'Dieses Angebot ist abgelaufen und lässt sich nicht mehr annehmen.';
         } elseif (grenze('annahme', $aid, GRENZE_ANNAHME, true)) {
-            $fehler = 'Heute gab es zu diesem Angebot schon viele Versuche. Bitte rufen Sie uns an.';
+            $fehler = 'Heute gab es dazu schon viele Versuche. Bitte rufen Sie uns an.';
         } elseif (mb_strlen($eingabe['name']) < 2) {
             $fehler = 'Bitte geben Sie Ihren Namen an.';
         } elseif (!$eingabe['zustimmung']) {
-            $fehler = 'Bitte bestätigen Sie mit dem Häkchen, dass Sie das Angebot annehmen.';
+            $fehler = $vertrag ? 'Bitte bestätigen Sie mit dem Häkchen, dass Sie den Vertrag unterschreiben.' : 'Bitte bestätigen Sie mit dem Häkchen, dass Sie das Angebot annehmen.';
+        } elseif ($vertrag && $eingabe['unterschrift'] === '') {
+            $fehler = 'Bitte unterschreiben Sie im Feld (mit dem Finger oder der Maus).';
         } elseif ($eingabe['unterschrift'] !== '' && !preg_match(UNTERSCHRIFT_MUSTER, $eingabe['unterschrift'])) {
             $fehler = 'Die Unterschrift ließ sich nicht lesen. Bitte noch einmal unterschreiben oder ohne Unterschrift senden.';
         }
@@ -1861,15 +1868,15 @@ if ($angebotCode !== '' && !isset($_GET['k']) && !isset($_POST['k'])) {
             if ($ok === 'ok') {
                 // Büro: Push nur mit der Nummer (geht über einen fremden Dienst), E-Mail mit allem
                 $app = rtrim((string) ($e['adresse'] ?? ''), '/') . '/#fakturierung';
-                $titel = 'Angebot online angenommen: ' . $nr;
-                $text = 'Das Angebot ' . $nr . (($a['titel'] ?? '') !== '' ? ' (' . $a['titel'] . ')' : '') . ' über ' . $summe . ' wurde am ' . zeit_text($neu['zeit']) . " Uhr online angenommen.\n"
-                    . 'Angenommen von: ' . $neu['name'] . ($neu['funktion'] !== '' ? ' (' . $neu['funktion'] . ')' : '') . "\n"
-                    . (($a['empfaenger'] ?? '') !== '' ? 'Empfänger laut Angebot: ' . $a['empfaenger'] . "\n" : '')
+                $titel = $W['push'] . $nr;
+                $text = ($vertrag ? 'Der Vertrag ' : 'Das Angebot ') . $nr . (($a['titel'] ?? '') !== '' ? ' (' . $a['titel'] . ')' : '') . ($vertrag ? ' (' . $summe . ' monatlich)' : ' über ' . $summe) . ' wurde am ' . zeit_text($neu['zeit']) . ' Uhr online ' . $W['erledigt_text'] . ".\n"
+                    . $W['von'] . ': ' . $neu['name'] . ($neu['funktion'] !== '' ? ' (' . $neu['funktion'] . ')' : '') . "\n"
+                    . (($a['empfaenger'] ?? '') !== '' ? 'Empfänger: ' . $a['empfaenger'] . "\n" : '')
                     . ($neu['unterschrift'] !== '' ? "Mit Unterschrift.\n" : '')
-                    . 'SHA-256 des angenommenen PDF: ' . $neu['pdfSha256'] . "\n\nIn der App unter „Fakturierung → Angebote“ die Auftragsbestätigung erstellen.";
+                    . 'SHA-256 des PDF: ' . $neu['pdfSha256'] . "\n\nIn der App unter „" . $W['app'] . '“' . ($vertrag ? ' ist die Unterschrift bei der Fassung vermerkt.' : ' die Auftragsbestätigung erstellen.');
                 foreach ((array) ($e['buero'] ?? []) as $b) {
                     if (!empty($b['ntfy'])) {
-                        ntfy_senden((string) ($e['ntfy'] ?? ''), ['topic' => (string) $b['ntfy'], 'title' => $titel, 'message' => 'In der App unter „Fakturierung → Angebote“.', 'priority' => 4, 'click' => $app]);
+                        ntfy_senden((string) ($e['ntfy'] ?? ''), ['topic' => (string) $b['ntfy'], 'title' => $titel, 'message' => 'In der App unter „' . $W['app'] . '“.', 'priority' => 4, 'click' => $app]);
                     }
                     if (!empty($b['email'])) {
                         mail_senden((string) $b['email'], $titel, $text . "\n\nApp: $app\n", (string) ($e['absender'] ?? ''), 'Kundenbereich');
@@ -1880,45 +1887,45 @@ if ($angebotCode !== '' && !isset($_GET['k']) && !isset($_POST['k'])) {
                 header('Location: kunden.php?a=' . rawurlencode($angebotCode) . '&angenommen=1', true, 303);
                 exit;
             }
-            $fehler = $ok === 'abgelaufen' ? 'Dieses Angebot ist abgelaufen und lässt sich nicht mehr annehmen.' : 'Das Angebot ließ sich nicht annehmen. Bitte rufen Sie uns an.';
+            $fehler = $ok === 'abgelaufen' ? 'Die Frist ist abgelaufen. Bitte wenden Sie sich an uns.' : ($vertrag ? 'Der Vertrag ließ sich nicht unterschreiben. Bitte rufen Sie uns an.' : 'Das Angebot ließ sich nicht annehmen. Bitte rufen Sie uns an.');
         }
     }
 
     $k = rawurlencode($angebotCode);
     $datum = fn (string $d) => datum_text($d, false);
     $werte = '<dl class="werte"><dt>Nummer</dt><dd>' . $h($nr) . '</dd>' . (($a['datum'] ?? '') !== '' ? '<dt>Datum</dt><dd>' . $h($datum((string) $a['datum'])) . '</dd>' : '')
-        . '<dt>Summe</dt><dd><b>' . $h($summe) . '</b>' . ((float) ($a['ust'] ?? 0) ? ' inkl. USt<br><span class="leise">netto ' . $h(betrag_text((float) $a['netto'])) . '</span>' : '') . '</dd>'
-        . '<dt>Gültig bis</dt><dd>' . $h($datum((string) $a['gueltigBis'])) . '</dd></dl>';
-    $pdfLink = $bereit ? '<a class="pdf" href="kunden.php?a=' . $k . '&amp;datei=1" target="_blank" rel="noopener">' . svg_pdf() . '<span class="was"><b>Angebot als PDF</b><span class="leise">' . $h($a['name'] ?? '') . ' · PDF, ' . groesse_text((int) ($a['pdfGroesse'] ?? 0)) . '</span></span>' . svg_pfeil() . '</a>' : '';
+        . '<dt>' . $W['summe'] . '</dt><dd><b>' . $h($summe) . '</b>' . ((float) ($a['ust'] ?? 0) ? ' inkl. USt<br><span class="leise">netto ' . $h(betrag_text((float) $a['netto'])) . '</span>' : '') . '</dd>'
+        . '<dt>' . $W['bis'] . '</dt><dd>' . $h($datum((string) $a['gueltigBis'])) . '</dd></dl>';
+    $pdfLink = $bereit ? '<a class="pdf" href="kunden.php?a=' . $k . '&amp;datei=1" target="_blank" rel="noopener">' . svg_pdf() . '<span class="was"><b>' . $W['wort'] . ' als PDF</b><span class="leise">' . $h($a['name'] ?? '') . ' · PDF, ' . groesse_text((int) ($a['pdfGroesse'] ?? 0)) . '</span></span>' . svg_pfeil() . '</a>' : '';
     $datenschutz = (string) ($e['firma']['datenschutz'] ?? '');
     $status = 200;
     if ($annahme) {
-        $teil = '<h2>Angenommen</h2>' . (($_GET['angenommen'] ?? '') === '1' ? '<p class="ok" role="status">Danke! Ihre Annahme ist bei uns eingegangen.</p>' : '')
-            . '<p>Sie haben dieses Angebot am <b>' . $h(zeit_text((int) ($annahme['zeit'] ?? 0))) . ' Uhr</b> angenommen.</p>'
-            . '<dl class="werte"><dt>Angenommen von</dt><dd>' . $h($annahme['name'] ?? '') . (($annahme['funktion'] ?? '') !== '' ? ', ' . $h($annahme['funktion']) : '') . '</dd>'
+        $teil = '<h2>' . $W['erledigt'] . '</h2>' . (($_GET['angenommen'] ?? '') === '1' ? '<p class="ok" role="status">' . $W['danke'] . '</p>' : '')
+            . '<p>Sie haben ' . ($vertrag ? 'diesen Vertrag' : 'dieses Angebot') . ' am <b>' . $h(zeit_text((int) ($annahme['zeit'] ?? 0))) . ' Uhr</b> ' . $W['erledigt_text'] . '.</p>'
+            . '<dl class="werte"><dt>' . $W['von'] . '</dt><dd>' . $h($annahme['name'] ?? '') . (($annahme['funktion'] ?? '') !== '' ? ', ' . $h($annahme['funktion']) : '') . '</dd>'
             . '<dt>Unterschrift</dt><dd>' . (($annahme['unterschrift'] ?? '') !== '' ? 'ja' : 'ohne') . '</dd></dl>'
-            . '<p class="hinweis">Wir melden uns mit der Auftragsbestätigung. Das PDF ist genau das Angebot, das Sie angenommen haben.</p>';
+            . '<p class="hinweis">' . $W['danach'] . '</p>';
     } elseif ($abgelaufen) {
         $status = 410;
-        $teil = '<h2>Abgelaufen</h2><p class="fehler" role="status">Dieses Angebot war bis ' . $h($datum((string) $a['gueltigBis'])) . ' gültig und ist abgelaufen.</p><p>Für ein neues Angebot melden Sie sich bitte bei uns.</p>';
+        $teil = '<h2>Abgelaufen</h2><p class="fehler" role="status">' . ($vertrag ? 'Die Frist zum Unterschreiben lief bis ' : 'Dieses Angebot war gültig bis ') . $h($datum((string) $a['gueltigBis'])) . ' und ist abgelaufen.</p><p>Bitte melden Sie sich bei uns.</p>';
     } else {
         $status = $fehler ? 400 : 200;
-        $teil = '<h2>Angebot annehmen</h2><p class="unter">Passt alles? Dann können Sie das Angebot hier verbindlich annehmen.</p>'
+        $teil = '<h2>' . $W['h2'] . '</h2><p class="unter">' . $W['unter'] . '</p>'
             . ($fehler ? '<p class="fehler" role="alert">' . $h($fehler) . '</p>' : '')
             . '<form method="post" action="kunden.php?aktion=annehmen" data-unterschrift><input type="hidden" name="a" value="' . $h($angebotCode) . '">'
             . '<label for="a-name">Ihr Name</label><input type="text" id="a-name" name="name" maxlength="80" autocomplete="name" required value="' . $h($eingabe['name'] ?? '') . '">'
             . '<label for="a-funktion">Funktion (optional)</label><input type="text" id="a-funktion" name="funktion" maxlength="80" autocomplete="organization-title" placeholder="z. B. Geschäftsführung, Hausverwaltung" value="' . $h($eingabe['funktion'] ?? '') . '">'
-            . '<div class="unterschrift" hidden><span class="feldname" id="a-unterschrift-titel">Unterschrift (optional)</span><canvas width="600" height="200" role="img" aria-labelledby="a-unterschrift-titel"></canvas><input type="hidden" name="unterschrift" value=""><button type="button" class="leise" data-loeschen>Unterschrift löschen</button></div>'
-            . '<label class="haken"><input type="checkbox" name="zustimmung" value="1" required> Ich nehme das Angebot ' . $h($nr) . (($a['datum'] ?? '') !== '' ? ' vom ' . $h($datum((string) $a['datum'])) : '') . ' über ' . $h($summe) . ' verbindlich an.</label>'
+            . '<div class="unterschrift" hidden><span class="feldname" id="a-unterschrift-titel">' . $W['unterschrift'] . '</span><canvas width="600" height="200" role="img" aria-labelledby="a-unterschrift-titel"></canvas><input type="hidden" name="unterschrift" value=""><button type="button" class="leise" data-loeschen>Unterschrift löschen</button></div>'
+            . '<label class="haken"><input type="checkbox" name="zustimmung" value="1" required> ' . ($vertrag ? 'Ich unterschreibe den Vertrag ' . $h($nr) . (($a['datum'] ?? '') !== '' ? ' vom ' . $h($datum((string) $a['datum'])) : '') . ' verbindlich.' : 'Ich nehme das Angebot ' . $h($nr) . (($a['datum'] ?? '') !== '' ? ' vom ' . $h($datum((string) $a['datum'])) : '') . ' über ' . $h($summe) . ' verbindlich an.') . '</label>'
             . (!empty($a['verbraucher']) ? '<p class="hinweis">Hinweis für Verbraucher: Ihr Rücktrittsrecht und die Belehrung dazu finden Sie im Angebot (PDF).</p>' : '')
-            . '<button type="submit">Angebot verbindlich annehmen</button>'
-            . '<p class="hinweis">Als Nachweis speichern wir zum Angebot Ihren Namen, die Funktion, die Unterschrift (wenn Sie unterschreiben) und den Zeitpunkt, aber nicht Ihre IP-Adresse.' . ($datenschutz !== '' && preg_match('#^https://#', $datenschutz) ? ' <a href="' . $h($datenschutz) . '" target="_blank" rel="noopener">Datenschutzerklärung</a>' : '') . '</p></form>';
+            . '<button type="submit">' . $W['knopf'] . '</button>'
+            . '<p class="hinweis">Als Nachweis speichern wir zum ' . $W['wort'] . ' Ihren Namen, die Funktion, die Unterschrift (wenn Sie unterschreiben) und den Zeitpunkt, aber nicht Ihre IP-Adresse.' . ($datenschutz !== '' && preg_match('#^https://#', $datenschutz) ? ' <a href="' . $h($datenschutz) . '" target="_blank" rel="noopener">Datenschutzerklärung</a>' : '') . '</p></form>';
     }
     $unter = array_filter([(string) ($a['titel'] ?? ''), ($a['empfaenger'] ?? '') !== '' ? 'für ' . $a['empfaenger'] : '']);
-    seite('<main class="seite"><div class="hallo"><h1>Angebot ' . $h($nr) . '</h1><p>' . $h(implode(' · ', $unter) ?: 'Ihr Angebot' . ($firma !== '' ? ' von ' . $firma : '')) . '</p></div>'
-        . '<div class="spalten"><div class="spalte"><section class="karte" id="angebot"><h2>Ihr Angebot</h2><p class="unter">Alle Einzelheiten stehen im PDF.</p>' . $werte . $pdfLink . '</section></div>'
+    seite('<main class="seite"><div class="hallo"><h1>' . $W['wort'] . ' ' . $h($nr) . '</h1><p>' . $h(implode(' · ', $unter) ?: $W['ihr'] . ($firma !== '' ? ' von ' . $firma : '')) . '</p></div>'
+        . '<div class="spalten"><div class="spalte"><section class="karte" id="angebot"><h2>' . $W['ihr'] . '</h2><p class="unter">Alle Einzelheiten stehen im PDF.</p>' . $werte . $pdfLink . '</section></div>'
         . '<div class="spalte"><section class="karte" id="annahme">' . $teil . '</section></div></div></main>'
-        . '<footer class="fuss">' . kontakt_html($e) . '<p>Dieser Link gehört zu diesem Angebot: Bitte geben Sie ihn nur an Personen weiter, die darüber entscheiden.</p></footer>', $status, 'Angebot', $firma, 'Angebot', 'kunden-unterschrift.js');
+        . '<footer class="fuss">' . kontakt_html($e) . '<p>Dieser Link gehört zu ' . ($vertrag ? 'diesem Vertrag' : 'diesem Angebot') . ': Bitte geben Sie ihn nur an Personen weiter, die darüber entscheiden.</p></footer>', $status, $W['wort'], $firma, $W['wort'], 'kunden-unterschrift.js');
     exit;
 }
 

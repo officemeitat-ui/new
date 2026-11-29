@@ -19,6 +19,8 @@ import { openSerialDraft } from './invoicing-briefe.js'
 import { kpiHooks } from './lazy.js'
 
 const MODULE = 'fakturierung'
+/** Erweiterungen (views/invoicing-vertrag-online.js): Abschnitt „Fassungen & Unterschrift“ im Dialog, nach dem Speichern. */
+export const contractHooks = { section: null, saved: null }
 const F = () => {
   const d = (app.data.fakturierung ||= emptyInvoicing())
   for (const k of ['contracts', 'recurring', 'customers', 'documents', 'priceRuns', 'serials']) d[k] ||= []
@@ -275,6 +277,7 @@ function contractModal(c, m) {
       <div class="form-grid"><label class="field wide"><span>Leistungsbeschreibung</span><textarea id="fvt-scope" rows="3" placeholder="z. B. Stiegenhaus 2× wöchentlich, Glasreinigung 4× jährlich laut Leistungsverzeichnis" ${dis}>${esc(v.scope || '')}</textarea></label></div>
       <h3>Vertragsdokument</h3>
       <div class="filters">${doc ? `<button class="btn small" data-action="fvt-doc-open">${ICON.download} ${esc(doc.name || 'Vertrag.pdf')}</button><span class="muted">${esc(de(String(doc.at || '').slice(0, 10)))}${doc.local ? ' · nur Vorschau (Browser-Modus)' : ''}</span>` : '<span class="muted">Noch kein PDF.</span>'}${ed ? `<label class="btn small">${ICON.upload} ${doc ? 'PDF ersetzen' : 'PDF ablegen'}<input type="file" id="fvt-doc-file" accept="application/pdf,.pdf" data-change="fvt-doc" hidden></label>` : ''}</div>
+      ${x && contractHooks.section ? contractHooks.section(x) : ''}
       <div class="form-grid"><label class="field wide"><span>Notiz</span><textarea id="fvt-note" rows="2" ${dis}>${esc(v.note || '')}</textarea></label></div>
       ${(x?.history || []).length ? `<details><summary>Verlauf</summary><ul class="muted">${x.history.slice(-12).reverse().map((h) => `<li>${esc(de(dayAt(h.at)))}${h.by ? ` ${esc(h.by)}` : ''}: ${esc(h.text)}</li>`).join('')}</ul></details>` : ''}`,
     foot: `<div class="actions">${ed && x ? `<button class="btn danger" data-action="fvt-del" data-id="${esc(x.id)}">${app.ui.confirm === `fvt-del:${x.id}` ? 'Wirklich löschen?' : 'Löschen'}</button>` : ''}</div><div class="actions"><button class="btn" data-action="close-modal">Schließen</button>${ed ? '<button class="btn primary" data-action="fvt-save">Speichern</button>' : ''}</div>`,
@@ -427,6 +430,12 @@ function saveContract(m) {
   const at = nowIso()
   const old = contractOf(v.id)
   const fresh = clean(v)
+  // Fassungen, Unterschrift und Online-Link kommen nicht aus dem Formular: immer der gespeicherte Stand (sie können sich
+  // ändern, während der Dialog offen ist)
+  for (const k of ['versions', 'online', 'signed']) {
+    if (old?.[k] !== undefined) fresh[k] = old[k]
+    else delete fresh[k]
+  }
   const history = [...(old?.history || [])]
   const newCancel = fresh.cancel && !old?.cancel?.recordedAt
   if (newCancel) {
@@ -452,7 +461,13 @@ function saveContract(m) {
     ended = endRecurring(d.recurring, v.id, saved.cancel.to)
     d.recurring = ended.recurring
   }
-  return { saved, ended, isNew: !old }
+  // Fassung festhalten, wenn sich die Bedingungen geändert haben (views/invoicing-vertrag-online.js)
+  const versioned = contractHooks.saved?.(saved)
+  if (versioned) {
+    const k = d.contracts.findIndex((c) => c.id === saved.id)
+    if (k >= 0) d.contracts[k] = versioned
+  }
+  return { saved: versioned || saved, ended, isNew: !old }
 }
 
 function openContract(id, extra = {}) {

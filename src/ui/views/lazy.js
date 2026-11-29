@@ -784,7 +784,8 @@ lazy(BUERO, {
   module: 'fakturierung',
   modals: 'fvt-edit fvt-kv',
   actions: `fvt-filter fvt-search fvt-open fvt-goto fvt-calc fvt-redraw fvt-doc-open fvt-kv-open fvt-kv-calc fvt-kv-pick fvt-save fvt-del fvt-doc
-    fvt-cancel-open fvt-c-at fvt-cancel-undo fvt-done fvt-kv-apply fvt-kv-letter fvt-kv-undo`,
+    fvt-cancel-open fvt-c-at fvt-cancel-undo fvt-done fvt-kv-apply fvt-kv-letter fvt-kv-undo
+    fvo-version fvo-pdf fvo-sign fvo-copy fvo-mail fvo-check fvo-revoke fvo-vpi fvo-vpi-file`,
   todo: ['fakturierung-vertraege'],
 })
 

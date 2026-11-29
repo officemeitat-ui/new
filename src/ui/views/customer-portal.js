@@ -161,6 +161,8 @@ async function call(aktion, { body, raw, type = 'application/pdf', query = '', f
 export const portalCall = call
 export const portalReady = () => !!(settings().enabled && settings().key)
 export const portalOffers = () => offers()
+/** Online-Unterschrift der Verträge (views/invoicing-vertrag-online.js): take(annahmen) → { taken, done (Kennungen) }. */
+export const signHooks = { take: null }
 export const portalAddress = () => address()
 /** Für die Zusatzleistungen (views/customer-portal-zusatz.js): Einstellungen samt Arten neu an den Webspace. */
 export const portalSetup = () => setup()
@@ -507,13 +509,15 @@ export async function syncAcceptances({ force = false } = {}) {
       // erst gespeichert, dann am Webspace als übernommen markieren (sonst ginge eine Annahme verloren)
       await app.service?.flush?.()
     }
+    // Verträge (Online-Unterschrift, views/invoicing-vertrag-online.js): Unterschriften übernehmen
+    const signed = signHooks.take ? await signHooks.take(annahmen) : { taken: [], done: [] }
     const byOnline = new Map(docs.filter((d) => d.online?.id).map((d) => [d.online.id, d]))
-    const accepted = annahmen.filter((a) => byOnline.get(a.id)?.acceptance)
+    const accepted = annahmen.filter((a) => byOnline.get(a.id)?.acceptance || signed.done.includes(a.id))
     const mark = accepted.filter((a) => !a.annahme?.uebernommen).map((a) => a.id)
     if (mark.length) await call('annahme-status', { body: { uebernommen: mark } })
     // erst danach gilt der Link als erledigt (sonst beim nächsten Abruf noch einmal markieren)
     const done = offers().filter((o) => !o.acceptedAt && accepted.some((a) => a.id === o.id))
-    for (const o of done) o.acceptedAt = byOnline.get(o.id).acceptance.at
+    for (const o of done) o.acceptedAt = byOnline.get(o.id)?.acceptance?.at || new Date().toISOString()
     if (done.length) persist()
     // zurückgezogen, aber am Webspace noch nicht entfernt (z. B. ohne Netz)
     const remove = offers().filter((o) => o.revokedAt && !o.removedAt).map((o) => o.id)

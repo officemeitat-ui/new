@@ -93,6 +93,8 @@ const webspace = [
   // Routing des Mattenwechsels (routing.php): Durchreicher zu OpenRouteService und Google Maps Platform, Schlüssel je Anbieter in
   // privat/routing.json (nur am Webspace). "googleRouting": false lässt ihn ganz weg (dann rechnet nur der eingebaute Anbieter).
   ...(appConfig.googleRouting !== false ? ['routing.php'] : []),
+  // Indexzahlen (VPI) von Statistik Austria für die Wertsicherung (vpi.php): holt nur die feste Open-Data-Datei
+  'vpi.php',
 ]
 if (webspace.length) {
   for (const file of ['wetter-lib.php', 'webspace-lib.php', 'mein-plan-texte.php', 'system.php', ...(appConfig.assistant !== false ? ['ki.php'] : []), ...webspace]) await copy(file)

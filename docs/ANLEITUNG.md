@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 450 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 452 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -11,7 +11,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (117)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
-- [Finanzen](#finanzen) (85)
+- [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (77)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (41)
 - [Begriffe](#begriffe)
@@ -4403,6 +4403,38 @@ Die Ansicht „Liquidität“ zeigt den Kontostand je Woche für die nächsten 1
 > Tipp: Nur für Rollen mit Fakturierung und Auswertung.
 
 *Vollzugriff (Fakturierung und Auswertung)*
+
+### Vertrag: Fassungen, PDF und Online-Unterschrift
+
+*In der App: Fakturierung*
+
+Im Vertrag (Fakturierung → Verträge) steht unter „Fassungen & Unterschrift“ jede Fassung der Bedingungen mit Vergleich zur vorigen und als PDF. „Online unterschreiben lassen“ legt die Fassung in den Kundenbereich; der Kunde unterschreibt mit Name, Funktion und Unterschrift, die App übernimmt die Unterschrift zur Fassung.
+
+1. Vertrag öffnen.
+2. „Fassung festhalten“ (geänderte Bedingungen speichern legt die Fassung selbst an).
+3. „Online unterschreiben lassen“, dann „Link kopieren“ oder „Per E-Mail senden“.
+4. Sobald der Kunde unterschrieben hat, steht die Unterschrift bei der Fassung („Unterschrift abholen“ holt sie sofort).
+
+> Tipp: Braucht den eingerichteten Kundenbereich.
+> Tipp: Verbraucher unterschreiben auf Papier (Rücktrittsrecht).
+> Tipp: Die Vorlage des Vertrags ist ohne Gewähr: einmal rechtlich prüfen lassen.
+
+*Vollzugriff, Buchhaltung*
+
+### Indexzahlen (VPI) von Statistik Austria holen
+
+*In der App: Fakturierung*
+
+Unter Fakturierung → Daueraufträge → Indexzahlen holt „Von Statistik Austria holen“ die Monatswerte des VPI 2020 über den Webspace (vpi.php) und trägt neue Werte ein. Ohne Webspace geht „CSV einlesen“ mit der Open-Data-Datei von Statistik Austria. Der Monatslauf passt die Preise dann nach der Wertsicherung an.
+
+1. Fakturierung → Reiter „Daueraufträge“ öffnen.
+2. Bei „Indexzahlen“ auf „Von Statistik Austria holen“ klicken (oder „CSV einlesen“).
+3. Neue Werte stehen danach in der Liste; geänderte (vorläufig → endgültig) werden gemeldet.
+
+> Tipp: Nur der Gesamtindex wird übernommen, nicht die Gruppen.
+> Tipp: Vor der ersten Anpassung den Wert mit der Veröffentlichung vergleichen.
+
+*Vollzugriff, Buchhaltung*
 
 ### Paket für die Steuerberatung
 
