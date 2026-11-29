@@ -13,6 +13,7 @@ import './system.js'
 import './sicherung.js'
 import './aenderungen.js'
 import './automationen.js'
+import './formulare.js'
 import './vehicles.js'
 // Wunschzeiten der Mitarbeitenden (Dialog in der Woche)
 import './wuensche.js'

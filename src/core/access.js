@@ -63,6 +63,13 @@ export const MODULES = {
   // Interne Aufgaben (wer macht was bis wann): alle Büro-Rollen, damit man einander Aufgaben geben kann. Die Datei ist
   // für die Zusammenarbeit gedacht, nicht für Vertrauliches.
   aufgaben: 'Aufgaben',
+  // Formulare & Protokolle: eigene Checklisten, Abnahme- und Kontrollprotokolle (Vorlagen mit Feldern, ausgefüllt mit
+  // Fotos und Unterschrift); Objektordner: Dokumente und Angaben je Objekt an einem Ort; Schadensfälle: Schäden beim
+  // Kunden mit Versicherungsfall; Subunternehmer: Firmen mit Nachweisen (Gewerbe, Versicherung, HFU-Liste) und Einsätzen
+  formulare: 'Formulare & Protokolle',
+  objektordner: 'Objektordner',
+  schaeden: 'Schadensfälle',
+  subunternehmer: 'Subunternehmer',
 }
 
 // Zusatzleistungen, die Kunden im Kundenbereich anfragen (core/zusatzleistungen.js), sind kein eigenes Modul: abholen,
@@ -83,7 +90,7 @@ export const DEFAULT_ROLES = {
   // bearbeiten nur der Vollzugriff; die Angaben am Artikel (Gefahren, Sicherheitsdatenblatt) pflegt das Lager
   // Kundenzufriedenheit: Objektmanagement und Objektleitung lesen die Auswertung ihrer Objekte; Fragen, Rhythmus und
   // Einladungen nur Vollzugriff (bzw. eine eigene Rolle mit Bearbeiten, die auch den Kundenbereich bearbeitet)
-  objektmanagement: { label: 'Objektmanagement', modules: ['planung', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'termine', 'anlagen', 'regie', 'qualitaet', 'arbeitsschutz', 'zufriedenheit', 'aufgaben'], edit: ['kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'termine', 'anlagen', 'regie', 'qualitaet', 'aufgaben'] },
+  objektmanagement: { label: 'Objektmanagement', modules: ['planung', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'termine', 'anlagen', 'regie', 'qualitaet', 'arbeitsschutz', 'zufriedenheit', 'aufgaben', 'formulare', 'objektordner', 'schaeden'], edit: ['kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'termine', 'anlagen', 'regie', 'qualitaet', 'aufgaben', 'formulare', 'objektordner', 'schaeden'] },
   vorarbeiter: { label: 'Vorarbeiter/in', modules: ['zaehler'], edit: ['zaehler'] },
   // Mattenwechsel Büro (Rollen-ID bleibt „mattenwechsel“, damit die Gruppe in config.json weiter gilt): Werkzeug,
   // Liegeplätze, Kalender, Touren planen und freigeben; Rechnungsentwürfe nur mit Recht auf die Fakturierung
@@ -99,10 +106,10 @@ export const DEFAULT_ROLES = {
   // Geräte & Maschinen: Objektleitung und Lager & Einkauf pflegen die Geräte (Prüfungen, Reparaturen, Ausgabe)
   // Vertrieb: Objektleitung nimmt Anfragen auf und besichtigt; Kalkulation, Angebote und Kunden bleiben beim Büro bzw.
   // bei der Fakturierung (Übergabe im Fall)
-  objektleitung: { label: 'Objektleitung', modules: ['planung', 'zaehler', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'unterweisungen', 'termine', 'anlagen', 'geraete', 'regie', 'qualitaet', 'arbeitsschutz', 'zufriedenheit', 'vertrieb', 'aufgaben'], edit: ['zaehler', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'unterweisungen', 'termine', 'anlagen', 'geraete', 'regie', 'qualitaet', 'vertrieb', 'aufgaben'] },
+  objektleitung: { label: 'Objektleitung', modules: ['planung', 'zaehler', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'unterweisungen', 'termine', 'anlagen', 'geraete', 'regie', 'qualitaet', 'arbeitsschutz', 'zufriedenheit', 'vertrieb', 'aufgaben', 'formulare', 'objektordner', 'schaeden', 'subunternehmer'], edit: ['zaehler', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'unterweisungen', 'termine', 'anlagen', 'geraete', 'regie', 'qualitaet', 'vertrieb', 'aufgaben', 'formulare', 'objektordner', 'schaeden'] },
   // Anlagen & Prüffristen: Objektservice (Hausbetreuung) prüft vor Ort und trägt die Prüfungen ein;
   // Regieberichte: erfasst Sonderleistungen vor Ort und lässt sie am Handy unterschreiben
-  objektservice: { label: 'Objektservice', modules: ['zaehler', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'anlagen', 'regie', 'aufgaben'], edit: ['zaehler', 'kontrolle', 'reklamationen', 'material', 'anlagen', 'regie', 'aufgaben'] },
+  objektservice: { label: 'Objektservice', modules: ['zaehler', 'kontrolle', 'objektmappe', 'reklamationen', 'material', 'schluessel', 'anlagen', 'regie', 'aufgaben', 'formulare', 'objektordner', 'schaeden'], edit: ['zaehler', 'kontrolle', 'reklamationen', 'material', 'anlagen', 'regie', 'aufgaben', 'formulare', 'schaeden'] },
   // Lager und Einkauf: Bestand, Bestellungen, Ausgabe an die Objekte; im Arbeitsschutz die Angaben am Artikel
   // (Arbeitsstoffe: Gefahren, Sicherheitsdatenblatt), Evaluierung und Betriebsanweisungen nur lesen; Geräte & Maschinen
   lager: { label: 'Lager & Einkauf', modules: ['material', 'arbeitsschutz', 'arbeitsstoffe', 'geraete', 'aufgaben'], edit: ['material', 'arbeitsstoffe', 'geraete', 'aufgaben'] },
@@ -110,7 +117,7 @@ export const DEFAULT_ROLES = {
   pruefer: { label: 'Prüfer/in', modules: ['kontrolle', 'objektmappe'], edit: ['kontrolle'] },
   fuhrpark: { label: 'Fuhrpark', modules: ['fahrzeuge', 'aufgaben'], edit: ['fahrzeuge', 'aufgaben'] },
   // Angebote, Rechnungen, Zahlungseingänge, Mahnungen (Fakturierung); Lieferanten, Eingangsrechnungen, Kassenbuch (Einkauf & Kasse)
-  buchhaltung: { label: 'Buchhaltung', modules: ['fakturierung', 'einkauf', 'aufgaben'], edit: ['fakturierung', 'einkauf', 'aufgaben'] },
+  buchhaltung: { label: 'Buchhaltung', modules: ['fakturierung', 'einkauf', 'aufgaben', 'schaeden', 'subunternehmer'], edit: ['fakturierung', 'einkauf', 'aufgaben', 'subunternehmer'] },
   lesen: { label: 'Nur lesen', modules: ['planung'], edit: [] },
 }
 

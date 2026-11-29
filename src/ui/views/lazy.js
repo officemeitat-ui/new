@@ -251,6 +251,27 @@ lazy(BUERO, {
   todo: ['automationen'],
 })
 
+// formulare.js: Formulare & Protokolle (Vorlagen mit Feldern, ausfüllen mit Fotos und Unterschrift, PDF). Kürzel frm-
+lazy(BUERO, {
+  module: 'formulare',
+  views: [
+    {
+      id: 'formulare',
+      order: 92,
+      label: 'Formulare',
+      group: 'service',
+      section: 'objekte',
+      module: 'formulare',
+      noWeek: true,
+      icon: '<path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h6"/><path d="m9 15.5 1.5 1.5 3-3"/>',
+      text: 'Checklisten, Abnahme- und Kontrollprotokolle selbst gestalten',
+    },
+  ],
+  modals: 'frm-new frm-fill frm-tpl',
+  actions: `frm-tab frm-filter frm-new frm-n-redraw frm-n-start frm-fill frm-resign frm-photo frm-photo-del frm-photo-open frm-save frm-close frm-del
+    frm-pdf frm-task frm-tpl-edit frm-tpl-preset frm-tpl-redraw frm-tpl-field-add frm-tpl-field-del frm-tpl-move frm-tpl-save frm-tpl-del`,
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

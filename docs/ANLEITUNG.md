@@ -2,14 +2,14 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 454 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 455 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (21)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
-- [Objekte & Kunden](#objekte-kunden) (117)
+- [Objekte & Kunden](#objekte-kunden) (118)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (77)
@@ -3020,6 +3020,22 @@ Je Link einschaltbar: Der Kunde sieht je Objekt, wann zuletzt gereinigt wurde (m
 > Tipp: „Erledigt“ erscheint nur mit Zeiterfassung oder Checkliste; sonst steht der Plan.
 
 *Vollzugriff und alle, die Reklamationen oder die Einsatzplanung bearbeiten*
+
+### Formulare & Protokolle selbst gestalten
+
+*In der App: Formulare*
+
+Unter Objektservice → „Formulare“ gestaltest du eigene Checklisten, Abnahme- und Kontrollprotokolle: Felder wie Ja/Nein, Bewertung 1–5, Text, Zahl, Auswahl, Datum, Foto und Unterschrift. Ausgefüllt wird je Objekt am Handy oder im Büro; abgeschlossen mit Ergebnis, Mängeln und PDF.
+
+1. Reiter „Vorlagen“: eine Vorgabe übernehmen oder „Neue Vorlage“ mit Feldern anlegen.
+2. „Formular ausfüllen“: Objekt und Vorlage wählen, Felder ausfüllen, Fotos und Unterschrift dazu.
+3. „Abschließen“ prüft die Pflichtfelder; „PDF“ erstellt das Protokoll.
+4. Mängel lassen sich als Aufgabe weitergeben.
+
+> Tipp: Ändert sich eine Vorlage, behalten ausgefüllte Formulare ihre Fassung.
+> Tipp: Eine Vorlage kann nur für bestimmte Objekte gelten.
+
+*Vollzugriff, Objektmanagement, Objektleitung, Objektservice*
 
 ## Material & Fuhrpark
 

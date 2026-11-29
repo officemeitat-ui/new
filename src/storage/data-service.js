@@ -156,6 +156,16 @@ export const MODULE_DOCS = {
   mitBestaetigt: { path: 'mitteilungen/bestaetigungen/bestaetigungen.json', empty: () => ({ receipts: {} }) },
   // Posteingang: leerer Inhalt wie emptyPosteingang (core/posteingang.js; test/posteingang.test.js vergleicht)
   posteingang: { path: 'posteingang/posteingang.json', empty: () => ({ items: [], settings: {} }) },
+  // Formulare & Protokolle (core/formulare.js): Vorlagen mit Feldern und ausgefüllte Formulare (Fotos unter formulare/fotos/)
+  formulare: { path: 'formulare/formulare.json', empty: () => ({ schema: 1, templates: [], entries: [] }) },
+  // Objektordner (core/objektordner.js): Dokumente je Objekt (Dateien unter objektordner/<Objekt>/) und Angaben (Notfall, Zugang)
+  objektordner: { path: 'objektordner/objektordner.json', empty: () => ({ schema: 1, files: [], notes: {} }) },
+  // Schadensfälle (core/schaeden.js): Schaden beim Kunden, Versicherungsfall, Kosten (Fotos und Belege unter schaeden/dateien/)
+  schaeden: { path: 'schaeden/schaeden.json', empty: () => ({ schema: 1, cases: [], settings: {} }) },
+  // Subunternehmer (core/subunternehmer.js): Firmen, Nachweise mit Ablauf, Einsätze (Nachweise unter subunternehmer/nachweise/)
+  subunternehmer: { path: 'subunternehmer/subunternehmer.json', empty: () => ({ schema: 1, companies: [], settings: {} }) },
+  // Interner Chat je Objekt bzw. Thema (core/chat.js): alle Rollen mit App-Ordner lesen und schreiben
+  chat: { path: 'chat/chat.json', empty: () => ({ schema: 1, threads: [], messages: [] }) },
 }
 const MODULE_BY_PATH = Object.fromEntries(Object.entries(MODULE_DOCS).map(([key, m]) => [m.path, { key, ...m }]))
 
@@ -311,6 +321,13 @@ export function dataRights(access) {
     // Posteingang: nur Kennung, Absender, Betreff, Datum, Art, Status und Verweis (kein Mailtext); nur wer den
     // Posteingang hat (Vollzugriff, eigene Rollen)
     ['posteingang/', () => sees('posteingang'), () => edits('posteingang')],
+    // Formulare, Objektordner, Schadensfälle, Subunternehmer: je eigener Ordner mit den Rechten des Bereichs
+    ['formulare/', () => sees('formulare'), () => edits('formulare')],
+    ['objektordner/', () => sees('objektordner'), () => edits('objektordner')],
+    ['schaeden/', () => sees('schaeden'), () => edits('schaeden')],
+    ['subunternehmer/', () => sees('subunternehmer'), () => edits('subunternehmer')],
+    // Interner Chat: wie das Postfach der Konten jede Rolle mit App-Ordner (lesen und schreiben); nichts Vertrauliches
+    ['chat/', () => appRole(), () => appRole()],
   ]
   const rule = (path) => rules.find(([p]) => (p.endsWith('/') ? path.startsWith(p) : path === p))
   return { read: (path) => !!rule(path)?.[1](), write: (path) => !!rule(path)?.[2]() }
@@ -356,6 +373,11 @@ export const FOLDERS = [
   ['mitteilungen/konten', 'Mitteilungen an Personen mit Konto und Anhänge (alle Rollen mit App-Ordner lesen)', MODULE_DOCS.mitPostfach.path],
   ['mitteilungen/bestaetigungen', '„Gelesen“ und „Verstanden“ aus der App (jede Person schreibt die eigene)', MODULE_DOCS.mitBestaetigt.path],
   ['posteingang', 'Posteingang: erkannte E-Mails und Belege (Kennung, Absender, Betreff, Datum, Art, Status, Verweis; kein Mailtext, keine Anhänge)', MODULE_DOCS.posteingang.path],
+  ['formulare', 'Formulare & Protokolle: Vorlagen, ausgefüllte Formulare, Fotos', MODULE_DOCS.formulare.path],
+  ['objektordner', 'Objektordner: Dokumente und Angaben je Objekt', MODULE_DOCS.objektordner.path],
+  ['schaeden', 'Schadensfälle: Schäden beim Kunden, Versicherungsfall, Fotos und Belege', MODULE_DOCS.schaeden.path],
+  ['subunternehmer', 'Subunternehmer: Firmen, Nachweise, Einsätze', MODULE_DOCS.subunternehmer.path],
+  ['chat', 'Interner Chat je Objekt bzw. Thema (alle Rollen mit App-Ordner)', MODULE_DOCS.chat.path],
 ]
 
 /**

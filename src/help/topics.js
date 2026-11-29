@@ -3719,6 +3719,18 @@ export const TOPICS = [
     roles: 'alle Büro-Rollen; Regeln nur zu eigenen Bereichen',
   },
   {
+    id: 'formulare',
+    section: 'objekte',
+    view: 'formulare',
+    title: 'Formulare & Protokolle selbst gestalten',
+    q: ['formular', 'protokoll', 'abnahmeprotokoll', 'checkliste gestalten', 'kontrollformular', 'eigene felder', 'übergabeprotokoll', 'formular ausfüllen'],
+    answer: 'Unter Objektservice → „Formulare“ gestaltest du eigene Checklisten, Abnahme- und Kontrollprotokolle: Felder wie Ja/Nein, Bewertung 1–5, Text, Zahl, Auswahl, Datum, Foto und Unterschrift. Ausgefüllt wird je Objekt am Handy oder im Büro; abgeschlossen mit Ergebnis, Mängeln und PDF.',
+    steps: ['Reiter „Vorlagen“: eine Vorgabe übernehmen oder „Neue Vorlage“ mit Feldern anlegen.', '„Formular ausfüllen“: Objekt und Vorlage wählen, Felder ausfüllen, Fotos und Unterschrift dazu.', '„Abschließen“ prüft die Pflichtfelder; „PDF“ erstellt das Protokoll.', 'Mängel lassen sich als Aufgabe weitergeben.'],
+    tips: ['Ändert sich eine Vorlage, behalten ausgefüllte Formulare ihre Fassung.', 'Eine Vorlage kann nur für bestimmte Objekte gelten.'],
+    related: ['aufgaben', 'qualitaet'],
+    roles: 'Vollzugriff, Objektmanagement, Objektleitung, Objektservice',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',
