@@ -428,6 +428,13 @@ lazy(BUERO, {
   actions: 'aud-filter aud-more aud-csv',
 })
 
+// datenschutz.js: Löschfristen, Auskunft je Person (Art. 15), Verarbeitungsverzeichnis (Art. 30). Kürzel dsg-
+lazy(BUERO, {
+  views: [{ id: 'datenschutz', order: 133, label: 'Datenschutz', group: 'stamm', section: 'verwaltung', module: 'verwaltung', noWeek: true, available: () => !app.access || !!app.access.all, icon: '<path d="M12 3.5 5 6.5v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9v-5z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>', text: 'Löschfristen, Auskunft je Person, Verarbeitungsverzeichnis' }],
+  actions: 'dsg-tab dsg-person dsg-reduce dsg-zip dsg-vz',
+  todo: ['datenschutz'],
+})
+
 // wuensche.js: Dialog „Wünsche der Mitarbeitenden“ (Menü „⋯“ → Diese Woche)
 lazy(BUERO, { module: 'planung', modals: 'wishes', actions: 'wish-open wish-week wish-add wish-del' })
 // engpass.js: Dialog „Engpass-Vorschau“ (Menü „⋯“ → Diese Woche) und Hinweis in „Zu erledigen“

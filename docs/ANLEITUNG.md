@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 464 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 469 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,8 +12,8 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (123)
 - [Material & Fuhrpark](#material-fuhrpark) (29)
 - [Finanzen](#finanzen) (87)
-- [Verwaltung](#verwaltung) (79)
-- [Bedienung & Allgemeines](#bedienung-allgemeines) (44)
+- [Verwaltung](#verwaltung) (83)
+- [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
 - [Begriffe](#begriffe)
 
 ## Start & Übersicht
@@ -4794,6 +4794,67 @@ Unter Personal → „Akademie“ legst du Kurse an (Inhalt, Video und Verständ
 
 *Vollzugriff, Personalverwaltung, Objektleitung*
 
+### Datenschutz: Löschfristen, Auskunft, Verzeichnis
+
+*In der App: Datenschutz*
+
+Unter System → Datenschutz (nur Vollzugriff) stehen die Löschfristen je Bereich, fällige Ausgeschiedene (7 Jahre nach dem Austrittsjahr) mit „Daten kürzen“, die Auskunft je Person als ZIP-Datei und das Verzeichnis der Verarbeitungstätigkeiten zum Herunterladen. Gelöscht wird nie von selbst.
+
+1. „Datenschutz“ unter System öffnen.
+2. Reiter „Auskunft“: Person wählen, „Auskunft als ZIP“ – Übersicht und alle Einträge.
+3. Reiter „Löschfristen“: fällige Personen ansehen und nach Bestätigung kürzen.
+
+> Tipp: Beim Kürzen bleiben Name, Personalnummer und Dienstzeit (Dienstzeugnis).
+> Tipp: Die Auskunft innerhalb eines Monats und sicher übergeben, nicht unverschlüsselt per E-Mail.
+> Tipp: Das Verzeichnis um Verarbeitungen außerhalb der App ergänzen.
+
+*Vollzugriff*
+
+### Fehlerprotokoll: Programmfehler aller Geräte
+
+*In der App: Systemcheck*
+
+Programmfehler der App merkt sich jedes Gerät und meldet sie jede Minute an den Webspace (dienste.php). Im Systemcheck, Reiter „Fehler“, stehen die Fehler dieses Geräts und aller Geräte der letzten zwei Monate mit Ansicht, Gerät und Person. Netzprobleme zählen nicht.
+
+1. „Systemcheck“ unter System öffnen.
+2. Reiter „Fehler“ wählen.
+3. „Bericht kopieren“ und an die IT schicken.
+
+> Tipp: E-Mail-Adressen und lange Ziffern (IBAN, SV-Nummer) werden unkenntlich gemacht.
+> Tipp: Am Webspace nach 6 Monaten gelöscht.
+
+*Vollzugriff*
+
+### Kopie im Gerät verschlüsselt, Anmeldung mit MFA
+
+*In der App: Systemcheck*
+
+Was die App ohne Netz im Gerät hält (letzter Stand, Ungespeichertes, Fotos), liegt dort verschlüsselt (AES-256), der Schlüssel ist nicht auslesbar. Der Systemcheck zeigt das unter Sicherheit, dazu ob die Anmeldung mit zweitem Faktor (MFA) war.
+
+1. „Systemcheck“ unter System öffnen.
+2. Unter „Sicherheit“ Verschlüsselung und MFA ansehen.
+3. Ohne MFA: in Microsoft Entra ID die Sicherheitsstandards oder bedingten Zugriff einschalten.
+
+> Tipp: Geräteverschlüsselung und Bildschirmsperre bleiben trotzdem nötig.
+> Tipp: Abmelden löscht die Kopie; Ungespeichertes bleibt bis zur nächsten Anmeldung.
+
+*Vollzugriff*
+
+### Wiederherstellungstest der Datensicherung
+
+*In der App: Datensicherung*
+
+Eine Sicherung zählt erst, wenn sie sich zurückholen lässt. In Datensicherung → „Sicherung prüfen“ eine ZIP-Datei wählen: Die App prüft die Prüfsummen und öffnet jede Datei. Das Ergebnis steht in der Kachel „Wiederherstellungstest“; vierteljährlich erinnert „Zu erledigen“.
+
+1. „Datensicherung“ unter System öffnen.
+2. Unter „Sicherung prüfen“ die ZIP-Datei wählen.
+3. Ergebnis ansehen; bei Fehlern eine neue Sicherung erstellen.
+
+> Tipp: Beim Prüfen wird nichts verändert.
+> Tipp: Ohne Stammdaten in der Sicherung gilt der Test als nicht bestanden.
+
+*Vollzugriff*
+
 ### Mitarbeitende anlegen und bearbeiten
 
 *In der App: Mitarbeitende*
@@ -5876,6 +5937,21 @@ Unter Cleo KI → „Chat“ gibt es Gespräche je Objekt oder Thema, statt priv
 > Tipp: Nachrichten werden nach 12 Monaten gelöscht.
 
 *alle Büro-Rollen*
+
+### Webhooks: Fälle an Power Automate, Make oder Zapier
+
+*In der App: Automatisierungen*
+
+In einer Automatisierung „Dann: Webhook senden“ wählen. Jeder Fall geht einmal über den Webspace an die eingerichteten Ziele, signiert mit einem Geheimnis (Kopf X-Cleanos-Signatur, HMAC-SHA256). Ziele legt der Vollzugriff unter Automatisierungen → Webhooks an; die Adressen liegen nur am Webspace.
+
+1. In Power Automate einen Ablauf „Beim Empfang einer HTTP-Anforderung“ anlegen und die Adresse kopieren.
+2. Automatisierungen → Webhooks → „Ziel hinzufügen“, Adresse einfügen, Ereignisse wählen.
+3. Das Geheimnis beim Empfänger hinterlegen, „Test senden“.
+
+> Tipp: Gesendet werden nur Regel, Auslöser und der Fall (Titel, Text, Bereich).
+> Tipp: Nur https, keine internen Adressen; höchstens 300 Sendungen am Tag.
+
+*Vollzugriff*
 
 ### E-Mail direkt aus der App
 
