@@ -3517,3 +3517,9 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .chip.extern { background: var(--surface); border: 1px dashed var(--line-strong); border-left: 3px solid var(--line-strong); }
 .chip.extern .chip-ext { display: block; font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .extern-row th { font-weight: 600; }
+
+/* Nachhaltigkeit: Tabellen in schmalen Karten ohne Mindestbreite (sonst lagen die Zahlen außerhalb des sichtbaren Bereichs) */
+.nh-grid table.data { min-width: 0; }
+/* Datenschutz: fällige Ausgeschiedene */
+.dsg-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.dsg-list li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
