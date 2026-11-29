@@ -314,6 +314,27 @@ lazy(BUERO, {
   todo: ['schaeden'],
 })
 
+// subunternehmer.js: Subunternehmer (Nachweise mit Ablauf, Einsätze je Objekt, Kosten). Kürzel sub-
+lazy(BUERO, {
+  module: 'subunternehmer',
+  views: [
+    {
+      id: 'subunternehmer',
+      order: 46,
+      label: 'Subunternehmer',
+      group: 'stamm',
+      section: 'personal',
+      module: 'subunternehmer',
+      noWeek: true,
+      icon: '<path d="M3.5 20.5V9l6-4 6 4v11.5"/><path d="M15.5 20.5V12h5v8.5"/><path d="M7.5 13h4M7.5 16.5h4"/>',
+      text: 'Firmen mit Nachweisen, Einsätzen und Kosten',
+    },
+  ],
+  modals: 'sub-edit',
+  actions: 'sub-open sub-doc-add sub-doc-open sub-doc-del sub-asg-add sub-asg-del sub-save sub-del',
+  todo: ['subunternehmer'],
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

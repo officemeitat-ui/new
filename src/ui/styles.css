@@ -3446,3 +3446,7 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 /* Schadensfälle (views/schaeden.js) */
 .sch-steps { margin: 0; padding-left: 1.1rem; }
 .sch-cost { align-items: end; }
+
+/* Subunternehmer (views/subunternehmer.js) */
+.sub-up { align-items: end; }
+.sub-docs td { vertical-align: top; }

@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 457 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 458 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (120)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
-- [Verwaltung](#verwaltung) (77)
+- [Verwaltung](#verwaltung) (78)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (43)
 - [Begriffe](#begriffe)
 
@@ -4700,6 +4700,22 @@ Das „Änderungsprotokoll“ unter System zeigt, wer wann Lohnwerte, Rechnungen
 > Tipp: Jeden gespeicherten Stand einer Datei zeigt zusätzlich die Versionsgeschichte in SharePoint.
 
 *Vollzugriff, Buchhaltung, Lohnverrechnung, Personalverwaltung*
+
+### Subunternehmer mit Nachweisen
+
+*In der App: Subunternehmer*
+
+Unter Personal → „Subunternehmer“ stehen die Firmen, die für euch reinigen: Nachweise mit Ablaufdatum (Gewerbeberechtigung, Haftpflicht, Unbedenklichkeit Finanzamt und Gesundheitskasse, HFU-Liste), Einsätze je Objekt mit Preis und die Kosten aus den Eingangsrechnungen. Eine Ampel zeigt, ob die Firma einsetzbar ist.
+
+1. „Firma anlegen“: Name, Leistungen, UID, Kontakt.
+2. Nachweise hochladen mit „gültig bis“ (HFU-Liste: Datum der Abfrage, gilt einen Monat).
+3. Einsätze je Objekt mit Preis eintragen.
+4. Lieferant im Einkauf wählen: dann stehen die Kosten je Jahr dabei.
+
+> Tipp: Fehlt ein Pflicht-Nachweis oder läuft er ab, während die Firma eingesetzt ist, meldet sich „Zu erledigen“.
+> Tipp: Ob die Auftraggeberhaftung gilt, mit der Lohnverrechnung klären.
+
+*Vollzugriff, Buchhaltung (bearbeiten), Objektleitung (lesen)*
 
 ### Mitarbeitende anlegen und bearbeiten
 
