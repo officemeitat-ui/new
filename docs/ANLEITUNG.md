@@ -2,14 +2,14 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 456 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 457 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (21)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
-- [Objekte & Kunden](#objekte-kunden) (119)
+- [Objekte & Kunden](#objekte-kunden) (120)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (77)
@@ -3051,6 +3051,22 @@ Der „Objektordner“ unter Objektservice zeigt alles zu einem Objekt: Angaben 
 > Tipp: Dokumente mit „gültig bis“ melden sich 30 Tage vorher in „Zu erledigen“.
 
 *Vollzugriff, Objektmanagement, Objektleitung (bearbeiten), Objektservice (lesen)*
+
+### Schadensfall und Versicherung
+
+*In der App: Schadensfälle*
+
+Unter Objektservice → „Schadensfälle“ erfasst du einen Schaden beim Kunden mit Tag, Objekt, Hergang, Ursache, Fotos und Belegen. Dazu die Versicherung (Polizze, Schadennummer, gemeldet am, Selbstbehalt, Zahlung), die Kosten und eine Maßnahme gegen Wiederholung. Die Schadensmeldung gibt es als PDF bzw. per E-Mail an die Versicherung.
+
+1. „Schaden erfassen“: Tag, Objekt, was beschädigt wurde, Ursache, Hergang.
+2. Fotos und Belege dazu, Kosten eintragen.
+3. „E-Mail an Versicherung“ schickt die Schadensmeldung mit PDF; danach „Gemeldet am“ eintragen.
+4. Zahlung der Versicherung eintragen; „abgeschlossen“, wenn alles erledigt ist.
+
+> Tipp: Schäden über dem Selbstbehalt melden sich nach 3 Tagen ohne Meldung in „Zu erledigen“.
+> Tipp: Die Auswertung oben zeigt Kosten und eigenen Anteil je Jahr und Ursache.
+
+*Vollzugriff, Objektmanagement, Objektleitung, Objektservice; Buchhaltung liest*
 
 ## Material & Fuhrpark
 

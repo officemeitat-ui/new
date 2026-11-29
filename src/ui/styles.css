@@ -3442,3 +3442,7 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .oo-sum h4 { margin: 0 0 4px; }
 .oo-sum ul { margin: 0 0 6px; padding-left: 1.1rem; overflow-wrap: anywhere; }
 @media (max-width: 600px) { .oo-dl { grid-template-columns: 1fr; } }
+
+/* Schadensfälle (views/schaeden.js) */
+.sch-steps { margin: 0; padding-left: 1.1rem; }
+.sch-cost { align-items: end; }

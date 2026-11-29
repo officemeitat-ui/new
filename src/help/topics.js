@@ -3743,6 +3743,18 @@ export const TOPICS = [
     roles: 'Vollzugriff, Objektmanagement, Objektleitung (bearbeiten), Objektservice (lesen)',
   },
   {
+    id: 'schadensfaelle',
+    section: 'objekte',
+    view: 'schaeden',
+    title: 'Schadensfall und Versicherung',
+    q: ['schaden', 'schadensfall', 'versicherung melden', 'haftpflicht', 'etwas kaputt', 'schadensmeldung', 'selbstbehalt'],
+    answer: 'Unter Objektservice → „Schadensfälle“ erfasst du einen Schaden beim Kunden mit Tag, Objekt, Hergang, Ursache, Fotos und Belegen. Dazu die Versicherung (Polizze, Schadennummer, gemeldet am, Selbstbehalt, Zahlung), die Kosten und eine Maßnahme gegen Wiederholung. Die Schadensmeldung gibt es als PDF bzw. per E-Mail an die Versicherung.',
+    steps: ['„Schaden erfassen“: Tag, Objekt, was beschädigt wurde, Ursache, Hergang.', 'Fotos und Belege dazu, Kosten eintragen.', '„E-Mail an Versicherung“ schickt die Schadensmeldung mit PDF; danach „Gemeldet am“ eintragen.', 'Zahlung der Versicherung eintragen; „abgeschlossen“, wenn alles erledigt ist.'],
+    tips: ['Schäden über dem Selbstbehalt melden sich nach 3 Tagen ohne Meldung in „Zu erledigen“.', 'Die Auswertung oben zeigt Kosten und eigenen Anteil je Jahr und Ursache.'],
+    related: ['reklamation-erfassen', 'objektordner'],
+    roles: 'Vollzugriff, Objektmanagement, Objektleitung, Objektservice; Buchhaltung liest',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

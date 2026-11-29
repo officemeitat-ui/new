@@ -293,6 +293,27 @@ lazy(BUERO, {
   todo: ['objektordner'],
 })
 
+// schaeden.js: Schadensfälle (Hergang, Fotos, Versicherungsfall, Kosten, Schadensmeldung). Kürzel sch-
+lazy(BUERO, {
+  module: 'schaeden',
+  views: [
+    {
+      id: 'schaeden',
+      order: 94,
+      label: 'Schadensfälle',
+      group: 'service',
+      section: 'objekte',
+      module: 'schaeden',
+      noWeek: true,
+      icon: '<path d="M12 3.5 3 20h18z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".7"/>',
+      text: 'Schäden beim Kunden mit Versicherungsfall und Kosten',
+    },
+  ],
+  modals: 'sch-edit',
+  actions: 'sch-status sch-year sch-open sch-file sch-file-open sch-file-del sch-cost-add sch-cost-del sch-save sch-del sch-pdf sch-mail',
+  todo: ['schaeden'],
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

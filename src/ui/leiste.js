@@ -150,6 +150,7 @@ export function storeChoice(store, key, list, defaults) {
  * nach dem Zeichnen), damit bei 390 px Breite mit fünf Knöpfen nichts umbricht oder abgeschnitten wird.
  */
 export const SHORT_LABELS = {
+  schaeden: 'Schäden',
   objektordner: 'Ordner',
   automationen: 'Regeln',
   aenderungen: 'Protokoll',

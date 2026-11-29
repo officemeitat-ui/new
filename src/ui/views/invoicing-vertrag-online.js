@@ -221,7 +221,7 @@ registerActions({
     if (!c || !link) return
     const to = c.contact?.email || custOf(c.customerId)?.email || ''
     const sender = S().sender?.name || ''
-    openCompose({ to, subject: `Vertrag ${c.no || c.title || ''} zur Unterschrift`.trim(), body: `Guten Tag${c.contact?.name ? ` ${c.contact.name}` : ''},\n\nanbei der Link zu unserem Vertrag „${c.title || 'Reinigungsvertrag'}“ (Fassung ${c.online.v}). Sie können ihn dort ansehen, als PDF speichern und online unterschreiben:\n\n${link}\n\nDer Link gilt bis ${c.online.validUntil.split('-').reverse().join('.')}.\n\nFreundliche Grüße\n${app.user?.name || ''}${sender ? `\n${sender}` : ''}` })
+    openCompose({ to, subject: `Vertrag ${c.no || c.title || ''} zur Unterschrift`.trim(), text: `Guten Tag${c.contact?.name ? ` ${c.contact.name}` : ''},\n\nanbei der Link zu unserem Vertrag „${c.title || 'Reinigungsvertrag'}“ (Fassung ${c.online.v}). Sie können ihn dort ansehen, als PDF speichern und online unterschreiben:\n\n${link}\n\nDer Link gilt bis ${c.online.validUntil.split('-').reverse().join('.')}.\n\nFreundliche Grüße\n${app.user?.name || ''}${sender ? `\n${sender}` : ''}` })
   },
   'fvo-check': async () => {
     const { syncAcceptances } = await import('./customer-portal.js')
