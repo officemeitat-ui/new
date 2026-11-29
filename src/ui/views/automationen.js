@@ -101,7 +101,7 @@ async function sendHooks(hooks) {
   let sent = 0
   for (const h of due) {
     try {
-      const r = await dienste('webhook-senden', { ereignis: h.rule.trigger, daten: webhookData(h) })
+      const r = await dienste('webhook-senden', { ereignis: h.rule.trigger, daten: { ...webhookData(h), ...(app.mandant ? { mandant: app.mandant.name } : {}) } })
       if (!r.ziele || r.gesendet > 0) {
         const a = store()
         a.log = logEntry(a.log, h, r.ziele ? 'gesendet' : 'kein-ziel', { by: by() })

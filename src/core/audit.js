@@ -78,7 +78,7 @@ const FIELD_LABELS = {
   email: 'E-Mail', phone: 'Telefon', address: 'Adresse', street: 'Straße', zip: 'PLZ', city: 'Ort', uid: 'UID', status: 'Status', number: 'Nummer', date: 'Datum', dueDate: 'Fällig',
   lines: 'Positionen', total: 'Summe', payments: 'Zahlungen', reminders: 'Mahnungen', cancelled: 'storniert', amount: 'Betrag', price: 'Preis', start: 'Beginn', end: 'Ende', clause: 'Wertsicherung',
   notice: 'Kündigungsfrist', cancel: 'Kündigung', steps: 'Preisstufen', index: 'Index', active: 'aktiv', interval: 'Intervall', entryDate: 'Eintritt', exitDate: 'Austritt', paymentDays: 'Zahlungsziel',
-  mandate: 'SEPA-Mandat', discount: 'Rabatt', rate: 'Betrag je Einheit', wageType: 'Lohnart', approval: 'Freigabe', groups: 'Beträge', category: 'Kategorie', text: 'Text', kind: 'Art',
+  reducedAt: 'Daten gekürzt (Datenschutz)', mandate: 'SEPA-Mandat', discount: 'Rabatt', rate: 'Betrag je Einheit', wageType: 'Lohnart', approval: 'Freigabe', groups: 'Beträge', category: 'Kategorie', text: 'Text', kind: 'Art',
 }
 export const fieldLabel = (f) => FIELD_LABELS[f] || f
 
@@ -99,13 +99,18 @@ export function auditValue(field, v) {
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 
-/** Geänderte Felder zweier Einträge (oberste Ebene, ohne Verlaufsfelder): [{ f, label, from, to }], höchstens 12. */
+/**
+ * Geänderte Felder zweier Einträge (oberste Ebene, ohne Verlaufsfelder): [{ f, label, from, to }], höchstens 12. Wurde der
+ * Eintrag aus Datenschutzgründen gekürzt (reducedAt neu, core/datenschutz.js), stehen die gelöschten Werte nicht im
+ * Protokoll – sonst blieben sie dort erhalten.
+ */
 export function changedFields(a = {}, b = {}) {
+  const reduced = !!b?.reducedAt && !a?.reducedAt
   const keys = [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])].filter((k) => !IGNORE.has(k))
   return keys
     .filter((k) => !same(a?.[k], b?.[k]))
     .slice(0, 12)
-    .map((k) => ({ f: k, label: fieldLabel(k), from: auditValue(k, a?.[k]), to: auditValue(k, b?.[k]) }))
+    .map((k) => ({ f: k, label: fieldLabel(k), from: reduced && k !== 'reducedAt' ? 'gelöscht (Datenschutz)' : auditValue(k, a?.[k]), to: auditValue(k, b?.[k]) }))
 }
 
 /** Kurzer, fester Hash (FNV-1a) für die Kennung eines Vermerks: dieselbe Änderung am selben Tag nur einmal. */

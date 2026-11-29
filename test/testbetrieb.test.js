@@ -42,3 +42,12 @@ test('Webspace: Portale gesperrt (außer Status), Webhooks nicht gesendet, KI un
   assert.equal(testRule('vpi.php', 'GET', O), null)
   assert.equal(testRule('https://andere.example/kunden.php', 'POST', O), null, 'fremde Seiten: nicht betroffen')
 })
+
+test('Portale für Mandanten in einem anderen Ordner: gesperrt mit eigener Meldung, Status frei', async () => {
+  const { portalBlock } = await import('../src/core/testbetrieb.js')
+  const r = portalBlock('mein-plan.php?aktion=plan', 'POST', O, 'Für Süd nicht eingerichtet')
+  assert.deepEqual([r.status, r.body.error.message], [503, 'Für Süd nicht eingerichtet'])
+  assert.equal(portalBlock('kunden.php?aktion=status', 'GET', O), null)
+  assert.equal(portalBlock('ki.php/v1/messages', 'POST', O), null)
+  assert.equal(portalBlock('https://graph.microsoft.com/v1.0/me/sendMail', 'POST', O), null)
+})

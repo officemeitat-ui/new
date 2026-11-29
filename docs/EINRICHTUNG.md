@@ -443,6 +443,10 @@ Eine Installation kann mehrere Firmen getrennt führen (z. B. Cleanos und eine T
   „Mandant wechseln“. Direkt-Link: `https://app.cleanos.at/?mandant=sued`.
 - Jeder Mandant hat eine eigene Kopie im Gerät; der Mandant im bisherigen Ordner behält den bisherigen Speicher.
 - Testbetrieb im Mandanten nutzt `<Ordner>-Test` (z. B. `Mandanten/Sued-Test`).
+- Kundenbereich, Plan am Handy, Fahrerseite und Schnee-Alarm am Webspace gibt es je Installation einmal; sie gehören
+  dem Mandanten im bisherigen Ordner. Für die anderen sind sie gesperrt (sonst überschriebe einer die Einrichtung des
+  anderen). KI-Assistent, Routing und Webhooks prüfen die Rollen aus `config.access`: Personen eines Mandanten mit
+  eigenem `access` dort zusätzlich eintragen. Webhooks tragen den Namen des Mandanten im Feld `mandant`.
 - Für den Verkauf an andere Firmen: je Firma eine eigene Installation (eigene App-Registrierung in deren Entra ID,
   eigene SharePoint-Website, eigener Webspace-Ordner mit eigenem `privat/`). So bleiben Anmeldung, Daten und Schlüssel
   vollständig getrennt; die Mandanten oben sind nur für Firmen im selben Microsoft-365-Tenant gedacht.

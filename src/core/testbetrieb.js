@@ -32,15 +32,30 @@ export function testRule(url, method = 'GET', origin = 'https://app.example') {
   }
   if (u.origin !== new URL(origin).origin) return null
   const aktion = u.searchParams.get('aktion') || ''
-  if (PORTALE.test(u.pathname)) {
-    if (aktion === 'status' && m === 'GET') return null
-    return { art: 'webspace', status: 503, body: { type: 'error', error: { type: 'testbetrieb', message: TEST_TEXT }, fehler: TEST_TEXT, message: TEST_TEXT }, text: TEST_TEXT }
-  }
+  const portal = portalBlock(url, m, origin, TEST_TEXT)
+  if (portal) return portal
   if (/(^|\/)dienste\.php$/.test(u.pathname)) {
     if (aktion === 'webhook-senden') return { art: 'webhook', status: 200, body: { gesendet: 0, ziele: 0, testbetrieb: true }, text: 'Webhook nicht gesendet (Testbetrieb).' }
     if (['webhooks-einrichten', 'webhook-test', 'fehler-leeren'].includes(aktion)) return { art: 'webspace', status: 503, body: { type: 'error', error: { type: 'testbetrieb', message: TEST_TEXT } }, text: TEST_TEXT }
   }
   return null
+}
+
+/**
+ * Seiten am Webspace für Kunden, Mitarbeitende, Fahrer und Schnee-Alarm (je Installation einmal eingerichtet): außer der
+ * Statusabfrage gesperrt, mit Meldung text. Für den Testbetrieb und für Mandanten in einem anderen Ordner (sonst
+ * überschriebe ein Mandant die Einrichtung des anderen). Liefert null oder die Antwort wie testRule.
+ */
+export function portalBlock(url, method = 'GET', origin = 'https://app.example', text = TEST_TEXT) {
+  let u
+  try {
+    u = new URL(url, origin)
+  } catch {
+    return null
+  }
+  if (u.origin !== new URL(origin).origin || !PORTALE.test(u.pathname)) return null
+  if ((u.searchParams.get('aktion') || '') === 'status' && String(method || 'GET').toUpperCase() === 'GET') return null
+  return { art: 'webspace', status: 503, body: { type: 'error', error: { type: 'gesperrt', message: text }, fehler: text, message: text }, text }
 }
 
 /** Testbetrieb laut Adresse (?testbetrieb=1/0) und gemerktem Wert: { on, merken } (merken: neuer Wert oder null). */

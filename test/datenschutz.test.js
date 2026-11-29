@@ -59,3 +59,15 @@ test('Auskunft: Kennung in Personenfeldern, E-Mail, Name, Ablage unter der Kennu
   assert.match(t, /Datenschutzbehörde/)
   assert.doesNotMatch(t, /\bid: e1\b/)
 })
+
+test('Kürzen: das Änderungsprotokoll hält die gelöschten Werte nicht fest', async () => {
+  const { changedFields } = await import('../src/core/audit.js')
+  const before = { id: 'e1', name: 'Erika Beispiel', email: 'erika@example.at', phone: '0664 1234567', exitDate: '2018-06-30' }
+  const after = reduceEmployee(before, '2026-11-29T10:00:00Z')
+  const f = changedFields(before, after)
+  assert.ok(f.some((x) => x.f === 'reducedAt'))
+  assert.ok(!JSON.stringify(f).includes('erika@example.at') && !JSON.stringify(f).includes('0664'), JSON.stringify(f))
+  assert.equal(f.find((x) => x.f === 'email').from, 'gelöscht (Datenschutz)')
+  // sonst wie bisher
+  assert.equal(changedFields({ phone: '1' }, { phone: '2' })[0].from, '1')
+})

@@ -13,7 +13,8 @@ import { DataService, dataRights, FOLDERS } from '../storage/data-service.js'
 import { adoptLegacyCache, CachedDocStore, createOfflineCache } from '../storage/offline.js'
 import { encryptedCache } from '../storage/geraet-verschluesselung.js'
 import { installErrorLog, recordError } from './fehlerprotokoll.js'
-import { enterTestMode, testModeOn } from './testbetrieb.js'
+import { enterTestMode, guardFetch, testModeOn } from './testbetrieb.js'
+import { portalBlock } from '../core/testbetrieb.js'
 import { applyMandantConfig, mandantPicker, pickMandant, selectMandant } from './mandanten.js'
 import { applyBrand, loadConfig } from './config.js'
 import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, sectionOf, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
@@ -498,12 +499,18 @@ async function boot() {
     Object.assign(config, applyMandantConfig(config, mandant))
     app.mandant = mandant
     applyBrand(config.brand)
+    // Kundenbereich, Plan am Handy, Fahrerseite und Schnee-Alarm am Webspace gibt es je Installation einmal (für den
+    // Mandanten im bisherigen Ordner); ein anderer Mandant würde dessen Einrichtung überschreiben
+    if (mandant.folder !== homeFolder) {
+      const text = `Für ${mandant.name} sind Kundenbereich, Plan am Handy, Fahrerseite und Schnee-Alarm am Webspace nicht eingerichtet (eigene Installation nötig).`
+      // nur bei Aktionen der Person melden (Lesen im Hintergrund bleibt still)
+      guardFetch((url, method, origin) => portalBlock(url, method, origin, text), (t, r, method) => method !== 'GET' && toast(t))
+    }
   }
   // Testbetrieb (?testbetrieb=1 bzw. Systemcheck): eigener Ordner <Ordner>-Test, nichts wird gesendet (ui/testbetrieb.js)
   if (config.storage === 'sharepoint' && testModeOn()) {
     app.testMode = true
-    let last = ''
-    enterTestMode(config, { onBlocked: (text) => (text !== last || !document.getElementById('toast')?.textContent) && toast((last = text)) })
+    enterTestMode(config, { onBlocked: (text, r, method) => method !== 'GET' && toast(text) })
   }
 
   let store
