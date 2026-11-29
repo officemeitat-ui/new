@@ -32,6 +32,7 @@ export const SHOW = {
   mattenwechsel: 'Nächsten Mattenwechsel je Liegeplatz zeigen',
   zusatz: 'Zusatzleistung anfragen (z. B. Grundreinigung, Glasreinigung) und den Stand sehen',
   status: 'Stand im Objekt: zuletzt und als Nächstes gereinigt, Winterdienst, offene Meldungen',
+  empfehlung: 'Weiterempfehlen: Kunden empfehlen uns weiter und sehen den Stand (Vertrieb → Empfehlungen)',
 }
 /**
  * Standardmäßig aus (eigene Abschnitte im Dialog, Belege nur der gewählten Kunden der Fakturierung): Rechnungen,
@@ -43,7 +44,7 @@ export const SHOW_OFF = ['rechnungen', 'lieferscheine', 'fotos', 'mattenwechsel'
  * der Stand im Objekt (objectStatus). Neu dazugekommen, darum bei bestehenden Links erst, wenn das Büro es je Link
  * einschaltet.
  */
-export const SHOW_DEFAULT_OFF = [...SHOW_OFF, 'zusatz', 'status']
+export const SHOW_DEFAULT_OFF = [...SHOW_OFF, 'zusatz', 'status', 'empfehlung']
 export const showDefaults = () => Object.fromEntries(Object.keys(SHOW).map((k) => [k, !SHOW_DEFAULT_OFF.includes(k)]))
 
 // ---------------------------------------------------------------- Mattenwechsel (Einstellung je Link)
@@ -303,7 +304,7 @@ export function newReports(reports = [], items = []) {
 /** E-Mail an den Kunden mit dem Link (Sie-Form). */
 export function linkMail({ link, url, company = '', sender = '', phone = '' }) {
   const show = { ...showDefaults(), ...(link.show || {}) }
-  const what = [show.nachweise && 'die monatlichen Leistungsnachweise als PDF', show.winter && 'den Winterdienst-Nachweis', (show.leistungen || show.termine) && 'die nächsten Termine in Ihrem Objekt', show.mattenwechsel && 'den nächsten Mattenwechsel', show.lieferscheine && 'die Lieferscheine zum Mattenwechsel als PDF', show.rechnungen && 'Ihre Rechnungen und offenen Posten als PDF', show.reklamation && 'die Möglichkeit, eine Reklamation direkt zu melden und den Stand zu verfolgen', show.zusatz && 'die Möglichkeit, Zusatzleistungen wie eine Grundreinigung oder Glasreinigung anzufragen'].filter(Boolean)
+  const what = [show.nachweise && 'die monatlichen Leistungsnachweise als PDF', show.winter && 'den Winterdienst-Nachweis', (show.leistungen || show.termine) && 'die nächsten Termine in Ihrem Objekt', show.mattenwechsel && 'den nächsten Mattenwechsel', show.lieferscheine && 'die Lieferscheine zum Mattenwechsel als PDF', show.rechnungen && 'Ihre Rechnungen und offenen Posten als PDF', show.reklamation && 'die Möglichkeit, eine Reklamation direkt zu melden und den Stand zu verfolgen', show.zusatz && 'die Möglichkeit, Zusatzleistungen wie eine Grundreinigung oder Glasreinigung anzufragen', show.empfehlung && 'die Möglichkeit, uns weiterzuempfehlen'].filter(Boolean)
   const list = what.length > 1 ? `${what.slice(0, -1).join(', ')} und ${what.at(-1)}` : what[0] || 'Informationen zu Ihrem Objekt'
   return {
     subject: `Ihr Kundenbereich${company ? ` bei ${company}` : ''}${link.title ? `: ${link.title}` : ''}`,

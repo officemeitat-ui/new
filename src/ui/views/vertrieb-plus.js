@@ -5,11 +5,13 @@
 
 import { checklistState, DEADLINES, newTender, nextDeadline, STATUS as TSTATUS, tenderAlerts, tenderProblem, tenderStats } from '../../core/ausschreibungen.js'
 import { todayISO } from '../../core/dates.js'
-import { referralProblem, referralSettings, referralStats, rewardLine, rewardState, REWARD_KINDS, STATUS as RSTATUS, statusOf } from '../../core/empfehlungen.js'
+import { newWebReferrals, referralFromWeb, referralProblem, referralSettings, referralStats, rewardLine, rewardState, REWARD_KINDS, STATUS as RSTATUS, statusOf, webReferralStatus } from '../../core/empfehlungen.js'
+import { suggestCustomers } from '../../core/customer-invoices.js'
 import { customerName } from '../../core/invoicing.js'
 import { createTask } from '../../core/aufgaben.js'
 import { app, canEdit, closeModal, confirmStep, openModal, persist, registerActions, registerModal, registerView, renderModal, renderNow, toast } from '../context.js'
-import { registerTodo } from '../modals/todo.js'
+import { invalidateTodo, refreshBell, registerTodo } from '../modals/todo.js'
+import { portalCall, portalHooks, portalLinks, portalReady } from './customer-portal.js'
 import { esc, euro, ICON, modalFrame, options, uid, val } from '../shared.js'
 
 const MODULE = 'vertrieb'
@@ -32,6 +34,52 @@ const refName = (r) => (r.referrerCustomerId ? custName(r.referrerCustomerId) ||
 const NO_EDIT = 'Ändern nur mit Recht auf den Vertrieb.'
 const num = (v) => Number(String(v ?? '').replace(/\s/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')) || 0
 
+// ---------------------------------------------------------------- Empfehlungen aus dem Kundenbereich (kunden.php)
+
+const webSync = { at: 0, running: false }
+/**
+ * Neue Empfehlungen vom Webspace übernehmen (mit den Meldungen des Kundenbereichs, alle 3 Minuten; force: sofort), erst
+ * speichern, dann am Webspace als übernommen melden (danach löscht er die Kontaktdaten), Stand jeder Empfehlung zurück.
+ * Nur wer den Vertrieb bearbeitet und der Kundenbereich eingerichtet ist. Liefert die Zahl der neuen.
+ */
+export async function syncReferrals({ force = false } = {}) {
+  if (!portalReady() || !editable() || !app.data.vertrieb || webSync.running || (!force && Date.now() - webSync.at < 180e3)) return 0
+  webSync.running = true
+  webSync.at = Date.now()
+  try {
+    const { empfehlungen = [] } = await portalCall('empfehlungen')
+    const links = new Map(portalLinks().map((l) => [l.id, l]))
+    const fresh = newWebReferrals(empfehlungen, D().referrals)
+    for (const w of fresh) {
+      const link = links.get(String(w.link))
+      const customerId = link?.invoices?.customerIds?.[0] || (sees('fakturierung') ? suggestCustomers(app.data.fakturierung?.customers || [], link?.objectIds || [])[0]?.id : '') || ''
+      D().referrals.push(referralFromWeb(w, { id: uid('emp'), customerId, today: todayISO(), by: 'Kundenbereich' }))
+    }
+    if (fresh.length) {
+      persist()
+      await app.service?.flush?.()
+    }
+    const mine = new Set(D().referrals.map((r) => r.webId).filter(Boolean))
+    const uebernommen = empfehlungen.filter((w) => mine.has(String(w.id)) && !w.uebernommen).map((w) => String(w.id))
+    const byId = new Map(empfehlungen.map((w) => [String(w.id), w]))
+    const updates = webReferralStatus(D().referrals, caseOf).filter((u) => byId.has(u.id) && byId.get(u.id).status !== u.status)
+    if (uebernommen.length || updates.length) await portalCall('empfehlung-status', { body: { uebernommen, updates } })
+    if (fresh.length) {
+      invalidateTodo()
+      refreshBell()
+      toast(fresh.length === 1 ? `Neue Empfehlung aus dem Kundenbereich: ${fresh[0].firma}.` : `${fresh.length} neue Empfehlungen aus dem Kundenbereich.`)
+      if (app.ui.view === 'empfehlungen') renderNow()
+    }
+    return fresh.length
+  } catch {
+    return 0
+  } finally {
+    webSync.running = false
+  }
+}
+portalHooks.empfehlungSync = syncReferrals
+portalHooks.empfehlungText = () => referralSettings(D().settings.referral).text
+
 // ---------------------------------------------------------------- Empfehlungen
 
 function empView() {
@@ -46,7 +94,7 @@ function empView() {
     .map((r) => {
       const status = statusOf(r, caseOf)
       const rw = rewardState(r, { today, settings: s, caseOf })
-      return `<tr><td><strong>${esc(refName(r))}</strong> <span class="muted">empfahl</span> <strong>${esc(r.leadName || caseName(caseOf(r.caseId)))}</strong><br><span class="muted">${esc(de(r.date))}${r.caseId ? ' · mit Vertriebsfall' : ''}</span></td>
+      return `<tr><td><strong>${esc(refName(r))}</strong> <span class="muted">empfahl</span> <strong>${esc(r.leadName || caseName(caseOf(r.caseId)))}</strong><br><span class="muted">${esc(de(r.date))}${r.caseId ? ' · mit Vertriebsfall' : ''}${r.source === 'kundenbereich' ? ` · aus dem Kundenbereich${r.referrerPerson ? ` (${esc(r.referrerPerson)})` : ''}` : ''}</span></td>
         <td><span class="pill ${PILL[status]}">${esc(RSTATUS[status])}</span></td>
         <td>${rw.state === 'faellig' ? '<span class="pill warning">Prämie fällig</span>' : rw.state === 'wartet' ? `<span class="muted">Prämie ab ${esc(de(rw.dueAt))}</span>` : rw.state === 'erledigt' ? '<span class="pill ok">Prämie erledigt</span>' : ''}</td>
         <td class="actions-cell">${ed ? `<button class="btn small" data-action="rfl-edit" data-id="${esc(r.id)}">Bearbeiten</button>${rw.state === 'faellig' ? ` <button class="btn small primary" data-action="rfl-reward" data-id="${esc(r.id)}">Prämie</button>` : ''}` : ''}</td></tr>`

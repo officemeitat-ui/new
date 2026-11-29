@@ -56,11 +56,19 @@
 // und den Code des Angebots verschlüsselt mit dem Code des Links (anfrage_code_oeffnen): Nur die Seite dieses Links zeigt
 // den Link zum Angebot (kunden.php?a=CODE), der Webspace allein kann den Code nicht lesen. Texte: zusatz-texte.php.
 //
+// Weiterempfehlen (je Link einschaltbar, zeige.empfehlung): Firma bzw. Name der empfohlenen Person, Ansprechperson,
+// Telefon oder E-Mail, Ort, Notiz, Name der empfehlenden Person und das Häkchen, dass die empfohlene Person mit der
+// Weitergabe einverstanden ist. Schutz wie bei der Anfrage (Grenzen je Link und Adresse, verstecktes Feld, Mindestzeit).
+// Gespeichert in privat/kundenbereich/empfehlungen.json; die App holt sie ab (aktion=empfehlungen) und meldet Übernahme und
+// Stand zurück (empfehlung-status). Nach der Übernahme bleiben am Webspace nur Firma, Datum und Stand (für die Liste des
+// Kunden), die Kontaktdaten werden gelöscht. Text über der Liste: Einstellungen der App (empfehlung.text).
+//
 // Aufrufe der App (Schlüssel im Kopf X-Schluessel):
 //   aktion=einrichten | speichern | datei | meldungen | meldung-status | foto | status | aushang
 //   aktion=angebot | angebot-datei | angebot-entfernen | annahmen | annahme-status
 //   aktion=umfrage | umfrage-antworten | umfrage-status
 //   aktion=anfragen | anfrage-status
+//   aktion=empfehlungen | empfehlung-status
 // Erste Einrichtung: privat/kundenbereich.json per FTP, oder „einrichten“ mit dem Schlüssel von
 // Plan am Handy bzw. Schnee-Alarm im Kopf X-Freigabe, solange es noch keine Einstellungen gibt.
 
@@ -76,7 +84,7 @@ require __DIR__ . '/webspace-lib.php';
 
 const ARTEN = ['Reinigung mangelhaft' => 'Reinigung nicht in Ordnung', 'Leistung nicht erbracht' => 'Leistung nicht erbracht', 'Schaden' => 'Schaden', 'Sonstiges' => 'Sonstiges'];
 const STATUS = ['eingegangen' => 'eingegangen', 'arbeit' => 'in Arbeit', 'erledigt' => 'erledigt'];
-const ZEIGE = ['nachweise', 'winter', 'leistungen', 'termine', 'reklamation', 'rechnungen', 'lieferscheine', 'fotos', 'mattenwechsel', 'zusatz', 'status'];
+const ZEIGE = ['nachweise', 'winter', 'leistungen', 'termine', 'reklamation', 'rechnungen', 'lieferscheine', 'fotos', 'mattenwechsel', 'zusatz', 'status', 'empfehlung'];
 const BILD_TYPEN = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
 const BILD_MAX = 8 * 1024 * 1024;
 const PDF_MAX = 8 * 1024 * 1024;
@@ -122,6 +130,11 @@ const ZUSATZ_FOTOS = 3;
 const GRENZE_ZUSATZ_LINK = [5, 86400]; // Anfragen je Link und Tag
 const GRENZE_ZUSATZ_ADRESSE = [5, 86400]; // Anfragen je Adresse und Tag
 const ZUSATZ_MINDESTZEIT = 3; // Sekunden vom Öffnen bis zum Senden
+// Weiterempfehlen: Stand wie in der App (core/empfehlungen.js), Grenzen
+const EMPFEHLUNG_STATUS = ['neu' => 'eingegangen', 'kontakt' => 'wir sind in Kontakt', 'angebot' => 'Angebot gesendet', 'gewonnen' => 'Auftrag erhalten – danke!', 'verloren' => 'kein Auftrag'];
+const GRENZE_EMPFEHLUNG_LINK = [3, 86400]; // Empfehlungen je Link und Tag
+const GRENZE_EMPFEHLUNG_ADRESSE = [5, 86400]; // Empfehlungen je Adresse und Tag
+const EMPFEHLUNG_TEXT = 'Sie sind mit uns zufrieden? Empfehlen Sie uns weiter – kommt ein Auftrag zustande, bedanken wir uns.';
 const UMFRAGE_VORGABE = ['gesamt' => 'Wie zufrieden sind Sie insgesamt mit unserer Arbeit?', 'nps' => 'Wie wahrscheinlich ist es, dass Sie uns weiterempfehlen?', 'freitext' => 'Was sollen wir besser machen, was gefällt Ihnen?'];
 
 function jetzt(): int
@@ -894,6 +907,33 @@ function anfragen(callable $fn)
 }
 
 /**
+ * Empfehlungen lesen und ändern (gesperrt). Aufräumen: übernommene ohne Kontaktdaten, Ende nach 2 Jahren (bzw. 400 Tagen,
+ * wenn die App sie nie abgeholt hat).
+ */
+function empfehlungen(callable $fn)
+{
+    return gesperrt(speicher() . '/empfehlungen.json', function (array &$liste) use ($fn) {
+        $ergebnis = $fn($liste);
+        $bleibt = [];
+        foreach ($liste as $r) {
+            if (!is_array($r)) {
+                continue;
+            }
+            $alt = (int) ($r['erstellt'] ?? 0);
+            if (empty($r['uebernommen']) ? $alt < jetzt() - 400 * 86400 : $alt < jetzt() - 730 * 86400) {
+                continue;
+            }
+            if (!empty($r['uebernommen'])) {
+                unset($r['ansprech'], $r['telefon'], $r['email'], $r['text'], $r['ort']);
+            }
+            $bleibt[] = $r;
+        }
+        $liste = $bleibt;
+        return $ergebnis;
+    });
+}
+
+/**
  * Code des Angebots aus der Anfrage: hex(Code XOR HMAC-SHA-256(Code des Links, „zl-angebot|nonce“)), wie sealCode in
  * core/zusatzleistungen.js. Ohne den Code des Links (nur mit dem Hashwert am Webspace) nicht lesbar. '' wenn ungültig.
  */
@@ -1087,7 +1127,7 @@ $aktion = (string) ($_GET['aktion'] ?? '');
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $e = einstellungen();
 
-if (in_array($aktion, ['einrichten', 'speichern', 'datei', 'meldungen', 'meldung-status', 'foto', 'status', 'aushang', 'angebot', 'angebot-datei', 'angebot-entfernen', 'annahmen', 'annahme-status', 'umfrage', 'umfrage-antworten', 'umfrage-status', 'anfragen', 'anfrage-status', 'objektstand'], true)) {
+if (in_array($aktion, ['einrichten', 'speichern', 'datei', 'meldungen', 'meldung-status', 'foto', 'status', 'aushang', 'angebot', 'angebot-datei', 'angebot-entfernen', 'annahmen', 'annahme-status', 'umfrage', 'umfrage-antworten', 'umfrage-status', 'anfragen', 'anfrage-status', 'objektstand', 'empfehlungen', 'empfehlung-status'], true)) {
     $gegeben = (string) ($_SERVER['HTTP_X_SCHLUESSEL'] ?? '');
     if (!$e) {
         // erste Einrichtung ohne FTP: mit dem Schlüssel von Plan am Handy oder Schnee-Alarm
@@ -1135,6 +1175,11 @@ if (in_array($aktion, ['einrichten', 'speichern', 'datei', 'meldungen', 'meldung
     if ($aktion === 'anfragen') {
         json_ausgabe(200, ['anfragen' => anfragen(fn (array &$l) => $l) ?? [], 'jetzt' => jetzt()]);
     }
+    // Empfehlungen aus dem Kundenbereich (die App übernimmt sie und meldet Übernahme und Stand zurück)
+    if ($aktion === 'empfehlungen') {
+        json_ausgabe(200, ['empfehlungen' => empfehlungen(fn (array &$l) => $l) ?? [], 'jetzt' => jetzt()]);
+    }
+
     if ($aktion === 'foto') {
         $datei = (string) ($_GET['datei'] ?? '');
         $pfad = speicher('fotos') . '/' . $datei;
@@ -1303,6 +1348,37 @@ if (in_array($aktion, ['einrichten', 'speichern', 'datei', 'meldungen', 'meldung
 
     // Stand der Anfragen: übernommen, Fotos nach SharePoint (am Webspace löschen), Stand mit Rückmeldung und Angebot. Auf
     // Wunsch bekommt der Kunde bei neuem Stand eine E-Mail (ohne Link: den Stand sieht er in seinem Kundenbereich).
+    // Übernahme und Stand der Empfehlungen (danach löscht empfehlungen() die Kontaktdaten)
+    if ($aktion === 'empfehlung-status') {
+        $ergebnis = empfehlungen(function (array &$l) use ($daten) {
+            $uebernommen = array_map('strval', (array) ($daten['uebernommen'] ?? []));
+            $stand = [];
+            foreach (array_slice((array) ($daten['updates'] ?? []), 0, 500) as $u) {
+                if (is_array($u) && isset(EMPFEHLUNG_STATUS[$u['status'] ?? ''])) {
+                    $stand[(string) ($u['id'] ?? '')] = (string) $u['status'];
+                }
+            }
+            $n = 0;
+            foreach ($l as &$r) {
+                $rid = (string) ($r['id'] ?? '');
+                if (in_array($rid, $uebernommen, true) && empty($r['uebernommen'])) {
+                    $r['uebernommen'] = jetzt();
+                    $n++;
+                }
+                if (isset($stand[$rid]) && ($r['status'] ?? '') !== $stand[$rid]) {
+                    $r['status'] = $stand[$rid];
+                    $r['geaendert'] = jetzt();
+                    $n++;
+                }
+            }
+            unset($r);
+            return ['aktualisiert' => $n];
+        });
+        if ($ergebnis === null) {
+            json_ausgabe(500, ['fehler' => 'Ordner privat/ ist am Webspace nicht beschreibbar']);
+        }
+        json_ausgabe(200, $ergebnis);
+    }
     if ($aktion === 'anfrage-status') {
         if (is_file(__DIR__ . '/zusatz-texte.php')) {
             texte(require __DIR__ . '/zusatz-texte.php');
@@ -2191,6 +2267,76 @@ if ($aktion === 'zusatz-anfragen' && $methode === 'POST') {
     }
 }
 
+// Weiterempfehlen: Firma bzw. Person, Kontakt, Einverständnis der empfohlenen Person
+$eFehler = '';
+$eStatus = 200;
+$eEingabe = [];
+if ($aktion === 'empfehlen' && $methode === 'POST') {
+    if (fremde_herkunft()) {
+        fehlerseite('Nicht erlaubt', 'Das Formular kam von einer anderen Seite.', 403, $firma);
+    }
+    if (empty($zeige['empfehlung'])) {
+        fehlerseite('Nicht möglich', 'Weiterempfehlen ist für diesen Link nicht eingeschaltet.', 403, $firma);
+    }
+    $eEingabe = [
+        'firma' => kurz($nurText($_POST['firma'] ?? ''), 120),
+        'ansprech' => kurz($nurText($_POST['ansprech'] ?? ''), 80),
+        'telefon' => kurz($nurText($_POST['telefon'] ?? ''), 40),
+        'email' => kurz($nurText($_POST['email'] ?? ''), 120),
+        'ort' => kurz($nurText($_POST['ort'] ?? ''), 80),
+        'text' => kurz($nurText($_POST['text'] ?? ''), 1000),
+        'von' => kurz($nurText($_POST['von'] ?? ''), 80),
+        'ok' => !empty($_POST['einverstanden']),
+    ];
+    $werHash = hash_hmac('sha256', $wer, $schluessel);
+    $alter = aushang_marke_alter($_POST['t'] ?? null, 'em|' . $id, $schluessel);
+    if ($nurText($_POST['webseite'] ?? '') !== '') {
+        grenze('fehlversuch', $wer, GRENZE_FEHLVERSUCHE, true);
+        [$eFehler, $eStatus, $eEingabe] = ['Die Empfehlung konnte nicht angenommen werden.', 400, []];
+    } elseif ($alter === null || $alter < ZUSATZ_MINDESTZEIT) {
+        [$eFehler, $eStatus] = ['Bitte das Formular noch einmal absenden.', 400];
+    } elseif (mb_strlen($eEingabe['firma']) < 2) {
+        [$eFehler, $eStatus] = ['Bitte die Firma bzw. den Namen angeben, die Sie empfehlen.', 400];
+    } elseif ($eEingabe['telefon'] === '' && $eEingabe['email'] === '') {
+        [$eFehler, $eStatus] = ['Bitte Telefon oder E-Mail der empfohlenen Person angeben.', 400];
+    } elseif ($eEingabe['telefon'] !== '' && !preg_match(TELEFON_MUSTER, $eEingabe['telefon'])) {
+        [$eFehler, $eStatus] = ['Die Telefonnummer sieht nicht richtig aus.', 400];
+    } elseif ($eEingabe['email'] !== '' && !filter_var($eEingabe['email'], FILTER_VALIDATE_EMAIL)) {
+        [$eFehler, $eStatus] = ['Die E-Mail-Adresse sieht nicht richtig aus.', 400];
+    } elseif ($eEingabe['von'] === '') {
+        [$eFehler, $eStatus] = ['Bitte Ihren Namen angeben, damit wir uns bedanken können.', 400];
+    } elseif (!$eEingabe['ok']) {
+        [$eFehler, $eStatus] = ['Bitte bestätigen, dass die empfohlene Person mit der Weitergabe ihrer Daten einverstanden ist.', 400];
+    } elseif (grenze('empfehlung-link', $id, GRENZE_EMPFEHLUNG_LINK, true) || grenze('empfehlung-adresse', $werHash, GRENZE_EMPFEHLUNG_ADRESSE, true)) {
+        [$eFehler, $eStatus] = ['Heute sind schon genug Empfehlungen eingegangen. Bitte morgen wieder.', 429];
+    }
+    if (!$eFehler) {
+        $neu = ['id' => bin2hex(random_bytes(6)), 'link' => $id, 'titel' => (string) ($link['titel'] ?? ''), 'firma' => $eEingabe['firma'], 'ansprech' => $eEingabe['ansprech'], 'telefon' => $eEingabe['telefon'], 'email' => $eEingabe['email'],
+            'ort' => $eEingabe['ort'], 'text' => $eEingabe['text'], 'von' => $eEingabe['von'], 'erstellt' => jetzt(), 'status' => 'neu', 'geaendert' => jetzt(), 'uebernommen' => null];
+        $ok = empfehlungen(function (array &$l) use ($neu) {
+            $l[] = $neu;
+            return true;
+        });
+        if (!$ok) {
+            [$eFehler, $eStatus] = ['Die Empfehlung konnte gerade nicht gespeichert werden. Bitte später noch einmal.', 500];
+        } else {
+            // Büro: Push nur mit dem Link (fremder Dienst, ohne Namen), E-Mail mit allem
+            $app = rtrim((string) ($e['adresse'] ?? ''), '/') . '/#empfehlungen';
+            $titel = 'Neue Empfehlung im Kundenbereich';
+            foreach ((array) ($e['buero'] ?? []) as $b) {
+                if (!empty($b['ntfy'])) {
+                    ntfy_senden((string) ($e['ntfy'] ?? ''), ['topic' => (string) $b['ntfy'], 'title' => $titel, 'message' => 'In der App unter „Vertrieb → Empfehlungen“.', 'priority' => 3, 'tags' => ['handshake'], 'click' => $app]);
+                }
+                if (!empty($b['email'])) {
+                    mail_senden((string) $b['email'], $titel . ': ' . $neu['firma'], 'Empfohlen von ' . $neu['von'] . ' (' . ($neu['titel'] ?: 'Kundenbereich') . ")\n" . 'Empfohlen: ' . implode(', ', array_filter([$neu['firma'], $neu['ansprech'], $neu['telefon'], $neu['email'], $neu['ort']])) . ($neu['text'] !== '' ? "\n„" . $neu['text'] . '“' : '') . "\n\nApp: $app\n", (string) ($e['absender'] ?? ''), 'Kundenbereich');
+                }
+            }
+            header('Location: kunden.php?k=' . rawurlencode($code) . '&empfohlen=1#empfehlung', true, 303);
+            exit;
+        }
+    }
+}
+
 // Kundenzufriedenheit: Umfrage der offenen Runde (eine Antwort je Runde und Link)
 $umfrage = offene_runde($id);
 $uFehler = '';
@@ -2581,6 +2727,39 @@ if (!empty($zeige['zusatz'])) {
     $teile['rechts'][] = '<section class="karte" id="zusatz"><h2>' . th('zl_titel') . '</h2><p class="unter">' . th('zl_unter') . '</p>' . $zForm . '</section>';
 }
 
+// Weiterempfehlen: eigene Empfehlungen mit Stand, darunter das Formular
+if (!empty($zeige['empfehlung'])) {
+    $meineEmpfehlungen = array_values(array_filter(empfehlungen(fn (array &$l) => $l) ?? [], fn ($r) => ($r['link'] ?? '') === $id));
+    usort($meineEmpfehlungen, fn ($a, $b) => (int) $b['erstellt'] <=> (int) $a['erstellt']);
+    $zeilen = '';
+    foreach ($meineEmpfehlungen as $r) {
+        $st = isset(EMPFEHLUNG_STATUS[$r['status'] ?? '']) ? (string) $r['status'] : 'neu';
+        $zeilen .= '<li class="meldung"><div class="zeile"><b>' . $h($r['firma'] ?? '') . '</b><span class="pill st-' . ($st === 'gewonnen' ? 'erledigt' : ($st === 'neu' ? 'eingegangen' : 'arbeit')) . '">' . $h(EMPFEHLUNG_STATUS[$st]) . '</span></div>'
+            . '<span class="leise">empfohlen am ' . $h(datum_text(tag_von((int) $r['erstellt']), false)) . (($r['von'] ?? '') !== '' ? ' von ' . $h($r['von']) : '') . '</span></li>';
+    }
+    $eWert = fn ($k) => $h($eEingabe[$k] ?? '');
+    $eText = is_string($e['empfehlung']['text'] ?? null) && trim($e['empfehlung']['text']) !== '' ? kurz($e['empfehlung']['text'], 400) : EMPFEHLUNG_TEXT;
+    $datenschutz = (string) ($e['firma']['datenschutz'] ?? '');
+    $eForm = ($eFehler ? '<p class="fehler" role="alert">' . $h($eFehler) . '</p>' : '')
+        . '<form method="post" action="kunden.php?aktion=empfehlen">'
+        . '<input type="hidden" name="k" value="' . $h($code) . '"><input type="hidden" name="t" value="' . $h(aushang_marke('em|' . $id, $schluessel)) . '">'
+        . '<label for="e-firma">Firma bzw. Name, die Sie empfehlen</label><input type="text" id="e-firma" name="firma" maxlength="120" required value="' . $eWert('firma') . '">'
+        . '<label for="e-ansprech">Ansprechperson (optional)</label><input type="text" id="e-ansprech" name="ansprech" maxlength="80" value="' . $eWert('ansprech') . '">'
+        . '<div class="zwei"><div><label for="e-tel">Telefon</label><input type="tel" id="e-tel" name="telefon" maxlength="40" value="' . $eWert('telefon') . '"></div>'
+        . '<div><label for="e-mail">E-Mail</label><input type="email" id="e-mail" name="email" maxlength="120" value="' . $eWert('email') . '"></div></div>'
+        . '<label for="e-ort">Ort (optional)</label><input type="text" id="e-ort" name="ort" maxlength="80" value="' . $eWert('ort') . '">'
+        . '<label for="e-text">Worum geht es? (optional)</label><textarea id="e-text" name="text" rows="3" maxlength="1000" placeholder="z. B. Büro mit 300 m², sucht eine neue Reinigungsfirma">' . $eWert('text') . '</textarea>'
+        . '<label for="e-von">Ihr Name</label><input type="text" id="e-von" name="von" maxlength="80" autocomplete="name" required value="' . $eWert('von') . '">'
+        . '<label class="haken"><input type="checkbox" name="einverstanden" value="1"' . (!empty($eEingabe['ok']) ? ' checked' : '') . ' required> <span>Die empfohlene Person ist einverstanden, dass wir ihre Kontaktdaten erhalten und sie einmal kontaktieren.</span></label>'
+        . '<div class="hp" aria-hidden="true"><label for="e-webseite">Webseite</label><input type="text" id="e-webseite" name="webseite" tabindex="-1" autocomplete="off" value=""></div>'
+        . '<button type="submit">Empfehlung senden</button>'
+        . '<p class="hinweis">Wir verwenden die Angaben nur, um die empfohlene Person einmal zu kontaktieren; nach der Übernahme stehen hier nur noch Name und Stand.' . ($datenschutz !== '' && preg_match('#^https://#', $datenschutz) ? ' <a href="' . $h($datenschutz) . '" target="_blank" rel="noopener">Datenschutzerklärung</a>' : '') . '</p></form>';
+    $sprung[] = '<a href="#empfehlung">Weiterempfehlen</a>';
+    $teile['rechts'][] = '<section class="karte" id="empfehlung"><h2>Weiterempfehlen</h2><p class="unter">' . $h($eText) . '</p>'
+        . (($_GET['empfohlen'] ?? '') === '1' ? '<p class="ok" role="status">Danke für Ihre Empfehlung! Wir melden uns bei der empfohlenen Person.</p>' : '')
+        . ($zeilen ? '<ul class="liste">' . $zeilen . '</ul>' : '') . $eForm . '</section>';
+}
+
 // Umfrage (oben, über den Spalten): Formular, solange die Runde offen ist und der Link nicht geantwortet hat
 $umfrageHtml = '';
 if ($umfrage || $uStatus === 410) {
@@ -2649,4 +2828,4 @@ seite('<main class="seite"><div class="hallo"><h1>' . $h($link['titel'] ?: 'Ihr 
     . (count($sprung) > 1 ? '<nav class="sprung" aria-label="Bereiche">' . implode('', $sprung) . '</nav>' : '')
     . $umfrageHtml . $spalten . '</main>'
     . '<footer class="fuss">' . ($kontakt ? '<p>Fragen? ' . implode(' · ', $kontakt) . '</p>' : '')
-    . '<p>Diese Seite ist persönlich für Sie: Bitte geben Sie den Link nur an Personen weiter, die ihn brauchen. Tipp: als Lesezeichen speichern.</p></footer>', $fehler ? 400 : ($zFehler ? $zStatus : $uStatus), 'Kundenbereich', $firma);
+    . '<p>Diese Seite ist persönlich für Sie: Bitte geben Sie den Link nur an Personen weiter, die ihn brauchen. Tipp: als Lesezeichen speichern.</p></footer>', $fehler ? 400 : ($zFehler ? $zStatus : ($eFehler ? $eStatus : $uStatus)), 'Kundenbereich', $firma);

@@ -4,7 +4,8 @@
 // settings.referral { kind, amount, minMonths, text }.
 //
 // referral: { id, date, referrerCustomerId | referrerName, leadName, leadContact, caseId?, status, reward { kind, amount },
-//             wonAt?, rewardStatus ('offen' | 'faellig' | 'erledigt'), rewardDoneAt?, rewardDocId?, note, at, by }
+//             wonAt?, rewardStatus ('offen' | 'faellig' | 'erledigt'), rewardDoneAt?, rewardDocId?, note, at, by,
+//             aus dem Kundenbereich (kunden.php, „Weiterempfehlen“): webId, linkId, referrerPerson, source 'kundenbereich' }
 
 export const STATUS = { neu: 'neu', kontakt: 'in Kontakt', angebot: 'Angebot', gewonnen: 'gewonnen', verloren: 'verloren' }
 export const REWARD_KINDS = { gutschrift: 'Gutschrift auf die nächste Rechnung', rabatt: 'Rabatt in %', geschenk: 'Geschenk bzw. Gutschein' }
@@ -80,3 +81,38 @@ export const rewardLine = (r, settings = {}, leadName = '') => {
   const s = referralSettings(settings)
   return { text: `Danke für Ihre Empfehlung${leadName ? ` (${leadName})` : ''}: Gutschrift`, qty: 1, unit: 'Pauschale', price: -Math.abs(Number(r.reward?.amount ?? s.amount) || 0) }
 }
+
+// ---------------------------------------------------------------- aus dem Kundenbereich (kunden.php → Weiterempfehlen)
+
+/** Empfehlungen vom Webspace, die noch nicht übernommen sind (weder hier vermerkt noch am Webspace als übernommen). */
+export function newWebReferrals(web = [], referrals = []) {
+  const known = new Set(referrals.map((r) => r.webId).filter(Boolean))
+  return web.filter((w) => w && /^[a-f0-9]{12}$/.test(String(w.id || '')) && !known.has(String(w.id)) && !w.uebernommen)
+}
+
+/** Empfehlung aus dem Kundenbereich: empfehlender Kunde (falls bekannt), empfohlene Firma mit Kontakt, Notiz. */
+export function referralFromWeb(w, { id, customerId = '', today, at = new Date().toISOString(), by = '' } = {}) {
+  const t = (v, n) => text(v).slice(0, n)
+  const created = Number(w.erstellt) > 0 ? new Date(Number(w.erstellt) * 1000).toISOString().slice(0, 10) : today
+  return {
+    id,
+    date: created,
+    referrerCustomerId: customerId,
+    referrerName: customerId ? '' : t(w.von, 80) || t(w.titel, 80),
+    referrerPerson: t(w.von, 80),
+    leadName: t(w.firma, 120),
+    leadContact: [t(w.ansprech, 80), t(w.telefon, 40), t(w.email, 120), t(w.ort, 80)].filter(Boolean).join(', '),
+    caseId: '',
+    status: 'neu',
+    rewardStatus: 'offen',
+    note: t(w.text, 1000),
+    webId: String(w.id),
+    linkId: t(w.link, 20),
+    source: 'kundenbereich',
+    at,
+    by,
+  }
+}
+
+/** Stand je Empfehlung aus dem Kundenbereich für den Webspace: [{ id: webId, status }]. */
+export const webReferralStatus = (referrals = [], caseOf = () => null) => referrals.filter((r) => r.webId).map((r) => ({ id: r.webId, status: statusOf(r, caseOf) }))

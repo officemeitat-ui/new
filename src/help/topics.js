@@ -3798,7 +3798,7 @@ export const TOPICS = [
     q: ['empfehlung', 'weiterempfehlung', 'empfehlungsprogramm', 'kunde wirbt kunde', 'prämie empfehlung', 'referenz'],
     answer: 'Unter Vertrieb → „Empfehlungen“ hältst du fest, welcher Kunde wen empfohlen hat. Mit einem Vertriebsfall verknüpft, kommt der Stand von dort; wird daraus ein Auftrag, ist nach der Mindestlaufzeit die Prämie fällig (Gutschrift, Rabatt oder Geschenk).',
     steps: ['„Prämie einstellen“: Art, Betrag, nach wie vielen Monaten.', '„Empfehlung“: wer empfohlen hat, wer empfohlen wurde, Vertriebsfall.', 'Ist die Prämie fällig, steht sie in „Zu erledigen“; „Prämie“ legt bei einer Gutschrift eine Aufgabe für die Buchhaltung an.'],
-    tips: ['Die Auswertung zeigt Quote und die besten Empfehlenden.'],
+    tips: ['Die Auswertung zeigt Quote und die besten Empfehlenden.', 'Kunden empfehlen auch selbst: am Link des Kundenbereichs „Weiterempfehlen“ einschalten; die Empfehlung kommt mit den Meldungen in diese Liste.'],
     related: ['ausschreibungen'],
     roles: 'Vollzugriff, Objektleitung',
   },

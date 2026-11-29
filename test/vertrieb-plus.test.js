@@ -46,3 +46,25 @@ test('Ausschreibungen: neu mit Prüfliste, Prüfung, Fristen, Hinweise, Quote', 
   const stats = tenderStats([{ status: 'zuschlag', volume: 48000, submitUntil: '2026-03-01' }, { status: 'absage', submitUntil: '2026-05-01' }, { status: 'absage', submitUntil: '2026-06-01' }, { status: 'teilnahme', submitUntil: '2026-12-04' }], '2026')
   assert.deepEqual([stats.count, stats.open, stats.submitted, stats.won, stats.rate, stats.volume], [4, 1, 3, 1, 33, 48000])
 })
+
+test('Empfehlungen aus dem Kundenbereich: neue übernehmen, Kontakt bündeln, Stand zurück', async () => {
+  const { newWebReferrals, referralFromWeb, webReferralStatus } = await import('../src/core/empfehlungen.js')
+  const web = [
+    { id: 'aaaaaaaaaaaa', link: 'kb0123456789', titel: 'Büro Muster', firma: 'Kanzlei Beispiel', ansprech: 'Frau Test', telefon: '0662 000', email: 'office@example.at', ort: 'Salzburg', text: 'Büro 300 m²', von: 'Max Kunde', erstellt: 1796000000, status: 'neu', uebernommen: null },
+    { id: 'bbbbbbbbbbbb', firma: 'Schon da', uebernommen: null },
+    { id: 'cccccccccccc', firma: 'Am Webspace übernommen', uebernommen: 1796000100 },
+    { id: 'kaputt', firma: 'x' },
+  ]
+  const fresh = newWebReferrals(web, [{ webId: 'bbbbbbbbbbbb' }])
+  assert.deepEqual(fresh.map((w) => w.id), ['aaaaaaaaaaaa'])
+  const r = referralFromWeb(web[0], { id: 'emp1', customerId: 'c1', today: '2026-12-01', at: 't', by: 'Kundenbereich' })
+  assert.equal(r.leadName, 'Kanzlei Beispiel')
+  assert.equal(r.leadContact, 'Frau Test, 0662 000, office@example.at, Salzburg')
+  assert.equal(r.referrerCustomerId, 'c1')
+  assert.equal(r.referrerName, '', 'mit Kunde: kein freier Name')
+  assert.equal(r.referrerPerson, 'Max Kunde')
+  assert.equal(r.date, new Date(1796000000 * 1000).toISOString().slice(0, 10))
+  assert.equal(referralFromWeb(web[0], { id: 'x', today: '2026-12-01' }).referrerName, 'Max Kunde', 'ohne Kunde: Name der Person')
+  const cases = { f1: { stage: 'angebot' } }
+  assert.deepEqual(webReferralStatus([{ ...r, caseId: 'f1' }, { id: 'y', status: 'kontakt' }], (id) => cases[id]), [{ id: 'aaaaaaaaaaaa', status: 'angebot' }])
+})

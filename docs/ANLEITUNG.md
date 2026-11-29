@@ -3079,6 +3079,7 @@ Unter Vertrieb → „Empfehlungen“ hältst du fest, welcher Kunde wen empfohl
 3. Ist die Prämie fällig, steht sie in „Zu erledigen“; „Prämie“ legt bei einer Gutschrift eine Aufgabe für die Buchhaltung an.
 
 > Tipp: Die Auswertung zeigt Quote und die besten Empfehlenden.
+> Tipp: Kunden empfehlen auch selbst: am Link des Kundenbereichs „Weiterempfehlen“ einschalten; die Empfehlung kommt mit den Meldungen in diese Liste.
 
 *Vollzugriff, Objektleitung*
 

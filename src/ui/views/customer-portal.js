@@ -107,7 +107,7 @@ const invoicingOnline = async () => {
  * (views/customer-portal-aushang.js, ebenso): aushangSection() → Abschnitt der Ansicht, aushangPublish() → noch nicht
  * übertragene Aushänge an den Webspace.
  */
-export const portalHooks = { mattenNotes: null, mattenNext: null, aushangSection: null, aushangPublish: null, zusatzSection: null, zusatzSync: null, zusatzSettings: null }
+export const portalHooks = { mattenNotes: null, mattenNext: null, aushangSection: null, aushangPublish: null, zusatzSection: null, zusatzSync: null, zusatzSettings: null, empfehlungSync: null, empfehlungText: null }
 /** Abschnitt „Aushang (QR)“: kommt mit dem Paket des Büros, bis dahin ein Platzhalter (lädt es und zeichnet neu). */
 function aushangSection() {
   if (portalHooks.aushangSection) return portalHooks.aushangSection()
@@ -179,7 +179,7 @@ export function settingsFile(s = settings()) {
   const buero = []
   if (s.officeTopic) buero.push({ name: 'Büro-Handy', ntfy: s.officeTopic })
   for (const email of String(s.officeEmails || '').split(/[,;\s]+/).filter(emailOk)) buero.push({ name: 'Büro', email })
-  return { version: 1, schluessel: s.key, adresse: address(), ntfy: ntfyServer(), absender: s.sender || '', buero, ...(portalHooks.zusatzSettings ? { zusatz: portalHooks.zusatzSettings() } : {}), firma: { name: brand().name || brand().app || '', telefon: s.phone || '', email: s.email || '', datenschutz: /^https:\/\//.test(s.privacyUrl || '') ? s.privacyUrl : '', freigabeTag: Math.max(1, Math.min(28, Number(s.releaseDay) || 5)) } }
+  return { version: 1, schluessel: s.key, adresse: address(), ntfy: ntfyServer(), absender: s.sender || '', buero, ...(portalHooks.zusatzSettings ? { zusatz: portalHooks.zusatzSettings() } : {}), ...(portalHooks.empfehlungText ? { empfehlung: { text: portalHooks.empfehlungText() } } : {}), firma: { name: brand().name || brand().app || '', telefon: s.phone || '', email: s.email || '', datenschutz: /^https:\/\//.test(s.privacyUrl || '') ? s.privacyUrl : '', freigabeTag: Math.max(1, Math.min(28, Number(s.releaseDay) || 5)) } }
 }
 
 /** Einstellungen an den Webspace; beim ersten Mal (noch keine Datei dort) mit dem Schlüssel von Plan am Handy oder Schnee-Alarm. */
@@ -587,6 +587,7 @@ function startPolling() {
     syncReports()
     syncAcceptances()
     portalHooks.zusatzSync?.()
+    portalHooks.empfehlungSync?.()
     dailyPublish()
     statusPublish()
   }, 180e3)
@@ -595,6 +596,7 @@ function startPolling() {
     syncReports()
     syncAcceptances()
     portalHooks.zusatzSync?.()
+    portalHooks.empfehlungSync?.()
   })
   setTimeout(dailyPublish, 30e3) // nach dem Start, wenn die App geladen ist
 }
@@ -640,7 +642,7 @@ registerTodo({
 
 function showText(link) {
   const show = showOf(link)
-  return [show.nachweise && 'Nachweise', show.winter && 'Winterdienst', show.leistungen && 'Leistungen', show.termine && 'Termine', show.rechnungen && 'Rechnungen', show.lieferscheine && 'Lieferscheine', show.mattenwechsel && 'nächster Mattenwechsel', show.reklamation && 'Reklamation', show.zusatz && 'Zusatzleistungen'].filter(Boolean).join(', ') || 'nichts'
+  return [show.nachweise && 'Nachweise', show.winter && 'Winterdienst', show.leistungen && 'Leistungen', show.termine && 'Termine', show.rechnungen && 'Rechnungen', show.lieferscheine && 'Lieferscheine', show.mattenwechsel && 'nächster Mattenwechsel', show.reklamation && 'Reklamation', show.zusatz && 'Zusatzleistungen', show.empfehlung && 'Weiterempfehlen'].filter(Boolean).join(', ') || 'nichts'
 }
 
 function linkRow(link) {
@@ -963,8 +965,8 @@ registerActions(
     'kb-sync': async () => {
       if (editsInvoices()) syncAcceptances({ force: true })
       if (!portalHooks.zusatzSync) await ensureModal('zl-request').catch(() => {})
-      const [n, z] = await Promise.all([syncReports({ force: true }), portalHooks.zusatzSync ? portalHooks.zusatzSync({ force: true }) : 0])
-      const extra = z ? ` ${plural(z, 'neue Anfrage', 'neue Anfragen')} (Zusatzleistungen).` : ''
+      const [n, z, e] = await Promise.all([syncReports({ force: true }), portalHooks.zusatzSync ? portalHooks.zusatzSync({ force: true }) : 0, portalHooks.empfehlungSync ? portalHooks.empfehlungSync({ force: true }) : 0])
+      const extra = `${z ? ` ${plural(z, 'neue Anfrage', 'neue Anfragen')} (Zusatzleistungen).` : ''}${e ? ` ${plural(e, 'neue Empfehlung', 'neue Empfehlungen')} (Vertrieb → Empfehlungen).` : ''}`
       toast(sync.error ? `Nicht abgeholt: ${sync.error}` : n ? `${plural(n, 'neue Reklamation', 'neue Reklamationen')} übernommen.${extra}` : `Keine neuen Reklamationen aus dem Kundenbereich.${extra}`)
       renderNow()
     },
