@@ -84,7 +84,7 @@ function buildCockpit(today = todayISO()) {
     // Liquidität (views/liquiditaet.js): nur mit eingetragenem Kontostand, sonst wäre jede Woche „unter dem Mindestbestand“
     if (rentAvailable() && kpiHooks.liquiditaet) {
       const l = kpiHooks.liquiditaet({ today, delayExtra: 0 })
-      if (l.start.count) input.liquidity = { firstBelow: l.firstBelow, minBalance: l.settings.minBalance }
+      if (l.start.own) input.liquidity = { firstBelow: l.firstBelow, minBalance: l.settings.minBalance }
     }
     input.rent = rentSettings(fak.settings?.rent || {})
     if (sees('auswertung') && r) {

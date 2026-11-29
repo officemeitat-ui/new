@@ -14,6 +14,7 @@ import './tools.js'
 import './tools-module.js'
 import './tools-matten.js'
 import './tools-auswertung.js'
+import './tools-cleo.js'
 
 export const MODEL = 'claude-opus-5-5' // ki.php setzt das eingestellte Modell
 

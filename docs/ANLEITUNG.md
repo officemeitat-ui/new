@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 452 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 453 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -13,7 +13,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (77)
-- [Bedienung & Allgemeines](#bedienung-allgemeines) (41)
+- [Bedienung & Allgemeines](#bedienung-allgemeines) (42)
 - [Begriffe](#begriffe)
 
 ## Start & Übersicht
@@ -5689,6 +5689,21 @@ Jede KI braucht ein Konto bei einem Anbieter, der die Rechenleistung verrechnet.
 *Nur Vollzugriff*
 
 ## Bedienung & Allgemeines
+
+### Cleo für die Geschäftsführung: Fragen an die Zahlen
+
+*In der App: Digitale Mitarbeiter*
+
+Cleo beantwortet Fragen mit den Zahlen der App, z. B. „Welche Objekte haben im letzten Quartal Verlust gemacht?“, „Wer hat mehr als 20 Überstunden?“, „Erstelle ein Angebot für 850 m² Büro dreimal pro Woche“, „Bereite die Mahnungen vor“ oder „Schreib mir den Geschäftsführerbericht für Oktober“. Dialoge öffnet Cleo erst nach deinem „Ausführen“; gesendet wird nichts von selbst.
+
+1. „Assistent“ oben (oder Strg+J) öffnen.
+2. Frage in eigenen Worten stellen.
+3. Bei Angebot oder Mahnlauf „Ausführen“ tippen; der Dialog öffnet sich zum Prüfen.
+
+> Tipp: Cleo sieht nur, was deine Rolle sehen darf.
+> Tipp: Das Angebot rechnet wie die Kalkulation (Leistungswerte, Zuschläge, Lohn).
+
+*alle mit Assistent; Zahlen je nach Rolle*
 
 ### E-Mail direkt aus der App
 

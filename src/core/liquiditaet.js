@@ -94,7 +94,8 @@ export function startBalance(accounts = []) {
   const list = accounts.filter((a) => Number.isFinite(Number(a.amount)))
   const amount = r2(list.reduce((s, a) => s + Number(a.amount), 0))
   const dates = list.map((a) => a.date).filter(Boolean).sort()
-  return { amount, oldest: dates[0] || null, count: list.length }
+  // own: selbst eingetragene Konten (ohne die Kassa aus dem Kassenbuch); ohne sie ist der Stand nur ein Teil
+  return { amount, oldest: dates[0] || null, count: list.length, own: list.filter((a) => !a.auto).length }
 }
 
 /**

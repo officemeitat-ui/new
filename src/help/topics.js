@@ -3695,6 +3695,18 @@ export const TOPICS = [
     roles: 'Vollzugriff, Buchhaltung',
   },
   {
+    id: 'cleo-geschaeftsfuehrung',
+    section: 'allgemein',
+    view: 'assistenz',
+    title: 'Cleo für die Geschäftsführung: Fragen an die Zahlen',
+    q: ['cleo fragen', 'geschäftsführerbericht', 'gf bericht', 'wer hat überstunden', 'angebot aus quadratmeter', 'angebot 850 m²', 'mahnungen vorbereiten', 'welche objekte verlust', 'liquidität fragen'],
+    answer: 'Cleo beantwortet Fragen mit den Zahlen der App, z. B. „Welche Objekte haben im letzten Quartal Verlust gemacht?“, „Wer hat mehr als 20 Überstunden?“, „Erstelle ein Angebot für 850 m² Büro dreimal pro Woche“, „Bereite die Mahnungen vor“ oder „Schreib mir den Geschäftsführerbericht für Oktober“. Dialoge öffnet Cleo erst nach deinem „Ausführen“; gesendet wird nichts von selbst.',
+    steps: ['„Assistent“ oben (oder Strg+J) öffnen.', 'Frage in eigenen Worten stellen.', 'Bei Angebot oder Mahnlauf „Ausführen“ tippen; der Dialog öffnet sich zum Prüfen.'],
+    tips: ['Cleo sieht nur, was deine Rolle sehen darf.', 'Das Angebot rechnet wie die Kalkulation (Leistungswerte, Zuschläge, Lohn).'],
+    related: ['kennzahlen', 'liquiditaet', 'rentabilitaet'],
+    roles: 'alle mit Assistent; Zahlen je nach Rolle',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',
