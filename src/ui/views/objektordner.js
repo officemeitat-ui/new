@@ -72,7 +72,7 @@ function ordnerView() {
   const customer = sees('fakturierung') ? (app.data.fakturierung?.customers || []).find((c) => (c.objectIds || []).includes(id)) : null
   return `<div class="section-head"><div><h2>Objektordner</h2><p>Alles zu einem Objekt an einem Ort: Angaben für das Team, eigene Dokumente und was die anderen Bereiche zum Objekt wissen.</p></div></div>
     ${picker}
-    <div class="oo-head"><h3>${esc(o.name)}</h3><p class="muted">${esc(o.address || '')}${customer ? ` · Kunde: ${esc(customer.name || '')}` : ''}${o.revier ? ` · Revier ${esc(o.revier)}` : ''}</p></div>
+    <div class="oo-head"><h3>${esc(o.name)}</h3>${!app.service?.rights || app.service.rights.read('chat/chat.json') ? `<button class="btn small" data-action="cht-for-object" data-object="${esc(id)}">Chat zum Objekt</button>` : ''}<p class="muted">${esc(o.address || '')}${customer ? ` · Kunde: ${esc(customer.name || '')}` : ''}${o.revier ? ` · Revier ${esc(o.revier)}` : ''}</p></div>
     <div class="oo-grid">
       <section class="card oo-notes"><div class="oo-card-head"><h3>Angaben für das Team</h3>${ed ? `<button class="btn small" data-action="oo-notes" data-id="${esc(id)}">Bearbeiten</button>` : ''}</div>${noteRows ? `<dl class="oo-dl">${noteRows}</dl>` : '<p class="muted">Noch keine Angaben (Zugang, Ansprechperson, Notfallkontakte, Reinigungsraum, Müll).</p>'}</section>
       <section class="card oo-docs"><div class="oo-card-head"><h3>Dokumente</h3>${ed ? `<button class="btn small primary" data-action="oo-upload" data-id="${esc(id)}">${ICON.plus} Dokument</button>` : ''}</div>${cats || '<p class="muted">Noch keine Dokumente.</p>'}</section>

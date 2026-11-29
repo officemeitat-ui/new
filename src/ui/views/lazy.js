@@ -335,6 +335,27 @@ lazy(BUERO, {
   todo: ['subunternehmer'],
 })
 
+// chat.js: Interner Chat je Objekt oder Thema (@Erwähnung, ungelesen je Gerät). Kürzel cht-
+lazy(BUERO, {
+  views: [
+    {
+      id: 'chat',
+      order: 152,
+      label: 'Chat',
+      group: 'stamm',
+      section: 'ki',
+      module: '*',
+      noWeek: true,
+      available: () => !app.service?.rights || app.service.rights.read('chat/chat.json'),
+      icon: '<path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+      text: 'Gespräche je Objekt oder Thema',
+    },
+  ],
+  modals: 'cht-new',
+  actions: 'cht-q cht-open cht-new cht-n-save cht-for-object cht-object cht-send cht-close',
+  todo: ['chat'],
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

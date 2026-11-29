@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 458 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 459 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -13,7 +13,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (78)
-- [Bedienung & Allgemeines](#bedienung-allgemeines) (43)
+- [Bedienung & Allgemeines](#bedienung-allgemeines) (44)
 - [Begriffe](#begriffe)
 
 ## Start & Übersicht
@@ -5783,6 +5783,22 @@ Unter Cleo KI → „Automatisierungen“ legst du Regeln an: Wenn etwas eintrit
 > Tipp: Ausgeführt wird, wenn jemand mit den Rechten des Bereichs die App offen hat.
 
 *alle Büro-Rollen; Regeln nur zu eigenen Bereichen*
+
+### Interner Chat je Objekt oder Thema
+
+*In der App: Chat*
+
+Unter Cleo KI → „Chat“ gibt es Gespräche je Objekt oder Thema, statt privater WhatsApp-Gruppen. Mit @Name erwähnst du jemanden; Erwähnungen stehen in „Zu erledigen“. Aus dem Objektordner öffnet „Chat zum Objekt“ das Gespräch des Objekts.
+
+1. „Neues Gespräch“: Objekt wählen oder ein Thema eingeben.
+2. Nachricht schreiben, „Senden“.
+3. Erledigte Gespräche mit „Erledigt“ ablegen.
+
+> Tipp: Den Chat lesen alle im Büro: keine Krankmeldungen, Löhne oder Codes.
+> Tipp: Neue Nachrichten kommen mit dem Abgleich (etwa alle 20 Sekunden).
+> Tipp: Nachrichten werden nach 12 Monaten gelöscht.
+
+*alle Büro-Rollen*
 
 ### E-Mail direkt aus der App
 
