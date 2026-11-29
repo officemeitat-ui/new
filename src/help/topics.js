@@ -3779,6 +3779,18 @@ export const TOPICS = [
     roles: 'alle Büro-Rollen',
   },
   {
+    id: 'akademie',
+    section: 'verwaltung',
+    view: 'akademie',
+    title: 'Schulungsakademie: Kurse, Zertifikate, Lernpfade',
+    q: ['akademie', 'schulung', 'kurs anlegen', 'zertifikat', 'lernpfad', 'einarbeitung', 'qualifikation erwerben', 'weiterbildung'],
+    answer: 'Unter Personal → „Akademie“ legst du Kurse an (Inhalt, Video und Verständnisfragen am Handy wie die Unterweisung), siehst je Kurs, wer bestanden hat, und erstellst Zertifikate als PDF. Lernpfade fassen Kurse für die Einarbeitung zusammen. Vergibt ein Kurs eine Qualifikation, übernimmst du sie unter „Qualifikationen“ – dann setzt die Einteilung die Person auf passende Leistungen.',
+    steps: ['„Kurs anlegen“: Name, Kategorie, Stufe, Gültigkeit, für wen, Qualifikation.', '„Inhalt & Fragen“: Text, Video und Fragen wie bei der Unterweisung am Handy.', '„Teilnehmende“ zeigt den Stand; „Zertifikat“ erstellt das PDF.', 'Reiter „Lernpfade“: Kurse in Reihenfolge und Teilnehmende wählen.'],
+    tips: ['Bestanden ist ein Kurs mit einem gültigen Eintrag unter „Unterweisungen & Fristen“.', 'Abgelaufene Kurse vergeben keine Qualifikation.'],
+    related: ['unterweisung-handy'],
+    roles: 'Vollzugriff, Personalverwaltung, Objektleitung',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

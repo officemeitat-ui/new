@@ -140,7 +140,7 @@ const SECTION_OF_GROUP = { start: 'start', plan: 'planung', service: 'objekte', 
 const NAV_ORDER = {
   start: ['home', 'kennzahlen', 'aufgaben', 'mit-postfach'],
   planung: ['week', 'timeline', 'termine', 'coverage', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'waste'],
-  personal: ['staff', 'absences', 'bewerber', 'eintritt', 'akte', 'unterweisungen', 'mitteilungen', 'arbeitsschutz', 'subunternehmer'],
+  personal: ['staff', 'absences', 'bewerber', 'eintritt', 'akte', 'unterweisungen', 'mitteilungen', 'arbeitsschutz', 'akademie', 'subunternehmer'],
   lohn: ['payroll', 'overtime'],
   objekte: ['sites', 'reklamationen', 'nachweis', 'kundenbereich', 'zufriedenheit', 'schluessel', 'anlagen', 'regie', 'qualitaet', 'formulare', 'objektordner', 'schaeden', 'zaehler', 'kontrolle', 'objektmappe'],
   matten: ['mw-uebersicht', 'mw-liegeplaetze', 'mw-kalender', 'mw-planung', 'mw-touren', 'mw-lieferscheine', 'mw-bestand', 'matten'],

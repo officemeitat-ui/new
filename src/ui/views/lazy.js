@@ -356,6 +356,26 @@ lazy(BUERO, {
   todo: ['chat'],
 })
 
+// akademie.js: Schulungsakademie (Kurse mit Inhalt und Fragen am Handy, Zertifikate, Lernpfade, Qualifikationen). Kürzel aka-
+lazy(BUERO, {
+  module: 'unterweisungen',
+  views: [
+    {
+      id: 'akademie',
+      order: 47,
+      label: 'Akademie',
+      group: 'stamm',
+      section: 'personal',
+      module: 'unterweisungen',
+      noWeek: true,
+      icon: '<path d="m3 9 9-4.5L21 9l-9 4.5z"/><path d="M7 11v4.5c1.5 1.3 3 2 5 2s3.5-.7 5-2V11"/><path d="M21 9v5"/>',
+      text: 'Kurse, Lernpfade, Zertifikate und Qualifikationen',
+    },
+  ],
+  modals: 'aka-course aka-path',
+  actions: 'aka-tab aka-open aka-course aka-course-save aka-content aka-cert aka-cert-all aka-path aka-path-save aka-path-del aka-skill',
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

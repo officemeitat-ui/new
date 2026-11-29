@@ -3470,3 +3470,16 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .cht-input { display: flex; gap: 8px; align-items: flex-end; }
 .cht-input textarea { flex: 1 1 auto; min-width: 0; }
 @media (max-width: 700px) { .cht-layout { grid-template-columns: 1fr; } .cht-msgs { max-height: 50vh; } }
+
+/* Schulungsakademie (views/akademie.js) */
+.aka-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 12px; margin: 10px 0; }
+.aka-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.aka-head h3 { margin: 0 0 2px; }
+.aka-pct { font-size: 1.6rem; font-weight: 700; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.aka-pct small { font-size: 0.8rem; font-weight: 400; }
+.aka-path { margin: 10px 0; }
+.aka-progress { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.aka-progress li { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(6rem, 1fr) auto; gap: 8px; align-items: center; }
+.aka-bar { height: 8px; border-radius: 4px; background: var(--card-border); overflow: hidden; }
+.aka-bar span { display: block; height: 100%; background: var(--accent); }
+@media (max-width: 600px) { .aka-progress li { grid-template-columns: 1fr; } }

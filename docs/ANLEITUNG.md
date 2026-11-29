@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 459 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 460 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (120)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
-- [Verwaltung](#verwaltung) (78)
+- [Verwaltung](#verwaltung) (79)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (44)
 - [Begriffe](#begriffe)
 
@@ -4716,6 +4716,22 @@ Unter Personal → „Subunternehmer“ stehen die Firmen, die für euch reinige
 > Tipp: Ob die Auftraggeberhaftung gilt, mit der Lohnverrechnung klären.
 
 *Vollzugriff, Buchhaltung (bearbeiten), Objektleitung (lesen)*
+
+### Schulungsakademie: Kurse, Zertifikate, Lernpfade
+
+*In der App: Akademie*
+
+Unter Personal → „Akademie“ legst du Kurse an (Inhalt, Video und Verständnisfragen am Handy wie die Unterweisung), siehst je Kurs, wer bestanden hat, und erstellst Zertifikate als PDF. Lernpfade fassen Kurse für die Einarbeitung zusammen. Vergibt ein Kurs eine Qualifikation, übernimmst du sie unter „Qualifikationen“ – dann setzt die Einteilung die Person auf passende Leistungen.
+
+1. „Kurs anlegen“: Name, Kategorie, Stufe, Gültigkeit, für wen, Qualifikation.
+2. „Inhalt & Fragen“: Text, Video und Fragen wie bei der Unterweisung am Handy.
+3. „Teilnehmende“ zeigt den Stand; „Zertifikat“ erstellt das PDF.
+4. Reiter „Lernpfade“: Kurse in Reihenfolge und Teilnehmende wählen.
+
+> Tipp: Bestanden ist ein Kurs mit einem gültigen Eintrag unter „Unterweisungen & Fristen“.
+> Tipp: Abgelaufene Kurse vergeben keine Qualifikation.
+
+*Vollzugriff, Personalverwaltung, Objektleitung*
 
 ### Mitarbeitende anlegen und bearbeiten
 
