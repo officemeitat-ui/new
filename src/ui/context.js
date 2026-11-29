@@ -147,7 +147,7 @@ const NAV_ORDER = {
   winter: ['wetter'],
   betrieb: ['material', 'geraete', 'fahrzeuge', 'fahrtenbuch'],
   finanzen: ['fakturierung', 'einkauf', 'kassenbuch', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'controlling', 'rentabilitaet'],
-  vertrieb: ['vertrieb'],
+  vertrieb: ['vertrieb', 'empfehlungen', 'ausschreibungen'],
   ki: ['assistenz', 'automationen', 'chat', 'posteingang', 'anleitung'],
   verwaltung: ['rules', 'berechtigungen', 'aenderungen', 'system', 'sicherung'],
 }

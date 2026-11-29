@@ -376,6 +376,18 @@ lazy(BUERO, {
   actions: 'aka-tab aka-open aka-course aka-course-save aka-content aka-cert aka-cert-all aka-path aka-path-save aka-path-del aka-skill',
 })
 
+// vertrieb-plus.js: Kundenempfehlungen (Prämie nach Mindestlaufzeit) und Ausschreibungen (Fristen, Eignung, Ergebnis). Kürzel rfl-, aus-
+lazy(BUERO, {
+  module: 'vertrieb',
+  views: [
+    { id: 'empfehlungen', order: 72, label: 'Empfehlungen', group: 'auswertung', section: 'vertrieb', module: 'vertrieb', noWeek: true, icon: '<circle cx="8" cy="8" r="3"/><circle cx="17" cy="15" r="3"/><path d="M10.5 9.5 14.5 13.5"/><path d="M3.5 20c.5-3 2.3-5 4.5-5"/>', text: 'Wer hat uns wen empfohlen, Prämien' },
+    { id: 'ausschreibungen', order: 73, label: 'Ausschreibungen', group: 'auswertung', section: 'vertrieb', module: 'vertrieb', noWeek: true, icon: '<path d="M6 3.5h12v17H6z"/><path d="M9 7.5h6M9 11h6"/><path d="M9 15l2 2 4-4"/>', text: 'Fristen, Eignung, Angebot, Zuschlag' },
+  ],
+  modals: 'rfl-edit rfl-settings aus-edit',
+  actions: 'rfl-edit rfl-save rfl-del rfl-settings rfl-settings-save rfl-reward aus-filter aus-edit aus-check-add aus-calc aus-save aus-del',
+  todo: ['ausschreibungen', 'empfehlungen'],
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

@@ -2,14 +2,14 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 460 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 462 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (21)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
-- [Objekte & Kunden](#objekte-kunden) (120)
+- [Objekte & Kunden](#objekte-kunden) (122)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (79)
@@ -3067,6 +3067,35 @@ Unter Objektservice → „Schadensfälle“ erfasst du einen Schaden beim Kunde
 > Tipp: Die Auswertung oben zeigt Kosten und eigenen Anteil je Jahr und Ursache.
 
 *Vollzugriff, Objektmanagement, Objektleitung, Objektservice; Buchhaltung liest*
+
+### Kundenempfehlungen mit Prämie
+
+*In der App: Empfehlungen*
+
+Unter Vertrieb → „Empfehlungen“ hältst du fest, welcher Kunde wen empfohlen hat. Mit einem Vertriebsfall verknüpft, kommt der Stand von dort; wird daraus ein Auftrag, ist nach der Mindestlaufzeit die Prämie fällig (Gutschrift, Rabatt oder Geschenk).
+
+1. „Prämie einstellen“: Art, Betrag, nach wie vielen Monaten.
+2. „Empfehlung“: wer empfohlen hat, wer empfohlen wurde, Vertriebsfall.
+3. Ist die Prämie fällig, steht sie in „Zu erledigen“; „Prämie“ legt bei einer Gutschrift eine Aufgabe für die Buchhaltung an.
+
+> Tipp: Die Auswertung zeigt Quote und die besten Empfehlenden.
+
+*Vollzugriff, Objektleitung*
+
+### Ausschreibungen verwalten
+
+*In der App: Ausschreibungen*
+
+Unter Vertrieb → „Ausschreibungen“ führst du jede Ausschreibung von der Bekanntmachung bis zum Zuschlag: Fristen (Fragen, Abgabe, Öffnung, Zuschlagsfrist), Stand, Prüfliste der Eignung, Volumen, Angebotspreis und Ergebnis. Abgabefristen melden sich 7 Tage vorher in „Zu erledigen“.
+
+1. „Ausschreibung“: Titel, Auftraggeber, Link, Fristen.
+2. Prüfliste abhaken (Gewerbe, Firmenbuch, Rückstandsbescheinigungen, Referenzen …).
+3. Das Leistungsverzeichnis liest die Kalkulation („Ausschreibung lesen“).
+4. Nach der Entscheidung Stand „Zuschlag“ bzw. „Absage“ und Ergebnis eintragen.
+
+> Tipp: Die Quote oben zeigt, wie viele entschiedene Ausschreibungen gewonnen wurden.
+
+*Vollzugriff, Objektleitung*
 
 ## Material & Fuhrpark
 
