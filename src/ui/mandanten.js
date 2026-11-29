@@ -46,6 +46,8 @@ export function mandantPicker(config) {
 /** Mandant merken (bzw. vergessen) und ohne ?mandant neu laden. */
 export function pickMandant(id) {
   write(id || '')
+  // bewusstes Neuladen (Wechsel nach dem Speichern): ohne Rückfrage des Browsers
+  globalThis.cleanosUnloadOk = true
   const u = new URL(globalThis.location.href)
   u.searchParams.delete('mandant')
   if (u.href === globalThis.location.href) globalThis.location.reload()

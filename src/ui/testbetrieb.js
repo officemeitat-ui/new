@@ -70,7 +70,10 @@ export function leaveTestMode() {
 
 /** Erst speichern, dann ohne ?testbetrieb neu laden (gleiche Adresse: reload, sonst wäre es nur ein Sprung im Dokument). */
 async function restart() {
-  await app.service?.flush?.().catch(() => {})
+  // speichern, bis nichts mehr offen ist (höchstens dreimal); was dann noch offen ist, liegt im Gerät und wird beim
+  // nächsten Start in diesem Betrieb gespeichert – das Neuladen soll nicht an der Rückfrage des Browsers hängen bleiben
+  for (let i = 0; i < 3 && app.service?.hasPendingChanges?.(); i++) await app.service.flush().catch(() => {})
+  app.unloadOk = true
   const u = new URL(globalThis.location.href)
   u.searchParams.delete('testbetrieb')
   if (u.href === globalThis.location.href) globalThis.location.reload()

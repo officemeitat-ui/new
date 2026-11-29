@@ -361,7 +361,7 @@ Object.assign(ACTIONS, {
   // Mandanten (ui/mandanten.js): Auswahl beim Start und Wechsel im Kontomenü
   'mandant-pick': (el) => pickMandant(el.dataset.id),
   'mandant-switch': async () => {
-    await app.service?.flush?.().catch(() => {})
+    for (let i = 0; i < 3 && app.service?.hasPendingChanges?.(); i++) await app.service.flush().catch(() => {})
     pickMandant('')
   },
 })
@@ -460,6 +460,8 @@ function bindEvents() {
     }
   })
   window.addEventListener('beforeunload', (e) => {
+    // bewusstes Neuladen (Testbetrieb, Mandant wechseln) nach dem Speichern: ohne Rückfrage
+    if (app.unloadOk || globalThis.cleanosUnloadOk) return
     if (app.service?.hasPendingChanges()) {
       app.service.flush()
       e.preventDefault()
