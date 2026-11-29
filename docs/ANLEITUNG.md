@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 469 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 470 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (123)
 - [Material & Fuhrpark](#material-fuhrpark) (29)
 - [Finanzen](#finanzen) (87)
-- [Verwaltung](#verwaltung) (83)
+- [Verwaltung](#verwaltung) (84)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
 - [Begriffe](#begriffe)
 
@@ -4852,6 +4852,21 @@ Eine Sicherung zählt erst, wenn sie sich zurückholen lässt. In Datensicherung
 
 > Tipp: Beim Prüfen wird nichts verändert.
 > Tipp: Ohne Stammdaten in der Sicherung gilt der Test als nicht bestanden.
+
+*Vollzugriff*
+
+### Testbetrieb: ausprobieren ohne echte Daten
+
+*In der App: Systemcheck*
+
+Im Testbetrieb arbeitet die App im Ordner „Plattform-Test“ mit Beispieldaten. E-Mails und Termine werden nur simuliert, Kundenbereich, Plan am Handy, Fahrerseite, Schnee-Alarm und Webhooks sind gesperrt. Oben steht die Leiste „Testbetrieb“ mit „Beenden“.
+
+1. „Systemcheck“ unter System öffnen.
+2. „Testbetrieb starten“ – die App lädt neu.
+3. Ausprobieren; zum Schluss in der Leiste oben „Beenden“.
+
+> Tipp: Für Schulungen: die Adresse mit ?testbetrieb=1 weitergeben.
+> Tipp: Die Testpersonen brauchen in SharePoint Rechte auf den Ordner Plattform-Test.
 
 *Vollzugriff*
 

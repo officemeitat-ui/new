@@ -3899,6 +3899,18 @@ export const TOPICS = [
     roles: 'Vollzugriff',
   },
   {
+    id: 'testbetrieb',
+    section: 'verwaltung',
+    view: 'system',
+    title: 'Testbetrieb: ausprobieren ohne echte Daten',
+    q: ['testbetrieb', 'testumgebung', 'testmodus', 'ausprobieren', 'schulung', 'spielwiese', 'demo daten', 'beispieldaten'],
+    answer: 'Im Testbetrieb arbeitet die App im Ordner „Plattform-Test“ mit Beispieldaten. E-Mails und Termine werden nur simuliert, Kundenbereich, Plan am Handy, Fahrerseite, Schnee-Alarm und Webhooks sind gesperrt. Oben steht die Leiste „Testbetrieb“ mit „Beenden“.',
+    steps: ['„Systemcheck“ unter System öffnen.', '„Testbetrieb starten“ – die App lädt neu.', 'Ausprobieren; zum Schluss in der Leiste oben „Beenden“.'],
+    tips: ['Für Schulungen: die Adresse mit ?testbetrieb=1 weitergeben.', 'Die Testpersonen brauchen in SharePoint Rechte auf den Ordner Plattform-Test.'],
+    related: ['systemcheck', 'geraet-verschluesselt'],
+    roles: 'Vollzugriff',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

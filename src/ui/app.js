@@ -13,6 +13,7 @@ import { DataService, dataRights, FOLDERS } from '../storage/data-service.js'
 import { adoptLegacyCache, CachedDocStore, createOfflineCache } from '../storage/offline.js'
 import { encryptedCache } from '../storage/geraet-verschluesselung.js'
 import { installErrorLog, recordError } from './fehlerprotokoll.js'
+import { enterTestMode, testModeOn } from './testbetrieb.js'
 import { applyBrand, loadConfig } from './config.js'
 import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, sectionOf, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
 import { loadTopics } from '../help/lazy.js'
@@ -481,6 +482,12 @@ async function boot() {
   bindEvents()
   // Programmfehler im Gerät festhalten und an den Webspace melden (Systemcheck → Fehler)
   installErrorLog()
+  // Testbetrieb (?testbetrieb=1 bzw. Systemcheck): eigener Ordner <Ordner>-Test, nichts wird gesendet (ui/testbetrieb.js)
+  if (config.storage === 'sharepoint' && testModeOn()) {
+    app.testMode = true
+    let last = ''
+    enterTestMode(config, { onBlocked: (text) => (text !== last || !document.getElementById('toast')?.textContent) && toast((last = text)) })
+  }
 
   let store
   let local = null
@@ -504,7 +511,7 @@ async function boot() {
     // Hülle für den Offline-Betrieb: letzter Stand und ungespeicherte Änderungen bleiben im Gerät,
     // je Konto ein eigener Speicher (geteilte Tablets: niemand liest ohne Netz die Kopie eines anderen)
     // verschlüsselt (storage/geraet-verschluesselung.js): keine Namen, Adressen oder Löhne im Klartext im Gerät
-    local = encryptedCache(createOfflineCache(`dienstplan-offline:${auth.user.id || auth.user.email}`))
+    local = encryptedCache(createOfflineCache(`dienstplan-offline:${auth.user.id || auth.user.email}${app.testMode ? ':test' : ''}`))
     await adoptLegacyCache(local).catch(() => 0)
     // Rechte aus Microsoft-Gruppen und App-Rollen; ohne Zuordnung kein Zugriff
     app.access = resolveAccess({ roleClaims: app.user.roles, groupClaims: app.user.groups, email: app.user.email, access: config.access, strict: true })
@@ -563,7 +570,8 @@ async function boot() {
 
   // Beispieldaten nur im Browser-Modus mit Demo: eigenes Bündel, im Betrieb nicht geladen
   const seed = async () => {
-    if (config.storage !== 'local') return emptyData()
+    // Testbetrieb: der leere Testordner startet mit Beispieldaten
+    if (config.storage !== 'local') return app.testMode ? (await import('../data/demo.js')).createDemoData(app.ui.monday) : emptyData()
     const legacy = config.migrateLegacy === false ? null : legacyData()
     if (legacy) return { ...emptyData(), ...legacy }
     return config.demo ? (await import('../data/demo.js')).createDemoData(app.ui.monday) : emptyData()
@@ -574,7 +582,7 @@ async function boot() {
   // frühere Ablage daten/plaene/ im Hintergrund umziehen (nur mit Schreibrecht auf die Pläne)
   if (config.storage === 'sharepoint') app.service.migrateOldWeeks().catch(() => 0)
   if (app.service.broken?.size) toast(`Beschädigte Datei in SharePoint (kein gültiges JSON): ${[...app.service.broken].join(', ')}. Der Bereich bleibt leer; bitte im Versionsverlauf eine frühere Fassung wiederherstellen.`)
-  if (app.service.firstRun && config.storage === 'local' && config.demo && (config.migrateLegacy === false || !legacyData())) {
+  if (app.service.firstRun && ((config.storage === 'local' && config.demo && (config.migrateLegacy === false || !legacyData())) || app.testMode)) {
     await seedDemoHistory()
     renderNow()
   }

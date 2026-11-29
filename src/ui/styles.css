@@ -3496,3 +3496,7 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 /* Webhook-Ziele (Automatisierungen) */
 .aut-hook-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; }
 .aut-secret code { word-break: break-all; }
+
+/* Testbetrieb (ui/testbetrieb.js): Leiste oben, gut sichtbar */
+.test-banner { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 16px; background: var(--warn-soft); border-bottom: 2px solid var(--warn); color: var(--text); font-size: 0.92rem; }
+.test-banner span { flex: 1 1 12rem; }

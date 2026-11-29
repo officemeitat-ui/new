@@ -403,3 +403,25 @@ Beide Anbieter lassen sich einrichten; es rechnet der im Dialog gewählte. Aussc
 
 - **Online-Unterschrift:** braucht nur den eingerichteten Kundenbereich (`kunden.php`). Im Vertrag (Fakturierung → Verträge) unter „Fassungen & Unterschrift“ → „Online unterschreiben lassen“; der Link geht wie bei der Online-Annahme der Angebote an den Kunden. Die Vorlage des Vertragsdokuments vorher rechtlich prüfen lassen ([RECHTSPRUEFUNG.md](RECHTSPRUEFUNG.md), Punkt 62).
 - **VPI von Statistik Austria:** `vpi.php` liegt im Paket neben `ki.php` und holt nur die feste Open-Data-Datei des VPI 2020 (`data.statistik.gv.at`, CC BY 4.0, ohne Schlüssel, 12 Stunden im Zwischenspeicher). Der Webspace muss diese Adresse erreichen (PHP `allow_url_fopen` an; Systemcheck). Geht das nicht, die CSV-Datei bei Statistik Austria herunterladen und in der App unter „Indexzahlen“ → „CSV einlesen“ wählen.
+
+## IT-Sicherheit: MFA, Fehlerprotokoll, Webhooks, Testbetrieb
+
+- **Mehrstufige Anmeldung (MFA):** In Microsoft Entra ID für alle Konten erzwingen – ohne Entra ID P1 über die
+  Sicherheitsstandards (Entra Admin Center → Übersicht → Eigenschaften → Sicherheitsstandards verwalten), mit P1 über
+  eine Richtlinie für bedingten Zugriff „MFA für alle Benutzer“. Der Systemcheck zeigt unter „Sicherheit“, ob die eigene
+  Anmeldung mit zweitem Faktor war.
+- **Kopie im Gerät:** verschlüsselt die App selbst (AES-256, Schlüssel nicht auslesbar). Firmengeräte trotzdem mit
+  Geräteverschlüsselung und Bildschirmsperre betreiben (z. B. über Intune).
+- **Fehlerprotokoll und Webhooks:** `dienste.php` liegt im Paket. Fehler aller Geräte landen in `privat/fehler/` (nach
+  6 Monaten gelöscht), Adressen und Geheimnis der Webhooks in `privat/webhooks.json`. Der Ordner `privat/` muss
+  beschreibbar und von außen gesperrt sein (prüft der Systemcheck). Webhook-Ziele legt der Vollzugriff unter
+  Automatisierungen → Webhooks an; Empfänger prüfen den Kopf `X-Cleanos-Signatur` (HMAC-SHA256 des Inhalts).
+- **Testbetrieb:** Systemcheck → „Testbetrieb starten“ oder die Adresse mit `?testbetrieb=1` öffnen. Die App arbeitet
+  dann im Ordner `Plattform-Test` (beim ersten Mal mit Beispieldaten), E-Mails und Termine werden nur simuliert, die
+  Seiten am Webspace und Webhooks sind gesperrt. In SharePoint brauchen die Testpersonen Bearbeiten-Rechte auf diesen
+  Ordner. Beenden über die Leiste oben oder `?testbetrieb=0`.
+- **Datensicherung:** monatlich herunterladen, vierteljährlich eine ZIP-Datei unter „Sicherung prüfen“ wählen
+  (Wiederherstellungstest).
+- **Datenschutz:** System → Datenschutz zeigt Löschfristen, erstellt die Auskunft je Person und das Verzeichnis der
+  Verarbeitungstätigkeiten als Grundlage.
+- **Quellcode:** Das GitHub-Repository sollte privat sein (Einstellungen → General → Danger Zone → Change visibility).

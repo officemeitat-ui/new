@@ -325,13 +325,19 @@ function systemView() {
   })
   const body = tab === 'daten' ? dataBlock(data) : tab === 'fehler' ? errorTab() : `${summary}${list}${res ? `<p class="note">Stand ${esc(res.at.toLocaleString('de-AT'))}</p>` : ''}`
   return `<div class="section-head"><div><h2>Systemcheck</h2><p>Prüft für die Inbetriebnahme, ob Webspace, Einrichtung und Microsoft 365 zusammenpassen, und unter „Daten“, ob die Stammdaten für den Start reichen. Nur lesend; es wird nichts verändert.</p></div>
-      ${tab === 'fehler' ? '' : `<div class="actions"><button class="btn" data-action="system-copy" ${res || tab === 'daten' ? '' : 'disabled'}>${ICON.copy} Bericht kopieren</button>${tab === 'daten' ? '' : `<button class="btn primary" data-action="system-run">${ICON.refresh} Erneut prüfen</button>`}</div>`}</div>
+      ${tab === 'fehler' ? '' : `<div class="actions"><button class="btn" data-action="system-copy" ${res || tab === 'daten' ? '' : 'disabled'}>${ICON.copy} Bericht kopieren</button>${tab === 'daten' ? '' : `${app.store?.kind === 'sharepoint' ? `<button class="btn" data-action="system-test">${app.testMode ? 'Testbetrieb beenden' : 'Testbetrieb starten'}</button>` : ''}<button class="btn primary" data-action="system-run">${ICON.refresh} Erneut prüfen</button>`}</div>`}</div>
     ${tabs}${body}`
 }
 
 registerView({ id: 'system', order: 130, label: 'Systemcheck', group: 'stamm', module: 'verwaltung', noWeek: true, available: () => !app.access || !!app.access.all, text: 'Inbetriebnahme prüfen', render: systemView })
 
 registerActions({
+  // Testbetrieb: eigener Ordner <Ordner>-Test mit Beispieldaten, nichts wird gesendet (ui/testbetrieb.js)
+  'system-test': async () => {
+    const t = await import('../testbetrieb.js')
+    if (app.testMode) t.leaveTestMode()
+    else t.startTestMode()
+  },
   'system-run': () => {
     app.ui.systemCheck = null
     app.ui.systemRunning = false
