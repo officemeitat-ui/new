@@ -53,7 +53,7 @@ try {
   await B.page.fill('#sub-d-valid', addDays(today, 10))
   await B.page.click('.modal [data-action="sub-doc-add"]')
   await B.toastWait(/Betriebshaftpflicht.* hinzugefügt/)
-  const obj = await B.page.$eval('#sub-a-obj option:first-child', (o) => o.value)
+  const obj = await B.page.$eval('#sub-a-obj option:nth-child(2)', (o) => o.value) // erste Option: „– wählen –“
   await B.page.selectOption('#sub-a-obj', obj)
   await B.page.fill('#sub-a-scope', 'Glasreinigung außen')
   await B.page.fill('#sub-a-price', '450')

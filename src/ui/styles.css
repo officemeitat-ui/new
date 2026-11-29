@@ -3512,3 +3512,8 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 /* Mandanten: Auswahl beim Start */
 .mandant-list { display: grid; gap: 8px; max-width: 420px; margin: 12px 0; }
 .mandant-list .btn { justify-content: flex-start; }
+
+/* Einsatz an Subunternehmer vergeben (Wochenübersicht) */
+.chip.extern { background: var(--surface); border: 1px dashed var(--line-strong); border-left: 3px solid var(--line-strong); }
+.chip.extern .chip-ext { display: block; font-size: 0.75rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.extern-row th { font-weight: 600; }

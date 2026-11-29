@@ -719,6 +719,8 @@ export function validatePlan(ctx, state, instances, { from, to }) {
     const n = state.assigned(inst.key).filter((a) => ctx.employeesById.has(a.employeeId)).length
     if (n < inst.staff) {
       all.push({ severity: 'error', code: 'OPEN', scope: 'staffing', employeeId: null, keys: [inst.key], date: inst.date, message: n === 0 ? 'Einsatz ist nicht besetzt' : `Unterbesetzt: ${n} von ${inst.staff} Personen` })
+    } else if (n > inst.staff && inst.external) {
+      all.push({ severity: 'warning', code: 'EXTERN', scope: 'staffing', employeeId: null, keys: [inst.key], date: inst.date, message: `An ${inst.external.name || 'Subunternehmer'} vergeben, trotzdem ${n} eingeteilt – Einteilung entfernen` })
     } else if (n > inst.staff) {
       all.push({ severity: 'warning', code: 'OVERSTAFFED', scope: 'staffing', employeeId: null, keys: [inst.key], date: inst.date, message: `Überbesetzt: ${n} statt ${inst.staff} Personen` })
     }

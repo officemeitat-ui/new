@@ -116,3 +116,19 @@ export function costsByYear(company, invoices = []) {
   }
   return out
 }
+
+// ---------------------------------------------------------------- in der Planung (Einsätze mit Leistungen der Planung)
+
+/**
+ * Leistungen der Planung, die eine Firma übernimmt: aus den Einsätzen mit taskIds, nur nicht gesperrte Firmen (eine
+ * gesperrte Firma gibt die Einsätze an die eigene Planung zurück: sie erscheinen wieder als offen).
+ * Liefert [{ taskId, companyId, name, from, to }].
+ */
+export function plannedExternals(companies = []) {
+  return companies
+    .filter((c) => c && c.status !== 'gesperrt')
+    .flatMap((c) => (c.assignments || []).flatMap((a) => (Array.isArray(a.taskIds) ? a.taskIds : []).map((taskId) => ({ taskId, companyId: c.id, name: c.name || '', from: a.from || '', to: a.to || '' }))))
+}
+
+/** Übernimmt eine Firma diese Leistung an diesem Tag? Eintrag aus plannedExternals oder null. */
+export const externalOn = (externals = [], taskId, date) => externals.find((x) => x.taskId === taskId && (!x.from || x.from <= date) && (!x.to || x.to >= date)) || null

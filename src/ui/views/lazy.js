@@ -332,7 +332,7 @@ lazy(BUERO, {
     },
   ],
   modals: 'sub-edit',
-  actions: 'sub-open sub-doc-add sub-doc-open sub-doc-del sub-asg-add sub-asg-del sub-save sub-del',
+  actions: 'sub-open sub-doc-add sub-doc-open sub-doc-del sub-a-objsel sub-asg-add sub-asg-del sub-save sub-del',
   todo: ['subunternehmer'],
 })
 

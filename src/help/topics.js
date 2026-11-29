@@ -3762,7 +3762,7 @@ export const TOPICS = [
     q: ['subunternehmer', 'fremdfirma', 'partnerfirma', 'nachweis haftpflicht', 'hfu liste', 'unbedenklichkeitsbescheinigung', 'gewerbeschein subunternehmer'],
     answer: 'Unter Personal → „Subunternehmer“ stehen die Firmen, die für euch reinigen: Nachweise mit Ablaufdatum (Gewerbeberechtigung, Haftpflicht, Unbedenklichkeit Finanzamt und Gesundheitskasse, HFU-Liste), Einsätze je Objekt mit Preis und die Kosten aus den Eingangsrechnungen. Eine Ampel zeigt, ob die Firma einsetzbar ist.',
     steps: ['„Firma anlegen“: Name, Leistungen, UID, Kontakt.', 'Nachweise hochladen mit „gültig bis“ (HFU-Liste: Datum der Abfrage, gilt einen Monat).', 'Einsätze je Objekt mit Preis eintragen.', 'Lieferant im Einkauf wählen: dann stehen die Kosten je Jahr dabei.'],
-    tips: ['Fehlt ein Pflicht-Nachweis oder läuft er ab, während die Firma eingesetzt ist, meldet sich „Zu erledigen“.', 'Ob die Auftraggeberhaftung gilt, mit der Lohnverrechnung klären.'],
+    tips: ['Fehlt ein Pflicht-Nachweis oder läuft er ab, während die Firma eingesetzt ist, meldet sich „Zu erledigen“.', 'Beim Einsatz die Leistungen der Planung anhaken: Sie gelten dann als vergeben (Zeile „Subunternehmer“ in der Wochenübersicht) und werden nicht mit eigenen Leuten besetzt. Eine gesperrte Firma gibt sie zurück.', 'Ob die Auftraggeberhaftung gilt, mit der Lohnverrechnung klären.'],
     related: ['eingangsrechnung-erfassen'],
     roles: 'Vollzugriff, Buchhaltung (bearbeiten), Objektleitung (lesen)',
   },

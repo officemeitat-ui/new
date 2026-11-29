@@ -14,6 +14,7 @@ import { markUploaded } from '../core/uploads.js'
 import { ABSENT, absentList, dataRights, DOC } from '../storage/data-service.js'
 import { patch } from './morph.js'
 import { esc, modalFrame } from './shared.js'
+import { plannedExternals } from '../core/subunternehmer.js'
 
 export const app = {
   config: null,
@@ -471,8 +472,10 @@ export const seesAbsenceReasons = () => !app.access || dataRights(app.access).re
 
 function planData() {
   const { data } = app
-  if (seesAbsenceReasons()) return data
-  return { ...data, absences: absentList(data).map((a) => ({ ...a, type: ABSENT, limited: true })) }
+  // Leistungen, die ein Subunternehmer übernimmt (Personal → Subunternehmer, Einsatz mit Leistungen der Planung)
+  const externals = plannedExternals(data.subunternehmer?.companies || [])
+  if (seesAbsenceReasons()) return externals.length ? { ...data, externals } : data
+  return { ...data, externals, absences: absentList(data).map((a) => ({ ...a, type: ABSENT, limited: true })) }
 }
 
 /** Zeitkonto (lohn/zeitkonto.json) lesbar? Ohne Recht stünde dort im Betrieb ±0, nicht der echte Stand. */

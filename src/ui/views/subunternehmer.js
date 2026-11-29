@@ -79,7 +79,11 @@ function editModal(c, m) {
         <td>${list.map((x) => `<button type="button" class="link-btn" data-action="sub-doc-open" data-doc="${esc(x.id)}">${ICON.download} ${esc(de(String(x.at).slice(0, 10)))}</button>${ed ? ` <button type="button" class="btn small ghost" data-action="sub-doc-del" data-doc="${esc(x.id)}" aria-label="Nachweis entfernen">${ICON.close}</button>` : ''}`).join('<br>')}</td></tr>`
     })
     .join('')
-  const asg = (d.assignments || []).map((a, i) => `<tr><td>${esc(objName(a.objectId) || '–')}</td><td>${esc(a.scope || '')}</td><td>${esc(de(a.from))}${a.to ? ` – ${esc(de(a.to))}` : ''}</td><td class="num">${a.price ? `${euro(Number(a.price))} ${esc(a.unit || '')}` : ''}</td><td>${ed ? `<button type="button" class="btn small ghost" data-action="sub-asg-del" data-i="${i}" aria-label="Einsatz entfernen">${ICON.close}</button>` : ''}</td></tr>`).join('')
+  const taskName = (id) => {
+    const t = (app.data.tasks || []).find((x) => x.id === id)
+    return t ? `${t.label || 'Leistung'} ${t.start || ''}–${t.end || ''}`.trim() : ''
+  }
+  const asg = (d.assignments || []).map((a, i) => `<tr><td>${esc(objName(a.objectId) || '–')}</td><td>${esc(a.scope || '')}${a.taskIds?.length ? `<br><span class="pill info">in der Planung</span> <span class="muted">${esc(a.taskIds.map(taskName).filter(Boolean).join(', '))}</span>` : ''}</td><td>${esc(de(a.from))}${a.to ? ` – ${esc(de(a.to))}` : ''}</td><td class="num">${a.price ? `${euro(Number(a.price))} ${esc(a.unit || '')}` : ''}</td><td>${ed ? `<button type="button" class="btn small ghost" data-action="sub-asg-del" data-i="${i}" aria-label="Einsatz entfernen">${ICON.close}</button>` : ''}</td></tr>`).join('')
   const ask = app.ui.confirm === `sub-del:${d.id}`
   return modalFrame({
     title: m.id ? d.name : 'Firma anlegen',
@@ -101,13 +105,30 @@ function editModal(c, m) {
       ${ed ? `<div class="form-grid sub-up"><label class="field"><span>Art</span><select id="sub-d-type">${options(Object.entries(DOC_TYPES).map(([k, t]) => [k, t.label]), 'haftpflicht')}</select></label><label class="field"><span>Gültig bis</span><input type="date" id="sub-d-valid"></label><label class="field"><span>Geprüft am (HFU-Liste)</span><input type="date" id="sub-d-checked" value="${esc(today)}"></label><label class="field wide"><span>Datei</span><input type="file" id="sub-d-file" accept=".pdf,image/*"></label><div class="actions"><button type="button" class="btn small" data-action="sub-doc-add">${ICON.plus} Nachweis</button></div></div>` : ''}
       <h3>Einsätze</h3>
       ${asg ? `<div class="table-wrap"><table class="data"><thead><tr><th>Objekt</th><th>Leistung</th><th>Zeitraum</th><th class="num">Preis</th><th></th></tr></thead><tbody>${asg}</tbody></table></div>` : '<p class="muted">Noch kein Einsatz.</p>'}
-      ${ed ? `<div class="form-grid sub-up"><label class="field"><span>Objekt</span><select id="sub-a-obj">${options(objects.map((o) => [o.id, o.name]), '')}</select></label><label class="field wide"><span>Leistung</span><input type="text" id="sub-a-scope" maxlength="120"></label><label class="field"><span>Ab</span><input type="date" id="sub-a-from" value="${esc(today)}"></label><label class="field"><span>Bis (optional)</span><input type="date" id="sub-a-to"></label><label class="field"><span>Preis (€)</span><input type="text" inputmode="decimal" id="sub-a-price"></label><label class="field"><span>je</span><select id="sub-a-unit">${options([['Monat', 'Monat'], ['Stunde', 'Stunde'], ['Einsatz', 'Einsatz'], ['Pauschale', 'Pauschale']], 'Monat')}</select></label><div class="actions"><button type="button" class="btn small" data-action="sub-asg-add">${ICON.plus} Einsatz</button></div></div>` : ''}
+      ${ed ? asgForm(m, objects, today) : ''}
       ${Object.keys(costs).length ? `<p class="muted">Kosten laut Eingangsrechnungen: ${Object.entries(costs).sort().reverse().map(([y, v]) => `${esc(y)} ${euro(v)}`).join(' · ')}</p>` : ''}
       <div class="form-grid"><label class="field wide"><span>Notiz</span><textarea id="sub-note" rows="2" ${dis}>${esc(d.note || '')}</textarea></label></div>`,
     foot: `<div class="actions">${ed && m.id ? `<button class="btn danger" data-action="sub-del" data-id="${esc(d.id)}">${ask ? 'Wirklich löschen?' : 'Löschen'}</button>` : ''}</div><div class="actions">${ed ? '<button class="btn primary" data-action="sub-save">Speichern</button>' : '<button class="btn" data-action="close-modal">Schließen</button>'}</div>`,
   })
 }
 registerModal('sub-edit', editModal, { module: MODULE })
+
+/** Neuer Einsatz: Objekt, Leistung, Zeitraum, Preis; dazu die Leistungen der Planung, die die Firma übernimmt. */
+function asgForm(m, objects, today) {
+  const f = (m.asgForm ||= { objectId: '', scope: '', from: today, to: '', price: '', unit: 'Monat' })
+  const tasks = (app.data.tasks || []).filter((t) => f.objectId && t.objectId === f.objectId)
+  const taskBoxes = f.objectId
+    ? tasks.length
+      ? `<fieldset class="field wide sub-tasks"><legend>Leistungen der Planung, die die Firma übernimmt (optional)</legend>${tasks.map((t) => `<label class="check"><input type="checkbox" name="sub-a-task" value="${esc(t.id)}"><span>${esc(t.label || 'Leistung')} <span class="muted">${esc(`${t.start || ''}–${t.end || ''}`)}</span></span></label>`).join('')}<p class="note">Gewählte Leistungen gelten im Zeitraum als vergeben: Sie sind in der Wochenübersicht nicht offen, die eigenen Leute werden dafür nicht eingeteilt.</p></fieldset>`
+      : '<p class="muted wide">Für dieses Objekt gibt es keine Leistungen in der Planung.</p>'
+    : ''
+  return `<div class="form-grid sub-up"><label class="field"><span>Objekt</span><select id="sub-a-obj" data-change="sub-a-objsel">${options([['', '– wählen –'], ...objects.map((o) => [o.id, o.name])], f.objectId)}</select></label><label class="field wide"><span>Leistung</span><input type="text" id="sub-a-scope" maxlength="120" value="${esc(f.scope)}"></label><label class="field"><span>Ab</span><input type="date" id="sub-a-from" value="${esc(f.from)}"></label><label class="field"><span>Bis (optional)</span><input type="date" id="sub-a-to" value="${esc(f.to)}"></label><label class="field"><span>Preis (€)</span><input type="text" inputmode="decimal" id="sub-a-price" value="${esc(f.price)}"></label><label class="field"><span>je</span><select id="sub-a-unit">${options([['Monat', 'Monat'], ['Stunde', 'Stunde'], ['Einsatz', 'Einsatz'], ['Pauschale', 'Pauschale']], f.unit)}</select></label>${taskBoxes}<div class="actions"><button type="button" class="btn small" data-action="sub-asg-add">${ICON.plus} Einsatz</button></div></div>`
+}
+const readAsgForm = (m) => {
+  if (!document.getElementById('sub-a-obj')) return m.asgForm
+  m.asgForm = { objectId: val('sub-a-obj'), scope: val('sub-a-scope'), from: val('sub-a-from'), to: val('sub-a-to'), price: val('sub-a-price'), unit: val('sub-a-unit') }
+  return m.asgForm
+}
 
 function readDraft(m) {
   const d = m.draft
@@ -169,17 +190,27 @@ registerActions({
     if (gone && !compOf(d.id)?.docs?.some((x) => x.id === gone.id)) removeFile(gone.file)
     renderModal()
   },
+  'sub-a-objsel': () => {
+    const m = app.ui.modal
+    if (m?.type !== 'sub-edit') return
+    readDraft(m)
+    readAsgForm(m)
+    renderModal()
+  },
   'sub-asg-add': () => {
     const m = app.ui.modal
     if (m?.type !== 'sub-edit' || !editable()) return
     const d = readDraft(m)
-    const objectId = val('sub-a-obj')
+    const taskIds = [...document.querySelectorAll('input[name="sub-a-task"]:checked')].map((x) => x.value)
+    const f = readAsgForm(m)
+    const objectId = f.objectId
     if (!objectId) return toast('Bitte ein Objekt wählen.')
-    const to = val('sub-a-to')
-    const from = val('sub-a-from')
+    const { to, from } = f
     if (to && from && to < from) return toast('„Bis“ liegt vor „Ab“.')
-    const price = Number(String(val('sub-a-price')).replace(/\./g, '').replace(',', '.')) || 0
-    d.assignments = [...(d.assignments || []), { id: uid('se'), objectId, scope: val('sub-a-scope').trim(), from, to, price, unit: val('sub-a-unit') }]
+    if (taskIds.length && !from) return toast('Für Leistungen der Planung bitte „Ab“ angeben.')
+    const price = Number(String(f.price).replace(/\./g, '').replace(',', '.')) || 0
+    d.assignments = [...(d.assignments || []), { id: uid('se'), objectId, scope: String(f.scope || '').trim(), from, to, price, unit: f.unit, ...(taskIds.length ? { taskIds } : {}) }]
+    m.asgForm = null
     renderModal()
   },
   'sub-asg-del': (el) => {

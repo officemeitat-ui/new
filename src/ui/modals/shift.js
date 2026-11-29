@@ -35,7 +35,7 @@ function shiftModal(c, { key }) {
     `<span class="tag">${formatDate(inst.date, { year: true })}</span>`,
     `<span class="tag">${inst.startTime}–${inst.endTime}</span>`,
     `<span class="tag">${formatHours(inst.net)} h netto${inst.breakMin ? ` (−${inst.breakMin} min Pause)` : ''}</span>`,
-    `<span class="tag">${inst.staff} ${inst.staff === 1 ? 'Person' : 'Personen'}</span>`,
+    inst.external ? `<span class="tag">vergeben an ${esc(inst.external.name || 'Subunternehmer')}</span>` : `<span class="tag">${inst.staff} ${inst.staff === 1 ? 'Person' : 'Personen'}</span>`,
     ...inst.skills.map((s) => `<span class="tag">benötigt: ${esc(s)}</span>`),
     task ? `<span class="tag">Feiertag: ${esc(HOLIDAY_RULES[task.holidayRule || DEFAULT_HOLIDAY_RULE])}</span>` : '',
     inst.category === 'sonder' ? '<span class="tag special">Sonderleistung</span>' : '',

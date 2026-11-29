@@ -4820,6 +4820,7 @@ Unter Personal → „Subunternehmer“ stehen die Firmen, die für euch reinige
 4. Lieferant im Einkauf wählen: dann stehen die Kosten je Jahr dabei.
 
 > Tipp: Fehlt ein Pflicht-Nachweis oder läuft er ab, während die Firma eingesetzt ist, meldet sich „Zu erledigen“.
+> Tipp: Beim Einsatz die Leistungen der Planung anhaken: Sie gelten dann als vergeben (Zeile „Subunternehmer“ in der Wochenübersicht) und werden nicht mit eigenen Leuten besetzt. Eine gesperrte Firma gibt sie zurück.
 > Tipp: Ob die Auftraggeberhaftung gilt, mit der Lohnverrechnung klären.
 
 *Vollzugriff, Buchhaltung (bearbeiten), Objektleitung (lesen)*

@@ -43,6 +43,13 @@ function openChip(c, inst) {
     <span class="chip-time">${inst.startTime}–${inst.endTime}</span><span class="chip-flags"><span class="flag error">${missing}</span></span><span class="chip-obj">${esc(obj.short || obj.name)}</span></button>`
 }
 
+/** Einsatz, den ein Subunternehmer übernimmt (Personal → Subunternehmer): eigene Zeile, nicht offen. */
+function externChip(c, inst) {
+  const obj = objectOf(c, inst)
+  return `<button class="chip extern" style="--obj:var(--o${obj.color})" data-action="open-shift" data-key="${esc(inst.key)}" title="${esc(`${obj.name} – ${inst.label}: vergeben an ${inst.external.name}`)}">
+    <span class="chip-time">${inst.startTime}–${inst.endTime}</span><span class="chip-obj">${esc(obj.short || obj.name)}</span><span class="chip-ext">${esc(inst.external.name)}</span></button>`
+}
+
 function weekFlags(c, emp) {
   const issues = c.validation.byEmployee.get(emp.id) || []
   if (!issues.length) return ''
@@ -125,6 +132,10 @@ function mobileWeek(c) {
     <div class="m-swipe">
       <h2 class="m-date">${WEEKDAY_LONG[isoWeekday(date) - 1]}, ${formatDate(date, { weekday: false })}${holiday ? ` <span class="pill info">${esc(holiday.name)}</span>` : ''}</h2>
       <details class="m-filter" ${app.ui.team || app.ui.search ? 'open' : ''}><summary>${ICON.search} Filter${app.ui.team || app.ui.search ? ` <span class="pill info">${esc([app.ui.team, app.ui.search].filter(Boolean).join(' · '))}</span>` : ''}</summary>${filterBar(c, { problems: false })}</details>
+      ${(() => {
+        const ext = c.week.filter((i) => i.date === date && i.status !== 'cancelled' && i.external && inTeam(i)).sort(byStart)
+        return ext.length ? `<section class="m-extern"><h3>Subunternehmer (${ext.length})</h3><div class="m-chips">${ext.map((inst) => externChip(c, inst)).join('')}</div></section>` : ''
+      })()}
       ${open.length ? `<section class="m-open"><h3>Offen (${open.length})</h3><div class="m-chips">${open.map((inst) => openChip(c, inst)).join('')}</div><p class="note">Antippen: wer kann einspringen?</p></section>` : '<p><span class="pill ok">An diesem Tag alles besetzt</span></p>'}
       <section class="m-list">${cards.join('') || '<p class="empty">Niemand eingeteilt.</p>'}</section>
       ${free.length ? `<details class="m-free"><summary>Frei an diesem Tag (${free.length})</summary><p>${free.map((e) => `<button class="link-btn" data-action="open-person" data-emp="${esc(e.id)}">${esc(e.name)}</button>`).join(' · ')}</p></details>` : ''}
@@ -139,6 +150,9 @@ function weekView(c) {
   const openByDay = c.days.map((d) => c.week.filter((i) => i.date === d && i.status !== 'cancelled' && c.state.count(i.key) < i.staff && inTeam(i)).sort(byStart))
   const openTotal = openByDay.reduce((s, l) => s + l.reduce((t, i) => t + i.staff - c.state.count(i.key), 0), 0)
   const openRow = `<tr class="open-row"><th class="name-col">Offene Einsätze</th>${openByDay.map((list, i) => `<td class="${dayClass(c, c.days[i])}" data-drop="" data-date="${c.days[i]}"><div class="cell-stack">${list.map((inst) => openChip(c, inst)).join('')}</div></td>`).join('')}<td class="sum">${openTotal ? `<strong>${openTotal} offen</strong>` : 'alles besetzt'}</td></tr>`
+  const externByDay = c.days.map((d) => c.week.filter((i) => i.date === d && i.status !== 'cancelled' && i.external && inTeam(i)).sort(byStart))
+  const externTotal = externByDay.reduce((s, l) => s + l.length, 0)
+  const externRow = externTotal ? `<tr class="extern-row"><th class="name-col">Subunternehmer</th>${externByDay.map((list, i) => `<td class="${dayClass(c, c.days[i])}"><div class="cell-stack">${list.map((inst) => externChip(c, inst)).join('')}</div></td>`).join('')}<td class="sum">${externTotal} vergeben</td></tr>` : ''
   const published = app.data.published || {}
   const employees = filteredEmployees(c)
   let lastTeam = null
@@ -163,7 +177,7 @@ function weekView(c) {
     .join('')
 
   return `${filterBar(c)}
-  <div class="grid-wrap"><table class="grid"><thead><tr><th class="name-col">Mitarbeiter:in <span class="muted">(${employees.length})</span></th>${dayHeads(c)}<th class="sum-col">Woche</th></tr></thead><tbody>${openRow}${rows || `<tr><td colspan="9" class="muted">Keine Treffer für den Filter.</td></tr>`}</tbody></table></div>
+  <div class="grid-wrap"><table class="grid"><thead><tr><th class="name-col">Mitarbeiter:in <span class="muted">(${employees.length})</span></th>${dayHeads(c)}<th class="sum-col">Woche</th></tr></thead><tbody>${openRow}${externRow}${rows || `<tr><td colspan="9" class="muted">Keine Treffer für den Filter.</td></tr>`}</tbody></table></div>
   <div class="legend">
     <span><span class="flag error">!</span> Verstoß</span><span><span class="flag warning">!</span> prüfen</span><span><span class="flag info">i</span> Hinweis (Zuschlag, Nachtarbeit)</span>
     <span><span class="flag sub">V</span> Vertretung</span><span><span class="flag sub">↷</span> verschoben</span><span><span class="flag lock">${ICON.lock}</span> fixiert</span>
