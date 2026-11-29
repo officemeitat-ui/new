@@ -230,6 +230,27 @@ lazy(BUERO, {
   todo: ['sicherung'],
 })
 
+// automationen.js: Wenn-Dann-Regeln (Aufgabe oder Hinweis, auf Wunsch nach Freigabe), ausgeführt mit „Zu erledigen“. Kürzel aut-
+lazy(BUERO, {
+  views: [
+    {
+      id: 'automationen',
+      order: 151,
+      label: 'Automatisierungen',
+      group: 'stamm',
+      section: 'ki',
+      module: '*',
+      noWeek: true,
+      available: () => !app.access || app.access.all || ['fakturierung', 'planung', 'reklamationen', 'geraete', 'unterweisungen', 'einkauf'].some((m) => app.access.sees(m)),
+      icon: '<path d="M13 3 5 13.5h6L10 21l9-11h-6z"/>',
+      text: 'Wenn-Dann-Regeln: Aufgabe oder Hinweis, auf Wunsch nach Freigabe',
+    },
+  ],
+  modals: 'aut-edit',
+  actions: 'aut-edit aut-template aut-redraw aut-save aut-toggle aut-del aut-approve aut-reject aut-done aut-open',
+  todo: ['automationen'],
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

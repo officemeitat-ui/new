@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 453 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 454 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -13,7 +13,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (77)
-- [Bedienung & Allgemeines](#bedienung-allgemeines) (42)
+- [Bedienung & Allgemeines](#bedienung-allgemeines) (43)
 - [Begriffe](#begriffe)
 
 ## Start & Übersicht
@@ -5704,6 +5704,22 @@ Cleo beantwortet Fragen mit den Zahlen der App, z. B. „Welche Objekte haben im
 > Tipp: Das Angebot rechnet wie die Kalkulation (Leistungswerte, Zuschläge, Lohn).
 
 *alle mit Assistent; Zahlen je nach Rolle*
+
+### Automatisierungen: Wenn-Dann-Regeln
+
+*In der App: Automatisierungen*
+
+Unter Cleo KI → „Automatisierungen“ legst du Regeln an: Wenn etwas eintritt (Rechnung überfällig, Krankmeldung, Reklamation ohne Maßnahme, Vertragsfrist, Geräteprüfung, Frist einer Person, Eingangsrechnung, Liquidität), dann legt die App eine Aufgabe an oder zeigt einen Hinweis – sofort oder erst nach deiner Freigabe.
+
+1. „Automatisierungen“ öffnen.
+2. Eine Vorlage wählen oder „Neue Regel“: Wenn, Zahl (z. B. 14 Tage), Dann, zuständige Person.
+3. Bei „Erst nach Freigabe“ wartet jeder Fall in „Zu erledigen“ auf „Freigeben“ oder „Verwerfen“.
+
+> Tipp: Gesendet oder gebucht wird nie etwas von selbst.
+> Tipp: Jeder Fall wird nur einmal angelegt; die nächste Mahnstufe ist ein neuer Fall.
+> Tipp: Ausgeführt wird, wenn jemand mit den Rechten des Bereichs die App offen hat.
+
+*alle Büro-Rollen; Regeln nur zu eigenen Bereichen*
 
 ### E-Mail direkt aus der App
 

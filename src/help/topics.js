@@ -3707,6 +3707,18 @@ export const TOPICS = [
     roles: 'alle mit Assistent; Zahlen je nach Rolle',
   },
   {
+    id: 'automatisierungen',
+    section: 'allgemein',
+    view: 'automationen',
+    title: 'Automatisierungen: Wenn-Dann-Regeln',
+    q: ['automatisierung', 'wenn dann', 'regel anlegen', 'automatisch aufgabe', 'workflow', 'freigabe regel', 'automatisch erinnern'],
+    answer: 'Unter Cleo KI → „Automatisierungen“ legst du Regeln an: Wenn etwas eintritt (Rechnung überfällig, Krankmeldung, Reklamation ohne Maßnahme, Vertragsfrist, Geräteprüfung, Frist einer Person, Eingangsrechnung, Liquidität), dann legt die App eine Aufgabe an oder zeigt einen Hinweis – sofort oder erst nach deiner Freigabe.',
+    steps: ['„Automatisierungen“ öffnen.', 'Eine Vorlage wählen oder „Neue Regel“: Wenn, Zahl (z. B. 14 Tage), Dann, zuständige Person.', 'Bei „Erst nach Freigabe“ wartet jeder Fall in „Zu erledigen“ auf „Freigeben“ oder „Verwerfen“.'],
+    tips: ['Gesendet oder gebucht wird nie etwas von selbst.', 'Jeder Fall wird nur einmal angelegt; die nächste Mahnstufe ist ein neuer Fall.', 'Ausgeführt wird, wenn jemand mit den Rechten des Bereichs die App offen hat.'],
+    related: ['aufgaben', 'zu-erledigen', 'cleo-geschaeftsfuehrung'],
+    roles: 'alle Büro-Rollen; Regeln nur zu eigenen Bereichen',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

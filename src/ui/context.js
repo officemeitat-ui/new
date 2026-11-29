@@ -148,7 +148,7 @@ const NAV_ORDER = {
   betrieb: ['material', 'geraete', 'fahrzeuge', 'fahrtenbuch'],
   finanzen: ['fakturierung', 'einkauf', 'kassenbuch', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'controlling', 'rentabilitaet'],
   vertrieb: ['vertrieb'],
-  ki: ['assistenz', 'posteingang', 'anleitung'],
+  ki: ['assistenz', 'automationen', 'posteingang', 'anleitung'],
   verwaltung: ['rules', 'berechtigungen', 'aenderungen', 'system', 'sicherung'],
 }
 const SECTION_OF_VIEW = Object.fromEntries(Object.entries(NAV_ORDER).flatMap(([s, ids]) => ids.map((id) => [id, s])))

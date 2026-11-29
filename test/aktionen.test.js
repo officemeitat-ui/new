@@ -483,7 +483,7 @@ const DYNAMISCH = [
   { file: 'src/ui/app.js', kind: 'ACTIONS[…]', expr: 'e.target.dataset.change', why: 'Änderung: Name aus data-change', props: true },
   { file: 'src/ui/app.js', kind: 'ACTIONS[…]', expr: 'e.target.dataset.input', why: 'Tippen: Name aus data-input', props: true },
   { file: 'src/ui/context.js', kind: 'ACTIONS[…]', expr: 'name', why: 'Registrierung (registerActions, registerLazy)', props: true },
-  { file: 'src/ui/context.js', kind: 'ACTIONS[…]', expr: 'name', why: 'ensureAction(name): Modul laden, dann aufrufen', helper: { fn: 'ensureAction', arg: 0, in: ALL, props: ['name', 'a.action'] } },
+  { file: 'src/ui/context.js', kind: 'ACTIONS[…]', expr: 'name', why: 'ensureAction(name): Modul laden, dann aufrufen', helper: { fn: 'ensureAction', arg: 0, in: ALL, props: ['name', 'a.action', 'ref.action'] } },
   { file: 'src/ui/context.js', kind: 'ACTIONS[…]', expr: 'name', why: 'Posteingang: run(name, …) über ensureAction', helper: { fn: 'run', arg: 0, in: ['src/ui/views/posteingang.js'] } },
   { file: 'src/ui/help.js', kind: 'ACTIONS[…]', expr: 't.action.action', why: 'Knopf eines Hilfe-Themas: action: { action: … } in help/topics.js', props: true },
   { file: 'src/ui/help.js', kind: 'data-action', expr: '${spot}', why: 'Auswahl [data-action="…"] zum Hervorheben, Name aus dem Hilfe-Thema (action oder spot, geprüft in help-topics.test.js)', props: true },
