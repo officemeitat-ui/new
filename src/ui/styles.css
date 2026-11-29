@@ -3492,3 +3492,7 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .fki { margin: 6px 0; display: grid; gap: 6px; }
 .fki-result { background: var(--info-soft, var(--accent-soft)); border-radius: var(--radius-card); padding: 8px 10px; overflow-wrap: anywhere; }
 .fki-result ul { margin: 4px 0; padding-left: 1.1rem; }
+
+/* Webhook-Ziele (Automatisierungen) */
+.aut-hook-events { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 12px; }
+.aut-secret code { word-break: break-all; }

@@ -5,6 +5,7 @@
 
 import { TourStore } from '../storage/matten-touren.js'
 import { createOfflineCache, memoryCache } from '../storage/offline.js'
+import { encryptedCache } from '../storage/geraet-verschluesselung.js'
 import { app } from './context.js'
 
 const listeners = new Set()
@@ -18,7 +19,7 @@ export function tourStore() {
   const name = app.user && app.store.kind === 'sharepoint' ? `dienstplan-offline:${app.user.id || app.user.email}:mattentouren` : ''
   shared = new TourStore({
     store: app.store,
-    cache: name ? createOfflineCache(name) : memoryCache(),
+    cache: name ? encryptedCache(createOfflineCache(name)) : memoryCache(),
     onChange: () => listeners.forEach((fn) => fn()),
     canWrite: (path) => (app.service?.rights?.write ? app.service.rights.write(path) : true),
   })

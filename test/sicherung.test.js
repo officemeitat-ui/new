@@ -203,3 +203,25 @@ test('Sicherung: Dateiname und Größe lesbar', () => {
   assert.equal(sichZipName('2026-11-09', 'Reinigung & Co'), 'Reinigung-Co-Sicherung-2026-11-09.zip')
   assert.deepEqual([980, 12 * 1024, 3.4 * 1024 ** 2, 1.2 * 1024 ** 3].map(sichGroesse), ['980 B', '12 KB', '3,4 MB', '1,2 GB'])
 })
+
+test('Wiederherstellungstest: jede JSON-Datei öffnen, Stammdaten nötig, Erinnerung vierteljährlich', async () => {
+  const { sichLesetest, sichTestErgebnis, sichTestFaellig, SICH_TEST_EVERY } = await import('../src/core/sicherung.js')
+  const enc = new TextEncoder()
+  const files = { 'daten/stammdaten.json': enc.encode('{"employees":[]}'), 'objekte/objekte.json': enc.encode('[]'), 'kaputt.json': enc.encode('{nicht'), 'fotos/a.jpg': enc.encode('x') }
+  const manifest = { erstellt: '2026-11-01T10:00:00Z', dateien: Object.keys(files).map((pfad) => ({ pfad })).concat([{ pfad: 'fehlt.json' }]) }
+  const lt = await sichLesetest(manifest, async (p) => files[p] || null)
+  assert.equal(lt.ok, 2)
+  assert.deepEqual(lt.fehler.map((f) => f.pfad), ['kaputt.json', 'fehlt.json'])
+  const ohne = await sichLesetest({ dateien: [{ pfad: 'objekte/objekte.json' }] }, async (p) => files[p])
+  assert.match(ohne.fehler[0].grund, /ohne Stammdaten/)
+  const leer = await sichLesetest({ dateien: [{ pfad: 'daten/stammdaten.json' }] }, async () => enc.encode('{}'))
+  assert.match(leer.fehler[0].grund, /ohne Liste der Mitarbeitenden/)
+  const r = sichTestErgebnis({ name: 'Cleanos-Sicherung.zip', manifest, pruefung: { falsch: 0, fehlt: 0 }, lesetest: { ok: 3, fehler: [] }, datum: '2026-11-02', at: 'x', by: 'Büro' })
+  assert.deepEqual([r.ok, r.fehler, r.dateien, r.gesichert], [true, 0, 5, '2026-11-01T10:00:00Z'])
+  assert.equal(sichTestErgebnis({ pruefung: { falsch: 1 }, lesetest: lt }).ok, false)
+  assert.equal(SICH_TEST_EVERY, 90)
+  assert.equal(sichTestFaellig({}, '2026-11-02').faellig, true)
+  assert.equal(sichTestFaellig({ test: { datum: '2026-10-01', ok: true } }, '2026-11-02').faellig, false)
+  assert.equal(sichTestFaellig({ test: { datum: '2026-10-01', ok: false } }, '2026-11-02').faellig, true, 'mit Fehlern: wieder fällig')
+  assert.equal(sichTestFaellig({ test: { datum: '2026-08-01', ok: true } }, '2026-11-02').faellig, true)
+})

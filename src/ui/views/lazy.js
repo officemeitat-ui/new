@@ -219,7 +219,7 @@ lazy(BUERO, {
 // system.js
 lazy(BUERO, {
   views: [{ id: 'system', order: 130, label: 'Systemcheck', group: 'stamm', module: 'verwaltung', noWeek: true, available: () => !app.access || !!app.access.all, text: 'Inbetriebnahme prüfen' }],
-  actions: 'system-run system-copy system-tab system-data',
+  actions: 'system-run system-copy system-tab system-data sys-err-copy sys-err-clear sys-err-reload sys-err-clear-all',
 })
 
 // sicherung.js: Datensicherung (nur Vollzugriff; ZIP mit manifest.json, prüfen, einzeln zurückspielen, Erinnerung in
@@ -230,7 +230,7 @@ lazy(BUERO, {
   todo: ['sicherung'],
 })
 
-// automationen.js: Wenn-Dann-Regeln (Aufgabe oder Hinweis, auf Wunsch nach Freigabe), ausgeführt mit „Zu erledigen“. Kürzel aut-
+// automationen.js: Wenn-Dann-Regeln (Aufgabe, Hinweis oder Webhook, auf Wunsch nach Freigabe), ausgeführt mit „Zu erledigen“. Kürzel aut-
 lazy(BUERO, {
   views: [
     {
@@ -243,11 +243,11 @@ lazy(BUERO, {
       noWeek: true,
       available: () => !app.access || app.access.all || ['fakturierung', 'planung', 'reklamationen', 'geraete', 'unterweisungen', 'einkauf'].some((m) => app.access.sees(m)),
       icon: '<path d="M13 3 5 13.5h6L10 21l9-11h-6z"/>',
-      text: 'Wenn-Dann-Regeln: Aufgabe oder Hinweis, auf Wunsch nach Freigabe',
+      text: 'Wenn-Dann-Regeln: Aufgabe, Hinweis oder Webhook, auf Wunsch nach Freigabe',
     },
   ],
-  modals: 'aut-edit',
-  actions: 'aut-edit aut-template aut-redraw aut-save aut-toggle aut-del aut-approve aut-reject aut-done aut-open',
+  modals: 'aut-edit aut-hook',
+  actions: 'aut-edit aut-template aut-redraw aut-save aut-toggle aut-del aut-approve aut-reject aut-done aut-open aut-hook-reload aut-hook-edit aut-hook-save aut-hook-del aut-hook-secret aut-hook-test aut-hook-copy aut-hook-hide',
   todo: ['automationen'],
 })
 

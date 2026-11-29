@@ -13,11 +13,14 @@ import {
   sichAuswahl,
   sichFaellig,
   sichGroesse,
+  sichLesetest,
   sichManifest,
   sichPruefen,
   sichPruefsumme,
   sichRechte,
   sichRueckwegPfad,
+  sichTestErgebnis,
+  sichTestFaellig,
   sichVergleich,
   sichZipBauen,
   sichZipLesen,
@@ -238,6 +241,13 @@ async function pruefen(file) {
     p.phase = 'vergleichen'
     redraw(true)
     p.vergleich = sichVergleich(z.manifest, await a.liste())
+    // Wiederherstellungstest: jede JSON-Datei öffnen; Ergebnis in den Einstellungen (Erinnerung vierteljährlich)
+    p.lesetest = await sichLesetest(z.manifest, z.lesen)
+    p.test = sichTestErgebnis({ name: file.name, manifest: z.manifest, pruefung: p.pruefung, lesetest: p.lesetest, datum: todayISO(), at: new Date().toISOString(), by: app.user?.name || '' })
+    if (!app.readOnly && app.data) {
+      app.data.settings = { ...(app.data.settings || {}), sicherung: { ...settings(), test: p.test } }
+      persist()
+    }
     p.phase = 'fertig'
   } catch (err) {
     p.fehler = message(err)
@@ -293,7 +303,10 @@ function statusBlock(today) {
   const lastText = f.datum ? formatDate(f.datum, { weekday: false, year: true }) : 'noch keine'
   const sub = f.datum ? [f.tage === 0 ? 'heute' : f.tage === 1 ? 'gestern' : `vor ${f.tage} Tagen`, s.by, s.dateien ? plural(s.dateien, 'Datei', 'Dateien') : '', s.bytes ? sichGroesse(s.bytes) : '', s.fehler ? `${s.fehler} mit Fehler` : ''].filter(Boolean).join(' · ') : 'Erinnerung in „Zu erledigen“'
   const every = `<label class="field sich-every"><span>Erinnerung</span><select id="sich-every" data-change="sich-every">${SICH_EVERY_CHOICES.map((d) => `<option value="${d}" ${d === f.every ? 'selected' : ''}>alle ${d} Tage</option>`).join('')}</select></label>`
-  return `<div class="sich-tiles">${tile('Letzte Sicherung', esc(lastText), sub, f.faellig ? 'warn' : '')}${tile('Nächste fällig', f.faellig ? 'jetzt' : esc(formatDate(addDays(f.datum, f.every), { weekday: false, year: true })), `alle ${f.every} Tage`)}</div>${every}`
+  const t = sichTestFaellig(s, today)
+  const testText = t.datum ? `${formatDate(t.datum, { weekday: false, year: true })}${t.ok ? '' : ' – mit Fehlern'}` : 'noch keiner'
+  const testSub = t.datum ? `${t.tage === 0 ? 'heute' : `vor ${t.tage} Tagen`}${s.test?.by ? ` · ${s.test.by}` : ''} · alle ${t.every} Tage` : `ZIP-Datei unten prüfen · alle ${t.every} Tage`
+  return `<div class="sich-tiles">${tile('Letzte Sicherung', esc(lastText), sub, f.faellig ? 'warn' : '')}${tile('Nächste fällig', f.faellig ? 'jetzt' : esc(formatDate(addDays(f.datum, f.every), { weekday: false, year: true })), `alle ${f.every} Tage`)}${tile('Wiederherstellungstest', esc(testText), testSub, t.faellig ? 'warn' : '')}</div>${every}`
 }
 
 function downloadBlock(a) {
@@ -378,7 +391,11 @@ function pruefBlock() {
             <div class="actions"><button class="btn danger" data-action="sich-restore">Ja, zurückspielen</button><button class="btn" data-action="sich-restore-no">Abbrechen</button></div></div>`
         : `<div class="actions"><button class="btn" data-action="sich-restore" ${nWahl && !p.laeuft ? '' : 'disabled'}>${ICON.upload} Ausgewählte zurückspielen${nWahl ? ` (${nWahl})` : ''}</button></div><p class="note">Nur einzeln ausgewählte Dateien, nur nach Bestätigung. Vorher kommt der aktuelle Stand nach ${SICH_RUECKWEG}/&lt;Datum&gt;/ im Ordner ${esc(ablage()?.ordner || 'Plattform')}.</p>`
       : ''
-  return `${input}${head}${sums}${badList}<h4>Vergleich mit dem aktuellen Stand</h4>${counts}${diff.length ? `<ul class="sich-list sich-diff">${rows}</ul>${more}` : '<p class="muted">Alle Dateien der Sicherung sind unverändert.</p>'}${restore}`
+  const lt = p.lesetest
+  const testBanner = lt
+    ? `<div class="banner ${p.test?.ok ? '' : 'warn-banner'} sich-test" role="status"><p><strong>Wiederherstellungstest ${p.test?.ok ? 'bestanden' : 'nicht bestanden'}:</strong> ${plural(lt.ok, 'Datei', 'Dateien')} geöffnet${lt.fehler.length ? `, ${plural(lt.fehler.length, 'Problem', 'Probleme')}` : ', die App könnte aus dieser Sicherung wieder starten'}.${app.readOnly ? '' : ' Ergebnis gespeichert (nächste Erinnerung in 90 Tagen).'}</p>${lt.fehler.length ? `<ul class="sich-list">${lt.fehler.slice(0, MAX_LISTE).map((x) => `<li><span class="flag error">!</span><div><code>${esc(x.pfad)}</code> <span class="muted">${esc(x.grund)}</span></div></li>`).join('')}</ul>` : ''}</div>`
+    : ''
+  return `${input}${head}${sums}${badList}${testBanner}<h4>Vergleich mit dem aktuellen Stand</h4>${counts}${diff.length ? `<ul class="sich-list sich-diff">${rows}</ul>${more}` : '<p class="muted">Alle Dateien der Sicherung sind unverändert.</p>'}${restore}`
 }
 
 function sicherungView() {
@@ -447,12 +464,17 @@ registerTodo({
   compute: (today) => {
     if (!mayUse() || app.store?.kind !== 'sharepoint') return []
     const f = sichFaellig(settings(), today)
-    return f.faellig ? [{ id: `sich:${f.datum || 'nie'}:${f.every}`, ...f }] : []
+    const t = sichTestFaellig(settings(), today)
+    // Test erst, wenn es eine Sicherung gibt
+    return [...(f.faellig ? [{ id: `sich:${f.datum || 'nie'}:${f.every}`, ...f }] : []), ...(f.datum && t.faellig ? [{ id: `sicht:${t.datum || 'nie'}`, test: true, ...t }] : [])]
   },
   render: (items) =>
     items
-      .map(
-        (f) => `<div class="todo-item"><span class="flag warning">!</span><div class="todo-text"><strong>${f.datum ? `Letzte Sicherung vor ${plural(f.tage, 'Tag', 'Tagen')}` : 'Noch keine Datensicherung'}</strong><br><span class="muted">Alle ${f.every} Tage alle Daten aus SharePoint als ZIP-Datei sichern (einstellbar in „Datensicherung“).</span></div>
+      .map((f) =>
+        f.test
+          ? `<div class="todo-item"><span class="flag warning">!</span><div class="todo-text"><strong>${f.datum ? (f.ok ? `Letzter Wiederherstellungstest vor ${plural(f.tage, 'Tag', 'Tagen')}` : 'Letzter Wiederherstellungstest mit Fehlern') : 'Noch kein Wiederherstellungstest'}</strong><br><span class="muted">Vierteljährlich eine Sicherung prüfen: ZIP-Datei in „Datensicherung“ wählen – jede Datei wird geöffnet.</span></div>
+        <button class="btn small" data-action="view" data-view="${VIEW}">Sicherung prüfen</button></div>`
+          : `<div class="todo-item"><span class="flag warning">!</span><div class="todo-text"><strong>${f.datum ? `Letzte Sicherung vor ${plural(f.tage, 'Tag', 'Tagen')}` : 'Noch keine Datensicherung'}</strong><br><span class="muted">Alle ${f.every} Tage alle Daten aus SharePoint als ZIP-Datei sichern (einstellbar in „Datensicherung“).</span></div>
         <button class="btn small primary" data-action="view" data-view="${VIEW}">Jetzt sichern</button></div>`,
       )
       .join(''),

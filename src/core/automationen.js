@@ -1,13 +1,15 @@
 // Automatisierungen (Cleo KI → Automatisierungen, Kürzel aut-): Wenn-Dann-Regeln ohne Programmieren. „Wenn“ ist ein Auslöser
 // aus den Daten der App (Rechnung überfällig, Krankmeldung, neue Reklamation, Vertragsfrist, Geräteprüfung, Frist einer
 // Person, Eingangsrechnung fällig, Liquiditätsengpass), „Dann“ legt eine interne Aufgabe an oder zeigt einen Hinweis in
-// „Zu erledigen“ – sofort oder erst nach Freigabe. Nichts wird gesendet oder gebucht: Aufgaben und Hinweise führen zur
+// „Zu erledigen“ – sofort oder erst nach Freigabe. Nichts wird gebucht, an Kunden geschickt o. Ä.: Aufgaben und Hinweise führen zur
 // passenden Stelle der App, dort entscheidet die Person. Reine Funktionen (test/automationen.test.js); Oberfläche und
 // Ausführung: ui/views/automationen.js. Gespeichert in assistenz/entscheidungen.json → automations { rules[], log[] }.
 //
-// Regel: { id, name, active, trigger, param (Zahl je Auslöser), then: 'aufgabe' | 'hinweis', approval (erst Freigabe),
+// „Dann“ kann auch einen Webhook senden (dienste.php am Webspace an Power Automate, Make, Zapier …; nur Regel und Fall).
+// Regel: { id, name, active, trigger, param (Zahl je Auslöser), then: 'aufgabe' | 'hinweis' | 'webhook', approval (erst Freigabe),
 //          assignee { name, email } | null, dueDays (Aufgabe fällig in Tagen), priority, createdAt/By, updatedAt/By }
-// Vermerk: { id: `${ruleId}|${key}`, ruleId, key, state: 'freigegeben' | 'verworfen' | 'erledigt' | 'angelegt', at, by,
+// Vermerk: { id: `${ruleId}|${key}`, ruleId, key, state: 'freigegeben' | 'verworfen' | 'erledigt' | 'angelegt' | 'gesendet'
+//            | 'kein-ziel', at, by,
 //            taskId? } – je Regel und Fall einmal; ein Fall (key) kommt wieder, wenn sich sein Schlüssel ändert (z. B. die
 //            nächste Mahnstufe, eine neue Prüfung).
 
@@ -97,7 +99,7 @@ export const TRIGGERS = {
   },
 }
 
-export const THEN_LABELS = { aufgabe: 'Aufgabe anlegen', hinweis: 'Hinweis in „Zu erledigen“' }
+export const THEN_LABELS = { aufgabe: 'Aufgabe anlegen', hinweis: 'Hinweis in „Zu erledigen“', webhook: 'Webhook senden (Power Automate, Make …)' }
 
 /** Vorlagen (die Beispiele der Geschäftsführung). */
 export const TEMPLATES = [
@@ -177,6 +179,14 @@ export const autoTasks = (hits) => hits.filter((h) => h.rule.then === 'aufgabe' 
 export const pendingApproval = (hits) => hits.filter((h) => h.rule.approval && h.state === 'neu')
 /** Hinweise für „Zu erledigen“ (ohne Freigabe sofort, sonst nach der Freigabe), bis erledigt. */
 export const notices = (hits) => hits.filter((h) => h.rule.then === 'hinweis' && ((!h.rule.approval && h.state === 'neu') || h.state === 'freigegeben'))
+
+/** Webhooks, die jetzt zu senden sind (ohne Freigabe sofort, sonst nach der Freigabe); einmal je Fall. */
+export const webhooksDue = (hits) => hits.filter((h) => h.rule.then === 'webhook' && ((!h.rule.approval && h.state === 'neu') || h.state === 'freigegeben'))
+
+/** Inhalt eines Webhooks: Regel, Auslöser und der Fall (Titel, Text, Bereich der App) – keine weiteren Daten. */
+export function webhookData(hit) {
+  return { regel: hit.rule.name, ausloeser: hit.rule.trigger, ausloeserText: TRIGGERS[hit.rule.trigger]?.label || '', fall: hit.id, titel: hit.item.title, text: hit.item.text || '', bereich: hit.item.ref?.view || '' }
+}
 
 /** Felder der Aufgabe zu einem Fall (core/aufgaben.js → createTask). */
 export function taskFields(rule, item, { today }) {

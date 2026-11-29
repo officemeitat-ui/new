@@ -4,7 +4,7 @@
 // Kennung), Hinweise und Freigaben stehen in „Zu erledigen“. Jede Person sieht nur Regeln zu Bereichen, die sie sehen darf.
 // Rechenkern: core/automationen.js; Aufgaben: core/aufgaben.js. Gespeichert in assistenz/entscheidungen.json → automations.
 
-import { autoTasks, evaluate, logEntry, newRule, notices, paramOf, pendingApproval, pruneLog, ruleProblem, ruleText, taskFields, TEMPLATES, TRIGGERS, THEN_LABELS } from '../../core/automationen.js'
+import { autoTasks, evaluate, logEntry, newRule, notices, paramOf, pendingApproval, pruneLog, ruleProblem, ruleText, taskFields, TEMPLATES, TRIGGERS, THEN_LABELS, webhookData, webhooksDue } from '../../core/automationen.js'
 import { createTask } from '../../core/aufgaben.js'
 import { formatDate, todayISO } from '../../core/dates.js'
 import { geraeteRows } from '../../core/geraete.js'
@@ -14,6 +14,7 @@ import { dueList } from '../../core/trainings.js'
 import { contractReminders } from '../../core/vertraege.js'
 import { app, canEdit, closeModal, confirmStep, ensureAction, openModal, persist, registerActions, registerModal, registerView, renderModal, renderNow, toast } from '../context.js'
 import { invalidateTodo, refreshBell, registerTodo } from '../modals/todo.js'
+import { dienste, diensteVerfuegbar } from '../dienste.js'
 import { esc, ICON, modalFrame, options, uid, val } from '../shared.js'
 import { kpiHooks, rentAvailable } from './lazy.js'
 
@@ -83,7 +84,40 @@ export function runAutomations(today = todayISO()) {
     persist()
     if (created) toast(`${created} ${created === 1 ? 'Aufgabe' : 'Aufgaben'} aus Automatisierungen angelegt.`)
   }
+  const hooks = webhooksDue(hits)
+  if (hooks.length) sendHooks(hooks)
   return hits
+}
+
+// Webhooks über dienste.php; fehlgeschlagene frühestens nach 15 Minuten wieder (nicht bei jedem Berechnen)
+const TRIED = new Map()
+const RETRY_MS = 15 * 60e3
+async function sendHooks(hooks) {
+  if (!canWrite() || !diensteVerfuegbar()) return
+  const now = Date.now()
+  const due = hooks.filter((h) => !(now - (TRIED.get(h.id) || 0) < RETRY_MS))
+  if (!due.length) return
+  for (const h of due) TRIED.set(h.id, now)
+  let sent = 0
+  for (const h of due) {
+    try {
+      const r = await dienste('webhook-senden', { ereignis: h.rule.trigger, daten: webhookData(h) })
+      if (!r.ziele || r.gesendet > 0) {
+        const a = store()
+        a.log = logEntry(a.log, h, r.ziele ? 'gesendet' : 'kein-ziel', { by: by() })
+        h.state = r.ziele ? 'gesendet' : 'kein-ziel'
+        if (r.ziele) sent++
+      }
+    } catch {
+      /* bleibt offen, nächster Versuch nach RETRY_MS */
+    }
+  }
+  if (due.some((h) => ['gesendet', 'kein-ziel'].includes(h.state))) {
+    persist()
+    invalidateTodo()
+    if (app.ui.view === 'automationen') renderNow()
+  }
+  if (sent) toast(`${sent} ${sent === 1 ? 'Webhook' : 'Webhooks'} aus Automatisierungen gesendet.`)
 }
 
 // ---------------------------------------------------------------- „Zu erledigen“
@@ -125,9 +159,9 @@ function autView() {
     .log.filter((e) => rules.some((r) => r.id === e.ruleId))
     .sort((a, b) => String(b.at).localeCompare(String(a.at)))
     .slice(0, 15)
-  const STATE = { angelegt: 'Aufgabe angelegt', freigegeben: 'freigegeben', verworfen: 'verworfen', erledigt: 'erledigt' }
+  const STATE = { angelegt: 'Aufgabe angelegt', freigegeben: 'freigegeben', verworfen: 'verworfen', erledigt: 'erledigt', gesendet: 'Webhook gesendet', 'kein-ziel': 'kein Webhook-Ziel eingerichtet' }
   return `<div class="section-head"><div><h2>Automatisierungen</h2>
-      <p>Wenn-Dann-Regeln ohne Programmieren: Wenn etwas eintritt (z. B. eine Rechnung 14 Tage überfällig ist), legt die App eine Aufgabe an oder zeigt einen Hinweis – sofort oder erst nach deiner Freigabe. Gesendet oder gebucht wird nie etwas von selbst.</p></div>
+      <p>Wenn-Dann-Regeln ohne Programmieren: Wenn etwas eintritt (z. B. eine Rechnung 14 Tage überfällig ist), legt die App eine Aufgabe an, zeigt einen Hinweis oder meldet den Fall per Webhook an Power Automate o. Ä. – sofort oder erst nach deiner Freigabe. An Kunden geschickt oder gebucht wird nie etwas von selbst.</p></div>
       <div class="actions">${ed ? `<button class="btn primary" data-action="aut-edit">${ICON.plus} Neue Regel</button>` : ''}</div></div>
     ${pending.length ? `<h3>Wartet auf Freigabe (${pending.length})</h3><ul class="aut-cases">${pending.map((h) => caseRow(h, true)).join('')}</ul>` : ''}
     ${shown.length ? `<h3>Hinweise (${shown.length})</h3><ul class="aut-cases">${shown.map((h) => caseRow(h, false)).join('')}</ul>` : ''}
@@ -135,8 +169,70 @@ function autView() {
     ${ruleRows ? `<div class="table-wrap"><table class="data"><thead><tr><th>Regel</th><th class="num">Fälle jetzt</th><th></th></tr></thead><tbody>${ruleRows}</tbody></table></div>` : '<p class="empty">Noch keine Regel. Mit einer Vorlage starten:</p>'}
     ${ed ? `<div class="aut-templates">${TEMPLATES.filter((t) => sees(TRIGGERS[t.trigger].module)).map((t) => `<button class="btn small" data-action="aut-template" data-i="${TEMPLATES.indexOf(t)}">${ICON.plus} ${esc(t.name)}</button>`).join('')}</div>` : ''}
     ${log.length ? `<details class="aut-log"><summary>Zuletzt (${log.length})</summary><ul>${log.map((e) => `<li>${esc(formatDate(String(e.at).slice(0, 10), { year: true }))} · ${esc(STATE[e.state] || e.state)} · ${esc(e.title || e.key)}${e.by ? ` · ${esc(e.by)}` : ''}</li>`).join('')}</ul></details>` : ''}
+    ${hookSection()}
     <p class="note">Aufgaben stehen unter „Aufgaben“, Hinweise und Freigaben auch in „Zu erledigen“. Ausgeführt wird, wenn jemand mit den Rechten des Bereichs die App offen hat.</p>`
 }
+
+// ---------------------------------------------------------------- Webhook-Ziele (nur Vollzugriff, dienste.php)
+
+const H = { data: null, loading: false, error: '', secret: '' }
+const fullAccess = () => !app.access || !!app.access.all
+async function loadHooks() {
+  H.loading = true
+  H.error = ''
+  try {
+    H.data = await dienste('webhooks')
+  } catch (err) {
+    H.error = err.message
+  }
+  H.loading = false
+  if (app.ui.view === 'automationen') renderNow()
+}
+const eventLabel = (e) => TRIGGERS[e]?.label || (e === 'test' ? 'Test' : e)
+
+function hookSection() {
+  if (!fullAccess()) return ''
+  const head = '<h3>Webhooks</h3>'
+  if (!diensteVerfuegbar()) return `${head}<p class="note">Mit „Dann: Webhook senden“ gehen Fälle an Power Automate, Make, Zapier o. Ä. Das geht im Betrieb mit SharePoint über den Webspace (dienste.php); die Adressen liegen nur dort.</p>`
+  if (!H.data && !H.loading && !H.error) loadHooks()
+  if (H.loading && !H.data) return `${head}<p class="muted" role="status">Lädt …</p>`
+  if (H.error) return `${head}<div class="banner warn-banner" role="alert"><p>${esc(H.error)}</p></div><div class="actions"><button class="btn small" data-action="aut-hook-reload">${ICON.refresh} Neu laden</button></div>`
+  const d = H.data || { ziele: [], log: [] }
+  const secret = H.secret ? `<div class="banner aut-secret" role="status"><p><strong>Geheimnis für die Signatur – nur jetzt sichtbar:</strong> <code>${esc(H.secret)}</code></p><p class="muted">Beim Empfänger hinterlegen: Jeder Webhook trägt im Kopf X-Cleanos-Signatur „sha256=“ und den HMAC-SHA256 des Inhalts mit diesem Geheimnis.</p><div class="actions"><button class="btn small" data-action="aut-hook-copy">${ICON.copy} Kopieren</button><button class="btn small ghost" data-action="aut-hook-hide">Ausblenden</button></div></div>` : ''
+  const rows = d.ziele
+    .map((z) => `<tr class="${z.aktiv ? '' : 'muted'}"><td><strong>${esc(z.name)}</strong>${z.aktiv ? '' : ' <span class="pill">aus</span>'}<br><span class="muted">${esc(z.url)} · ${z.ereignisse.length ? esc(z.ereignisse.map(eventLabel).join(', ')) : 'alle Ereignisse'}</span></td>
+      <td class="actions-cell"><button class="btn small" data-action="aut-hook-test" data-id="${esc(z.id)}">Test senden</button> <button class="btn small" data-action="aut-hook-edit" data-id="${esc(z.id)}">Bearbeiten</button> <button class="btn small ghost" data-action="aut-hook-del" data-id="${esc(z.id)}">${app.ui.confirm === `aut-hook-del:${z.id}` ? 'Wirklich entfernen?' : 'Entfernen'}</button></td></tr>`)
+    .join('')
+  const log = (d.log || []).slice(0, 10)
+  return `${head}${secret}${rows ? `<div class="table-wrap"><table class="data"><thead><tr><th>Ziel</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="empty">Noch kein Ziel. Ein Ziel ist die Adresse eines Ablaufs in Power Automate („Beim Empfang einer HTTP-Anforderung“), Make oder Zapier.</p>'}
+    <div class="actions"><button class="btn small" data-action="aut-hook-edit">${ICON.plus} Ziel hinzufügen</button>${d.ziele.length ? `<button class="btn small ghost" data-action="aut-hook-secret">${app.ui.confirm === 'aut-hook-secret' ? 'Wirklich? Empfänger brauchen dann das neue' : 'Neues Geheimnis'}</button>` : ''}${d.geheimnisEnde ? ` <span class="muted">Geheimnis endet auf …${esc(d.geheimnisEnde)}</span>` : ''}</div>
+    ${log.length ? `<details class="aut-log"><summary>Zuletzt gesendet (${log.length})</summary><ul>${log.map((e) => `<li>${esc(new Date(e.at).toLocaleString('de-AT'))} · ${esc(e.ziel)} · ${esc(eventLabel(e.ereignis))} · ${e.ok ? 'angekommen' : `<strong>${esc(e.fehler || 'Fehler')}</strong>`}</li>`).join('')}</ul></details>` : ''}`
+}
+
+function hookModal(c, m) {
+  const z = m.draft
+  const events = Object.entries(TRIGGERS).map(([k, t]) => `<label class="check"><input type="checkbox" name="aut-hook-ev" value="${esc(k)}" ${z.ereignisse.includes(k) ? 'checked' : ''}><span>${esc(t.label)}</span></label>`).join('')
+  return modalFrame({
+    title: z.id ? 'Webhook-Ziel bearbeiten' : 'Webhook-Ziel hinzufügen',
+    body: `<div class="form-grid">
+        <label class="field wide"><span>Name</span><input type="text" id="aut-hook-name" maxlength="60" value="${esc(z.name)}" placeholder="z. B. Power Automate Büro"></label>
+        <label class="field wide"><span>Adresse (https://…)</span><input type="url" id="aut-hook-url" maxlength="1000" value="" placeholder="${z.id ? 'leer lassen = Adresse bleibt' : 'https://…'}" autocomplete="off"></label>
+        <fieldset class="field wide"><legend>Ereignisse (keines gewählt = alle)</legend><div class="aut-hook-events">${events}</div></fieldset>
+        <label class="check wide"><input type="checkbox" id="aut-hook-active" ${z.aktiv !== false ? 'checked' : ''}><span>Ziel ist eingeschaltet</span></label>
+      </div>
+      <p class="note">Die Adresse wird nur am Webspace gespeichert (nicht in SharePoint) und danach nur gekürzt angezeigt. Gesendet werden Regel, Auslöser und der Fall (Titel, Text, Bereich) – keine weiteren Daten. Mit dem Empfänger einen Auftragsverarbeitungsvertrag abschließen, wenn Namen in den Fällen stehen.</p>`,
+    foot: `<button class="btn" data-action="close-modal">Abbrechen</button><div class="actions"><button class="btn primary" data-action="aut-hook-save">Speichern</button></div>`,
+  })
+}
+registerModal('aut-hook', hookModal)
+
+async function saveHooks(ziele, extra = {}) {
+  const r = await dienste('webhooks-einrichten', { ziele, ...extra })
+  if (r.geheimnis) H.secret = r.geheimnis
+  H.data = r
+  return r
+}
+const current = () => (H.data?.ziele || []).map((z) => ({ id: z.id, name: z.name, ereignisse: z.ereignisse, aktiv: z.aktiv }))
 
 registerView({
   id: 'automationen',
@@ -148,7 +244,7 @@ registerView({
   noWeek: true,
   available: () => !app.access || app.access.all || ['fakturierung', 'planung', 'reklamationen', 'geraete', 'unterweisungen', 'einkauf'].some((m) => app.access.sees(m)),
   icon: '<path d="M13 3 5 13.5h6L10 21l9-11h-6z"/>',
-  text: 'Wenn-Dann-Regeln: Aufgabe oder Hinweis, auf Wunsch nach Freigabe',
+  text: 'Wenn-Dann-Regeln: Aufgabe, Hinweis oder Webhook, auf Wunsch nach Freigabe',
   render: autView,
 })
 
@@ -281,7 +377,11 @@ registerActions({
       toast(`Freigegeben: Aufgabe „${h.item.title}“ angelegt.`)
     } else {
       a.log = logEntry(a.log, h, 'freigegeben', { by: by() })
-      toast('Freigegeben: Der Hinweis steht in „Zu erledigen“.')
+      if (h.rule.then === 'webhook') {
+        h.state = 'freigegeben'
+        sendHooks([h])
+        toast('Freigegeben: Der Webhook wird gesendet.')
+      } else toast('Freigegeben: Der Hinweis steht in „Zu erledigen“.')
     }
     persist()
     invalidateTodo()
@@ -317,5 +417,76 @@ registerActions({
   'aut-open': (el) => {
     const h = hitOf(el.dataset.id)
     if (h) openTarget(h.item.ref)
+  },
+  'aut-hook-reload': () => {
+    H.data = null
+    H.error = ''
+    loadHooks()
+  },
+  'aut-hook-edit': (el) => {
+    if (!fullAccess()) return toast('Nur mit Vollzugriff.')
+    const z = (H.data?.ziele || []).find((x) => x.id === el?.dataset?.id)
+    openModal({ type: 'aut-hook', draft: z ? { ...z, ereignisse: [...z.ereignisse] } : { id: '', name: '', ereignisse: [], aktiv: true } })
+  },
+  'aut-hook-save': async () => {
+    const m = app.ui.modal
+    if (m?.type !== 'aut-hook') return
+    const name = val('aut-hook-name').trim()
+    const url = val('aut-hook-url').trim()
+    if (!name) return toast('Bitte einen Namen angeben.')
+    if (!m.draft.id && !url) return toast('Bitte die Adresse angeben.')
+    if (url && !/^https:\/\//i.test(url)) return toast('Nur Adressen mit https:// sind erlaubt.')
+    const ziel = { ...(m.draft.id ? { id: m.draft.id } : {}), name, ...(url ? { url } : {}), ereignisse: [...document.querySelectorAll('input[name="aut-hook-ev"]:checked')].map((x) => x.value), aktiv: document.getElementById('aut-hook-active').checked }
+    const list = current().filter((z) => z.id !== m.draft.id)
+    try {
+      await saveHooks(m.draft.id ? current().map((z) => (z.id === m.draft.id ? ziel : z)) : [...list, ziel])
+      closeModal()
+      toast(`Ziel „${name}“ gespeichert.`)
+    } catch (err) {
+      toast(err.message)
+    }
+    renderNow()
+  },
+  'aut-hook-del': async (el) => {
+    if (!confirmStep(`aut-hook-del:${el.dataset.id}`)) return
+    try {
+      await saveHooks(current().filter((z) => z.id !== el.dataset.id))
+      toast('Ziel entfernt.')
+    } catch (err) {
+      toast(err.message)
+    }
+    renderNow()
+  },
+  'aut-hook-secret': async () => {
+    if (!confirmStep('aut-hook-secret')) return
+    try {
+      await saveHooks(current(), { neuesGeheimnis: true })
+      toast('Neues Geheimnis erstellt.')
+    } catch (err) {
+      toast(err.message)
+    }
+    renderNow()
+  },
+  'aut-hook-test': async (el) => {
+    try {
+      const r = await dienste('webhook-test', { id: el.dataset.id })
+      toast(r.gesendet ? 'Test angekommen.' : `Test nicht angekommen: ${r.ergebnis?.[0]?.fehler || 'Fehler'}`)
+      H.data = await dienste('webhooks')
+    } catch (err) {
+      toast(err.message)
+    }
+    renderNow()
+  },
+  'aut-hook-copy': async () => {
+    try {
+      await navigator.clipboard.writeText(H.secret)
+      toast('Geheimnis kopiert.')
+    } catch {
+      toast('Kopieren nicht möglich.')
+    }
+  },
+  'aut-hook-hide': () => {
+    H.secret = ''
+    renderNow()
   },
 })

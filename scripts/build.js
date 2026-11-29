@@ -95,6 +95,9 @@ const webspace = [
   ...(appConfig.googleRouting !== false ? ['routing.php'] : []),
   // Indexzahlen (VPI) von Statistik Austria für die Wertsicherung (vpi.php): holt nur die feste Open-Data-Datei
   'vpi.php',
+  // Zentrales Fehlerprotokoll aller Geräte und Webhooks der Automatisierungen (dienste.php): Adressen und Geheimnis der
+  // Webhooks nur in privat/webhooks.json, Fehler je Monat in privat/fehler/
+  'dienste.php',
 ]
 if (webspace.length) {
   for (const file of ['wetter-lib.php', 'webspace-lib.php', 'mein-plan-texte.php', 'system.php', ...(appConfig.assistant !== false ? ['ki.php'] : []), ...webspace]) await copy(file)

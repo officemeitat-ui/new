@@ -13,6 +13,7 @@ import { app, registerActions, registerView, render, renderNow, toast, visibleVi
 import { esc, ICON, tabBar } from '../shared.js'
 import { portalSettings } from '../staffplan.js'
 import { alarmSettings } from './weather-alarm.js'
+import { errorCount, errorTab, securityChecks } from './system-sicherheit.js'
 
 const MARK = { ok: ['✓', 'ok'], warn: ['!', 'warning'], error: ['✗', 'error'], info: ['i', 'info'] }
 const ago = (s) => {
@@ -54,7 +55,7 @@ export async function runChecks() {
   // Einrichtungsdateien mit Schlüsseln (KI, Routing, Fahrerseite …): ein Abruf von außen muss 403 oder 404 liefern
   const open = []
   const unclear = []
-  for (const f of ['privat/wetter-alarm.json', 'privat/mitarbeiter.json', 'privat/kundenbereich.json', 'privat/ki.json', 'privat/routing.json', 'privat/mattentour.json', 'privat/whatsapp.json', 'privat/sms.json', 'privat/.htaccess']) {
+  for (const f of ['privat/wetter-alarm.json', 'privat/mitarbeiter.json', 'privat/kundenbereich.json', 'privat/ki.json', 'privat/routing.json', 'privat/mattentour.json', 'privat/whatsapp.json', 'privat/sms.json', 'privat/webhooks.json', 'privat/.htaccess']) {
     try {
       const st = (await fetch(f, { cache: 'no-store' })).status
       if (st === 200) open.push(f)
@@ -266,6 +267,8 @@ export async function runChecks() {
       failed.length ? 'Die Dateien liegen im Gerät und werden alle 10 Minuten erneut versucht (auch in „Zu erledigen“, „Erneut versuchen“). Bei „Zugriff verweigert“ fehlt das Schreibrecht auf den Ordner in SharePoint (Berechtigungen prüfen).' : 'Wird hochgeladen, sobald wieder Netz da ist (beim Abgleich).',
     )
   } else add(G, 'Fotos und Dateien hochgeladen', 'info', 'Browser-Modus: keine Warteschlange, nichts wird hochgeladen')
+  // ---- Sicherheit (system-sicherheit.js): Verschlüsselung im Gerät, MFA, Sicherung, Fehler, Dienste am Webspace
+  await securityChecks(add).catch((err) => add('Sicherheit', 'Prüfung', 'warn', err.message))
   return out
 }
 
@@ -290,7 +293,7 @@ function dataBlock(items) {
 
 function systemView() {
   const res = app.ui.systemCheck
-  const tab = app.ui.systemTab === 'daten' ? 'daten' : 'technik'
+  const tab = ['daten', 'fehler'].includes(app.ui.systemTab) ? app.ui.systemTab : 'technik'
   if (!res && !app.ui.systemRunning) {
     app.ui.systemRunning = true
     runChecks().then((r) => {
@@ -317,11 +320,12 @@ function systemView() {
     tabs: [
       { id: 'technik', label: 'Technik', flag: count('error') + count('warn') },
       { id: 'daten', label: 'Daten', flag: ds.error + ds.warn },
+      { id: 'fehler', label: 'Fehler', flag: errorCount() },
     ],
   })
-  const body = tab === 'daten' ? dataBlock(data) : `${summary}${list}${res ? `<p class="note">Stand ${esc(res.at.toLocaleString('de-AT'))}</p>` : ''}`
+  const body = tab === 'daten' ? dataBlock(data) : tab === 'fehler' ? errorTab() : `${summary}${list}${res ? `<p class="note">Stand ${esc(res.at.toLocaleString('de-AT'))}</p>` : ''}`
   return `<div class="section-head"><div><h2>Systemcheck</h2><p>Prüft für die Inbetriebnahme, ob Webspace, Einrichtung und Microsoft 365 zusammenpassen, und unter „Daten“, ob die Stammdaten für den Start reichen. Nur lesend; es wird nichts verändert.</p></div>
-      <div class="actions"><button class="btn" data-action="system-copy" ${res || tab === 'daten' ? '' : 'disabled'}>${ICON.copy} Bericht kopieren</button>${tab === 'daten' ? '' : `<button class="btn primary" data-action="system-run">${ICON.refresh} Erneut prüfen</button>`}</div></div>
+      ${tab === 'fehler' ? '' : `<div class="actions"><button class="btn" data-action="system-copy" ${res || tab === 'daten' ? '' : 'disabled'}>${ICON.copy} Bericht kopieren</button>${tab === 'daten' ? '' : `<button class="btn primary" data-action="system-run">${ICON.refresh} Erneut prüfen</button>`}</div>`}</div>
     ${tabs}${body}`
 }
 
@@ -334,7 +338,7 @@ registerActions({
     renderNow()
   },
   'system-tab': (el) => {
-    app.ui.systemTab = el.dataset.v === 'daten' ? 'daten' : 'technik'
+    app.ui.systemTab = ['daten', 'fehler'].includes(el.dataset.v) ? el.dataset.v : 'technik'
     renderNow()
   },
   // aus der Hilfe und von der Startseite: gleich den Reiter „Daten“ zeigen

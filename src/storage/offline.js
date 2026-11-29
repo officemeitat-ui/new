@@ -9,6 +9,8 @@
 //   blobs    Pfad → { blob, type, at, tries?, triedAt?, error? }   Fotos/Unterschriften zum Hochladen
 //   meta     'init' → Laufwerk und Ordner (Start ohne Netz)
 //            'hochgeladen' → [{ path, url, at, tries }]  nachgeholte Dateien, die noch kein Modul vermerkt hat
+//            'schluessel' → Schlüssel (nicht auslesbar) für docs, pending und blobs (storage/geraet-verschluesselung.js);
+//                           bleibt beim Abmelden, sonst wären Ungespeichertes und wartende Fotos nicht mehr lesbar
 
 export class OfflineError extends Error {
   constructor(message = 'Keine Verbindung') {

@@ -93,3 +93,24 @@ test('Regel: Satz, Prüfung, Parameter begrenzt, Vorlagen gültig, Vermerke aufr
   assert.ok(pruned.some((e) => e.id === 'r|k0'), 'aktiver Fall bleibt')
   assert.ok(pruned.some((e) => e.id === 'r|k11'), 'neueste bleiben')
 })
+
+test('Webhook als „Dann“: fällig ohne Freigabe sofort, sonst nach Freigabe; Inhalt nur Regel und Fall', async () => {
+  const { evaluate, ruleProblem, ruleText, webhookData, webhooksDue, notices, autoTasks } = await import('../src/core/automationen.js')
+  const rule = { id: 'r1', name: 'An Power Automate', active: true, trigger: 'reklamation_neu', param: 0, then: 'webhook', approval: false }
+  assert.equal(ruleProblem(rule), '')
+  assert.match(ruleText(rule), /dann Webhook senden/)
+  const ctx = { complaints: [{ id: 'c1', status: 'offen', date: '2026-11-29', kind: 'reinigung', text: 'Boden nicht gewischt', object: 'Büro Muster' }] }
+  const hits = evaluate([rule], ctx, { today: '2026-11-29' })
+  assert.ok(hits.length >= 1)
+  assert.equal(webhooksDue(hits).length, hits.length)
+  assert.equal(notices(hits).length + autoTasks(hits).length, 0, 'kein Hinweis, keine Aufgabe')
+  const sent = evaluate([rule], ctx, { today: '2026-11-29', log: hits.map((h) => ({ id: h.id, state: 'gesendet' })) })
+  assert.equal(webhooksDue(sent).length, 0, 'einmal je Fall')
+  const wait = evaluate([{ ...rule, approval: true }], ctx, { today: '2026-11-29' })
+  assert.equal(webhooksDue(wait).length, 0, 'wartet auf Freigabe')
+  const ok = evaluate([{ ...rule, approval: true }], ctx, { today: '2026-11-29', log: wait.map((h) => ({ id: h.id, state: 'freigegeben' })) })
+  assert.equal(webhooksDue(ok).length, wait.length)
+  const d = webhookData(hits[0])
+  assert.deepEqual(Object.keys(d), ['regel', 'ausloeser', 'ausloeserText', 'fall', 'titel', 'text', 'bereich'])
+  assert.equal(d.ausloeser, 'reklamation_neu')
+})

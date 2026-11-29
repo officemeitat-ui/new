@@ -14,10 +14,10 @@ const hasPhp = (() => {
     return false
   }
 })()
-const SEITEN = ['ki.php', 'routing.php', 'kunden.php', 'mattentour.php', 'mein-plan.php', 'wetter.php', 'wetter-alarm.php', 'system.php']
+const SEITEN = ['ki.php', 'routing.php', 'dienste.php', 'kunden.php', 'mattentour.php', 'mein-plan.php', 'wetter.php', 'wetter-alarm.php', 'system.php']
 
-test('ki.php und routing.php: Gastkonten (B2B) laut Graph abgewiesen, außer allowGuests (wie die App)', () => {
-  for (const f of ['ki.php', 'routing.php']) {
+test('ki.php, routing.php und dienste.php: Gastkonten (B2B) laut Graph abgewiesen, außer allowGuests (wie die App)', () => {
+  for (const f of ['ki.php', 'routing.php', 'dienste.php']) {
     const php = read(f)
     assert.match(php, /me\?\$select=userPrincipalName,mail,displayName,userType'/, `${f}: Graph liefert userType`)
     assert.match(php, /empty\(\$cfg\['sharepoint'\]\['allowGuests'\]\) && \(\(\$me\['userType'\] \?\? ''\) === 'Guest' \|\| str_contains\(\$person\['upn'\], '#ext#'\)\)/, `${f}: Gast-Prüfung`)

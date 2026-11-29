@@ -11,6 +11,8 @@ import { LocalDocStore } from '../storage/docstore-local.js'
 import { SharePointDocStore } from '../storage/docstore-sharepoint.js'
 import { DataService, dataRights, FOLDERS } from '../storage/data-service.js'
 import { adoptLegacyCache, CachedDocStore, createOfflineCache } from '../storage/offline.js'
+import { encryptedCache } from '../storage/geraet-verschluesselung.js'
+import { installErrorLog, recordError } from './fehlerprotokoll.js'
 import { applyBrand, loadConfig } from './config.js'
 import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, sectionOf, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
 import { loadTopics } from '../help/lazy.js'
@@ -477,6 +479,8 @@ async function boot() {
   applyTheme(readPrefs(), config.brand)
   globalThis.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(app.ui, config.brand))
   bindEvents()
+  // Programmfehler im Gerät festhalten und an den Webspace melden (Systemcheck → Fehler)
+  installErrorLog()
 
   let store
   let local = null
@@ -499,7 +503,8 @@ async function boot() {
     app.signOut = auth.signOut
     // Hülle für den Offline-Betrieb: letzter Stand und ungespeicherte Änderungen bleiben im Gerät,
     // je Konto ein eigener Speicher (geteilte Tablets: niemand liest ohne Netz die Kopie eines anderen)
-    local = createOfflineCache(`dienstplan-offline:${auth.user.id || auth.user.email}`)
+    // verschlüsselt (storage/geraet-verschluesselung.js): keine Namen, Adressen oder Löhne im Klartext im Gerät
+    local = encryptedCache(createOfflineCache(`dienstplan-offline:${auth.user.id || auth.user.email}`))
     await adoptLegacyCache(local).catch(() => 0)
     // Rechte aus Microsoft-Gruppen und App-Rollen; ohne Zuordnung kein Zugriff
     app.access = resolveAccess({ roleClaims: app.user.roles, groupClaims: app.user.groups, email: app.user.email, access: config.access, strict: true })
@@ -673,6 +678,7 @@ if (!inAuthFrame) boot().catch((err) => {
       <p class="note">Technisch: ${esc(err.message)}</p><p><button class="btn primary" data-action="reload">Erneut versuchen</button></p>`)
   }
   if (err.offline) return showMessage(`<h2>Keine Verbindung</h2><p>${esc(err.message)}</p><p><button class="btn" data-action="reload">Erneut versuchen</button></p>`) || (ACTIONS.reload = () => location.reload())
+  recordError(err)
   showMessage(`<h2>Die App konnte nicht gestartet werden</h2><p>${esc(err.message)}</p><p class="note">Bei SharePoint-Fehlern: Einträge in config.json prüfen (tenantId, clientId, siteUrl, library) und ob dein Konto Zugriff auf die Website hat. Details in docs/EINRICHTUNG.md.</p><p><button class="btn" data-action="reload">Erneut versuchen</button></p>`)
   ACTIONS.reload = () => location.reload()
 })

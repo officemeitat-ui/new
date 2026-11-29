@@ -252,3 +252,58 @@ export function sichGroesse(bytes) {
   if (b < 1024 ** 3) return `${(b / 1024 ** 2).toFixed(1).replace('.', ',')} MB`
   return `${(b / 1024 ** 3).toFixed(1).replace('.', ',')} GB`
 }
+
+// ---------------------------------------------------------------- Wiederherstellungstest
+// Eine Sicherung zählt erst, wenn sie sich zurückholen lässt: Beim Prüfen einer ZIP-Datei wird zusätzlich jede
+// JSON-Datei gelesen (gültiges JSON, Objekt oder Liste) und nachgesehen, ob die Stammdaten dabei sind und Mitarbeitende
+// enthalten. Das Ergebnis steht in settings.sicherung.test { datum, at, by, name, gesichert, dateien, ok, fehler };
+// Erinnerung alle SICH_TEST_EVERY Tage (Vorgabe: vierteljährlich).
+
+export const SICH_TEST_EVERY = 90
+const STAMM = 'daten/stammdaten.json'
+
+/** Lesetest: jede JSON-Datei der Sicherung öffnen. lesen(pfad) → Uint8Array. Liefert { ok, fehler: [{ pfad, grund }] }. */
+export async function sichLesetest(manifest, lesen) {
+  const fehler = []
+  let ok = 0
+  const pfade = (manifest?.dateien || []).map((f) => clean(f.pfad))
+  const text = new TextDecoder()
+  for (const pfad of pfade) {
+    if (sichArt(pfad) !== 'daten') continue
+    let bytes = null
+    try {
+      bytes = await lesen(pfad)
+    } catch {
+      bytes = null
+    }
+    if (!bytes) {
+      fehler.push({ pfad, grund: 'fehlt in der ZIP-Datei' })
+      continue
+    }
+    let data
+    try {
+      data = JSON.parse(text.decode(bytes))
+    } catch {
+      data = undefined
+    }
+    if (!data || typeof data !== 'object') fehler.push({ pfad, grund: 'kein gültiges JSON – die App könnte die Datei nicht öffnen' })
+    else if (pfad === STAMM && !Array.isArray(data.employees)) fehler.push({ pfad, grund: 'Stammdaten ohne Liste der Mitarbeitenden' })
+    else ok++
+  }
+  if (!pfade.includes(STAMM)) fehler.push({ pfad: STAMM, grund: 'fehlt in der Sicherung – ohne Stammdaten startet die App nicht' })
+  return { ok, fehler }
+}
+
+/** Ergebnis eines Wiederherstellungstests für settings.sicherung.test. */
+export function sichTestErgebnis({ name = '', manifest = {}, pruefung = {}, lesetest = {}, datum, at, by = '' } = {}) {
+  const fehler = (pruefung.falsch || 0) + (pruefung.fehlt || 0) + (lesetest.fehler?.length || 0)
+  return { datum, at, by, name: String(name).slice(0, 120), gesichert: manifest.erstellt || '', dateien: manifest.anzahl ?? manifest.dateien?.length ?? 0, ok: fehler === 0, fehler }
+}
+
+/** Ist ein Wiederherstellungstest fällig? s = settings.sicherung. Liefert { datum, tage, every, ok, faellig }. */
+export function sichTestFaellig(s = {}, today) {
+  const t = s?.test || {}
+  const datum = /^\d{4}-\d{2}-\d{2}$/.test(t.datum || '') ? t.datum : ''
+  const tage = datum ? dayIndex(today) - dayIndex(datum) : null
+  return { datum, tage, every: SICH_TEST_EVERY, ok: !!t.ok, faellig: tage === null || tage >= SICH_TEST_EVERY || !t.ok }
+}
