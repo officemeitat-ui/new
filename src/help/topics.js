@@ -3815,6 +3815,18 @@ export const TOPICS = [
     roles: 'Vollzugriff, Objektleitung',
   },
   {
+    id: 'nachhaltigkeit',
+    section: 'betrieb',
+    view: 'nachhaltigkeit',
+    title: 'Nachhaltigkeitsbericht',
+    q: ['nachhaltigkeit', 'co2', 'umweltbericht', 'reinigungsmittel verbrauch', 'umweltzeichen', 'ökologisch', 'ausschreibung umwelt'],
+    answer: 'Unter Betriebsmittel → „Nachhaltigkeit“ siehst du je Jahr den Verbrauch an Reinigungsmitteln (aus den Ausgaben im Lager, je Objekt), den Anteil mit Umweltzeichen und mit Gefahrenkennzeichnung, die gefahrenen km mit CO₂ je Fahrzeug und die Werte des Betriebs. Mit Vergleich zum Vorjahr und als PDF für Kunden und Ausschreibungen.',
+    steps: ['Jahr wählen.', '„Umweltzeichen“: Mittel mit Umweltzeichen anhaken.', 'Antrieb je Fahrzeug wählen.', '„Werte des Betriebs“: Wasser, Strom, Heizung, Abfall aus den Abrechnungen.', '„PDF“ erstellt den Bericht.'],
+    tips: ['Liter bzw. kg kommen aus der Einheit oder dem Gebinde des Artikels (z. B. „10 l“).', 'CO₂ ist eine Schätzung mit Durchschnittsfaktoren, keine Zertifizierung.'],
+    related: ['ausschreibungen'],
+    roles: 'Vollzugriff, Lager, Fuhrpark',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

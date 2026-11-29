@@ -3483,3 +3483,7 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .aka-bar { height: 8px; border-radius: 4px; background: var(--card-border); overflow: hidden; }
 .aka-bar span { display: block; height: 100%; background: var(--accent); }
 @media (max-width: 600px) { .aka-progress li { grid-template-columns: 1fr; } }
+
+/* Nachhaltigkeit (views/nachhaltigkeit.js) */
+.nh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 12px; margin: 10px 0; }
+.nh-grid h3 { margin-top: 0; }

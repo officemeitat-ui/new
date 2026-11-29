@@ -20,6 +20,7 @@ import './subunternehmer.js'
 import './chat.js'
 import './akademie.js'
 import './vertrieb-plus.js'
+import './nachhaltigkeit.js'
 import './vehicles.js'
 // Wunschzeiten der Mitarbeitenden (Dialog in der Woche)
 import './wuensche.js'

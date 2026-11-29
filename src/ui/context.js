@@ -145,7 +145,7 @@ const NAV_ORDER = {
   objekte: ['sites', 'reklamationen', 'nachweis', 'kundenbereich', 'zufriedenheit', 'schluessel', 'anlagen', 'regie', 'qualitaet', 'formulare', 'objektordner', 'schaeden', 'zaehler', 'kontrolle', 'objektmappe'],
   matten: ['mw-uebersicht', 'mw-liegeplaetze', 'mw-kalender', 'mw-planung', 'mw-touren', 'mw-lieferscheine', 'mw-bestand', 'matten'],
   winter: ['wetter'],
-  betrieb: ['material', 'geraete', 'fahrzeuge', 'fahrtenbuch'],
+  betrieb: ['material', 'geraete', 'fahrzeuge', 'fahrtenbuch', 'nachhaltigkeit'],
   finanzen: ['fakturierung', 'einkauf', 'kassenbuch', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'controlling', 'rentabilitaet'],
   vertrieb: ['vertrieb', 'empfehlungen', 'ausschreibungen'],
   ki: ['assistenz', 'automationen', 'chat', 'posteingang', 'anleitung'],

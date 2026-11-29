@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 462 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 463 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -10,7 +10,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (122)
-- [Material & Fuhrpark](#material-fuhrpark) (28)
+- [Material & Fuhrpark](#material-fuhrpark) (29)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (79)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (44)
@@ -3457,6 +3457,23 @@ Unter „Verwalten ▾“ → „Werkstätten“ trägst du Adresse, E-Mail und 
 1. „Verwalten ▾“ → „Werkstätten (…)“ öffnen.
 2. „+ Werkstatt“ klicken und die Angaben eintragen.
 3. „Speichern“ klicken.
+
+### Nachhaltigkeitsbericht
+
+*In der App: Nachhaltigkeit*
+
+Unter Betriebsmittel → „Nachhaltigkeit“ siehst du je Jahr den Verbrauch an Reinigungsmitteln (aus den Ausgaben im Lager, je Objekt), den Anteil mit Umweltzeichen und mit Gefahrenkennzeichnung, die gefahrenen km mit CO₂ je Fahrzeug und die Werte des Betriebs. Mit Vergleich zum Vorjahr und als PDF für Kunden und Ausschreibungen.
+
+1. Jahr wählen.
+2. „Umweltzeichen“: Mittel mit Umweltzeichen anhaken.
+3. Antrieb je Fahrzeug wählen.
+4. „Werte des Betriebs“: Wasser, Strom, Heizung, Abfall aus den Abrechnungen.
+5. „PDF“ erstellt den Bericht.
+
+> Tipp: Liter bzw. kg kommen aus der Einheit oder dem Gebinde des Artikels (z. B. „10 l“).
+> Tipp: CO₂ ist eine Schätzung mit Durchschnittsfaktoren, keine Zertifizierung.
+
+*Vollzugriff, Lager, Fuhrpark*
 
 ## Finanzen
 

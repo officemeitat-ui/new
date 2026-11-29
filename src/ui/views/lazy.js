@@ -388,6 +388,26 @@ lazy(BUERO, {
   todo: ['ausschreibungen', 'empfehlungen'],
 })
 
+// nachhaltigkeit.js: Nachhaltigkeitsbericht (Reinigungsmittel, Fahrten, CO₂, Betrieb, PDF). Kürzel nh-
+lazy(BUERO, {
+  views: [
+    {
+      id: 'nachhaltigkeit',
+      order: 112,
+      label: 'Nachhaltigkeit',
+      group: 'lager',
+      section: 'betrieb',
+      module: '*',
+      noWeek: true,
+      available: () => !app.access || app.access.all || ['material', 'fahrzeuge'].some((m) => app.access.sees(m)),
+      icon: '<path d="M5 19c0-8 6-13 15-14-1 9-6 15-14 15"/><path d="M5 19c3-4 6-6 10-8"/>',
+      text: 'Reinigungsmittel, Fahrten und CO₂ je Jahr',
+    },
+  ],
+  modals: 'nh-manual nh-eco',
+  actions: 'nh-year nh-fuel nh-manual nh-manual-save nh-eco nh-eco-save nh-pdf',
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [
