@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 470 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 473 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -11,7 +11,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (123)
 - [Material & Fuhrpark](#material-fuhrpark) (29)
-- [Finanzen](#finanzen) (87)
+- [Finanzen](#finanzen) (90)
 - [Verwaltung](#verwaltung) (84)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
 - [Begriffe](#begriffe)
@@ -4543,6 +4543,51 @@ Unter Fakturierung → Daueraufträge → Indexzahlen holt „Von Statistik Aust
 > Tipp: Vor der ersten Anpassung den Wert mit der Veröffentlichung vergleichen.
 
 *Vollzugriff, Buchhaltung*
+
+### KV-Lohntafeln mit Gültigkeit und Prüfung gegen den KV
+
+*In der App: Österreich*
+
+Unter Lohn → Österreich stehen die KV-Lohntafeln mit Gültigkeit. Eine neue Tafel (z. B. ab 1. Jänner) im Voraus eintragen: Bis dahin gilt die alte, ab dem Datum rechnet die App von selbst mit der neuen, die Monatsabrechnung mit der Tafel vom Monatsersten. Darunter steht, wer weniger als den KV-Lohn bekommt.
+
+1. „Österreich“ unter Lohn öffnen.
+2. Unter „Neue Lohntafel eintragen“ Datum und Stundenlöhne je Lohngruppe eingeben.
+3. „Lohntafel speichern“.
+
+> Tipp: Der Verlauf bleibt: alte Monate lassen sich mit den damaligen Löhnen nachrechnen.
+> Tipp: Personen unter dem KV-Lohn erscheinen auch in „Zu erledigen“.
+
+*Vollzugriff, Lohnverrechnung (ansehen)*
+
+### Sonderzahlungen und Rückstellungen
+
+*In der App: Österreich*
+
+Im Reiter „Sonderzahlungen“ rechnet die App je Person Urlaubszuschuss und Weihnachtsremuneration (je ein Monatslohn, bei Ein- oder Austritt anteilig), den Aufwand je Monat mit Lohnnebenkosten und den Stand der Rückstellung am Monatsende. Dazu die Urlaubsrückstellung aus dem Resturlaub.
+
+1. „Österreich“ unter Lohn öffnen, Reiter „Sonderzahlungen“.
+2. Jahr wählen; Auszahlungsmonate und Lohnnebenkosten prüfen.
+3. Mit „CSV“ für die Buchhaltung speichern.
+
+> Tipp: Schätzung ohne Zulagen und Überstunden-Durchschnitt; maßgeblich ist die Lohnverrechnung.
+> Tipp: Die Liquiditätsvorschau rechnet die Sonderzahlungen ebenfalls ein.
+
+*Vollzugriff, Lohnverrechnung*
+
+### Prüfmappe für Arbeitsinspektorat und GPLB
+
+*In der App: Österreich*
+
+Der Reiter „Prüfmappe“ zeigt, welche Unterlagen bei einer Kontrolle des Arbeitsinspektorats oder einer gemeinsamen Prüfung lohnabhängiger Abgaben verlangt werden, mit der Grundlage und dem Weg in die App. „Prüfmappe als ZIP“ liefert Beschäftigtenliste mit KV-Vergleich, Lohntafeln und Sonderzahlungen.
+
+1. „Österreich“ unter Lohn öffnen, Reiter „Prüfmappe“.
+2. Prüfung wählen (Arbeitsinspektorat oder GPLB) und die Punkte durchgehen.
+3. „Prüfmappe als ZIP“ erstellen.
+
+> Tipp: Arbeitszeitaufzeichnungen je Person kommen als PDF aus der Zeiterfassung.
+> Tipp: Lohnkonten und Lohnzettel liefert die Lohnverrechnung.
+
+*Vollzugriff, Lohnverrechnung*
 
 ### Paket für die Steuerberatung
 

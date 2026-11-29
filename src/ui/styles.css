@@ -3500,3 +3500,11 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 /* Testbetrieb (ui/testbetrieb.js): Leiste oben, gut sichtbar */
 .test-banner { position: sticky; top: 0; z-index: 60; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 6px 16px; background: var(--warn-soft); border-bottom: 2px solid var(--warn); color: var(--text); font-size: 0.92rem; }
 .test-banner span { flex: 1 1 12rem; }
+
+/* Österreich (Lohntafeln, Sonderzahlungen, Prüfmappe) */
+.at-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+.at-check, .at-mappe { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
+.at-check li, .at-mappe li { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+.at-check li { justify-content: flex-start; }
+.at-months .at-now td { font-weight: 600; }
+.at-people { margin: 10px 0; }

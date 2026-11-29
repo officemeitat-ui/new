@@ -428,6 +428,13 @@ lazy(BUERO, {
   actions: 'aud-filter aud-more aud-csv',
 })
 
+// oesterreich.js: KV-Lohntafeln mit Gültigkeit, Sonderzahlungen und Rückstellungen, Prüfmappe (Arbeitsinspektorat, GPLB). Kürzel at-
+lazy(BUERO, {
+  views: [{ id: 'oesterreich', order: 73, label: 'Österreich', group: 'auswertung', section: 'lohn', module: 'auswertung', noWeek: true, icon: '<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 9.7h16M4 14.3h16"/>', text: 'KV-Lohntafeln, Sonderzahlungen, Prüfmappe' }],
+  actions: 'at-tab at-year at-kind at-add at-del at-settings at-csv at-zip',
+  todo: ['oesterreich'],
+})
+
 // datenschutz.js: Löschfristen, Auskunft je Person (Art. 15), Verarbeitungsverzeichnis (Art. 30). Kürzel dsg-
 lazy(BUERO, {
   views: [{ id: 'datenschutz', order: 133, label: 'Datenschutz', group: 'stamm', section: 'verwaltung', module: 'verwaltung', noWeek: true, available: () => !app.access || !!app.access.all, icon: '<path d="M12 3.5 5 6.5v5c0 4.5 3 8 7 9 4-1 7-4.5 7-9v-5z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>', text: 'Löschfristen, Auskunft je Person, Verarbeitungsverzeichnis' }],

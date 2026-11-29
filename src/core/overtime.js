@@ -25,6 +25,7 @@
 import { DR_LIMITS, drPeriod } from './contract.js'
 import { addDays, formatHours, fromDayIndex, isoWeekday, lastOfMonth, mondayOf } from './dates.js'
 import { windowMinutes } from './rules.js'
+import { wagesAt } from './oesterreich.js'
 
 export const HOUR_TYPES = { normal: 'Normalstunden', dr: 'Normalstunden über 40 h (Durchrechnung)', mehr: 'Mehrarbeit', ue: 'Überstunden', ue11: 'Überstunden 11./12. Stunde' }
 export const TIME_CLASSES = { tag: 'Tag', nacht: 'Nacht', sonntag: 'Sonntag', sonntagnacht: 'Sonntag Nacht', feiertag: 'Feiertag' }
@@ -44,9 +45,13 @@ export function addMonths(date, n) {
   return `${first.slice(0, 8)}${String(Math.min(d, last)).padStart(2, '0')}`
 }
 
-/** Stundenlohn: eigener Lohn der Person, sonst KV-Lohn ihrer Lohngruppe (0 = unbekannt). */
-export function hourlyWage(emp, rules) {
-  return emp.hourlyWage > 0 ? emp.hourlyWage : Number(rules.wages?.[emp.wageGroup]) || 0
+/**
+ * Stundenlohn: eigener Lohn der Person, sonst KV-Lohn ihrer Lohngruppe (0 = unbekannt). Mit Datum gilt die Lohntafel dieses
+ * Tages (rules.wageHistory, core/oesterreich.js), sonst die aktuelle (rules.wages).
+ */
+export function hourlyWage(emp, rules, date = '') {
+  if (emp.hourlyWage > 0) return emp.hourlyWage
+  return Number((date && rules.wageHistory?.length ? wagesAt(rules, date) : rules.wages)?.[emp.wageGroup]) || 0
 }
 
 /** Zeitklassen eines Zeitraums (Minuten seit 1970): Feiertag, Sonntag, Nacht, Tag. */
@@ -248,7 +253,7 @@ export function payMonth(ctx, emp, month, weeks, { closures = {}, modes = {} } =
   const p = r.pay
   const from = `${month}-01`
   const to = lastOfMonth(from)
-  const wage = hourlyWage(emp, r)
+  const wage = hourlyWage(emp, r, from)
   const ueMode = modes.ue || emp.ueMode || p.ueMode
   const mehrMode = modes.mehr || emp.mehrMode || p.mehrMode
   const inMonth = (d) => d >= from && d <= to
