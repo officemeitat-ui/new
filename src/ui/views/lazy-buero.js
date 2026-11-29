@@ -56,4 +56,5 @@ import './uva.js'
 import './steuerberatung.js'
 // Rentabilität je Objekt (Fakturierung und Auswertung)
 import './rentabilitaet.js'
+import './liquiditaet.js'
 import './weather.js'

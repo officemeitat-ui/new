@@ -13,6 +13,7 @@
 //  - offene Einsätze der nächsten zwei Wochen (eingeteilte Wochen mit unbesetzten Einsätzen)
 //  - überfällige Forderungen (Mahnungen vorbereiten)
 //  - viele Plus-Stunden im letzten Monat (Überstunden, Mehrarbeit)
+//  - Liquidität: der Kontostand fällt in den nächsten Wochen unter den Mindestbestand (core/liquiditaet.js)
 // Ziele: Deckungsbeitrag laut Rentabilität (Ziel und Warnschwelle), Personalkostenquote COCKPIT_DEFAULTS.laborMax.
 
 export const COCKPIT_DEFAULTS = { laborMax: 65, plusHours: 20, unprofitableMonths: 3 }
@@ -55,9 +56,9 @@ export function unprofitableObjects(margins = [], { target = 25, warn = 10, n = 
  * sehen darf): revenue [{ key, net }] der letzten zwei ganzen Monate; margins [{ key, rows }] (kpi.contribution je Monat,
  * älteste zuerst); rent { target, warn }; aging (kpi.aging); contracts { due: priceAdjustDue (core/vertraege.js), reminders: contractReminders };
  * shortage [{ key (Montag), open (Einsätze), missing (Minuten), scheduled }]; plus { key, rows: [{ employee, saldo }] };
- * names: { object(id), contract(c) }.
+ * names: { object(id), contract(c) }; liquidity { firstBelow: { from, kw, balance }, minBalance } (core/liquiditaet.js).
  */
-export function cockpit({ revenue = null, margins = null, rent = { target: 25, warn: 10 }, laborMax = COCKPIT_DEFAULTS.laborMax, aging = null, contracts = null, shortage = null, plus = null, plusLimit = COCKPIT_DEFAULTS.plusHours, names = {} } = {}) {
+export function cockpit({ revenue = null, margins = null, rent = { target: 25, warn: 10 }, laborMax = COCKPIT_DEFAULTS.laborMax, aging = null, contracts = null, shortage = null, plus = null, plusLimit = COCKPIT_DEFAULTS.plusHours, names = {}, liquidity = null } = {}) {
   const objName = names.object || ((id) => id)
   const tiles = []
   const items = []
@@ -112,6 +113,9 @@ export function cockpit({ revenue = null, margins = null, rent = { target: 25, w
     const many = plus.rows.filter((r) => (r.saldo || 0) > plusLimit * 60).sort((a, b) => b.saldo - a.saldo)
     if (many.length) items.push({ id: `plus:${plus.key}:${many.length}`, level: 'gelb', area: 'Personal', title: `${many.length} ${many.length === 1 ? 'Person' : 'Personen'} mit mehr als ${plusLimit} Plus-Stunden`, text: `${many.slice(0, 4).map((r) => `${r.employee.name} (+${Math.round(r.saldo / 60)} h)`).join(', ')}${many.length > 4 ? ' …' : ''}. Zeitausgleich einplanen oder auszahlen (Überstunden & Auszahlung).`, amount: 0, action: { view: 'overtime' } })
   }
+  // Liquidität: erste Woche unter dem Mindestbestand
+  const fb = liquidity?.firstBelow
+  if (fb) items.push({ id: `liq:${fb.from}`, level: 'rot', area: 'Finanzen', title: `Liquidität: ab KW ${fb.kw.week} unter dem Mindestbestand`, text: `Kontostand dann ${euro(fb.balance)} (Mindestbestand ${euro(liquidity.minBalance || 0)}). Forderungen einholen, Zahlungen planen oder Ausgaben verschieben.`, amount: r2((liquidity.minBalance || 0) - fb.balance), action: { view: 'liquiditaet' } })
   const rank = { rot: 0, gelb: 1 }
   items.sort((a, b) => rank[a.level] - rank[b.level] || (b.amount || 0) - (a.amount || 0) || a.title.localeCompare(b.title, 'de'))
   return { tiles, items }

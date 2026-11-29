@@ -88,3 +88,11 @@ test('Cockpit: Kacheln und Handlungsbedarf, rot vor gelb, nach Wirkung', () => {
   const empty = cockpit({ margins: [{ key: '2026-10', rows: [row('o1', 1000, 0)] }] })
   assert.deepEqual([empty.tiles[0].value, empty.tiles[0].sub], ['–', 'keine eingeteilten Stunden im Monat'], 'ohne Einteilung keine Quote')
 })
+
+test('Cockpit: Liquidität unter dem Mindestbestand ist dringend', () => {
+  const r = cockpit({ liquidity: { firstBelow: { from: '2026-12-14', kw: { year: 2026, week: 51 }, balance: 4000 }, minBalance: 10000 } })
+  assert.deepEqual(r.items.map((i) => [i.level, i.id, i.action.view]), [['rot', 'liq:2026-12-14', 'liquiditaet']])
+  assert.match(r.items[0].title, /ab KW 51 unter dem Mindestbestand/)
+  assert.equal(r.items[0].amount, 6000)
+  assert.deepEqual(cockpit({ liquidity: { firstBelow: null, minBalance: 10000 } }).items, [])
+})

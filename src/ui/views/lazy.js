@@ -25,7 +25,7 @@ export const kpiAvailable = () => !app.access || app.access.all || KPI_MODULES.s
  * (views/matten-bestand.js), vertrieb({ months, today }) → Pipeline-Wert, Abschlussquote, Dauer Anfrage → Auftrag
  * (views/vertrieb.js, core/vertrieb.js), version() → ändert sich mit den gelesenen Touren (neu rechnen). Gerechnet wird im Modul.
  */
-export const kpiHooks = { matten: null, mattenBestand: null, vertraege: null, vertraegeCockpit: null, vertrieb: null, version: () => '' }
+export const kpiHooks = { matten: null, mattenBestand: null, vertraege: null, vertraegeCockpit: null, vertrieb: null, liquiditaet: null, version: () => '' }
 /** Rentabilität je Objekt: Umsatz und Lohnkosten, also nur wer Fakturierung und Auswertung sieht. */
 export const rentAvailable = () => !app.access || app.access.all || (app.access.sees('fakturierung') && app.access.sees('auswertung'))
 /** Umsatzsteuer (UVA): wer die Fakturierung oder Einkauf & Kasse sieht (jede Rolle sieht dort nur ihre Zahlen). */
@@ -911,6 +911,26 @@ lazy(BUERO, {
     },
   ],
   actions: 'rnt-span rnt-filter rnt-settings rnt-csv',
+})
+
+// liquiditaet.js: Liquiditätsvorschau (Kontostand je Woche, 13 Wochen, Mindestbestand, Szenario, feste Zahlungen). Kürzel liq-
+lazy(BUERO, {
+  views: [
+    {
+      id: 'liquiditaet',
+      order: 62,
+      label: 'Liquidität',
+      group: 'auswertung',
+      section: 'finanzen',
+      module: '*',
+      noWeek: true,
+      available: rentAvailable,
+      icon: '<path d="M3.5 18.5h17"/><path d="M5 15l4-4 3 3 6-7"/><path d="M15 7h3v3"/>',
+      text: 'Kontostand je Woche für die nächsten 13 Wochen',
+    },
+  ],
+  modals: 'liq-settings liq-fixed',
+  actions: 'liq-week liq-delay liq-settings liq-acc-add liq-acc-del liq-settings-save liq-fixed liq-fixed-new liq-fixed-save liq-fixed-del liq-csv',
 })
 
 // steuerberatung.js: Paket für die Steuerberatung (Zeitraum als ZIP mit Belegen, Prüfliste, Übergabe-Vermerk und

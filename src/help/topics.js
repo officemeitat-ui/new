@@ -3647,6 +3647,18 @@ export const TOPICS = [
     roles: 'Vollzugriff (Fakturierung und Auswertung)',
   },
   {
+    id: 'liquiditaet',
+    section: 'finanzen',
+    view: 'liquiditaet',
+    title: 'Liquiditätsvorschau (13 Wochen)',
+    q: ['liquidität', 'liquiditätsplanung', 'kontostand vorschau', 'geld reicht', 'zahlungsfähig', 'cashflow', 'engpass konto', 'wann wird es knapp', 'mindestbestand'],
+    answer: 'Die Ansicht „Liquidität“ zeigt den Kontostand je Woche für die nächsten 13 Wochen: offene Rechnungen mit dem üblichen Zahlungsverhalten der Kunden, Daueraufträge, Eingangsrechnungen, Löhne mit Abgaben, Umsatzsteuer und feste Zahlungen. Fällt der Stand unter den Mindestbestand, warnt sie und das Cockpit in den Kennzahlen.',
+    steps: ['„Liquidität“ unter Finanzen öffnen.', '„Kontostand & Annahmen“: heutigen Kontostand und Mindestbestand eintragen.', '„Feste Zahlungen“: Miete, Leasing, Versicherung, Kredite anlegen.', 'Eine Woche anklicken zeigt die einzelnen Zahlungen.', 'Mit „Kunden zahlen 14 bzw. 30 Tage später“ ein schlechteres Szenario ansehen.'],
+    tips: ['Länger als 90 Tage Überfälliges zählt als unsicher und steht extra.', 'Löhne sind eine Schätzung aus Wochenstunden und Stundenlohn; eine eigene Bruttolohnsumme geht unter „Annahmen“.', 'Nur für Rollen mit Fakturierung und Auswertung.'],
+    related: ['rentabilitaet', 'kennzahlen'],
+    roles: 'Vollzugriff (Fakturierung und Auswertung)',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

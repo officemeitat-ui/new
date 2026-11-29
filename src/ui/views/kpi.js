@@ -27,7 +27,7 @@ import { buildTimesheet, summarizeDays } from '../../core/timesheet.js'
 import { app, computeRange, ensureRange, ensureView, registerActions, registerView, render, seesAbsenceReasons, stampMemo } from '../context.js'
 import { barList, columnChart, legend, lineChart, sparkline, tableView } from '../kpi-charts.js'
 import { esc } from '../shared.js'
-import { kpiAvailable, kpiHooks } from './lazy.js'
+import { kpiAvailable, kpiHooks, rentAvailable } from './lazy.js'
 
 const ICON = '<path d="M3.5 20.5h17"/><rect x="5" y="11" width="3" height="7" rx="1"/><rect x="10.5" y="6" width="3" height="12" rx="1"/><rect x="16" y="9" width="3" height="9" rx="1"/>'
 
@@ -81,6 +81,11 @@ function buildCockpit(today = todayISO()) {
     input.revenue = revenueMonths(fak, full.slice(-2))
     input.aging = aging(fak, today)
     input.contracts = kpiHooks.vertraegeCockpit?.({ today }) || null
+    // Liquidität (views/liquiditaet.js): nur mit eingetragenem Kontostand, sonst wäre jede Woche „unter dem Mindestbestand“
+    if (rentAvailable() && kpiHooks.liquiditaet) {
+      const l = kpiHooks.liquiditaet({ today, delayExtra: 0 })
+      if (l.start.count) input.liquidity = { firstBelow: l.firstBelow, minBalance: l.settings.minBalance }
+    }
     input.rent = rentSettings(fak.settings?.rent || {})
     if (sees('auswertung') && r) {
       const s = data.kalkulation?.settings || {}
@@ -107,6 +112,7 @@ export async function cockpitNow() {
   const sp = cockpitSpan()
   await ensureRange(sp.from, sp.to).catch(() => {})
   if (sees('fakturierung') && !kpiHooks.vertraegeCockpit) await ensureView('fakturierung').catch(() => {})
+  if (rentAvailable() && !kpiHooks.liquiditaet) await ensureView('liquiditaet').catch(() => {})
   return buildCockpit()
 }
 
@@ -488,13 +494,13 @@ function kpiView(c) {
   const t = tiles(d)
   const ch = charts(d)
   // Verträge (Preisanpassung, Fristen) rechnet das Modul der Fakturierung: im Hintergrund laden, dann neu zeichnen
-  if (sees('fakturierung') && !kpiHooks.vertraegeCockpit && !loadingContracts) {
+  if (((sees('fakturierung') && !kpiHooks.vertraegeCockpit) || (rentAvailable() && !kpiHooks.liquiditaet)) && !loadingContracts) {
     loadingContracts = true
-    ensureView('fakturierung')
+    Promise.all([sees('fakturierung') && !kpiHooks.vertraegeCockpit ? ensureView('fakturierung') : null, rentAvailable() && !kpiHooks.liquiditaet ? ensureView('liquiditaet') : null])
       .then(() => app.ui.view === 'kennzahlen' && render())
       .catch(() => {})
   }
-  const ck = cockpitSection(stampMemo(`cockpit:${todayISO()}:${kpiHooks.version()}:${kpiHooks.vertraegeCockpit ? 'v' : ''}`, () => buildCockpit()))
+  const ck = cockpitSection(stampMemo(`cockpit:${todayISO()}:${kpiHooks.version()}:${kpiHooks.vertraegeCockpit ? 'v' : ''}${kpiHooks.liquiditaet ? 'l' : ''}`, () => buildCockpit()))
   return `<div class="kpi-root">
     <div class="section-head"><div><h2>Kennzahlen</h2><p>Die wichtigsten Zahlen auf einen Blick: Stunden, Besetzung, Abwesenheit, Plus-Stunden, Reklamationen, Kundenzufriedenheit, Umsatz, Verträge, Vertrieb, Ausgaben, Kasse, Material, Geräte und Mattenwechsel. Monats-Kacheln zeigen den letzten abgeschlossenen Monat. Eine Kachel antippen öffnet den Bereich.</p></div></div>
     ${ck}

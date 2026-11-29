@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 448 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 449 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -11,7 +11,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (117)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
-- [Finanzen](#finanzen) (84)
+- [Finanzen](#finanzen) (85)
 - [Verwaltung](#verwaltung) (76)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (41)
 - [Begriffe](#begriffe)
@@ -4383,6 +4383,24 @@ Die Ansicht „Rentabilität“ stellt je Objekt den Umsatz den Kosten gegenübe
 > Tipp: Rechnungen ohne Objekt (Sammelrechnung je Kunde) verteilt die App nach Stunden auf die Objekte des Kunden; genauer wird es mit dem Objekt auf der Rechnung.
 > Tipp: Eingangsrechnungen mit dem Objekt als Kostenstelle zählen als Fremdleistung.
 > Tipp: Nur für Rollen mit Fakturierung und Auswertung (Lohnkosten).
+
+*Vollzugriff (Fakturierung und Auswertung)*
+
+### Liquiditätsvorschau (13 Wochen)
+
+*In der App: Liquidität*
+
+Die Ansicht „Liquidität“ zeigt den Kontostand je Woche für die nächsten 13 Wochen: offene Rechnungen mit dem üblichen Zahlungsverhalten der Kunden, Daueraufträge, Eingangsrechnungen, Löhne mit Abgaben, Umsatzsteuer und feste Zahlungen. Fällt der Stand unter den Mindestbestand, warnt sie und das Cockpit in den Kennzahlen.
+
+1. „Liquidität“ unter Finanzen öffnen.
+2. „Kontostand & Annahmen“: heutigen Kontostand und Mindestbestand eintragen.
+3. „Feste Zahlungen“: Miete, Leasing, Versicherung, Kredite anlegen.
+4. Eine Woche anklicken zeigt die einzelnen Zahlungen.
+5. Mit „Kunden zahlen 14 bzw. 30 Tage später“ ein schlechteres Szenario ansehen.
+
+> Tipp: Länger als 90 Tage Überfälliges zählt als unsicher und steht extra.
+> Tipp: Löhne sind eine Schätzung aus Wochenstunden und Stundenlohn; eine eigene Bruttolohnsumme geht unter „Annahmen“.
+> Tipp: Nur für Rollen mit Fakturierung und Auswertung.
 
 *Vollzugriff (Fakturierung und Auswertung)*
 

@@ -3385,3 +3385,23 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .ck-item > .btn { flex: 0 0 auto; }
 .kpi-sub { margin-top: 8px; }
 @media (max-width: 700px) { .ck-item { flex-wrap: wrap; } .ck-item > .btn { margin-left: auto; } }
+
+/* Liquidität (views/liquiditaet.js, core/liquiditaet.js): Wochen mit Posten, Warnung unter dem Mindestbestand */
+.error-banner { background: var(--err-soft, var(--warn-soft)); border-color: var(--err); }
+.liq-weeks { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; }
+.liq-week { background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); min-width: 0; }
+.liq-week.liq-low { border-left: 4px solid var(--err); }
+.liq-head { display: grid; grid-template-columns: minmax(8rem, 1.2fr) repeat(3, minmax(0, 1fr)); gap: 8px 12px; align-items: center; width: 100%; padding: 10px 12px; background: none; border: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; border-radius: var(--radius-card); }
+.liq-head:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.liq-kw, .liq-num { display: flex; flex-direction: column; min-width: 0; }
+.liq-num { text-align: right; }
+.liq-num .muted, .liq-kw .muted { font-size: 0.8rem; }
+.liq-items { list-style: none; margin: 0; padding: 4px 12px 10px; display: grid; gap: 6px; border-top: 1px solid var(--card-border); }
+.liq-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0; }
+.liq-date { flex: 0 0 6.5rem; color: var(--muted); }
+.liq-text { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.liq-amount { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.liq-acc { align-items: end; }
+.liq-months { display: flex; flex-wrap: wrap; gap: 4px 14px; border: 1px solid var(--card-border); border-radius: var(--radius-card); padding: 8px 12px; margin: 12px 0; }
+.liq-uncertain, .liq-method { margin: 10px 0; }
+@media (max-width: 700px) { .liq-head { grid-template-columns: 1fr 1fr; } .liq-kw { grid-column: 1 / -1; } .liq-num { text-align: left; } }
