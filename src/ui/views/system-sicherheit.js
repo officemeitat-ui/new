@@ -46,6 +46,7 @@ export async function securityChecks(add) {
     if (!amr) add(S, 'Anmeldung mit MFA', 'info', 'aus der Anmeldung nicht feststellbar', fix)
     else add(S, 'Anmeldung mit MFA', amr.includes('mfa') ? 'ok' : 'warn', amr.includes('mfa') ? 'diese Anmeldung mit zweitem Faktor' : `diese Anmeldung ohne zweiten Faktor (${amr.join(', ')})`, fix)
   } else add(S, 'Anmeldung mit MFA', 'info', 'Browser-Modus: ohne Microsoft-Anmeldung')
+  if (app.mandant) add(S, 'Mandant', 'info', `${app.mandant.name}: Ordner ${app.config?.sharepoint?.folder || ''} (eigene Daten und Gerätekopie)`)
   if (sp) add(S, 'Testbetrieb', 'info', app.testMode ? `aktiv: Ordner ${app.config?.sharepoint?.folder || ''}, nichts wird gesendet` : 'aus – zum Ausprobieren und für Schulungen „Testbetrieb starten“ (eigener Ordner mit Beispieldaten)')
   add(S, 'Änderungsprotokoll', 'ok', 'kritische Änderungen (Rechnungen, Löhne, Stammdaten, Rechte, Einkauf) werden mit Person und Zeit festgehalten')
   // Datensicherung und Wiederherstellungstest

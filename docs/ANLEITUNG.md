@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 473 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 474 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (123)
 - [Material & Fuhrpark](#material-fuhrpark) (29)
 - [Finanzen](#finanzen) (90)
-- [Verwaltung](#verwaltung) (84)
+- [Verwaltung](#verwaltung) (85)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
 - [Begriffe](#begriffe)
 
@@ -4914,6 +4914,21 @@ Im Testbetrieb arbeitet die App im Ordner „Plattform-Test“ mit Beispieldaten
 > Tipp: Die Testpersonen brauchen in SharePoint Rechte auf den Ordner Plattform-Test.
 
 *Vollzugriff*
+
+### Mehrere Firmen (Mandanten) getrennt führen
+
+*In der App: Systemcheck*
+
+Eine Installation kann mehrere Firmen getrennt führen: Jede hat ihren eigenen Ordner in SharePoint, eigene Rechte und eine eigene Kopie im Gerät. Beim ersten Start fragt die App „Firma wählen“; wechseln über Menü „⋯“ → „Mandant wechseln“. Eingerichtet wird das in der config.json (mandanten).
+
+1. In der config.json unter „mandanten“ je Firma Name und Ordner eintragen (Einrichtung).
+2. In SharePoint je Ordner die Rechte vergeben.
+3. In der App die Firma wählen; später über das Menü wechseln.
+
+> Tipp: Der Name der Firma steht in der Seitenleiste unter dem Namen der App.
+> Tipp: Für fremde Firmen: je Firma eine eigene Installation mit eigenem Microsoft-365-Tenant.
+
+*Vollzugriff (Einrichtung)*
 
 ### Mitarbeitende anlegen und bearbeiten
 

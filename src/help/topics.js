@@ -3947,6 +3947,18 @@ export const TOPICS = [
     roles: 'Vollzugriff, Lohnverrechnung',
   },
   {
+    id: 'mandanten',
+    section: 'verwaltung',
+    view: 'system',
+    title: 'Mehrere Firmen (Mandanten) getrennt führen',
+    q: ['mandant', 'mandanten', 'mandantenfähig', 'mehrere firmen', 'tochterfirma', 'firma wechseln', 'zweite firma'],
+    answer: 'Eine Installation kann mehrere Firmen getrennt führen: Jede hat ihren eigenen Ordner in SharePoint, eigene Rechte und eine eigene Kopie im Gerät. Beim ersten Start fragt die App „Firma wählen“; wechseln über Menü „⋯“ → „Mandant wechseln“. Eingerichtet wird das in der config.json (mandanten).',
+    steps: ['In der config.json unter „mandanten“ je Firma Name und Ordner eintragen (Einrichtung).', 'In SharePoint je Ordner die Rechte vergeben.', 'In der App die Firma wählen; später über das Menü wechseln.'],
+    tips: ['Der Name der Firma steht in der Seitenleiste unter dem Namen der App.', 'Für fremde Firmen: je Firma eine eigene Installation mit eigenem Microsoft-365-Tenant.'],
+    related: ['testbetrieb', 'systemcheck'],
+    roles: 'Vollzugriff (Einrichtung)',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

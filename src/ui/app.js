@@ -14,6 +14,7 @@ import { adoptLegacyCache, CachedDocStore, createOfflineCache } from '../storage
 import { encryptedCache } from '../storage/geraet-verschluesselung.js'
 import { installErrorLog, recordError } from './fehlerprotokoll.js'
 import { enterTestMode, testModeOn } from './testbetrieb.js'
+import { applyMandantConfig, mandantPicker, pickMandant, selectMandant } from './mandanten.js'
 import { applyBrand, loadConfig } from './config.js'
 import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, sectionOf, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
 import { loadTopics } from '../help/lazy.js'
@@ -118,6 +119,7 @@ function moreMenu(plan) {
       { label: 'Darstellung', icon: ICON.palette, action: 'theme-open' },
       ACTIONS['quick-keys'] && { label: 'Tastenkürzel', icon: ICON.list, action: 'quick-keys', kbd: '?' },
       app.signOut && { heading: 'Konto' },
+      app.mandant && { label: 'Mandant wechseln', icon: ICON.folder, action: 'mandant-switch', hint: esc(app.mandant.name) },
       app.signOut && { label: 'Abmelden', icon: ICON.user, action: 'sign-out', hint: app.user?.name ? esc(app.user.name) : '' },
     ],
   })
@@ -355,6 +357,12 @@ Object.assign(ACTIONS, {
     app.signOut?.()
   },
   'switch-account': () => app.switchAccount?.(),
+  // Mandanten (ui/mandanten.js): Auswahl beim Start und Wechsel im Kontomenü
+  'mandant-pick': (el) => pickMandant(el.dataset.id),
+  'mandant-switch': async () => {
+    await app.service?.flush?.().catch(() => {})
+    pickMandant('')
+  },
 })
 
 /** Tab bleibt im offenen Dialog (aria-modal): vom letzten Feld weiter zum ersten und umgekehrt. */
@@ -482,6 +490,15 @@ async function boot() {
   bindEvents()
   // Programmfehler im Gerät festhalten und an den Webspace melden (Systemcheck → Fehler)
   installErrorLog()
+  // Mandanten (config.json → mandanten): Firma wählen, eigener Ordner, eigene Gerätekopie (ui/mandanten.js)
+  const homeFolder = config.sharepoint?.folder || ''
+  const mandant = selectMandant(config)
+  if (mandant === false) return showMessage(mandantPicker(config))
+  if (mandant) {
+    Object.assign(config, applyMandantConfig(config, mandant))
+    app.mandant = mandant
+    applyBrand(config.brand)
+  }
   // Testbetrieb (?testbetrieb=1 bzw. Systemcheck): eigener Ordner <Ordner>-Test, nichts wird gesendet (ui/testbetrieb.js)
   if (config.storage === 'sharepoint' && testModeOn()) {
     app.testMode = true
@@ -511,7 +528,9 @@ async function boot() {
     // Hülle für den Offline-Betrieb: letzter Stand und ungespeicherte Änderungen bleiben im Gerät,
     // je Konto ein eigener Speicher (geteilte Tablets: niemand liest ohne Netz die Kopie eines anderen)
     // verschlüsselt (storage/geraet-verschluesselung.js): keine Namen, Adressen oder Löhne im Klartext im Gerät
-    local = encryptedCache(createOfflineCache(`dienstplan-offline:${auth.user.id || auth.user.email}${app.testMode ? ':test' : ''}`))
+    // je Mandant eine eigene Kopie (der Mandant im bisherigen Ordner behält den bisherigen Speicher)
+    const mandantKey = app.mandant && app.mandant.folder !== homeFolder ? `:${app.mandant.id}` : ''
+    local = encryptedCache(createOfflineCache(`dienstplan-offline:${auth.user.id || auth.user.email}${mandantKey}${app.testMode ? ':test' : ''}`))
     await adoptLegacyCache(local).catch(() => 0)
     // Rechte aus Microsoft-Gruppen und App-Rollen; ohne Zuordnung kein Zugriff
     app.access = resolveAccess({ roleClaims: app.user.roles, groupClaims: app.user.groups, email: app.user.email, access: config.access, strict: true })

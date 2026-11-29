@@ -425,3 +425,24 @@ Beide Anbieter lassen sich einrichten; es rechnet der im Dialog gewählte. Aussc
 - **Datenschutz:** System → Datenschutz zeigt Löschfristen, erstellt die Auskunft je Person und das Verzeichnis der
   Verarbeitungstätigkeiten als Grundlage.
 - **Quellcode:** Das GitHub-Repository sollte privat sein (Einstellungen → General → Danger Zone → Change visibility).
+
+## Mehrere Firmen (Mandanten)
+
+Eine Installation kann mehrere Firmen getrennt führen (z. B. Cleanos und eine Tochterfirma). In `config.production.json`:
+
+```json
+"mandanten": [
+  { "id": "haupt", "name": "Cleanos", "folder": "Plattform" },
+  { "id": "sued", "name": "Cleanos Süd GmbH", "folder": "Mandanten/Sued", "access": { "planners": ["buero-sued@cleanos.at"] } }
+]
+```
+
+- Jeder Mandant hat seinen eigenen Ordner in der Bibliothek; Rechte in SharePoint je Ordner vergeben (wie beim
+  bisherigen Ordner). `access` je Mandant ersetzt die Rollen aus `config.access` (ohne Angabe gelten diese).
+- Beim ersten Start fragt die App „Firma wählen“, danach merkt sie sich die Wahl. Wechseln: Menü „⋯“ → Konto →
+  „Mandant wechseln“. Direkt-Link: `https://app.cleanos.at/?mandant=sued`.
+- Jeder Mandant hat eine eigene Kopie im Gerät; der Mandant im bisherigen Ordner behält den bisherigen Speicher.
+- Testbetrieb im Mandanten nutzt `<Ordner>-Test` (z. B. `Mandanten/Sued-Test`).
+- Für den Verkauf an andere Firmen: je Firma eine eigene Installation (eigene App-Registrierung in deren Entra ID,
+  eigene SharePoint-Website, eigener Webspace-Ordner mit eigenem `privat/`). So bleiben Anmeldung, Daten und Schlüssel
+  vollständig getrennt; die Mandanten oben sind nur für Firmen im selben Microsoft-365-Tenant gedacht.

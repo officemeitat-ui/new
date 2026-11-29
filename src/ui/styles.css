@@ -3508,3 +3508,7 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .at-check li { justify-content: flex-start; }
 .at-months .at-now td { font-weight: 600; }
 .at-people { margin: 10px 0; }
+
+/* Mandanten: Auswahl beim Start */
+.mandant-list { display: grid; gap: 8px; max-width: 420px; margin: 12px 0; }
+.mandant-list .btn { justify-content: flex-start; }
