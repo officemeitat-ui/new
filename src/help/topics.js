@@ -3731,6 +3731,18 @@ export const TOPICS = [
     roles: 'Vollzugriff, Objektmanagement, Objektleitung, Objektservice',
   },
   {
+    id: 'objektordner',
+    section: 'objekte',
+    view: 'objektordner',
+    title: 'Digitaler Objektordner',
+    q: ['objektordner', 'objekt dokumente', 'grundriss', 'notfallkontakt objekt', 'zugang objekt', 'alles zum objekt', 'dokument hochladen objekt'],
+    answer: 'Der „Objektordner“ unter Objektservice zeigt alles zu einem Objekt: Angaben für das Team (Zugang, Ansprechperson, Notfallkontakte, Reinigungsraum, Müll), eigene Dokumente nach Kategorie mit „gültig bis“ und was die anderen Bereiche zum Objekt wissen (Leistungen, Verträge, Schlüssel, Anlagen, Reklamationen, Formulare, Geräte).',
+    steps: ['„Objektordner“ öffnen und das Objekt wählen.', '„Bearbeiten“ bei den Angaben bzw. „Dokument“ zum Hochladen.', '„Öffnen“ bei einem Abschnitt springt in den Bereich.'],
+    tips: ['Keine Codes oder PINs in die Angaben schreiben.', 'Dokumente mit „gültig bis“ melden sich 30 Tage vorher in „Zu erledigen“.'],
+    related: ['formulare', 'schluesselbuch'],
+    roles: 'Vollzugriff, Objektmanagement, Objektleitung (bearbeiten), Objektservice (lesen)',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

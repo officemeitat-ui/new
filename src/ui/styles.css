@@ -3428,3 +3428,17 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .frm-tpl-fields { margin: 0; padding-left: 1.4rem; display: grid; gap: 8px; }
 .frm-tpl-field { border: 1px solid var(--card-border); border-radius: var(--radius-card); padding: 8px 10px; }
 .frm-tpl-field .actions { display: flex; gap: 4px; justify-content: flex-end; }
+
+/* Objektordner (views/objektordner.js) */
+.oo-head h3 { margin: 12px 0 2px; }
+.oo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 12px; margin: 10px 0; }
+.oo-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.oo-dl { margin: 6px 0 0; display: grid; grid-template-columns: minmax(8rem, auto) 1fr; gap: 4px 12px; overflow-wrap: anywhere; }
+.oo-dl dt { color: var(--muted); }
+.oo-dl dd { margin: 0; }
+.oo-files { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.oo-sums { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 10px; }
+.oo-sum { background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); padding: 10px 12px; min-width: 0; }
+.oo-sum h4 { margin: 0 0 4px; }
+.oo-sum ul { margin: 0 0 6px; padding-left: 1.1rem; overflow-wrap: anywhere; }
+@media (max-width: 600px) { .oo-dl { grid-template-columns: 1fr; } }

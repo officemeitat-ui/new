@@ -272,6 +272,27 @@ lazy(BUERO, {
     frm-pdf frm-task frm-tpl-edit frm-tpl-preset frm-tpl-redraw frm-tpl-field-add frm-tpl-field-del frm-tpl-move frm-tpl-save frm-tpl-del`,
 })
 
+// objektordner.js: Digitaler Objektordner (Angaben, Dokumente mit „gültig bis“, Übersicht aus den Bereichen). Kürzel oo-
+lazy(BUERO, {
+  module: 'objektordner',
+  views: [
+    {
+      id: 'objektordner',
+      order: 93,
+      label: 'Objektordner',
+      group: 'service',
+      section: 'objekte',
+      module: 'objektordner',
+      noWeek: true,
+      icon: '<path d="M3.5 6.5h6l2 2h9v11h-17z"/><path d="M8 13h8M8 16h5"/>',
+      text: 'Alles zu einem Objekt: Angaben, Dokumente, Übersicht',
+    },
+  ],
+  modals: 'oo-notes oo-upload',
+  actions: 'oo-obj oo-q oo-goto oo-notes oo-notes-save oo-upload oo-upload-save oo-open oo-del',
+  todo: ['objektordner'],
+})
+
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-
 lazy(BUERO, {
   views: [

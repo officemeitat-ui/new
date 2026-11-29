@@ -2,14 +2,14 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 455 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 456 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (21)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
-- [Objekte & Kunden](#objekte-kunden) (118)
+- [Objekte & Kunden](#objekte-kunden) (119)
 - [Material & Fuhrpark](#material-fuhrpark) (28)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (77)
@@ -3036,6 +3036,21 @@ Unter Objektservice → „Formulare“ gestaltest du eigene Checklisten, Abnahm
 > Tipp: Eine Vorlage kann nur für bestimmte Objekte gelten.
 
 *Vollzugriff, Objektmanagement, Objektleitung, Objektservice*
+
+### Digitaler Objektordner
+
+*In der App: Objektordner*
+
+Der „Objektordner“ unter Objektservice zeigt alles zu einem Objekt: Angaben für das Team (Zugang, Ansprechperson, Notfallkontakte, Reinigungsraum, Müll), eigene Dokumente nach Kategorie mit „gültig bis“ und was die anderen Bereiche zum Objekt wissen (Leistungen, Verträge, Schlüssel, Anlagen, Reklamationen, Formulare, Geräte).
+
+1. „Objektordner“ öffnen und das Objekt wählen.
+2. „Bearbeiten“ bei den Angaben bzw. „Dokument“ zum Hochladen.
+3. „Öffnen“ bei einem Abschnitt springt in den Bereich.
+
+> Tipp: Keine Codes oder PINs in die Angaben schreiben.
+> Tipp: Dokumente mit „gültig bis“ melden sich 30 Tage vorher in „Zu erledigen“.
+
+*Vollzugriff, Objektmanagement, Objektleitung (bearbeiten), Objektservice (lesen)*
 
 ## Material & Fuhrpark
 
