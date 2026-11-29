@@ -12,6 +12,17 @@ import { fileBlob, openFile, removeFile, safeName, storeFile } from '../files.js
 import { registerTodo } from '../modals/todo.js'
 import { loadLogo, pdfBlob } from '../pdf.js'
 import { download, esc, euro, ICON, modalFrame, options, uid, val } from '../shared.js'
+import { fotoKiBlock, registerFotoKi } from '../foto-ki.js'
+
+// KI-Befund zum letzten Foto: in den Hergang übernehmen
+registerFotoKi('sch', {
+  photos: (m) => [(m.draft?.photos || []).at(-1)],
+  area: (m) => m.draft?.title || 'Schaden',
+  apply: (m, text) => {
+    readDraft(m)
+    m.draft.description = [m.draft.description, text].filter(Boolean).join('\n')
+  },
+})
 
 const MODULE = 'schaeden'
 const D = () => {
@@ -101,6 +112,7 @@ function editModal(c, m) {
       <details ${(d.employeeIds || []).length ? 'open' : ''}><summary>Beteiligte Personen (${(d.employeeIds || []).length})</summary><ul class="fvt-picks">${emps.map((e) => `<li><label class="check"><input type="checkbox" name="sch-emp" value="${esc(e.id)}" ${(d.employeeIds || []).includes(e.id) ? 'checked' : ''} ${dis}><span>${esc(e.name)}</span></label></li>`).join('')}</ul></details>
       <h3>Fotos und Belege</h3>
       <div class="filters">${files(d.photos, 'photos')} ${files(d.docs, 'docs')}${ed ? `<label class="btn small">${ICON.camera} Foto<input type="file" accept="image/*" capture="environment" data-change="sch-file" data-kind="photos" hidden></label><label class="btn small">${ICON.plus} Beleg (PDF)<input type="file" accept=".pdf,image/*" data-change="sch-file" data-kind="docs" hidden></label>` : ''}</div>
+      ${ed && (d.photos || []).length ? fotoKiBlock('sch', { label: 'Schaden auf dem Foto mit KI beschreiben' }) : ''}
       <h3>Versicherung</h3>
       <div class="form-grid">
         <label class="field"><span>Versicherer</span><input type="text" id="sch-ins-name" value="${esc(ins.insurer || '')}" ${dis}></label>

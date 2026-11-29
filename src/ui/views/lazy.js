@@ -269,7 +269,8 @@ lazy(BUERO, {
   ],
   modals: 'frm-new frm-fill frm-tpl',
   actions: `frm-tab frm-filter frm-new frm-n-redraw frm-n-start frm-fill frm-resign frm-photo frm-photo-del frm-photo-open frm-save frm-close frm-del
-    frm-pdf frm-task frm-tpl-edit frm-tpl-preset frm-tpl-redraw frm-tpl-field-add frm-tpl-field-del frm-tpl-move frm-tpl-save frm-tpl-del`,
+    frm-pdf frm-task frm-tpl-edit frm-tpl-preset frm-tpl-redraw frm-tpl-field-add frm-tpl-field-del frm-tpl-move frm-tpl-save frm-tpl-del
+    fki-run fki-take fki-damage`,
 })
 
 // objektordner.js: Digitaler Objektordner (Angaben, Dokumente mit „gültig bis“, Übersicht aus den Bereichen). Kürzel oo-

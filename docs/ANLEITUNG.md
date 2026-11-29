@@ -2,14 +2,14 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 463 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 464 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (21)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
-- [Objekte & Kunden](#objekte-kunden) (122)
+- [Objekte & Kunden](#objekte-kunden) (123)
 - [Material & Fuhrpark](#material-fuhrpark) (29)
 - [Finanzen](#finanzen) (87)
 - [Verwaltung](#verwaltung) (79)
@@ -3096,6 +3096,21 @@ Unter Vertrieb → „Ausschreibungen“ führst du jede Ausschreibung von der B
 > Tipp: Die Quote oben zeigt, wie viele entschiedene Ausschreibungen gewonnen wurden.
 
 *Vollzugriff, Objektleitung*
+
+### Objektkontrolle per Foto mit KI
+
+*In der App: Formulare*
+
+In Formularen (Fotofeld) und Schadensfällen prüft „Foto mit KI prüfen“ ein Foto: Zustand 1–5, sichtbare Verschmutzungen, nicht erledigte Reinigung, Schäden. Mit zwei Fotos vergleicht die KI vorher und nachher. Der Befund ist ein Vorschlag: „Befund übernehmen“ schreibt ihn in die Anmerkung, bei einem Schaden legt „Schadensfall anlegen“ den Fall vorausgefüllt an.
+
+1. Foto aufnehmen.
+2. „Foto mit KI prüfen“ bzw. „Erstes und letztes Foto vergleichen“.
+3. Befund ansehen, übernehmen oder verwerfen.
+
+> Tipp: An die KI gehen nur das Foto und der Bereich, keine Namen.
+> Tipp: Die Qualitätsmessung hat ihre eigene Fotoprüfung je Prüfobjekt.
+
+*wer Formulare bzw. Schadensfälle bearbeitet; KI muss eingerichtet sein*
 
 ## Material & Fuhrpark
 

@@ -3827,6 +3827,18 @@ export const TOPICS = [
     roles: 'Vollzugriff, Lager, Fuhrpark',
   },
   {
+    id: 'foto-ki-kontrolle',
+    section: 'objekte',
+    view: 'formulare',
+    title: 'Objektkontrolle per Foto mit KI',
+    q: ['foto ki', 'ki foto prüfen', 'verschmutzung erkennen', 'vorher nachher', 'schaden auf foto', 'foto auswerten', 'bild prüfen'],
+    answer: 'In Formularen (Fotofeld) und Schadensfällen prüft „Foto mit KI prüfen“ ein Foto: Zustand 1–5, sichtbare Verschmutzungen, nicht erledigte Reinigung, Schäden. Mit zwei Fotos vergleicht die KI vorher und nachher. Der Befund ist ein Vorschlag: „Befund übernehmen“ schreibt ihn in die Anmerkung, bei einem Schaden legt „Schadensfall anlegen“ den Fall vorausgefüllt an.',
+    steps: ['Foto aufnehmen.', '„Foto mit KI prüfen“ bzw. „Erstes und letztes Foto vergleichen“.', 'Befund ansehen, übernehmen oder verwerfen.'],
+    tips: ['An die KI gehen nur das Foto und der Bereich, keine Namen.', 'Die Qualitätsmessung hat ihre eigene Fotoprüfung je Prüfobjekt.'],
+    related: ['formulare', 'schadensfaelle'],
+    roles: 'wer Formulare bzw. Schadensfälle bearbeitet; KI muss eingerichtet sein',
+  },
+  {
     id: 'paket-steuerberatung',
     section: 'finanzen',
     view: 'fakturierung',

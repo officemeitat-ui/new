@@ -12,6 +12,21 @@ import { fileBlob, openFile, removeFile, safeName, storeFile } from '../files.js
 import { loadLogo, pdfBlob } from '../pdf.js'
 import { download, esc, ICON, modalFrame, options, uid, val } from '../shared.js'
 import { clearSignatures, signatureField, signatureSvg } from '../signature.js'
+import { fotoKiBlock, registerFotoKi } from '../foto-ki.js'
+
+// KI-Befund zum Foto eines Felds: vorher/nachher = erstes und letztes Foto; übernommen in die Anmerkung
+registerFotoKi('frm', {
+  photos: (m, vergleich, fieldId) => {
+    const list = m.draft?.photos?.[fieldId] || []
+    return vergleich ? [list[0], list.at(-1)] : [list.at(-1)]
+  },
+  area: (m) => m.draft?.name || '',
+  apply: (m, text) => {
+    readEntry(m)
+    m.draft.note = [m.draft.note, text].filter(Boolean).join('\n')
+  },
+  damage: (m, fieldId) => ({ objectId: m.draft?.objectId || '', date: m.draft?.date, photos: (m.draft?.photos?.[fieldId] || []).slice(-1) }),
+})
 
 const MODULE = 'formulare'
 const D = () => {
@@ -127,7 +142,8 @@ function fieldHtml(f, e, dis) {
       return `<fieldset class="frm-choice wide"><legend>${label}</legend>${[1, 2, 3, 4, 5].map((n) => `<label class="check"><input type="radio" name="${fid(f)}" value="${n}" ${Number(v) === n ? 'checked' : ''} ${dis}><span>${n}</span></label>`).join('')}<small class="muted">1 = schlecht, 5 = sehr gut</small></fieldset>`
     case 'foto': {
       const list = e.photos?.[f.id] || []
-      return `<div class="field wide frm-photos"><span>${label}</span><div class="filters">${list.map((p, i) => `<span class="pill"><button type="button" class="link-btn" data-action="frm-photo-open" data-f="${esc(f.id)}" data-i="${i}">${ICON.camera} Foto ${i + 1}</button>${dis ? '' : ` <button type="button" class="btn small ghost" data-action="frm-photo-del" data-f="${esc(f.id)}" data-i="${i}" aria-label="Foto ${i + 1} entfernen">${ICON.close}</button>`}</span>`).join('')}${dis ? '' : `<label class="btn small">${ICON.camera} Foto<input type="file" accept="image/*" capture="environment" data-change="frm-photo" data-f="${esc(f.id)}" hidden></label>`}</div>${hint}</div>`
+      const ki = !dis && list.length ? fotoKiBlock(`frm:${f.id}`, { vergleich: list.length >= 2, label: list.length >= 2 ? 'Erstes und letztes Foto vergleichen (KI)' : 'Foto mit KI prüfen' }) : ''
+      return `<div class="field wide frm-photos"><span>${label}</span><div class="filters">${list.map((p, i) => `<span class="pill"><button type="button" class="link-btn" data-action="frm-photo-open" data-f="${esc(f.id)}" data-i="${i}">${ICON.camera} Foto ${i + 1}</button>${dis ? '' : ` <button type="button" class="btn small ghost" data-action="frm-photo-del" data-f="${esc(f.id)}" data-i="${i}" aria-label="Foto ${i + 1} entfernen">${ICON.close}</button>`}</span>`).join('')}${dis ? '' : `<label class="btn small">${ICON.camera} Foto<input type="file" accept="image/*" capture="environment" data-change="frm-photo" data-f="${esc(f.id)}" hidden></label>`}</div>${hint}${ki}</div>`
     }
     case 'unterschrift': {
       const s = e.signatures?.[f.id]
