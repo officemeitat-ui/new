@@ -2,11 +2,11 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 447 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 448 Themen, 45 Begriffe.*
 
 ## Inhalt
 
-- [Start & Übersicht](#start-uebersicht) (20)
+- [Start & Übersicht](#start-uebersicht) (21)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (117)
@@ -137,6 +137,19 @@ Die Kennzahlen zeigen Stunden, Besetzungsgrad, Krankenstand und Urlaub, Auslastu
 
 > Tipp: Monatswerte zeigen den letzten abgeschlossenen Monat, Wochenwerte die laufende Woche.
 > Tipp: Plus-Stunden sind eine Näherung; abgerechnet wird unter „Überstunden & Auszahlung“.
+
+### Cockpit und Handlungsbedarf (Geschäftsführung)
+
+*In der App: Kennzahlen*
+
+Oben in „Kennzahlen“ steht das Cockpit: Umsatz des letzten Monats, Personalkostenquote, unrentable Objekte und offene Forderungen. Darunter der Handlungsbedarf, den die App selbst findet, dringendes zuerst, jeweils mit „Öffnen“ in den richtigen Bereich. Cleo kennt dieselbe Liste.
+
+1. „Kennzahlen“ öffnen.
+2. Im Cockpit die Punkte unter „Handlungsbedarf“ durchgehen.
+3. „Öffnen“ führt zur Lösung, z. B. in die Verträge oder zu den offenen Posten.
+
+> Tipp: Gesucht werden: Objekte seit 3 Monaten unter dem Deckungsbeitrag, Personalkosten über 65 %, Verträge mit Klausel ohne Anpassung seit 12 Monaten, Fristen, unbesetzte Einsätze der nächsten zwei Wochen, überfällige Forderungen, mehr als 20 Plus-Stunden.
+> Tipp: Du siehst nur, wofür deine Rolle Rechte hat.
 
 ### Zeitraum und Tabelle bei den Kennzahlen
 

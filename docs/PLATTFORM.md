@@ -1237,6 +1237,15 @@ Kalender der Firma in der App (Planung → **Termine**): Woche mit Uhrzeiten (am
 
 ## Kennzahlen
 
+### Cockpit und Handlungsbedarf
+
+Oben in „Kennzahlen“ (`src/core/cockpit.js`, gerechnet in `src/ui/views/kpi.js` aus den vorhandenen Rechenkernen; Tests `test/cockpit.test.js`, Browser-Test `pruefung/cockpit_app.mjs`):
+
+- **Kacheln:** Umsatz des letzten ganzen Monats mit Vergleich zum Vormonat; Personalkostenquote (eingeteilte Stunden × Stundensatz der Kalkulation ÷ Umsatz der Objekte; ohne Einteilung „–“); unrentable Objekte; offene Forderungen mit dem überfälligen Teil.
+- **Handlungsbedarf** (dringend vor prüfen, dann nach Wirkung in Euro), je mit „Öffnen“: Objekt seit 3 Monaten unter der Warnschwelle der Rentabilität (fehlender Betrag bis zum Ziel); Personalkostenquote über 65 %; Verträge mit Wertsicherung bzw. Lohnkostenklausel, deren letzte Anpassung 12 Monate oder länger her ist (`priceAdjustDue` in `src/core/vertraege.js`); Kündigungs- und Vertragsfristen; unbesetzte Einsätze der laufenden und nächsten Woche (nur eingeteilte Wochen); überfällige Forderungen; Personen mit mehr als 20 Plus-Stunden im letzten Monat.
+- **Rechte:** jeder Teil nur mit dem Recht des Bereichs (Fakturierung, Auswertung, Planung); die Objektleitung sieht keine Finanzzahlen.
+- **Cleo:** Werkzeug `handlungsbedarf_abfragen` (gleiche Liste, ohne Namen von Mitarbeitenden).
+
 Für die Geschäftsführung, im Menü unter *Start* gleich nach der Übersicht. Jede Kachel und jedes Diagramm erscheint nur, wenn die Rolle das Modul dahinter sieht (Umsatz und offene Posten also nur mit Fakturierung, Plus-Stunden nur mit Auswertung). Zeitraum oben wählbar: **4 Wochen · 3 Monate**, **8 Wochen · 6 Monate** (Vorgabe) oder **13 Wochen · 12 Monate**.
 
 - **Kacheln** mit einer großen Zahl (die erste), Trend gegen die Vorwoche bzw. den Vormonat (▲▼ grün, wenn es gut ist, rot, wenn nicht) und einer kleinen Verlaufslinie. Monatswerte zeigen den **letzten abgeschlossenen Monat**, Wochenwerte die laufende Woche. Ein Klick auf die Kachel öffnet den Bereich (z. B. Besetzungsgrad → Vertretungen, Umsatz → Fakturierung).

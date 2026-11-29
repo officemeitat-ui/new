@@ -25,7 +25,7 @@ export const kpiAvailable = () => !app.access || app.access.all || KPI_MODULES.s
  * (views/matten-bestand.js), vertrieb({ months, today }) → Pipeline-Wert, Abschlussquote, Dauer Anfrage → Auftrag
  * (views/vertrieb.js, core/vertrieb.js), version() → ändert sich mit den gelesenen Touren (neu rechnen). Gerechnet wird im Modul.
  */
-export const kpiHooks = { matten: null, mattenBestand: null, vertraege: null, vertrieb: null, version: () => '' }
+export const kpiHooks = { matten: null, mattenBestand: null, vertraege: null, vertraegeCockpit: null, vertrieb: null, version: () => '' }
 /** Rentabilität je Objekt: Umsatz und Lohnkosten, also nur wer Fakturierung und Auswertung sieht. */
 export const rentAvailable = () => !app.access || app.access.all || (app.access.sees('fakturierung') && app.access.sees('auswertung'))
 /** Umsatzsteuer (UVA): wer die Fakturierung oder Einkauf & Kasse sieht (jede Rolle sieht dort nur ihre Zahlen). */
@@ -75,7 +75,7 @@ lazy(ALLE, {
       text: 'Dashboard: Stunden, Besetzung, Krankenstand, Umsatz, offene Posten',
     },
   ],
-  actions: 'kpi-period',
+  actions: 'kpi-period ck-go ck-all',
 })
 
 // guide.js: Anleitung mit allen Hilfe-Themen (help/topics.js); Cleo lädt die Themen über help/lazy.js

@@ -3372,3 +3372,16 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .zul-objs { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 0 12px; }
 .zul-obj { padding: 4px 6px 8px; }
 .zul-obj > strong { display: block; margin-bottom: 2px; }
+
+/* Cockpit (views/kpi.js, core/cockpit.js): Kacheln mit Ampel, Handlungsbedarf */
+.ck { margin-bottom: 18px; }
+.ck-tile.ck-rot { border-left: 4px solid var(--err); }
+.ck-tile.ck-gelb { border-left: 4px solid var(--warn); }
+.ck-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.ck-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); min-width: 0; }
+.ck-item.ck-rot { border-left: 4px solid var(--err); }
+.ck-item.ck-gelb { border-left: 4px solid var(--warn); }
+.ck-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; overflow-wrap: anywhere; }
+.ck-item > .btn { flex: 0 0 auto; }
+.kpi-sub { margin-top: 8px; }
+@media (max-width: 700px) { .ck-item { flex-wrap: wrap; } .ck-item > .btn { margin-left: auto; } }

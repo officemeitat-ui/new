@@ -10,35 +10,7 @@
 import { todayISO } from '../../core/dates.js'
 import { fileSafe } from '../../core/filename.js'
 import { customerName, emptyInvoicing, INTERVALS, monthLabel, round2, settingsOf } from '../../core/invoicing.js'
-import {
-  applyKvRun,
-  CANCEL_BY,
-  CLAUSES,
-  contractDate,
-  contractKpi,
-  contractProblems,
-  contractRecs,
-  contractReminders,
-  contractStatus,
-  contractVolume,
-  earliestEnd,
-  endRecurring,
-  KUENDBAR_DAYS,
-  KV_LETTER,
-  KV_SHARE,
-  letterValues,
-  minEndOf,
-  nextContractNo,
-  NOTICE_UNITS,
-  noticeLabel,
-  planKvRun,
-  recNet,
-  REMIND_DAYS,
-  TERMS,
-  termLabel,
-  undoKvRun,
-  addDays as addDaysIso,
-} from '../../core/vertraege.js'
+import { addDays as addDaysIso, applyKvRun, CANCEL_BY, CLAUSES, contractDate, contractKpi, contractProblems, contractRecs, contractReminders, contractStatus, contractVolume, earliestEnd, endRecurring, KUENDBAR_DAYS, KV_LETTER, KV_SHARE, letterValues, minEndOf, nextContractNo, NOTICE_UNITS, noticeLabel, planKvRun, priceAdjustDue, recNet, REMIND_DAYS, termLabel, TERMS, undoKvRun } from '../../core/vertraege.js'
 import { app, canEdit, closeModal, confirmStep, memo, openModal, persist, registerActions, registerModal, renderModal, renderNow, toast } from '../context.js'
 import { registerTodo } from '../modals/todo.js'
 import { checked, checkedValues, dayAt, esc, euro, ICON, modalFrame, options, uid, val } from '../shared.js'
@@ -438,6 +410,8 @@ buchhaltungHooks.push((today) =>
 
 // Kennzahlen: Vertragsvolumen je Monat, Kündigungen, auslaufende Verträge (gezeichnet in views/kpi.js)
 kpiHooks.vertraege = ({ months, today }) => (app.data?.fakturierung ? contractKpi(F(), months, today, S()) : null)
+// Cockpit (core/cockpit.js): fällige Preisanpassungen und Fristen
+kpiHooks.vertraegeCockpit = ({ today }) => (app.data?.fakturierung ? { due: priceAdjustDue(F(), today, { settings: S() }), reminders: remindersNow(today) } : null)
 
 // ---------------------------------------------------------------- Aktionen
 

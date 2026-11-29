@@ -216,3 +216,24 @@ registerAgentTool({
     }
   },
 })
+
+// ---------------------------------------------------------------- Cockpit: Handlungsbedarf (core/cockpit.js)
+
+registerAgentTool({
+  name: 'handlungsbedarf_abfragen',
+  label: 'Cockpit und Handlungsbedarf nachgeschlagen',
+  modules: '*',
+  when: () => all() || sees('fakturierung') || sees('auswertung') || sees('planung'),
+  description:
+    'Geschäftsführer-Cockpit wie oben in „Kennzahlen“: Kacheln (Umsatz letzter Monat mit Vergleich, Personalkostenquote, unrentable Objekte, offene und überfällige Forderungen) und der priorisierte Handlungsbedarf (Objekte seit 3 Monaten unter dem Deckungsbeitrag mit fehlendem Betrag, Personalkosten über dem Ziel, Verträge mit fälliger Preisanpassung, Kündigungsfristen, unbesetzte Einsätze der nächsten zwei Wochen, überfällige Forderungen, viele Plus-Stunden). Für Fragen wie „Was ist zu tun?“, „Wo verlieren wir Geld?“, „Gibt es Probleme?“. Nur, was die Rolle sehen darf.',
+  input_schema: { type: 'object', properties: {} },
+  async run() {
+    const { cockpitNow } = await import('../ui/views/kpi.js')
+    const ck = await cockpitNow()
+    return {
+      kacheln: ck.tiles.map((t) => ({ bezeichnung: t.label, wert: t.value.replace(/\s/g, ' '), hinweis: t.sub.replace(/\s/g, ' ') })),
+      // Plus-Stunden ohne Namen (wer: in „Überstunden & Auszahlung“)
+      handlungsbedarf: ck.items.map((i) => ({ stufe: i.level === 'rot' ? 'dringend' : 'prüfen', bereich: i.area, titel: i.title.replace(/\s/g, ' '), text: i.area === 'Personal' ? 'Namen und Stunden in „Überstunden & Auszahlung“.' : i.text.replace(/\s/g, ' '), wirkung_euro: i.amount ? eur(i.amount) : null, ansicht: i.action?.view || '' })),
+    }
+  },
+})

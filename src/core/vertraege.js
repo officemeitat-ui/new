@@ -462,6 +462,38 @@ export function lastVpi(rec = {}) {
 
 const kvMonth = (st) => st.applied || st.fromMonth
 
+/** Preisanpassung „fällig“ fürs Cockpit (core/cockpit.js): letzte Anpassung so viele Monate oder länger her. */
+export const ADJUST_MONTHS = 12
+
+/**
+ * Verträge mit Klausel (VPI bzw. KV-Lohn), laufend, deren letzte Preisanpassung (Wertsicherung bzw. KV-Stufe an einem
+ * Dauerauftrag, sonst der Beginn) adjustMonths oder länger her ist: [{ contract, since ('JJJJ-MM'), months, volume }].
+ */
+export function priceAdjustDue(doc = {}, today, { adjustMonths = ADJUST_MONTHS, settings = {} } = {}) {
+  const ym = String(today).slice(0, 7)
+  const ymOf = (d) => String(d || '').slice(0, 7)
+  const ymDiff = (a, b) => (Number(b.slice(0, 4)) - Number(a.slice(0, 4))) * 12 + (Number(b.slice(5, 7)) - Number(a.slice(5, 7)))
+  const out = []
+  for (const c of doc.contracts || []) {
+    if (!c?.clause || c.clause === 'keine' || !c.start) continue
+    const st = contractStatus(c, today)
+    if (!['laeuft', 'kuendbar'].includes(st.status) || st.future) continue
+    const recs = contractRecs(doc, c.id)
+    const marks = [ymOf(c.start)]
+    for (const r of recs) {
+      const v = lastVpi(r)
+      if (v?.ym) marks.push(v.ym)
+      for (const s of r.steps || []) if (s.applied || s.fromMonth) marks.push(s.applied || s.fromMonth)
+    }
+    const since = marks.sort().at(-1)
+    const months = ymDiff(since, ym)
+    if (months < adjustMonths) continue
+    out.push({ contract: c, since, months, volume: contractVolume(doc, c, ym, settings) })
+  }
+  return out.sort((a, b) => b.volume - a.volume || b.months - a.months)
+}
+
+
 /**
  * Vorschau des Laufs „Preisanpassung“: je Vertrag mit Lohnkostenklausel (kv oder beides) die Daueraufträge mit altem und
  * neuem Preis, dem ersten Abrechnungsmonat mit neuem Preis und Gründen, warum etwas nicht angepasst wird.

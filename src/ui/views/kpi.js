@@ -20,9 +20,11 @@ import { employedOn, sollMinutes } from '../../core/contract.js'
 import { addDays, formatDate, isoWeek, mondayOf, MONTH_LONG, todayISO } from '../../core/dates.js'
 import { absenceRates, aging, cashBalance, complaintsByMonth, complaintsTopObjects, contribution, lastMonths, lastWeeks, materialByObject, materialMonths, payablesAging, PERIODS, plusHours, revenueByObject, revenueMonths, spendingMonths, topCustomers, trend, utilization, weekStats } from '../../core/kpi.js'
 import { mergeRules } from '../../core/rules.js'
+import { cockpit } from '../../core/cockpit.js'
+import { rentSettings } from '../../core/rentabilitaet.js'
 import { fmtAvg, fmtNps, fmtRate, history as kzHistory, periodShort, scopeObjectIds } from '../../core/zufriedenheit.js'
 import { buildTimesheet, summarizeDays } from '../../core/timesheet.js'
-import { app, computeRange, registerActions, registerView, render, seesAbsenceReasons, stampMemo } from '../context.js'
+import { app, computeRange, ensureRange, ensureView, registerActions, registerView, render, seesAbsenceReasons, stampMemo } from '../context.js'
 import { barList, columnChart, legend, lineChart, sparkline, tableView } from '../kpi-charts.js'
 import { esc } from '../shared.js'
 import { kpiAvailable, kpiHooks } from './lazy.js'
@@ -57,6 +59,74 @@ function spanOf(p = period(), today = todayISO()) {
   const weeks = lastWeeks(P.weeks, today)
   const months = lastMonths(P.months, today)
   return { weeks, months, from: [weeks[0].from, months[0].from].sort()[0], to: [weeks.at(-1).to, months.at(-1).to].sort().at(-1) }
+}
+
+// ---------------------------------------------------------------- Cockpit (core/cockpit.js)
+
+/** Zeitraum des Cockpits: die drei letzten ganzen Monate und die laufende und nächste Woche. */
+function cockpitSpan(today = todayISO()) {
+  const full = lastMonths(4, today).slice(0, 3)
+  const monday = mondayOf(today)
+  return { full, weeks: [{ key: monday, from: today, to: addDays(monday, 6) }, { key: addDays(monday, 7), from: addDays(monday, 7), to: addDays(monday, 13) }], from: full[0].from, to: addDays(monday, 13) }
+}
+
+/** Kacheln und Handlungsbedarf – nur mit dem, was die Rolle sehen darf (sonst fehlt der Teil). */
+function buildCockpit(today = todayISO()) {
+  const data = app.data
+  const { full, weeks, from, to } = cockpitSpan(today)
+  const fak = sees('fakturierung') ? data.fakturierung || {} : null
+  const input = { names: { object: (id) => (data.objects || []).find((o) => o.id === id)?.name || 'Objekt', contract: (c) => [c.no, (fak?.customers || []).find((x) => x.id === c.customerId)?.name || c.title].filter(Boolean).join(' · ') } }
+  const r = sees('auswertung') || sees('planung') || fak ? computeRange(from, to) : null
+  if (fak) {
+    input.revenue = revenueMonths(fak, full.slice(-2))
+    input.aging = aging(fak, today)
+    input.contracts = kpiHooks.vertraegeCockpit?.({ today }) || null
+    input.rent = rentSettings(fak.settings?.rent || {})
+    if (sees('auswertung') && r) {
+      const s = data.kalkulation?.settings || {}
+      const costPerHour = calcWage(s, mergeRules(data.rules).wages) * (1 + (Number(s.lnkPct ?? CALC_DEFAULTS.lnkPct) || 0) / 100)
+      input.margins = full.map((m) => ({ key: m.key, rows: contribution({ revenue: revenueByObject(fak, m), material: sees('material') ? materialByObject(data.material || {}, m) : new Map(), instances: r.instances, state: r.state, from: m.from, to: m.to, costPerHour }) }))
+    }
+  }
+  if (sees('planung') && r) {
+    const scheduled = new Set(Object.keys(data.assignments || {}).map((k) => mondayOf(k.slice(0, 10))))
+    input.shortage = weekStats({ weeks, instances: r.instances, state: r.state, scheduled: (m) => scheduled.has(m) }).map((w) => ({ key: w.key, open: w.open, missing: w.plan - w.staffed, scheduled: scheduled.has(w.key) }))
+  }
+  if ((sees('auswertung') || sees('planung')) && r) {
+    const m = full.at(-1)
+    const employees = (r.ctx.employees || []).filter((e) => employedOn(e, m.to))
+    input.plus = { key: m.key, rows: employees.map((emp) => ({ employee: emp, saldo: summarizeDays(mondaysIn(m.from, m.to).flatMap((w) => buildTimesheet(r.ctx, emp, w, r.instances, r.state).days).filter((d) => d.date >= m.from && d.date <= m.to)).ist - sollMinutes(emp, m.from, m.to) })) }
+  }
+  return cockpit(input)
+}
+
+let loadingContracts = false
+
+/** Cockpit für Cleo (ai/tools-auswertung.js): Plan des Zeitraums zuerst laden, dann rechnen. */
+export async function cockpitNow() {
+  const sp = cockpitSpan()
+  await ensureRange(sp.from, sp.to).catch(() => {})
+  if (sees('fakturierung') && !kpiHooks.vertraegeCockpit) await ensureView('fakturierung').catch(() => {})
+  return buildCockpit()
+}
+
+/** Ziel eines Eintrags: Ansicht und Teile der Oberfläche (z. B. Reiter der Fakturierung, Woche). */
+const ckTarget = (a) => `data-view="${esc(a.view)}" data-patch="${esc(JSON.stringify(a.data || {}))}"`
+
+function cockpitSection(ck) {
+  if (!ck || (!ck.tiles.length && !ck.items.length)) return ''
+  const tilesHtml = ck.tiles
+    .map((t) => `<button class="kpi-tile ck-tile ${t.level ? `ck-${t.level}` : ''}" data-action="view" data-view="${esc(t.view)}" title="Öffnen: ${esc(t.label)}"><span class="kpi-tile-label">${esc(t.label)}</span><span class="kpi-tile-main"><span class="kpi-tile-value">${esc(t.value)}</span></span><span class="kpi-tile-sub muted">${esc(t.sub)}</span></button>`)
+    .join('')
+  const all = !!app.ui.ckAll
+  const shown = all ? ck.items : ck.items.slice(0, 6)
+  const list = shown
+    .map((i) => `<li class="ck-item ck-${i.level}"><span class="pill ${i.level === 'rot' ? 'error' : 'warning'}">${i.level === 'rot' ? 'dringend' : 'prüfen'}</span><div class="ck-text"><strong>${esc(i.title)}</strong><span class="muted">${esc(i.area)}${i.text ? ` · ${esc(i.text)}` : ''}</span></div><button class="btn small" data-action="ck-go" ${ckTarget(i.action)}>Öffnen</button></li>`)
+    .join('')
+  const more = ck.items.length > 6 ? `<button class="btn small ghost" data-action="ck-all">${all ? 'Weniger zeigen' : `Alle ${ck.items.length} zeigen`}</button>` : ''
+  return `<section class="ck" aria-label="Cockpit"><h3>Cockpit</h3>${tilesHtml ? `<div class="kpi-tiles ck-tiles">${tilesHtml}</div>` : ''}
+    <h3>Handlungsbedarf${ck.items.length ? ` (${ck.items.length})` : ''}</h3>${list ? `<ul class="ck-list">${list}</ul>${more}` : '<p class="muted">Kein Handlungsbedarf erkannt.</p>'}
+    <p class="note">Die App sucht selbst: Objekte unter dem Deckungsbeitrag, Personalkosten über dem Ziel, Verträge mit fälliger Preisanpassung und Fristen, offene Einsätze der nächsten zwei Wochen, überfällige Forderungen, viele Plus-Stunden. Zahlen laut Plan und Fakturierung; Stundensatz aus der Kalkulation. Cleo kennt dieselbe Liste („Was ist zu tun?“).</p></section>`
 }
 
 // ---------------------------------------------------------------- Berechnung (je Datenstand gemerkt)
@@ -417,8 +487,18 @@ function kpiView(c) {
     .join('')
   const t = tiles(d)
   const ch = charts(d)
+  // Verträge (Preisanpassung, Fristen) rechnet das Modul der Fakturierung: im Hintergrund laden, dann neu zeichnen
+  if (sees('fakturierung') && !kpiHooks.vertraegeCockpit && !loadingContracts) {
+    loadingContracts = true
+    ensureView('fakturierung')
+      .then(() => app.ui.view === 'kennzahlen' && render())
+      .catch(() => {})
+  }
+  const ck = cockpitSection(stampMemo(`cockpit:${todayISO()}:${kpiHooks.version()}:${kpiHooks.vertraegeCockpit ? 'v' : ''}`, () => buildCockpit()))
   return `<div class="kpi-root">
     <div class="section-head"><div><h2>Kennzahlen</h2><p>Die wichtigsten Zahlen auf einen Blick: Stunden, Besetzung, Abwesenheit, Plus-Stunden, Reklamationen, Kundenzufriedenheit, Umsatz, Verträge, Vertrieb, Ausgaben, Kasse, Material, Geräte und Mattenwechsel. Monats-Kacheln zeigen den letzten abgeschlossenen Monat. Eine Kachel antippen öffnet den Bereich.</p></div></div>
+    ${ck}
+    <h3 class="kpi-sub">Kennzahlen</h3>
     <div class="filters kpi-filters" role="group" aria-label="Zeitraum">${filters}</div>
     ${t ? `<div class="kpi-tiles">${t}</div>` : ''}
     ${ch ? `<div class="kpi-grid">${ch}</div>` : '<p class="empty">Für deine Rolle gibt es hier noch keine Kennzahlen.</p>'}
@@ -437,13 +517,29 @@ registerView({
   icon: ICON,
   text: 'Dashboard: Stunden, Besetzung, Krankenstand, Umsatz, offene Posten',
   range: () => {
-    const { from, to } = spanOf()
-    return { from, to }
+    // Zeitraum der Kennzahlen und des Cockpits (drei ganze Monate, laufende und nächste Woche)
+    const a = spanOf()
+    const b = cockpitSpan()
+    return { from: [a.from, b.from].sort()[0], to: [a.to, b.to].sort().at(-1) }
   },
   render: kpiView,
 })
 
 registerActions({
+  'ck-go': (el) => {
+    let patch = {}
+    try {
+      patch = JSON.parse(el.dataset.patch || '{}')
+    } catch {
+      patch = {}
+    }
+    Object.assign(app.ui, patch, { view: el.dataset.view })
+    render()
+  },
+  'ck-all': () => {
+    app.ui.ckAll = !app.ui.ckAll
+    render()
+  },
   'kpi-period': (el) => {
     app.ui.kpiPeriod = el.dataset.period
     render()
