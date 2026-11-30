@@ -65,6 +65,11 @@ try {
     await O.page.fill('#ak-title', title)
     await O.page.fill('#ak-text', 'Bei der Kontrolle festgestellt.')
     if (i === 0) await O.page.setInputFiles('#ak-photos', { name: 'wc.jpg', mimeType: 'image/jpeg', buffer: JPEG })
+    // alte Meldung leeren, sonst passt toastWait schon auf die vom vorigen Vermerk
+    await O.page.evaluate(() => {
+      const t = document.querySelector('#toast')
+      if (t) t.textContent = ''
+    })
     await O.page.click('.modal [data-action="ak-entry-save"]')
     await O.toastWait(/Vermerk eingetragen/, 20000)
   }
