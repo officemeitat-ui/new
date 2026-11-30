@@ -23,6 +23,7 @@ import { calcWage, calculate } from '../../core/calculation.js'
 import { dunningRun, mailWithDebit, withDebitNote } from '../../core/fak-laeufe.js'
 import { addDays, firstOfMonth, formatDate, todayISO } from '../../core/dates.js'
 import {
+  bankNoticeOf,
   advanceConflicts,
   advanceDraft,
   advancesFor,
@@ -625,7 +626,9 @@ function settingsTab() {
       <label class="field"><span>IBAN</span><input type="text" id="fs-iban" value="${esc(formatIban(s.bank.iban))}" ${dis}></label>
       <label class="field"><span>BIC</span><input type="text" id="fs-bic" value="${esc(s.bank.bic)}" ${dis}></label>
       <label class="field"><span>Bank</span><input type="text" id="fs-bank" value="${esc(s.bank.name)}" ${dis}></label>
+      <label class="field wide"><span>Hinweis zur Bankverbindung (Schutz vor gefälschten E-Mails; leer = ohne)</span><input type="text" id="fs-bank-notice" maxlength="200" value="${esc(s.bankNotice ?? '')}" ${dis}></label>
     </div>
+    <p class="muted">Steht auf Rechnungen, Mahnungen, in der E-Mail zur Rechnung und im Kundenbereich bei der Bankverbindung.</p>
     ${ibanWarn ? '<p class="err-text">Die IBAN ist ungültig (Prüfziffer). Ohne gültige IBAN gibt es keinen QR-Code.</p>' : ''}
     ${letterheadSection()}
     <h3>Rechnungen</h3>
@@ -1249,7 +1252,7 @@ function remindModal(c, m) {
   const r = reminderFor(x, F().documents, { today: todayISO(), settings: S() })
   const ctx = ctxFor(x, { reminder: r, open: r.open })
   const block = defaultBlock(F().textBlocks, 'mahnung', 'mail')
-  m.text ??= block ? fillPlaceholders(block.text, ctx) : reminderMailText({ doc: x, reminder: r, company: S().sender.name, sender: app.user?.name || '', greeting: ctx.Anrede })
+  m.text ??= block ? fillPlaceholders(block.text, ctx) : reminderMailText({ doc: x, reminder: r, company: S().sender.name, sender: app.user?.name || '', greeting: ctx.Anrede, notice: bankNoticeOf(S()) })
   m.letter ??= reminderLetterText(x, r)
   return modalFrame({
     title: `${r.name}: ${x.number}`,
@@ -1272,7 +1275,7 @@ function mailModal(c, m) {
   const to = m.to ?? ((x.kind === 'lieferschein' && custOf(x.customerId)?.deliveryNoteEmail) || x.recipient?.email || custOf(x.customerId)?.email || '')
   const ctx = ctxFor(x)
   const block = defaultBlock(F().textBlocks, x.kind, 'mail')
-  m.text ??= block ? fillPlaceholders(block.text, ctx) : mailWithDebit(invoiceMailText({ doc: x, company: s.sender.name, sender: app.user?.name || '', iban: s.bank.iban, greeting: ctx.Anrede }), x)
+  m.text ??= block ? fillPlaceholders(block.text, ctx) : mailWithDebit(invoiceMailText({ doc: x, company: s.sender.name, sender: app.user?.name || '', iban: s.bank.iban, greeting: ctx.Anrede, notice: bankNoticeOf(s) }), x)
   const einv = isInvoice(x) && x.number && !eInvoiceProblems(x, s).some((p) => p.level === 'error')
   return modalFrame({
     title: `${kindLabel(x)} ${x.number || '(Entwurf)'} senden`,
@@ -2467,6 +2470,7 @@ registerActions(
         ...d.settings,
         sender: { name: val('fs-name').trim(), address: val('fs-address').trim(), uid: val('fs-uid').trim().toUpperCase(), email: val('fs-email').trim(), phone: val('fs-phone').trim(), web: val('fs-web').trim(), register: val('fs-register').trim(), taxNo: val('fs-taxno').trim() },
         bank: { iban, bic: val('fs-bic').trim().toUpperCase(), name: val('fs-bank').trim() },
+        bankNotice: val('fs-bank-notice').trim().slice(0, 200),
         paymentDays: Number(val('fs-days')) || 0,
         vat: Number(val('fs-vat')),
         offerDays: Number(val('fs-offer-days')) || 30,

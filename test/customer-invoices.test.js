@@ -8,7 +8,7 @@ import { createRequire } from 'node:module'
 
 import { acceptanceOf, acceptedOpen, collectedByDebit, INVOICE_FILE_PATTERN, invoiceDefaults, invoiceEntry, invoiceFile, invoiceQrPayload, invoiceSettings, invoiceSigText, isConsumer, newAcceptances, newOfferId, OFFER_ID_PATTERN, offerLink, offerMail, offerPayload, onlineActive, onlineCheck, portalDocuments, portalState, PORTAL_STATES, qrMatrixFromCanvas, SIGNATURE_PATTERN, signatureOk, sinceDate, suggestCustomers, withdrawNeeded } from '../src/core/customer-invoices.js'
 import { linkMail, linkPayload, SHOW, showDefaults } from '../src/core/customer-portal.js'
-import { checksumOf, epcPayload, finalize, intact, stornoDraft } from '../src/core/invoicing.js'
+import { BANK_NOTICE, checksumOf, epcPayload, finalize, intact, stornoDraft } from '../src/core/invoicing.js'
 
 const PHP = readFileSync(new URL('../kunden.php', import.meta.url), 'utf8')
 const { measure } = createRequire(import.meta.url)('pdfmake/src/qrEnc.js')
@@ -85,7 +85,10 @@ test('Rechnungen im Kundenbereich: Stand, offener Betrag, Zahlungsdaten und QR-I
   const entry = (id) => invoiceEntry(byId(id), list, { today: TODAY, settings: SETTINGS, sig: 'a'.repeat(32), qr: 'QR' })
   assert.deepEqual(['a-open', 'a-partial', 'a-overdue', 'a-paid', 'a-cancelled', 'a-storno'].map((id) => portalState(byId(id), list, TODAY, SETTINGS)), ['offen', 'teilbezahlt', 'ueberfaellig', 'bezahlt', 'storniert', 'verrechnet'])
   const open = entry('a-open')
-  assert.deepEqual({ ...open, name: undefined }, { datei: `rechnung-${byId('a-open').number}.pdf`, art: 'rechnung', titel: 'Rechnung', nummer: byId('a-open').number, betreff: '', datum: '2026-10-02', faellig: '2026-11-16', brutto: 1176, offen: 1176, status: 'offen', bezug: '', name: undefined, sig: 'a'.repeat(32), zahlung: { empfaenger: 'Gebäudereinigung Beispiel GmbH', iban: 'AT61 1904 3002 3457 3201', bic: 'BKAUATWW', betrag: 1176, zweck: byId('a-open').number }, lastschrift: false, qr: 'QR' })
+  assert.deepEqual({ ...open, name: undefined }, { datei: `rechnung-${byId('a-open').number}.pdf`, art: 'rechnung', titel: 'Rechnung', nummer: byId('a-open').number, betreff: '', datum: '2026-10-02', faellig: '2026-11-16', brutto: 1176, offen: 1176, status: 'offen', bezug: '', name: undefined, sig: 'a'.repeat(32), zahlung: { empfaenger: 'Gebäudereinigung Beispiel GmbH', iban: 'AT61 1904 3002 3457 3201', bic: 'BKAUATWW', betrag: 1176, zweck: byId('a-open').number, hinweis: BANK_NOTICE }, lastschrift: false, qr: 'QR' })
+  // Hinweis „Bankverbindung ändert sich nie per E-Mail“ aus den Einstellungen; leer = ohne
+  assert.equal(invoiceEntry(byId('a-open'), list, { today: TODAY, settings: { ...SETTINGS, bankNotice: '' } }).zahlung.hinweis, undefined)
+  assert.equal(invoiceEntry(byId('a-open'), list, { today: TODAY, settings: { ...SETTINGS, bankNotice: 'Kontowechsel nur per Brief.' } }).zahlung.hinweis, 'Kontowechsel nur per Brief.')
   assert.match(open.name, /^Rechnung_RE-2026-\d{4}_Hausverwaltung-Beispiel-GmbH\.pdf$/)
   assert.ok(!JSON.stringify(open).includes('Ringstraße') && !('lines' in open), 'keine Anschrift, keine Positionen')
   // QR wie auf dem PDF, aber mit dem offenen Betrag

@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
+  BANK_NOTICE,
   checksumOf,
   convertDraft,
   correctionDraft,
@@ -14,6 +15,7 @@ import {
   intact,
   invoiceMailText,
   lateInterest,
+  reminderMailText,
   latestIndex,
   linesFromProof,
   nextNumber,
@@ -186,6 +188,10 @@ test('Mahnwesen: Stufen, Verzugszinsen § 456 UGB, Pauschale § 458 UGB einmal, 
   assert.equal(items[0].overdueDays, 56)
   const pdf = reminderDocument({ doc: inv, reminder: r1, settings, brand: {} })
   assert.match(JSON.stringify(pdf.content), /§ 456 UGB/)
+  assert.ok(JSON.stringify(pdf.content).includes(BANK_NOTICE), 'Hinweis zur Bankverbindung auf der Mahnung')
+  assert.ok(!JSON.stringify(reminderDocument({ doc: inv, reminder: r1, settings: { ...settings, bankNotice: '' }, brand: {} }).content).includes(BANK_NOTICE), 'leer: ohne Hinweis')
+  assert.ok(reminderMailText({ doc: inv, reminder: r1, notice: BANK_NOTICE }).includes(BANK_NOTICE))
+  assert.ok(!reminderMailText({ doc: inv, reminder: r1 }).includes(BANK_NOTICE))
 })
 
 test('Wertsicherung: Schwelle, ganze Veränderung, nur Erhöhung', () => {
@@ -293,7 +299,11 @@ test('EPC-QR-Code (Zahlungsanweisung) und IBAN-Prüfung', () => {
   const qr = JSON.stringify(pdf.content).match(/"qr":"([^"]+)"/)
   assert.ok(qr, 'QR-Code auf der Rechnung')
   assert.match(qr[1], /EUR1481\.47/)
-  assert.match(invoiceMailText({ doc: inv, company: 'Reinigung Beispiel GmbH', sender: 'Büro', iban: IBAN }), /zahlbar bis 17\.11\.2026 auf AT61 1904 3002 3457 3201/)
+  assert.match(invoiceMailText({ doc: inv, company: 'Reinigung Beispiel GmbH', sender: 'Büro', iban: IBAN }), /zahlbar bis 17\.11\.2026 auf AT61 1904 3002 3457 3201\.\nUnsere Bankverbindung ändert sich nie per E-Mail\./)
+  assert.ok(!invoiceMailText({ doc: inv, iban: IBAN, notice: '' }).includes('nie per E-Mail'), 'Hinweis abgeschaltet')
+  // Hinweis auf der Rechnung bei der Bankverbindung, abschaltbar
+  assert.ok(JSON.stringify(pdf.content).includes(BANK_NOTICE))
+  assert.ok(!JSON.stringify(invoiceDocument({ doc: inv, settings: { ...settings, bankNotice: '' }, brand: {} }).content).includes(BANK_NOTICE))
   // Entwurf: Wasserzeichen, kein QR-Code
   const d = invoiceDocument({ doc: draft(), settings, brand: {} })
   assert.ok(d.watermark)

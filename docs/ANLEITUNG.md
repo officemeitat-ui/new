@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 474 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 475 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -11,7 +11,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (123)
 - [Material & Fuhrpark](#material-fuhrpark) (29)
-- [Finanzen](#finanzen) (90)
+- [Finanzen](#finanzen) (91)
 - [Verwaltung](#verwaltung) (85)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
 - [Begriffe](#begriffe)
@@ -3963,6 +3963,7 @@ Unter „Einstellungen“ trägst du Firmenname, Anschrift, UID (oder Steuernumm
 > Tipp: Die Anschrift zweizeilig eintragen (Straße, darunter Postleitzahl und Ort): so liest sie auch die E-Rechnung.
 > Tipp: Textbausteine und Zahlungsbedingungen stehen unter „Stammdaten ▾“.
 > Tipp: Unter „Winterdienst“ steht die Wintersaison für die Saisonpauschale (Vorgabe Juli bis Juni).
+> Tipp: Der „Hinweis zur Bankverbindung“ (Vorgabe: „Unsere Bankverbindung ändert sich nie per E-Mail …“) steht auf Rechnung, Mahnung, in der E-Mail und im Kundenbereich. Das schützt Kunden vor gefälschten E-Mails mit „neuer IBAN“. Leer lassen schaltet ihn ab.
 
 ### Kunden anlegen
 
@@ -4322,6 +4323,20 @@ Unter „Offene Zahlungen“ stehen offene Eingangsrechnungen nach Frist: zuerst
 
 > Tipp: Fällige Zahlungen der nächsten 3 Tage stehen in „Zu erledigen“.
 > Tipp: Die IBAN kommt vom Lieferanten; das eigene Konto aus den Einstellungen (sonst aus der Fakturierung).
+
+### Neue IBAN des Lieferanten (Schutz vor Rechnungsbetrug)
+
+*In der App: Einkauf*
+
+Gefälschte Rechnungen und E-Mails von ähnlichen Absendern wollen meist nur eines: dass an eine neue IBAN gezahlt wird. Darum gilt eine geänderte IBAN beim Lieferanten erst nach telefonischer Bestätigung, und eine Rechnung mit einer anderen IBAN auf dem Beleg (E-Rechnung oder von der KI gelesen) wird gemeldet. Bis das geklärt ist, kommt die Rechnung nicht in die Überweisungsdatei.
+
+1. Beim Lieferanten unter der bekannten Nummer anrufen (Vertrag, frühere Unterlagen), nicht unter einer Nummer aus der E-Mail oder Rechnung.
+2. Lieferant öffnen, unter „Wie bestätigt?“ eintragen, mit wem gesprochen wurde, und „Telefonisch bestätigt“ klicken.
+3. Bei einer Rechnung mit anderer IBAN: „Gespeicherte IBAN gilt“ oder nach dem Rückruf „Neue IBAN übernehmen“.
+
+> Tipp: Offene Fälle stehen auf der Startseite des Einkaufs und in „Zu erledigen“.
+> Tipp: Wer wann wie bestätigt hat, bleibt beim Lieferanten bzw. im Verlauf der Rechnung vermerkt.
+> Tipp: Die erste IBAN eines neuen Lieferanten braucht keine Bestätigung.
 
 ### Abbuchungen im Kontoauszug zuordnen
 

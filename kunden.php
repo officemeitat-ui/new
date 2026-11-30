@@ -502,6 +502,7 @@ function rechnungen_lesen(array $liste): array
             'bic' => preg_match('/^[A-Z0-9]{8,11}$/', (string) ($z['bic'] ?? '')) ? (string) $z['bic'] : '',
             'betrag' => betrag($z['betrag'] ?? 0),
             'zweck' => kurz($z['zweck'] ?? '', 140),
+            'hinweis' => kurz($z['hinweis'] ?? '', 200),
         ] : null;
         $aus[] = [
             'datei' => $datei,
@@ -2599,7 +2600,8 @@ if (!empty($zeige['rechnungen'])) {
             $zahlen = '<div class="zahlen">' . ($r['qr'] !== '' ? '<img class="qr" src="data:image/png;base64,' . $r['qr'] . '" width="148" height="148" alt="QR-Code zum Bezahlen von ' . $h($r['nummer']) . '">' : '')
                 . '<div class="was"><dl class="werte"><dt>Empfänger</dt><dd>' . $h($z['empfaenger']) . '</dd><dt>IBAN</dt><dd>' . $h($z['iban']) . '</dd>' . ($z['bic'] !== '' ? '<dt>BIC</dt><dd>' . $h($z['bic']) . '</dd>' : '')
                 . '<dt>Betrag</dt><dd><b>' . $h(betrag_text((float) $z['betrag'])) . '</b></dd><dt>Verwendungszweck</dt><dd>' . $h($z['zweck']) . '</dd></dl>'
-                . ($r['qr'] !== '' ? '<p class="hinweis">Mit der Banking-App scannen: Empfänger, Betrag und Verwendungszweck sind dann schon ausgefüllt.</p>' : '') . '</div></div>';
+                . ($r['qr'] !== '' ? '<p class="hinweis">Mit der Banking-App scannen: Empfänger, Betrag und Verwendungszweck sind dann schon ausgefüllt.</p>' : '')
+                . ($z['hinweis'] !== '' ? '<p class="hinweis bank-hinweis"><b>' . $h($z['hinweis']) . '</b></p>' : '') . '</div></div>';
         } elseif ($r['faellig'] !== '') {
             $zahlen = '<div class="zahlen"><p class="hinweis">Zahlbar bis ' . $h(datum_text($r['faellig'], false)) . ', Bankverbindung siehe Rechnung.</p></div>';
         }

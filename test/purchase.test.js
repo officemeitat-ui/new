@@ -8,11 +8,16 @@ import { ciiXml } from '../src/export/e-invoice.js'
 import {
   applyDebit,
   bookTransferRun,
+  confirmIbanChange,
   draftFromEInvoice,
   duePayables,
   dueThisWeek,
   emptyPurchase,
   findDuplicates,
+  ibanAlerts,
+  ibanMismatch,
+  ibanPending,
+  ibanShort,
   invoiceProblems,
   invoiceTotals,
   markTransferRun,
@@ -21,6 +26,7 @@ import {
   mergePurchaseImport,
   nextInvoiceNo,
   normalizeNumber,
+  noteIbanChange,
   openDebits,
   openOf,
   payables,
@@ -287,4 +293,58 @@ test('Übernahme: Rechnung mit interner Lieferanten-ID findet einen schon vorhan
   assert.equal(data.einkauf.suppliers.length, 1)
   assert.equal(data.einkauf.invoices[0].supplierId, 'm1')
   assert.equal(data.einkauf.suppliers[0].iban, 'AT611904300234573201', 'leere Felder ergänzt')
+})
+
+test('IBAN-Schutz: Wechsel beim Lieferanten erst nach Rückruf, abweichende IBAN auf dem Beleg sperrt die Überweisung', () => {
+  assert.equal(ibanShort('AT61 1904 3002 3457 3201'), 'AT61 … 3201')
+  // erste IBAN bzw. gleiche IBAN: kein Vermerk
+  assert.equal(noteIbanChange({ iban: '' }, { iban: SUP.iban }).ibanChanges, undefined)
+  assert.equal(noteIbanChange(SUP, { ...SUP, iban: 'AT61 1904 3002 3457 3201' }).ibanChanges, undefined)
+  // Wechsel: offen, Überweisung gesperrt, Hinweis in der Prüfung
+  const neu = 'AT483200000012345864'
+  const sup = noteIbanChange(SUP, { ...SUP, iban: neu }, { at: '2026-11-02T09:00:00Z', by: 'Petra' })
+  assert.deepEqual(sup.ibanChanges, [{ at: '2026-11-02T09:00:00Z', by: 'Petra', from: 'AT61 … 3201', to: 'AT48 … 5864', confirmed: null }])
+  assert.equal(ibanPending(sup).by, 'Petra')
+  const a = inv({ id: 'ia', number: '9001' })
+  let r = transferPayments(['ia'], { suppliers: [sup], invoices: [a] }, '2026-11-03')
+  assert.equal(r.payments.length, 0)
+  assert.match(r.problems[0], /IBAN des Lieferanten am 02\.11\.2026 geändert und noch nicht telefonisch bestätigt/)
+  assert.ok(invoiceProblems(a, { suppliers: [sup] }).some((p) => p.code === 'iban-neu' && p.level === 'warning'))
+  assert.deepEqual(ibanAlerts({ suppliers: [sup], invoices: [a] }).map((x) => x.kind), ['lieferant'])
+  // bestätigt: wer, wie → Überweisung an die neue IBAN
+  const ok = confirmIbanChange(sup, { at: '2026-11-02T10:00:00Z', by: 'Petra', how: 'Rückruf bei Frau Muster, Nummer aus dem Vertrag' })
+  assert.equal(ibanPending(ok), null)
+  assert.equal(ok.ibanChanges[0].confirmed.how, 'Rückruf bei Frau Muster, Nummer aus dem Vertrag')
+  r = transferPayments(['ia'], { suppliers: [ok], invoices: [a] }, '2026-11-03')
+  assert.equal(r.payments[0].iban, neu)
+  // Beleg mit anderer IBAN als gespeichert (z. B. gefälschte Rechnung): Warnung, Hinweis, keine Überweisung
+  const b = inv({ id: 'ib', number: '9002', ibanOnDoc: 'DE89370400440532013000' })
+  assert.match(ibanMismatch(b, SUP), /IBAN auf dem Beleg \(DE89 … 3000\) ist nicht die gespeicherte des Lieferanten \(AT61 … 3201\)/)
+  const w = invoiceProblems(b, { suppliers: [SUP] }).find((p) => p.code === 'iban-abweichend')
+  assert.equal(w.level, 'warning')
+  assert.ok(vatDeductible(invoiceProblems(b, { suppliers: [SUP] })), 'kein Thema für den Vorsteuerabzug')
+  assert.deepEqual(ibanAlerts({ suppliers: [SUP], invoices: [b] }).map((x) => [x.kind, x.invoiceId]), [['rechnung', 'ib']])
+  r = transferPayments(['ib'], { suppliers: [SUP], invoices: [b] }, '2026-11-03')
+  assert.equal(r.payments.length, 0)
+  assert.match(r.problems[0], /nicht die gespeicherte.*nicht überwiesen/)
+  // geklärt (gespeicherte gilt) → Überweisung an die gespeicherte IBAN, kein Hinweis mehr
+  b.ibanOk = { by: 'Petra', at: 'x', how: 'Rückruf: Konto unverändert', kept: true }
+  assert.equal(ibanMismatch(b, SUP), '')
+  assert.deepEqual(ibanAlerts({ suppliers: [SUP], invoices: [b] }), [])
+  assert.equal(transferPayments(['ib'], { suppliers: [SUP], invoices: [b] }, '2026-11-03').payments[0].iban, SUP.iban)
+  // gleiche IBAN auf dem Beleg: nichts; bezahlte Rechnung: kein offener Fall
+  assert.equal(ibanMismatch(inv({ ibanOnDoc: SUP.iban }), SUP), '')
+  assert.deepEqual(ibanAlerts({ suppliers: [SUP], invoices: [inv({ ibanOnDoc: 'DE89370400440532013000', payments: [{ id: 'p', amount: 1200, date: '2026-11-01' }] })] }), [])
+})
+
+test('IBAN-Schutz: E-Rechnung bringt die IBAN des Rechnungsstellers mit', () => {
+  const xml = ciiXml(
+    { kind: 'rechnung', number: 'RE-2026-0099', date: '2026-10-15', dueDate: '2026-11-14', serviceFrom: '2026-10-01', recipient: { name: 'Gebäudereinigung Beispiel GmbH', address: 'Musterstraße 1\n5020 Salzburg', uid: 'ATU12345678' }, lines: [{ id: 'l1', text: 'Allzweckreiniger 10 l', qty: 4, unit: 'Stk', price: 25, vat: 20 }] },
+    { sender: { name: SUP.name, address: 'Industriestraße 4\n5020 Salzburg', uid: SUP.uid }, bank: { iban: 'DE89 3704 0044 0532 0130 00' } },
+  )
+  const e = parseEInvoice(xml)
+  assert.equal(e.iban, 'DE89370400440532013000')
+  const r = draftFromEInvoice(e, { suppliers: [SUP] })
+  assert.equal(r.draft.ibanOnDoc, 'DE89370400440532013000')
+  assert.ok(invoiceProblems({ ...r.draft, supplierId: r.supplier.id }, { suppliers: [SUP] }).some((p) => p.code === 'iban-abweichend'))
 })

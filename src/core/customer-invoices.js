@@ -19,7 +19,7 @@
 // Rein rechnend, ohne Netz testbar. Oberfläche: ui/views/invoicing-online.js, ui/views/customer-portal.js.
 
 import { viennaDate } from './dates.js'
-import { deDate, docFileName, epcPayload, formatIban, grossOf, ibanValid, intact, isCancelled, isInvoice, kindLabel, openAmount, round2, settingsOf, stateOf } from './invoicing.js'
+import { bankNoticeOf, deDate, docFileName, epcPayload, formatIban, grossOf, ibanValid, intact, isCancelled, isInvoice, kindLabel, openAmount, round2, settingsOf, stateOf } from './invoicing.js'
 
 // ---------------------------------------------------------------- Rechnungen im Kundenbereich
 
@@ -99,7 +99,7 @@ export function invoiceEntry(d, docs, { today, settings, sig = '', qr = '' } = {
   const open = d.kind === 'rechnung' && state !== 'storniert' && state !== 'bezahlt' ? Math.max(0, openAmount(d, docs, s)) : 0
   const sender = { ...s.sender, ...(d.sender || {}) }
   const debit = open > 0 && collectedByDebit(d)
-  const zahlung = open > 0.004 && !debit && ibanValid(s.bank.iban) && sender.name ? { empfaenger: String(sender.name).slice(0, 70), iban: formatIban(s.bank.iban), bic: String(s.bank.bic || '').replace(/\s+/g, '').toUpperCase(), betrag: round2(open), zweck: d.number } : null
+  const zahlung = open > 0.004 && !debit && ibanValid(s.bank.iban) && sender.name ? { empfaenger: String(sender.name).slice(0, 70), iban: formatIban(s.bank.iban), bic: String(s.bank.bic || '').replace(/\s+/g, '').toUpperCase(), betrag: round2(open), zweck: d.number, ...(bankNoticeOf(s) ? { hinweis: bankNoticeOf(s) } : {}) } : null
   return {
     datei: invoiceFile(d),
     art: d.kind,

@@ -6,7 +6,7 @@
 import { sendMail } from '../../auth/graph-mail.js'
 import { addDays, formatDate, todayISO } from '../../core/dates.js'
 import { activeBlocks, batchDrafts, DEFAULT_FOLLOW_UP_DAYS, dunningRun, emailValid, finalizeBatch, followUpMailText, followUpOf, MAIL_PAUSE_MS, mailWithDebit, offerStats, offerTasks, paymentReminders, sendCandidates } from '../../core/fak-laeufe.js'
-import { blocksFor, customerName, defaultBlock, docFileName, fillPlaceholders, invoiceMailText, isInvoice, KINDS, monthLabel, periodLabel, reminderFileName, reminderMailText, round2, settingsOf } from '../../core/invoicing.js'
+import { bankNoticeOf, blocksFor, customerName, defaultBlock, docFileName, fillPlaceholders, invoiceMailText, isInvoice, KINDS, monthLabel, periodLabel, reminderFileName, reminderMailText, round2, settingsOf } from '../../core/invoicing.js'
 import { collectionCandidates, inCollection } from '../../core/sepa.js'
 import { eInvoiceProblems } from '../../export/e-invoice.js'
 import { reminderDocument } from '../../export/invoice-pdf.js'
@@ -124,7 +124,7 @@ function invoiceText(x, blockId) {
   const ctx = laeufeHooks.ctxFor(x)
   const own = blockId ? (F().textBlocks || []).find((b) => b.id === blockId) : defaultBlock(F().textBlocks, x.kind, 'mail')
   if (own) return fillPlaceholders(own.text, ctx)
-  return mailWithDebit(invoiceMailText({ doc: x, company: s.sender.name, sender: app.user?.name || '', iban: s.bank.iban, greeting: ctx.Anrede }), x)
+  return mailWithDebit(invoiceMailText({ doc: x, company: s.sender.name, sender: app.user?.name || '', iban: s.bank.iban, greeting: ctx.Anrede, notice: bankNoticeOf(s) }), x)
 }
 const invoiceSubject = (x) => `${KINDS[x.kind]} ${x.number}${x.title ? ` – ${x.title}` : ''}`
 
@@ -675,7 +675,7 @@ registerActions(
           if (mailOk && emailValid(it.to)) {
             const ctx = laeufeHooks.ctxFor(x, { reminder: r, open: r.open })
             const block = ownBlock || defaultBlock(F().textBlocks, 'mahnung', 'mail')
-            const text = block ? fillPlaceholders(block.text, ctx) : reminderMailText({ doc: x, reminder: r, company: s.sender.name, sender: app.user?.name || '', greeting: ctx.Anrede })
+            const text = block ? fillPlaceholders(block.text, ctx) : reminderMailText({ doc: x, reminder: r, company: s.sender.name, sender: app.user?.name || '', notice: bankNoticeOf(s), greeting: ctx.Anrede })
             const blob = await pdfBlob(makeDef({ doc: x, reminder: r }))
             const name = reminderFileName(x, r.level)
             await sendMail(app.auth.getToken, { to: it.to, subject: `${r.name}: Rechnung ${x.number}`, text, attachments: [{ name, blob, type: 'application/pdf' }] }, { from: app.config.mail?.from || '' })

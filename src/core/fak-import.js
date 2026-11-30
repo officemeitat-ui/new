@@ -888,6 +888,8 @@ export function parseEInvoice(xml) {
       currency: textAt(set, 'InvoiceCurrencyCode') || 'EUR',
       seller: party(find(agr, 'SellerTradeParty')),
       buyer: party(find(agr, 'BuyerTradeParty')),
+      // IBAN des Rechnungsstellers (Zahlungsempfänger) – für den Abgleich mit der gespeicherten (Rechnungsbetrug)
+      iban: textAt(set, 'SpecifiedTradeSettlementPaymentMeans/PayeePartyCreditorFinancialAccount/IBANID').replace(/\s+/g, '').toUpperCase(),
       note: findAll(doc, 'IncludedNote').map((n) => textAt(n, 'Content')).filter(Boolean).join('\n'),
       lines,
       reverseCharge: groups.some((g) => g.category === 'AE') || lines.some((l) => l.category === 'AE'),
@@ -946,6 +948,7 @@ export function parseEInvoice(xml) {
       currency: textAt(root, 'DocumentCurrencyCode') || 'EUR',
       seller: party(find(root, 'AccountingSupplierParty/Party')),
       buyer: party(find(root, 'AccountingCustomerParty/Party')),
+      iban: textAt(root, 'PaymentMeans/PayeeFinancialAccount/ID').replace(/\s+/g, '').toUpperCase(),
       note: findAll(root, 'Note').map((n) => n.text.trim()).filter(Boolean).join('\n'),
       lines,
       reverseCharge: groups.some((g) => g.category === 'AE') || lines.some((l) => l.category === 'AE'),

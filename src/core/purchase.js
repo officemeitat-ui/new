@@ -370,6 +370,11 @@ export function invoiceProblems(inv = {}, { suppliers = [], invoices = [] } = {}
   if (inv.date && inv.dueDate && inv.dueDate < inv.date) add('error', 'faellig', 'Die Fälligkeit liegt vor dem Rechnungsdatum.')
   const dup = findDuplicates(invoices, inv, suppliers)
   if (dup.same.length) add('error', 'doppelt', `Schon erfasst: ${dup.same.map((x) => `${x.no || ''} Nr. ${x.number} vom ${deDateShort(x.date)}`.trim()).join(', ')}`)
+  // Rechnungsbetrug (gefälschte Rechnung, ähnliche Absender-Domain): andere IBAN auf dem Beleg bzw. neue IBAN beim Lieferanten
+  const mismatch = ibanMismatch(inv, supplier)
+  if (mismatch) add('warning', 'iban-abweichend', `${mismatch}. Vor dem Zahlen beim Lieferanten unter der bekannten Nummer anrufen (nicht die Nummer auf der Rechnung).`)
+  const pendingIban = ibanPending(supplier)
+  if (pendingIban) add('warning', 'iban-neu', `Die IBAN des Lieferanten wurde am ${deDateShort(String(pendingIban.at).slice(0, 10))} geändert und ist noch nicht telefonisch bestätigt. Erst nach dem Rückruf zahlen.`)
   if (dup.similar.length) add('warning', 'aehnlich', `Möglicherweise doppelt: gleicher Lieferant, gleiches Datum und gleicher Betrag (${dup.similar.map((x) => x.no || x.number || '').filter(Boolean).join(', ') || 'ohne Nummer'})`)
 
   // Vorsteuerabzug: Merkmale nach § 11 UStG
@@ -464,6 +469,7 @@ export function draftFromEInvoice(e, { suppliers = [] } = {}) {
     note: [e.reference ? `Bestellung/Zeichen: ${e.reference}` : '', e.refNumber ? `bezieht sich auf ${e.refNumber}` : ''].filter(Boolean).join(' · '),
     checks: { recipient: !!e.buyer?.name, ourUid: !!e.buyer?.uid, rcNote: !!e.reverseCharge },
     einvoice: { format: e.format },
+    ...(ibanValid(e.iban) ? { ibanOnDoc: cleanIban(e.iban) } : {}),
     ...(skonto ? { skonto: { percent: parseNumber(skonto[1]), days: Number(skDays?.[1] || skDays?.[2]) || 0 } } : {}),
   }
   const newSupplier = supplier ? null : { name: seller.name || '', street: seller.street || '', zip: seller.zip || '', city: seller.city || '', country: seller.country || 'AT', uid: seller.uid || '', email: seller.email || '', phone: seller.phone || '', contacts: seller.contact ? [{ name: seller.contact, role: '', email: seller.email || '', phone: seller.phone || '' }] : [] }
@@ -601,6 +607,17 @@ export function transferPayments(invoiceIds = [], doc = {}, date, settings = pur
       continue
     }
     const sup = supById.get(inv.supplierId) || {}
+    // Rechnungsbetrug: neue IBAN erst nach Rückruf beim Lieferanten überweisen
+    const pending = ibanPending(sup)
+    if (pending) {
+      problems.push(`${label}: IBAN des Lieferanten am ${deDateShort(String(pending.at).slice(0, 10))} geändert und noch nicht telefonisch bestätigt – nicht überwiesen.`)
+      continue
+    }
+    const mismatch = ibanMismatch(inv, sup)
+    if (mismatch) {
+      problems.push(`${label}: ${mismatch} – nicht überwiesen.`)
+      continue
+    }
     const sk = skontoAvailableOn(inv, date)
     const amount = round2(open - sk)
     if (!sup.iban) problems.push(`${label}: beim Lieferanten fehlt die IBAN.`)
@@ -983,4 +1000,64 @@ export function suggestOrder(inv, { orders = [], suppliers = [], invoices = [] }
     if (d <= tolerance(base) && (!best || d < best.d)) best = { order: o, value: base, d }
   }
   return best ? { order: best.order, value: best.value } : null
+}
+
+// ---------------------------------------------------------------- IBAN-Schutz (Rechnungsbetrug)
+// Gefälschte Rechnungen bzw. E-Mails von ähnlichen Domains („Typosquatting“) wollen meist nur eines: eine neue IBAN.
+// Darum: IBAN auf dem Beleg (KI bzw. E-Rechnung) merken und mit der gespeicherten vergleichen; ändert jemand die IBAN
+// eines Lieferanten, der schon eine hatte, gilt die neue erst nach telefonischer Bestätigung (Rückruf unter der
+// bekannten Nummer). Bis dahin kommt die Rechnung nicht in den Überweisungslauf.
+// Lieferant: ibanChanges [{ at, by, from, to (gekürzt), confirmed { at, by, how } | null }]
+// Rechnung:  ibanOnDoc (IBAN laut Beleg), ibanOk { at, by, how } (Abweichung geklärt)
+
+/** IBAN gekürzt für Vermerke: „AT61 … 3201“. */
+export const ibanShort = (iban) => {
+  const c = cleanIban(iban)
+  return c ? `${c.slice(0, 4)} … ${c.slice(-4)}` : ''
+}
+
+/** Vermerk, wenn eine vorhandene IBAN durch eine andere ersetzt wird (neue Lieferanten bzw. erste IBAN: kein Vermerk). */
+export function noteIbanChange(before = {}, after = {}, { at = new Date().toISOString(), by = '' } = {}) {
+  const a = cleanIban(before.iban)
+  const b = cleanIban(after.iban)
+  if (!a || a === b) return after
+  return { ...after, ibanChanges: [...(after.ibanChanges || before.ibanChanges || []), { at, by, from: ibanShort(a), to: b ? ibanShort(b) : 'entfernt', confirmed: null }].slice(-20) }
+}
+
+/** Letzter IBAN-Wechsel ohne telefonische Bestätigung, sonst null. */
+export function ibanPending(supplier) {
+  const last = (supplier?.ibanChanges || []).at(-1)
+  return last && !last.confirmed && cleanIban(supplier.iban) ? last : null
+}
+
+/** Wechsel bestätigen: wer, wie (z. B. „Rückruf bei Frau Muster, Nummer aus dem Vertrag“). */
+export function confirmIbanChange(supplier, { at = new Date().toISOString(), by = '', how = '' } = {}) {
+  const list = [...(supplier.ibanChanges || [])]
+  if (!list.length) return supplier
+  list[list.length - 1] = { ...list.at(-1), confirmed: { at, by, how: String(how || '').trim().slice(0, 200) } }
+  return { ...supplier, ibanChanges: list }
+}
+
+/** Andere IBAN auf dem Beleg als beim Lieferanten (und nicht geklärt)? Text oder ''. */
+export function ibanMismatch(inv = {}, supplier = null) {
+  const doc = cleanIban(inv.ibanOnDoc)
+  const saved = cleanIban(supplier?.iban)
+  if (!doc || !saved || doc === saved || inv.ibanOk) return ''
+  return `IBAN auf dem Beleg (${ibanShort(doc)}) ist nicht die gespeicherte des Lieferanten (${ibanShort(saved)})`
+}
+
+/** Offene Fälle für „Zu erledigen“: Lieferanten mit unbestätigtem Wechsel, Rechnungen mit abweichender IBAN (offen). */
+export function ibanAlerts(doc = {}, today) {
+  const sup = new Map((doc.suppliers || []).map((s) => [s.id, s]))
+  const out = []
+  for (const s of doc.suppliers || []) {
+    const p = ibanPending(s)
+    if (p) out.push({ id: `iban-sup:${s.id}:${p.at}`, kind: 'lieferant', supplierId: s.id, text: `IBAN von ${supplierName(s)} geändert (${p.from} → ${p.to}) – telefonisch bestätigen` })
+  }
+  for (const inv of doc.invoices || []) {
+    if (inv.cancelled || !(openOf(inv) > 0.004)) continue
+    const m = ibanMismatch(inv, sup.get(inv.supplierId))
+    if (m) out.push({ id: `iban-inv:${inv.id}`, kind: 'rechnung', invoiceId: inv.id, text: `${inv.supplier?.name || supplierName(sup.get(inv.supplierId) || {})} ${inv.number || inv.no || ''}: ${m}`.trim() })
+  }
+  return out
 }

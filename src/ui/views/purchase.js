@@ -52,6 +52,11 @@ import {
   vatDeductible,
   vatFor,
   splitGross,
+  confirmIbanChange,
+  ibanAlerts,
+  ibanMismatch,
+  ibanPending,
+  noteIbanChange,
 } from '../../core/purchase.js'
 import { balanceAt } from '../../core/cashbook.js'
 import { openRecharges } from '../../core/recharge.js'
@@ -127,7 +132,8 @@ function counts() {
   const due = duePayables(d.invoices, today, 3).filter((x) => !needsApproval(x.inv, s))
   const approve = s.approval ? d.invoices.filter((x) => needsApproval(x, s) && openOf(x) > 0.004) : []
   const sure = debits().filter((t) => suggestDebit(t, d).level === 'sicher')
-  cache = { key, value: { due, approve, sure, badge: due.length + approve.length } }
+  const iban = ibanAlerts(d)
+  cache = { key, value: { due, approve, sure, iban, badge: due.length + approve.length + iban.length } }
   return cache.value
 }
 
@@ -156,7 +162,7 @@ function purchaseView() {
   const tab = TABS.some(([k]) => k === app.ui.ekTab) ? app.ui.ekTab : 'start'
   const n = counts()
   const ed = editable()
-  const flags = { offen: n.due.length + n.approve.length, bank: n.sure.length }
+  const flags = { start: n.iban.length, offen: n.due.length + n.approve.length, bank: n.sure.length }
   const body = { start: startTab, rechnungen: invoicesTab, offen: openTab, bank: bankTab, lieferanten: suppliersTab, einstellungen: settingsTab }[tab]()
   return `<div class="section-head"><div><h2>Einkauf</h2>
       <p>Eingangsrechnungen mit Beleg (Foto oder PDF, auch E-Rechnung), Prüfung für den Vorsteuerabzug, Freigabe, Zahlungen mit Skonto, Überweisungsdatei und Export für die Steuerberatung.</p></div>
@@ -210,6 +216,7 @@ function startTab() {
   const unchecked = d.invoices.filter((x) => !x.cancelled && openOf(x) > 0.004 && !vatDeductible(invoiceProblems(x, { suppliers: d.suppliers })))
   const recharge = openRecharges({ ...einkaufData(), docs: fakDocs() })
   const todo = [
+    ...n.iban.map((a) => `<div class="todo-item"><span class="flag error">!</span><div class="todo-text"><strong>IBAN prüfen:</strong> ${esc(a.text)}</div><button class="btn small" data-action="${a.kind === 'lieferant' ? 'ek-sup-open' : 'ek-inv-open'}" data-id="${esc(a.supplierId || a.invoiceId)}">Öffnen</button></div>`),
     n.due.length ? `<div class="todo-item"><span class="flag ${n.due.some((x) => x.overdueDays) ? 'error' : 'warning'}">${n.due.length}</span><div class="todo-text"><strong>Zahlungen fällig</strong> in den nächsten 3 Tagen oder überfällig (${money(n.due.reduce((a, x) => a + (x.skonto ? x.skonto.payable : x.open), 0))})</div><button class="btn small primary" data-action="ek-tab" data-v="offen">Offene Zahlungen</button></div>` : '',
     n.approve.length ? `<div class="todo-item"><span class="flag warning">${n.approve.length}</span><div class="todo-text"><strong>Zur Freigabe:</strong> ${esc(n.approve.slice(0, 4).map((x) => `${x.no} ${x.supplier?.name || ''}`).join(', '))}${n.approve.length > 4 ? ' …' : ''}</div><button class="btn small" data-action="ek-tab" data-v="rechnungen">Ansehen</button></div>` : '',
     n.sure.length ? `<div class="todo-item"><span class="flag">${n.sure.length}</span><div class="todo-text"><strong>Abbuchungen im Kontoauszug</strong> passen sicher zu Eingangsrechnungen</div><button class="btn small" data-action="ek-tab" data-v="bank">Zuordnen</button></div>` : '',
@@ -475,6 +482,7 @@ function invForm(dr, m) {
       <label class="check"><input type="checkbox" id="ei-chk-uid" ${dr.checks?.ourUid ? 'checked' : ''} data-change="ek-inv-redraw"><span>Unsere UID steht auf der Rechnung (Pflicht über 10.000 € brutto und bei Reverse Charge)</span></label>
       ${dr.reverseCharge ? `<label class="check"><input type="checkbox" id="ei-chk-rc" ${dr.checks?.rcNote ? 'checked' : ''} data-change="ek-inv-redraw"><span>Hinweis auf den Übergang der Steuerschuld steht drauf</span></label>` : ''}</div>
     <div id="ei-probs" aria-live="polite">${problemList(probs)}</div>
+    ${ibanInvBlock(dr, true)}
     <label class="field wide"><span>Notiz</span><input type="text" id="ei-note" value="${esc(dr.note || '')}"></label>`
 }
 
@@ -496,6 +504,7 @@ function invDetails(x) {
         <dt>Kategorie</dt><dd>${esc(catName(x.category) || '–')}${x.account ? ` · Konto ${esc(x.account)}` : ''}${x.objectId ? ` · ${esc(objName(x.objectId))}` : ''}${vehLabel(x) ? ` · Fahrzeug ${esc(vehLabel(x))}` : ''}${x.costCenter ? ` · ${esc(x.costCenter)}` : ''}</dd>
         <dt>Fällig</dt><dd>${day(x.dueDate) || '–'}${skontoOfInvoice(x) ? ` · Skonto ${String(skontoOfInvoice(x).percent).replace('.', ',')} % bis ${day(skontoOfInvoice(x).until)}` : ''} · offen <strong>${money(openOf(x))}</strong></dd>${x.note ? `<dt>Notiz</dt><dd>${esc(x.note)}</dd>` : ''}</dl>
       ${problemList(probs)}
+      ${x.cancelled ? '' : ibanInvBlock(x, ed)}
       ${orderBlock(x)}
       ${pays ? `<h4>Zahlungen</h4><ul class="ek-pays">${pays}</ul>` : ''}
       ${x.cancelled ? '' : rechargeBlock('einkauf', x.id)}
@@ -602,6 +611,7 @@ function supModal(c, m) {
         ${f('es-phone', 'Telefon', x.phone, 'type="tel"')}${f('es-mobile', 'Mobil', x.mobile, 'type="tel"')}${f('es-email', 'E-Mail', x.email, 'type="email"')}${f('es-web', 'Web', x.web)}
         ${f('es-uid', 'UID', x.uid, 'placeholder="ATU…"')}${f('es-taxno', 'Steuernummer', x.taxNo)}
         ${f('es-iban', 'IBAN', formatIban(x.iban || ''))}${f('es-bic', 'BIC', x.bic)}${f('es-bank', 'Bank', x.bank)}
+        ${ibanBlock(s, ed)}
         ${f('es-days', 'Zahlungsziel (Tage)', x.paymentDays ?? 14, 'inputmode="numeric"')}${f('es-skpct', 'Skonto %', x.skontoPercent ? String(x.skontoPercent).replace('.', ',') : '', 'inputmode="decimal"')}${f('es-skdays', 'Skonto Tage', x.skontoDays || '', 'inputmode="numeric"')}
         ${f('es-custno', 'Unsere Kundennummer beim Lieferanten', x.customerNo)}${f('es-account', 'Kreditorenkonto', x.account)}
         <label class="field"><span>Kategorie (Vorschlag)</span><select id="es-cat" ${dis}>${options(PS().categories.map((cc) => [cc.id, cc.name]), x.category || '', { empty: '–' })}</select></label>
@@ -623,6 +633,46 @@ function supModal(c, m) {
   })
 }
 registerModal('ek-sup', supModal, { module: MODULE })
+
+/** Lieferant: unbestätigter IBAN-Wechsel (Bestätigen nach Rückruf) bzw. letzter bestätigter. */
+function ibanBlock(s, ed) {
+  const p = s ? ibanPending(s) : null
+  const last = (s?.ibanChanges || []).at(-1)
+  if (p)
+    return `<div class="banner warn-banner wide ek-iban" role="alert"><p><strong>IBAN am ${esc(day(String(p.at).slice(0, 10)))} geändert (${esc(p.from)} → ${esc(p.to)})${p.by ? ` von ${esc(p.by)}` : ''} – noch nicht bestätigt.</strong> Bis dahin wird nicht überwiesen. Bitte beim Lieferanten unter der bekannten Nummer anrufen, nicht unter einer Nummer aus der E-Mail oder Rechnung.</p>
+      ${ed ? `<div class="form-grid"><label class="field wide"><span>Wie bestätigt?</span><input type="text" id="es-iban-how" maxlength="200" placeholder="z. B. Rückruf bei Frau Muster, Nummer aus dem Vertrag"></label></div><div class="actions"><button type="button" class="btn small primary" data-action="ek-iban-ok" data-id="${esc(s.id)}">Telefonisch bestätigt</button></div>` : ''}</div>`
+  if (last?.confirmed) return `<p class="muted wide">IBAN zuletzt am ${esc(day(String(last.at).slice(0, 10)))} geändert, bestätigt von ${esc(last.confirmed.by || '–')}: ${esc(last.confirmed.how)}</p>`
+  return ''
+}
+
+/** Abweichende IBAN klären: gespeicherte gilt (take=false) oder die vom Beleg übernehmen (nach Rückruf). Entwurf oder gespeicherte Rechnung. */
+function ibanResolve(take) {
+  const m = app.ui.modal
+  if (m?.type !== 'ek-inv' || app.readOnly || !editable()) return
+  if (m.draft) readForm(m.draft)
+  const inv = m.draft || invOf(m.id)
+  const sup = inv ? supOf(inv.supplierId) : null
+  if (!inv || !sup) return
+  const how = val('ei-iban-how').trim()
+  if (how.length < 5) return toast(take ? 'Bitte eintragen, wie die neue IBAN bestätigt wurde (Rückruf bei wem?).' : 'Bitte eintragen, wie geklärt wurde.')
+  const at = nowIso()
+  if (take) Object.assign(sup, confirmIbanChange(noteIbanChange(sup, { ...sup, iban: inv.ibanOnDoc }, { by: by(), at }), { by: by(), at, how }))
+  inv.ibanOk = { by: by(), at, how, ...(take ? { taken: true } : { kept: true }) }
+  if (!m.draft) (inv.history ||= []).push({ at, by: by(), text: take ? 'Neue IBAN vom Beleg übernommen (telefonisch bestätigt)' : 'Abweichende IBAN geklärt: gespeicherte gilt' })
+  if (take || !m.draft) commit(take ? 'Neue IBAN beim Lieferanten übernommen (bestätigt).' : 'IBAN geklärt: Es gilt die gespeicherte.')
+  else toast('Geklärt: Es gilt die gespeicherte IBAN. Speichern nicht vergessen.')
+  renderModal()
+}
+
+/** Rechnung: IBAN auf dem Beleg weicht ab – klären (gespeicherte gilt) oder neue übernehmen (nach Rückruf). */
+function ibanInvBlock(d, ed) {
+  const sup = d.supplierId ? supOf(d.supplierId) : null
+  const mismatch = ibanMismatch(d, sup)
+  if (d.ibanOk) return `<p class="muted">IBAN geklärt von ${esc(d.ibanOk.by || '–')}: ${esc(d.ibanOk.how)}${d.ibanOk.taken ? ' (neue IBAN übernommen)' : ' (gespeicherte gilt)'}</p>`
+  if (!mismatch) return ''
+  return `<div class="banner warn-banner ek-iban" role="alert"><p><strong>Achtung: ${esc(mismatch)}.</strong> Häufiger Trick bei gefälschten Rechnungen. Vor dem Zahlen beim Lieferanten unter der bekannten Nummer anrufen.</p>
+    ${ed ? `<div class="form-grid"><label class="field wide"><span>Wie geklärt?</span><input type="text" id="ei-iban-how" maxlength="200" placeholder="z. B. Rückruf bei Herrn Muster, Nummer aus dem Lieferantenstamm"></label></div><div class="actions"><button type="button" class="btn small" data-action="ek-iban-keep">Gespeicherte IBAN gilt</button><button type="button" class="btn small" data-action="ek-iban-take">Neue IBAN übernehmen</button></div>` : ''}</div>`
+}
 
 // ---------------------------------------------------------------- Dialog: Überweisungsdatei
 
@@ -720,6 +770,8 @@ function applyEInvoice(m, e, file) {
   const r = draftFromEInvoice(e, { suppliers: E().suppliers })
   const keep = { id: m.draft.id, category: m.draft.category, account: m.draft.account, objectId: m.draft.objectId, costCenter: m.draft.costCenter, receivedAt: m.draft.receivedAt }
   m.draft = { ...m.draft, ...r.draft, ...Object.fromEntries(Object.entries(keep).filter(([, v]) => v)), dueAuto: !r.draft.dueDate, kiRead: false }
+  delete m.draft.ibanOk
+  if (!r.draft.ibanOnDoc) delete m.draft.ibanOnDoc
   if (r.supplier) applySupplier(m.draft, r.supplier)
   if (r.draft.dueDate) m.draft.dueDate = r.draft.dueDate
   m.newSupplier = r.newSupplier
@@ -754,6 +806,11 @@ function applyKiBeleg(m, res) {
   dr.checks = { ...dr.checks, recipient: dr.checks?.recipient || f.checks.recipient, ourUid: dr.checks?.ourUid || f.checks.ourUid, rcNote: dr.checks?.rcNote || f.checks.rcNote }
   if (f.checks.recipient || f.checks.ourUid || f.checks.rcNote) filled.push('checks')
   const match = matchSupplierKi(E().suppliers, res.supplier)
+  // IBAN laut Beleg merken (Abgleich mit der gespeicherten, auch beim Überweisen)
+  if (ibanValid(res.supplier?.iban)) {
+    dr.ibanOnDoc = String(res.supplier.iban).replace(/\s+/g, '').toUpperCase()
+    delete dr.ibanOk
+  }
   if (match.supplier) {
     dr.supplierId = match.supplier.id
     applySupplier(dr, match.supplier)
@@ -1215,6 +1272,9 @@ registerActions(
       if (fields.supplierNo && d.suppliers.some((s) => s.supplierNo === fields.supplierNo && s.id !== el.dataset.id)) return toast(`Die Lieferantennummer ${fields.supplierNo} ist schon vergeben.`)
       const matSel = document.getElementById('es-material') ? val('es-material') : undefined
       let s = el.dataset.id ? supOf(el.dataset.id) : null
+      // IBAN-Wechsel vermerken: gilt erst nach telefonischer Bestätigung (Rechnungsbetrug)
+      const changed = s ? noteIbanChange(s, { ...s, ...fields }, { by: by(), at: nowIso() }) : null
+      if (changed?.ibanChanges && changed.ibanChanges !== s.ibanChanges) fields.ibanChanges = changed.ibanChanges
       if (s) Object.assign(s, fields, matSel !== undefined ? { materialId: matSel } : {})
       else s = saveSupplierFrom(fields, { materialId: matSel || '' })
       if (!s.materialId) delete s.materialId
@@ -1228,8 +1288,20 @@ registerActions(
         }
       }
       closeModal()
-      commit('Lieferant gespeichert.')
+      commit(ibanPending(s) && fields.ibanChanges ? 'Lieferant gespeichert. Neue IBAN gilt erst nach telefonischer Bestätigung (Rückruf unter der bekannten Nummer).' : 'Lieferant gespeichert.')
     },
+    // IBAN-Wechsel bestätigen (Lieferant) bzw. Abweichung auf einem Beleg klären
+    'ek-iban-ok': (el) => {
+      const s = supOf(el.dataset.id)
+      if (!s || app.readOnly) return
+      const how = val('es-iban-how').trim()
+      if (how.length < 5) return toast('Bitte eintragen, wie bestätigt wurde (z. B. „Rückruf bei Frau Muster, Nummer aus dem Vertrag“).')
+      Object.assign(s, confirmIbanChange(s, { by: by(), at: nowIso(), how }))
+      commit('IBAN-Wechsel bestätigt.')
+      renderModal()
+    },
+    'ek-iban-keep': () => ibanResolve(false),
+    'ek-iban-take': () => ibanResolve(true),
     'ek-sup-delete': (el) => {
       if (E().invoices.some((x) => x.supplierId === el.dataset.id)) return toast('Es gibt Eingangsrechnungen dieses Lieferanten: bitte „inaktiv“ setzen statt löschen.')
       if (!confirmStep(`ek-sup-del:${el.dataset.id}`, renderModal)) return
@@ -1292,12 +1364,15 @@ registerTodo({
     if (n.due.length) out.push({ id: `due:${n.due.map((x) => `${x.inv.id}.${x.deadline}`).join(',')}`, kind: 'due', list: n.due, sum: round2(n.due.reduce((a, x) => a + (x.skonto ? x.skonto.payable : x.open), 0)), overdue: n.due.some((x) => x.overdueDays) })
     if (n.approve.length) out.push({ id: `approve:${n.approve.map((x) => x.id).join(',')}`, kind: 'approve', count: n.approve.length })
     if (n.sure.length) out.push({ id: `bank:${n.sure.map((t) => t.id).join(',')}`, kind: 'bank', count: n.sure.length })
+    for (const a of n.iban) out.push({ ...a, kind: 'iban', alert: a })
     return out
   },
   render: (items) =>
     items
       .map((x) =>
-        x.kind === 'due'
+        x.kind === 'iban'
+          ? `<div class="todo-item"><span class="flag error">!</span><div class="todo-text"><strong>IBAN prüfen</strong>: ${esc(x.alert.text)}</div><button class="btn small" data-action="${x.alert.kind === 'lieferant' ? 'ek-sup-open' : 'ek-inv-open'}" data-id="${esc(x.alert.supplierId || x.alert.invoiceId)}">Öffnen</button></div>`
+          : x.kind === 'due'
           ? `<div class="todo-item"><span class="flag ${x.overdue ? 'error' : 'warning'}">${x.list.length}</span><div class="todo-text"><strong>Eingangsrechnungen zahlen</strong> (${money(x.sum)}): ${esc(x.list.slice(0, 3).map((i) => `${i.inv.supplier?.name || i.inv.no} bis ${day(i.deadline)}${i.skonto ? ' (Skonto)' : ''}`).join(', '))}${x.list.length > 3 ? ' …' : ''}</div><button class="btn small primary" data-action="ek-goto" data-v="offen">Offene Zahlungen</button></div>`
           : x.kind === 'approve'
             ? `<div class="todo-item"><span class="flag warning">${x.count}</span><div class="todo-text"><strong>Eingangsrechnungen freigeben</strong> (geprüft von …)</div><button class="btn small" data-action="ek-goto" data-v="rechnungen">Ansehen</button></div>`

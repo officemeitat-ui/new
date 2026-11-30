@@ -68,6 +68,11 @@ export const B2B_FLAT_FEE = 40 // § 458 UGB
 export const RC_TEXT = 'Die Steuerschuld geht auf den Leistungsempfänger über (Reverse Charge gemäß § 19 Abs. 1a UStG, Bauleistungen).'
 export const SMALL_BUSINESS_TEXT = 'Umsatzsteuerbefreit – Kleinunternehmer gemäß § 6 Abs. 1 Z 27 UStG.'
 
+// Schutz vor Rechnungsbetrug (gefälschte E-Mails mit „neuer Bankverbindung“): Hinweis auf Rechnung, Mahnung, E-Mail und im
+// Kundenbereich, wo unsere IBAN steht. Einstellung bankNotice (leer = ohne Hinweis).
+export const BANK_NOTICE = 'Unsere Bankverbindung ändert sich nie per E-Mail. Im Zweifel rufen Sie uns bitte unter der bekannten Nummer an.'
+export const bankNoticeOf = (s = {}) => String(s.bankNotice ?? BANK_NOTICE).trim().slice(0, 200)
+
 export const SERIES_DEFAULTS = { rechnung: 'RE', storno: 'ST', korrektur: 'KO', angebot: 'AN', auftrag: 'AB', lieferschein: 'LS', proforma: 'PF' }
 
 export const REMINDER_DEFAULTS = [
@@ -79,6 +84,7 @@ export const REMINDER_DEFAULTS = [
 export const SETTINGS_DEFAULTS = {
   sender: { name: '', address: '', uid: '', email: '', phone: '', web: '', register: '', taxNo: '' }, // taxNo: Steuernummer (Finanzamt), für die E-Rechnung ohne UID
   bank: { iban: '', bic: '', name: '' },
+  bankNotice: BANK_NOTICE,
   paymentDays: 14,
   vat: 20,
   series: SERIES_DEFAULTS,
@@ -1281,19 +1287,20 @@ export function epcPayload({ name, iban, bic = '', amount, text = '' }) {
 // ---------------------------------------------------------------- Texte
 
 /** E-Mail-Text zum Beleg (ohne eigenen Textbaustein). greeting: Anrede ohne Beistrich, z. B. aus greetingOf(Kunde). */
-export function invoiceMailText({ doc, company = '', sender = '', gross, iban = '', greeting = DEFAULT_GREETING }) {
+export function invoiceMailText({ doc, company = '', sender = '', gross, iban = '', greeting = DEFAULT_GREETING, notice = BANK_NOTICE }) {
   const kind = kindLabel(doc)
   const amount = Number(gross ?? doc.total?.gross ?? 0).toLocaleString('de-AT', { style: 'currency', currency: 'EUR' })
   const article = doc.kind === 'angebot' ? 'unser' : doc.kind === 'lieferschein' ? 'unseren' : 'unsere'
   const lines = [`${greeting || DEFAULT_GREETING},`, '', `anbei erhalten Sie ${article} ${kind} ${doc.number || ''}${doc.title ? ` (${doc.title})` : ''} als PDF.`]
   if (doc.kind === 'rechnung') lines.push(`${isFinal(doc) ? 'Restbetrag nach Abzug der Abschläge' : 'Betrag'}: ${amount}${doc.dueDate ? `, zahlbar bis ${deDate(doc.dueDate)}` : ''}${iban ? ` auf ${formatIban(iban)}` : ''}.`)
+  if (doc.kind === 'rechnung' && iban && notice) lines.push(notice)
   if (doc.kind === 'proforma') lines.push('Die Proformarechnung ist keine Rechnung im Sinne des Umsatzsteuergesetzes; die Rechnung folgt nach der Leistung.')
   if (doc.kind === 'angebot' && doc.validUntil) lines.push(`Das Angebot gilt bis ${deDate(doc.validUntil)}.`)
   lines.push('', 'Mit freundlichen Grüßen', sender, company)
   return lines.filter((l, i, a) => !(l === '' && a[i - 1] === '')).join('\n').trim()
 }
 
-export function reminderMailText({ doc, reminder, company = '', sender = '', greeting = DEFAULT_GREETING }) {
+export function reminderMailText({ doc, reminder, company = '', sender = '', greeting = DEFAULT_GREETING, notice = '' }) {
   const amount = (n) => Number(n).toLocaleString('de-AT', { style: 'currency', currency: 'EUR' })
   return [
     `${greeting || DEFAULT_GREETING},`,
@@ -1302,6 +1309,7 @@ export function reminderMailText({ doc, reminder, company = '', sender = '', gre
       ? `zu unserer Rechnung ${doc.number} vom ${deDate(doc.date)} konnten wir noch keinen Zahlungseingang feststellen. Vielleicht ist sie Ihnen entgangen.`
       : `trotz unserer Erinnerung ist unsere Rechnung ${doc.number} vom ${deDate(doc.date)} noch offen.`,
     `Offen: ${amount(reminder.open)}${reminder.interest.amount ? `, Verzugszinsen ${amount(reminder.interest.amount)}` : ''}${reminder.fee ? `, Pauschale ${amount(reminder.fee)}` : ''}. Bitte überweisen Sie ${amount(reminder.total)} bis ${deDate(reminder.deadline)}.`,
+    ...(notice ? [notice] : []),
     'Sollte sich Ihre Zahlung mit diesem Schreiben überschnitten haben, betrachten Sie es bitte als gegenstandslos.',
     '',
     'Mit freundlichen Grüßen',

@@ -5,7 +5,7 @@
 // festgeschriebenen Belegen schon aufgelöst, bei Entwürfen löst die Vorschau sie auf.
 
 import { todayISO } from '../core/dates.js'
-import { deDate, DEFAULT_GREETING, epcPayload, formatIban, isAdvance, KINDS, kindLabel, lateInterest, periodLabel, PROFORMA_TEXT, RC_TEXT, resolveTexts, round2, settingsOf, SMALL_AMOUNT, SMALL_BUSINESS_TEXT, totals } from '../core/invoicing.js'
+import { bankNoticeOf, deDate, DEFAULT_GREETING, epcPayload, formatIban, isAdvance, KINDS, kindLabel, lateInterest, periodLabel, PROFORMA_TEXT, RC_TEXT, resolveTexts, round2, settingsOf, SMALL_AMOUNT, SMALL_BUSINESS_TEXT, totals } from '../core/invoicing.js'
 import { debitNoteFor } from '../core/sepa.js'
 import { pageSetup } from './letterhead.js'
 import { inkColors, tableLayout } from './pdf-parts.js'
@@ -227,6 +227,8 @@ export function invoiceDocument({ doc: input, settings = {}, brand = {}, logo = 
     else payText.push(`Zahlbar bis ${deDate(doc.dueDate)} ohne Abzug.`)
     if (!draft) qr = epcPayload({ name: sender.name, iban: s.bank.iban, bic: s.bank.bic, amount: t.gross, text: `Rechnung ${doc.number}` })
   }
+  // Schutz vor gefälschten E-Mails: wo unsere IBAN steht, der Hinweis aus den Einstellungen
+  const notice = s.bank.iban && payText.some((x) => x.includes('IBAN')) ? bankNoticeOf(s) : ''
   if (['storno', 'korrektur'].includes(doc.kind) && t.gross < 0) payText.push(`Der Betrag von ${eur(-t.gross)} wird mit offenen Forderungen verrechnet bzw. auf Ihr Konto überwiesen.`)
   if (t.full && t.gross < 0) payText.push(`Die Abschläge übersteigen die Leistung: ${eur(-t.gross)} werden gutgeschrieben bzw. auf Ihr Konto überwiesen.`)
   const title = `${kind} ${doc.number || '(Entwurf)'}`
@@ -274,9 +276,9 @@ export function invoiceDocument({ doc: input, settings = {}, brand = {}, logo = 
     ...notes.map((text, i) => ({ text, bold: i === 0, margin: [0, i ? 2 : 12, 0, 0] })),
     isInv && Math.abs(whole.gross) <= SMALL_AMOUNT && !doc.recipient?.name ? { text: 'Kleinbetragsrechnung gemäß § 11 Abs. 6 UStG.', style: 'small', margin: [0, 6, 0, 0] } : '',
     qr
-      ? { columns: [{ width: '*', stack: payText.map((text) => ({ text })), margin: [0, 14, 10, 0] }, { width: 92, stack: [{ qr, fit: 88, eccLevel: 'M' }, { text: 'Mit der Banking-App scannen', style: 'small', alignment: 'center', margin: [0, 2, 0, 0] }], margin: [0, 10, 0, 0] }] }
+      ? { columns: [{ width: '*', stack: [...payText.map((text) => ({ text })), ...noticeBlock(notice)], margin: [0, 14, 10, 0] }, { width: 92, stack: [{ qr, fit: 88, eccLevel: 'M' }, { text: 'Mit der Banking-App scannen', style: 'small', alignment: 'center', margin: [0, 2, 0, 0] }], margin: [0, 10, 0, 0] }] }
       : payText.length
-        ? { stack: payText.map((text) => ({ text })), margin: [0, 14, 0, 0] }
+        ? { stack: [...payText.map((text) => ({ text })), ...noticeBlock(notice)], margin: [0, 14, 0, 0] }
         : '',
     doc.outro ? { text: doc.outro, margin: [0, 12, 0, 0] } : '',
     signature,
@@ -332,7 +334,7 @@ export function reminderDocument({ doc, reminder, settings = {}, brand = {}, log
     },
     legal ? { text: legal, style: 'small', margin: [0, 6, 0, 0] } : '',
     qr
-      ? { columns: [{ width: '*', text: `IBAN ${formatIban(s.bank.iban)}${s.bank.bic ? `, BIC ${s.bank.bic}` : ''}. Verwendungszweck: ${doc.number}.`, margin: [0, 14, 10, 0] }, { width: 92, stack: [{ qr, fit: 88, eccLevel: 'M' }, { text: 'Mit der Banking-App scannen', style: 'small', alignment: 'center' }], margin: [0, 10, 0, 0] }] }
+      ? { columns: [{ width: '*', stack: [{ text: `IBAN ${formatIban(s.bank.iban)}${s.bank.bic ? `, BIC ${s.bank.bic}` : ''}. Verwendungszweck: ${doc.number}.` }, ...noticeBlock(bankNoticeOf(s))], margin: [0, 14, 10, 0] }, { width: 92, stack: [{ qr, fit: 88, eccLevel: 'M' }, { text: 'Mit der Banking-App scannen', style: 'small', alignment: 'center' }], margin: [0, 10, 0, 0] }] }
       : '',
     { text: 'Sollte sich Ihre Zahlung mit diesem Schreiben überschnitten haben, betrachten Sie es bitte als gegenstandslos.', margin: [0, 14, 0, 0] },
     { text: 'Mit freundlichen Grüßen', margin: [0, 10, 0, 0] },
@@ -340,6 +342,9 @@ export function reminderDocument({ doc, reminder, settings = {}, brand = {}, log
   ].filter(Boolean)
   return shell(content, { title: `${reminder.name} ${doc.number}`, sender, bank: s.bank, colors, draft: false, page })
 }
+
+/** Hinweis „Bankverbindung ändert sich nie per E-Mail“ (leer: nichts). */
+const noticeBlock = (text) => (text ? [{ text, bold: true, fontSize: 8.5, margin: [0, 5, 0, 0] }] : [])
 
 export { lateInterest }
 // für weitere Schreiben der Fakturierung (Briefe: export/letter-pdf.js) im selben Aussehen
