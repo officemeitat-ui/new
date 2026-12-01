@@ -11,6 +11,9 @@
  * - inc/seo.php          Meta-Tags (nur ohne SEO-Plugin), strukturierte Daten (JSON-LD)
  * - inc/shortcodes.php   [meit_kontakt], [meit_formular], [meit_leistungen] …
  * - inc/blocks.php       Block-Stile und Block-Vorlagen (Patterns) für den Editor
+ * - inc/builder.php      Baukasten: eigene Blöcke, Animations- und Sichtbarkeits-Optionen
+ * - inc/chat.php         KI-Assistent (Claude) und Rückruf-Service, Einstellungen → KI-Assistent
+ * - inc/check.php        Interaktiver IT-Sicherheits-Check (Block)
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
  *
  * @package meit
@@ -18,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '1.2.0' );
+define( 'MEIT_VERSION', '1.3.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -33,6 +36,8 @@ require MEIT_DIR . '/inc/seo.php';
 require MEIT_DIR . '/inc/shortcodes.php';
 require MEIT_DIR . '/inc/blocks.php';
 require MEIT_DIR . '/inc/builder.php';
+require MEIT_DIR . '/inc/chat.php';
+require MEIT_DIR . '/inc/check.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

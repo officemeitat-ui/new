@@ -3,7 +3,9 @@
 Eigenes WordPress-Theme mit **Baukasten** für **www.meit.at**. Es ersetzt Colibri WP und den Colibri Page Builder Pro.
 
 Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Dazu kommen die neue Angebotsseite
-**EDR, MDR & SOC** (`/edr-mdr-soc/`), optimierte Bilder mit Alt-Texten und ein Impressum-Entwurf nach österreichischem Recht.
+**EDR, MDR & SOC** (`/edr-mdr-soc/`), der interaktive **IT-Sicherheits-Check** (`/it-sicherheitscheck/`), ein optionaler
+**KI-Assistent** (Chat mit Claude), ein **Rückruf-Service**, optimierte Bilder mit Alt-Texten und ein Impressum-Entwurf nach
+österreichischem Recht.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -14,6 +16,7 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Da
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
 | Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
+| Neu in 1.3 | **KI-Assistent** im Kontakt-Button: beantwortet Fragen rund um die Uhr auf Basis Ihrer Seiteninhalte (Claude von Anthropic, eigener API-Schlüssel nötig, standardmäßig aus) – mit KI-Hinweis und Einwilligung vor dem ersten Satz, Notfall-Sofortmaßnahmen bei Hackerverdacht, Limits und Kostenzähler · **Rückruf-Service** (Formular im Kontakt-Button, kommt per E-Mail, auf Wunsch mit Chat-Verlauf) · **IT-Sicherheits-Check** als Block und eigene Seite: 10 Fragen, Punkte von 0–100, die drei wichtigsten nächsten Schritte, alles nur im Browser · **Fernwartung**-Link im Kontakt-Button (Customizer) · jeder Button mit Link `#ki-assistent` oder `#rueckruf` öffnet Chat bzw. Rückruf |
 | Design | Dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
 | Zoom-Effekte | Hintergrund zoomt beim Scrollen heran; Ken-Burns-Zoom auf Seitenkopf-Bildern; Inhalte blenden gestaffelt mit Zoom ein; großes **Zoom-Statement** (Text zoomt, Kreis öffnet sich); Seitenwechsel mit Zoom; 3D-Neigung; Lichtkegel auf Karten; Zahlen zählen hoch |
 | Rücksicht | Alle Effekte aus bei „Bewegung reduzieren“ oder per Schalter im Customizer; ohne JavaScript ist alles sofort sichtbar |
@@ -23,11 +26,13 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Da
 | KI-Suche (GEO) | **`/llms.txt`** – automatisches Kurzprofil für ChatGPT, Perplexity, Gemini & Co.; klare Fakten (Sitz, Gründung, Einzugsgebiet, Leistungen) überall gleich; Quellenangaben auf der Security-Seite |
 | Google | Customizer-Felder für **Google-Unternehmensprofil** und **„Bewertung schreiben“-Link** → Buttons im Kontaktbereich, Link in der Fußzeile, `sameAs` in den strukturierten Daten |
 | Rechtliches | Impressum-Entwurf nach § 5 ECG, § 63 GewO und § 25 MedienG; Pflichtangaben kommen aus den Firmendaten. **Kein OS-Plattform-Link mehr** (Plattform seit 20.07.2025 eingestellt). Baustein „Technik dieser Website“ für die Datenschutzerklärung. |
-| Tempo | Selbst gehostete Schriften (DSGVO), 2 CSS + 1 JS, kein jQuery, neue JPEG-Uploads erhalten WebP-Unterformate |
+| Tempo | Selbst gehostete Schriften (DSGVO), 2 CSS + 1 JS (dazu kleine Dateien für Kontakt-Fenster und Check, nur wo gebraucht), kein jQuery, neue JPEG-Uploads erhalten WebP-Unterformate |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver ohne Kompression/Cache): Performance 94–97, Barrierefreiheit 100,
-Best Practices 100, SEO 100, CLS 0. Alle ~1.700 Blöcke der Seiten öffnen im Editor ohne Fehler.
+**Messwerte lokal** (Lighthouse Mobil, Testserver ohne Kompression/Cache): Performance 92–97, Barrierefreiheit 100,
+Best Practices 100, SEO 100, CLS 0. Alle ~1.750 Blöcke der Seiten öffnen im Editor ohne Fehler. (Auf der Check-Seite meldet
+Lighthouse teils 96 bei der Barrierefreiheit: Es misst das Logo gegen Weiß statt gegen den dunklen Seitenkopf – im Browser
+nachgeprüft, ein Messfehler.)
 
 ## Installation (zuerst auf Staging!)
 
@@ -50,6 +55,52 @@ Best Practices 100, SEO 100, CLS 0. Alle ~1.700 Blöcke der Seiten öffnen im Ed
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]`
 
+**Update von 1.2 auf 1.3:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter Design → ME-IT Inhalte die Seiten
+**IT-Sicherheits-Check** und **EDR, MDR & SOC** (mit „überschreiben“) sowie **Menüs anlegen** ausführen –
+oder `wp meit import --overwrite --pages=it-sicherheitscheck,edr-mdr-soc`.
+
+## KI-Assistent einrichten (optional)
+
+Der Chat ist ausgeschaltet, bis Sie ihn einrichten. Er nutzt **Claude von Anthropic** über die API. Der API-Schlüssel bleibt
+auf Ihrem Server; Besucher sprechen nur mit WordPress.
+
+1. Bei Anthropic ein Konto für Entwickler anlegen und in der **Claude Console** unter „API Keys“ einen Schlüssel erzeugen.
+   Dort gleich ein **monatliches Ausgabenlimit** setzen (z. B. 30 USD).
+2. Schlüssel am besten in die `wp-config.php` schreiben – dann liegt er nicht in der Datenbank:
+   `define( 'MEIT_CLAUDE_API_KEY', 'sk-ant-…' );`
+   Alternativ: **Einstellungen → KI-Assistent** → Feld „Claude-API-Schlüssel“.
+3. **Einstellungen → KI-Assistent**: „Chat einschalten“ anhaken, Modell wählen, speichern, **„Verbindung testen“**.
+   Unter „Anweisung an den Assistenten ansehen“ sehen Sie genau, was die KI über ME-IT weiß.
+4. **Aktuelle Hinweise** nutzen, z. B. für Betriebsurlaub oder Notfallnummern – das steht dann sofort im Wissen.
+5. **Datenschutz**: Die Vorlage „Datenschutz: Technik dieser Website“ enthält jetzt Absätze zu KI-Chat, Rückruf und Check.
+   In die Datenschutzerklärung übernehmen und prüfen lassen. Prüfen, dass für Ihr Anthropic-Konto ein
+   Auftragsverarbeitungsvertrag (DPA) gilt.
+
+So funktioniert er:
+
+- **Wissen**: Firmendaten aus dem Customizer und alle Seiten aus den Menüs („Kurz gesagt“, FAQ, Text; rund 13.000 Tokens).
+  Wird automatisch neu aufgebaut, wenn Sie eine Seite, ein Menü oder die Firmendaten ändern.
+- **Regeln**: kurze, bodenständige Antworten auf Deutsch (oder in der Sprache des Besuchers), keine erfundenen Preise oder
+  Zusagen, bei Hackerverdacht zuerst die Sofortmaßnahmen und dann die Telefonnummer, fragt nie nach Passwörtern.
+- **Pflichten**: KI-Hinweis vor dem ersten Satz (EU AI Act, Art. 50), Einwilligung per Klick, Verlauf nur 2 Stunden auf dem
+  Server und bis zum Schließen des Tabs im Browser.
+- **Schutz**: Limits pro Gespräch (16), pro Besucher und Tag (30), pro Stunde (120) und pro Monat (1.000 Antworten, danach
+  zeigt der Chat die Telefonnummer). Alles in den Einstellungen änderbar. Honeypot gegen Bots, Anfragen nur von der eigenen Domain.
+- **Technik**: Modell **Claude Opus 5.5** (Standard; Sonnet 5.5 und Haiku 5.5 wählbar) mit niedriger Gründlichkeit für
+  schnelle Antworten, Prompt-Caching für das Wissen. Lehnt das Modell eine Anfrage aus Sicherheitsgründen ab, beantwortet sie
+  automatisch ein anderes Claude-Modell (serverseitige Ausweichlösung, Beta-Funktion von Anthropic; abschaltbar in
+  `inc/chat.php`, Eintrag `fallbacks`). Angebunden über die WordPress-HTTP-API statt über das PHP-SDK von Anthropic: Das SDK
+  braucht PHP 8.1 und Bibliotheken, die in WordPress mit gleichnamigen Paketen anderer Plugins kollidieren können.
+
+**Was kostet das?** Mit Opus 5.5 grob **1–2 Cent pro Antwort** in einem laufenden Gespräch. Die erste Antwort nach mehr
+als 5 Minuten Pause kostet **ca. 8 Cent**, weil das Wissen neu in den Zwischenspeicher geladen wird. Beispiel: 300 Gespräche
+mit je 3 Fragen im Monat ≈ 30–35 USD. Sonnet 5.5 kostet etwa die Hälfte, Haiku 5.5 nur einen Bruchteil (antwortet aber
+einfacher). Die Einstellungsseite zeigt Verbrauch und geschätzte Kosten je Monat; maßgeblich ist die Abrechnung bei Anthropic.
+
+**Rückruf-Service** (Customizer → ME-IT SEO & Effekte, standardmäßig an): Name, Nummer, Anliegen und Wunschzeit kommen per
+E-Mail an die Firmenadresse. Bitte einmal testen – wenn WordPress keine Mails verschickt, ein SMTP-Plugin einrichten.
+**Fernwartung**: Link zum Support-Programm im Customizer unter „ME-IT Firmendaten“ eintragen (z. B. TeamViewer QuickSupport).
+
 ## Vor dem Livegang bitte prüfen
 
 - **EDR/MDR/SOC**: Der Text ist herstellerneutral. Bitte ergänzen bzw. bestätigen:
@@ -66,6 +117,8 @@ Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,conta
   - Zu prüfen: Gewerbewortlaut, Behörde und ob eine Schlichtungsstelle angegeben werden muss. Das ist nur nötig, wenn ihr euch einer angeschlossen habt (§ 19 AStG).
   - Das alte Impressum verwies auf deutsche Gesetze („§ 5 DDG“, „deutsches Urheberrecht“) und nannte die Kammer als Aufsichtsbehörde. Das ist im Entwurf korrigiert.
 - **AGB**: Eine eventuelle Verlinkung der OS-Plattform entfernen, denn die Plattform gibt es seit 20.07.2025 nicht mehr.
+- **KI-Assistent** (falls eingeschaltet): ein paar typische Fragen stellen und die Antworten prüfen, Datenschutzerklärung
+  ergänzen, Ausgabenlimit bei Anthropic setzen. **Rückruf**: einmal selbst einen Rückruf anfordern und prüfen, ob die Mail ankommt.
 
 ## Platz 1 in Salzburg – was die Website kann und was zusätzlich zählt
 
@@ -89,7 +142,9 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
   türkis = Animation gesetzt, orange = nur auf einem Gerätetyp sichtbar.
 - **Symbole**: Karte auswählen → „ME-IT: Symbol der Karte“.
 - **Eigene Blöcke**: + → „ME-IT Baukasten“ (Ansprechpartner, Kontaktkarte, Formular, Google-Bewertungen, Google-Karte, Tabs,
-  Impressum-Angaben). **Vorlagen**: + → Vorlagen → ME-IT (18 Stück, u. a. Tabs, Kundenstimmen, Karte, Sektion mit Welle).
+  IT-Sicherheits-Check, Impressum-Angaben). **Vorlagen**: + → Vorlagen → ME-IT (19 Stück, u. a. Tabs, Kundenstimmen, Karte,
+  Sektion mit Welle, Sicherheits-Check).
+- **Chat oder Rückruf aus dem Text öffnen**: einen ganz normalen Button mit dem Link `#ki-assistent` bzw. `#rueckruf` anlegen.
 - **Form-Übergänge**: Sektion (Gruppe) auswählen → „ME-IT: Animation & Sichtbarkeit“ → „Übergang zur Nachbar-Sektion“.
 - **Kundenstimmen**: nur echte Zitate mit Einverständnis der Kunden verwenden (Vorlage „Kundenstimmen“).
 - **Block-Stile**:
@@ -111,12 +166,13 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 meit/
   style.css, theme.json, functions.php, header.php, footer.php, page.php, …
   page-templates/   Landingpage (ohne Kopf), Rechtstext
-  template-parts/   Seitenköpfe, Kontaktband, Autorbox, Beitragsliste
+  template-parts/   Seitenköpfe, Kontaktband, Autorbox, Beitragsliste, Kontakt-Button, Fenster für Chat/Rückruf
   inc/              options (Customizer), setup, menu, template-tags, meta-boxes, seo (+ llms.txt),
-                    shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer
+                    shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer,
+                    chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check)
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, editor), js (main, editor), fonts, icons, img
+  assets/           css (content, main, editor, chat), js (main, editor, chat, check), fonts, icons, img
 ```
 
 Anforderungen: WordPress ab 6.5, PHP ab 7.4. Getestet mit WordPress 6.9 und PHP 8.3.

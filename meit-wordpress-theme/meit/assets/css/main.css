@@ -178,7 +178,8 @@ video {
 	inset: 0 0 auto;
 	z-index: 100;
 	color: #fff;
-	transition: transform 0.45s var(--ease-expo);
+	background-color: transparent;
+	transition: transform 0.45s var(--ease-expo), background-color 0.35s;
 }
 /*
  * Glas-Hintergrund auf eigener Ebene: backdrop-filter direkt am Kopf würde das fixierte
@@ -189,7 +190,6 @@ video {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: rgba(10, 18, 32, 0.82);
 	-webkit-backdrop-filter: saturate(160%) blur(16px);
 	backdrop-filter: saturate(160%) blur(16px);
 	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
@@ -205,8 +205,13 @@ body:not(.has-dark-hero) .site-header::before,
 .site-header.is-menu-open::before {
 	opacity: 1;
 }
-body:not(.has-dark-hero) .site-header::before {
-	background: rgba(10, 18, 32, 0.96);
+/* Farbe am Kopf selbst (nicht an ::before), damit Prüfwerkzeuge den Kontrast richtig messen */
+.site-header.is-scrolled,
+.site-header.is-menu-open {
+	background-color: rgba(10, 18, 32, 0.82);
+}
+body:not(.has-dark-hero) .site-header {
+	background-color: rgba(10, 18, 32, 0.96);
 }
 .site-header.is-hidden:not(.is-menu-open):not(:focus-within) {
 	transform: translateY(-105%);
@@ -750,7 +755,7 @@ body:not(.has-dark-hero) .site-header::before {
 	padding: calc(var(--header-h) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(3.5rem, 7vw, 5.5rem);
 	overflow: hidden;
 	isolation: isolate;
-	background: radial-gradient(120% 120% at 80% 0%, #10304a 0%, var(--ink) 55%);
+	background: var(--ink) radial-gradient(120% 120% at 80% 0%, #10304a 0%, var(--ink) 55%);
 	color: #c3cddb;
 }
 .hero--home {
@@ -758,7 +763,7 @@ body:not(.has-dark-hero) .site-header::before {
 }
 .hero--light {
 	min-height: 0;
-	background: linear-gradient(180deg, var(--mist), #fff);
+	background: #fff linear-gradient(180deg, var(--mist), #fff);
 	color: var(--slate);
 	padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }

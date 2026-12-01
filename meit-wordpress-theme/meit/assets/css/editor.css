@@ -27,3 +27,16 @@ body {
 	outline: 2px dashed rgba(245, 158, 11, 0.8) !important;
 	outline-offset: 4px;
 }
+
+/* Sicherheits-Check: im Editor nur die ersten zwei Fragen als Vorschau */
+.meit-check-tool .meit-check-q:nth-of-type(n+3) {
+	display: none;
+}
+.meit-check-tool .meit-check-tool__form::after {
+	content: "… und 8 weitere Fragen. Auswertung mit Punkten und Empfehlungen auf der Website.";
+	display: block;
+	margin-left: 2.8rem;
+	color: #46536a;
+	font-size: 0.85rem;
+	font-style: italic;
+}

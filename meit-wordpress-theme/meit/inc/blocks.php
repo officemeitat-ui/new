@@ -216,6 +216,10 @@ add_action(
 					'mist'
 				),
 			),
+			'sicherheitscheck' => array(
+				__( 'IT-Sicherheits-Check (interaktiv)', 'meit' ),
+				meit_b_section( array( meit_b_head( 'Selbsttest', 'Wo steht Ihr Betrieb?', 'Zehn Fragen zeigen, wo die größten Lücken sind.', 'center' ), meit_b_dynamic( 'meit/sicherheitscheck', array( 'level' => 3 ) ) ), 'mist' ),
+			),
 			'karte'            => array(
 				__( 'Google-Karte (2-Klick, DSGVO)', 'meit' ),
 				meit_b_section( array( meit_b_head( 'Anfahrt', 'So finden Sie uns', '', 'center' ), meit_b_dynamic( 'meit/karte', array( 'align' => 'wide' ) ) ) ),

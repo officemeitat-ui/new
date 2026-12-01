@@ -1,6 +1,7 @@
 <?php
 /**
- * Schwebender Kontakt-Button (unten rechts): Anrufen, WhatsApp, E-Mail, Anfrage.
+ * Schwebender Kontakt-Button (unten rechts): Anrufen, KI-Assistent, Rückruf, WhatsApp, E-Mail,
+ * Anfrage, Fernwartung.
  * Ohne externe Skripte, ohne Cookies – ersetzt Plugins wie Chaty.
  * Ohne JavaScript ist der Anruf-Link direkt sichtbar.
  *
@@ -13,6 +14,7 @@ $meit_mail    = antispambot( meit_opt( 'email' ) );
 $meit_wa      = preg_replace( '/[^0-9]/', '', (string) meit_opt( 'whatsapp' ) );
 $meit_contact = meit_page_by_slug( 'contact' );
 $meit_wa_text = rawurlencode( __( 'Hallo ME-IT, ich habe eine Frage zu meiner IT:', 'meit' ) );
+$meit_remote  = meit_opt( 'remote_support_url' );
 ?>
 <div class="quick-contact" data-quick-contact>
 	<ul class="quick-contact__list" id="quick-contact-list">
@@ -22,6 +24,22 @@ $meit_wa_text = rawurlencode( __( 'Hallo ME-IT, ich habe eine Frage zu meiner IT
 				<span class="quick-contact__label"><?php esc_html_e( 'Anrufen', 'meit' ); ?><small><?php echo esc_html( meit_opt( 'phone' ) ); ?></small></span>
 			</a>
 		</li>
+		<?php if ( meit_chat_active() ) : ?>
+			<li>
+				<button class="quick-contact__item" type="button" data-chat-open>
+					<span class="quick-contact__icon quick-contact__icon--ai"><?php echo meit_icon( 'sparkles' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<span class="quick-contact__label"><?php esc_html_e( 'KI-Assistent', 'meit' ); ?><small><?php esc_html_e( 'Fragen rund um die Uhr', 'meit' ); ?></small></span>
+				</button>
+			</li>
+		<?php endif; ?>
+		<?php if ( meit_callback_active() ) : ?>
+			<li>
+				<button class="quick-contact__item" type="button" data-callback-open>
+					<span class="quick-contact__icon"><?php echo meit_icon( 'phone-callback' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<span class="quick-contact__label"><?php esc_html_e( 'Rückruf anfordern', 'meit' ); ?><small><?php esc_html_e( 'Wir melden uns bei Ihnen', 'meit' ); ?></small></span>
+				</button>
+			</li>
+		<?php endif; ?>
 		<?php if ( $meit_wa ) : ?>
 			<li>
 				<a class="quick-contact__item" href="<?php echo esc_url( 'https://wa.me/' . $meit_wa . '?text=' . $meit_wa_text ); ?>" target="_blank" rel="noopener">
@@ -44,6 +62,14 @@ $meit_wa_text = rawurlencode( __( 'Hallo ME-IT, ich habe eine Frage zu meiner IT
 				</a>
 			</li>
 		<?php endif; ?>
+		<?php if ( $meit_remote ) : ?>
+			<li>
+				<a class="quick-contact__item" href="<?php echo esc_url( $meit_remote ); ?>" target="_blank" rel="noopener">
+					<span class="quick-contact__icon"><?php echo meit_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<span class="quick-contact__label"><?php esc_html_e( 'Fernwartung', 'meit' ); ?><small><?php esc_html_e( 'Nur nach Absprache starten', 'meit' ); ?></small></span>
+				</a>
+			</li>
+		<?php endif; ?>
 	</ul>
 	<button class="quick-contact__toggle" type="button" aria-expanded="false" aria-controls="quick-contact-list">
 		<span class="quick-contact__open"><?php echo meit_icon( 'headset' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
@@ -51,3 +77,7 @@ $meit_wa_text = rawurlencode( __( 'Hallo ME-IT, ich habe eine Frage zu meiner IT
 		<span class="screen-reader-text"><?php esc_html_e( 'Kontakt aufnehmen', 'meit' ); ?></span>
 	</button>
 </div>
+<?php
+if ( meit_chat_active() || meit_callback_active() ) {
+	get_template_part( 'template-parts/assistant' );
+}

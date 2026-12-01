@@ -222,6 +222,35 @@
 	dynamicBlock('meit/impressum', 'Impressum-Angaben', 'id',
 		'Pflichtangaben nach § 5 ECG, § 63 GewO und § 25 MedienG aus den Firmendaten im Customizer.', {}, null);
 
+	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
+		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
+		{
+			title: { type: 'string', default: 'Wie sicher ist Ihre IT?' },
+			intro: { type: 'string', default: 'Zehn Fragen, rund zwei Minuten. Am Ende sehen Sie, wo Ihr Betrieb steht – und welche drei Schritte am meisten bringen.' },
+			level: { type: 'number', default: 2 }
+		},
+		function (props) {
+			return el(Fragment, null,
+				el(c.TextControl, {
+					label: 'Überschrift',
+					value: props.attributes.title,
+					onChange: function (v) { props.setAttributes({ title: v }); }
+				}),
+				el(c.TextareaControl, {
+					label: 'Einleitung',
+					value: props.attributes.intro,
+					onChange: function (v) { props.setAttributes({ intro: v }); }
+				}),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene',
+					help: 'H3, wenn darüber schon eine Abschnitts-Überschrift (H2) steht.',
+					value: String(props.attributes.level),
+					options: [{ label: 'H2', value: '2' }, { label: 'H3', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				})
+			);
+		});
+
 	dynamicBlock('meit/karte', 'Google-Karte (2-Klick, DSGVO)', 'location',
 		'Karte wird erst nach Klick von Google geladen. Ohne Angabe wird die Firmenadresse gezeigt.',
 		{

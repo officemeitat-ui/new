@@ -364,6 +364,17 @@ return array(
 			'dark'
 		),
 
+		// 8b. Selbsttest.
+		meit_b_section(
+			array(
+				meit_b_head( 'Selbsttest', 'Wo steht Ihr Betrieb?', 'Bevor Sie über EDR oder MDR entscheiden: Zehn Fragen zeigen, wo die größten Lücken sind. Die Antworten bleiben in Ihrem Browser.', 'center' ),
+				meit_b_dynamic( 'meit/sicherheitscheck', array( 'level' => 3 ) ),
+			),
+			'',
+			'',
+			'check'
+		),
+
 		// 9. Einführung.
 		meit_b_section(
 			array(

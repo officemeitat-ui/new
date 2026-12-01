@@ -47,6 +47,8 @@ function meit_defaults() {
 		'lang_at'        => true,
 		'quick_contact'  => true,
 		'whatsapp'       => '',
+		'remote_support_url' => '',
+		'callback'       => true,
 		'cf7_id'         => '',
 		'seo_fallback'   => true,
 		'schema'         => true,
@@ -125,11 +127,12 @@ add_action(
 			'instagram'      => __( 'Instagram (URL)', 'meit' ),
 			'cf7_id'         => __( 'Contact Form 7: Formular-ID (leer = erstes Formular)', 'meit' ),
 			'whatsapp'       => __( 'WhatsApp-Nummer für den Kontakt-Button (z. B. +43 664 1234567; leer = kein WhatsApp)', 'meit' ),
+			'remote_support_url' => __( 'Fernwartung: Link zum Support-Programm (z. B. TeamViewer QuickSupport oder AnyDesk; leer = ausblenden)', 'meit' ),
 		);
 		$defaults    = meit_defaults();
 
 		foreach ( $text_fields as $key => $label ) {
-			$is_url = in_array( $key, array( 'maps_url', 'google_profile', 'google_review', 'linkedin', 'facebook', 'instagram' ), true );
+			$is_url = in_array( $key, array( 'maps_url', 'google_profile', 'google_review', 'linkedin', 'facebook', 'instagram', 'remote_support_url' ), true );
 			$wp_customize->add_setting(
 				'meit_' . $key,
 				array(
@@ -170,6 +173,7 @@ add_action(
 			'effects'      => __( 'Zoom- und Scroll-Effekte (bei „Bewegung reduzieren“ im System immer aus)', 'meit' ),
 			'lang_at'      => __( 'Sprache als Deutsch (Österreich) kennzeichnen (lang="de-AT", og:locale de_AT)', 'meit' ),
 			'quick_contact' => __( 'Schwebender Kontakt-Button unten rechts (Anrufen, WhatsApp, E-Mail) – ersetzt Plugins wie Chaty', 'meit' ),
+			'callback'     => __( 'Rückruf-Service im Kontakt-Button (Formular, kommt per E-Mail an die Firmenadresse)', 'meit' ),
 		);
 		foreach ( $toggles as $key => $label ) {
 			$wp_customize->add_setting(

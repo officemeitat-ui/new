@@ -22,6 +22,7 @@ require_once __DIR__ . '/extras.php';
 function meit_c_services() {
 	return array(
 		'edr-mdr-soc'                              => array( 'EDR, MDR & SOC', 'radar', 'Angriffe rund um die Uhr erkennen und stoppen – mit Security-Analysten im Hintergrund.' ),
+		'it-sicherheitscheck'                      => array( 'IT-Sicherheits-Check', 'target', 'Zehn Fragen, zwei Minuten: Wo steht Ihr Betrieb bei der IT-Sicherheit?' ),
 		'securepoint-firewall-it-security'         => array( 'Firewall & IT-Security', 'shield', 'Securepoint-Firewalls, Virenschutz, E-Mail-Sicherheit und Awareness-Schulungen.' ),
 		'cloud-backup-disaster-recovery'           => array( 'Cloud Backup & Disaster Recovery', 'backup', 'Mehrstufige Sicherung mit Kopie außer Haus – und getesteter Wiederherstellung.' ),
 		'windows-server-office-365'                => array( 'Windows Server & Microsoft 365', 'server', 'Einrichtung, Migration und Betreuung von Server, E-Mail, Teams und SharePoint.' ),
@@ -859,6 +860,10 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ EDR / MDR / SOC (neu) */
 
 	$pages['edr-mdr-soc'] = require __DIR__ . '/page-edr-mdr-soc.php';
+
+	/* ------------------------------------------------------------------ IT-Sicherheits-Check (neu) */
+
+	$pages['it-sicherheitscheck'] = require __DIR__ . '/page-sicherheitscheck.php';
 
 	/* ------------------------------------------------------------------ Privatkunden */
 

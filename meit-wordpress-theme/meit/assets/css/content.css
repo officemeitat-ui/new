@@ -1434,3 +1434,365 @@ dl.meit-legal-data dt {
 .is-style-section + * > .meit-shape--top { color: #fff; }
 /* Erste Sektion direkt unter dem Seitenkopf: dunkel wie der Kopf */
 .entry-content > .has-meit-shape:first-child > .meit-shape--top { color: var(--ink); }
+
+/* ---------- IT-Sicherheits-Check (Block meit/sicherheitscheck) ---------- */
+
+.meit-check-tool {
+	position: relative;
+	max-width: 860px;
+	margin-inline: auto;
+	padding: clamp(1.4rem, 4vw, 2.6rem);
+	border-radius: var(--radius);
+	background: #fff;
+	color: var(--ink);
+	box-shadow: var(--shadow-lift), 0 0 0 1px var(--line);
+	overflow: hidden;
+}
+.meit-check-tool.alignwide {
+	max-width: 1080px;
+}
+.meit-check-tool__head {
+	margin-bottom: 1.2rem;
+}
+.meit-check-tool__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0 0 0.6rem;
+	color: var(--cyan-dark);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.meit-check-tool__eyebrow .meit-svg {
+	width: 1.1rem;
+	height: 1.1rem;
+}
+.meit-check-tool__title {
+	margin: 0 0 0.4rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	line-height: 1.15;
+}
+.meit-check-tool__intro {
+	margin: 0;
+	color: var(--slate);
+}
+.meit-check-tool__bar {
+	height: 6px;
+	margin: 0 0 1.2rem;
+	border-radius: 99px;
+	background: var(--mist);
+	overflow: hidden;
+}
+.meit-check-tool__bar span {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cyan), #7c5cff);
+	transition: width 0.5s var(--ease-expo);
+}
+.meit-check-tool__count {
+	margin: 0 0 0.6rem;
+	color: var(--slate);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+.meit-check-tool__count:empty {
+	display: none;
+}
+.meit-check-q {
+	margin: 0 0 1.4rem;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.meit-check-q[hidden] {
+	display: none;
+}
+.is-ready .meit-check-q:not([hidden]) {
+	animation: meit-check-in 0.45s var(--ease-expo);
+}
+.meit-check-q legend {
+	display: flex;
+	gap: 0.8rem;
+	align-items: flex-start;
+	padding: 0;
+	font-family: var(--font-display);
+	font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+	font-weight: 600;
+	line-height: 1.35;
+}
+.meit-check-q__num {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	background: var(--ink);
+	color: var(--cyan-2);
+	font-size: 0.9rem;
+}
+.meit-check-q__hint {
+	margin: 0.5rem 0 1rem 2.8rem;
+	color: var(--slate);
+	font-size: 0.92rem;
+}
+.meit-check-q__answers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 0.6rem;
+	margin-left: 2.8rem;
+}
+.meit-check-a {
+	position: relative;
+	cursor: pointer;
+}
+.meit-check-a input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.meit-check-a span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.6rem 1rem;
+	border: 1.5px solid rgba(10, 18, 32, 0.14);
+	border-radius: 14px;
+	background: #fff;
+	font-weight: 600;
+	text-align: center;
+	transition: border-color 0.2s, background 0.2s, transform 0.25s var(--ease-expo), box-shadow 0.2s;
+}
+.meit-check-a:hover span {
+	border-color: var(--cyan);
+	transform: translateY(-2px);
+}
+.meit-check-a input:focus-visible + span {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
+.meit-check-a input:checked + span {
+	border-color: var(--cyan-dark);
+	background: rgba(0, 188, 212, 0.1);
+	box-shadow: 0 0 0 1px var(--cyan-dark) inset;
+}
+.meit-check-a--2 input:checked + span { border-color: var(--green); background: rgba(16, 185, 129, 0.1); box-shadow: 0 0 0 1px var(--green) inset; }
+.meit-check-a--0 input:checked + span { border-color: #e5484d; background: rgba(229, 72, 77, 0.08); box-shadow: 0 0 0 1px #e5484d inset; }
+.meit-check-tool__nav {
+	display: none;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-left: 2.8rem;
+}
+.is-ready .meit-check-tool__nav {
+	display: flex;
+}
+.meit-check-tool__back,
+.meit-check-tool__next,
+.meit-check-tool__restart {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.6rem 1.1rem;
+	border: 0;
+	border-radius: 999px;
+	font: inherit;
+	font-weight: 650;
+	cursor: pointer;
+}
+.meit-check-tool__back {
+	background: none;
+	color: var(--slate);
+	padding-left: 0;
+}
+.meit-check-tool__back[hidden] {
+	visibility: hidden;
+	display: inline-flex;
+}
+.meit-check-tool__back .meit-svg {
+	width: 1rem;
+	height: 1rem;
+	transform: rotate(180deg);
+}
+.meit-check-tool__next {
+	margin-left: auto;
+	background: var(--ink);
+	color: #fff;
+}
+.meit-check-tool__next:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+}
+.meit-check-tool__restart {
+	background: none;
+	color: var(--slate);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.meit-check-tool__note {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	margin: 1.4rem 0 0;
+	color: var(--slate);
+	font-size: 0.8rem;
+}
+.meit-check-tool__note .meit-svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+.meit-check-tool__note-js,
+.is-ready .meit-check-tool__note-nojs {
+	display: none;
+}
+.is-ready .meit-check-tool__note-js {
+	display: inline;
+}
+
+/* Ergebnis */
+.meit-check-result {
+	--level: var(--amber);
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: clamp(1.2rem, 4vw, 2.4rem);
+	align-items: start;
+	outline: none;
+	animation: meit-check-in 0.5s var(--ease-expo);
+}
+.meit-check-result[hidden] {
+	display: none;
+}
+.meit-check-result--good { --level: var(--green); }
+.meit-check-result--bad { --level: #e5484d; }
+.meit-check-result__score {
+	position: relative;
+	width: clamp(140px, 22vw, 180px);
+	aspect-ratio: 1;
+}
+.meit-check-result__score svg {
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+}
+.meit-check-result__track,
+.meit-check-result__value {
+	fill: none;
+	stroke-width: 10;
+}
+.meit-check-result__track {
+	stroke: var(--mist);
+}
+.meit-check-result__value {
+	stroke: var(--level);
+	stroke-linecap: round;
+	transition: stroke-dashoffset 1.2s var(--ease-expo);
+}
+.meit-check-result__num {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	text-align: center;
+	line-height: 1;
+}
+.meit-check-result__num strong {
+	font-family: var(--font-display);
+	font-size: clamp(2.4rem, 5vw, 3.2rem);
+}
+.meit-check-result__num small {
+	margin-top: 0.3rem;
+	color: var(--slate);
+	font-size: 0.8rem;
+}
+.meit-check-result__level {
+	display: inline-block;
+	margin: 0 0 0.6rem;
+	padding: 0.25rem 0.8rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--level) 14%, #fff);
+	color: color-mix(in srgb, var(--level) 70%, #000);
+	font-weight: 700;
+}
+.meit-check-result__text > p {
+	margin: 0 0 0.8rem;
+}
+.meit-check-result__sub {
+	font-weight: 650;
+}
+.meit-check-result__recs {
+	display: grid;
+	gap: 0.7rem;
+	margin: 0 0 1.4rem;
+	padding: 0;
+	list-style: none;
+	counter-reset: rec;
+}
+.meit-check-result__recs li {
+	position: relative;
+	padding: 0.8rem 1rem 0.8rem 3rem;
+	border-radius: 14px;
+	background: var(--mist);
+	counter-increment: rec;
+}
+.meit-check-result__recs li::before {
+	content: counter(rec);
+	position: absolute;
+	left: 0.9rem;
+	top: 0.8rem;
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+	background: var(--level);
+	color: #fff;
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+.meit-check-result__recs a {
+	display: inline-block;
+	margin-left: 0.2rem;
+	color: var(--cyan-dark);
+	font-weight: 600;
+	white-space: nowrap;
+}
+.meit-check-result__recs a::after {
+	content: " →";
+}
+.meit-check-result__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7rem;
+	align-items: center;
+}
+@media (max-width: 640px) {
+	.meit-check-q__hint,
+	.meit-check-q__answers,
+	.meit-check-tool__nav {
+		margin-left: 0;
+	}
+	.meit-check-result {
+		grid-template-columns: 1fr;
+		justify-items: center;
+	}
+	.meit-check-result__text {
+		justify-self: stretch;
+	}
+}
+@keyframes meit-check-in {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.is-ready .meit-check-q:not([hidden]),
+	.meit-check-result {
+		animation: none;
+	}
+}

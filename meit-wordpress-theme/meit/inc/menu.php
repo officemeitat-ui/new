@@ -55,6 +55,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC', 'classes' => 'icon-radar badge-neu', 'desc' => 'Angriffe erkennen und stoppen – rund um die Uhr' ),
 						array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security', 'classes' => 'icon-shield', 'desc' => 'Securepoint, Virenschutz, Awareness' ),
 						array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery', 'classes' => 'icon-backup', 'desc' => 'In Stunden wieder arbeitsfähig' ),
+						array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check', 'classes' => 'icon-target', 'desc' => '10 Fragen, 2 Minuten, sofort ein Ergebnis' ),
 					),
 				),
 				array(
@@ -110,6 +111,7 @@ function meit_footer_structure( $location ) {
 	}
 	return array(
 		array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC' ),
+		array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check' ),
 		array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security' ),
 		array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery' ),
 		array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365' ),
