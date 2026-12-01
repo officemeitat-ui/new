@@ -1,0 +1,57 @@
+<?php
+/**
+ * Kopfbereich.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+?><!doctype html>
+<html <?php language_attributes(); ?>>
+<head>
+<meta charset="<?php bloginfo( 'charset' ); ?>">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<?php wp_head(); ?>
+</head>
+<body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
+<a class="skip-link" href="#inhalt"><?php esc_html_e( 'Zum Inhalt springen', 'meit' ); ?></a>
+
+<header class="site-header" data-header>
+	<div class="site-header__bar">
+		<?php meit_logo(); ?>
+
+		<nav class="site-nav" id="site-nav" aria-label="<?php esc_attr_e( 'Hauptmenü', 'meit' ); ?>" data-nav>
+			<div class="site-nav__panel">
+				<?php
+				wp_nav_menu(
+					array(
+						'theme_location' => 'primary',
+						'container'      => false,
+						'menu_id'        => 'primary-menu',
+						'menu_class'     => 'menu',
+						'depth'          => 3,
+						'walker'         => new Meit_Nav_Walker(),
+						'fallback_cb'    => 'meit_primary_menu_fallback',
+					)
+				);
+				?>
+				<div class="site-nav__contact">
+					<a href="<?php echo esc_url( meit_phone_href() ); ?>"><?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( meit_opt( 'phone' ) ); ?></a>
+					<a href="mailto:<?php echo esc_attr( antispambot( meit_opt( 'email' ) ) ); ?>"><?php echo meit_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( antispambot( meit_opt( 'email' ) ) ); ?></a>
+				</div>
+			</div>
+		</nav>
+
+		<a class="site-header__phone" href="<?php echo esc_url( meit_phone_href() ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Telefonnummer */ __( 'Anrufen: %s', 'meit' ), meit_opt( 'phone' ) ) ); ?>">
+			<?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<span><?php echo esc_html( meit_opt( 'phone' ) ); ?></span>
+		</a>
+
+		<button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>
+			<span class="nav-toggle__box" aria-hidden="true"><span></span><span></span><span></span></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Menü', 'meit' ); ?></span>
+		</button>
+	</div>
+	<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+</header>

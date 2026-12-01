@@ -1,0 +1,439 @@
+<?php
+/**
+ * Bausteine, die Block-Markup (Gutenberg) erzeugen – für den Importer und die Block-Vorlagen.
+ * Das Ergebnis ist ganz normaler Inhalt aus Kern-Blöcken und bleibt im Editor frei bearbeitbar.
+ *
+ * Platzhalter {{home}} wird beim Import durch die Adresse der Website ersetzt.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Freies & in HTML-Text maskieren (bestehende Entitäten bleiben).
+ *
+ * @param string $html HTML.
+ * @return string
+ */
+function meit_b_amp( $html ) {
+	return preg_replace( '/&(?![a-zA-Z]+;|#[0-9]+;|#x[0-9a-fA-F]+;)/', '&amp;', (string) $html );
+}
+
+/**
+ * Block-Kommentar mit Inhalt.
+ *
+ * @param string $name    Blockname ohne „core/“.
+ * @param array  $attrs   Attribute.
+ * @param string $content HTML.
+ * @return string
+ */
+function meit_b_wrap( $name, $attrs, $content ) {
+	$json = $attrs ? serialize_block_attributes( $attrs ) . ' ' : '';
+	return '<!-- wp:' . $name . ' ' . $json . "-->\n" . $content . "\n<!-- /wp:" . $name . ' -->';
+}
+
+/**
+ * Klassen zusammenfügen.
+ *
+ * @param array $classes Klassen.
+ * @return string
+ */
+function meit_b_cls( $classes ) {
+	return trim( implode( ' ', array_filter( array_map( 'trim', $classes ) ) ) );
+}
+
+/**
+ * Absatz.
+ */
+function meit_b_p( $html, $class = '', $align = '' ) {
+	$attrs = array();
+	if ( $align ) {
+		$attrs['align'] = $align;
+	}
+	if ( $class ) {
+		$attrs['className'] = $class;
+	}
+	$cls = meit_b_cls( array( $align ? 'has-text-align-' . $align : '', $class ) );
+	return meit_b_wrap( 'paragraph', $attrs, '<p' . ( $cls ? ' class="' . $cls . '"' : '' ) . '>' . meit_b_amp( $html ) . '</p>' );
+}
+
+/**
+ * Überschrift.
+ */
+function meit_b_h( $html, $level = 2, $class = '', $align = '' ) {
+	$attrs = array();
+	if ( $align ) {
+		$attrs['textAlign'] = $align;
+	}
+	if ( 2 !== $level ) {
+		$attrs['level'] = $level;
+	}
+	if ( $class ) {
+		$attrs['className'] = $class;
+	}
+	$cls = meit_b_cls( array( 'wp-block-heading', $align ? 'has-text-align-' . $align : '', $class ) );
+	return meit_b_wrap( 'heading', $attrs, '<h' . $level . ' class="' . $cls . '">' . meit_b_amp( $html ) . '</h' . $level . '>' );
+}
+
+/**
+ * Liste.
+ */
+function meit_b_list( $items, $class = '', $ordered = false ) {
+	$attrs = array();
+	if ( $ordered ) {
+		$attrs['ordered'] = true;
+	}
+	if ( $class ) {
+		$attrs['className'] = $class;
+	}
+	$tag   = $ordered ? 'ol' : 'ul';
+	$inner = array();
+	foreach ( $items as $item ) {
+		$inner[] = meit_b_wrap( 'list-item', array(), '<li>' . meit_b_amp( $item ) . '</li>' );
+	}
+	return meit_b_wrap( 'list', $attrs, '<' . $tag . ' class="' . meit_b_cls( array( 'wp-block-list', $class ) ) . '">' . implode( "\n\n", $inner ) . '</' . $tag . '>' );
+}
+
+/**
+ * Buttons. $buttons = [ [ Text, URL, 'outline'? ], … ]
+ */
+function meit_b_buttons( $buttons, $justify = '', $align = 'wide' ) {
+	$attrs = array();
+	if ( $align ) {
+		$attrs['align'] = $align;
+	}
+	if ( $justify ) {
+		$attrs['layout'] = array(
+			'type'           => 'flex',
+			'justifyContent' => $justify,
+		);
+	}
+	$inner = array();
+	foreach ( $buttons as $b ) {
+		$outline = ! empty( $b[2] );
+		$inner[] = meit_b_wrap(
+			'button',
+			$outline ? array( 'className' => 'is-style-outline' ) : array(),
+			'<div class="' . meit_b_cls( array( 'wp-block-button', $outline ? 'is-style-outline' : '' ) ) . '"><a class="wp-block-button__link wp-element-button" href="' . esc_attr( $b[1] ) . '">' . meit_b_amp( $b[0] ) . '</a></div>'
+		);
+	}
+	return meit_b_wrap( 'buttons', $attrs, '<div class="' . meit_b_cls( array( 'wp-block-buttons', $align ? 'align' . $align : '' ) ) . '">' . implode( "\n\n", $inner ) . '</div>' );
+}
+
+/**
+ * Gruppe.
+ *
+ * @param string|array $inner Inhalt (Blöcke).
+ * @param array        $o     tag, align, class, layout (constrained|grid|flow|flex), min, anchor.
+ */
+function meit_b_group( $inner, $o = array() ) {
+	$inner = is_array( $inner ) ? implode( "\n\n", $inner ) : $inner;
+	$tag   = isset( $o['tag'] ) ? $o['tag'] : 'div';
+	$attrs = array();
+	if ( ! empty( $o['anchor'] ) ) {
+		$attrs['anchor'] = $o['anchor'];
+	}
+	if ( 'div' !== $tag ) {
+		$attrs['tagName'] = $tag;
+	}
+	if ( ! empty( $o['align'] ) ) {
+		$attrs['align'] = $o['align'];
+	}
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+	}
+	$layout = isset( $o['layout'] ) ? $o['layout'] : 'constrained';
+	if ( is_array( $layout ) ) {
+		$attrs['layout'] = $layout;
+	} elseif ( 'grid' === $layout ) {
+		$attrs['layout'] = array(
+			'type'               => 'grid',
+			'minimumColumnWidth' => isset( $o['min'] ) ? $o['min'] : '17rem',
+		);
+	} elseif ( 'constrained' === $layout ) {
+		$attrs['layout'] = array( 'type' => 'constrained' );
+	} elseif ( 'flex' === $layout ) {
+		$attrs['layout'] = array(
+			'type'     => 'flex',
+			'flexWrap' => 'wrap',
+		);
+	}
+	$cls = meit_b_cls( array( 'wp-block-group', ! empty( $o['align'] ) ? 'align' . $o['align'] : '', isset( $o['class'] ) ? $o['class'] : '' ) );
+	$id  = ! empty( $o['anchor'] ) ? ' id="' . esc_attr( $o['anchor'] ) . '"' : '';
+	return meit_b_wrap( 'group', $attrs, '<' . $tag . $id . ' class="' . $cls . '">' . $inner . '</' . $tag . '>' );
+}
+
+/**
+ * Vollbreite Sektion. $variant: '' | 'mist' | 'dark'.
+ */
+function meit_b_section( $inner, $variant = '', $class = '', $anchor = '' ) {
+	return meit_b_group(
+		$inner,
+		array(
+			'tag'    => 'section',
+			'align'  => 'full',
+			'class'  => meit_b_cls( array( 'is-style-section' . ( $variant ? '-' . $variant : '' ), $class ) ),
+			'anchor' => $anchor,
+		)
+	);
+}
+
+/**
+ * Sektionskopf: Dachzeile, Überschrift, Einleitung.
+ */
+function meit_b_head( $eyebrow, $title, $lead = '', $align = '' ) {
+	$out = array();
+	if ( $eyebrow ) {
+		$out[] = meit_b_p( $eyebrow, 'eyebrow', $align );
+	}
+	$out[] = meit_b_h( $title, 2, '', $align );
+	if ( $lead ) {
+		$out[] = meit_b_p( $lead, 'lead', $align );
+	}
+	// Breite Gruppe, bündig mit Karten-Rastern; Text selbst bleibt gut lesbar schmal.
+	return meit_b_group(
+		$out,
+		array(
+			'align'  => 'wide',
+			'class'  => 'meit-head',
+			'layout' => array(
+				'type'           => 'constrained',
+				'contentSize'    => '760px',
+				'justifyContent' => 'center' === $align ? 'center' : 'left',
+			),
+		)
+	);
+}
+
+/**
+ * Textblock bündig mit breiten Rastern (linksbündig, lesbare Zeilenlänge).
+ */
+function meit_b_text( $blocks, $align = 'left' ) {
+	return meit_b_group(
+		$blocks,
+		array(
+			'align'  => 'wide',
+			'class'  => 'meit-text',
+			'layout' => array(
+				'type'           => 'constrained',
+				'contentSize'    => '760px',
+				'justifyContent' => $align,
+			),
+		)
+	);
+}
+
+/**
+ * Raster (breit) aus Karten oder anderen Blöcken.
+ * Responsiv („Auto“-Raster mit Mindestbreite). Die Mindestbreite wird aus der Zahl der Elemente
+ * so gewählt, dass auf 1240 px Breite gleichmäßige Reihen mit 2, 3 oder 4 Spalten entstehen;
+ * auf dem Handy wird automatisch einspaltig. $min ist nur noch ein Ersatzwert.
+ */
+function meit_b_grid( $items, $min = '17rem', $class = '', $align = 'wide' ) {
+	$n    = count( (array) $items );
+	$cols = $n <= 4 ? max( 1, $n ) : ( 0 === $n % 4 ? 4 : 3 );
+	$map  = array(
+		1 => '20rem',
+		2 => '25rem',
+		3 => '18.5rem',
+		4 => '15rem',
+	);
+	return meit_b_group(
+		$items,
+		array(
+			'layout' => 'grid',
+			'min'    => isset( $map[ $cols ] ) ? $map[ $cols ] : $min,
+			'align'  => $align,
+			'class'  => $class,
+		)
+	);
+}
+
+/**
+ * Karte mit Symbol, Titel, Text und optionalem Link.
+ */
+function meit_b_card( $icon, $title, $text = '', $link_text = '', $link_url = '', $extra = '' ) {
+	$inner = array( meit_b_h( $title, 3 ) );
+	if ( $text ) {
+		foreach ( (array) $text as $t ) {
+			$inner[] = ( is_string( $t ) && 0 === strpos( $t, '<!-- wp:' ) ) ? $t : meit_b_p( $t );
+		}
+	}
+	if ( $link_text && $link_url ) {
+		$inner[] = meit_b_p( '<a href="' . esc_attr( $link_url ) . '">' . $link_text . '</a>', 'card-link' );
+	}
+	return meit_b_group(
+		$inner,
+		array(
+			'layout' => 'flow',
+			'class'  => meit_b_cls( array( 'is-style-card', $icon ? 'meit-icon-' . $icon : '', $extra ) ),
+		)
+	);
+}
+
+/**
+ * Kennzahlen. $stats = [ [ Zahl, Beschreibung ], … ]
+ */
+function meit_b_stats( $stats, $min = '12rem' ) {
+	$items = array();
+	foreach ( $stats as $s ) {
+		$items[] = meit_b_group(
+			array(
+				meit_b_p( $s[0], 'meit-stat__num' . ( ! empty( $s[2] ) ? ' count-up' : '' ) ),
+				meit_b_p( $s[1] ),
+			),
+			array(
+				'layout' => 'flow',
+				'class'  => 'meit-stat',
+			)
+		);
+	}
+	return meit_b_grid( $items, $min, 'meit-stats' );
+}
+
+/**
+ * Ablauf in Schritten. $steps = [ [ Titel, Text ], … ]
+ */
+function meit_b_steps( $steps, $min = '14rem' ) {
+	$items = array();
+	foreach ( $steps as $s ) {
+		$items[] = meit_b_card( '', $s[0], $s[1] );
+	}
+	return meit_b_grid( $items, $min, 'meit-steps' );
+}
+
+/**
+ * FAQ aus Details-Blöcken. $faq = [ [ Frage, Antwort ], … ]
+ */
+function meit_b_faq( $faq ) {
+	$items = array();
+	foreach ( $faq as $qa ) {
+		$answers = array();
+		foreach ( (array) $qa[1] as $a ) {
+			$answers[] = meit_b_p( $a );
+		}
+		$items[] = meit_b_wrap( 'details', array(), '<details class="wp-block-details"><summary>' . meit_b_amp( $qa[0] ) . '</summary>' . implode( "\n\n", $answers ) . '</details>' );
+	}
+	return meit_b_group(
+		$items,
+		array(
+			'layout' => 'flow',
+			'class'  => 'meit-faq',
+		)
+	);
+}
+
+/**
+ * Tabelle.
+ */
+function meit_b_table( $head, $rows, $caption = '', $class = 'meit-compare', $align = 'wide' ) {
+	$attrs = array(
+		'hasFixedLayout' => false,
+		'className'      => $class,
+	);
+	if ( $align ) {
+		$attrs['align'] = $align;
+	}
+	$html = '<figure class="' . meit_b_cls( array( 'wp-block-table', $align ? 'align' . $align : '', $class ) ) . '"><table><thead><tr>';
+	foreach ( $head as $h ) {
+		$html .= '<th>' . meit_b_amp( $h ) . '</th>';
+	}
+	$html .= '</tr></thead><tbody>';
+	foreach ( $rows as $row ) {
+		$html .= '<tr>';
+		foreach ( $row as $cell ) {
+			$html .= '<td>' . meit_b_amp( $cell ) . '</td>';
+		}
+		$html .= '</tr>';
+	}
+	$html .= '</tbody></table>';
+	if ( $caption ) {
+		$html .= '<figcaption class="wp-element-caption">' . meit_b_amp( $caption ) . '</figcaption>';
+	}
+	$html .= '</figure>';
+	return meit_b_wrap( 'table', $attrs, $html );
+}
+
+/**
+ * Spalten. $cols = [ Inhalt, … ] oder [ [ Inhalt, Breite ], … ]
+ */
+function meit_b_columns( $cols, $class = '', $align = 'wide', $valign = 'center' ) {
+	$inner = array();
+	foreach ( $cols as $col ) {
+		$content = is_array( $col ) ? $col[0] : $col;
+		$width   = is_array( $col ) && isset( $col[1] ) ? $col[1] : '';
+		$content = is_array( $content ) ? implode( "\n\n", $content ) : $content;
+		$attrs   = array();
+		if ( $valign ) {
+			$attrs['verticalAlignment'] = $valign;
+		}
+		if ( $width ) {
+			$attrs['width'] = $width;
+		}
+		$cls     = meit_b_cls( array( 'wp-block-column', $valign ? 'is-vertically-aligned-' . $valign : '' ) );
+		$style   = $width ? ' style="flex-basis:' . $width . '"' : '';
+		$inner[] = meit_b_wrap( 'column', $attrs, '<div class="' . $cls . '"' . $style . '>' . $content . '</div>' );
+	}
+	$attrs = array();
+	if ( $valign ) {
+		$attrs['verticalAlignment'] = $valign;
+	}
+	if ( $align ) {
+		$attrs['align'] = $align;
+	}
+	if ( $class ) {
+		$attrs['className'] = $class;
+	}
+	$cls = meit_b_cls( array( 'wp-block-columns', $align ? 'align' . $align : '', $valign ? 'are-vertically-aligned-' . $valign : '', $class ) );
+	return meit_b_wrap( 'columns', $attrs, '<div class="' . $cls . '">' . implode( "\n\n", $inner ) . '</div>' );
+}
+
+/**
+ * Shortcode-Block.
+ */
+function meit_b_shortcode( $code ) {
+	return meit_b_wrap( 'shortcode', array(), $code );
+}
+
+/**
+ * Zoom-Statement: großer Satz, der beim Scrollen heranzoomt.
+ */
+function meit_b_zoom( $title, $text = '' ) {
+	$inner = array( meit_b_h( $title, 2, '', 'center' ) );
+	if ( $text ) {
+		$inner[] = meit_b_p( $text, '', 'center' );
+	}
+	return meit_b_group(
+		$inner,
+		array(
+			'tag'   => 'section',
+			'align' => 'full',
+			'class' => 'meit-zoom-statement',
+		)
+	);
+}
+
+/**
+ * Hinweisbox.
+ */
+function meit_b_note( $html ) {
+	return meit_b_p( $html, 'meit-note' );
+}
+
+/**
+ * Teile zusammenfügen.
+ */
+function meit_b_join() {
+	$parts = func_get_args();
+	$flat  = array();
+	array_walk_recursive(
+		$parts,
+		function ( $p ) use ( &$flat ) {
+			if ( '' !== (string) $p ) {
+				$flat[] = $p;
+			}
+		}
+	);
+	return implode( "\n\n", $flat );
+}

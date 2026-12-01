@@ -1,0 +1,37 @@
+<?php
+/**
+ * ME-IT Theme – Einstieg.
+ *
+ * Aufbau:
+ * - inc/options.php      Firmendaten (Customizer) und Hilfsfunktion meit_opt()
+ * - inc/setup.php        Theme-Funktionen, Menüs, Skripte, Schriften, Aufräumen des <head>
+ * - inc/icons.php        SVG-Symbole (inline und als CSS-Maske)
+ * - inc/template-tags.php Seitenkopf (Hero), Brotkrumen, Kontaktband, Menü-Hilfen
+ * - inc/meta-boxes.php   Felder je Seite: Hero, SEO-Titel, Meta-Beschreibung, FAQ-Schema
+ * - inc/seo.php          Meta-Tags (nur ohne SEO-Plugin), strukturierte Daten (JSON-LD)
+ * - inc/shortcodes.php   [meit_kontakt], [meit_formular], [meit_leistungen] …
+ * - inc/blocks.php       Block-Stile und Block-Vorlagen (Patterns) für den Editor
+ * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'MEIT_VERSION', '1.0.0' );
+define( 'MEIT_DIR', get_template_directory() );
+define( 'MEIT_URI', get_template_directory_uri() );
+
+require MEIT_DIR . '/inc/options.php';
+require MEIT_DIR . '/inc/setup.php';
+require MEIT_DIR . '/inc/icons.php';
+require MEIT_DIR . '/inc/menu.php';
+require MEIT_DIR . '/inc/template-tags.php';
+require MEIT_DIR . '/inc/meta-boxes.php';
+require MEIT_DIR . '/inc/seo.php';
+require MEIT_DIR . '/inc/shortcodes.php';
+require MEIT_DIR . '/inc/blocks.php';
+
+if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+	require MEIT_DIR . '/inc/importer.php';
+}

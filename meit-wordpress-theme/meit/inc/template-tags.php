@@ -1,0 +1,331 @@
+<?php
+/**
+ * Vorlagen-Funktionen: Logo, Seitenkopf, Brotkrumen, Kontaktband.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Logo: eigenes Logo aus dem Customizer oder das ME-IT-Logo als SVG/Text,
+ * das sich hellem und dunklem Hintergrund anpasst.
+ */
+function meit_logo() {
+	if ( has_custom_logo() ) {
+		the_custom_logo();
+		return;
+	}
+	$name = meit_opt( 'company' );
+	printf(
+		'<a class="site-logo" href="%1$s" rel="home" aria-label="%2$s">%3$s<span class="site-logo__word"><span class="site-logo__me">ME</span>-IT</span></a>',
+		esc_url( home_url( '/' ) ),
+		/* translators: %s: Firmenname */
+		esc_attr( sprintf( __( '%s – zur Startseite', 'meit' ), $name ) ),
+		meit_logo_mark() // phpcs:ignore WordPress.Security.EscapeOutput
+	);
+}
+
+/**
+ * Bildmarke: Power-Ring des ME-IT-Logos.
+ *
+ * @param string $class Klasse.
+ * @return string
+ */
+function meit_logo_mark( $class = 'site-logo__mark' ) {
+	return '<svg class="' . esc_attr( $class ) . '" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M27.3 5.3A19 19 0 0 1 38.6 11.8M38.6 36.2A19 19 0 1 1 20.7 5.3" fill="none" stroke="currentColor" stroke-width="4.6"/><path d="M24 1.5V16" stroke="currentColor" stroke-width="4.6"/></svg>';
+}
+
+/**
+ * Seitenkopf-Variante bestimmen.
+ *
+ * @param int $post_id Seite.
+ * @return string
+ */
+function meit_hero_style( $post_id ) {
+	$style = $post_id ? (string) get_post_meta( $post_id, '_meit_hero_style', true ) : '';
+	if ( '' === $style ) {
+		$style = ( (int) get_option( 'page_on_front' ) === (int) $post_id && $post_id ) ? 'home' : 'default';
+	}
+	$page_template = $post_id ? get_page_template_slug( $post_id ) : '';
+	if ( 'page-templates/template-landing.php' === $page_template ) {
+		$style = 'none';
+	} elseif ( 'page-templates/template-legal.php' === $page_template ) {
+		$style = 'light';
+	}
+	return $style;
+}
+
+/**
+ * Symbol einer Seite aus der Menüstruktur (z. B. icon-shield).
+ *
+ * @param WP_Post $post Seite.
+ * @return string Symbolname oder ''.
+ */
+function meit_page_icon( $post ) {
+	$map  = array();
+	$walk = function ( $items ) use ( &$walk, &$map ) {
+		foreach ( $items as $it ) {
+			if ( ! empty( $it['slug'] ) && ! empty( $it['classes'] ) && preg_match( '/icon-([a-z0-9-]+)/', $it['classes'], $m ) ) {
+				$map[ $it['slug'] ] = $m[1];
+			}
+			if ( ! empty( $it['children'] ) ) {
+				$walk( $it['children'] );
+			}
+		}
+	};
+	$walk( meit_menu_structure() );
+	return isset( $map[ $post->post_name ] ) ? $map[ $post->post_name ] : '';
+}
+
+/**
+ * Übergeordnete Seite für Brotkrumen (die Seiten liegen flach, die Ordnung kommt aus dem Menü).
+ *
+ * @param WP_Post $post Seite.
+ * @return WP_Post|null
+ */
+function meit_breadcrumb_parent( $post ) {
+	if ( $post->post_parent ) {
+		return get_post( $post->post_parent );
+	}
+	$slug = $post->post_name;
+	foreach ( meit_menu_structure() as $top ) {
+		if ( empty( $top['children'] ) ) {
+			continue;
+		}
+		$found = false;
+		$walk  = function ( $items ) use ( &$walk, &$found, $slug ) {
+			foreach ( $items as $it ) {
+				if ( isset( $it['slug'] ) && $it['slug'] === $slug ) {
+					$found = true;
+				}
+				if ( ! empty( $it['children'] ) ) {
+					$walk( $it['children'] );
+				}
+			}
+		};
+		$walk( $top['children'] );
+		if ( $found ) {
+			$parent_slug = ! empty( $top['slug'] ) ? $top['slug'] : 'services';
+			if ( $parent_slug === $slug ) {
+				return null;
+			}
+			return meit_page_by_slug( $parent_slug );
+		}
+	}
+	return null;
+}
+
+/**
+ * Brotkrumen-Daten.
+ *
+ * @return array Liste aus [ 'name' => …, 'url' => … ].
+ */
+function meit_breadcrumb_items() {
+	$items = array(
+		array(
+			'name' => __( 'Startseite', 'meit' ),
+			'url'  => home_url( '/' ),
+		),
+	);
+	if ( is_front_page() ) {
+		return array();
+	}
+	if ( is_page() ) {
+		$post   = get_queried_object();
+		$parent = meit_breadcrumb_parent( $post );
+		if ( $parent && (int) $parent->ID !== (int) get_option( 'page_on_front' ) ) {
+			$items[] = array(
+				'name' => get_the_title( $parent ),
+				'url'  => get_permalink( $parent ),
+			);
+		}
+		$items[] = array(
+			'name' => get_the_title( $post ),
+			'url'  => get_permalink( $post ),
+		);
+	} elseif ( is_singular( 'post' ) ) {
+		$blog = (int) get_option( 'page_for_posts' );
+		if ( $blog ) {
+			$items[] = array(
+				'name' => get_the_title( $blog ),
+				'url'  => get_permalink( $blog ),
+			);
+		}
+		$items[] = array(
+			'name' => get_the_title(),
+			'url'  => get_permalink(),
+		);
+	} elseif ( is_home() ) {
+		$items[] = array(
+			'name' => single_post_title( '', false ),
+			'url'  => get_permalink( (int) get_option( 'page_for_posts' ) ),
+		);
+	} elseif ( is_archive() ) {
+		$items[] = array(
+			'name' => wp_strip_all_tags( get_the_archive_title() ),
+			'url'  => '',
+		);
+	} elseif ( is_search() ) {
+		$items[] = array(
+			'name' => __( 'Suche', 'meit' ),
+			'url'  => '',
+		);
+	} elseif ( is_404() ) {
+		$items[] = array(
+			'name' => __( 'Seite nicht gefunden', 'meit' ),
+			'url'  => '',
+		);
+	}
+	return $items;
+}
+
+/**
+ * Brotkrumen ausgeben.
+ */
+function meit_breadcrumbs() {
+	$items = meit_breadcrumb_items();
+	if ( count( $items ) < 2 ) {
+		return;
+	}
+	echo '<nav class="breadcrumbs" aria-label="' . esc_attr__( 'Brotkrumen-Navigation', 'meit' ) . '"><ol>';
+	$last = count( $items ) - 1;
+	foreach ( $items as $i => $item ) {
+		if ( $i === $last || '' === $item['url'] ) {
+			echo '<li><span aria-current="page">' . esc_html( $item['name'] ) . '</span></li>';
+		} else {
+			echo '<li><a href="' . esc_url( $item['url'] ) . '">' . esc_html( $item['name'] ) . '</a></li>';
+		}
+	}
+	echo '</ol></nav>';
+}
+
+/**
+ * Buttons des Seitenkopfs.
+ *
+ * @param int $post_id Seite.
+ * @return array
+ */
+function meit_hero_buttons( $post_id ) {
+	$contact = meit_page_by_slug( 'contact' );
+	$buttons = array();
+	$t1      = $post_id ? get_post_meta( $post_id, '_meit_cta1_text', true ) : '';
+	$u1      = $post_id ? get_post_meta( $post_id, '_meit_cta1_url', true ) : '';
+	$t2      = $post_id ? get_post_meta( $post_id, '_meit_cta2_text', true ) : '';
+	$u2      = $post_id ? get_post_meta( $post_id, '_meit_cta2_url', true ) : '';
+	if ( $t1 ) {
+		$buttons[] = array( $t1, $u1 ? $u1 : ( $contact ? get_permalink( $contact ) : '#kontakt' ), 'primary' );
+	} else {
+		$buttons[] = array( __( 'Beratung vereinbaren', 'meit' ), $contact ? get_permalink( $contact ) : '#kontakt', 'primary' );
+	}
+	if ( $t2 ) {
+		$buttons[] = array( $t2, $u2 ? $u2 : meit_phone_href(), 'ghost' );
+	} else {
+		$buttons[] = array( meit_opt( 'phone' ), meit_phone_href(), 'ghost phone' );
+	}
+	return $buttons;
+}
+
+/**
+ * Seitenkopf (Hero) ausgeben.
+ *
+ * @param array $args Überschreibungen: title, lead, kicker, style.
+ */
+function meit_hero( $args = array() ) {
+	$post_id = is_singular() ? get_queried_object_id() : 0;
+	$post    = $post_id ? get_post( $post_id ) : null;
+	$style   = isset( $args['style'] ) ? $args['style'] : meit_hero_style( $post_id );
+	if ( 'none' === $style ) {
+		return;
+	}
+
+	$title  = isset( $args['title'] ) ? $args['title'] : '';
+	$lead   = isset( $args['lead'] ) ? $args['lead'] : '';
+	$kicker = isset( $args['kicker'] ) ? $args['kicker'] : '';
+	if ( $post ) {
+		$title  = $title ? $title : (string) get_post_meta( $post_id, '_meit_hero_title', true );
+		$title  = $title ? $title : get_the_title( $post );
+		$lead   = $lead ? $lead : (string) get_post_meta( $post_id, '_meit_hero_lead', true );
+		$lead   = $lead ? $lead : ( has_excerpt( $post ) ? get_the_excerpt( $post ) : '' );
+		$kicker = $kicker ? $kicker : (string) get_post_meta( $post_id, '_meit_kicker', true );
+	}
+
+	$template = MEIT_DIR . '/template-parts/hero-' . $style . '.php';
+	if ( ! file_exists( $template ) ) {
+		$template = MEIT_DIR . '/template-parts/hero-default.php';
+	}
+	$hero = array(
+		'post'    => $post,
+		'style'   => $style,
+		'title'   => $title,
+		'lead'    => $lead,
+		'kicker'  => $kicker,
+		'buttons' => isset( $args['buttons'] ) ? $args['buttons'] : meit_hero_buttons( $post_id ),
+		'icon'    => $post ? meit_page_icon( $post ) : '',
+	);
+	include $template;
+}
+
+/**
+ * Buttons ausgeben.
+ *
+ * @param array $buttons Liste aus [ Text, URL, Variante ].
+ */
+function meit_buttons( $buttons ) {
+	if ( ! $buttons ) {
+		return;
+	}
+	echo '<div class="hero-actions">';
+	foreach ( $buttons as $b ) {
+		$is_phone = false !== strpos( $b[2], 'phone' );
+		printf(
+			'<a class="btn btn--%1$s" href="%2$s">%3$s<span>%4$s</span>%5$s</a>',
+			esc_attr( strtok( $b[2], ' ' ) ),
+			esc_url( $b[1], array( 'http', 'https', 'tel', 'mailto' ) ),
+			$is_phone ? meit_icon( 'phone', 'btn-icon' ) : '', // phpcs:ignore WordPress.Security.EscapeOutput
+			esc_html( $b[0] ),
+			$is_phone ? '' : meit_icon( 'arrow-right', 'btn-arrow' ) // phpcs:ignore WordPress.Security.EscapeOutput
+		);
+	}
+	echo '</div>';
+}
+
+/**
+ * Soll das Kontaktband erscheinen?
+ *
+ * @return bool
+ */
+function meit_show_cta_band() {
+	if ( ! meit_opt( 'cta_band' ) ) {
+		return false;
+	}
+	if ( is_singular() && get_post_meta( get_queried_object_id(), '_meit_hide_cta', true ) ) {
+		return false;
+	}
+	if ( is_page() ) {
+		$tpl = get_page_template_slug( get_queried_object_id() );
+		if ( 'page-templates/template-legal.php' === $tpl ) {
+			return false;
+		}
+	}
+	return true;
+}
+
+/**
+ * Öffnungszeiten als HTML-Zeilen.
+ *
+ * @return string
+ */
+function meit_hours_html() {
+	$lines = array_filter( array_map( 'trim', explode( "\n", (string) meit_opt( 'hours_text' ) ) ) );
+	return implode( '<br>', array_map( 'esc_html', $lines ) );
+}
+
+/**
+ * Adresse einzeilig.
+ *
+ * @return string
+ */
+function meit_address_line() {
+	return trim( meit_opt( 'street' ) . ', ' . meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) );
+}

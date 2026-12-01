@@ -1,0 +1,179 @@
+<?php
+/**
+ * Felder je Seite: Seitenkopf (Hero), SEO und strukturierte Daten.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Felddefinitionen.
+ *
+ * @return array
+ */
+function meit_meta_fields() {
+	return array(
+		'_meit_hero_style'   => array(
+			'label'   => __( 'Seitenkopf', 'meit' ),
+			'type'    => 'select',
+			'options' => array(
+				''         => __( 'Automatisch (Startseite groß, sonst Standard)', 'meit' ),
+				'default'  => __( 'Standard (dunkel, mit Zoom-Hintergrund)', 'meit' ),
+				'home'     => __( 'Startseite (groß, Netzwerk-Animation)', 'meit' ),
+				'security' => __( 'Security (Radar-Animation)', 'meit' ),
+				'light'    => __( 'Hell (schlicht)', 'meit' ),
+				'none'     => __( 'Kein Seitenkopf', 'meit' ),
+			),
+		),
+		'_meit_kicker'       => array(
+			'label' => __( 'Dachzeile über der Überschrift', 'meit' ),
+			'type'  => 'text',
+		),
+		'_meit_hero_title'   => array(
+			'label' => __( 'Überschrift H1 (leer = Seitentitel)', 'meit' ),
+			'type'  => 'text',
+		),
+		'_meit_hero_lead'    => array(
+			'label' => __( 'Einleitung im Seitenkopf (leer = Textauszug)', 'meit' ),
+			'type'  => 'textarea',
+		),
+		'_meit_cta1_text'    => array(
+			'label' => __( 'Button 1: Text', 'meit' ),
+			'type'  => 'text',
+		),
+		'_meit_cta1_url'     => array(
+			'label' => __( 'Button 1: Link', 'meit' ),
+			'type'  => 'url',
+		),
+		'_meit_cta2_text'    => array(
+			'label' => __( 'Button 2: Text', 'meit' ),
+			'type'  => 'text',
+		),
+		'_meit_cta2_url'     => array(
+			'label' => __( 'Button 2: Link', 'meit' ),
+			'type'  => 'url',
+		),
+		'_meit_seo_title'    => array(
+			'label' => __( 'SEO-Titel (nur ohne SEO-Plugin; ca. 50–60 Zeichen)', 'meit' ),
+			'type'  => 'text',
+		),
+		'_meit_meta_desc'    => array(
+			'label' => __( 'Meta-Beschreibung (nur ohne SEO-Plugin; ca. 140–160 Zeichen)', 'meit' ),
+			'type'  => 'textarea',
+		),
+		'_meit_service_name' => array(
+			'label' => __( 'Leistung für strukturierte Daten (z. B. „Managed Detection and Response“; leer = keine)', 'meit' ),
+			'type'  => 'text',
+		),
+		'_meit_hide_cta'     => array(
+			'label' => __( 'Kontaktband über der Fußzeile auf dieser Seite ausblenden', 'meit' ),
+			'type'  => 'checkbox',
+		),
+	);
+}
+
+add_action(
+	'init',
+	function () {
+		foreach ( meit_meta_fields() as $key => $field ) {
+			register_post_meta(
+				'page',
+				$key,
+				array(
+					'type'              => 'checkbox' === $field['type'] ? 'boolean' : 'string',
+					'single'            => true,
+					'show_in_rest'      => true,
+					'sanitize_callback' => 'textarea' === $field['type'] ? 'sanitize_textarea_field' : ( 'url' === $field['type'] ? 'esc_url_raw' : null ),
+					'auth_callback'     => function () {
+						return current_user_can( 'edit_pages' );
+					},
+				)
+			);
+		}
+	}
+);
+
+add_action(
+	'add_meta_boxes',
+	function () {
+		add_meta_box( 'meit_page_settings', __( 'ME-IT: Seitenkopf & SEO', 'meit' ), 'meit_render_meta_box', 'page', 'normal', 'high' );
+	}
+);
+
+/**
+ * Meta-Box ausgeben.
+ *
+ * @param WP_Post $post Seite.
+ */
+function meit_render_meta_box( $post ) {
+	wp_nonce_field( 'meit_meta', 'meit_meta_nonce' );
+	echo '<div class="meit-meta-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 24px">';
+	foreach ( meit_meta_fields() as $key => $field ) {
+		$value = get_post_meta( $post->ID, $key, true );
+		$id    = esc_attr( ltrim( $key, '_' ) );
+		$wide  = in_array( $field['type'], array( 'textarea' ), true ) ? 'grid-column:1/-1;' : '';
+		echo '<p style="margin:0;' . esc_attr( $wide ) . '">';
+		if ( 'checkbox' === $field['type'] ) {
+			printf(
+				'<label><input type="checkbox" name="%1$s" id="%2$s" value="1" %3$s> %4$s</label>',
+				esc_attr( $key ),
+				$id, // phpcs:ignore WordPress.Security.EscapeOutput
+				checked( (bool) $value, true, false ),
+				esc_html( $field['label'] )
+			);
+		} else {
+			printf( '<label for="%1$s" style="display:block;font-weight:600;margin-bottom:4px">%2$s</label>', $id, esc_html( $field['label'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			if ( 'select' === $field['type'] ) {
+				printf( '<select name="%1$s" id="%2$s" style="width:100%%">', esc_attr( $key ), $id ); // phpcs:ignore WordPress.Security.EscapeOutput
+				foreach ( $field['options'] as $opt => $label ) {
+					printf( '<option value="%1$s" %2$s>%3$s</option>', esc_attr( $opt ), selected( $value, $opt, false ), esc_html( $label ) );
+				}
+				echo '</select>';
+			} elseif ( 'textarea' === $field['type'] ) {
+				printf( '<textarea name="%1$s" id="%2$s" rows="3" style="width:100%%">%3$s</textarea>', esc_attr( $key ), $id, esc_textarea( $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			} else {
+				printf( '<input type="%4$s" name="%1$s" id="%2$s" value="%3$s" style="width:100%%">', esc_attr( $key ), $id, esc_attr( $value ), 'url' === $field['type'] ? 'url' : 'text' ); // phpcs:ignore WordPress.Security.EscapeOutput
+			}
+		}
+		echo '</p>';
+	}
+	echo '</div>';
+	echo '<p class="description">' . esc_html__( 'Tipp: Ist ein SEO-Plugin aktiv (z. B. All in One SEO), pflegen Sie Titel und Beschreibung dort – das Theme gibt dann keine eigenen Meta-Tags aus.', 'meit' ) . '</p>';
+}
+
+add_action(
+	'save_post_page',
+	function ( $post_id ) {
+		if ( ! isset( $_POST['meit_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['meit_meta_nonce'] ), 'meit_meta' ) ) {
+			return;
+		}
+		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_page', $post_id ) ) {
+			return;
+		}
+		foreach ( meit_meta_fields() as $key => $field ) {
+			$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			switch ( $field['type'] ) {
+				case 'checkbox':
+					$val = $raw ? '1' : '';
+					break;
+				case 'textarea':
+					$val = sanitize_textarea_field( $raw );
+					break;
+				case 'url':
+					$val = esc_url_raw( $raw );
+					break;
+				case 'select':
+					$val = array_key_exists( $raw, $field['options'] ) ? $raw : '';
+					break;
+				default:
+					$val = sanitize_text_field( $raw );
+			}
+			if ( '' === $val ) {
+				delete_post_meta( $post_id, $key );
+			} else {
+				update_post_meta( $post_id, $key, $val );
+			}
+		}
+	}
+);

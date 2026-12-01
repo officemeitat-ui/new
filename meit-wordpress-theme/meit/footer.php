@@ -1,0 +1,72 @@
+<?php
+/**
+ * Fußbereich: Kontaktband, Fußzeile mit NAP, Leistungen und Rechtlichem.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+if ( meit_show_cta_band() ) {
+	get_template_part( 'template-parts/cta-band' );
+}
+?>
+<footer class="site-footer">
+	<div class="site-footer__inner">
+		<div class="site-footer__brand">
+			<?php meit_logo(); ?>
+			<p class="site-footer__claim"><?php echo esc_html( meit_opt( 'claim' ) ); ?></p>
+			<p><?php esc_html_e( 'IT-Betreuung, IT-Sicherheit und Managed Security für Unternehmen und Privatkunden in Hallein, Salzburg und im Tennengau.', 'meit' ); ?></p>
+			<?php
+			$socials = array_filter(
+				array(
+					'linkedin'  => meit_opt( 'linkedin' ),
+					'facebook'  => meit_opt( 'facebook' ),
+					'instagram' => meit_opt( 'instagram' ),
+				)
+			);
+			if ( $socials ) :
+				?>
+				<ul class="site-footer__social">
+					<?php foreach ( $socials as $net => $url ) : ?>
+						<li><a href="<?php echo esc_url( $url ); ?>" rel="noopener" target="_blank" aria-label="<?php echo esc_attr( ucfirst( $net ) ); ?>"><?php echo meit_icon( $net ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
+		</div>
+
+		<div class="site-footer__col">
+			<h2 class="site-footer__title"><?php esc_html_e( 'Leistungen', 'meit' ); ?></h2>
+			<?php meit_footer_menu( 'footer' ); ?>
+		</div>
+
+		<div class="site-footer__col">
+			<h2 class="site-footer__title"><?php esc_html_e( 'Kontakt', 'meit' ); ?></h2>
+			<address class="site-footer__address">
+				<strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br>
+				<?php echo esc_html( meit_opt( 'street' ) ); ?><br>
+				<?php echo esc_html( meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) ); ?>, <?php esc_html_e( 'Österreich', 'meit' ); ?><br>
+				<a href="<?php echo esc_url( meit_phone_href() ); ?>"><?php echo esc_html( meit_opt( 'phone' ) ); ?></a><br>
+				<a href="mailto:<?php echo esc_attr( antispambot( meit_opt( 'email' ) ) ); ?>"><?php echo esc_html( antispambot( meit_opt( 'email' ) ) ); ?></a>
+			</address>
+			<?php if ( meit_opt( 'maps_url' ) ) : ?>
+				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Route planen', 'meit' ); ?></a>
+			<?php endif; ?>
+		</div>
+
+		<div class="site-footer__col">
+			<h2 class="site-footer__title"><?php esc_html_e( 'Erreichbarkeit', 'meit' ); ?></h2>
+			<p class="site-footer__hours"><?php echo meit_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+			<p class="site-footer__area"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Hallein · Salzburg · Tennengau', 'meit' ); ?></p>
+		</div>
+	</div>
+
+	<div class="site-footer__bottom">
+		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . meit_opt( 'company' ) . ' · ' . meit_opt( 'city' ) . ' | ' . meit_opt( 'region' ) ); ?></p>
+		<?php meit_footer_menu( 'legal' ); ?>
+	</div>
+</footer>
+
+<?php wp_footer(); ?>
+</body>
+</html>

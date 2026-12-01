@@ -1,0 +1,905 @@
+/*
+ * ME-IT – Inhalts-Komponenten.
+ * Wird auf der Website UND im Block-Editor geladen, damit Seiten im Editor so aussehen wie live.
+ *
+ * Bausteine (CSS-Klassen im Editor unter „Erweitert → Zusätzliche CSS-Klasse(n)“ oder als Block-Stil):
+ *   Gruppe:   is-style-section | is-style-section-mist | is-style-section-dark   (Vollbreite-Sektionen)
+ *             is-style-card (+ meit-icon-<name>)  is-style-card-glass
+ *             meit-zoom-statement   meit-stats   meit-steps   meit-pricing   meit-faq   meit-split
+ *   Absatz:   eyebrow   lead   count-up (in .meit-stat)
+ *   Liste:    meit-checklist   meit-marquee   meit-timeline
+ *   Tabelle:  meit-compare
+ *   Bild:     meit-zoom-image
+ */
+
+:root {
+	--ink: #0a1220;
+	--navy: #10203a;
+	--cyan: #00bcd4;
+	--cyan-2: #03cdd4;
+	--cyan-dark: #007a87;
+	--slate: #46536a;
+	--mist: #f3f7fa;
+	--amber: #f59e0b;
+	--green: #10b981;
+	--line: rgba(10, 18, 32, 0.09);
+	--line-dark: rgba(255, 255, 255, 0.09);
+	--radius: 20px;
+	--radius-sm: 12px;
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--shadow-soft: 0 10px 40px -12px rgba(10, 18, 32, 0.18);
+	--shadow-lift: 0 24px 60px -24px rgba(10, 18, 32, 0.35);
+	--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Typografie ---------- */
+
+.eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	margin-bottom: 0.25rem !important;
+	font-family: var(--font-display);
+	font-size: 0.8rem !important;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--cyan-dark);
+}
+.eyebrow::before {
+	content: "";
+	width: 1.6em;
+	height: 2px;
+	border-radius: 2px;
+	background: linear-gradient(90deg, var(--cyan), var(--cyan-2));
+}
+.has-text-align-center.eyebrow,
+.has-text-align-center .eyebrow {
+	justify-content: center;
+}
+
+.lead {
+	font-size: clamp(1.1rem, 1.6vw, 1.3rem) !important;
+	line-height: 1.6;
+	color: var(--slate);
+}
+
+/* Sektionskopf: bündig mit breiten Rastern, danach etwas mehr Luft */
+.meit-head > * {
+	margin-top: 0;
+}
+.meit-head > .wp-block-heading {
+	margin-top: 0.35rem !important;
+	text-wrap: balance;
+}
+.meit-head > .lead {
+	margin-top: 1rem !important;
+}
+.meit-head + * {
+	margin-top: clamp(2rem, 4vw, 3.25rem) !important;
+}
+.entry-content .alignwide.wp-block-buttons {
+	margin-top: clamp(1.75rem, 3vw, 2.5rem) !important;
+}
+
+.hl,
+.entry-content h1 em,
+.entry-content h2 em {
+	font-style: normal;
+	background: linear-gradient(100deg, var(--cyan-dark), var(--cyan) 60%, var(--cyan-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.entry-content > * + h2,
+.entry-content .is-style-section > * + h2 {
+	margin-top: 2.5rem;
+}
+
+.entry-content a:not(.wp-block-button__link):not(.wp-element-button) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+/* ---------- Sektionen ---------- */
+
+.is-style-section,
+.is-style-section-mist,
+.is-style-section-dark {
+	position: relative;
+	padding-top: clamp(4rem, 9vw, 7.5rem) !important;
+	padding-bottom: clamp(4rem, 9vw, 7.5rem) !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+.entry-content > .is-style-section + .is-style-section {
+	padding-top: 0 !important;
+}
+.is-style-section-mist {
+	background: var(--mist);
+}
+.is-style-section-dark {
+	--line: var(--line-dark);
+	background:
+		radial-gradient(60% 80% at 85% 0%, rgba(0, 188, 212, 0.16), transparent 60%),
+		radial-gradient(50% 60% at 0% 100%, rgba(3, 205, 212, 0.08), transparent 60%),
+		var(--ink);
+	color: #c3cddb;
+	overflow: hidden;
+	isolation: isolate;
+}
+.is-style-section-dark::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+	background-size: 56px 56px;
+	mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+	-webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+	pointer-events: none;
+}
+.is-style-section-dark :where(h1, h2, h3, h4, h5, h6, strong, b) {
+	color: #fff;
+}
+.is-style-section-dark .lead {
+	color: #c3cddb;
+}
+.is-style-section-dark .eyebrow {
+	color: var(--cyan-2);
+}
+.is-style-section-dark a:not(.wp-block-button__link) {
+	color: var(--cyan-2);
+}
+
+/* ---------- Raster (Gruppe mit Layout „Raster“) ---------- */
+
+.entry-content .is-layout-grid {
+	gap: clamp(1rem, 2vw, 1.5rem);
+}
+.entry-content .is-layout-grid > * {
+	min-width: 0;
+}
+/* Lange deutsche Wörter (z. B. „Wiederherstellungstests“) sauber trennen */
+.entry-content :where(h2, h3, h4, p, li, td, summary) {
+	overflow-wrap: break-word;
+}
+.entry-content :where(.is-style-card, .is-style-card-glass, .meit-compare) :where(h3, h4, p, li, td) {
+	hyphens: auto;
+	-webkit-hyphens: auto;
+}
+
+/* ---------- Karten ---------- */
+
+.is-style-card,
+.is-style-card-glass {
+	--mx: 50%;
+	--my: 0%;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding: clamp(1.4rem, 2.4vw, 2rem) !important;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.04);
+	transition:
+		transform 0.5s var(--ease-expo),
+		box-shadow 0.5s var(--ease-expo),
+		border-color 0.3s;
+	isolation: isolate;
+}
+.is-style-card > *,
+.is-style-card-glass > * {
+	margin: 0 !important;
+}
+.is-style-card :where(h3, h4) {
+	font-size: 1.15rem;
+	letter-spacing: -0.01em;
+}
+.is-style-card p {
+	font-size: 0.98rem;
+	line-height: 1.65;
+}
+.is-style-card:hover {
+	transform: translateY(-6px);
+	border-color: rgba(0, 188, 212, 0.45);
+	box-shadow: var(--shadow-lift);
+}
+/* Lichtkegel, der dem Mauszeiger folgt */
+.is-style-card::after,
+.is-style-card-glass::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: radial-gradient(400px circle at var(--mx) var(--my), rgba(0, 188, 212, 0.12), transparent 45%);
+	opacity: 0;
+	transition: opacity 0.4s;
+	pointer-events: none;
+}
+.is-style-card:hover::after,
+.is-style-card-glass:hover::after {
+	opacity: 1;
+}
+
+.is-style-section-dark .is-style-card,
+.is-style-card-glass {
+	background: rgba(255, 255, 255, 0.035);
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow: none;
+	color: #b9c4d3;
+	backdrop-filter: blur(6px);
+}
+.is-style-section-dark .is-style-card:hover,
+.is-style-card-glass:hover {
+	border-color: rgba(3, 205, 212, 0.5);
+	box-shadow: 0 0 0 1px rgba(3, 205, 212, 0.2), 0 30px 60px -30px rgba(0, 188, 212, 0.5);
+}
+
+/* Karten-Link: ganze Karte klickbar, wenn der letzte Absatz ein Link ist */
+.is-style-card .card-link {
+	margin-top: auto !important;
+	padding-top: 0.4rem;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+.is-style-card .card-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	text-decoration: none !important;
+	color: var(--cyan-dark);
+}
+.is-style-card .card-link a::after {
+	content: "→";
+	transition: transform 0.3s var(--ease-expo);
+}
+.is-style-card:hover .card-link a::after {
+	transform: translateX(4px);
+}
+.is-style-card .card-link a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+.is-style-section-dark .is-style-card .card-link a {
+	color: var(--cyan-2);
+}
+
+/* Symbol-Kachel über CSS-Maske: Klasse meit-icon-<name> */
+[class*="meit-icon-"]::before {
+	content: "";
+	display: block;
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	margin-bottom: 0.4rem;
+	border-radius: 14px;
+	background:
+		var(--icon) center / 1.5rem 1.5rem no-repeat,
+		linear-gradient(135deg, rgba(0, 188, 212, 0.14), rgba(3, 205, 212, 0.05));
+	box-shadow: inset 0 0 0 1px rgba(0, 188, 212, 0.25);
+	transition: transform 0.6s var(--ease-expo);
+}
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+	[class*="meit-icon-"]::before {
+		background: none;
+		box-shadow: none;
+		/* Kachel = Verlauf, Symbol = ausgestanzt über zweiten Layer */
+		background-image: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+		-webkit-mask: var(--icon) center / 1.55rem 1.55rem no-repeat, linear-gradient(#000 0 0);
+		-webkit-mask-composite: xor;
+		mask: var(--icon) center / 1.55rem 1.55rem no-repeat exclude, linear-gradient(#000 0 0);
+	}
+}
+.is-style-card:hover[class*="meit-icon-"]::before {
+	transform: scale(1.12) rotate(-4deg);
+}
+
+/* ---------- Zahlen ---------- */
+
+.meit-stats {
+	text-align: left;
+}
+.meit-stat {
+	padding: 1.4rem 0 0 !important;
+	border-top: 1px solid var(--line);
+}
+.meit-stat > * {
+	margin: 0 !important;
+}
+.meit-stat__num,
+.meit-stat .count-up {
+	font-family: var(--font-display);
+	font-size: clamp(2.4rem, 5vw, 3.6rem) !important;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var(--ink);
+}
+.is-style-section-dark .meit-stat__num,
+.is-style-section-dark .meit-stat .count-up {
+	color: #fff;
+	text-shadow: 0 0 40px rgba(0, 188, 212, 0.35);
+}
+.meit-stat p:last-child {
+	margin-top: 0.6rem !important;
+	font-size: 0.95rem;
+}
+
+/* ---------- Ablauf / Schritte ---------- */
+
+.meit-steps {
+	counter-reset: step;
+}
+.meit-steps > .is-style-card {
+	counter-increment: step;
+	padding-top: 3.6rem !important;
+}
+.meit-steps > .is-style-card::before {
+	content: counter(step, decimal-leading-zero);
+	position: absolute;
+	top: 1.2rem;
+	left: clamp(1.4rem, 2.4vw, 2rem);
+	font-family: var(--font-display);
+	font-size: 1.7rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	background: linear-gradient(135deg, var(--cyan-dark), var(--cyan-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.is-style-section-dark .meit-steps > .is-style-card::before {
+	background: linear-gradient(135deg, var(--cyan), #9ff3f7);
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+
+/* ---------- Checkliste ---------- */
+
+ul.meit-checklist,
+ul.is-style-checklist {
+	list-style: none;
+	padding-left: 0 !important;
+	display: grid;
+	gap: 0.7rem;
+}
+ul.meit-checklist li,
+ul.is-style-checklist li {
+	position: relative;
+	padding-left: 2.1rem;
+}
+ul.meit-checklist li::before,
+ul.is-style-checklist li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.2em;
+	width: 1.35rem;
+	height: 1.35rem;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	-webkit-mask: url("../icons/check-circle.svg") center / contain no-repeat;
+	mask: url("../icons/check-circle.svg") center / contain no-repeat;
+}
+.meit-checklist.is-columns {
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	column-gap: 2rem;
+}
+
+/* ---------- Laufband (Technologien) ---------- */
+
+ul.meit-marquee {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	list-style: none;
+	padding: 0 !important;
+}
+ul.meit-marquee li {
+	flex: none;
+	padding: 0.65rem 1.2rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: #fff;
+	font-family: var(--font-display);
+	font-weight: 600;
+	color: var(--ink);
+	white-space: nowrap;
+}
+.is-style-section-dark ul.meit-marquee li {
+	background: rgba(255, 255, 255, 0.04);
+	color: #fff;
+}
+
+/* ---------- Zeitleiste ---------- */
+
+ol.meit-timeline,
+ul.meit-timeline {
+	list-style: none;
+	padding: 0 !important;
+	position: relative;
+	display: grid;
+	gap: 1.6rem;
+	counter-reset: tl;
+}
+ol.meit-timeline::before,
+ul.meit-timeline::before {
+	content: "";
+	position: absolute;
+	left: 1.05rem;
+	top: 0.5rem;
+	bottom: 0.5rem;
+	width: 2px;
+	background: linear-gradient(var(--amber), var(--cyan) 35%, var(--green));
+	transform-origin: top;
+	transform: scaleY(var(--tl-progress, 1));
+}
+.meit-timeline li {
+	position: relative;
+	padding-left: 3.4rem;
+	counter-increment: tl;
+}
+.meit-timeline li::before {
+	content: counter(tl);
+	position: absolute;
+	left: 0;
+	top: -0.1rem;
+	display: grid;
+	place-items: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	border-radius: 50%;
+	background: var(--ink);
+	border: 2px solid var(--cyan);
+	color: #fff;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 0.95rem;
+	box-shadow: 0 0 0 6px rgba(0, 188, 212, 0.12);
+}
+.meit-timeline li strong {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 1.1rem;
+	color: var(--ink);
+}
+.is-style-section-dark .meit-timeline li strong {
+	color: #fff;
+}
+
+/* ---------- Vergleichstabelle ---------- */
+
+.meit-compare {
+	overflow-x: auto;
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+	background: #fff;
+}
+.meit-compare table {
+	width: 100%;
+	min-width: 640px;
+	border-collapse: collapse;
+	font-size: 0.97rem;
+}
+.meit-compare th,
+.meit-compare td {
+	padding: 1rem 1.1rem;
+	border: 0 !important;
+	border-bottom: 1px solid var(--line) !important;
+	text-align: left;
+	vertical-align: top;
+}
+.meit-compare thead {
+	border-bottom: 0 !important;
+}
+.meit-compare thead th {
+	font-family: var(--font-display);
+	font-size: 1rem;
+	color: var(--ink);
+	background: var(--mist);
+}
+.meit-compare tbody tr:last-child td {
+	border-bottom: 0 !important;
+}
+.meit-compare td:first-child {
+	font-weight: 600;
+	color: var(--ink);
+}
+.meit-compare th:last-child,
+.meit-compare td:last-child {
+	background: rgba(0, 188, 212, 0.07);
+}
+.meit-compare thead th:last-child {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-compare figcaption {
+	padding: 0.8rem 1.1rem;
+	font-size: 0.85rem;
+	color: var(--slate);
+}
+
+/* ---------- Pakete ---------- */
+
+.meit-pricing > .is-style-card {
+	padding-top: 2.2rem !important;
+}
+.meit-pricing > .is-style-card .price-note {
+	font-family: var(--font-display);
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--ink);
+}
+.meit-pricing > .is-style-card ul {
+	margin-top: 0.4rem !important;
+}
+.meit-pricing > .is-style-card .wp-block-buttons {
+	margin-top: auto !important;
+	padding-top: 0.8rem;
+}
+.meit-pricing > .is-featured {
+	background: var(--ink);
+	border-color: rgba(0, 188, 212, 0.6);
+	color: #c3cddb;
+	box-shadow: 0 0 0 1px rgba(0, 188, 212, 0.35), 0 30px 80px -30px rgba(0, 188, 212, 0.6);
+}
+.meit-pricing > .is-featured :where(h3, h4, strong) {
+	color: #fff;
+}
+.meit-pricing > .is-featured .price-note {
+	color: var(--cyan-2);
+}
+.meit-pricing > .is-style-card h3 {
+	font-size: 1.5rem;
+}
+.meit-pricing > .is-featured .badge {
+	position: absolute;
+	top: -0.85rem;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 0.3rem 0.9rem;
+	border-radius: 999px;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	color: var(--ink);
+	font-size: 0.75rem !important;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.meit-pricing > .is-featured .meit-checklist li::before {
+	background: var(--cyan-2);
+}
+
+/* ---------- FAQ (Details-Blöcke) ---------- */
+
+.meit-faq {
+	display: grid;
+	gap: 0.75rem;
+}
+.meit-faq .wp-block-details {
+	margin: 0 !important;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
+	background: #fff;
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+.meit-faq .wp-block-details[open] {
+	border-color: rgba(0, 188, 212, 0.5);
+	box-shadow: var(--shadow-soft);
+}
+.meit-faq summary {
+	position: relative;
+	padding: 1.15rem 3.4rem 1.15rem 1.3rem;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.05rem;
+	color: var(--ink);
+	cursor: pointer;
+	list-style: none;
+}
+.meit-faq summary::-webkit-details-marker {
+	display: none;
+}
+.meit-faq summary::after {
+	content: "";
+	position: absolute;
+	right: 1.2rem;
+	top: 50%;
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-top: -0.7rem;
+	background: var(--cyan-dark);
+	-webkit-mask: url("../icons/plus.svg") center / contain no-repeat;
+	mask: url("../icons/plus.svg") center / contain no-repeat;
+	transition: transform 0.4s var(--ease-expo);
+}
+.meit-faq details[open] summary::after {
+	transform: rotate(135deg);
+}
+.meit-faq .wp-block-details > :not(summary) {
+	margin: 0 1.3rem 1.2rem !important;
+}
+.is-style-section-dark .meit-faq .wp-block-details {
+	background: rgba(255, 255, 255, 0.03);
+}
+.is-style-section-dark .meit-faq summary {
+	color: #fff;
+}
+
+/* ---------- Medien ---------- */
+
+.meit-zoom-image,
+.meit-zoom-image img,
+.is-style-zoom,
+.is-style-zoom img {
+	border-radius: var(--radius);
+}
+.meit-zoom-image,
+.is-style-zoom {
+	overflow: hidden;
+}
+.meit-zoom-image img {
+	width: 100%;
+	transform: scale(var(--zoom, 1));
+	transition: transform 0.1s linear;
+}
+
+.meit-split {
+	align-items: center !important;
+	gap: clamp(2rem, 5vw, 5rem) !important;
+}
+
+/* Hinweisbox */
+.meit-note {
+	padding: 1.2rem 1.4rem !important;
+	border-left: 3px solid var(--cyan);
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	background: rgba(0, 188, 212, 0.07);
+	font-size: 0.97rem;
+}
+.is-style-section-dark .meit-note {
+	background: rgba(3, 205, 212, 0.08);
+}
+
+/* ---------- Zoom-Statement (großer Satz, der beim Scrollen heranzoomt) ---------- */
+
+.meit-zoom-statement {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-height: 70vh;
+	padding: 6rem 1.5rem !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	background: var(--ink);
+	color: #fff;
+	text-align: center;
+	overflow: clip;
+}
+.meit-zoom-statement :where(h2, h3, p) {
+	color: #fff;
+}
+.meit-zoom-statement h2 {
+	max-width: 16ch;
+	margin-inline: auto;
+	font-size: clamp(2.4rem, 7vw, 6rem) !important;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+.meit-zoom-statement h2 em {
+	background: linear-gradient(100deg, #5eeaf0 0%, #b8fbfd 55%, #ffffff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.meit-zoom-statement p {
+	max-width: 40rem;
+	margin-inline: auto;
+	color: #c3cddb;
+	font-size: 1.15rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	transition:
+		transform 0.35s var(--ease-expo),
+		background-color 0.25s,
+		color 0.25s,
+		box-shadow 0.35s;
+}
+.wp-block-button__link:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px -12px rgba(0, 188, 212, 0.7);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border: 1.5px solid currentColor;
+	background: transparent;
+	color: var(--ink);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--ink);
+	color: #fff;
+}
+.is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: #fff;
+}
+.is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: #fff;
+	color: var(--ink);
+}
+
+/* ---------- Formulare (Contact Form 7 & Co.) ---------- */
+
+.wpcf7 form,
+.meit-form {
+	display: grid;
+	gap: 1rem;
+}
+.wpcf7 label,
+.meit-form label {
+	display: grid;
+	gap: 0.4rem;
+	font-weight: 600;
+	color: var(--ink);
+	font-size: 0.95rem;
+}
+.entry-content input[type="text"],
+.entry-content input[type="email"],
+.entry-content input[type="tel"],
+.entry-content input[type="url"],
+.entry-content input[type="search"],
+.entry-content select,
+.entry-content textarea {
+	width: 100%;
+	padding: 0.85rem 1rem;
+	border: 1px solid rgba(10, 18, 32, 0.18);
+	border-radius: var(--radius-sm);
+	background: #fff;
+	font: inherit;
+	color: var(--ink);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.entry-content input:focus,
+.entry-content select:focus,
+.entry-content textarea:focus {
+	outline: none;
+	border-color: var(--cyan);
+	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.18);
+}
+.entry-content input[type="submit"],
+.wpcf7-submit {
+	justify-self: start;
+	padding: 0.95rem 1.8rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--cyan);
+	color: var(--ink);
+	font: 650 1rem/1 var(--font-display);
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ease-expo);
+}
+.entry-content input[type="submit"]:hover,
+.wpcf7-submit:hover {
+	background: var(--ink);
+	color: #fff;
+	transform: translateY(-2px);
+}
+.wpcf7-not-valid-tip {
+	font-size: 0.85rem;
+	color: #b42318;
+}
+.wpcf7 form .wpcf7-response-output {
+	margin: 0;
+	border-radius: var(--radius-sm);
+}
+
+/* Kontaktkarte (Shortcode [meit_kontakt]) */
+.meit-contact-card {
+	display: grid;
+	gap: 1rem;
+	padding: clamp(1.4rem, 3vw, 2rem);
+	border-radius: var(--radius);
+	background: var(--ink);
+	color: #c3cddb;
+}
+.meit-contact-card h3 {
+	color: #fff;
+	margin: 0;
+}
+.meit-contact-card ul {
+	display: grid;
+	gap: 0.9rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-contact-card li {
+	display: flex;
+	gap: 0.8rem;
+	align-items: flex-start;
+}
+.meit-contact-card .meit-svg {
+	flex: none;
+	width: 1.3rem;
+	height: 1.3rem;
+	margin-top: 0.15rem;
+	color: var(--cyan-2);
+}
+.meit-contact-card a {
+	color: #fff !important;
+	text-decoration: none;
+}
+.meit-contact-card a:hover {
+	color: var(--cyan-2) !important;
+}
+
+/* Hinweis, wenn kein Formular-Plugin aktiv ist */
+.meit-form-fallback {
+	padding: 1.4rem;
+	border: 1px dashed rgba(0, 188, 212, 0.5);
+	border-radius: var(--radius);
+	background: rgba(0, 188, 212, 0.05);
+}
+
+/* ---------- Symbol-Klassen (CSS-Maske) ---------- */
+
+.meit-icon-alert { --icon: url("../icons/alert.svg"); }
+.meit-icon-backup { --icon: url("../icons/backup.svg"); }
+.meit-icon-bug { --icon: url("../icons/bug.svg"); }
+.meit-icon-building { --icon: url("../icons/building.svg"); }
+.meit-icon-camera { --icon: url("../icons/camera.svg"); }
+.meit-icon-chart { --icon: url("../icons/chart.svg"); }
+.meit-icon-check-circle { --icon: url("../icons/check-circle.svg"); }
+.meit-icon-clock { --icon: url("../icons/clock.svg"); }
+.meit-icon-cloud { --icon: url("../icons/cloud.svg"); }
+.meit-icon-cpu { --icon: url("../icons/cpu.svg"); }
+.meit-icon-eye { --icon: url("../icons/eye.svg"); }
+.meit-icon-file-check { --icon: url("../icons/file-check.svg"); }
+.meit-icon-globe { --icon: url("../icons/globe.svg"); }
+.meit-icon-graduation { --icon: url("../icons/graduation.svg"); }
+.meit-icon-headset { --icon: url("../icons/headset.svg"); }
+.meit-icon-home { --icon: url("../icons/home.svg"); }
+.meit-icon-isolate { --icon: url("../icons/isolate.svg"); }
+.meit-icon-key { --icon: url("../icons/key.svg"); }
+.meit-icon-laptop { --icon: url("../icons/laptop.svg"); }
+.meit-icon-layers { --icon: url("../icons/layers.svg"); }
+.meit-icon-lock { --icon: url("../icons/lock.svg"); }
+.meit-icon-mail { --icon: url("../icons/mail.svg"); }
+.meit-icon-map-pin { --icon: url("../icons/map-pin.svg"); }
+.meit-icon-network { --icon: url("../icons/network.svg"); }
+.meit-icon-phone { --icon: url("../icons/phone.svg"); }
+.meit-icon-power { --icon: url("../icons/power.svg"); }
+.meit-icon-printer { --icon: url("../icons/printer.svg"); }
+.meit-icon-pulse { --icon: url("../icons/pulse.svg"); }
+.meit-icon-radar { --icon: url("../icons/radar.svg"); }
+.meit-icon-refresh { --icon: url("../icons/refresh.svg"); }
+.meit-icon-rocket { --icon: url("../icons/rocket.svg"); }
+.meit-icon-search { --icon: url("../icons/search.svg"); }
+.meit-icon-server { --icon: url("../icons/server.svg"); }
+.meit-icon-shield { --icon: url("../icons/shield.svg"); }
+.meit-icon-shield-alert { --icon: url("../icons/shield-alert.svg"); }
+.meit-icon-sparkles { --icon: url("../icons/sparkles.svg"); }
+.meit-icon-stethoscope { --icon: url("../icons/stethoscope.svg"); }
+.meit-icon-target { --icon: url("../icons/target.svg"); }
+.meit-icon-tool { --icon: url("../icons/tool.svg"); }
+.meit-icon-user { --icon: url("../icons/user.svg"); }
+.meit-icon-users { --icon: url("../icons/users.svg"); }
+.meit-icon-wifi { --icon: url("../icons/wifi.svg"); }
+.meit-icon-zap { --icon: url("../icons/zap.svg"); }

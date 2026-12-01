@@ -1,0 +1,18 @@
+/* ME-IT – Ergänzungen nur für den Block-Editor. */
+
+body {
+	color: #46536a;
+}
+
+/* Vollbreite-Sektionen im Editor leicht abgesetzt, damit man sie erkennt */
+.is-style-section,
+.is-style-section-mist,
+.is-style-section-dark {
+	outline: 1px dashed rgba(0, 188, 212, 0.25);
+	outline-offset: -1px;
+}
+
+/* Zoom-Statement im Editor ohne Scroll-Effekt */
+.meit-zoom-statement {
+	min-height: 0;
+}

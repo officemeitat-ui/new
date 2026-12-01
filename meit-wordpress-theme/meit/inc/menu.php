@@ -1,0 +1,325 @@
+<?php
+/**
+ * Hauptmenü: Struktur, Mega-Menü und Ersatzmenü.
+ *
+ * Im Menü-Editor (Design → Menüs) steuern CSS-Klassen das Aussehen:
+ * - "mega"        oberster Punkt öffnet ein breites Mega-Menü mit Spalten
+ * - "icon-shield" Symbol vor dem Menüpunkt (alle Namen aus assets/icons)
+ * - "badge-neu"   kleines „Neu“-Etikett
+ * - "menu-cta"    Menüpunkt als Button (z. B. Kontakt)
+ * Ein benutzerdefinierter Link mit der URL "#" wird zur Spaltenüberschrift.
+ * Die Beschreibung eines Menüpunkts erscheint im Mega-Menü als Untertitel
+ * (Beschreibung unter „Ansicht anpassen“ im Menü-Editor einblenden).
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Menüstruktur – vom Importer und vom Ersatzmenü verwendet.
+ * Seiten werden über ihren Slug gefunden (gleiche Adressen wie auf der bisherigen Website).
+ *
+ * @return array
+ */
+function meit_menu_structure() {
+	return array(
+		array(
+			'title'    => 'Firmenkunden',
+			'url'      => '#',
+			'classes'  => 'mega',
+			'children' => array(
+				array(
+					'title'    => 'Für Ihr Unternehmen',
+					'url'      => '#',
+					'children' => array(
+						array( 'slug' => 'services', 'title' => 'Alle Dienstleistungen', 'classes' => 'icon-layers', 'desc' => 'Laufende IT-Betreuung aus einer Hand' ),
+						array( 'slug' => 'it-fuer-ordinationen', 'title' => 'Ordinationen & Praxen', 'classes' => 'icon-stethoscope', 'desc' => 'Praxis-IT ohne Stillstand' ),
+						array( 'slug' => 'neugruender', 'title' => 'Neugründer & Start-ups', 'classes' => 'icon-rocket', 'desc' => 'Vom ersten Tag an professionell' ),
+					),
+				),
+				array(
+					'title'    => 'IT-Infrastruktur',
+					'url'      => '#',
+					'children' => array(
+						array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365', 'classes' => 'icon-server', 'desc' => 'Einrichtung, Migration, Betreuung' ),
+						array( 'slug' => 'netzwerk-wlan-loesungen', 'title' => 'Netzwerk & WLAN', 'classes' => 'icon-network', 'desc' => 'Stabil auch unter Last' ),
+						array( 'slug' => 'virtualisierung', 'title' => 'Virtualisierung', 'classes' => 'icon-cpu', 'desc' => 'Hyper-V, weniger Hardware' ),
+						array( 'slug' => 'drucker-plotter-service-hallein-salzburg', 'title' => 'Drucker & Plotter', 'classes' => 'icon-printer', 'desc' => 'Verkauf, Wartung, HP-Plotter' ),
+					),
+				),
+				array(
+					'title'    => 'IT-Sicherheit',
+					'url'      => '#',
+					'children' => array(
+						array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC', 'classes' => 'icon-radar badge-neu', 'desc' => 'Angriffe erkennen und stoppen – rund um die Uhr' ),
+						array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security', 'classes' => 'icon-shield', 'desc' => 'Securepoint, Virenschutz, Awareness' ),
+						array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery', 'classes' => 'icon-backup', 'desc' => 'In Stunden wieder arbeitsfähig' ),
+					),
+				),
+				array(
+					'title'    => 'Kommunikation',
+					'url'      => '#',
+					'children' => array(
+						array( 'slug' => 'voip-video-kommunikation', 'title' => 'VoIP & Video', 'classes' => 'icon-phone', 'desc' => 'Telefonanlage aus der Cloud' ),
+					),
+				),
+			),
+		),
+		array(
+			'slug'    => 'edr-mdr-soc',
+			'title'   => 'Cyber Security',
+			'classes' => 'menu-highlight',
+		),
+		array(
+			'slug'     => 'privatkunden',
+			'title'    => 'Privatkunden',
+			'children' => array(
+				array( 'slug' => 'pc-laptop-service', 'title' => 'PC- & Laptop-Service', 'classes' => 'icon-laptop' ),
+				array( 'slug' => 'wlan-heimnetzwerke', 'title' => 'WLAN & Heimnetzwerk', 'classes' => 'icon-wifi' ),
+				array( 'slug' => 'backup-datensicherheit', 'title' => 'Backup & Datensicherheit', 'classes' => 'icon-backup' ),
+				array( 'slug' => 'videoueberwachung-zuhause', 'title' => 'Videoüberwachung zuhause', 'classes' => 'icon-camera' ),
+			),
+		),
+		array(
+			'slug'  => 'about',
+			'title' => 'Über uns',
+		),
+		array(
+			'slug'    => 'contact',
+			'title'   => 'Kontakt',
+			'classes' => 'menu-cta',
+		),
+	);
+}
+
+/**
+ * Fußzeilen-Menüs als einfache Listen (Ersatz, falls kein Menü zugewiesen ist).
+ *
+ * @param string $location footer|legal.
+ * @return array
+ */
+function meit_footer_structure( $location ) {
+	if ( 'legal' === $location ) {
+		return array(
+			array( 'slug' => 'impressum', 'title' => 'Impressum' ),
+			array( 'slug' => 'dsgvo', 'title' => 'Datenschutz' ),
+			array( 'slug' => 'agb-unternehmen', 'title' => 'AGB Unternehmen' ),
+			array( 'slug' => 'agb-privatkunden', 'title' => 'AGB Privatkunden' ),
+		);
+	}
+	return array(
+		array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC' ),
+		array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security' ),
+		array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery' ),
+		array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365' ),
+		array( 'slug' => 'netzwerk-wlan-loesungen', 'title' => 'Netzwerk & WLAN' ),
+		array( 'slug' => 'it-fuer-ordinationen', 'title' => 'IT für Ordinationen' ),
+		array( 'slug' => 'privatkunden', 'title' => 'Privatkunden' ),
+	);
+}
+
+/**
+ * Seite per Slug finden (nur veröffentlichte).
+ *
+ * @param string $slug Slug.
+ * @return WP_Post|null
+ */
+function meit_page_by_slug( $slug ) {
+	static $cache = array();
+	if ( ! array_key_exists( $slug, $cache ) ) {
+		$page           = get_page_by_path( $slug, OBJECT, 'page' );
+		$cache[ $slug ] = ( $page && 'publish' === $page->post_status ) ? $page : null;
+	}
+	return $cache[ $slug ];
+}
+
+/**
+ * Walker für Haupt- und Mega-Menü.
+ */
+class Meit_Nav_Walker extends Walker_Nav_Menu {
+
+	/**
+	 * Untermenü öffnen.
+	 *
+	 * @param string   $output Ausgabe.
+	 * @param int      $depth  Tiefe.
+	 * @param stdClass $args   Argumente.
+	 */
+	public function start_lvl( &$output, $depth = 0, $args = null ) {
+		$output .= '<ul class="sub-menu sub-menu--level-' . ( (int) $depth + 1 ) . '">';
+	}
+
+	/**
+	 * Menüpunkt ausgeben.
+	 *
+	 * @param string   $output            Ausgabe.
+	 * @param WP_Post  $item              Menüpunkt.
+	 * @param int      $depth             Tiefe.
+	 * @param stdClass $args              Argumente.
+	 * @param int      $current_object_id Aktuelles Objekt.
+	 */
+	public function start_el( &$output, $item, $depth = 0, $args = null, $current_object_id = 0 ) {
+		$classes      = empty( $item->classes ) ? array() : array_filter( (array) $item->classes );
+		$has_children = in_array( 'menu-item-has-children', $classes, true );
+		$is_current   = in_array( 'current-menu-item', $classes, true ) || in_array( 'current_page_item', $classes, true );
+		$url          = isset( $item->url ) ? trim( (string) $item->url ) : '';
+		$is_heading   = ( '#' === $url || '' === $url );
+
+		$icon  = '';
+		$badge = '';
+		foreach ( $classes as $c ) {
+			if ( 0 === strpos( $c, 'icon-' ) ) {
+				$icon = meit_icon( substr( $c, 5 ), 'menu-icon' );
+			} elseif ( 0 === strpos( $c, 'badge-' ) ) {
+				$badge = '<span class="menu-badge">' . esc_html( ucfirst( substr( $c, 6 ) ) ) . '</span>';
+			}
+		}
+
+		$li_classes = array_merge( array( 'menu-item', 'menu-item-' . $item->ID ), $classes );
+		$output    .= '<li class="' . esc_attr( implode( ' ', array_unique( $li_classes ) ) ) . '">';
+
+		$title = apply_filters( 'the_title', $item->title, $item->ID );
+		$title = apply_filters( 'nav_menu_item_title', $title, $item, $args, $depth );
+		$desc  = ( $depth > 0 && '' !== trim( (string) $item->description ) ) ? '<span class="menu-desc">' . esc_html( trim( $item->description ) ) . '</span>' : '';
+
+		if ( $is_heading && 0 === $depth ) {
+			$output .= '<button type="button" class="menu-link menu-parent" aria-expanded="false">' . esc_html( $title ) . meit_icon( 'chevron-down', 'menu-chevron' ) . '</button>';
+		} elseif ( $is_heading ) {
+			$output .= '<span class="menu-heading">' . esc_html( $title ) . '</span>';
+		} else {
+			$atts = array(
+				'class' => 'menu-link',
+				'href'  => $url,
+			);
+			if ( ! empty( $item->target ) ) {
+				$atts['target'] = $item->target;
+			}
+			if ( ! empty( $item->xfn ) ) {
+				$atts['rel'] = $item->xfn;
+			}
+			if ( $is_current ) {
+				$atts['aria-current'] = 'page';
+			}
+			$attr_html = '';
+			foreach ( $atts as $k => $v ) {
+				$attr_html .= ' ' . $k . '="' . ( 'href' === $k ? esc_url( $v ) : esc_attr( $v ) ) . '"';
+			}
+			$output .= '<a' . $attr_html . '>' . $icon . '<span class="menu-text"><span class="menu-title">' . esc_html( $title ) . $badge . '</span>' . $desc . '</span></a>';
+			if ( $has_children && 0 === $depth ) {
+				/* translators: %s: Menüpunkt */
+				$output .= '<button type="button" class="submenu-toggle" aria-expanded="false" aria-label="' . esc_attr( sprintf( __( 'Untermenü %s öffnen', 'meit' ), $title ) ) . '">' . meit_icon( 'chevron-down', 'menu-chevron' ) . '</button>';
+			}
+		}
+	}
+}
+
+/**
+ * Menü-Objekte aus der Struktur erzeugen (für das Ersatzmenü ohne zugewiesenes Menü).
+ *
+ * @param array $structure Struktur.
+ * @param int   $parent    Elternelement.
+ * @param int   $counter   Laufnummer.
+ * @return array
+ */
+function meit_structure_to_items( $structure, $parent = 0, &$counter = 0 ) {
+	$items   = array();
+	$current = is_singular() ? get_queried_object_id() : 0;
+	foreach ( $structure as $entry ) {
+		$url       = '#';
+		$object_id = 0;
+		if ( ! empty( $entry['slug'] ) ) {
+			$page = meit_page_by_slug( $entry['slug'] );
+			if ( ! $page ) {
+				continue;
+			}
+			$url       = get_permalink( $page );
+			$object_id = $page->ID;
+		} elseif ( ! empty( $entry['url'] ) ) {
+			$url = $entry['url'];
+		}
+		++$counter;
+		$id      = 900000 + $counter;
+		$classes = empty( $entry['classes'] ) ? array() : explode( ' ', $entry['classes'] );
+		if ( $object_id && $object_id === $current ) {
+			$classes[] = 'current-menu-item';
+		}
+		$children = array();
+		if ( ! empty( $entry['children'] ) ) {
+			$children = meit_structure_to_items( $entry['children'], $id, $counter );
+			if ( ! $children ) {
+				continue;
+			}
+			$classes[] = 'menu-item-has-children';
+		}
+		$items[]  = (object) array(
+			'ID'               => $id,
+			'db_id'            => $id,
+			'menu_item_parent' => $parent,
+			'object_id'        => $object_id,
+			'object'           => 'page',
+			'type'             => $object_id ? 'post_type' : 'custom',
+			'title'            => $entry['title'],
+			'url'              => $url,
+			'target'           => '',
+			'attr_title'       => '',
+			'description'      => isset( $entry['desc'] ) ? $entry['desc'] : '',
+			'classes'          => $classes,
+			'xfn'              => '',
+			'current'          => false,
+		);
+		$items    = array_merge( $items, $children );
+	}
+	return $items;
+}
+
+/**
+ * Ersatz-Hauptmenü, solange unter Design → Menüs nichts zugewiesen ist.
+ *
+ * @param array $args Argumente von wp_nav_menu().
+ */
+function meit_primary_menu_fallback( $args ) {
+	$items = meit_structure_to_items( meit_menu_structure() );
+	if ( ! $items ) {
+		return;
+	}
+	$walker = new Meit_Nav_Walker();
+	$args   = (object) array_merge(
+		(array) $args,
+		array(
+			'walker'      => $walker,
+			'before'      => '',
+			'after'       => '',
+			'link_before' => '',
+			'link_after'  => '',
+		)
+	);
+	echo '<ul id="primary-menu" class="menu">' . walk_nav_menu_tree( $items, 3, $args ) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput
+}
+
+/**
+ * Einfaches Fußzeilen-Menü (zugewiesen oder Ersatz).
+ *
+ * @param string $location footer|legal.
+ */
+function meit_footer_menu( $location ) {
+	if ( has_nav_menu( $location ) ) {
+		wp_nav_menu(
+			array(
+				'theme_location' => $location,
+				'container'      => false,
+				'menu_class'     => 'footer-menu',
+				'depth'          => 1,
+			)
+		);
+		return;
+	}
+	echo '<ul class="footer-menu">';
+	foreach ( meit_footer_structure( $location ) as $entry ) {
+		$page = meit_page_by_slug( $entry['slug'] );
+		if ( $page ) {
+			printf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $page ) ), esc_html( $entry['title'] ) );
+		}
+	}
+	echo '</ul>';
+}

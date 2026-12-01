@@ -1,0 +1,172 @@
+<?php
+/**
+ * Block-Stile und Block-Vorlagen (Patterns) für den Editor.
+ *
+ * Block-Stile erscheinen in der Seitenleiste des Blocks unter „Stile“.
+ * Vorlagen findet man im Inserter (+) unter „Vorlagen“ → „ME-IT“.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'init',
+	function () {
+		$group_styles = array(
+			'section'      => __( 'Sektion (weiß)', 'meit' ),
+			'section-mist' => __( 'Sektion (hellgrau)', 'meit' ),
+			'section-dark' => __( 'Sektion (dunkel)', 'meit' ),
+			'card'         => __( 'Karte', 'meit' ),
+			'card-glass'   => __( 'Glas-Karte (für dunkle Sektionen)', 'meit' ),
+		);
+		foreach ( $group_styles as $name => $label ) {
+			register_block_style(
+				'core/group',
+				array(
+					'name'  => $name,
+					'label' => $label,
+				)
+			);
+		}
+		register_block_style(
+			'core/list',
+			array(
+				'name'  => 'checklist',
+				'label' => __( 'Häkchen-Liste', 'meit' ),
+			)
+		);
+		register_block_style(
+			'core/image',
+			array(
+				'name'  => 'zoom',
+				'label' => __( 'Zoom beim Scrollen', 'meit' ),
+			)
+		);
+
+		if ( ! function_exists( 'register_block_pattern' ) ) {
+			return;
+		}
+		register_block_pattern_category( 'meit', array( 'label' => 'ME-IT' ) );
+
+		require_once MEIT_DIR . '/content/helpers.php';
+		$home    = untrailingslashit( home_url() );
+		$contact = $home . '/contact/';
+
+		$patterns = array(
+			'leistungs-karten' => array(
+				__( 'Leistungs-Karten (Raster)', 'meit' ),
+				meit_b_section(
+					array(
+						meit_b_head( 'Leistungen', 'Überschrift der Sektion', 'Kurze Einleitung in ein bis zwei Sätzen.' ),
+						meit_b_grid(
+							array(
+								meit_b_card( 'shield', 'Erste Leistung', 'Beschreibung der Leistung in ein bis zwei Sätzen.', 'Mehr erfahren', $contact ),
+								meit_b_card( 'backup', 'Zweite Leistung', 'Beschreibung der Leistung in ein bis zwei Sätzen.', 'Mehr erfahren', $contact ),
+								meit_b_card( 'cloud', 'Dritte Leistung', 'Beschreibung der Leistung in ein bis zwei Sätzen.', 'Mehr erfahren', $contact ),
+							)
+						),
+					)
+				),
+			),
+			'zoom-statement'   => array(
+				__( 'Zoom-Statement (großer Satz mit Scroll-Zoom)', 'meit' ),
+				meit_b_zoom( 'Ein starker Satz, <em>der heranzoomt.</em>', 'Ein kurzer Satz zur Erklärung, der beim Scrollen eingeblendet wird.' ),
+			),
+			'kennzahlen'       => array(
+				__( 'Kennzahlen (zählen hoch)', 'meit' ),
+				meit_b_section(
+					array(
+						meit_b_head( 'In Zahlen', 'Überschrift' ),
+						meit_b_stats(
+							array(
+								array( '24', 'Beschreibung der ersten Zahl', true ),
+								array( '72', 'Beschreibung der zweiten Zahl', true ),
+								array( '3', 'Beschreibung der dritten Zahl', true ),
+							),
+							'14rem'
+						),
+					),
+					'dark'
+				),
+			),
+			'ablauf'           => array(
+				__( 'Ablauf in Schritten', 'meit' ),
+				meit_b_section(
+					array(
+						meit_b_head( 'Ablauf', 'So läuft es ab' ),
+						meit_b_steps(
+							array(
+								array( 'Schritt eins', 'Kurze Beschreibung.' ),
+								array( 'Schritt zwei', 'Kurze Beschreibung.' ),
+								array( 'Schritt drei', 'Kurze Beschreibung.' ),
+								array( 'Schritt vier', 'Kurze Beschreibung.' ),
+							)
+						),
+					),
+					'mist'
+				),
+			),
+			'faq'              => array(
+				__( 'Häufige Fragen (mit FAQ-Schema für Google)', 'meit' ),
+				meit_b_section(
+					array(
+						meit_b_head( 'Häufige Fragen', 'Gut zu wissen', '', 'center' ),
+						meit_b_faq(
+							array(
+								array( 'Erste Frage?', 'Antwort auf die erste Frage.' ),
+								array( 'Zweite Frage?', 'Antwort auf die zweite Frage.' ),
+							)
+						),
+					)
+				),
+			),
+			'text-liste'       => array(
+				__( 'Text mit Häkchen-Liste', 'meit' ),
+				meit_b_section(
+					meit_b_columns(
+						array(
+							array( array( meit_b_p( 'Dachzeile', 'eyebrow' ), meit_b_h( 'Überschrift' ), meit_b_p( 'Fließtext …' ) ), '55%' ),
+							array(
+								meit_b_group(
+									array( meit_b_h( 'Leistungen', 3 ), meit_b_list( array( 'Punkt eins', 'Punkt zwei', 'Punkt drei' ), 'meit-checklist' ) ),
+									array(
+										'layout' => 'flow',
+										'class'  => 'is-style-card',
+									)
+								),
+								'45%',
+							),
+						),
+						'meit-split'
+					)
+				),
+			),
+			'kontakt'          => array(
+				__( 'Kontakt: Formular und Kontaktkarte', 'meit' ),
+				meit_b_section(
+					meit_b_columns(
+						array(
+							array( array( meit_b_h( 'Ihre Anfrage' ), meit_b_shortcode( '[meit_formular]' ) ), '58%' ),
+							array( array( meit_b_shortcode( '[meit_kontakt]' ) ), '42%' ),
+						),
+						'',
+						'wide',
+						'top'
+					)
+				),
+			),
+		);
+
+		foreach ( $patterns as $slug => $pattern ) {
+			register_block_pattern(
+				'meit/' . $slug,
+				array(
+					'title'      => $pattern[0],
+					'categories' => array( 'meit' ),
+					'content'    => $pattern[1],
+				)
+			);
+		}
+	}
+);
