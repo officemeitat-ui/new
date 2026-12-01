@@ -205,9 +205,9 @@ const readForm = (m) => {
 }
 
 registerTodo({
-  id: 'zaehler',
+  id: 'betriebszaehler',
   module: 'material',
-  title: 'Zählerstände',
+  title: 'Zählerstände des Betriebs',
   compute: (today) => (editable() && app.data.material ? dueMeters(S().meters, today || todayISO()).map((x) => ({ id: `z:${x.meter.id}:${x.last?.date || ''}`, ...x })) : []),
   render: (items) =>
     items

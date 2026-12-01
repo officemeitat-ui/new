@@ -12,6 +12,7 @@ import { GLOSSARY, loadTopics, TOPICS } from '../help/lazy.js'
 import { answer, dataExamples, rangeFor, understand } from '../help/brain.js'
 import { glossary, search, smalltalk, SURE } from '../help/match.js'
 import { allRoles } from '../core/access.js'
+import { commandExamples, parseCommand } from '../core/sprachbefehle.js'
 import { mondayOf, todayISO } from '../core/dates.js'
 import { holidaysInRange } from '../core/holidays.js'
 import { findAbsence } from '../core/rules.js'
@@ -23,6 +24,7 @@ import { cleo, cleoIcon } from './mascot.js'
 import { patch } from './morph.js'
 import { activeSeason, seasonDeco, seasonInfo, seasonOutfit } from './season.js'
 import { esc, ICON } from './shared.js'
+import { speechAvailable, startSpeech } from './speech.js'
 
 // Pose zum Thema: Cleo zeigt das passende Werkzeug (sonst zeigt er auf die Stelle)
 const TOPIC_MOODS = { wetter: 'schnee', due: 'liste', kontrolle: 'liste', report: 'liste', coverage: 'liste', matten: 'teppich', 'mw-liegeplaetze': 'teppich', 'mw-touren': 'teppich', 'mw-planung': 'teppich', objektmappe: 'wischt', objects: 'wischt', sites: 'wischt', zaehler: 'handy', zeiten: 'handy', termine: 'handy', waste: 'muell', fahrzeuge: 'haus', schluessel: 'haus', anlagen: 'liste', geraete: 'liste', vertrieb: 'daumen', posteingang: 'liste', regie: 'handy', qualitaet: 'liste', arbeitsschutz: 'liste', unterweisungen: 'idee', zufriedenheit: 'daumen', bewerber: 'daumen', eintritt: 'liste', kalkulation: 'idee', kennzahlen: 'daumen', reklamationen: 'desinfektion' }
@@ -274,7 +276,13 @@ function greet() {
   const name = firstName()
   const season = seasonInfo(activeSeason())
   const ex = examples().slice(0, 3)
-  push({ from: 'cleo', mood: 'hallo', html: `<p>Hallo${name ? ` ${esc(name)}` : ''}! Ich bin <b>Cleo, der Sauberheld</b> der Cleanos App. Keine Frage bleibt bei mir liegen: Frag einfach in deinen Worten – wie etwas geht oder was im Betrieb los ist.</p>${ex.length ? `<p class="cleo-more">Ich kenne auch euren Plan, zum Beispiel:</p>${askChips(ex)}` : ''}${season ? `<p class="cleo-tip">${esc(season.hello)}</p>` : ''}` })
+  push({ from: 'cleo', mood: 'hallo', html: `<p>Hallo${name ? ` ${esc(name)}` : ''}! Ich bin <b>Cleo, der Sauberheld</b> der Cleanos App. Keine Frage bleibt bei mir liegen: Frag einfach in deinen Worten – wie etwas geht oder was im Betrieb los ist.</p>${ex.length ? `<p class="cleo-more">Ich kenne auch euren Plan, zum Beispiel:</p>${askChips(ex)}` : ''}${cmdHint()}${season ? `<p class="cleo-tip">${esc(season.hello)}</p>` : ''}` })
+}
+
+/** Hinweis auf Befehle (getippt oder gesprochen), nur was die Rolle kann. */
+function cmdHint() {
+  const ex = commandExamples({ views: viewList(), canEdit: (m) => canEdit(m) && !app.readOnly })
+  return ex.length ? `<p class="cleo-more">Oder sag mir, was ich tun soll${speechAvailable() ? ' (auch übers Mikrofon)' : ''}:</p><div class="cleo-chips">${ex.slice(0, 3).map((q) => `<button class="chip" data-action="help-cmd" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>` : ''
 }
 
 function panel() {
@@ -290,7 +298,7 @@ function panel() {
       <button class="btn icon ghost" data-action="help-close" aria-label="Schließen" title="Schließen (Esc)">${ICON.close}</button></header>
     <div class="cleo-log" aria-live="polite">${log}${h.busy ? '<div class="msg cleo typing"><span></span><span></span><span></span></div>' : ''}</div>
     <div class="cleo-suggest">${here ? `<span class="muted">Zu „${esc(here)}“ und mehr:</span>` : ''}${chips(suggestionsFor(app.ui.view, ids))}</div>
-    <div class="cleo-input"><input id="cleo-q" type="text" autocomplete="off" placeholder="Frag mich, z. B. „Urlaub eintragen“" aria-label="Frage an Cleo"><button class="btn primary icon" data-action="help-send" aria-label="Senden" title="Senden">${ICON.send}</button></div>
+    <div class="cleo-input"><input id="cleo-q" type="text" autocomplete="off" placeholder="${h.listening ? 'Ich höre zu …' : 'Frag mich, z. B. „Urlaub eintragen“'}" aria-label="Frage an Cleo">${speechAvailable() ? `<button class="btn icon cleo-mic${h.listening ? ' on' : ''}" data-action="help-mic" aria-pressed="${!!h.listening}" aria-label="${h.listening ? 'Zuhören beenden' : 'Sprechen (Frage oder Befehl)'}" title="${h.listening ? 'Zuhören beenden' : 'Sprechen: Frage oder Befehl wie „Öffne Einkauf“'}"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="currentColor"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>` : ''}<button class="btn primary icon" data-action="help-send" aria-label="Senden" title="Senden">${ICON.send}</button></div>
   </section>`
 }
 
@@ -368,9 +376,82 @@ export function openHelp(question = '') {
   else setTimeout(() => document.getElementById('cleo-q')?.focus({ preventScroll: true }), 30)
 }
 
-function ask(text) {
+// ---------------------------------------------------------------- Sprachbefehle (core/sprachbefehle.js)
+
+const viewList = () => visibleViews().map((v) => ({ id: v.id, label: v.label, noWeek: !!v.noWeek }))
+
+/** Wie ein Klick auf einen Knopf mit data-action (Rechte und Nachladen wie sonst auch). */
+function clickAction(action, data = {}) {
+  const b = document.createElement('button')
+  b.type = 'button'
+  b.hidden = true
+  b.dataset.action = action
+  for (const [k, v] of Object.entries(data)) b.dataset[k] = String(v)
+  document.body.append(b)
+  b.click()
+  b.remove()
+}
+
+/**
+ * Befehl ausführen; Cleo schließt sich, damit man das Ergebnis sieht. true, wenn es ein Befehl war. Getippt (direct
+ * false) nur „Öffne …“: Sätze wie „Rechnung schreiben“ sind getippt meist eine Frage nach der Anleitung (Cleo zeigt sie
+ * mit Knopf); gesprochen bzw. über einen Befehls-Vorschlag führt Cleo sie aus.
+ */
+function runCommand(q, direct = false) {
+  const views = viewList()
+  const c = parseCommand(q, { views })
+  if (!c || (c.kind === 'action' && !direct)) return false
+  const h = H()
+  push({ from: 'me', text: q })
+  if (c.kind === 'action' && c.module && (!canEdit(c.module) || app.readOnly)) {
+    push({ from: 'cleo', mood: 'hoppla', html: `<p>„${esc(c.done)}“ darf deine Rolle nicht anlegen. Frag bitte das Büro.</p>` })
+    h.scroll = true
+    renderHelp()
+    return true
+  }
+  if (c.kind === 'view') clickAction('view', { view: c.view })
+  else {
+    // Woche wechseln: in einer Ansicht ohne Woche zuerst in die Wochenübersicht
+    if (c.week && views.find((v) => v.id === app.ui.view)?.noWeek && views.some((v) => v.id === 'week')) clickAction('view', { view: 'week' })
+    clickAction(c.action, c.data)
+  }
+  push({ from: 'cleo', mood: 'froh', html: `<p>Erledigt: ${esc(c.done)}.</p>` })
+  h.open = false
+  renderHelp()
+  toast(`Cleo: ${c.done}.`)
+  return true
+}
+
+// Mikrofon: gesprochener Satz → Befehl oder Frage (Spracheingabe des Browsers, de-AT)
+let listener = null
+function listen() {
+  const h = H()
+  if (listener) {
+    listener.stop()
+    return
+  }
+  listener = startSpeech({
+    onText: (fin, interim) => {
+      const input = document.getElementById('cleo-q')
+      if (input) input.value = `${fin}${interim}`
+    },
+    onEnd: (fin) => {
+      listener = null
+      h.listening = false
+      const input = document.getElementById('cleo-q')
+      if (input) input.value = ''
+      renderHelp()
+      if (String(fin || '').trim()) ask(fin, { direct: true })
+    },
+  })
+  h.listening = !!listener
+  renderHelp()
+}
+
+function ask(text, { direct = false } = {}) {
   const q = String(text || '').trim()
   if (!q) return
+  if (runCommand(q, direct)) return
   const h = H()
   push({ from: 'me', text: q })
   h.busy = true
@@ -547,6 +628,8 @@ registerActions({
     H().open = false
     renderHelp()
   },
+  'help-mic': () => listen(),
+  'help-cmd': (el) => ask(el?.dataset?.q || '', { direct: true }),
   'help-send': () => {
     const input = document.getElementById('cleo-q')
     const q = input?.value || ''

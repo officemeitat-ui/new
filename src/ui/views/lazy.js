@@ -407,7 +407,7 @@ lazy(BUERO, {
   ],
   modals: 'nh-manual nh-eco nh-meter nh-read',
   actions: 'nh-year nh-fuel nh-manual nh-manual-save nh-eco nh-eco-save nh-pdf nh-meter-open nh-meter-kind nh-meter-save nh-meter-del nh-read-open nh-read-redraw nh-read-photo nh-read-ki nh-read-save nh-read-del nh-read-photo-open',
-  todo: ['zaehler'],
+  todo: ['betriebszaehler'],
 })
 
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-

@@ -2163,6 +2163,8 @@ tr.muted td { color: var(--muted); }
 .cleo-suggest .chip { flex: none; white-space: nowrap; }
 .cleo-input { display: flex; gap: 6px; padding: 10px 12px 12px; background: var(--surface); }
 .cleo-input input { flex: 1 1 auto; min-width: 0; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; font: inherit; background: var(--bg); color: var(--fg); }
+.cleo-mic svg { width: 18px; height: 18px; }
+.cleo-mic.on { background: var(--err); color: #fff; border-color: var(--err); }
 .typing { display: flex; gap: 4px; padding: 12px 14px; }
 .typing span { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); animation: cleo-dot 1s infinite ease-in-out; }
 .typing span:nth-child(2) { animation-delay: 0.15s; }

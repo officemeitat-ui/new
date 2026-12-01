@@ -2,11 +2,11 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 476 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 477 Themen, 45 Begriffe.*
 
 ## Inhalt
 
-- [Start & Übersicht](#start-uebersicht) (21)
+- [Start & Übersicht](#start-uebersicht) (22)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (123)
@@ -86,6 +86,20 @@ Cleo beantwortet auch Fragen zum Betrieb, direkt aus den Daten der App (ohne KI,
 > Tipp: Gibt es zwei Personen mit dem Vornamen, fragt Cleo nach, wen du meinst.
 > Tipp: Cleo trägt nie selbst etwas ein; Speichern tust immer du.
 > Tipp: Krankenstand und Urlaub nennt Cleo nur, wenn deine Rolle die Gründe sieht, sonst „abwesend“.
+
+### Sprachbefehle über Cleo
+
+Im Fenster von Cleo gibt es ein Mikrofon. Sag einen Befehl, z. B. „Öffne Einkauf“, „Neue Reklamation“, „Neue Aufgabe“, „Nächste Woche“, „Zu erledigen“ oder „Rückgängig“, und Cleo führt ihn aus. Alles andere ist eine Frage („Wer arbeitet morgen?“), die Cleo wie getippt beantwortet.
+
+1. Cleo öffnen (unten rechts, am Handy oben neben der Glocke).
+2. Auf das Mikrofon tippen und den Befehl sagen.
+3. Cleo schließt sich und zeigt das Ergebnis, z. B. den Dialog „Neue Reklamation“. Speichern tust du selbst.
+
+> Tipp: Getippt führt Cleo nur „Öffne …“ aus. „Rechnung schreiben“ getippt zeigt die Anleitung mit Knopf, gesprochen öffnet es die neue Rechnung.
+> Tipp: Weitere Befehle: „Neue Eingangsrechnung“, „Neues Angebot“, „Neue Rechnung“, „Neuer Termin“, „Schaden melden“, „Vorige Woche“, „Zurück zu heute“.
+> Tipp: Cleo führt nur aus, was deine Rolle auch per Klick darf.
+> Tipp: Die Spracheingabe macht der Browser. In Chrome und Edge geht die Sprache dafür an den Dienst des Browser-Herstellers. Wer das nicht will, tippt.
+> Tipp: Ohne Mikrofon im Browser (z. B. Firefox) geht am Handy das Mikrofon der Tastatur.
 
 ### Anleitung: alle Funktionen zum Nachlesen
 
@@ -3492,16 +3506,17 @@ Unter Betriebsmittel → „Nachhaltigkeit“ siehst du je Jahr den Verbrauch an
 
 *Vollzugriff, Lager, Fuhrpark*
 
-### Zählerstände ablesen (Wasser, Strom, Gas)
+### Zähler des eigenen Betriebs (Wasser, Strom, Gas)
 
 *In der App: Nachhaltigkeit*
 
-Unter „Nachhaltigkeit“ → „Zähler des Betriebs“ legst du die Zähler von Büro, Lager oder Werkstatt an und liest sie regelmäßig ab, gern mit Foto. Die App verteilt den Verbrauch zwischen zwei Ablesungen gleichmäßig auf die Tage, zeigt ihn je Monat und trägt Wasser, Strom und Heizung des Jahres in den Bericht ein. Fehlen Ablesungen am Jahresanfang oder -ende, rechnet sie hoch und sagt das dazu.
+Unter „Nachhaltigkeit“ → „Zähler des Betriebs“ legst du die Zähler von Büro, Lager oder Werkstatt an und liest sie regelmäßig ab, gern mit Foto. Die App verteilt den Verbrauch zwischen zwei Ablesungen gleichmäßig auf die Tage, zeigt ihn je Monat und trägt Wasser, Strom und Heizung des Jahres in den Bericht ein. Fehlen Ablesungen am Jahresrand, rechnet sie hoch und sagt das dazu.
 
 1. „Nachhaltigkeit“ öffnen, bei „Zähler des Betriebs“ auf „+ Zähler“.
 2. Art (Wasser, Strom, Gas, Fernwärme), Bezeichnung und Zählernummer eintragen.
 3. „Ablesen“: Foto vom Zähler, auf Wunsch „Stand vom Foto lesen (KI)“, Stand prüfen und „Speichern“.
 
+> Tipp: Zähler in Kundenobjekten laufen weiter über die Wasserzähler-Ablesung.
 > Tipp: Ist ein Stand kleiner als der letzte, meldet die App das. Bei einem neuen Zähler „Zählertausch“ anhaken und den Endstand des alten eintragen.
 > Tipp: Ein ungewöhnlich hoher Verbrauch je Tag ergibt eine Warnung (Komma vertippt, bei Wasser vielleicht ein Leck).
 > Tipp: Gas zählt in m³; für den Bericht rechnet die App mit 10,5 kWh je m³ um. Den genauen Wert laut Gasrechnung beim Zähler eintragen.
