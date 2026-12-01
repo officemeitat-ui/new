@@ -1,8 +1,9 @@
 # ME-IT WordPress-Theme (www.meit.at)
 
-Neues, eigenes WordPress-Theme für **www.meit.at** – ersetzt Colibri WP + Colibri Page Builder Pro.
-Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut, dazu kommt die neue Angebotsseite
-**EDR, MDR & SOC** (`/edr-mdr-soc/`).
+Eigenes WordPress-Theme mit **Baukasten** für **www.meit.at**. Es ersetzt Colibri WP und den Colibri Page Builder Pro.
+
+Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Dazu kommen die neue Angebotsseite
+**EDR, MDR & SOC** (`/edr-mdr-soc/`), optimierte Bilder mit Alt-Texten und ein Impressum-Entwurf nach österreichischem Recht.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -11,77 +12,106 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut, da
 
 | Bereich | Umsetzung |
 |---|---|
-| Design | Dunkle Seitenköpfe in ME-IT-Türkis, Karten, Raster, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
-| Zoom-Effekte | Hintergrund zoomt beim Scrollen heran, Ken-Burns-Zoom auf Beitragsbildern, Inhalte blenden mit Zoom ein (gestaffelt), großes **Zoom-Statement** (Text zoomt beim Scrollen, Kreis öffnet sich), Seitenwechsel mit Zoom (View Transitions), 3D-Neigung im Seitenkopf, Lichtkegel auf Karten, Zahlen zählen hoch, Laufband |
-| Rücksicht | Alle Effekte aus bei „Bewegung reduzieren“ im Betriebssystem oder per Schalter im Customizer; ohne JavaScript ist alles sofort sichtbar |
-| SEO | Genau eine H1 je Seite, saubere Überschriften, Brotkrumen, strukturierte Daten (**LocalBusiness**, **Service**, **FAQPage**, **BreadcrumbList**), Meta-Beschreibung/Open Graph/Canonical als Fallback, keine doppelten Tags, wenn **All in One SEO** (oder Yoast, Rank Math, SEOPress) aktiv ist |
-| Tempo | Selbst gehostete Schriften (keine Google-Server → DSGVO), 2 CSS- und 1 JS-Datei, kein jQuery, Vorab-Laden von Seiten beim Überfahren der Links, Animationen pausieren außerhalb des Bildschirms |
-| Sicherheit | XML-RPC aus, keine WordPress-Version im Quelltext, Benutzernamen nicht über `?author=` auslesbar, keine Benutzer in der Sitemap |
-| Inhalte | Alles aus normalen Gutenberg-Blöcken – im Editor frei bearbeitbar; eigene Block-Stile und Vorlagen unter „ME-IT“ |
+| Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Design | Dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
+| Zoom-Effekte | Hintergrund zoomt beim Scrollen heran; Ken-Burns-Zoom auf Seitenkopf-Bildern; Inhalte blenden gestaffelt mit Zoom ein; großes **Zoom-Statement** (Text zoomt, Kreis öffnet sich); Seitenwechsel mit Zoom; 3D-Neigung; Lichtkegel auf Karten; Zahlen zählen hoch |
+| Rücksicht | Alle Effekte aus bei „Bewegung reduzieren“ oder per Schalter im Customizer; ohne JavaScript ist alles sofort sichtbar |
+| Texte (SEO + KI-Suche) | Jede Leistungsseite beginnt mit einer **„Kurz gesagt“-Antwort** (wer, was, wo – genau das zitieren Google und KI-Assistenten). Dazu persönliche **„Tipps von Michael“**, Einzugsgebiet mit Orten, ehrliche FAQ. Keine erfundenen Zahlen, Kunden oder Zertifikate. |
+| Bilder | 34 Bilder von der bisherigen Website ausgewählt, als **WebP** optimiert (19 MB → 2,1 MB), mit sprechenden Dateinamen und **beschreibenden Alt-Texten**. KI-generierte Bilder sind im Alt-Text als „(Symbolbild)“ gekennzeichnet. Echte Porträtfotos von Michael und die Referenz-Logos (Stangl, Cleanos) sind prominent eingebunden. |
+| SEO | Eine H1 je Seite, Brotkrumen, strukturierte Daten: **LocalBusiness**, **Person** (Michael), **Service**, **FAQPage**, **WebPage** mit Aktualisierungsdatum, **BreadcrumbList**. Autorbox „zuletzt aktualisiert“ unter Leistungsseiten. Sprache **de-AT**. Keine doppelten Tags, wenn All in One SEO aktiv ist. |
+| KI-Suche (GEO) | **`/llms.txt`** – automatisches Kurzprofil für ChatGPT, Perplexity, Gemini & Co.; klare Fakten (Sitz, Gründung, Einzugsgebiet, Leistungen) überall gleich; Quellenangaben auf der Security-Seite |
+| Google | Customizer-Felder für **Google-Unternehmensprofil** und **„Bewertung schreiben“-Link** → Buttons im Kontaktbereich, Link in der Fußzeile, `sameAs` in den strukturierten Daten |
+| Rechtliches | Impressum-Entwurf nach § 5 ECG, § 63 GewO und § 25 MedienG; Pflichtangaben kommen aus den Firmendaten. **Kein OS-Plattform-Link mehr** (Plattform seit 20.07.2025 eingestellt). Baustein „Technik dieser Website“ für die Datenschutzerklärung. |
+| Tempo | Selbst gehostete Schriften (DSGVO), 2 CSS + 1 JS, kein jQuery, neue JPEG-Uploads erhalten WebP-Unterformate |
+| Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse, Mobil, Testserver ohne Kompression/Cache): Performance 96–97, Barrierefreiheit 100,
-Best Practices 100, SEO 100, Layout-Verschiebung (CLS) 0. Alle ~1.400 Blöcke der 19 Seiten öffnen im Editor ohne Fehler.
+**Messwerte lokal** (Lighthouse Mobil, Testserver ohne Kompression/Cache): Performance 94–97, Barrierefreiheit 100,
+Best Practices 100, SEO 100, CLS 0. Alle ~1.700 Blöcke der Seiten öffnen im Editor ohne Fehler.
 
 ## Installation (zuerst auf Staging!)
 
-1. **Sicherung** der Website machen (Dateien + Datenbank). Am besten zuerst auf einer Staging-Kopie testen.
-2. **Design → Themes → Theme hinzufügen → Theme hochladen** → `meit.zip` → Installieren → **Aktivieren**.
-3. **Design → ME-IT Inhalte**
-   - Seiten anhaken (alle vorausgewählt).
-   - **„Vorhandene Seiten mit dem neuen Inhalt überschreiben“** anhaken – sonst bleibt der alte Colibri-Inhalt stehen.
-     Der alte Stand bleibt als **Revision** erhalten (Seite bearbeiten → Revisionen).
-   - Menüs anlegen, Rechtstexte auf Vorlage „Rechtstext“ stellen, Startseite festlegen → **Inhalte einrichten**.
-4. **Design → Customizer → ME-IT Firmendaten**: Telefon, Adresse, Öffnungszeiten, UID, Einzugsgebiet prüfen;
-   Google-Unternehmensprofil, LinkedIn usw. eintragen (wird für Google verknüpft).
-   Unter **ME-IT SEO & Effekte** lassen sich Effekte, Kontaktband und strukturierte Daten abschalten.
-5. **Kontaktformular**: Ist Contact Form 7 aktiv, erscheint automatisch das erste Formular. Für ein bestimmtes Formular
-   die ID im Customizer eintragen.
-6. **All in One SEO**: Titel und Beschreibungen bleiben erhalten (gleiche Seiten-IDs). Für die neue Seite
-   `/edr-mdr-soc/` Titel/Beschreibung in AIOSEO eintragen (Vorschläge stehen in den Seitenfeldern „ME-IT: Seitenkopf & SEO“).
-7. Danach können **Colibri Page Builder Pro** und das Theme **Colibri WP** deaktiviert werden.
+1. **Sicherung** (Dateien + Datenbank), am besten zuerst auf einer Staging-Kopie testen.
+2. **Design → Themes → Theme hochladen** → `meit.zip` → Installieren → **Aktivieren**.
+3. **Design → Customizer → ME-IT Firmendaten** prüfen und ergänzen. Besonders wichtig:
+   - **Gewerbe laut Gewerbeschein**. Das Feld ist absichtlich leer, bis es ausgefüllt ist; das Impressum zeigt so lange „bitte ergänzen“.
+   - Gewerbebehörde (Vorschlag: Bezirkshauptmannschaft Hallein), Kammer, Unternehmensgegenstand
+   - **Google-Unternehmensprofil** und **Bewertungslink** (Unternehmensprofil → „Rezensionen erhalten“), LinkedIn
+4. **Design → ME-IT Inhalte**:
+   - Seiten anhaken.
+   - **„Vorhandene Seiten überschreiben“** anhaken (der alte Stand bleibt als Revision erhalten).
+   - Bilder übernehmen, Menüs anlegen.
+   - Optional **„Impressum durch den neuen Entwurf ersetzen“** anhaken.
+   - Auf **Inhalte einrichten** klicken.
+5. **All in One SEO**: Titel und Beschreibungen der bestehenden Seiten bleiben erhalten. Für `/edr-mdr-soc/` eintragen (Vorschläge
+   stehen im Feld „ME-IT: Seitenkopf & SEO“). Den Abschnitt „Technik dieser Website“ (Vorlage) in die Datenschutzerklärung übernehmen.
+6. **Colibri Page Builder Pro** und **Colibri WP** deaktivieren.
 
-Per WP-CLI geht es auch: `wp meit import --overwrite` (oder `--pages=edr-mdr-soc,contact`, `--skip-menus`).
+Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]`
 
 ## Vor dem Livegang bitte prüfen
 
-- **EDR/MDR/SOC-Seite** (`meit/content/page-edr-mdr-soc.php`): Der Text ist bewusst herstellerneutral. Bitte ergänzen bzw.
-  bestätigen: welcher Partner/welches Produkt das 24/7-SOC stellt, welche Systeme (Windows, macOS, Linux, Microsoft 365)
-  abgedeckt sind, Reaktionsabläufe und Preise pro Gerät. Es sind **keine Preise, Reaktionszeiten oder Zertifikate erfunden**.
-- **Rechtstexte** (Impressum, DSGVO, AGB) werden vom Theme nicht verändert. Beim Durchsehen fiel auf: Das Impressum
-  verweist auf „deutsches Urheberrecht“ und „§ 5 DDG“ (deutsche Gesetze), die Telefonnummer steht ohne „+“.
-  Das sollte jemand mit Rechtskenntnis prüfen – das Theme ändert daran nichts.
-- **Bilder**: Das Theme braucht keine Bilder. Wer ein **Beitragsbild** setzt, bekommt es als Hintergrund im Seitenkopf
-  mit langsamem Zoom. Logo: Ohne eigenes Logo im Customizer erscheint das ME-IT-Logo als Vektor (passt hell und dunkel).
+- **EDR/MDR/SOC**: Der Text ist herstellerneutral. Bitte ergänzen bzw. bestätigen:
+  - welcher Partner das 24/7-SOC stellt
+  - welche Systeme abgedeckt sind
+  - die Preise pro Gerät
+
+  Es sind keine Preise, Reaktionszeiten oder Zertifikate erfunden.
+- **Zahlen und Quellen** auf der Security-Seite (Stand Dezember 2026): BK Cybercrime Report 2025, KPMG/KSÖ 2026, Datenschutzbehörde,
+  Verizon DBIR 2026, IBM 2026, Sophos 2026, NIS2/NISG 2026, DSGVO.
+  - Die Seiten des Bundeskriminalamts und von KPMG ließen sich in der Recherche nicht direkt öffnen. Ihre Zahlen stammen aus Auszügen der dort verlinkten Originale.
+  - Bitte in den PDFs stichprobenartig gegenprüfen.
+- **Impressum-Entwurf**: Er ist **keine Rechtsberatung**.
+  - Zu prüfen: Gewerbewortlaut, Behörde und ob eine Schlichtungsstelle angegeben werden muss. Das ist nur nötig, wenn ihr euch einer angeschlossen habt (§ 19 AStG).
+  - Das alte Impressum verwies auf deutsche Gesetze („§ 5 DDG“, „deutsches Urheberrecht“) und nannte die Kammer als Aufsichtsbehörde. Das ist im Entwurf korrigiert.
+- **AGB**: Eine eventuelle Verlinkung der OS-Plattform entfernen, denn die Plattform gibt es seit 20.07.2025 nicht mehr.
+
+## Platz 1 in Salzburg – was die Website kann und was zusätzlich zählt
+
+Die Website ist technisch und inhaltlich auf Auffindbarkeit gebaut. Eine Platzierung garantieren kann niemand. Für lokale
+Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antworten zählen außerdem:
+
+1. **Google-Unternehmensprofil** vollständig pflegen:
+   - Kategorien „IT-Dienstleister“ und „Computer-Reparaturservice“
+   - Leistungen, Öffnungszeiten und echte Fotos
+   - regelmäßig Beiträge veröffentlichen
+2. **Echte Google-Bewertungen** aktiv einholen: nach jedem erledigten Auftrag den Bewertungslink schicken und jede Bewertung beantworten.
+3. **Gleiche Firmendaten überall** (Name, Adresse, Telefon), z. B. bei WKO Firmen A-Z, Herold, Bing Places, Apple Business Connect und LinkedIn.
+4. **Erwähnungen und Links aus der Region**: Referenzkunden, Vereine, Gemeinde, Kooperationspartner (Praxissoftware-Hersteller, Securepoint-Partnerliste).
+5. **Search Console und Bing Webmaster Tools** einrichten (z. B. über AIOSEO) und die Sitemap einreichen.
+6. **Cloudflare**: Unter „AI Crawl Control“ bzw. „Block AI bots“ prüfen, dass KI-Crawler (GPTBot, ClaudeBot, PerplexityBot …) **nicht blockiert** sind. Cloudflare blockiert sie bei neuen Domains standardmäßig, und dann kann die Seite in KI-Antworten nicht auftauchen.
+7. **Regelmäßig Neues**: z. B. ein kurzer Beitrag pro Monat zu echten Fragen aus dem Alltag („Phishing-Mail erhalten – was tun?“), geschrieben von Michael.
 
 ## Im Editor arbeiten
 
-- **Block-Stile** (Seitenleiste → Stile): Gruppe → *Sektion (weiß/hellgrau/dunkel)*, *Karte*, *Glas-Karte*; Liste → *Häkchen-Liste*;
-  Bild → *Zoom beim Scrollen*.
-- **Vorlagen** (+ → Vorlagen → ME-IT): Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ (mit FAQ-Schema), Text + Liste, Kontakt.
-- **Symbole auf Karten**: Karte (Gruppe) bekommt unter *Erweitert → Zusätzliche CSS-Klasse* z. B. `meit-icon-shield`.
-  Verfügbar: alle Dateinamen aus `meit/assets/icons/` (shield, radar, backup, server, cloud, network, wifi, phone, …).
-- **Seitenkopf je Seite**: Feld „ME-IT: Seitenkopf & SEO“ unter dem Editor (Dachzeile, H1, Einleitung, Buttons, Variante
-  *Standard / Startseite / Security / Hell / Kein Kopf*).
-- **FAQ**: Details-Blöcke in einer Gruppe mit Klasse `meit-faq` – daraus entsteht automatisch das FAQ-Schema für Google.
-- **Menü**: Design → Menüs. CSS-Klassen am Menüpunkt: `mega` (Mega-Menü), `icon-radar` (Symbol), `badge-neu`, `menu-cta`
-  (Button), `menu-highlight`. Ein benutzerdefinierter Link mit `#` wird zur Spaltenüberschrift.
-- **Shortcodes**: `[meit_kontakt]`, `[meit_formular]`, `[meit_telefon]`, `[meit_email]`.
+- **Baukasten-Panel**: Block auswählen → Seitenleiste → „ME-IT: Animation & Sichtbarkeit“. Gestrichelter Rahmen im Editor:
+  türkis = Animation gesetzt, orange = nur auf einem Gerätetyp sichtbar.
+- **Symbole**: Karte auswählen → „ME-IT: Symbol der Karte“.
+- **Eigene Blöcke**: + → „ME-IT Baukasten“. **Vorlagen**: + → Vorlagen → ME-IT.
+- **Block-Stile**:
+  - Gruppe: Sektion (weiß/hellgrau/dunkel), Karte, Glas-Karte
+  - Liste: Häkchen-Liste
+  - Bild: Zoom beim Scrollen
+- **Seitenkopf je Seite**: Feld „ME-IT: Seitenkopf & SEO“ unter dem Editor. Das **Beitragsbild** wird zum Hintergrund im Seitenkopf.
+- **FAQ**: Details-Blöcke in einer Gruppe mit Klasse `meit-faq`. Daraus entsteht automatisch das FAQ-Schema.
+- **Menü**: Design → Menüs. Klassen am Menüpunkt:
+  - `mega`: Mega-Menü
+  - `icon-radar`: Symbol
+  - `badge-neu`: „Neu“-Etikett
+  - `menu-cta`: Menüpunkt als Button
+  - `menu-highlight`: hervorgehobener Menüpunkt
 
 ## Aufbau
 
 ```
 meit/
-  style.css, theme.json, functions.php
-  header.php, footer.php, page.php, front-page.php, index.php, single.php, 404.php, search.php
+  style.css, theme.json, functions.php, header.php, footer.php, page.php, …
   page-templates/   Landingpage (ohne Kopf), Rechtstext
-  template-parts/   Seitenköpfe (home, default, security, light), Kontaktband, Beitragsliste
-  inc/              options (Customizer), setup, menu (Mega-Menü), template-tags, meta-boxes, seo, shortcodes, blocks, importer
-  content/          Seiteninhalte als Blöcke (pages.php, page-edr-mdr-soc.php) + Baukasten (helpers.php)
-  assets/css/       content.css (auch im Editor), main.css (Rahmen, Effekte), editor.css
-  assets/js/main.js Navigation und Effekte (ohne Abhängigkeiten)
-  assets/fonts/     Inter + Space Grotesk (variabel, OFL-Lizenz)
-  assets/icons/     SVG-Symbole
-  assets/img/       Logo (für Google) und Social-Media-Vorschaubild
+  template-parts/   Seitenköpfe, Kontaktband, Autorbox, Beitragsliste
+  inc/              options (Customizer), setup, menu, template-tags, meta-boxes, seo (+ llms.txt),
+                    shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer
+  content/          Seiteninhalte als Blöcke: pages.php, page-*.php, extras.php (Kurz gesagt/Tipps/Bilder),
+                    legal.php (Impressum-Entwurf, Datenschutz-Baustein), helpers.php, media/ (WebP + media.json)
+  assets/           css (content, main, editor), js (main, editor), fonts, icons, img
 ```
 
 Anforderungen: WordPress ab 6.5, PHP ab 7.4. Getestet mit WordPress 6.9 und PHP 8.3.

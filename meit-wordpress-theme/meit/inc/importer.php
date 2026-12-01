@@ -7,7 +7,7 @@
  * „Rechtstext“. Bestehender Inhalt wird nur überschrieben, wenn das ausdrücklich gewählt ist –
  * der alte Stand bleibt dann als Revision erhalten (Seite bearbeiten → Revisionen).
  *
- * Auch per WP-CLI: wp meit import [--overwrite] [--pages=edr-mdr-soc,contact] [--skip-menus]
+ * Auch per WP-CLI: wp meit import [--overwrite] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--impressum]
  *
  * @package meit
  */
@@ -76,10 +76,17 @@ function meit_run_import( $args ) {
 			'legal'     => true,
 			'front'     => true,
 			'meta'      => true,
+			'media'     => true,
+			'impressum' => false,
 		)
 	);
 	$log  = array();
 	$home = untrailingslashit( home_url() );
+
+	// Bilder zuerst, damit die Seiteninhalte sie einbinden können.
+	if ( $args['media'] ) {
+		$log = array_merge( $log, meit_import_media() );
+	}
 	$defs = meit_import_definitions();
 
 	foreach ( $defs as $key => $def ) {
@@ -142,10 +149,45 @@ function meit_run_import( $args ) {
 			}
 		}
 
+		// Beitragsbild = Hintergrund im Seitenkopf (mit langsamem Zoom).
+		if ( ! empty( $def['image'] ) ) {
+			$thumb = meit_media_id( $def['image'] );
+			if ( $thumb && ( ! $existing || $args['overwrite'] || ! has_post_thumbnail( $id ) ) ) {
+				set_post_thumbnail( $id, $thumb );
+			}
+		}
+
 		if ( '__front' === $key && $args['front'] && ( 'page' !== get_option( 'show_on_front' ) || (int) get_option( 'page_on_front' ) !== (int) $id ) ) {
 			update_option( 'show_on_front', 'page' );
 			update_option( 'page_on_front', (int) $id );
 			$log[] = '✓ Startseite als statische Seite festgelegt.';
+		}
+	}
+
+	// Impressum-Entwurf nach österreichischem Recht (nur auf ausdrücklichen Wunsch).
+	if ( $args['impressum'] ) {
+		require_once MEIT_DIR . '/content/legal.php';
+		$page    = get_page_by_path( 'impressum', OBJECT, 'page' );
+		$content = meit_content_impressum();
+		if ( $page ) {
+			wp_update_post(
+				array(
+					'ID'           => $page->ID,
+					'post_content' => $content,
+				)
+			);
+			$log[] = sprintf( '✓ impressum: Entwurf eingesetzt (ID %d, alter Stand als Revision gesichert) – bitte prüfen.', $page->ID );
+		} else {
+			wp_insert_post(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'draft',
+					'post_title'   => 'Impressum',
+					'post_name'    => 'impressum',
+					'post_content' => $content,
+				)
+			);
+			$log[] = '✓ impressum: als Entwurf angelegt (nicht veröffentlicht) – bitte prüfen und veröffentlichen.';
 		}
 	}
 
@@ -154,7 +196,7 @@ function meit_run_import( $args ) {
 			$page = get_page_by_path( $slug, OBJECT, 'page' );
 			if ( $page ) {
 				update_post_meta( $page->ID, '_wp_page_template', 'page-templates/template-legal.php' );
-				$log[] = sprintf( '✓ %s: Vorlage „Rechtstext“ gesetzt (Inhalt unverändert).', $slug );
+				$log[] = sprintf( '✓ %s: Vorlage „Rechtstext“ gesetzt.', $slug );
 			} else {
 				$log[] = sprintf( '• %s: nicht vorhanden – bitte Rechtstext selbst anlegen.', $slug );
 			}
@@ -286,6 +328,8 @@ function meit_render_import_page() {
 				'legal'     => ! empty( $_POST['meit_legal'] ),
 				'front'     => ! empty( $_POST['meit_front'] ),
 				'meta'      => true,
+				'media'     => ! empty( $_POST['meit_media'] ),
+				'impressum' => ! empty( $_POST['meit_impressum'] ),
 			)
 		);
 	}
@@ -293,7 +337,7 @@ function meit_render_import_page() {
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'ME-IT Inhalte einrichten', 'meit' ); ?></h1>
-		<p style="max-width:760px"><?php esc_html_e( 'Legt alle Seiten der Website mit den bisherigen Adressen an, setzt Seitenkopf und SEO-Felder und baut die Menüs. Die Inhalte bestehen aus normalen Blöcken und lassen sich danach frei im Editor bearbeiten. Rechtstexte (Impressum, Datenschutz, AGB) werden nie überschrieben.', 'meit' ); ?></p>
+		<p style="max-width:760px"><?php esc_html_e( 'Legt alle Seiten der Website mit den bisherigen Adressen an, setzt Seitenkopf und SEO-Felder und baut die Menüs. Die Inhalte bestehen aus normalen Blöcken und lassen sich danach frei im Editor bearbeiten. Rechtstexte (Impressum, Datenschutz, AGB) werden nur überschrieben, wenn Sie das unten ausdrücklich wählen.', 'meit' ); ?></p>
 		<p style="max-width:760px"><strong><?php esc_html_e( 'Empfehlung:', 'meit' ); ?></strong> <?php esc_html_e( 'Zuerst auf einer Kopie der Website (Staging) testen und vorher eine Sicherung machen.', 'meit' ); ?></p>
 
 		<?php if ( $log ) : ?>
@@ -340,6 +384,8 @@ function meit_render_import_page() {
 			<p><label><input type="checkbox" name="meit_menus" value="1" checked> <?php esc_html_e( 'Hauptmenü (Mega-Menü) und Fußzeilen-Menüs anlegen und zuweisen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_legal" value="1" checked> <?php esc_html_e( 'Impressum, Datenschutz und AGB auf die Vorlage „Rechtstext“ stellen (Inhalt bleibt unverändert)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_front" value="1" checked> <?php esc_html_e( 'Startseite als statische Seite festlegen', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_impressum" value="1"> <?php esc_html_e( 'Impressum durch den neuen Entwurf nach österreichischem Recht ersetzen (alter Stand bleibt als Revision; vorher Firmendaten im Customizer prüfen)', 'meit' ); ?></label></p>
 			<?php submit_button( __( 'Inhalte einrichten', 'meit' ) ); ?>
 		</form>
 	</div>
@@ -364,6 +410,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					'overwrite' => isset( $assoc['overwrite'] ),
 					'pages'     => $pages,
 					'menus'     => ! isset( $assoc['skip-menus'] ),
+					'media'     => ! isset( $assoc['skip-media'] ),
+					'impressum' => isset( $assoc['impressum'] ),
 				)
 			);
 			foreach ( $log as $line ) {

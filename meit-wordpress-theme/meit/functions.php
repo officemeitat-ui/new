@@ -18,19 +18,21 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '1.0.0' );
+define( 'MEIT_VERSION', '1.1.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
 require MEIT_DIR . '/inc/options.php';
 require MEIT_DIR . '/inc/setup.php';
 require MEIT_DIR . '/inc/icons.php';
+require MEIT_DIR . '/inc/media.php';
 require MEIT_DIR . '/inc/menu.php';
 require MEIT_DIR . '/inc/template-tags.php';
 require MEIT_DIR . '/inc/meta-boxes.php';
 require MEIT_DIR . '/inc/seo.php';
 require MEIT_DIR . '/inc/shortcodes.php';
 require MEIT_DIR . '/inc/blocks.php';
+require MEIT_DIR . '/inc/builder.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

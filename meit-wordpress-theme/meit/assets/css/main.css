@@ -1696,7 +1696,7 @@ body:not(.has-dark-hero) .site-header::before {
 /* ---------- Effekte ---------- */
 
 /* Einblenden mit Zoom (nur wenn JS läuft und „Bewegung reduzieren“ aus ist) */
-.fx [data-reveal] {
+.fx [data-reveal]:not([data-reveal="none"]) {
 	opacity: 0;
 	transform: translateY(28px) scale(0.94);
 	transition:
@@ -1707,15 +1707,41 @@ body:not(.has-dark-hero) .site-header::before {
 .fx [data-reveal="zoom"] {
 	transform: scale(0.86);
 }
+.fx [data-reveal="fade"] {
+	transform: none;
+}
 .fx [data-reveal="left"] {
 	transform: translateX(-36px);
 }
 .fx [data-reveal="right"] {
 	transform: translateX(36px);
 }
-.fx [data-reveal].is-visible {
+.fx [data-reveal]:not([data-reveal="none"]).is-visible {
 	opacity: 1;
 	transform: none;
+}
+
+/* Baukasten: Zoom beim Scrollen und Parallax (im Editor pro Block wählbar) */
+.fx .meit-scroll-zoom {
+	transform: scale(calc(0.82 + min(1, var(--p, 0) * 1.7) * 0.18));
+	transform-origin: center 60%;
+	will-change: transform;
+}
+.fx .meit-parallax {
+	transform: translateY(calc((0.5 - var(--p, 0.5)) * 90px));
+	will-change: transform;
+}
+
+/* Baukasten: nur Desktop / nur Handy */
+@media (max-width: 781px) {
+	.meit-hide-mobile {
+		display: none !important;
+	}
+}
+@media (min-width: 782px) {
+	.meit-hide-desktop {
+		display: none !important;
+	}
 }
 
 /* Hero-Einstieg (ohne opacity, damit der größte sichtbare Inhalt sofort zählt) */
@@ -1937,4 +1963,31 @@ body:not(.has-dark-hero) .site-header::before {
 }
 @keyframes meit-vt-in {
 	from { opacity: 0; transform: scale(1.04); }
+}
+
+/* ---------- Autorbox (E-E-A-T): wer schreibt, wann zuletzt geprüft ---------- */
+
+.author-box {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 1.4rem clamp(1rem, 4vw, 2rem) 2.4rem;
+	font-size: 0.92rem;
+	color: var(--slate);
+}
+.author-box img {
+	flex: none;
+	width: 3.2rem;
+	height: 3.2rem;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 15%;
+}
+.author-box strong {
+	color: var(--ink);
+}
+.author-box a {
+	color: var(--cyan-dark);
 }

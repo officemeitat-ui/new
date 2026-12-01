@@ -31,7 +31,7 @@ add_action(
 		// Kein Block-Verzeichnis und keine Remote-Vorlagen: weniger Anfragen an Dritte.
 		remove_theme_support( 'core-block-patterns' );
 
-		add_editor_style( array( 'assets/css/content.css', 'assets/css/editor.css' ) );
+		add_editor_style( array( 'assets/css/content.css', 'assets/css/main.css', 'assets/css/editor.css' ) );
 
 		register_nav_menus(
 			array(

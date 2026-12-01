@@ -39,6 +39,12 @@ function meit_defaults() {
 		'facebook'       => '',
 		'instagram'      => '',
 		'google_profile' => '',
+		'google_review'  => '',
+		'business_purpose' => 'IT-Dienstleistungen: Beratung, Einrichtung, Betreuung und Absicherung von IT-Systemen für Unternehmen und Privatkunden',
+		'trade'          => '',
+		'authority'      => 'Bezirkshauptmannschaft Hallein',
+		'chamber'        => 'Wirtschaftskammer Salzburg',
+		'lang_at'        => true,
 		'cf7_id'         => '',
 		'seo_fallback'   => true,
 		'schema'         => true,
@@ -106,7 +112,12 @@ add_action(
 			'geo_lat'        => __( 'Breitengrad (optional, z. B. 47.68)', 'meit' ),
 			'geo_lng'        => __( 'Längengrad (optional, z. B. 13.10)', 'meit' ),
 			'maps_url'       => __( 'Link zu Google Maps', 'meit' ),
-			'google_profile' => __( 'Google-Unternehmensprofil (URL)', 'meit' ),
+			'google_profile' => __( 'Google-Unternehmensprofil (URL, z. B. https://maps.app.goo.gl/…)', 'meit' ),
+			'google_review'  => __( 'Google-Link „Bewertung schreiben“ (im Unternehmensprofil unter „Rezensionen erhalten“)', 'meit' ),
+			'business_purpose' => __( 'Impressum: Unternehmensgegenstand', 'meit' ),
+			'trade'          => __( 'Impressum: Gewerbe laut Gewerbeschein (z. B. „Dienstleistungen in der automatischen Datenverarbeitung und Informationstechnik“)', 'meit' ),
+			'authority'      => __( 'Impressum: Gewerbebehörde', 'meit' ),
+			'chamber'        => __( 'Impressum: Kammer / Fachgruppe', 'meit' ),
 			'linkedin'       => __( 'LinkedIn (URL)', 'meit' ),
 			'facebook'       => __( 'Facebook (URL)', 'meit' ),
 			'instagram'      => __( 'Instagram (URL)', 'meit' ),
@@ -115,7 +126,7 @@ add_action(
 		$defaults    = meit_defaults();
 
 		foreach ( $text_fields as $key => $label ) {
-			$is_url = in_array( $key, array( 'maps_url', 'google_profile', 'linkedin', 'facebook', 'instagram' ), true );
+			$is_url = in_array( $key, array( 'maps_url', 'google_profile', 'google_review', 'linkedin', 'facebook', 'instagram' ), true );
 			$wp_customize->add_setting(
 				'meit_' . $key,
 				array(
@@ -154,6 +165,7 @@ add_action(
 			'schema'       => __( 'Strukturierte Daten ausgeben (LocalBusiness, Service, FAQ, Brotkrumen)', 'meit' ),
 			'cta_band'     => __( 'Kontaktband über der Fußzeile auf allen Seiten', 'meit' ),
 			'effects'      => __( 'Zoom- und Scroll-Effekte (bei „Bewegung reduzieren“ im System immer aus)', 'meit' ),
+			'lang_at'      => __( 'Sprache als Deutsch (Österreich) kennzeichnen (lang="de-AT", og:locale de_AT)', 'meit' ),
 		);
 		foreach ( $toggles as $key => $label ) {
 			$wp_customize->add_setting(
@@ -169,6 +181,29 @@ add_action(
 					'label'   => $label,
 					'section' => 'meit_features',
 					'type'    => 'checkbox',
+				)
+			);
+		}
+
+		foreach ( array(
+			'color_accent' => array( __( 'Markenfarbe (Akzent)', 'meit' ), '#00bcd4' ),
+			'color_dark'   => array( __( 'Dunkle Grundfarbe', 'meit' ), '#0a1220' ),
+		) as $key => $conf ) {
+			$wp_customize->add_setting(
+				'meit_' . $key,
+				array(
+					'default'           => $conf[1],
+					'sanitize_callback' => 'sanitize_hex_color',
+				)
+			);
+			$wp_customize->add_control(
+				new WP_Customize_Color_Control(
+					$wp_customize,
+					'meit_' . $key,
+					array(
+						'label'   => $conf[0],
+						'section' => 'meit_features',
+					)
 				)
 			);
 		}

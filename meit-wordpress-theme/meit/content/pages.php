@@ -12,6 +12,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/extras.php';
 
 /**
  * Kurzinfo zu Leistungsseiten (für Querverweise).
@@ -95,14 +96,27 @@ function meit_c_service_page( $p ) {
 		)
 	);
 
+	$extras = meit_content_extras();
+	$x      = ( ! empty( $p['slug'] ) && isset( $extras[ $p['slug'] ] ) ) ? $extras[ $p['slug'] ] : array();
+	$right  = array();
+	if ( ! empty( $x['img'] ) ) {
+		$right[] = meit_b_image( $x['img'], array( 'class' => 'meit-photo' ) );
+	}
+	$right[] = $list_card;
+
 	$parts   = array();
 	$parts[] = meit_b_section(
-		meit_b_columns(
-			array(
-				array( $intro, '55%' ),
-				array( $list_card, '45%' ),
+		array(
+			! empty( $x['answer'] ) ? meit_b_answer( $x['answer'] ) : '',
+			meit_b_columns(
+				array(
+					array( $intro, '55%' ),
+					array( array_filter( $right ), '45%' ),
+				),
+				'meit-split',
+				'wide',
+				'top'
 			),
-			'meit-split'
 		)
 	);
 
@@ -114,6 +128,7 @@ function meit_c_service_page( $p ) {
 		array(
 			meit_b_head( 'Ihre Vorteile', $p['benefits_title'], isset( $p['benefits_lead'] ) ? $p['benefits_lead'] : '' ),
 			meit_b_grid( $cards, '15rem' ),
+			! empty( $x['tip'] ) ? meit_b_tip( $x['tip'] ) : '',
 		),
 		isset( $p['benefits_dark'] ) && $p['benefits_dark'] ? 'dark' : 'mist'
 	);
@@ -148,181 +163,13 @@ function meit_content_pages() {
 
 	/* ------------------------------------------------------------------ Startseite */
 
-	$pages['__front'] = array(
-		'title'   => 'Startseite',
-		'excerpt' => 'ME-IT ist Ihre externe IT-Abteilung: Microsoft 365, IT-Sicherheit, Backup, Server und Netzwerk aus einer Hand – mit einem persönlichen Ansprechpartner statt anonymer Hotline.',
-		'meta'    => array(
-			'_meit_hero_style' => 'home',
-			'_meit_kicker'     => 'IT-Dienstleister aus Hallein',
-			'_meit_hero_title' => 'IT-Betreuung für Salzburg & Tennengau, die <em>einfach funktioniert</em>.',
-			'_meit_cta1_text'  => 'Beratung vereinbaren',
-			'_meit_cta1_url'   => meit_c_url( 'contact' ),
-			'_meit_seo_title'  => 'IT-Betreuung Salzburg, Hallein & Tennengau | ME-IT',
-			'_meit_meta_desc'  => 'ME-IT betreut Unternehmen in Salzburg, Hallein und im Tennengau: Microsoft 365, IT-Sicherheit, EDR/MDR, Backup, Server, Netzwerk und laufende IT-Betreuung.',
-		),
-		'content' => meit_b_join(
-			meit_b_section(
-				array(
-					meit_b_head(
-						'Warum betreute IT',
-						'IT-Probleme kosten mehr, als man denkt',
-						'Ausfälle, langsame Systeme, Sicherheitslücken oder fehlerhafte Backups kosten Zeit und Geld. Mit einer professionell betreuten IT lassen sich die meisten Probleme erkennen und beheben, bevor sie den laufenden Betrieb treffen.'
-					),
-					meit_b_grid(
-						array(
-							meit_b_card( 'alert', 'Ungeplante Ausfälle', 'Ein Server, der nicht startet, oder ein Netzwerk, das hängt: Jede Stunde Stillstand trifft Umsatz, Termine und Nerven.' ),
-							meit_b_card( 'shield-alert', 'Sicherheitslücken', 'Veraltete Systeme und fehlende Updates sind das Einfallstor Nummer eins für Ransomware und Datendiebstahl.' ),
-							meit_b_card( 'backup', 'Unbemerkte Backup-Fehler', 'Fehlende Überwachung und ungetestete Sicherungen fallen oft erst im Ernstfall auf – dann, wenn es zu spät ist.' ),
-						),
-						'16rem'
-					),
-				)
-			),
-			meit_b_section(
-				array(
-					meit_b_head(
-						'Laufende IT-Betreuung',
-						'Ihre externe IT-Abteilung – mit Namen und Gesicht',
-						'ME-IT übernimmt die laufende Betreuung Ihrer IT-Systeme und sorgt für einen sicheren, stabilen und planbaren Betrieb. Sie haben einen persönlichen Ansprechpartner für Ihre gesamte IT.'
-					),
-					meit_b_grid(
-						array(
-							meit_b_card( 'pulse', 'Stabilität', 'Server, Arbeitsplätze, Backups und Netzwerk werden laufend überwacht und gewartet.' ),
-							meit_b_card( 'users', 'Entlastung', 'Wir kümmern uns um die IT – Sie konzentrieren sich auf Ihr Unternehmen.' ),
-							meit_b_card( 'shield', 'Sicherheit', 'Schutz vor Cyberangriffen, Datenverlust und ungeplanten Ausfällen.' ),
-							meit_b_card( 'chart', 'Planbarkeit', 'Klar definierte Leistungen und planbare monatliche Kosten.' ),
-						),
-						'14rem'
-					),
-					meit_b_buttons( array( array( 'So funktioniert laufende IT-Betreuung', meit_c_url( 'services' ) ) ) ),
-				),
-				'mist'
-			),
-			meit_b_section(
-				array(
-					meit_b_head( 'Unsere Leistungen', 'Alles, was Ihre IT braucht – aus einer Hand', 'Von Microsoft 365 und IT-Sicherheit über Backup, Server und Netzwerk bis zur Telefonanlage: eine zentrale Anlaufstelle für Ihre gesamte IT.' ),
-					meit_b_grid(
-						meit_c_service_cards(
-							array(
-								'edr-mdr-soc',
-								'securepoint-firewall-it-security',
-								'cloud-backup-disaster-recovery',
-								'windows-server-office-365',
-								'netzwerk-wlan-loesungen',
-								'virtualisierung',
-								'voip-video-kommunikation',
-								'drucker-plotter-service-hallein-salzburg',
-								'it-fuer-ordinationen',
-							)
-						),
-						'17rem'
-					),
-					meit_b_buttons(
-						array(
-							array( 'Alle Dienstleistungen', meit_c_url( 'services' ) ),
-							array( 'Für Privatkunden', meit_c_url( 'privatkunden' ), true ),
-						)
-					),
-				)
-			),
-			meit_b_zoom(
-				'Angriffe passieren nachts. <em>Wir schauen trotzdem hin.</em>',
-				'Mit EDR, MDR und einem Security Operations Center werden verdächtige Aktivitäten rund um die Uhr erkannt und gestoppt – bevor aus einem falschen Klick ein Betriebsstillstand wird.'
-			),
-			meit_b_section(
-				array(
-					meit_b_columns(
-						array(
-							array(
-								array(
-									meit_b_p( 'Neu bei ME-IT', 'eyebrow' ),
-									meit_b_h( 'EDR, MDR &amp; SOC für kleine und mittlere Unternehmen' ),
-									meit_b_p( 'Klassischer Virenschutz erkennt bekannte Schadsoftware. Moderne Angriffe nutzen aber gestohlene Passwörter und Bordmittel von Windows. Endpoint Detection &amp; Response erkennt verdächtiges Verhalten, Managed Detection &amp; Response sorgt dafür, dass rund um die Uhr jemand reagiert.' ),
-									meit_b_buttons( array( array( 'Managed Security ansehen', meit_c_url( 'edr-mdr-soc' ) ) ) ),
-								),
-								'55%',
-							),
-							array(
-								meit_b_list(
-									array(
-										'<strong>EDR</strong> auf allen Rechnern und Servern',
-										'<strong>24/7-Überwachung</strong> durch Security-Analysten',
-										'<strong>Isolation</strong> befallener Geräte in Minuten',
-										'<strong>Wiederherstellung</strong> und Bericht durch ME-IT',
-									),
-									'meit-checklist'
-								),
-								'45%',
-							),
-						),
-						'meit-split'
-					),
-				),
-				'dark'
-			),
-			meit_b_section(
-				array(
-					meit_b_head( 'Warum ME-IT', 'Persönlich, proaktiv, bewährt' ),
-					meit_b_grid(
-						array(
-							meit_b_card( 'user', 'Persönliche Betreuung', 'Ein direkter Ansprechpartner für Ihre IT – ohne anonyme Hotline und ohne Weiterverbinden.' ),
-							meit_b_card( 'refresh', 'Proaktive Wartung', 'Systeme, Updates und Backups werden regelmäßig überwacht und kontrolliert – nicht erst, wenn etwas klemmt.' ),
-							meit_b_card( 'check-circle', 'Bewährte Lösungen', 'Wir setzen auf etablierte Technologien und starke Partner für sichere und zuverlässige Unternehmens-IT.' ),
-						),
-						'16rem'
-					),
-					meit_b_stats(
-						array(
-							array( '1', 'Ansprechpartner für Ihre gesamte IT' ),
-							array( '3-2-1', 'Backup-Regel: drei Kopien, zwei Medien, eine außer Haus' ),
-							array( '24/7', 'Security-Überwachung mit MDR möglich' ),
-							array( 'Hallein', 'Sitz im Tennengau – kurze Wege nach Golling, Kuchl, Puch, Oberalm, Adnet …' ),
-						),
-						'12rem'
-					),
-				)
-			),
-			meit_b_section(
-				array(
-					meit_b_head( 'Projekte, Partner & laufende Betreuung', 'Von der Planung bis zur Wartung', 'Wir begleiten Unternehmen langfristig – mit bewährten Lösungen und starken Technologiepartnern für Microsoft 365, IT-Sicherheit, Backup, Firewall, Server und Netzwerk.', 'center' ),
-					meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Securepoint', 'ESET', 'Hornetsecurity', 'Cloud Backup', 'VoIP', 'HP DesignJet', 'Mesh-WLAN', 'Microsoft Teams', 'Entra ID' ), 'meit-marquee' ),
-				),
-				'mist'
-			),
-			meit_b_section(
-				array(
-					meit_b_head( 'So starten wir', 'In vier Schritten zu einer betreuten IT' ),
-					meit_b_steps(
-						array(
-							array( 'Kennenlernen', 'Ein kurzes Gespräch, telefonisch oder bei Ihnen: Was läuft, was nervt, was ist geplant?' ),
-							array( 'IT-Check vor Ort', 'Wir sehen uns Geräte, Netzwerk, Sicherung und Lizenzen an – unverbindlich.' ),
-							array( 'Klares Angebot', 'Was übernommen wird, was ersetzt gehört und was es monatlich kostet – schriftlich.' ),
-							array( 'Laufende Betreuung', 'Monitoring, Updates, Support und ein Ansprechpartner, der Ihre IT kennt.' ),
-						)
-					),
-				)
-			),
-			meit_b_section(
-				array(
-					meit_b_head( 'Häufige Fragen', 'Was Unternehmen uns oft fragen', '', 'center' ),
-					meit_b_faq(
-						array(
-							array( 'Für welche Unternehmen ist ME-IT der richtige Partner?', 'Für kleine und mittlere Unternehmen, Ordinationen, Kanzleien, Handwerks- und Gewerbebetriebe sowie Gründer in Hallein, Salzburg und im Tennengau, die keine eigene IT-Abteilung haben – oder ihre IT-Abteilung entlasten wollen.' ),
-							array( 'In welchen Orten sind Sie vor Ort?', 'Unser Sitz ist in Hallein. Wir betreuen Kunden im gesamten Tennengau – etwa in Golling, Kuchl, Puch, Oberalm, Adnet und Bad Vigaun – sowie in der Stadt Salzburg und Umgebung. Vieles erledigen wir zusätzlich per sicherer Fernwartung.' ),
-							array( 'Was kostet laufende IT-Betreuung?', 'Das hängt von der Zahl der Arbeitsplätze, Server und Standorte ab. Nach einem kurzen IT-Check erhalten Sie ein schriftliches Angebot mit klar definierten Leistungen und planbaren monatlichen Kosten.' ),
-							array( 'Wie schnell helfen Sie bei einer Störung?', 'Sie erreichen uns direkt telefonisch. Viele Störungen lösen wir sofort per Fernwartung; für den Einsatz vor Ort sind die Wege im Tennengau kurz. Verbindliche Reaktionszeiten legen wir im Wartungsvertrag fest.' ),
-							array( 'Helfen Sie auch Privatkunden?', 'Ja. Für Privatkunden bieten wir PC- und Laptop-Service, WLAN und Heimnetzwerke, Backups und Videoüberwachung für zuhause an – vor Ort oder in unserer Werkstatt.' ),
-						)
-					),
-				)
-			)
-		),
-	);
+	$pages['__front'] = require __DIR__ . '/page-home.php';
 
 	/* ------------------------------------------------------------------ Dienstleistungen */
 
 	$pages['services'] = array(
 		'title'   => 'Dienstleistungen',
+		'image'   => 'hero-services',
 		'excerpt' => 'Server, Netzwerke, Cloud, Security und Telefonie aus einer Hand: die IT-Leistungen von ME-IT für Betriebe in Hallein, Salzburg und dem Tennengau.',
 		'meta'    => array(
 			'_meit_kicker'       => 'Für Unternehmen',
@@ -334,7 +181,8 @@ function meit_content_pages() {
 		'content' => meit_b_join(
 			meit_b_section(
 				array(
-					meit_b_head( 'Alles aus einer Hand', 'Ein Ansprechpartner für Ihre gesamte IT', 'Bei ME-IT bekommen Sie ein durchdachtes Gesamtpaket statt Einzelteile von vier Firmen: Beratung, Einrichtung, laufender Betrieb und Sicherheit greifen ineinander.' ),
+					meit_b_answer( 'ME-IT übernimmt für Betriebe in Hallein, Salzburg und im Tennengau die gesamte IT: Beratung und Planung, Server und Microsoft 365, Netzwerk und WLAN, IT-Sicherheit bis hin zur 24/7-Überwachung, Backup, Telefonie und Drucker. Laufend betreut über einen Wartungsvertrag mit festen Leistungen und planbaren Kosten.' ),
+					meit_b_head( 'Alles aus einer Hand', 'Ein Ansprechpartner für Ihre gesamte IT', 'Statt Einzelteilen von vier Firmen bekommen Sie ein Gesamtpaket, bei dem Beratung, Einrichtung, laufender Betrieb und Sicherheit zusammenpassen.' ),
 					meit_b_grid(
 						array(
 							meit_b_card( 'graduation', 'IT-Beratung & Planung', array( 'Analyse Ihrer bestehenden IT, Strategie und Budgetplanung, Auswahl passender Technologien und Begleitung von IT-Projekten von der Idee bis zur Übergabe.' ) ),
@@ -363,6 +211,7 @@ function meit_content_pages() {
 									meit_b_h( 'Laufende Betreuung statt Feuerwehr-Einsätze' ),
 									meit_b_p( 'Mit einem Wartungsvertrag betreuen wir Ihre IT laufend und vorausschauend. Probleme werden erkannt, bevor sie Ihren Betrieb stören – und Sie wissen jeden Monat, was die IT kostet.' ),
 									meit_b_p( 'Welche Systeme betreut werden, welche Leistungen enthalten sind und welche Reaktionszeiten gelten, halten wir schriftlich fest.' ),
+									meit_b_image( 'monitoring', array( 'class' => 'meit-photo' ) ),
 								),
 								'50%',
 							),
@@ -414,6 +263,7 @@ function meit_content_pages() {
 
 	$pages['it-fuer-ordinationen'] = array(
 		'title'   => 'IT für Ordinationen & Praxen',
+		'image'   => 'hero-ordination',
 		'excerpt' => 'Praxissoftware, Netzwerk, Firewall und ein Backup, das nicht nur läuft, sondern geprüft wird – betreut von einem Ansprechpartner aus Hallein. Regelmäßig in Ordinationen in Golling, Kuchl, Puch, Oberalm, Adnet und Bad Vigaun unterwegs.',
 		'meta'    => array(
 			'_meit_kicker'       => 'Arztpraxis · Zahnarzt · Tierarzt',
@@ -425,6 +275,9 @@ function meit_content_pages() {
 			'_meit_service_name' => 'IT-Betreuung für Arztpraxen und Ordinationen',
 		),
 		'content' => meit_b_join(
+			meit_b_section(
+				meit_b_answer( 'ME-IT betreut die IT von Arztpraxen, Zahnarzt- und Tierarztordinationen in Salzburg und im Tennengau: Praxissoftware-Arbeitsplätze, getrennte Netze für Praxis und Patienten-WLAN, Firewall, e-card-Anbindung, Server und ein Backup, das regelmäßig zurückgespielt und geprüft wird. Wartung findet außerhalb der Ordinationszeiten statt.' )
+			),
 			meit_b_section(
 				meit_b_columns(
 					array(
@@ -475,6 +328,7 @@ function meit_content_pages() {
 			meit_b_section(
 				array(
 					meit_b_head( 'Schema', 'So sieht eine betreute Praxis-IT aus', 'Getrennte Netze, ein Server, zwei Sicherungsstufen. Wenn Sie das in Ihrer Praxis nicht wiedererkennen, ist das der Punkt, an dem wir anfangen.' ),
+					meit_b_image( 'ordination-schema', array( 'class' => 'meit-diagram', 'align' => 'wide', 'caption' => 'Schema einer betreuten Praxis-IT: Firewall, getrennte Netze, zentraler Server, Sicherung im Haus und außer Haus.' ) ),
 					meit_b_grid(
 						array(
 							meit_b_card( 'network', 'Getrennte Netze', 'Praxisnetz, Medizingeräte und Patienten-WLAN in eigenen Bereichen (VLANs) – ein infiziertes Handy im Wartezimmer kommt nicht an die Kartei.' ),
@@ -503,6 +357,7 @@ function meit_content_pages() {
 								meit_b_h( 'Ein Ansprechpartner für alles rundherum', 3 ),
 								meit_b_p( 'Nicht die Technik kostet Ihre Ordinationsassistenz die Nerven, sondern das Telefonieren mit vier Firmen, die sich gegenseitig die Schuld geben. Wir koordinieren Softwarehersteller, Internetanbieter und Gerätelieferanten.' ),
 								meit_b_note( 'Vertragspartner bleibt immer die Ordination – wir koordinieren, unterschreiben aber nicht in Ihrem Namen.' ),
+							meit_b_image( 'ordination-entlastung', array( 'class' => 'meit-diagram' ) ),
 							),
 						),
 					),
@@ -510,6 +365,9 @@ function meit_content_pages() {
 					'wide',
 					'top'
 				)
+			),
+			meit_b_section(
+				meit_b_tip( 'Lassen Sie sich vom Hersteller Ihrer Praxissoftware schriftlich geben, welche Ordner und Datenbanken gesichert werden müssen. Nicht jede Software legt alles an einem Ort ab – und genau das fehlt dann im Ernstfall.' )
 			),
 			meit_b_section(
 				array(
@@ -614,6 +472,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'neugruender',
 				'intro_eyebrow'  => 'Aus eigener Gründungserfahrung',
 				'intro_title'    => 'Die IT muss vom ersten Tag an funktionieren',
 				'intro'          => array(
@@ -660,6 +519,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'windows-server-office-365',
 				'intro_eyebrow'  => 'Server & Cloud',
 				'intro_title'    => 'Zuverlässig und passend für Ihr Unternehmen',
 				'intro'          => array(
@@ -707,6 +567,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'netzwerk-wlan-loesungen',
 				'intro_eyebrow'  => 'Stabile Konnektivität',
 				'intro_title'    => 'Das Netzwerk ist die Grundlage für alles andere',
 				'intro'          => array(
@@ -752,6 +613,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'virtualisierung',
 				'intro_eyebrow'  => 'Effizient & ausfallsicher',
 				'intro_title'    => 'Mehr Leistung aus weniger Hardware',
 				'intro'          => array(
@@ -793,6 +655,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'drucker-plotter-service-hallein-salzburg',
 				'intro_eyebrow'  => 'Drucker, Multifunktionsgeräte & Plotter',
 				'intro_title'    => 'Das passende Gerät – und Service, wenn es streikt',
 				'intro'          => array(
@@ -832,6 +695,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'securepoint-firewall-it-security',
 				'intro_eyebrow'  => 'Mehrschichtiger Schutz',
 				'intro_title'    => 'Sicherheit beginnt an der Grenze Ihres Netzwerks',
 				'intro'          => array(
@@ -901,6 +765,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'cloud-backup-disaster-recovery',
 				'intro_eyebrow'  => 'Datensicherung mit Plan',
 				'intro_title'    => 'Ein Backup ist nur so gut wie seine Wiederherstellung',
 				'intro'          => array(
@@ -962,6 +827,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'voip-video-kommunikation',
 				'intro_eyebrow'  => 'Moderne Unternehmenskommunikation',
 				'intro_title'    => 'Erreichbar – egal wo Sie gerade arbeiten',
 				'intro'          => array(
@@ -998,6 +864,7 @@ function meit_content_pages() {
 
 	$pages['privatkunden'] = array(
 		'title'   => 'Privatkunden',
+		'image'   => 'hero-privat',
 		'excerpt' => 'PC-Hilfe, WLAN, Backup und Videoüberwachung für zuhause: ME-IT unterstützt Privatkunden in Hallein und Umgebung – verständlich, vor Ort und zu fairen Preisen.',
 		'meta'    => array(
 			'_meit_kicker'     => 'Für Privatkunden',
@@ -1010,6 +877,7 @@ function meit_content_pages() {
 		'content' => meit_b_join(
 			meit_b_section(
 				array(
+					meit_b_answer( 'ME-IT hilft Privatkunden in Hallein, Salzburg und im Tennengau bei PC- und Laptop-Problemen, WLAN und Heimnetzwerk, Datensicherung und Videoüberwachung – bei Ihnen zuhause, in unserer Werkstatt oder per Fernwartung, verständlich erklärt und zu fairen Preisen.' ),
 					meit_b_head( 'Wobei wir helfen', 'Technik, die einfach läuft', 'Der PC ist langsam, der Drucker will nicht oder das WLAN bricht ständig ab? Wir finden die Ursache und lösen das Problem – unkompliziert, verständlich und zu fairen Preisen. Vor Ort, in unserer Werkstatt oder per Fernwartung.' ),
 					meit_b_grid( meit_c_service_cards( array( 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ) ), '14rem' ),
 				)
@@ -1059,6 +927,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'pc-laptop-service',
 				'intro_eyebrow'  => 'Reparatur & Einrichtung',
 				'intro_title'    => 'Wenn der Computer genau dann streikt, wenn man ihn braucht',
 				'intro'          => array(
@@ -1100,6 +969,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'wlan-heimnetzwerke',
 				'intro_eyebrow'  => 'Heimnetz',
 				'intro_title'    => 'Im Wohnzimmer läuft Netflix, im Büro stockt die E-Mail?',
 				'intro'          => array(
@@ -1137,6 +1007,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'backup-datensicherheit',
 				'intro_eyebrow'  => 'Nie wieder Datenverlust',
 				'intro_title'    => 'Ein Festplatten-Crash – und die Urlaubsfotos sind weg?',
 				'intro'          => array(
@@ -1176,6 +1047,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
+				'slug'           => 'videoueberwachung-zuhause',
 				'intro_eyebrow'  => 'Mehr Sicherheit',
 				'intro_title'    => 'Alles im Blick – auch wenn Sie nicht da sind',
 				'intro'          => array(
@@ -1205,111 +1077,17 @@ function meit_content_pages() {
 
 	/* ------------------------------------------------------------------ Über uns */
 
-	$pages['about'] = array(
-		'title'   => 'Über uns',
-		'excerpt' => 'ME-IT wurde 2024 von Michael Esterbauer in Hallein gegründet und betreut Unternehmen und Privatkunden im Tennengau persönlich und verlässlich.',
-		'meta'    => array(
-			'_meit_kicker'     => 'Über ME-IT',
-			'_meit_hero_title' => 'IT-Betreuung aus Hallein – persönlich und verlässlich',
-			'_meit_seo_title'  => 'Über ME-IT | IT-Betreuung aus Hallein',
-			'_meit_meta_desc'  => 'ME-IT wurde 2024 von Michael Esterbauer in Hallein gegründet und betreut Unternehmen und Privatkunden im Tennengau persönlich und verlässlich.',
-		),
-		'content' => meit_b_join(
-			meit_b_section(
-				meit_b_columns(
-					array(
-						array(
-							array(
-								meit_b_p( 'Herzlich willkommen', 'eyebrow' ),
-								meit_b_h( 'Gegründet 2024 in Hallein' ),
-								meit_b_p( 'ME-IT wurde im Jahr 2024 von Michael Esterbauer gegründet. Mit Sitz in Hallein betreuen wir Kunden in der Region und darüber hinaus – mit dem Anspruch, eine sichere und zuverlässige IT-Infrastruktur zu bieten.' ),
-								meit_b_p( '<strong>Unsere Mission:</strong> innovative und maßgeschneiderte IT-Lösungen, die zu den Bedürfnissen unserer Kunden passen. Wir unterstützen Unternehmen dabei, ihre IT effizient zu nutzen und ihre Ziele zu erreichen.' ),
-							),
-							'58%',
-						),
-						array(
-							meit_b_group(
-								array(
-									meit_b_h( 'Michael Esterbauer', 3 ),
-									meit_b_p( 'Geschäftsführer &amp; Techniker', 'price-note' ),
-									meit_b_p( 'Ihr direkter Ansprechpartner – von der ersten Beratung bis zur laufenden Betreuung.' ),
-									meit_b_buttons( array( array( 'Kontakt aufnehmen', meit_c_url( 'contact' ) ) ) ),
-								),
-								array(
-									'layout' => 'flow',
-									'class'  => 'is-style-card meit-icon-user',
-								)
-							),
-							'42%',
-						),
-					),
-					'meit-split'
-				)
-			),
-			meit_b_zoom( 'Wir kümmern uns um Ihre IT. <em>Sie sich um Ihr Geschäft.</em>' ),
-			meit_b_section(
-				array(
-					meit_b_head( 'Unsere Werte', 'Wofür ME-IT steht' ),
-					meit_b_grid(
-						array(
-							meit_b_card( 'user', 'Persönliche Betreuung', 'Direkter Kontakt und individuelle Lösungen für Ihr Unternehmen stehen an erster Stelle.' ),
-							meit_b_card( 'graduation', 'Kompetenz & Erfahrung', 'Langjährige IT-Erfahrung und ständige Weiterbildung für moderne, zuverlässige Technologien.' ),
-							meit_b_card( 'file-check', 'Verlässlichkeit & Transparenz', 'Klare Kommunikation, nachvollziehbare Angebote und transparente Abläufe – ohne versteckte Kosten.' ),
-							meit_b_card( 'rocket', 'Ihr Erfolg ist unser Antrieb', 'Wir begleiten Sie bei allen IT-Fragen als verlässlicher Partner für Ihren digitalen Erfolg.' ),
-						),
-						'14rem'
-					),
-				),
-				'mist'
-			)
-		),
-	);
+	$pages['about'] = require __DIR__ . '/page-about.php';
 
 	/* ------------------------------------------------------------------ Kontakt */
 
-	$pages['contact'] = array(
-		'title'   => 'Kontakt',
-		'excerpt' => 'Sie haben Fragen zu unseren IT-Dienstleistungen oder möchten ein unverbindliches Beratungsgespräch vereinbaren? Rufen Sie an, schreiben Sie uns oder nutzen Sie das Formular.',
-		'meta'    => array(
-			'_meit_kicker'     => 'Kontakt',
-			'_meit_hero_title' => 'Wir helfen Ihnen gerne!',
-			'_meit_hero_style' => 'default',
-			'_meit_cta1_text'  => 'Zum Anfrageformular',
-			'_meit_cta1_url'   => '#anfrage',
-			'_meit_hide_cta'   => '1',
-			'_meit_seo_title'  => 'Kontakt | ME-IT IT-Dienstleister Hallein',
-			'_meit_meta_desc'  => 'Fragen zur IT-Betreuung? ME-IT in Hallein erreichen Sie unter +43 6245 21911 oder per Formular – Mo bis Do 7:30 bis 16:30, Fr bis 13:30 Uhr.',
-		),
-		'content' => meit_b_join(
-			meit_b_section(
-				meit_b_columns(
-					array(
-						array(
-							array(
-								meit_b_p( 'Schreiben Sie uns', 'eyebrow' ),
-								meit_b_h( 'Ihre Anfrage' ),
-								meit_b_p( 'Ob per Telefon, E-Mail oder über das Formular – wir freuen uns auf Ihre Anfrage und melden uns schnellstmöglich zurück. Gemeinsam finden wir die passende IT-Lösung.' ),
-								meit_b_shortcode( '[meit_formular]' ),
-							),
-							'58%',
-						),
-						array(
-							array(
-								meit_b_shortcode( '[meit_kontakt]' ),
-							),
-							'42%',
-						),
-					),
-					'',
-					'wide',
-					'top'
-				),
-				'',
-				'',
-				'anfrage'
-			)
-		),
-	);
+	$pages['contact'] = require __DIR__ . '/page-contact.php';
+
+	foreach ( meit_content_extras() as $slug => $x ) {
+		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {
+			$pages[ $slug ]['image'] = $x['hero'];
+		}
+	}
 
 	return $pages;
 }

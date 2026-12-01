@@ -13,6 +13,31 @@ defined( 'ABSPATH' ) || exit;
 
 $meit_contact = meit_c_url( 'contact' );
 
+/*
+ * Quellen (Stand Dezember 2026, jeweils neueste Ausgabe). Nummern werden im Text als [n] zitiert.
+ * Vor dem Livegang die Zahlen in den verlinkten Originalberichten stichprobenartig prüfen.
+ */
+$meit_sources = array(
+	1  => array( 'Bundeskriminalamt: Cybercrime Report 2025 (veröffentlicht 2026)', 'https://www.bundeskriminalamt.at/306/files/307-2026-ccr-2025-a4-v20260812-bf.pdf' ),
+	2  => array( 'Bundesministerium für Inneres: Bericht Cybersicherheit für das Jahr 2025', 'https://www.bmi.gv.at/504/berichte/139_2026_cybersicherheitsbericht_2025_v20260527_bf.pdf' ),
+	3  => array( 'KPMG Österreich / Kuratorium Sicheres Österreich: Cybersecurity in Österreich 2026', 'https://kpmg.com/at/de/media/press-releases/2026/kpmg-cybersecurity-studie-2026.html' ),
+	4  => array( 'Österreichische Datenschutzbehörde: Tätigkeitsbericht 2025', 'https://dsb.gv.at/sites/site0344/media/downloads/taetigkeitsbericht_2025_v4.pdf' ),
+	5  => array( 'Verizon: 2026 Data Breach Investigations Report (DBIR)', 'https://www.verizon.com/business/resources/reports/dbir/' ),
+	6  => array( 'IBM / Ponemon Institute: Cost of a Data Breach Report 2026', 'https://www.ibm.com/reports/data-breach' ),
+	7  => array( 'Sophos: State of Ransomware 2026', 'https://www.sophos.com/en-us/blog/sophos-state-of-ransomware-2026' ),
+	8  => array( 'Sophos: Active Adversary Report 2026', 'https://www.sophos.com/en-us/blog/2026-sophos-active-adversary-report' ),
+	9  => array( 'Richtlinie (EU) 2022/2555 (NIS2), Artikel 23 – Berichtspflichten', 'https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32022L2555' ),
+	10 => array( 'Netz- und Informationssystemsicherheitsgesetz 2026 (NISG 2026), BGBl. I Nr. 94/2025', 'https://www.ris.bka.gv.at/eli/bgbl/i/2025/94/P0/NOR40277627' ),
+	11 => array( 'Datenschutz-Grundverordnung (EU) 2016/679, Artikel 33', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
+);
+$meit_src = function ( $n ) {
+	return '<sup class="meit-ref"><a href="#quellen">[' . (int) $n . ']</a></sup>';
+};
+$meit_source_items = array();
+foreach ( $meit_sources as $meit_n => $meit_s ) {
+	$meit_source_items[] = $meit_s[0] . ': <a href="' . esc_attr( $meit_s[1] ) . '" target="_blank" rel="noopener">' . esc_html( preg_replace( '#^https?://(www\.)?#', '', $meit_s[1] ) ) . '</a>';
+}
+
 return array(
 	'title'   => 'EDR, MDR & SOC',
 	'excerpt' => 'Moderner Endpunktschutz mit Rund-um-die-Uhr-Überwachung durch Security-Analysten – eingerichtet und betreut von ME-IT aus Hallein. Für Unternehmen und Ordinationen in Salzburg und im Tennengau.',
@@ -27,6 +52,11 @@ return array(
 		'_meit_service_name' => 'Managed Detection and Response (MDR) mit EDR und SOC',
 	),
 	'content' => meit_b_join(
+		// 0. Kurz gesagt.
+		meit_b_section(
+			meit_b_answer( '<strong>EDR</strong> (Endpoint Detection and Response) ist eine Schutzsoftware auf jedem Rechner und Server, die verdächtiges Verhalten erkennt und ein Gerät bei einem Angriff automatisch isoliert. <strong>MDR</strong> (Managed Detection and Response) ergänzt das um Security-Analysten, die Alarme rund um die Uhr prüfen und eingreifen. Das <strong>SOC</strong> (Security Operations Center) ist das Team und die Plattform dahinter. ME-IT aus Hallein richtet das für Unternehmen und Ordinationen in Salzburg ein und stellt nach einem Vorfall wieder her.' )
+		),
+
 		// 1. Warum Virenschutz allein nicht reicht.
 		meit_b_section(
 			meit_b_columns(
@@ -67,6 +97,54 @@ return array(
 			)
 		),
 
+		// 1b. Gefahrenlage in Zahlen.
+		meit_b_section(
+			array(
+				meit_b_head( 'Gefahrenlage 2026', 'Zahlen statt Panikmache', 'Was offizielle Stellen und große Sicherheitsstudien zur aktuellen Lage sagen – mit Quellen zum Nachlesen.' ),
+				meit_b_text( meit_b_p( 'Österreich', 'eyebrow' ) ),
+				meit_b_stats(
+					array(
+						array( '63.459', 'Anzeigen wegen Cybercrime in Österreich im Jahr 2025 – 1,8 % mehr als im Vorjahr.', false, 'Bundeskriminalamt ' . $meit_src( 1 ) ),
+						array( 'Jeder 8.', 'Cyberangriff auf österreichische Unternehmen war erfolgreich und kam an der Abwehr vorbei.', false, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
+						array( '22 %', 'der Unternehmen wurden über einen Lieferanten oder Dienstleister angegriffen – mehr als doppelt so viele wie im Vorjahr.', true, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
+						array( '1.704', 'Meldungen von Datenschutzverletzungen gingen 2025 bei der Datenschutzbehörde ein.', false, 'Datenschutzbehörde ' . $meit_src( 4 ) ),
+					),
+					'12rem'
+				),
+				meit_b_text( meit_b_p( 'International', 'eyebrow' ) ),
+				meit_b_stats(
+					array(
+						array( '88 %', 'der Ransomware-Angriffe wurden außerhalb der Geschäftszeiten gestartet.', true, 'Sophos 2026 ' . $meit_src( 8 ) ),
+						array( '79 %', 'der Ransomware-Angriffe beginnen mit kompromittierten Zugangsdaten.', true, 'Sophos 2026 ' . $meit_src( 7 ) ),
+						array( '96 %', 'der Ransomware-Opfer mit bekannter Firmengröße waren kleine und mittlere Unternehmen.', true, 'Verizon DBIR 2026 ' . $meit_src( 5 ) ),
+						array( '247 Tage', 'dauert es im Schnitt, bis eine Datenpanne erkannt und eingedämmt ist.', true, 'IBM 2026 ' . $meit_src( 6 ) ),
+					),
+					'12rem'
+				),
+			),
+			'dark'
+		),
+
+		// 1c. Die häufigsten Gefahren – und was dagegen hilft.
+		meit_b_section(
+			array(
+				meit_b_head( 'Die häufigsten Gefahren', 'Wie Angreifer in kleine Betriebe kommen – und was hilft' ),
+				meit_b_grid(
+					array(
+						meit_b_card( 'mail', 'Phishing & gestohlene Passwörter', array( 'Gefälschte Anmeldeseiten für Microsoft 365 sehen täuschend echt aus. Moderne Phishing-Kits schalten sich sogar zwischen Sie und Microsoft und fangen den zweiten Faktor mit ab.', '<strong>Was hilft:</strong> phishing-resistente Anmeldung, Schulung des Teams und Überwachung ungewöhnlicher Anmeldungen.' ) ),
+						meit_b_card( 'lock', 'Ransomware & Erpressung', array( 'Daten werden verschlüsselt und vorher kopiert. Gedroht wird dann zweifach: mit Stillstand und mit Veröffentlichung.', '<strong>Was hilft:</strong> EDR, das Verschlüsselung in Sekunden stoppt, und ein Backup, das der Angreifer nicht erreicht.' ) ),
+						meit_b_card( 'shield-alert', 'Lücken in Firewall, VPN & Servern', array( 'Das Ausnutzen von Schwachstellen ist erstmals der häufigste Einstiegsweg bei Datenpannen (31 %) ' . $meit_src( 5 ) . '.', '<strong>Was hilft:</strong> konsequentes Patchmanagement und regelmäßige Schwachstellen-Scans.' ) ),
+						meit_b_card( 'users', 'Angriffe über Lieferanten', array( 'Fernwartungszugänge von Dienstleistern und Software-Updates werden als Hintertür genutzt – 22 % der österreichischen Unternehmen waren betroffen ' . $meit_src( 3 ) . '.', '<strong>Was hilft:</strong> Zugänge beschränken, Zwei-Faktor-Anmeldung und Protokollierung.' ) ),
+						meit_b_card( 'clock', 'Angriffe in der Nacht', array( 'Angreifer wählen Zeiten, in denen niemand reagiert: Nächte, Wochenenden, Feiertage ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> MDR mit Security-Analysten, die rund um die Uhr eingreifen.' ) ),
+						meit_b_card( 'eye', 'Unentdeckte Eindringlinge', array( 'Viele Angreifer sehen sich wochenlang um, bevor sie zuschlagen. Im Schnitt dauert es 247 Tage, bis eine Datenpanne erkannt und eingedämmt ist ' . $meit_src( 6 ) . '.', '<strong>Was hilft:</strong> EDR-Aufzeichnung und aktive Suche nach Angreifern (Threat Hunting).' ) ),
+					),
+					'17rem'
+				),
+				meit_b_tip( 'Prüfen Sie heute noch, ob für jedes Konto mit Administratorrechten, für Microsoft 365 und für den Fernzugang die Zwei-Faktor-Anmeldung aktiv ist. Die meisten Ransomware-Angriffe beginnen mit einem gestohlenen Zugang ' . $meit_src( 7 ) . ' – und genau da lässt sich am schnellsten etwas tun.' ),
+			),
+			'mist'
+		),
+
 		// 2. Begriffe.
 		meit_b_section(
 			array(
@@ -100,8 +178,7 @@ return array(
 					),
 					'17rem'
 				),
-			),
-			'mist'
+			)
 		),
 
 		// 3. Vergleich.
@@ -123,7 +200,8 @@ return array(
 					),
 					'Je nach eingesetzter Lösung können einzelne Funktionen abweichen. Wir beraten Sie, welche Stufe zu Ihrem Risiko passt.'
 				),
-			)
+			),
+			'mist'
 		),
 
 		// 4. Zoom-Statement.
@@ -272,13 +350,13 @@ return array(
 				meit_b_head( 'Pflichten & Versicherung', 'Wenn es passiert, zählt jede Stunde', 'Bei einem Sicherheitsvorfall laufen Fristen. Wer früh erkennt, kann sauber dokumentieren und rechtzeitig melden.' ),
 				meit_b_stats(
 					array(
-						array( '24 h', 'Frühwarnung bei erheblichen Sicherheitsvorfällen für Einrichtungen, die unter die EU-Richtlinie NIS2 fallen', true ),
-						array( '72 h', 'Frist zur Meldung einer Datenschutzverletzung an die Datenschutzbehörde (Art. 33 DSGVO)', true ),
-						array( '24/7', 'Überwachung mit MDR – auch dann, wenn im Betrieb niemand da ist' ),
+						array( '24 h', 'für die Frühwarnung an das Computer-Notfallteam bei erheblichen Sicherheitsvorfällen – für Einrichtungen, die unter das NISG 2026 fallen.', true, 'NIS2 Art. 23, NISG 2026 ' . $meit_src( 9 ) . $meit_src( 10 ) ),
+						array( '72 h', 'für die Meldung einer Datenschutzverletzung an die Datenschutzbehörde – für jedes Unternehmen.', true, 'Art. 33 DSGVO ' . $meit_src( 11 ) ),
+						array( '1 Monat', 'bis zum Abschlussbericht nach einem meldepflichtigen NIS2-Vorfall.', false, 'NIS2 Art. 23 ' . $meit_src( 9 ) ),
 					),
 					'14rem'
 				),
-				meit_b_text( meit_b_note( 'Auch wer nicht direkt unter NIS2 fällt, spürt die Anforderungen oft als Zulieferer: Größere Kunden verlangen zunehmend Nachweise zur IT-Sicherheit. Und viele Cyber-Versicherer fragen bei Abschluss nach Mehr-Faktor-Anmeldung, Backups und EDR. Mit MDR haben Sie darauf eine dokumentierte Antwort.' ) ),
+				meit_b_text( meit_b_note( 'Seit 1. Oktober 2026 gilt in Österreich das NISG 2026. Es betrifft mittlere und große Unternehmen in 18 Sektoren ' . $meit_src( 10 ) . '. Kleine Betriebe fallen meist nicht direkt darunter, spüren die Anforderungen aber als Zulieferer: Große Kunden verlangen Nachweise zur IT-Sicherheit, und Cyber-Versicherer fragen nach Zwei-Faktor-Anmeldung, Backups und EDR. Mit MDR haben Sie darauf eine dokumentierte Antwort.' ) ),
 			),
 			'dark'
 		),
@@ -312,6 +390,7 @@ return array(
 						array( 'Darf ein Gerät ohne Rückfrage isoliert werden?', 'Das legen wir vorab gemeinsam fest. Üblich ist, dass Arbeitsplätze bei eindeutigen Angriffen sofort isoliert werden dürfen, während bei kritischen Servern zuerst eine Ansprechperson angerufen wird.' ),
 						array( 'Macht EDR die Computer langsamer?', 'Moderne EDR-Sensoren sind auf geringen Ressourcenverbrauch ausgelegt. In der Lernphase stimmen wir Ausnahmen für Ihre Branchensoftware ab, damit nichts ausgebremst oder fälschlich blockiert wird.' ),
 						array( 'Welche Geräte werden geschützt?', 'Windows-Arbeitsplätze und Windows-Server sind der Kern. Je nach eingesetzter Lösung lassen sich auch macOS, Linux und Cloud-Dienste wie Microsoft 365 einbinden – das klären wir beim Security-Check.' ),
+						array( 'Gilt NIS2 auch für meinen kleinen Betrieb?', 'Das österreichische NISG 2026 ist seit 1. Oktober 2026 in Kraft und gilt grundsätzlich für mittlere und große Unternehmen (ab 50 Beschäftigten oder mehr als 10 Mio. Euro Umsatz und Bilanzsumme) in bestimmten Sektoren. Kleine Betriebe sind meist nicht direkt betroffen, aber oft indirekt – über Verträge mit Kunden, die darunter fallen. Im Zweifel klären wir das beim Security-Check.' ),
 						array( 'Hilft MDR bei NIS2 oder der Cyber-Versicherung?', 'MDR deckt wichtige Anforderungen ab: Erkennung von Vorfällen, rasche Reaktion und Dokumentation. Es ersetzt aber kein vollständiges Sicherheitskonzept. Wir helfen Ihnen, die Nachweise für Versicherung oder Kunden zusammenzustellen.' ),
 						array( 'Ersetzt MDR das Backup?', 'Nein. MDR soll Angriffe stoppen, bevor Schaden entsteht. Gelingt einem Angreifer trotzdem etwas, brauchen Sie ein geprüftes Backup – idealerweise mit einer Kopie, die nicht mitverschlüsselt werden kann.' ),
 						array( 'Was kostet EDR bzw. MDR?', 'Abgerechnet wird pro geschütztem Gerät und Monat; die Höhe hängt von der Stufe und der Zahl der Geräte ab. Nach dem kostenlosen Security-Check erhalten Sie ein schriftliches Angebot.' ),
@@ -319,6 +398,21 @@ return array(
 					)
 				),
 			)
+		),
+
+		// 10b. Quellen.
+		meit_b_section(
+			meit_b_text(
+				array(
+					meit_b_p( 'Quellen', 'eyebrow' ),
+					meit_b_h( 'Woher die Zahlen stammen', 3 ),
+					meit_b_list( $meit_source_items, 'meit-sources', true ),
+					meit_b_p( 'Stand: Dezember 2026. Zahlen aus den jeweils neuesten verfügbaren Ausgaben; Umfragen und Vorfallsstatistiken messen Unterschiedliches und sind nicht direkt vergleichbar.', 'meit-cite' ),
+				)
+			),
+			'',
+			'',
+			'quellen'
 		),
 
 		// 11. Querverweise.

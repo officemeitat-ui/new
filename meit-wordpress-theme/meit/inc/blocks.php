@@ -47,9 +47,15 @@ add_action(
 		if ( ! function_exists( 'register_block_pattern' ) ) {
 			return;
 		}
+		// Vorlagen nur im Admin bzw. für den Editor (REST) laden – spart Abfragen auf der Website.
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? (string) $_SERVER['REQUEST_URI'] : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		if ( ! is_admin() && false === strpos( $uri, '/wp-json/' ) && ! isset( $_GET['rest_route'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			return;
+		}
 		register_block_pattern_category( 'meit', array( 'label' => 'ME-IT' ) );
 
 		require_once MEIT_DIR . '/content/helpers.php';
+		require_once MEIT_DIR . '/content/legal.php';
 		$home    = untrailingslashit( home_url() );
 		$contact = $home . '/contact/';
 
@@ -142,13 +148,41 @@ add_action(
 					)
 				),
 			),
+			'kurz-gesagt'      => array(
+				__( '„Kurz gesagt“ – direkte Antwort (für Google und KI-Suche)', 'meit' ),
+				meit_b_section( meit_b_answer( 'In zwei, drei Sätzen: Was bieten Sie, für wen, wo? Diese Antwort zitieren Suchmaschinen und KI-Assistenten am liebsten.' ) ),
+			),
+			'ansprechpartner'  => array(
+				__( 'Ansprechpartner mit Foto', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/ansprechpartner', array( 'align' => 'wide' ) ), 'mist' ),
+			),
+			'tipp'             => array(
+				__( 'Tipp von Michael (mit Porträt)', 'meit' ),
+				meit_b_section( meit_b_tip( 'Ein konkreter, praktischer Rat, der auch ohne Auftrag hilft.' ) ),
+			),
+			'referenzen'       => array(
+				__( 'Referenzen (Logos)', 'meit' ),
+				meit_b_section( array( meit_b_p( 'Unter anderem betreuen wir', 'eyebrow', 'center' ), meit_b_logos( array( 'logo-stangl', 'logo-cleanos' ) ) ) ),
+			),
+			'google'           => array(
+				__( 'Google: Route & Bewertungen', 'meit' ),
+				meit_b_section( array( meit_b_head( 'Bewertungen', 'Was Kunden über uns sagen', '', 'center' ), meit_b_dynamic( 'meit/google' ) ) ),
+			),
+			'impressum'        => array(
+				__( 'Impressum-Angaben (aus den Firmendaten)', 'meit' ),
+				meit_b_dynamic( 'meit/impressum' ),
+			),
+			'datenschutz-technik' => array(
+				__( 'Datenschutz: Abschnitt „Technik dieser Website“', 'meit' ),
+				meit_content_privacy_section(),
+			),
 			'kontakt'          => array(
 				__( 'Kontakt: Formular und Kontaktkarte', 'meit' ),
 				meit_b_section(
 					meit_b_columns(
 						array(
-							array( array( meit_b_h( 'Ihre Anfrage' ), meit_b_shortcode( '[meit_formular]' ) ), '58%' ),
-							array( array( meit_b_shortcode( '[meit_kontakt]' ) ), '42%' ),
+							array( array( meit_b_h( 'Ihre Anfrage' ), meit_b_dynamic( 'meit/formular' ) ), '58%' ),
+							array( array( meit_b_dynamic( 'meit/kontakt' ), meit_b_dynamic( 'meit/google' ) ), '42%' ),
 						),
 						'',
 						'wide',

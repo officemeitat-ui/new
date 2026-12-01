@@ -903,3 +903,310 @@ ul.meit-timeline::before {
 .meit-icon-users { --icon: url("../icons/users.svg"); }
 .meit-icon-wifi { --icon: url("../icons/wifi.svg"); }
 .meit-icon-zap { --icon: url("../icons/zap.svg"); }
+
+/* ---------- Bilder im Inhalt ---------- */
+
+.entry-content .wp-block-image img {
+	border-radius: var(--radius);
+	height: auto;
+}
+.entry-content .wp-block-image figcaption {
+	margin-top: 0.6rem;
+	font-size: 0.85rem;
+	color: #6b778a;
+	text-align: left;
+}
+.is-style-section-dark .wp-block-image figcaption {
+	color: #93a1b5;
+}
+.entry-content .meit-photo img {
+	box-shadow: var(--shadow-lift);
+}
+.entry-content .meit-diagram img {
+	border: 1px solid var(--line);
+	background: #fff;
+}
+
+/* ---------- „Kurz gesagt“ (direkte Antwort für Leser, Google und KI-Suche) ---------- */
+
+.meit-answer {
+	position: relative;
+	padding: clamp(1.3rem, 3vw, 1.8rem) clamp(1.3rem, 3vw, 2rem) !important;
+	border-radius: var(--radius);
+	background: linear-gradient(135deg, rgba(0, 188, 212, 0.09), rgba(0, 188, 212, 0.02));
+	border: 1px solid rgba(0, 188, 212, 0.28);
+}
+.meit-answer > * {
+	margin: 0 !important;
+}
+.meit-answer > * + * {
+	margin-top: 0.45rem !important;
+}
+.meit-answer p:not(.meit-answer__label) {
+	font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+	line-height: 1.65;
+	color: var(--ink);
+}
+.meit-answer__label {
+	font-family: var(--font-display);
+	font-size: 0.78rem !important;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--cyan-dark);
+}
+
+/* ---------- Tipp von Michael ---------- */
+
+.meit-tip {
+	display: flex !important;
+	gap: clamp(1rem, 3vw, 1.6rem);
+	align-items: flex-start;
+	padding: clamp(1.3rem, 3vw, 1.8rem) !important;
+	border-radius: var(--radius);
+	background: #fff;
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow-soft);
+}
+.meit-tip > * {
+	margin: 0 !important;
+}
+.meit-tip .meit-tip__photo {
+	flex: none;
+	width: 4.5rem;
+}
+.meit-tip .meit-tip__photo img {
+	width: 4.5rem;
+	height: 4.5rem;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 15%;
+	box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(0, 188, 212, 0.5);
+}
+.meit-tip__body > * {
+	margin: 0 !important;
+}
+.meit-tip__body > * + * {
+	margin-top: 0.4rem !important;
+}
+.meit-tip__label {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.05rem;
+	color: var(--ink);
+}
+.meit-tip__sign {
+	font-size: 0.9rem;
+	color: var(--cyan-dark);
+	font-weight: 600;
+}
+.is-style-section-dark .meit-tip {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.1);
+}
+.is-style-section-dark .meit-tip__label {
+	color: #fff;
+}
+@media (max-width: 560px) {
+	.meit-tip {
+		flex-direction: column;
+	}
+}
+
+/* ---------- Ansprechpartner (Block) ---------- */
+
+.meit-person {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: center;
+}
+.meit-person__media {
+	position: relative;
+}
+.meit-person__media::before {
+	content: "";
+	position: absolute;
+	inset: 8% -6% -6% 8%;
+	z-index: -1;
+	border-radius: 28px;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	opacity: 0.25;
+}
+.meit-person__photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 50% 20%;
+	border-radius: 24px;
+	box-shadow: var(--shadow-lift);
+}
+.meit-person__body > * {
+	margin: 0;
+}
+.meit-person__name {
+	margin-top: 0.4rem !important;
+	font-family: var(--font-display);
+	font-size: clamp(1.8rem, 3.5vw, 2.6rem) !important;
+	font-weight: 650;
+	line-height: 1.1;
+	color: var(--ink);
+}
+.meit-person__role {
+	margin-top: 0.35rem !important;
+	color: var(--cyan-dark);
+	font-weight: 600;
+}
+.meit-person__quote {
+	margin: 1.4rem 0 0 !important;
+	padding: 0 0 0 1.2rem;
+	border-left: 3px solid var(--cyan);
+	font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+	line-height: 1.6;
+	color: var(--slate);
+}
+.meit-person__quote p {
+	margin: 0;
+}
+.is-style-section-dark .meit-person__name {
+	color: #fff;
+}
+.is-style-section-dark .meit-person__quote {
+	color: #c3cddb;
+}
+@media (max-width: 760px) {
+	.meit-person {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.meit-person__media {
+		max-width: 320px;
+	}
+}
+
+/* ---------- Referenzen (Logos) ---------- */
+
+.meit-logos {
+	align-items: center !important;
+	justify-content: center !important;
+	gap: clamp(2rem, 6vw, 4.5rem) !important;
+}
+.meit-logos .wp-block-image {
+	margin: 0 !important;
+}
+.meit-logos .wp-block-image img {
+	width: auto;
+	max-width: 190px;
+	max-height: 84px;
+	border-radius: 0;
+	object-fit: contain;
+	filter: grayscale(1);
+	opacity: 0.75;
+	transition: filter 0.4s, opacity 0.4s, transform 0.5s var(--ease-expo);
+}
+.meit-logos .wp-block-image img:hover {
+	filter: none;
+	opacity: 1;
+	transform: scale(1.06);
+}
+
+/* ---------- Quellen ---------- */
+
+ol.meit-sources {
+	display: grid;
+	gap: 0.55rem;
+	padding-left: 1.4rem !important;
+	font-size: 0.9rem;
+	line-height: 1.55;
+	color: var(--slate);
+}
+ol.meit-sources a {
+	word-break: break-word;
+}
+.meit-cite {
+	font-size: 0.8rem;
+	color: #6b778a;
+}
+.is-style-section-dark .meit-cite {
+	color: #93a1b5;
+}
+sup.meit-ref a {
+	text-decoration: none !important;
+	font-weight: 700;
+	color: var(--cyan-dark);
+}
+
+/* ---------- Google-Buttons, Rechtsangaben, Autor ---------- */
+
+.btn.btn--outline {
+	--btn-bg: transparent;
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.2);
+}
+.btn.btn--outline:hover {
+	border-color: var(--ink);
+	box-shadow: none;
+}
+.is-style-section-dark .btn--outline,
+.meit-contact-card .btn--outline {
+	--btn-fg: #fff;
+	border-color: rgba(255, 255, 255, 0.3);
+}
+.meit-google {
+	margin-top: 0 !important;
+}
+
+dl.meit-legal-data {
+	display: grid;
+	grid-template-columns: minmax(10rem, 0.9fr) minmax(0, 2fr);
+	gap: 0;
+	margin: 0;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	font-size: 0.97rem;
+}
+dl.meit-legal-data dt,
+dl.meit-legal-data dd {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--line);
+}
+dl.meit-legal-data dt {
+	background: var(--mist);
+	font-weight: 600;
+	color: var(--ink);
+}
+@media (max-width: 600px) {
+	dl.meit-legal-data {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	dl.meit-legal-data dt {
+		border-bottom: 0;
+		padding-bottom: 0.2rem;
+	}
+}
+
+/* Bild neben Text: nicht höher als nötig */
+.meit-split .meit-photo img {
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+.meit-split .wp-block-column > .meit-photo + .is-style-card {
+	margin-top: 1.25rem !important;
+}
+
+.meit-answer + * {
+	margin-top: clamp(2rem, 4vw, 3rem) !important;
+}
+.meit-person {
+	grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+	max-width: 1080px;
+	margin-inline: auto !important;
+}
+@media (max-width: 760px) {
+	.meit-person {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}

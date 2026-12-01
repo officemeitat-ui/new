@@ -26,6 +26,11 @@ get_header();
 				?>
 			</div>
 		</article>
+		<?php
+		if ( ! is_front_page() && ! get_post_meta( get_the_ID(), '_meit_hide_cta', true ) && in_array( meit_hero_style( get_the_ID() ), array( 'default', 'security' ), true ) ) {
+			get_template_part( 'template-parts/author-box' );
+		}
+		?>
 	<?php endwhile; ?>
 </main>
 <?php

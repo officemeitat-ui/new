@@ -138,6 +138,17 @@ add_filter(
 	2
 );
 
+// Sprache: Deutsch (Österreich) – präziser für lokale Suche in Salzburg.
+add_filter(
+	'language_attributes',
+	function ( $output ) {
+		if ( meit_opt( 'lang_at' ) && false !== strpos( $output, 'lang="de' ) ) {
+			$output = preg_replace( '/lang="de(-[A-Z]{2})?"/', 'lang="de-AT"', $output );
+		}
+		return $output;
+	}
+);
+
 // Meta-Beschreibung, Open Graph, Twitter.
 add_action(
 	'wp_head',
@@ -151,7 +162,7 @@ add_action(
 		if ( is_front_page() ) {
 			$url = home_url( '/' );
 		}
-		$locale = str_replace( '-', '_', get_bloginfo( 'language' ) );
+		$locale = meit_opt( 'lang_at' ) ? 'de_AT' : str_replace( '-', '_', get_bloginfo( 'language' ) );
 
 		if ( $desc ) {
 			printf( '<meta name="description" content="%s">' . "\n", esc_attr( $desc ) );
@@ -285,10 +296,8 @@ function meit_schema_graph() {
 		'email'                     => meit_opt( 'email' ),
 		'vatID'                     => meit_opt( 'vat' ),
 		'foundingDate'              => meit_opt( 'founding_year' ),
-		'founder'                   => array(
-			'@type' => 'Person',
-			'name'  => meit_opt( 'founder' ),
-		),
+		'founder'                   => array( '@id' => $home . '#person' ),
+		'employee'                  => array( '@id' => $home . '#person' ),
 		'address'                   => array(
 			'@type'           => 'PostalAddress',
 			'streetAddress'   => meit_opt( 'street' ),
@@ -314,6 +323,36 @@ function meit_schema_graph() {
 	}
 	$graph[] = array_filter( $local );
 
+	// Person hinter dem Unternehmen (E-E-A-T: wer schreibt, wer betreut).
+	$about  = meit_page_by_slug( 'about' );
+	$person = array(
+		'@type'       => 'Person',
+		'@id'         => $home . '#person',
+		'name'        => meit_opt( 'founder' ),
+		'jobTitle'    => 'Gründer und Techniker',
+		'worksFor'    => array( '@id' => $business ),
+		'url'         => $about ? get_permalink( $about ) : $home,
+		'knowsAbout'  => array( 'IT-Betreuung für KMU', 'IT-Sicherheit', 'Microsoft 365', 'Netzwerk und Firewall', 'Backup und Wiederherstellung', 'Praxis-IT für Ordinationen' ),
+		'workLocation' => array(
+			'@type'   => 'Place',
+			'name'    => meit_opt( 'city' ),
+			'address' => array(
+				'@type'           => 'PostalAddress',
+				'addressLocality' => meit_opt( 'city' ),
+				'addressRegion'   => meit_opt( 'region' ),
+				'addressCountry'  => meit_opt( 'country' ),
+			),
+		),
+	);
+	$photo  = function_exists( 'meit_media_id' ) ? meit_media_id( 'michael' ) : 0;
+	if ( $photo ) {
+		$person['image'] = wp_get_attachment_image_url( $photo, 'medium_large' );
+	}
+	if ( meit_opt( 'linkedin' ) ) {
+		$person['sameAs'] = array( meit_opt( 'linkedin' ) );
+	}
+	$graph[] = $person;
+
 	if ( is_singular() ) {
 		$post    = get_queried_object();
 		$service = (string) get_post_meta( $post->ID, '_meit_service_name', true );
@@ -327,6 +366,30 @@ function meit_schema_graph() {
 				'url'         => get_permalink( $post ),
 				'provider'    => array( '@id' => $business ),
 				'areaServed'  => $areas,
+			);
+		}
+
+		// Seite mit Datum und Autor (nur ohne SEO-Plugin, das liefert sonst eine eigene WebPage).
+		if ( ! meit_seo_plugin_active() ) {
+			$graph[] = array_filter(
+				array(
+					'@type'         => is_front_page() ? array( 'WebPage', 'AboutPage' ) : 'WebPage',
+					'@id'           => get_permalink( $post ) . '#webpage',
+					'url'           => get_permalink( $post ),
+					'name'          => wp_get_document_title(),
+					'description'   => meit_meta_description(),
+					'inLanguage'    => meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' ),
+					'datePublished' => get_the_date( 'c', $post ),
+					'dateModified'  => get_the_modified_date( 'c', $post ),
+					'author'        => array( '@id' => $home . '#person' ),
+					'about'         => array( '@id' => $business ),
+					'isPartOf'      => array(
+						'@type' => 'WebSite',
+						'@id'   => $home . '#website',
+						'url'   => $home,
+						'name'  => get_bloginfo( 'name' ),
+					),
+				)
 			);
 		}
 
@@ -397,3 +460,60 @@ add_action(
 	},
 	30
 );
+
+
+/**
+ * /llms.txt – Kurzprofil der Website für KI-Assistenten und KI-Suchmaschinen
+ * (Vorschlag nach llmstxt.org). Wird aus Firmendaten und Seiten automatisch erzeugt.
+ */
+add_action(
+	'parse_request',
+	function () {
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		if ( untrailingslashit( $base ) . '/llms.txt' !== $path ) {
+			return;
+		}
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Robots-Tag: noindex' );
+		echo meit_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	}
+);
+
+/**
+ * Inhalt von /llms.txt.
+ *
+ * @return string
+ */
+function meit_llms_txt() {
+	$lines   = array();
+	$lines[] = '# ' . meit_opt( 'company' ) . ' – IT-Betreuung in ' . meit_opt( 'city' ) . ', Salzburg und im Tennengau';
+	$lines[] = '';
+	$lines[] = '> ' . meit_opt( 'company' ) . ' ist ein IT-Dienstleister mit Sitz in ' . meit_address_line() . ' (Österreich), gegründet ' . meit_opt( 'founding_year' ) . ' von ' . meit_opt( 'founder' ) . '. Betreut werden kleine und mittlere Unternehmen, Ordinationen und Privatkunden in Hallein, der Stadt Salzburg und im Tennengau: laufende IT-Betreuung, IT-Sicherheit (Firewall, EDR, MDR, SOC), Backup, Microsoft 365, Server, Netzwerk, Telefonie.';
+	$lines[] = '';
+	$lines[] = '- Telefon: ' . meit_opt( 'phone' );
+	$lines[] = '- E-Mail: ' . meit_opt( 'email' );
+	$lines[] = '- Öffnungszeiten: ' . str_replace( "\n", ', ', (string) meit_opt( 'hours_text' ) );
+	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
+	$lines[] = '';
+	$groups = array(
+		'Leistungen für Unternehmen' => array( 'services', 'edr-mdr-soc', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
+		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
+		'Über ME-IT' => array( 'about', 'contact', 'impressum' ),
+	);
+	foreach ( $groups as $title => $slugs ) {
+		$lines[] = '## ' . $title;
+		$lines[] = '';
+		foreach ( $slugs as $slug ) {
+			$page = meit_page_by_slug( $slug );
+			if ( ! $page ) {
+				continue;
+			}
+			$desc    = has_excerpt( $page ) ? wp_strip_all_tags( get_the_excerpt( $page ) ) : '';
+			$lines[] = '- [' . html_entity_decode( wp_strip_all_tags( get_the_title( $page ) ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $page ) . ')' . ( $desc ? ': ' . html_entity_decode( $desc, ENT_QUOTES, 'UTF-8' ) : '' );
+		}
+		$lines[] = '';
+	}
+	return implode( "\n", $lines );
+}

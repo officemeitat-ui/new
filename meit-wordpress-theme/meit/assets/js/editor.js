@@ -1,0 +1,206 @@
+/*!
+ * ME-IT Baukasten für den Block-Editor (ohne Build-Schritt).
+ * - Panel „ME-IT: Animation & Sichtbarkeit“ an jedem Block
+ * - Symbol-Auswahl für Karten
+ * - Eigene Blöcke mit Live-Vorschau (serverseitig gerendert)
+ */
+(function (wp, data) {
+	'use strict';
+	if (!wp || !wp.blocks || !wp.element) { return; }
+
+	var el = wp.element.createElement;
+	var Fragment = wp.element.Fragment;
+	var addFilter = wp.hooks.addFilter;
+	var be = wp.blockEditor;
+	var c = wp.components;
+	var createHOC = wp.compose.createHigherOrderComponent;
+	var SSR = wp.serverSideRender;
+	var ICONS = (data && data.icons) || [];
+	var BASE = (data && data.iconBase) || '';
+
+	var ANIMS = [
+		{ label: 'Automatisch (Standard)', value: '' },
+		{ label: 'Von unten einblenden', value: 'up' },
+		{ label: 'Zoom-in einblenden', value: 'zoom' },
+		{ label: 'Nur einblenden', value: 'fade' },
+		{ label: 'Von links', value: 'left' },
+		{ label: 'Von rechts', value: 'right' },
+		{ label: 'Zoom beim Scrollen', value: 'scroll-zoom' },
+		{ label: 'Parallax (schwebt beim Scrollen)', value: 'parallax' },
+		{ label: 'Keine Animation', value: 'none' }
+	];
+	var HIDE = [
+		{ label: 'Auf allen Geräten', value: '' },
+		{ label: 'Nur Desktop (am Handy ausblenden)', value: 'mobile' },
+		{ label: 'Nur Handy (am Desktop ausblenden)', value: 'desktop' }
+	];
+
+	function supported(name) {
+		return name.indexOf('core/') === 0 || name.indexOf('meit/') === 0;
+	}
+
+	/* ---------- Attribute registrieren ---------- */
+
+	addFilter('blocks.registerBlockType', 'meit/attributes', function (settings, name) {
+		if (!supported(name)) { return settings; }
+		settings.attributes = Object.assign({}, settings.attributes, {
+			meitAnim: { type: 'string', default: '' },
+			meitDelay: { type: 'number', default: 0 },
+			meitHide: { type: 'string', default: '' }
+		});
+		return settings;
+	});
+
+	/* ---------- Symbol-Auswahl für Karten ---------- */
+
+	function currentIcon(className) {
+		var m = (className || '').match(/(?:^|\s)meit-icon-([a-z0-9-]+)/);
+		return m ? m[1] : '';
+	}
+	function setIcon(className, icon) {
+		var cls = (className || '').replace(/(?:^|\s)meit-icon-[a-z0-9-]+/g, '').trim();
+		return (icon ? (cls + ' meit-icon-' + icon) : cls).trim() || undefined;
+	}
+
+	function IconPicker(props) {
+		var active = currentIcon(props.className);
+		return el('div', { className: 'meit-icon-picker' },
+			el('button', {
+				type: 'button',
+				className: 'meit-icon-picker__item' + (active === '' ? ' is-active' : ''),
+				onClick: function () { props.onChange(setIcon(props.className, '')); },
+				title: 'Kein Symbol'
+			}, '–'),
+			ICONS.map(function (name) {
+				return el('button', {
+					key: name,
+					type: 'button',
+					title: name,
+					className: 'meit-icon-picker__item' + (active === name ? ' is-active' : ''),
+					onClick: function () { props.onChange(setIcon(props.className, name)); }
+				}, el('img', { src: BASE + name + '.svg', alt: name, width: 22, height: 22 }));
+			})
+		);
+	}
+
+	/* ---------- Seitenleisten-Panel ---------- */
+
+	var withPanel = createHOC(function (BlockEdit) {
+		return function (props) {
+			if (!supported(props.name) || !props.isSelected) {
+				return el(BlockEdit, props);
+			}
+			var a = props.attributes;
+			var set = props.setAttributes;
+			var isCard = props.name === 'core/group' && /is-style-card/.test(a.className || '');
+			var showDelay = a.meitAnim && ['none', 'scroll-zoom', 'parallax'].indexOf(a.meitAnim) === -1;
+
+			return el(Fragment, null,
+				el(BlockEdit, props),
+				el(be.InspectorControls, null,
+					isCard && el(c.PanelBody, { title: 'ME-IT: Symbol der Karte', initialOpen: true },
+						el(IconPicker, {
+							className: a.className,
+							onChange: function (cls) { set({ className: cls }); }
+						})
+					),
+					el(c.PanelBody, { title: 'ME-IT: Animation & Sichtbarkeit', initialOpen: false },
+						el(c.SelectControl, {
+							label: 'Animation',
+							help: 'Wird beim Scrollen abgespielt. Bei „Bewegung reduzieren“ im System automatisch aus.',
+							value: a.meitAnim || '',
+							options: ANIMS,
+							onChange: function (v) { set({ meitAnim: v }); }
+						}),
+						showDelay && el(c.RangeControl, {
+							label: 'Verzögerung (Millisekunden)',
+							min: 0,
+							max: 1500,
+							step: 50,
+							value: a.meitDelay || 0,
+							onChange: function (v) { set({ meitDelay: v || 0 }); }
+						}),
+						el(c.SelectControl, {
+							label: 'Anzeigen',
+							value: a.meitHide || '',
+							options: HIDE,
+							onChange: function (v) { set({ meitHide: v }); }
+						})
+					)
+				)
+			);
+		};
+	}, 'withMeitPanel');
+	addFilter('editor.BlockEdit', 'meit/panel', withPanel);
+
+	/* Kennzeichnung im Editor: kleines Etikett mit der gewählten Animation/Sichtbarkeit */
+	var withBadge = createHOC(function (BlockListBlock) {
+		return function (props) {
+			var a = props.attributes || {};
+			if (!supported(props.name) || (!a.meitAnim && !a.meitHide)) {
+				return el(BlockListBlock, props);
+			}
+			var wrapperProps = Object.assign({}, props.wrapperProps, {
+				'data-meit-anim': a.meitAnim || '',
+				'data-meit-hide': a.meitHide || ''
+			});
+			return el(BlockListBlock, Object.assign({}, props, { wrapperProps: wrapperProps }));
+		};
+	}, 'withMeitBadge');
+	addFilter('editor.BlockListBlock', 'meit/badge', withBadge);
+
+	/* ---------- Eigene Blöcke ---------- */
+
+	function dynamicBlock(name, title, icon, description, attributes, controls) {
+		wp.blocks.registerBlockType(name, {
+			apiVersion: 2,
+			title: title,
+			icon: icon,
+			category: 'meit',
+			description: description,
+			attributes: attributes,
+			supports: { html: false, align: ['wide'] },
+			edit: function (props) {
+				var blockProps = be.useBlockProps();
+				return el(Fragment, null,
+					controls && el(be.InspectorControls, null,
+						el(c.PanelBody, { title: 'Einstellungen', initialOpen: true }, controls(props))
+					),
+					el('div', blockProps, el(SSR, { block: name, attributes: props.attributes }))
+				);
+			},
+			save: function () { return null; }
+		});
+	}
+
+	dynamicBlock('meit/ansprechpartner', 'Ansprechpartner (Foto & Kontakt)', 'businessperson',
+		'Foto, Name, persönlicher Satz, Telefon und E-Mail – schafft Vertrauen.',
+		{ text: { type: 'string', default: 'Bei ME-IT sprechen Sie nicht mit einer Hotline, sondern mit mir. Ich kenne Ihre IT, weil ich sie selbst eingerichtet habe.' } },
+		function (props) {
+			return el(c.TextareaControl, {
+				label: 'Persönlicher Satz',
+				value: props.attributes.text,
+				onChange: function (v) { props.setAttributes({ text: v }); }
+			});
+		});
+
+	dynamicBlock('meit/kontakt', 'Kontaktkarte', 'phone',
+		'Telefon, E-Mail, Adresse und Öffnungszeiten aus den Firmendaten (Customizer).',
+		{ titel: { type: 'string', default: 'So erreichen Sie uns' } },
+		function (props) {
+			return el(c.TextControl, {
+				label: 'Überschrift',
+				value: props.attributes.titel,
+				onChange: function (v) { props.setAttributes({ titel: v }); }
+			});
+		});
+
+	dynamicBlock('meit/formular', 'Kontaktformular', 'email',
+		'Zeigt das Contact-Form-7-Formular (oder E-Mail/Telefon, wenn kein Formular-Plugin aktiv ist).', {}, null);
+
+	dynamicBlock('meit/google', 'Google-Bewertungen', 'location-alt',
+		'Buttons „Bewertungen auf Google“ und „Bewertung schreiben“ – Links im Customizer eintragen.', {}, null);
+
+	dynamicBlock('meit/impressum', 'Impressum-Angaben', 'id',
+		'Pflichtangaben nach § 5 ECG, § 63 GewO und § 25 MedienG aus den Firmendaten im Customizer.', {}, null);
+})(window.wp, window.meitEditor);

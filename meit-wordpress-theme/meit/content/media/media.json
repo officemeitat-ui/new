@@ -1,0 +1,274 @@
+{
+ "michael": {
+  "file": "michael-esterbauer-it-betreuung-hallein.webp",
+  "alt": "Michael Esterbauer, Gründer und Techniker von ME-IT in Hallein, im Porträt",
+  "title": "Michael Esterbauer – ME-IT Hallein",
+  "symbolbild": false,
+  "width": 900,
+  "height": 1274
+ },
+ "logo-stangl": {
+  "file": "referenz-stangl-logo.webp",
+  "alt": "Logo von Stangl – Referenzkunde von ME-IT",
+  "title": "Referenz: Stangl",
+  "symbolbild": false,
+  "width": 600,
+  "height": 318
+ },
+ "logo-cleanos": {
+  "file": "referenz-cleanos-gebaeudereinigung-logo.webp",
+  "alt": "Logo von Cleanos Gebäudereinigung und Facility Service – Referenzkunde von ME-IT",
+  "title": "Referenz: Cleanos",
+  "symbolbild": false,
+  "width": 600,
+  "height": 414
+ },
+ "hero-services": {
+  "file": "it-dienstleistungen-unternehmen-salzburg.webp",
+  "alt": "Büro mit Serverschränken, Bildschirmen und Netzwerktechnik (Symbolbild)",
+  "title": "IT-Dienstleistungen für Unternehmen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 740
+ },
+ "hero-ordination": {
+  "file": "it-fuer-arztpraxen-ordinationen-salzburg.webp",
+  "alt": "Behandlungsraum einer Arztpraxis mit eingeblendeten IT-Symbolen (Symbolbild)",
+  "title": "IT für Arztpraxen und Ordinationen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 545
+ },
+ "hero-neugruender": {
+  "file": "it-fuer-neugruender-start-ups-salzburg.webp",
+  "alt": "Zwei Gründer besprechen am Laptop die IT für ihr neues Unternehmen (Symbolbild)",
+  "title": "IT für Neugründer",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-server": {
+  "file": "windows-server-microsoft-365-betreuung.webp",
+  "alt": "Server-Hardware mit Symbolen der Microsoft-365-Dienste (Symbolbild)",
+  "title": "Windows Server und Microsoft 365",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "hero-netzwerk": {
+  "file": "netzwerk-wlan-unternehmen-salzburg.webp",
+  "alt": "WLAN-Access-Point an der Decke eines Büros mit Netzwerkschränken (Symbolbild)",
+  "title": "Netzwerk und WLAN für Unternehmen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-virtualisierung": {
+  "file": "servervirtualisierung-hyper-v.webp",
+  "alt": "Server mit symbolisch dargestellten virtuellen Maschinen (Symbolbild)",
+  "title": "Servervirtualisierung",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 900
+ },
+ "hero-drucker": {
+  "file": "drucker-plotter-service-hallein.webp",
+  "alt": "Multifunktionsdrucker und Großformat-Plotter in einem Büro (Symbolbild)",
+  "title": "Drucker- und Plotter-Service",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-firewall": {
+  "file": "securepoint-firewall-it-sicherheit.webp",
+  "alt": "Rote Securepoint-Firewall in einem Serverschrank (Symbolbild)",
+  "title": "Firewall und IT-Sicherheit",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-backup": {
+  "file": "cloud-backup-disaster-recovery-unternehmen.webp",
+  "alt": "NAS-Speicher im Serverraum mit symbolischer Cloud-Sicherung (Symbolbild)",
+  "title": "Cloud Backup und Disaster Recovery",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 711
+ },
+ "hero-voip": {
+  "file": "voip-telefonanlage-unternehmen.webp",
+  "alt": "VoIP-Tischtelefone und Netzwerk-Switch auf einem Bürotisch (Symbolbild)",
+  "title": "VoIP und Video-Kommunikation",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "hero-privat": {
+  "file": "pc-hilfe-privatkunden-hallein.webp",
+  "alt": "Ein junger Mann erklärt einer älteren Frau etwas am Laptop",
+  "title": "IT-Hilfe für Privatkunden",
+  "symbolbild": false,
+  "width": 1366,
+  "height": 768
+ },
+ "hero-pc": {
+  "file": "pc-laptop-reparatur-hallein.webp",
+  "alt": "Geöffneter PC und Laptop mit Werkzeug auf einem Arbeitstisch (Symbolbild)",
+  "title": "PC- und Laptop-Service",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 854
+ },
+ "hero-wlan-heim": {
+  "file": "wlan-heimnetzwerk-einrichten.webp",
+  "alt": "WLAN-Router neben Laptop und Smartphone auf einem Schreibtisch zuhause",
+  "title": "WLAN und Heimnetzwerk",
+  "symbolbild": false,
+  "width": 1366,
+  "height": 768
+ },
+ "hero-backup-privat": {
+  "file": "datensicherung-privat-backup.webp",
+  "alt": "Laptop mit externer Festplatte und Schutzschild-Symbol (Symbolbild)",
+  "title": "Backup und Datensicherheit",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "hero-video": {
+  "file": "videoueberwachung-zuhause-hallein.webp",
+  "alt": "Überwachungskamera an einem Wohnhaus in der Abenddämmerung, daneben ein Tablet mit Live-Bild (Symbolbild)",
+  "title": "Videoüberwachung zuhause",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 900
+ },
+ "ordination-schema": {
+  "file": "schema-praxis-it-netzwerk-firewall-backup.webp",
+  "alt": "Schema einer betreuten Praxis-IT: Internet über Firewall, getrenntes Praxisnetz und Patienten-WLAN, e-card/GIN-Zugang, Anmeldung, Behandlungsräume, Röntgen und Geräte, Server sowie Sicherung im Haus und außer Haus",
+  "title": "Schema: sichere Praxis-IT",
+  "symbolbild": false,
+  "width": 1536,
+  "height": 1024
+ },
+ "ordination-entlastung": {
+  "file": "praxis-it-ansprechpartner-aufgaben.webp",
+  "alt": "Übersicht der Aufgaben, die ME-IT für Ordinationen koordiniert: Internet und Provider, Telefonie, e-card- und GIN-Zugang, Software und Wartungsverträge, Hardware, Domains und E-Mail",
+  "title": "Ein Ansprechpartner für die Praxis-IT",
+  "symbolbild": false,
+  "width": 1536,
+  "height": 1024
+ },
+ "firewall-securepoint": {
+  "file": "securepoint-firewall-appliance.webp",
+  "alt": "Rote Securepoint-Firewall-Appliance, in der Hand gehalten, vor einem Serverschrank (Symbolbild)",
+  "title": "Securepoint Firewall",
+  "symbolbild": true,
+  "width": 1100,
+  "height": 1100
+ },
+ "firewall-blackdwarf": {
+  "file": "securepoint-black-dwarf-g5-firewall.webp",
+  "alt": "Securepoint Black Dwarf G5 Firewall auf einem Bürotisch (Symbolbild)",
+  "title": "Securepoint Black Dwarf G5",
+  "symbolbild": true,
+  "width": 1000,
+  "height": 1000
+ },
+ "eset": {
+  "file": "eset-protect-endpoint-security.webp",
+  "alt": "Verpackung von ESET PROTECT Advanced neben einem Laptop mit Sicherheitskonsole (Symbolbild)",
+  "title": "ESET Endpoint Security",
+  "symbolbild": true,
+  "width": 1100,
+  "height": 1100
+ },
+ "monitoring": {
+  "file": "it-monitoring-dashboard.webp",
+  "alt": "Mehrere Monitore mit Dashboards zur Überwachung von Servern und Netzwerk (Symbolbild)",
+  "title": "IT-Monitoring",
+  "symbolbild": true,
+  "width": 1100,
+  "height": 1100
+ },
+ "hyperv": {
+  "file": "hyper-v-virtuelle-maschinen-uebersicht.webp",
+  "alt": "Schematische Hyper-V-Übersicht mit mehreren virtuellen Maschinen und Auslastungsanzeigen (Symbolbild)",
+  "title": "Hyper-V Übersicht",
+  "symbolbild": true,
+  "width": 1300,
+  "height": 867
+ },
+ "cloud-backup-veeam": {
+  "file": "backup-veeam-nas-hornetsecurity.webp",
+  "alt": "Laptop mit Veeam-Oberfläche, NAS-Speicher und Hornetsecurity 365 Total Protection (Symbolbild)",
+  "title": "Backup mit Veeam und NAS",
+  "symbolbild": true,
+  "width": 1300,
+  "height": 867
+ },
+ "drucker-geraete": {
+  "file": "multifunktionsdrucker-buero.webp",
+  "alt": "Zwei Multifunktionsdrucker in einem Büro, an einem wird gerade gearbeitet",
+  "title": "Multifunktionsdrucker",
+  "symbolbild": false,
+  "width": 1200,
+  "height": 675
+ },
+ "server-techniker": {
+  "file": "techniker-serverschrank.webp",
+  "alt": "Techniker arbeitet an einem Serverschrank (Symbolbild)",
+  "title": "Serverbetreuung",
+  "symbolbild": false,
+  "width": 1200,
+  "height": 960
+ },
+ "m365-laptop": {
+  "file": "microsoft-365-apps-laptop.webp",
+  "alt": "Laptop mit den Microsoft-365-Apps auf einem Bürotisch (Symbolbild)",
+  "title": "Microsoft 365",
+  "symbolbild": true,
+  "width": 1045,
+  "height": 799
+ },
+ "voip-telefon": {
+  "file": "voip-tischtelefon-waehlen.webp",
+  "alt": "Finger wählt eine Nummer auf einem VoIP-Tischtelefon",
+  "title": "VoIP-Tischtelefon",
+  "symbolbild": false,
+  "width": 1200,
+  "height": 960
+ },
+ "video-app": {
+  "file": "videoueberwachung-live-bild-smartphone.webp",
+  "alt": "Laptop und Smartphone zeigen Live-Bilder mehrerer Überwachungskameras",
+  "title": "Live-Bild der Kameras am Handy",
+  "symbolbild": false,
+  "width": 1300,
+  "height": 731
+ },
+ "backup-privat-cloud": {
+  "file": "cloud-backup-privat-laptop.webp",
+  "alt": "Laptop auf einem Schreibtisch, darüber ein Cloud-Symbol mit Schloss (Symbolbild)",
+  "title": "Cloud-Backup für zuhause",
+  "symbolbild": true,
+  "width": 1400,
+  "height": 700
+ },
+ "startup-notizbuch": {
+  "file": "it-startpaket-gruender.webp",
+  "alt": "Notizbuch mit der Aufschrift „Startup Business“ und ME-IT-Logo neben Smartphone und Kaffee",
+  "title": "IT-Startpaket für Gründer",
+  "symbolbild": false,
+  "width": 990,
+  "height": 768
+ },
+ "netzwerk-switch": {
+  "file": "wlan-access-points-netzwerk-switch.webp",
+  "alt": "Zwei WLAN-Access-Points vor einem Netzwerk-Switch im Serverraum (Symbolbild)",
+  "title": "Access Points und Switch",
+  "symbolbild": true,
+  "width": 1200,
+  "height": 868
+ }
+}

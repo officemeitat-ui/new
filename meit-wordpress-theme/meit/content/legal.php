@@ -1,0 +1,66 @@
+<?php
+/**
+ * Entwurf: Impressum nach österreichischem Recht (Stand Dezember 2026).
+ *
+ * Grundlagen: § 5 E-Commerce-Gesetz (ECG), § 63 Gewerbeordnung (GewO),
+ * § 25 Mediengesetz (Offenlegung, „kleine Website“). Einzelunternehmen ohne
+ * Firmenbuch-Eintragung – § 14 UGB entfällt. Kein Link zur EU-OS-Plattform:
+ * die Plattform wurde mit 20. Juli 2025 eingestellt (VO (EU) 2024/3228).
+ *
+ * Die Pflichtangaben kommen aus dem Customizer (Block „Impressum-Angaben“),
+ * damit sie mit Fußzeile und Google-Daten übereinstimmen.
+ *
+ * KEINE Rechtsberatung – vor dem Veröffentlichen prüfen lassen.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/helpers.php';
+
+/**
+ * Inhalt der Impressum-Seite (Blöcke).
+ *
+ * @return string
+ */
+function meit_content_impressum() {
+	return meit_b_join(
+		meit_b_h( 'Angaben gemäß § 5 ECG, § 63 GewO und § 25 MedienG' ),
+		meit_b_dynamic( 'meit/impressum' ),
+		meit_b_h( 'Offenlegung nach § 25 Mediengesetz', 3 ),
+		meit_b_p( 'Medieninhaber, Herausgeber und für den Inhalt verantwortlich: ' . esc_html( meit_opt( 'legal_name' ) ) . ', ' . esc_html( meit_address_line() ) . '. Unternehmensgegenstand: ' . esc_html( meit_opt( 'business_purpose' ) ) . '. Die Website informiert über die Leistungen von ' . esc_html( meit_opt( 'company' ) ) . '.' ),
+		meit_b_h( 'Haftung für Inhalte', 3 ),
+		meit_b_p( 'Die Inhalte dieser Website werden mit größtmöglicher Sorgfalt erstellt und regelmäßig geprüft. Für Richtigkeit, Vollständigkeit und Aktualität können wir dennoch keine Gewähr übernehmen. Fachbeiträge ersetzen keine individuelle Beratung.' ),
+		meit_b_h( 'Haftung für Links', 3 ),
+		meit_b_p( 'Diese Website enthält Links zu Websites Dritter. Auf deren Inhalte haben wir keinen Einfluss; verantwortlich ist der jeweilige Anbieter. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Werden uns solche bekannt, entfernen wir den Link umgehend.' ),
+		meit_b_h( 'Urheberrecht und Bildnachweise', 3 ),
+		meit_b_p( 'Texte, Grafiken und Fotos dieser Website unterliegen dem österreichischen Urheberrecht. Eine Verwendung außerhalb der gesetzlichen Grenzen bedarf unserer schriftlichen Zustimmung. Bildnachweise: eigene Fotos von ' . esc_html( meit_opt( 'founder' ) ) . ', Pixabay, Canva; Symbolbilder teilweise mit KI-Werkzeugen erstellt. Logos von Referenzkunden: Rechte bei den jeweiligen Unternehmen.' ),
+		meit_b_h( 'Hinweis zum Einsatz von künstlicher Intelligenz', 3 ),
+		meit_b_p( 'Beim Erstellen von Symbolbildern und Textentwürfen setzen wir teilweise KI-Werkzeuge ein. Alle Inhalte werden vor der Veröffentlichung von ' . esc_html( meit_opt( 'company' ) ) . ' fachlich geprüft, überarbeitet und freigegeben; die Verantwortung liegt bei uns. Als „Symbolbild“ gekennzeichnete Bilder zeigen keine realen Kunden, Mitarbeitenden oder Situationen.' ),
+		meit_b_h( 'Streitbeilegung', 3 ),
+		meit_b_p( 'Die EU-Plattform zur Online-Streitbeilegung wurde am 20. Juli 2025 eingestellt; ein Link darauf ist daher nicht mehr vorgesehen. Bei Fragen oder Beschwerden erreichen Sie uns direkt unter den oben genannten Kontaktdaten.' )
+	);
+}
+
+/**
+ * Baustein für die Datenschutzerklärung: was diese Website technisch tut.
+ * Als Block-Vorlage verfügbar – ergänzt die bestehende Datenschutzerklärung, ersetzt sie nicht.
+ *
+ * @return string
+ */
+function meit_content_privacy_section() {
+	return meit_b_join(
+		meit_b_h( 'Technik dieser Website', 3 ),
+		meit_b_list(
+			array(
+				'<strong>Schriftarten:</strong> werden direkt von unserem Server geladen; es werden keine Daten an Google Fonts oder andere Schriftanbieter übertragen.',
+				'<strong>Keine Tracking-Cookies durch das Theme:</strong> Das Website-Design selbst setzt keine Cookies und lädt keine externen Skripte. Cookies anderer Dienste (z. B. Statistik) werden nur nach Ihrer Einwilligung im Cookie-Banner gesetzt.',
+				'<strong>Google Maps:</strong> Wir verlinken auf Google Maps, binden die Karte aber nicht ein. Erst wenn Sie auf „Route planen“ klicken, öffnet sich Google Maps und es gelten die Datenschutzbestimmungen von Google.',
+				'<strong>Kontaktformular:</strong> Ihre Angaben verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und löschen sie, wenn sie dafür nicht mehr benötigt werden und keine Aufbewahrungspflichten bestehen.',
+				'<strong>Server-Protokolle:</strong> Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite) zur sicheren Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO).',
+			),
+			'meit-checklist'
+		)
+	);
+}

@@ -1,4 +1,4 @@
-/* ME-IT – Ergänzungen nur für den Block-Editor. */
+/* ME-IT – Ergänzungen nur für den Block-Editor (Baukasten). */
 
 body {
 	color: #46536a;
@@ -15,4 +15,15 @@ body {
 /* Zoom-Statement im Editor ohne Scroll-Effekt */
 .meit-zoom-statement {
 	min-height: 0;
+}
+
+/* Markierung für gewählte Animation / Sichtbarkeit (Details stehen in der Seitenleiste) */
+[data-meit-anim]:not([data-meit-anim=""]) {
+	outline: 2px dashed rgba(0, 188, 212, 0.65) !important;
+	outline-offset: 4px;
+}
+[data-meit-hide="mobile"],
+[data-meit-hide="desktop"] {
+	outline: 2px dashed rgba(245, 158, 11, 0.8) !important;
+	outline-offset: 4px;
 }

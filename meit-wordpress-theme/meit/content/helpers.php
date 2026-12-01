@@ -279,9 +279,12 @@ function meit_b_stats( $stats, $min = '12rem' ) {
 	$items = array();
 	foreach ( $stats as $s ) {
 		$items[] = meit_b_group(
-			array(
-				meit_b_p( $s[0], 'meit-stat__num' . ( ! empty( $s[2] ) ? ' count-up' : '' ) ),
-				meit_b_p( $s[1] ),
+			array_filter(
+				array(
+					meit_b_p( $s[0], 'meit-stat__num' . ( ! empty( $s[2] ) ? ' count-up' : '' ) ),
+					meit_b_p( $s[1] ),
+					! empty( $s[3] ) ? meit_b_p( $s[3], 'meit-cite' ) : '',
+				)
 			),
 			array(
 				'layout' => 'flow',
@@ -387,6 +390,125 @@ function meit_b_columns( $cols, $class = '', $align = 'wide', $valign = 'center'
 	}
 	$cls = meit_b_cls( array( 'wp-block-columns', $align ? 'align' . $align : '', $valign ? 'are-vertically-aligned-' . $valign : '', $class ) );
 	return meit_b_wrap( 'columns', $attrs, '<div class="' . $cls . '">' . implode( "\n\n", $inner ) . '</div>' );
+}
+
+/**
+ * Bild-Block aus der Mediathek (Theme-Bild per Schlüssel aus content/media/media.json).
+ * Gibt '' zurück, wenn das Bild nicht importiert ist – die Seite funktioniert dann ohne Bild.
+ *
+ * @param string $key Schlüssel.
+ * @param array  $o   size, class, caption, align.
+ */
+function meit_b_image( $key, $o = array() ) {
+	if ( ! function_exists( 'meit_media_id' ) ) {
+		return '';
+	}
+	$id = meit_media_id( $key );
+	if ( ! $id ) {
+		return '';
+	}
+	$size = isset( $o['size'] ) ? $o['size'] : 'large';
+	$src  = wp_get_attachment_image_url( $id, $size );
+	if ( ! $src ) {
+		return '';
+	}
+	$alt   = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+	$attrs = array(
+		'id'              => $id,
+		'sizeSlug'        => $size,
+		'linkDestination' => 'none',
+	);
+	if ( ! empty( $o['align'] ) ) {
+		$attrs['align'] = $o['align'];
+	}
+	if ( ! empty( $o['class'] ) ) {
+		$attrs['className'] = $o['class'];
+	}
+	$cls  = meit_b_cls( array( 'wp-block-image', ! empty( $o['align'] ) ? 'align' . $o['align'] : '', 'size-' . $size, isset( $o['class'] ) ? $o['class'] : '' ) );
+	$html = '<figure class="' . $cls . '"><img src="' . esc_url( $src ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/>';
+	if ( ! empty( $o['caption'] ) ) {
+		$html .= '<figcaption class="wp-element-caption">' . meit_b_amp( $o['caption'] ) . '</figcaption>';
+	}
+	$html .= '</figure>';
+	return meit_b_wrap( 'image', $attrs, $html );
+}
+
+/**
+ * „Kurz gesagt“-Box: direkte Antwort in 2–3 Sätzen (für Leser, Google und KI-Suchen).
+ */
+function meit_b_answer( $html ) {
+	return meit_b_group(
+		array(
+			meit_b_p( 'Kurz gesagt', 'meit-answer__label' ),
+			meit_b_p( $html ),
+		),
+		array(
+			'align'  => 'wide',
+			'class'  => 'meit-answer',
+			'layout' => array(
+				'type'           => 'constrained',
+				'contentSize'    => '860px',
+				'justifyContent' => 'left',
+			),
+		)
+	);
+}
+
+/**
+ * Tipp von Michael: persönlicher, praktischer Rat mit Porträt.
+ */
+function meit_b_tip( $html, $title = 'Mein Tipp' ) {
+	$img = meit_b_image( 'michael', array( 'size' => 'thumbnail', 'class' => 'meit-tip__photo' ) );
+	return meit_b_group(
+		array(
+			$img,
+			meit_b_group(
+				array(
+					meit_b_p( $title, 'meit-tip__label' ),
+					meit_b_p( $html ),
+					meit_b_p( '– Michael Esterbauer, ME-IT', 'meit-tip__sign' ),
+				),
+				array(
+					'layout' => 'flow',
+					'class'  => 'meit-tip__body',
+				)
+			),
+		),
+		array(
+			'align'  => 'wide',
+			'class'  => 'meit-tip',
+			'layout' => 'flow',
+		)
+	);
+}
+
+/**
+ * Eigener, serverseitig gerenderter ME-IT-Block (z. B. meit/ansprechpartner).
+ */
+function meit_b_dynamic( $name, $attrs = array() ) {
+	return '<!-- wp:' . $name . ' ' . ( $attrs ? serialize_block_attributes( $attrs ) . ' ' : '' ) . '/-->';
+}
+
+/**
+ * Referenz-Logos nebeneinander.
+ */
+function meit_b_logos( $keys ) {
+	$items = array();
+	foreach ( $keys as $key ) {
+		$items[] = meit_b_image( $key, array( 'size' => 'medium' ) );
+	}
+	$items = array_filter( $items );
+	if ( ! $items ) {
+		return '';
+	}
+	return meit_b_group(
+		$items,
+		array(
+			'align'  => 'wide',
+			'class'  => 'meit-logos',
+			'layout' => 'flex',
+		)
+	);
 }
 
 /**

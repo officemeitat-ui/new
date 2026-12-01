@@ -50,7 +50,10 @@ if ( meit_show_cta_band() ) {
 				<a href="mailto:<?php echo esc_attr( antispambot( meit_opt( 'email' ) ) ); ?>"><?php echo esc_html( antispambot( meit_opt( 'email' ) ) ); ?></a>
 			</address>
 			<?php if ( meit_opt( 'maps_url' ) ) : ?>
-				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Route planen', 'meit' ); ?></a>
+				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Route planen', 'meit' ); ?></a><br>
+			<?php endif; ?>
+			<?php if ( meit_opt( 'google_profile' ) ) : ?>
+				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'google_profile' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'sparkles' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Bewertungen auf Google', 'meit' ); ?></a>
 			<?php endif; ?>
 		</div>
 

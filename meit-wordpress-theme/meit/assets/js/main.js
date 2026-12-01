@@ -131,6 +131,8 @@
 
 	function collect(container) {
 		Array.prototype.forEach.call(container.children, function (el) {
+			// Im Editor gewählte Animation (Baukasten) hat Vorrang vor der automatischen.
+			if (el.hasAttribute('data-reveal')) { return; }
 			if (el.matches('.alignfull, .meit-zoom-statement, script, style')) {
 				if (el.matches('.alignfull:not(.meit-zoom-statement)')) { collect(el); }
 				return;
@@ -151,7 +153,11 @@
 	var content = $('.entry-content');
 	if (content) { collect(content); }
 
-	var revealTargets = $$('[data-reveal]');
+	var revealTargets = $$('[data-reveal]:not([data-reveal="none"])');
+	revealTargets.forEach(function (el) {
+		var delay = el.getAttribute('data-reveal-delay');
+		if (delay) { el.style.transitionDelay = parseInt(delay, 10) + 'ms'; }
+	});
 	if ('IntersectionObserver' in window) {
 		var io = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
@@ -235,7 +241,7 @@
 	var heroes = $$('[data-hero]');
 	var zoomBgs = $$('[data-zoom-scroll]');
 	var statements = $$('.meit-zoom-statement.is-enhanced');
-	var zoomImages = $$('.meit-zoom-image, .wp-block-image.is-style-zoom');
+	var zoomImages = $$('.meit-zoom-image, .wp-block-image.is-style-zoom, .meit-scroll-zoom, .meit-parallax');
 	var timelines = $$('.meit-timeline');
 	var ticking = false;
 
