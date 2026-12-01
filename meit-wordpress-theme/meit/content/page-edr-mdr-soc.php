@@ -122,7 +122,10 @@ return array(
 					'12rem'
 				),
 			),
-			'dark'
+			'dark',
+			'',
+			'',
+			'tilt-top'
 		),
 
 		// 1c. Die häufigsten Gefahren – und was dagegen hilft.

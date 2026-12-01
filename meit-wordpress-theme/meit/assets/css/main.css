@@ -1991,3 +1991,140 @@ body:not(.has-dark-hero) .site-header::before {
 .author-box a {
 	color: var(--cyan-dark);
 }
+
+/* ---------- Schwebender Kontakt-Button ---------- */
+
+.quick-contact {
+	position: fixed;
+	right: max(1rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	z-index: 90;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 0.7rem;
+}
+.quick-contact__toggle {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 3.6rem;
+	height: 3.6rem;
+	border: 0;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	color: var(--ink);
+	cursor: pointer;
+	box-shadow: 0 14px 34px -10px rgba(0, 188, 212, 0.75), 0 0 0 0 rgba(0, 188, 212, 0.5);
+	transition: transform 0.4s var(--ease-expo), box-shadow 0.4s;
+	animation: meit-qc-ping 3.2s 2s 3;
+}
+.quick-contact__toggle:hover {
+	transform: scale(1.06);
+}
+.quick-contact__toggle .meit-svg {
+	width: 1.6rem;
+	height: 1.6rem;
+}
+.quick-contact__open,
+.quick-contact__close {
+	grid-area: 1 / 1;
+	display: grid;
+	transition: transform 0.4s var(--ease-expo), opacity 0.25s;
+}
+.quick-contact__close,
+.quick-contact.is-open .quick-contact__open {
+	opacity: 0;
+	transform: rotate(-90deg) scale(0.6);
+}
+.quick-contact.is-open .quick-contact__close {
+	opacity: 1;
+	transform: none;
+}
+.quick-contact__list {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.quick-contact__item {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.55rem 1rem 0.55rem 0.55rem;
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ink);
+	text-decoration: none;
+	box-shadow: 0 12px 30px -12px rgba(10, 18, 32, 0.4), 0 0 0 1px rgba(10, 18, 32, 0.06);
+	transition: transform 0.3s var(--ease-expo), box-shadow 0.3s;
+}
+.quick-contact__item:hover {
+	transform: translateX(-4px);
+	color: var(--ink);
+}
+.quick-contact__icon {
+	display: grid;
+	place-items: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	border-radius: 50%;
+	background: var(--ink);
+	color: var(--cyan-2);
+	flex: none;
+}
+.quick-contact__icon--wa {
+	background: #25d366;
+	color: #fff;
+}
+.quick-contact__icon .meit-svg {
+	width: 1.15rem;
+	height: 1.15rem;
+}
+.quick-contact__label {
+	display: grid;
+	font-weight: 650;
+	font-size: 0.92rem;
+	line-height: 1.2;
+}
+.quick-contact__label small {
+	font-weight: 400;
+	font-size: 0.78rem;
+	color: var(--slate);
+}
+/* Mit JavaScript: Liste erst nach Klick; ohne JavaScript nur der Anruf-Link */
+.js .quick-contact__list {
+	visibility: hidden;
+}
+.js .quick-contact__list li {
+	opacity: 0;
+	transform: translateY(12px) scale(0.9);
+	transition: opacity 0.25s, transform 0.45s var(--ease-expo);
+}
+.js .quick-contact.is-open .quick-contact__list {
+	visibility: visible;
+}
+.js .quick-contact.is-open .quick-contact__list li {
+	opacity: 1;
+	transform: none;
+}
+.js .quick-contact.is-open .quick-contact__list li:nth-last-child(2) { transition-delay: 0.04s; }
+.js .quick-contact.is-open .quick-contact__list li:nth-last-child(3) { transition-delay: 0.08s; }
+.js .quick-contact.is-open .quick-contact__list li:nth-last-child(4) { transition-delay: 0.12s; }
+html:not(.js) .quick-contact__toggle,
+html:not(.js) .quick-contact__list li:not(:first-child) {
+	display: none;
+}
+body.nav-open .quick-contact {
+	display: none;
+}
+@keyframes meit-qc-ping {
+	0%, 70% { box-shadow: 0 14px 34px -10px rgba(0, 188, 212, 0.75), 0 0 0 0 rgba(0, 188, 212, 0.5); }
+	100% { box-shadow: 0 14px 34px -10px rgba(0, 188, 212, 0.75), 0 0 0 18px rgba(0, 188, 212, 0); }
+}
+@media print {
+	.quick-contact {
+		display: none;
+	}
+}

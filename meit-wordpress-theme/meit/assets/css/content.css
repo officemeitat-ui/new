@@ -1210,3 +1210,227 @@ dl.meit-legal-data dt {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
+
+/* ---------- Google-Karte (2-Klick) ---------- */
+
+.meit-map__frame {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+	background:
+		radial-gradient(circle at 50% 45%, rgba(0, 188, 212, 0.16), transparent 45%),
+		linear-gradient(rgba(10, 18, 32, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+		linear-gradient(90deg, rgba(10, 18, 32, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+		var(--mist);
+}
+.meit-map__frame iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+.meit-map__consent {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	padding: 1.5rem;
+	text-align: center;
+}
+.meit-map__pin {
+	display: grid;
+	place-items: center;
+	width: 3.4rem;
+	height: 3.4rem;
+	border-radius: 50% 50% 50% 0;
+	transform: rotate(-45deg);
+	background: var(--ink);
+	color: var(--cyan-2);
+	box-shadow: 0 12px 30px -10px rgba(10, 18, 32, 0.5);
+	animation: meit-bob 4s ease-in-out infinite;
+}
+.meit-map__pin .meit-svg {
+	transform: rotate(45deg);
+	width: 1.4rem;
+	height: 1.4rem;
+}
+.meit-map__address {
+	margin: 0.3rem 0 0;
+	color: var(--ink);
+}
+.meit-map__remember {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: 0.88rem;
+	cursor: pointer;
+}
+.meit-map__note {
+	max-width: 34rem;
+	margin: 0;
+	font-size: 0.8rem;
+	color: #6b778a;
+}
+
+/* ---------- Tabs ---------- */
+
+.meit-tabs__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-bottom: 1.5rem;
+	padding: 0.35rem;
+	border-radius: 999px;
+	background: var(--mist);
+	border: 1px solid var(--line);
+	width: fit-content;
+	max-width: 100%;
+}
+.meit-tabs__tab {
+	padding: 0.65rem 1.25rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--slate);
+	font: 600 0.97rem/1.2 var(--font-display);
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.meit-tabs__tab:hover {
+	color: var(--ink);
+}
+.meit-tabs__tab[aria-selected="true"] {
+	background: var(--ink);
+	color: #fff;
+	box-shadow: 0 8px 20px -10px rgba(10, 18, 32, 0.6);
+}
+.meit-tab + .meit-tab {
+	margin-top: 2rem;
+}
+.meit-tabs.is-enhanced .meit-tab + .meit-tab {
+	margin-top: 0;
+}
+.meit-tabs.is-enhanced .meit-tab__title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+}
+.meit-tab__panel > * + * {
+	margin-top: 1rem;
+}
+.meit-tabs.is-enhanced .meit-tab:not([hidden]) {
+	animation: meit-tab-in 0.45s var(--ease-expo);
+}
+.is-style-section-dark .meit-tabs__list {
+	background: rgba(255, 255, 255, 0.05);
+	border-color: rgba(255, 255, 255, 0.1);
+}
+.is-style-section-dark .meit-tabs__tab {
+	color: #c3cddb;
+}
+.is-style-section-dark .meit-tabs__tab[aria-selected="true"] {
+	background: var(--cyan);
+	color: var(--ink);
+}
+@keyframes meit-tab-in {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: none; }
+}
+/* Im Editor */
+.meit-tab__title-input input {
+	font-family: var(--font-display);
+	font-weight: 600;
+}
+
+/* ---------- Kundenstimme (Zitat-Block) ---------- */
+
+.wp-block-quote.is-style-testimonial {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	margin: 0;
+	padding: 2.4rem 1.6rem 1.6rem !important;
+	border: 1px solid var(--line) !important;
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: var(--shadow-soft);
+	font-size: 1.02rem;
+	line-height: 1.65;
+	color: var(--ink);
+}
+.wp-block-quote.is-style-testimonial::before {
+	content: "“";
+	position: absolute;
+	top: -0.2rem;
+	left: 1.3rem;
+	font: 700 4.5rem/1 var(--font-display);
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.wp-block-quote.is-style-testimonial p {
+	margin: 0;
+}
+.wp-block-quote.is-style-testimonial cite {
+	margin-top: auto;
+	font-style: normal;
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--cyan-dark);
+}
+.is-style-section-dark .wp-block-quote.is-style-testimonial {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.1) !important;
+	color: #e4eaf2;
+}
+
+/* ---------- Form-Übergänge zwischen Sektionen ---------- */
+
+.is-style-section { --section-bg: #fff; }
+.is-style-section-mist { --section-bg: var(--mist); }
+.is-style-section-dark,
+.meit-zoom-statement { --section-bg: var(--ink); }
+.meit-shape {
+	position: absolute;
+	left: 0;
+	right: 0;
+	max-width: none !important;
+	margin: 0 !important;
+	z-index: 1;
+	height: clamp(28px, 5vw, 80px);
+	color: #fff;
+	line-height: 0;
+	pointer-events: none;
+}
+.meit-shape svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.meit-shape--bottom {
+	bottom: -1px;
+}
+.meit-shape--top {
+	top: -1px;
+	transform: rotate(180deg);
+}
+/* Unten: Farbe der folgenden Sektion */
+:has(+ .is-style-section-mist) > .meit-shape--bottom { color: var(--mist); }
+:has(+ .is-style-section-dark) > .meit-shape--bottom,
+:has(+ .meit-zoom-statement) > .meit-shape--bottom { color: var(--ink); }
+:has(+ .is-style-section) > .meit-shape--bottom { color: #fff; }
+/* Oben: Farbe der vorigen Sektion */
+.is-style-section-mist + * > .meit-shape--top { color: var(--mist); }
+.is-style-section-dark + * > .meit-shape--top,
+.meit-zoom-statement + * > .meit-shape--top { color: var(--ink); }
+.is-style-section + * > .meit-shape--top { color: #fff; }
+/* Erste Sektion direkt unter dem Seitenkopf: dunkel wie der Kopf */
+.entry-content > .has-meit-shape:first-child > .meit-shape--top { color: var(--ink); }

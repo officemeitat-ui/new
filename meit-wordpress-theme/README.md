@@ -13,6 +13,7 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Da
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
 | Design | Dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
 | Zoom-Effekte | Hintergrund zoomt beim Scrollen heran; Ken-Burns-Zoom auf Seitenkopf-Bildern; Inhalte blenden gestaffelt mit Zoom ein; großes **Zoom-Statement** (Text zoomt, Kreis öffnet sich); Seitenwechsel mit Zoom; 3D-Neigung; Lichtkegel auf Karten; Zahlen zählen hoch |
 | Rücksicht | Alle Effekte aus bei „Bewegung reduzieren“ oder per Schalter im Customizer; ohne JavaScript ist alles sofort sichtbar |
@@ -44,7 +45,8 @@ Best Practices 100, SEO 100, CLS 0. Alle ~1.700 Blöcke der Seiten öffnen im Ed
    - Auf **Inhalte einrichten** klicken.
 5. **All in One SEO**: Titel und Beschreibungen der bestehenden Seiten bleiben erhalten. Für `/edr-mdr-soc/` eintragen (Vorschläge
    stehen im Feld „ME-IT: Seitenkopf & SEO“). Den Abschnitt „Technik dieser Website“ (Vorlage) in die Datenschutzerklärung übernehmen.
-6. **Colibri Page Builder Pro** und **Colibri WP** deaktivieren.
+6. **Colibri Page Builder Pro**, **Colibri WP** und **Chaty** deaktivieren (der Kontakt-Button ist jetzt im Theme;
+   WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]`
 
@@ -86,7 +88,10 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 - **Baukasten-Panel**: Block auswählen → Seitenleiste → „ME-IT: Animation & Sichtbarkeit“. Gestrichelter Rahmen im Editor:
   türkis = Animation gesetzt, orange = nur auf einem Gerätetyp sichtbar.
 - **Symbole**: Karte auswählen → „ME-IT: Symbol der Karte“.
-- **Eigene Blöcke**: + → „ME-IT Baukasten“. **Vorlagen**: + → Vorlagen → ME-IT.
+- **Eigene Blöcke**: + → „ME-IT Baukasten“ (Ansprechpartner, Kontaktkarte, Formular, Google-Bewertungen, Google-Karte, Tabs,
+  Impressum-Angaben). **Vorlagen**: + → Vorlagen → ME-IT (18 Stück, u. a. Tabs, Kundenstimmen, Karte, Sektion mit Welle).
+- **Form-Übergänge**: Sektion (Gruppe) auswählen → „ME-IT: Animation & Sichtbarkeit“ → „Übergang zur Nachbar-Sektion“.
+- **Kundenstimmen**: nur echte Zitate mit Einverständnis der Kunden verwenden (Vorlage „Kundenstimmen“).
 - **Block-Stile**:
   - Gruppe: Sektion (weiß/hellgrau/dunkel), Karte, Glas-Karte
   - Liste: Häkchen-Liste

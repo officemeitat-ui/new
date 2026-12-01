@@ -45,6 +45,8 @@ function meit_defaults() {
 		'authority'      => 'Bezirkshauptmannschaft Hallein',
 		'chamber'        => 'Wirtschaftskammer Salzburg',
 		'lang_at'        => true,
+		'quick_contact'  => true,
+		'whatsapp'       => '',
 		'cf7_id'         => '',
 		'seo_fallback'   => true,
 		'schema'         => true,
@@ -122,6 +124,7 @@ add_action(
 			'facebook'       => __( 'Facebook (URL)', 'meit' ),
 			'instagram'      => __( 'Instagram (URL)', 'meit' ),
 			'cf7_id'         => __( 'Contact Form 7: Formular-ID (leer = erstes Formular)', 'meit' ),
+			'whatsapp'       => __( 'WhatsApp-Nummer für den Kontakt-Button (z. B. +43 664 1234567; leer = kein WhatsApp)', 'meit' ),
 		);
 		$defaults    = meit_defaults();
 
@@ -166,6 +169,7 @@ add_action(
 			'cta_band'     => __( 'Kontaktband über der Fußzeile auf allen Seiten', 'meit' ),
 			'effects'      => __( 'Zoom- und Scroll-Effekte (bei „Bewegung reduzieren“ im System immer aus)', 'meit' ),
 			'lang_at'      => __( 'Sprache als Deutsch (Österreich) kennzeichnen (lang="de-AT", og:locale de_AT)', 'meit' ),
+			'quick_contact' => __( 'Schwebender Kontakt-Button unten rechts (Anrufen, WhatsApp, E-Mail) – ersetzt Plugins wie Chaty', 'meit' ),
 		);
 		foreach ( $toggles as $key => $label ) {
 			$wp_customize->add_setting(

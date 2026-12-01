@@ -93,7 +93,10 @@ return array(
 					)
 				),
 			),
-			'mist'
+			'mist',
+			'',
+			'',
+			'wave-top'
 		),
 		meit_b_zoom(
 			'Angriffe passieren nachts. <em>Wir schauen trotzdem hin.</em>',
@@ -163,7 +166,10 @@ return array(
 				meit_b_head( 'Technik, mit der wir arbeiten', 'Bewährte Hersteller statt Experimente', '', 'center' ),
 				meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Securepoint', 'ESET', 'Hornetsecurity', 'Veeam', 'Entra ID', 'Microsoft Teams', 'HP DesignJet' ), 'meit-marquee' ),
 			),
-			'mist'
+			'mist',
+			'',
+			'',
+			'curve-top'
 		),
 		meit_b_section(
 			array(

@@ -56,7 +56,8 @@ function meit_content_privacy_section() {
 			array(
 				'<strong>Schriftarten:</strong> werden direkt von unserem Server geladen; es werden keine Daten an Google Fonts oder andere Schriftanbieter übertragen.',
 				'<strong>Keine Tracking-Cookies durch das Theme:</strong> Das Website-Design selbst setzt keine Cookies und lädt keine externen Skripte. Cookies anderer Dienste (z. B. Statistik) werden nur nach Ihrer Einwilligung im Cookie-Banner gesetzt.',
-				'<strong>Google Maps:</strong> Wir verlinken auf Google Maps, binden die Karte aber nicht ein. Erst wenn Sie auf „Route planen“ klicken, öffnet sich Google Maps und es gelten die Datenschutzbestimmungen von Google.',
+				'<strong>Kontakt-Button und WhatsApp:</strong> Der Kontakt-Button unten rechts lädt nichts von Dritten. Erst wenn Sie „WhatsApp“ wählen, wird WhatsApp (Meta) geöffnet und es gelten dessen Datenschutzbestimmungen.',
+				'<strong>Google Maps:</strong> Eine Karte von Google Maps wird erst geladen, wenn Sie auf „Karte laden“ klicken (2-Klick-Lösung). Erst dann werden Daten wie Ihre IP-Adresse an Google übertragen (Art. 6 Abs. 1 lit. a DSGVO, Einwilligung durch den Klick). Wählen Sie „Karten künftig automatisch laden“, speichert Ihr Browser diese Entscheidung lokal; Sie können sie durch Löschen der Website-Daten im Browser widerrufen. Links auf Google Maps („Route planen“) übertragen erst beim Anklicken Daten.',
 				'<strong>Kontaktformular:</strong> Ihre Angaben verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage (Art. 6 Abs. 1 lit. b DSGVO) und löschen sie, wenn sie dafür nicht mehr benötigt werden und keine Aufbewahrungspflichten bestehen.',
 				'<strong>Server-Protokolle:</strong> Beim Aufruf der Website verarbeitet unser Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite) zur sicheren Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO).',
 			),

@@ -54,6 +54,16 @@ return array(
 		),
 		meit_b_section(
 			array(
+				meit_b_head( 'Anfahrt', 'So finden Sie uns', 'Unser Büro liegt in der Wiestal Landesstraße 45 in Hallein. Die Karte wird erst geladen, wenn Sie sie anklicken.', 'center' ),
+				meit_b_dynamic( 'meit/karte', array( 'align' => 'wide' ) ),
+			),
+			'mist',
+			'',
+			'',
+			'wave-top'
+		),
+		meit_b_section(
+			array(
 				meit_b_head( 'So geht es weiter', 'Nach Ihrer Anfrage' ),
 				meit_b_steps(
 					array(
@@ -63,8 +73,7 @@ return array(
 					),
 					'15rem'
 				),
-			),
-			'mist'
+			)
 		)
 	),
 );

@@ -46,10 +46,21 @@
 		settings.attributes = Object.assign({}, settings.attributes, {
 			meitAnim: { type: 'string', default: '' },
 			meitDelay: { type: 'number', default: 0 },
-			meitHide: { type: 'string', default: '' }
+			meitHide: { type: 'string', default: '' },
+			meitShape: { type: 'string', default: '' }
 		});
 		return settings;
 	});
+
+	var SHAPES = [
+		{ label: 'Kein Übergang', value: '' },
+		{ label: 'Welle oben', value: 'wave-top' },
+		{ label: 'Welle unten', value: 'wave-bottom' },
+		{ label: 'Schräge oben', value: 'tilt-top' },
+		{ label: 'Schräge unten', value: 'tilt-bottom' },
+		{ label: 'Bogen oben', value: 'curve-top' },
+		{ label: 'Bogen unten', value: 'curve-bottom' }
+	];
 
 	/* ---------- Symbol-Auswahl für Karten ---------- */
 
@@ -125,6 +136,13 @@
 							value: a.meitHide || '',
 							options: HIDE,
 							onChange: function (v) { set({ meitHide: v }); }
+						}),
+						props.name === 'core/group' && el(c.SelectControl, {
+							label: 'Übergang zur Nachbar-Sektion (Form)',
+							help: 'Welle, Schräge oder Bogen – die Farbe passt sich der angrenzenden Sektion an.',
+							value: a.meitShape || '',
+							options: SHAPES,
+							onChange: function (v) { set({ meitShape: v }); }
 						})
 					)
 				)
@@ -203,4 +221,86 @@
 
 	dynamicBlock('meit/impressum', 'Impressum-Angaben', 'id',
 		'Pflichtangaben nach § 5 ECG, § 63 GewO und § 25 MedienG aus den Firmendaten im Customizer.', {}, null);
+
+	dynamicBlock('meit/karte', 'Google-Karte (2-Klick, DSGVO)', 'location',
+		'Karte wird erst nach Klick von Google geladen. Ohne Angabe wird die Firmenadresse gezeigt.',
+		{
+			query: { type: 'string', default: '' },
+			height: { type: 'number', default: 420 },
+			zoom: { type: 'number', default: 15 }
+		},
+		function (props) {
+			var a = props.attributes;
+			return el(Fragment, null,
+				el(c.TextControl, {
+					label: 'Ort oder Adresse (leer = Firmenadresse)',
+					value: a.query,
+					onChange: function (v) { props.setAttributes({ query: v }); }
+				}),
+				el(c.RangeControl, {
+					label: 'Höhe (Pixel)', min: 240, max: 900, step: 20, value: a.height,
+					onChange: function (v) { props.setAttributes({ height: v || 420 }); }
+				}),
+				el(c.RangeControl, {
+					label: 'Zoom', min: 5, max: 19, value: a.zoom,
+					onChange: function (v) { props.setAttributes({ zoom: v || 15 }); }
+				})
+			);
+		});
+
+	/* ---------- Tabs: Container + einzelne Tabs mit beliebigem Inhalt ---------- */
+
+	var InnerBlocks = be.InnerBlocks;
+
+	wp.blocks.registerBlockType('meit/tabs', {
+		apiVersion: 2,
+		title: 'Tabs',
+		icon: 'index-card',
+		category: 'meit',
+		description: 'Inhalte in Reitern. Ohne JavaScript und für Google stehen alle Reiter untereinander.',
+		supports: { html: false, align: ['wide'] },
+		edit: function () {
+			var blockProps = be.useBlockProps({ className: 'meit-tabs' });
+			return el('div', blockProps,
+				el(InnerBlocks, {
+					allowedBlocks: ['meit/tab'],
+					template: [['meit/tab', { title: 'Erster Reiter' }], ['meit/tab', { title: 'Zweiter Reiter' }]],
+					renderAppender: InnerBlocks.ButtonBlockAppender
+				})
+			);
+		},
+		save: function () {
+			return el('div', be.useBlockProps.save({ className: 'meit-tabs' }), el(InnerBlocks.Content));
+		}
+	});
+
+	wp.blocks.registerBlockType('meit/tab', {
+		apiVersion: 2,
+		title: 'Reiter',
+		icon: 'excerpt-view',
+		category: 'meit',
+		parent: ['meit/tabs'],
+		attributes: { title: { type: 'string', default: '' } },
+		supports: { html: false, reusable: false },
+		edit: function (props) {
+			var blockProps = be.useBlockProps({ className: 'meit-tab' });
+			return el('section', blockProps,
+				el(c.TextControl, {
+					className: 'meit-tab__title-input',
+					label: 'Titel des Reiters',
+					value: props.attributes.title,
+					onChange: function (v) { props.setAttributes({ title: v }); }
+				}),
+				el('div', { className: 'meit-tab__panel' },
+					el(InnerBlocks, { template: [['core/paragraph', { placeholder: 'Inhalt des Reiters …' }]] })
+				)
+			);
+		},
+		save: function (props) {
+			return el('section', be.useBlockProps.save({ className: 'meit-tab' }),
+				el('h3', { className: 'meit-tab__title' }, props.attributes.title),
+				el('div', { className: 'meit-tab__panel' }, el(InnerBlocks.Content))
+			);
+		}
+	});
 })(window.wp, window.meitEditor);

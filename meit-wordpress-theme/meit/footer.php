@@ -70,6 +70,11 @@ if ( meit_show_cta_band() ) {
 	</div>
 </footer>
 
-<?php wp_footer(); ?>
+<?php
+if ( meit_opt( 'quick_contact' ) && ! is_page( 'contact' ) ) {
+	get_template_part( 'template-parts/quick-contact' );
+}
+wp_footer();
+?>
 </body>
 </html>

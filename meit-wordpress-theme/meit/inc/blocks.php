@@ -43,6 +43,13 @@ add_action(
 				'label' => __( 'Zoom beim Scrollen', 'meit' ),
 			)
 		);
+		register_block_style(
+			'core/quote',
+			array(
+				'name'  => 'testimonial',
+				'label' => __( 'Kundenstimme', 'meit' ),
+			)
+		);
 
 		if ( ! function_exists( 'register_block_pattern' ) ) {
 			return;
@@ -175,6 +182,47 @@ add_action(
 			'datenschutz-technik' => array(
 				__( 'Datenschutz: Abschnitt „Technik dieser Website“', 'meit' ),
 				meit_content_privacy_section(),
+			),
+			'tabs'             => array(
+				__( 'Tabs (Reiter)', 'meit' ),
+				meit_b_section(
+					array(
+						meit_b_head( 'Im Überblick', 'Überschrift der Sektion' ),
+						meit_b_tabs(
+							array(
+								array( 'Erster Reiter', array( meit_b_p( 'Inhalt des ersten Reiters – Text, Listen, Bilder oder Buttons.' ) ) ),
+								array( 'Zweiter Reiter', array( meit_b_p( 'Inhalt des zweiten Reiters.' ) ) ),
+								array( 'Dritter Reiter', array( meit_b_p( 'Inhalt des dritten Reiters.' ) ) ),
+							)
+						),
+					)
+				),
+			),
+			'kundenstimmen'    => array(
+				__( 'Kundenstimmen (nur echte Zitate mit Einverständnis verwenden)', 'meit' ),
+				meit_b_section(
+					array(
+						meit_b_head( 'Kundenstimmen', 'Was Kunden über uns sagen', '', 'center' ),
+						meit_b_grid(
+							array(
+								meit_b_testimonial( 'Hier steht ein echtes Zitat eines Kunden – kurz, konkret, in seinen eigenen Worten.', 'Vorname Nachname, Firma, Ort' ),
+								meit_b_testimonial( 'Zweites echtes Zitat. Bitte vor der Veröffentlichung das Einverständnis einholen.', 'Vorname Nachname, Firma, Ort' ),
+								meit_b_testimonial( 'Drittes echtes Zitat.', 'Vorname Nachname, Firma, Ort' ),
+							),
+							'17rem'
+						),
+						meit_b_dynamic( 'meit/google' ),
+					),
+					'mist'
+				),
+			),
+			'karte'            => array(
+				__( 'Google-Karte (2-Klick, DSGVO)', 'meit' ),
+				meit_b_section( array( meit_b_head( 'Anfahrt', 'So finden Sie uns', '', 'center' ), meit_b_dynamic( 'meit/karte', array( 'align' => 'wide' ) ) ) ),
+			),
+			'welle'            => array(
+				__( 'Sektion mit Welle (Übergang)', 'meit' ),
+				meit_b_section( array( meit_b_head( 'Dachzeile', 'Sektion mit Wellen-Übergang', 'Die Form wählen Sie in der Seitenleiste unter „ME-IT: Animation & Sichtbarkeit“.' ) ), 'dark', '', '', 'wave-top' ),
 			),
 			'kontakt'          => array(
 				__( 'Kontakt: Formular und Kontaktkarte', 'meit' ),

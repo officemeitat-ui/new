@@ -43,6 +43,10 @@ add_filter(
 					'type'    => 'string',
 					'default' => '',
 				),
+				'meitShape' => array(
+					'type'    => 'string',
+					'default' => '',
+				),
 			)
 		);
 		return $args;
@@ -58,7 +62,7 @@ add_filter(
 	'render_block',
 	function ( $html, $block ) {
 		$a = isset( $block['attrs'] ) ? $block['attrs'] : array();
-		if ( empty( $a['meitAnim'] ) && empty( $a['meitHide'] ) && empty( $a['meitDelay'] ) ) {
+		if ( empty( $a['meitAnim'] ) && empty( $a['meitHide'] ) && empty( $a['meitDelay'] ) && empty( $a['meitShape'] ) ) {
 			return $html;
 		}
 		if ( '' === trim( (string) $html ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
@@ -81,11 +85,39 @@ add_filter(
 		if ( ! empty( $a['meitHide'] ) && in_array( $a['meitHide'], array( 'mobile', 'desktop' ), true ) ) {
 			$p->add_class( 'meit-hide-' . $a['meitHide'] );
 		}
-		return $p->get_updated_html();
+		$shape = isset( $a['meitShape'] ) ? meit_shape_svg( (string) $a['meitShape'] ) : '';
+		if ( $shape ) {
+			$p->add_class( 'has-meit-shape' );
+		}
+		$html = $p->get_updated_html();
+		if ( $shape ) {
+			// Form direkt nach dem öffnenden Tag einsetzen (absolut positioniert).
+			$html = preg_replace( '/^(\s*<[^>]+>)/', '$1' . $shape, $html, 1 );
+		}
+		return $html;
 	},
 	10,
 	2
 );
+
+/**
+ * Form-Übergänge zwischen Sektionen (wie bei Colibri): Welle, Schräge, Bogen – oben oder unten.
+ * Die Farbe der Form richtet sich automatisch nach der angrenzenden Sektion (CSS).
+ *
+ * @param string $shape z. B. wave-bottom, tilt-top.
+ * @return string SVG-Markup oder ''.
+ */
+function meit_shape_svg( $shape ) {
+	$paths = array(
+		'wave'  => 'M0 64 C 240 112 480 112 720 72 C 960 32 1200 24 1440 64 L1440 120 L0 120 Z',
+		'tilt'  => 'M0 120 L1440 20 L1440 120 Z',
+		'curve' => 'M0 120 C 360 20 1080 20 1440 120 Z',
+	);
+	if ( ! preg_match( '/^(wave|tilt|curve)-(top|bottom)$/', $shape, $m ) ) {
+		return '';
+	}
+	return '<div class="meit-shape meit-shape--' . $m[2] . ' meit-shape--' . $m[1] . '" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none" focusable="false"><path fill="currentColor" d="' . $paths[ $m[1] ] . '"/></svg></div>';
+}
 
 /**
  * Eigene Block-Kategorie.
@@ -215,6 +247,23 @@ add_action(
 				'attributes'      => array(),
 				'render_callback' => 'meit_render_impressum_daten',
 			),
+			'meit/karte'           => array(
+				'attributes'      => array(
+					'query'  => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					'height' => array(
+						'type'    => 'number',
+						'default' => 420,
+					),
+					'zoom'   => array(
+						'type'    => 'number',
+						'default' => 15,
+					),
+				),
+				'render_callback' => 'meit_render_karte',
+			),
 		);
 		foreach ( $blocks as $name => $args ) {
 			register_block_type(
@@ -339,4 +388,43 @@ function meit_render_impressum_daten() {
 		$out  .= '<dt>' . esc_html( $label ) . '</dt><dd>' . wp_kses_post( $value ) . '</dd>';
 	}
 	return $out . '</dl>';
+}
+
+
+/**
+ * Block „Google-Karte (2-Klick)“: Es wird nichts von Google geladen, bis jemand auf
+ * „Karte laden“ klickt. Auf Wunsch merkt sich der Browser die Entscheidung (localStorage).
+ *
+ * @param array $atts Attribute.
+ * @return string
+ */
+function meit_render_karte( $atts ) {
+	$query   = trim( (string) $atts['query'] );
+	$query   = $query ? $query : meit_opt( 'company' ) . ', ' . meit_address_line();
+	$zoom    = max( 3, min( 20, (int) $atts['zoom'] ) );
+	$height  = max( 240, min( 900, (int) $atts['height'] ) );
+	$src     = 'https://maps.google.com/maps?q=' . rawurlencode( $query ) . '&z=' . $zoom . '&output=embed';
+	$privacy = meit_page_by_slug( 'dsgvo' );
+	$privacy = $privacy ? $privacy : ( get_privacy_policy_url() ? get_post( url_to_postid( get_privacy_policy_url() ) ) : null );
+	ob_start();
+	?>
+	<div <?php echo get_block_wrapper_attributes( array( 'class' => 'meit-map' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> data-meit-map data-src="<?php echo esc_url( $src ); ?>" data-title="<?php echo esc_attr( sprintf( /* translators: %s: Ort */ __( 'Karte: %s', 'meit' ), $query ) ); ?>">
+		<div class="meit-map__frame" style="height:<?php echo (int) $height; ?>px">
+			<div class="meit-map__consent">
+				<span class="meit-map__pin"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				<p class="meit-map__address"><strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br><?php echo esc_html( meit_address_line() ); ?></p>
+				<button type="button" class="btn btn--primary" data-meit-map-load><span><?php esc_html_e( 'Karte laden', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+				<label class="meit-map__remember"><input type="checkbox" data-meit-map-remember> <?php esc_html_e( 'Karten künftig automatisch laden', 'meit' ); ?></label>
+				<p class="meit-map__note">
+					<?php esc_html_e( 'Beim Laden der Karte werden Daten (z. B. Ihre IP-Adresse) an Google übertragen.', 'meit' ); ?>
+					<?php if ( $privacy ) : ?>
+						<a href="<?php echo esc_url( get_permalink( $privacy ) ); ?>"><?php esc_html_e( 'Mehr in der Datenschutzerklärung', 'meit' ); ?></a>
+					<?php endif; ?>
+					· <a href="<?php echo esc_url( meit_opt( 'maps_url' ) ? meit_opt( 'maps_url' ) : 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $query ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'In Google Maps öffnen', 'meit' ); ?></a>
+				</p>
+			</div>
+		</div>
+	</div>
+	<?php
+	return ob_get_clean();
 }

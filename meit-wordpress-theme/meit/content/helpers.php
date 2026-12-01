@@ -143,6 +143,9 @@ function meit_b_group( $inner, $o = array() ) {
 	if ( ! empty( $o['class'] ) ) {
 		$attrs['className'] = $o['class'];
 	}
+	if ( ! empty( $o['shape'] ) ) {
+		$attrs['meitShape'] = $o['shape'];
+	}
 	$layout = isset( $o['layout'] ) ? $o['layout'] : 'constrained';
 	if ( is_array( $layout ) ) {
 		$attrs['layout'] = $layout;
@@ -167,7 +170,7 @@ function meit_b_group( $inner, $o = array() ) {
 /**
  * Vollbreite Sektion. $variant: '' | 'mist' | 'dark'.
  */
-function meit_b_section( $inner, $variant = '', $class = '', $anchor = '' ) {
+function meit_b_section( $inner, $variant = '', $class = '', $anchor = '', $shape = '' ) {
 	return meit_b_group(
 		$inner,
 		array(
@@ -175,6 +178,7 @@ function meit_b_section( $inner, $variant = '', $class = '', $anchor = '' ) {
 			'align'  => 'full',
 			'class'  => meit_b_cls( array( 'is-style-section' . ( $variant ? '-' . $variant : '' ), $class ) ),
 			'anchor' => $anchor,
+			'shape'  => $shape,
 		)
 	);
 }
@@ -508,6 +512,35 @@ function meit_b_logos( $keys ) {
 			'class'  => 'meit-logos',
 			'layout' => 'flex',
 		)
+	);
+}
+
+/**
+ * Tabs (Block meit/tabs mit meit/tab). $tabs = [ [ Titel, Blöcke ], … ]
+ * Ohne JavaScript stehen alle Reiter mit Überschrift untereinander.
+ */
+function meit_b_tabs( $tabs, $align = 'wide' ) {
+	$inner = array();
+	foreach ( $tabs as $t ) {
+		$content = is_array( $t[1] ) ? implode( "\n\n", $t[1] ) : $t[1];
+		$inner[] = meit_b_wrap(
+			'meit/tab',
+			array( 'title' => $t[0] ),
+			'<section class="wp-block-meit-tab meit-tab"><h3 class="meit-tab__title">' . esc_html( $t[0] ) . '</h3><div class="meit-tab__panel">' . $content . '</div></section>'
+		);
+	}
+	$attrs = $align ? array( 'align' => $align ) : array();
+	return meit_b_wrap( 'meit/tabs', $attrs, '<div class="' . meit_b_cls( array( 'wp-block-meit-tabs', $align ? 'align' . $align : '', 'meit-tabs' ) ) . '">' . implode( "\n\n", $inner ) . '</div>' );
+}
+
+/**
+ * Kundenstimme (Zitat-Block im Stil „Kundenstimme“).
+ */
+function meit_b_testimonial( $text, $who ) {
+	return meit_b_wrap(
+		'quote',
+		array( 'className' => 'is-style-testimonial' ),
+		'<blockquote class="wp-block-quote is-style-testimonial">' . meit_b_p( $text ) . '<cite>' . meit_b_amp( $who ) . '</cite></blockquote>'
 	);
 }
 

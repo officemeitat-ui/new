@@ -94,6 +94,108 @@
 		if (window.innerWidth >= 1100 && nav && nav.classList.contains('is-open')) { setNav(false); }
 	});
 
+	/* ---------- Schwebender Kontakt-Button ---------- */
+
+	var qc = $('[data-quick-contact]');
+	if (qc) {
+		var qcBtn = $('.quick-contact__toggle', qc);
+		var setQc = function (open) {
+			qc.classList.toggle('is-open', open);
+			qcBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+		};
+		qcBtn.addEventListener('click', function () { setQc(!qc.classList.contains('is-open')); });
+		doc.addEventListener('click', function (e) {
+			if (!e.target.closest('[data-quick-contact]')) { setQc(false); }
+		});
+		doc.addEventListener('keydown', function (e) {
+			if (e.key === 'Escape' && qc.classList.contains('is-open')) {
+				setQc(false);
+				qcBtn.focus();
+			}
+		});
+	}
+
+	/* ---------- Google-Karte mit 2-Klick-Lösung ---------- */
+
+	var MAP_KEY = 'meitMapsConsent';
+	$$('[data-meit-map]').forEach(function (box) {
+		var load = function () {
+			var frame = $('.meit-map__frame', box);
+			var iframe = doc.createElement('iframe');
+			iframe.src = box.getAttribute('data-src');
+			iframe.title = box.getAttribute('data-title') || 'Google Maps';
+			iframe.loading = 'lazy';
+			iframe.setAttribute('allowfullscreen', '');
+			iframe.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+			frame.innerHTML = '';
+			frame.appendChild(iframe);
+			box.classList.add('is-loaded');
+		};
+		var stored = false;
+		try { stored = window.localStorage.getItem(MAP_KEY) === '1'; } catch (e) { stored = false; }
+		if (stored) { load(); return; }
+		var btn = $('[data-meit-map-load]', box);
+		if (btn) {
+			btn.addEventListener('click', function () {
+				var remember = $('[data-meit-map-remember]', box);
+				if (remember && remember.checked) {
+					try { window.localStorage.setItem(MAP_KEY, '1'); } catch (e) { /* ohne Speicher einfach nur laden */ }
+				}
+				load();
+			});
+		}
+	});
+
+	/* ---------- Tabs (ohne JavaScript: alle Inhalte untereinander) ---------- */
+
+	$$('.meit-tabs').forEach(function (tabs, ti) {
+		var panels = $$(':scope > .meit-tab', tabs);
+		if (panels.length < 2) { return; }
+		var list = doc.createElement('div');
+		list.className = 'meit-tabs__list';
+		list.setAttribute('role', 'tablist');
+		var buttons = panels.map(function (panel, i) {
+			var title = $(':scope > .meit-tab__title', panel);
+			var id = 'meit-tab-' + ti + '-' + i;
+			var btn = doc.createElement('button');
+			btn.type = 'button';
+			btn.className = 'meit-tabs__tab';
+			btn.id = id + '-tab';
+			btn.setAttribute('role', 'tab');
+			btn.setAttribute('aria-controls', id);
+			btn.textContent = title ? title.textContent : 'Tab ' + (i + 1);
+			panel.id = id;
+			panel.setAttribute('role', 'tabpanel');
+			panel.setAttribute('aria-labelledby', btn.id);
+			panel.tabIndex = 0;
+			list.appendChild(btn);
+			return btn;
+		});
+		var select = function (index, focus) {
+			panels.forEach(function (panel, j) {
+				var on = j === index;
+				panel.hidden = !on;
+				buttons[j].setAttribute('aria-selected', on ? 'true' : 'false');
+				buttons[j].tabIndex = on ? 0 : -1;
+			});
+			if (focus) { buttons[index].focus(); }
+		};
+		buttons.forEach(function (btn, i) {
+			btn.addEventListener('click', function () { select(i); });
+			btn.addEventListener('keydown', function (e) {
+				var next = null;
+				if (e.key === 'ArrowRight') { next = (i + 1) % buttons.length; }
+				if (e.key === 'ArrowLeft') { next = (i - 1 + buttons.length) % buttons.length; }
+				if (e.key === 'Home') { next = 0; }
+				if (e.key === 'End') { next = buttons.length - 1; }
+				if (next !== null) { e.preventDefault(); select(next, true); }
+			});
+		});
+		tabs.insertBefore(list, tabs.firstChild);
+		tabs.classList.add('is-enhanced');
+		select(0);
+	});
+
 	/* ---------- Lichtkegel auf Karten (folgt dem Mauszeiger) ---------- */
 
 	if (finePointer) {
@@ -133,6 +235,7 @@
 		Array.prototype.forEach.call(container.children, function (el) {
 			// Im Editor gewählte Animation (Baukasten) hat Vorrang vor der automatischen.
 			if (el.hasAttribute('data-reveal')) { return; }
+			if (el.matches('.meit-shape')) { return; }
 			if (el.matches('.alignfull, .meit-zoom-statement, script, style')) {
 				if (el.matches('.alignfull:not(.meit-zoom-statement)')) { collect(el); }
 				return;
@@ -231,7 +334,10 @@
 	$$('.meit-zoom-statement').forEach(function (block) {
 		var stage = doc.createElement('div');
 		stage.className = 'zoom-stage';
-		while (block.firstChild) { stage.appendChild(block.firstChild); }
+		Array.prototype.slice.call(block.childNodes).forEach(function (node) {
+			if (node.nodeType === 1 && node.classList.contains('meit-shape')) { return; }
+			stage.appendChild(node);
+		});
 		block.appendChild(stage);
 		block.classList.add('is-enhanced');
 	});
