@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 475 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 476 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -10,7 +10,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (123)
-- [Material & Fuhrpark](#material-fuhrpark) (29)
+- [Material & Fuhrpark](#material-fuhrpark) (30)
 - [Finanzen](#finanzen) (91)
 - [Verwaltung](#verwaltung) (85)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
@@ -3488,8 +3488,27 @@ Unter Betriebsmittel → „Nachhaltigkeit“ siehst du je Jahr den Verbrauch an
 
 > Tipp: Liter bzw. kg kommen aus der Einheit oder dem Gebinde des Artikels (z. B. „10 l“).
 > Tipp: CO₂ ist eine Schätzung mit Durchschnittsfaktoren, keine Zertifizierung.
+> Tipp: Mit Zählern des Betriebs kommen Wasser, Strom und Heizung aus den Zählerständen, solange unter „Werte des Betriebs“ nichts eingetragen ist.
 
 *Vollzugriff, Lager, Fuhrpark*
+
+### Zählerstände ablesen (Wasser, Strom, Gas)
+
+*In der App: Nachhaltigkeit*
+
+Unter „Nachhaltigkeit“ → „Zähler des Betriebs“ legst du die Zähler von Büro, Lager oder Werkstatt an und liest sie regelmäßig ab, gern mit Foto. Die App verteilt den Verbrauch zwischen zwei Ablesungen gleichmäßig auf die Tage, zeigt ihn je Monat und trägt Wasser, Strom und Heizung des Jahres in den Bericht ein. Fehlen Ablesungen am Jahresanfang oder -ende, rechnet sie hoch und sagt das dazu.
+
+1. „Nachhaltigkeit“ öffnen, bei „Zähler des Betriebs“ auf „+ Zähler“.
+2. Art (Wasser, Strom, Gas, Fernwärme), Bezeichnung und Zählernummer eintragen.
+3. „Ablesen“: Foto vom Zähler, auf Wunsch „Stand vom Foto lesen (KI)“, Stand prüfen und „Speichern“.
+
+> Tipp: Ist ein Stand kleiner als der letzte, meldet die App das. Bei einem neuen Zähler „Zählertausch“ anhaken und den Endstand des alten eintragen.
+> Tipp: Ein ungewöhnlich hoher Verbrauch je Tag ergibt eine Warnung (Komma vertippt, bei Wasser vielleicht ein Leck).
+> Tipp: Gas zählt in m³; für den Bericht rechnet die App mit 10,5 kWh je m³ um. Den genauen Wert laut Gasrechnung beim Zähler eintragen.
+> Tipp: Ist ein Zähler fällig (Vorgabe alle 30 Tage), steht er in „Zu erledigen“.
+> Tipp: An die KI geht nur das Foto, keine Bezeichnung und keine Anschrift.
+
+*Vollzugriff, Lager*
 
 ## Finanzen
 
