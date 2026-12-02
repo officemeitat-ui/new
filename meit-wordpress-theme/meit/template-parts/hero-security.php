@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 			<?php if ( $hero['kicker'] ) : ?>
 				<p class="hero__kicker"><span class="pulse-dot" aria-hidden="true"></span><?php echo esc_html( $hero['kicker'] ); ?></p>
 			<?php endif; ?>
-			<h1 class="hero__title"><?php echo wp_kses( $hero['title'], array( 'br' => array(), 'em' => array(), 'span' => array( 'class' => array() ) ) ); ?></h1>
+			<h1 class="hero__title" aria-label="<?php echo esc_attr( wp_strip_all_tags( $hero['title'] ) ); ?>"><?php echo meit_hero_title_html( $hero['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
 			<?php if ( $hero['lead'] ) : ?>
 				<p class="hero__lead"><?php echo esc_html( $hero['lead'] ); ?></p>
 			<?php endif; ?>

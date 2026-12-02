@@ -46,6 +46,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'netzwerk-wlan-loesungen', 'title' => 'Netzwerk & WLAN', 'classes' => 'icon-network', 'desc' => 'Stabil auch unter Last' ),
 						array( 'slug' => 'virtualisierung', 'title' => 'Virtualisierung', 'classes' => 'icon-cpu', 'desc' => 'Hyper-V, weniger Hardware' ),
 						array( 'slug' => 'drucker-plotter-service-hallein-salzburg', 'title' => 'Drucker & Plotter', 'classes' => 'icon-printer', 'desc' => 'Verkauf, Wartung, HP-Plotter' ),
+						array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf', 'classes' => 'icon-laptop', 'desc' => 'PCs, Laptops, Server – eingerichtet' ),
 					),
 				),
 				array(
@@ -56,6 +57,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security', 'classes' => 'icon-shield', 'desc' => 'Securepoint, Virenschutz, Awareness' ),
 						array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery', 'classes' => 'icon-backup', 'desc' => 'In Stunden wieder arbeitsfähig' ),
 						array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check', 'classes' => 'icon-target', 'desc' => '10 Fragen, 2 Minuten, sofort ein Ergebnis' ),
+						array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse', 'classes' => 'icon-search', 'desc' => 'Schwachstellen finden, Prioritäten setzen' ),
 					),
 				),
 				array(
@@ -112,6 +114,8 @@ function meit_footer_structure( $location ) {
 	return array(
 		array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC' ),
 		array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check' ),
+		array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse' ),
+		array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf' ),
 		array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security' ),
 		array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery' ),
 		array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365' ),
@@ -130,8 +134,7 @@ function meit_footer_structure( $location ) {
 function meit_page_by_slug( $slug ) {
 	static $cache = array();
 	if ( ! array_key_exists( $slug, $cache ) ) {
-		$page           = get_page_by_path( $slug, OBJECT, 'page' );
-		$cache[ $slug ] = ( $page && 'publish' === $page->post_status ) ? $page : null;
+		$cache[ $slug ] = meit_find_page( $slug, true );
 	}
 	return $cache[ $slug ];
 }
@@ -324,4 +327,26 @@ function meit_footer_menu( $location ) {
 		}
 	}
 	echo '</ul>';
+}
+
+/**
+ * Seite per Slug finden – nur echte Seiten. get_page_by_path() liefert bei gleicher Adresse
+ * auch Bilder (Anhänge) zurück; das darf beim Import und in Menüs nicht passieren.
+ *
+ * @param string $slug           Slug.
+ * @param bool   $published_only Nur veröffentlichte Seiten.
+ * @return WP_Post|null
+ */
+function meit_find_page( $slug, $published_only = false ) {
+	$posts = get_posts(
+		array(
+			'post_type'        => 'page',
+			'name'             => $slug,
+			'post_status'      => $published_only ? 'publish' : array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'numberposts'      => 1,
+			'no_found_rows'    => true,
+			'suppress_filters' => true,
+		)
+	);
+	return $posts ? $posts[0] : null;
 }

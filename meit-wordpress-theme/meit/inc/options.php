@@ -54,6 +54,8 @@ function meit_defaults() {
 		'schema'         => true,
 		'cta_band'       => true,
 		'effects'        => true,
+		'smooth_scroll'  => true,
+		'cursor'         => true,
 		'og_image'       => '',
 	);
 }
@@ -171,6 +173,8 @@ add_action(
 			'schema'       => __( 'Strukturierte Daten ausgeben (LocalBusiness, Service, FAQ, Brotkrumen)', 'meit' ),
 			'cta_band'     => __( 'Kontaktband über der Fußzeile auf allen Seiten', 'meit' ),
 			'effects'      => __( 'Zoom- und Scroll-Effekte (bei „Bewegung reduzieren“ im System immer aus)', 'meit' ),
+			'smooth_scroll' => __( 'Weiches Scrollen am Computer (Maus/Trackpad; am Handy bleibt das normale Scrollen)', 'meit' ),
+			'cursor'       => __( 'Cursor-Begleiter am Computer (Kreis folgt der Maus, Hinweise wie „Ansehen“)', 'meit' ),
 			'lang_at'      => __( 'Sprache als Deutsch (Österreich) kennzeichnen (lang="de-AT", og:locale de_AT)', 'meit' ),
 			'quick_contact' => __( 'Schwebender Kontakt-Button unten rechts (Anrufen, WhatsApp, E-Mail) – ersetzt Plugins wie Chaty', 'meit' ),
 			'callback'     => __( 'Rückruf-Service im Kontakt-Button (Formular, kommt per E-Mail an die Firmenadresse)', 'meit' ),

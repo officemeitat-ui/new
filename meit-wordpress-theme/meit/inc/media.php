@@ -103,7 +103,9 @@ function meit_import_media( $update_alt = true ) {
 					'tmp_name' => $tmp,
 				),
 				0,
-				$item['title']
+				$item['title'],
+				// Eigene Adresse aus dem Dateinamen: verhindert, dass ein Bild die Adresse einer Seite belegt.
+				array( 'post_name' => sanitize_title( pathinfo( $item['file'], PATHINFO_FILENAME ) ) )
 			);
 			if ( is_wp_error( $id ) ) {
 				wp_delete_file( $tmp );

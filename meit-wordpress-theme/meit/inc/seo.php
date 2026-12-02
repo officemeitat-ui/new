@@ -498,7 +498,7 @@ function meit_llms_txt() {
 	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
 	$lines[] = '';
 	$groups = array(
-		'Leistungen für Unternehmen' => array( 'services', 'edr-mdr-soc', 'it-sicherheitscheck', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
+		'Leistungen für Unternehmen' => array( 'services', 'edr-mdr-soc', 'it-sicherheitscheck', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
 		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
 		'Über ME-IT' => array( 'about', 'contact', 'impressum' ),
 	);

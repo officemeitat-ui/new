@@ -67,6 +67,7 @@ add_action(
 	function () {
 		wp_enqueue_style( 'meit-content', MEIT_URI . '/assets/css/content.css', array(), meit_asset_version( 'assets/css/content.css' ) );
 		wp_enqueue_style( 'meit-main', MEIT_URI . '/assets/css/main.css', array( 'meit-content' ), meit_asset_version( 'assets/css/main.css' ) );
+		wp_enqueue_style( 'meit-motion', MEIT_URI . '/assets/css/motion.css', array( 'meit-main' ), meit_asset_version( 'assets/css/motion.css' ) );
 
 		wp_enqueue_script(
 			'meit-main',
@@ -76,6 +77,27 @@ add_action(
 			array(
 				'in_footer' => true,
 				'strategy'  => 'defer',
+			)
+		);
+
+		// Motion 2.0: weiches Scrollen, Cursor, Wort-Masken, Laufschrift, Horizontal-Scroll …
+		wp_enqueue_script(
+			'meit-motion',
+			MEIT_URI . '/assets/js/motion.js',
+			array( 'meit-main' ),
+			meit_asset_version( 'assets/js/motion.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+		wp_localize_script(
+			'meit-motion',
+			'meitMotion',
+			array(
+				'smooth' => (bool) meit_opt( 'smooth_scroll' ),
+				'cursor' => (bool) meit_opt( 'cursor' ),
+				'lenis'  => MEIT_URI . '/assets/js/vendor/lenis.min.js?ver=1.3.27',
 			)
 		);
 
@@ -224,4 +246,22 @@ add_filter(
 	function () {
 		return ' …';
 	}
+);
+
+/**
+ * motion.css nicht blockierend laden: Der sichtbare Seitenkopf steckt in main.css,
+ * die Effekte weiter unten brauchen ihre Stile erst beim Scrollen. Ohne JavaScript
+ * lädt der Browser die Datei normal (noscript).
+ */
+add_filter(
+	'style_loader_tag',
+	function ( $tag, $handle ) {
+		if ( 'meit-motion' !== $handle || is_admin() ) {
+			return $tag;
+		}
+		$async = str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
+		return $async . '<noscript>' . trim( $tag ) . '</noscript>' . "\n";
+	},
+	10,
+	2
 );

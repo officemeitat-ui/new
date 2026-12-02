@@ -329,3 +329,50 @@ function meit_hours_html() {
 function meit_address_line() {
 	return trim( meit_opt( 'street' ) . ', ' . meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) );
 }
+
+/**
+ * Überschrift in Wörter zerlegen (für die Wort-Animation im Seitenkopf).
+ * Läuft serverseitig, damit die Animation schon mit dem ersten Bild startet.
+ * HTML-Auszeichnungen (em, br, span) bleiben erhalten; Screenreader lesen den Text normal.
+ *
+ * @param string $html Bereinigtes HTML der Überschrift.
+ * @return string
+ */
+function meit_split_words( $html ) {
+	$tokens = preg_split( '/(<[^>]+>)/', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
+	$out    = '';
+	$i      = 0;
+	foreach ( $tokens as $token ) {
+		if ( '<' === $token[0] ) {
+			$out .= $token;
+			continue;
+		}
+		foreach ( preg_split( '/(\s+)/u', $token, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY ) as $part ) {
+			if ( preg_match( '/^\s+$/u', $part ) ) {
+				$out .= ' ';
+				continue;
+			}
+			$out .= '<span class="w"><span class="wi" style="--i:' . $i . '">' . $part . '</span></span>';
+			++$i;
+		}
+	}
+	return $out;
+}
+
+/**
+ * Titel des Seitenkopfs: bereinigt und in Wörter zerlegt.
+ *
+ * @param string $title Titel (darf em, br und span enthalten).
+ * @return string
+ */
+function meit_hero_title_html( $title ) {
+	$clean = wp_kses(
+		$title,
+		array(
+			'br'   => array(),
+			'em'   => array(),
+			'span' => array( 'class' => array() ),
+		)
+	);
+	return meit_split_words( $clean );
+}

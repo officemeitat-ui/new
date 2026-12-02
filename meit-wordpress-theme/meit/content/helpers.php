@@ -279,7 +279,7 @@ function meit_b_card( $icon, $title, $text = '', $link_text = '', $link_url = ''
 /**
  * Kennzahlen. $stats = [ [ Zahl, Beschreibung ], … ]
  */
-function meit_b_stats( $stats, $min = '12rem' ) {
+function meit_b_stats( $stats, $min = '12rem', $class = '' ) {
 	$items = array();
 	foreach ( $stats as $s ) {
 		$items[] = meit_b_group(
@@ -296,7 +296,7 @@ function meit_b_stats( $stats, $min = '12rem' ) {
 			)
 		);
 	}
-	return meit_b_grid( $items, $min, 'meit-stats' );
+	return meit_b_grid( $items, $min, trim( 'meit-stats ' . $class ) );
 }
 
 /**
@@ -591,4 +591,148 @@ function meit_b_join() {
 		}
 	);
 	return implode( "\n\n", $flat );
+}
+
+/* ---------- Motion 2.0: große Gestaltungs-Bausteine ---------- */
+
+/**
+ * Riesen-Laufschrift über die volle Breite. Begriffe mit „ · “ trennen.
+ *
+ * @param string $text    Begriffe.
+ * @param string $variant '' (hell) oder 'dark'.
+ */
+function meit_b_ticker( $text, $variant = '' ) {
+	return meit_b_group(
+		array( meit_b_p( $text, 'is-style-ticker' ) ),
+		array(
+			'align'  => 'full',
+			'layout' => 'flow',
+			'class'  => trim( 'meit-ticker-band ' . ( 'dark' === $variant ? 'meit-ticker-band--dark' : '' ) ),
+		)
+	);
+}
+
+/**
+ * Statement: Sektion wird beim Hineinscrollen dunkel, bleibt stehen, der Text füllt sich Wort für Wort.
+ *
+ * @param string $eyebrow Dachzeile.
+ * @param string $html    Text (em = Akzentfarbe).
+ * @param string $note    Kleiner Text darunter (optional).
+ * @param string $buttons Buttons (meit_b_buttons, optional).
+ */
+function meit_b_statement( $eyebrow, $html, $note = '', $buttons = '' ) {
+	return meit_b_group(
+		array(
+			meit_b_group(
+				array_filter(
+					array(
+						meit_b_p( $eyebrow, 'eyebrow' ),
+						meit_b_p( $html, 'is-style-statement-text' ),
+						$note ? meit_b_p( $note, 'lead meit-statement-note' ) : '',
+						$buttons,
+					)
+				),
+				array(
+					'align'  => 'wide',
+					'layout' => 'flow',
+					'class'  => 'meit-statement-inner',
+				)
+			),
+		),
+		array(
+			'align' => 'full',
+			'class' => 'is-style-switch-dark is-style-statement',
+		)
+	);
+}
+
+/**
+ * Karte für den Horizontal-Scroll („Spotlight“): Bild im Hintergrund, Text unten.
+ */
+function meit_b_spot( $img, $eyebrow, $title, $text, $link_text = '', $url = '' ) {
+	return meit_b_group(
+		array_filter(
+			array(
+				meit_b_image( $img, array( 'size' => 'large' ) ),
+				meit_b_p( $eyebrow, 'eyebrow' ),
+				meit_b_h( $title, 3 ),
+				meit_b_p( $text ),
+				$link_text ? meit_b_p( '<a href="' . esc_attr( $url ) . '">' . $link_text . ' →</a>', 'meit-spot__link' ) : '',
+			)
+		),
+		array(
+			'layout' => 'flow',
+			'class'  => 'meit-spot',
+		)
+	);
+}
+
+/**
+ * Horizontal-Scroll: am Computer gepinnt (seitwärts beim Scrollen), am Handy zum Wischen.
+ *
+ * @param array  $intro Blöcke der ersten Tafel (Überschrift, Text, Buttons).
+ * @param array  $cards Weitere Tafeln (z. B. meit_b_spot()).
+ * @param string $anchor Anker (optional).
+ */
+function meit_b_hscroll( $intro, $cards, $anchor = '' ) {
+	array_unshift(
+		$cards,
+		meit_b_group(
+			$intro,
+			array(
+				'layout' => 'flow',
+				'class'  => 'meit-hs-intro',
+			)
+		)
+	);
+	return meit_b_group(
+		$cards,
+		array(
+			'align'  => 'full',
+			'layout' => 'flow',
+			'class'  => 'is-style-hscroll is-style-section-dark',
+			'anchor' => $anchor,
+		)
+	);
+}
+
+/**
+ * Stapel-Karten: schieben sich beim Scrollen übereinander. $cards = [ [ Nummer, Titel, Text ], … ]
+ */
+function meit_b_stack( $cards ) {
+	$items = array();
+	foreach ( $cards as $c ) {
+		$items[] = meit_b_group(
+			array(
+				meit_b_p( $c[0], 'meit-stack-card__num' ),
+				meit_b_h( $c[1], 3 ),
+				meit_b_p( $c[2] ),
+			),
+			array(
+				'layout' => 'flow',
+				'class'  => 'meit-stack-card',
+			)
+		);
+	}
+	return meit_b_group(
+		$items,
+		array(
+			'align'  => 'wide',
+			'layout' => 'flow',
+			'class'  => 'is-style-stack',
+		)
+	);
+}
+
+/**
+ * Leistungsliste groß mit Bildvorschau.
+ *
+ * @param string $slugs Slugs mit Komma (leer = Standard).
+ */
+function meit_b_biglist( $slugs = '' ) {
+	$attrs = array( 'align' => 'wide' );
+	if ( $slugs ) {
+		$attrs['slugs'] = $slugs;
+	}
+	return meit_b_dynamic( 'meit/leistungsliste', $attrs );
 }

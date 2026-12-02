@@ -44,6 +44,18 @@ function meit_content_extras() {
 			'answer' => 'Mit Servervirtualisierung (Hyper-V) laufen mehrere Server als virtuelle Maschinen auf einer Hardware. ME-IT plant und betreibt solche Umgebungen für kleine und mittlere Betriebe: weniger Geräte, weniger Stromkosten und eine deutlich schnellere Wiederherstellung im Notfall.',
 			'tip'    => 'Der größte Vorteil zeigt sich erst im Ernstfall: Eine virtuelle Maschine lässt sich als Ganzes sichern und auf anderer Hardware wieder starten. Planen Sie deshalb Virtualisierung und Backup immer gemeinsam.',
 		),
+		'hardware-verkauf'                         => array(
+			'hero'   => 'hero-hardware',
+			'img'    => 'hardware-geraete',
+			'answer' => 'ME-IT verkauft PCs, Laptops, Monitore, Server, NAS-Speicher und Netzwerktechnik für Betriebe und Privatkunden in Hallein, Salzburg und im Tennengau – passend ausgewählt, geliefert, eingerichtet und auf Wunsch laufend betreut. So kommt alles aus einer Hand, ohne separate Bestellung beim Diskonter.',
+			'tip'    => 'Kaufen Sie für den Betrieb lieber Business-Geräte als Angebote aus dem Prospekt: Sie lassen sich zentral verwalten, Ersatzteile gibt es länger, und der Aufpreis rechnet sich oft schon beim ersten Defekt.',
+		),
+		'it-risikoanalyse-fuer-unternehmen'        => array(
+			'hero'   => 'hero-risikoanalyse',
+			'img'    => 'risikoanalyse-matrix',
+			'answer' => 'Die IT-Risikoanalyse von ME-IT zeigt kleinen und mittleren Unternehmen in Salzburg und im Tennengau, wo ihre IT verwundbar ist: bei Microsoft-365-Konten, Firewall und Netzwerk, Backup und Server sowie beim E-Mail-Schutz. Sie erhalten eine verständliche Einschätzung und klare Prioritäten – in einem persönlichen Gespräch.',
+			'tip'    => 'Fangen Sie bei den Konten an: Ein einziges Microsoft-365-Konto ohne Zwei-Faktor-Anmeldung reicht Angreifern oft als Einstieg. Das zu schließen dauert meist nur Minuten.',
+		),
 		'drucker-plotter-service-hallein-salzburg' => array(
 			'hero'   => 'hero-drucker',
 			'img'    => 'drucker-geraete',

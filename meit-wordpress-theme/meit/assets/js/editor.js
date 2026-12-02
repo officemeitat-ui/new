@@ -25,6 +25,10 @@
 		{ label: 'Nur einblenden', value: 'fade' },
 		{ label: 'Von links', value: 'left' },
 		{ label: 'Von rechts', value: 'right' },
+		{ label: 'Wörter nacheinander (Überschriften)', value: 'words' },
+		{ label: 'Enthüllen mit Maske (Bilder)', value: 'mask' },
+		{ label: 'Text füllt sich beim Scrollen', value: 'fill' },
+		{ label: 'Magnetisch (Buttons, folgt der Maus)', value: 'magnetic' },
 		{ label: 'Zoom beim Scrollen', value: 'scroll-zoom' },
 		{ label: 'Parallax (schwebt beim Scrollen)', value: 'parallax' },
 		{ label: 'Keine Animation', value: 'none' }
@@ -221,6 +225,18 @@
 
 	dynamicBlock('meit/impressum', 'Impressum-Angaben', 'id',
 		'Pflichtangaben nach § 5 ECG, § 63 GewO und § 25 MedienG aus den Firmendaten im Customizer.', {}, null);
+
+	dynamicBlock('meit/leistungsliste', 'Leistungsliste groß (mit Bildvorschau)', 'list-view',
+		'Große Zeilen mit Nummer, Titel und Kurztext. Am Computer folgt ein Vorschaubild der Maus, am Handy steht ein kleines Bild daneben. Bilder = Beitragsbilder der Seiten.',
+		{ slugs: { type: 'string', default: '' } },
+		function (props) {
+			return el(c.TextareaControl, {
+				label: 'Seiten (Titelform/Slugs, mit Komma getrennt)',
+				help: 'Leer = Standardauswahl. Beispiele: edr-mdr-soc, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen, it-fuer-ordinationen, neugruender, pc-laptop-service',
+				value: props.attributes.slugs,
+				onChange: function (v) { props.setAttributes({ slugs: v }); }
+			});
+		});
 
 	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',

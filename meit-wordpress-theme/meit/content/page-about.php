@@ -64,6 +64,7 @@ return array(
 			),
 			'mist'
 		),
+		meit_b_ticker( 'Persönlich · Vorausschauend · Ehrlich · Aus Hallein · Für den Tennengau', 'dark' ),
 		meit_b_zoom( 'Wir kümmern uns um Ihre IT. <em>Sie sich um Ihr Geschäft.</em>' ),
 		meit_b_section(
 			array(

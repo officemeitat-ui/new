@@ -19,6 +19,10 @@ add_action(
 			'section-dark' => __( 'Sektion (dunkel)', 'meit' ),
 			'card'         => __( 'Karte', 'meit' ),
 			'card-glass'   => __( 'Glas-Karte (für dunkle Sektionen)', 'meit' ),
+			'switch-dark'  => __( 'Farbwechsel: wird beim Hineinscrollen dunkel', 'meit' ),
+			'statement'    => __( 'Statement: bleibt stehen, Text füllt sich', 'meit' ),
+			'hscroll'      => __( 'Horizontal scrollen (Karten nebeneinander)', 'meit' ),
+			'stack'        => __( 'Stapel-Karten (schieben sich übereinander)', 'meit' ),
 		);
 		foreach ( $group_styles as $name => $label ) {
 			register_block_style(
@@ -29,6 +33,20 @@ add_action(
 				)
 			);
 		}
+		register_block_style(
+			'core/paragraph',
+			array(
+				'name'  => 'ticker',
+				'label' => __( 'Riesen-Laufschrift (Begriffe mit · trennen)', 'meit' ),
+			)
+		);
+		register_block_style(
+			'core/paragraph',
+			array(
+				'name'  => 'statement-text',
+				'label' => __( 'Statement groß (füllt sich beim Scrollen)', 'meit' ),
+			)
+		);
 		register_block_style(
 			'core/list',
 			array(
@@ -214,6 +232,61 @@ add_action(
 						meit_b_dynamic( 'meit/google' ),
 					),
 					'mist'
+				),
+			),
+			'statement'        => array(
+				__( 'Statement: Sektion wird dunkel, Text füllt sich beim Scrollen', 'meit' ),
+				meit_b_statement( 'Unser Versprechen', 'Ein starker Satz, der hängen bleibt. <em>Mit Akzent.</em> Er füllt sich Wort für Wort, während man scrollt.' ),
+			),
+			'laufschrift'      => array(
+				__( 'Riesen-Laufschrift (läuft mit dem Scroll-Tempo)', 'meit' ),
+				meit_b_ticker( 'IT-Betreuung · Cyber Security · Backup · Microsoft 365 · Netzwerk · Telefonie' ),
+			),
+			'laufschrift-dunkel' => array(
+				__( 'Riesen-Laufschrift dunkel', 'meit' ),
+				meit_b_ticker( 'Persönlich · Vorausschauend · Ehrlich · Aus Hallein', 'dark' ),
+			),
+			'leistungsliste'   => array(
+				__( 'Leistungsliste groß mit Bildvorschau', 'meit' ),
+				meit_b_section( array( meit_b_head( 'Unsere Leistungen', 'Alles aus einer Hand' ), meit_b_biglist() ), 'mist' ),
+			),
+			'horizontal'       => array(
+				__( 'Horizontal-Scroll mit Bild-Karten (Spotlight)', 'meit' ),
+				meit_b_hscroll(
+					array( meit_b_p( 'Dachzeile', 'eyebrow' ), meit_b_h( 'Überschrift der Reihe' ), meit_b_p( 'Kurzer Einleitungstext. Am Computer läuft die Reihe beim Scrollen seitwärts, am Handy wischt man.' ) ),
+					array(
+						meit_b_spot( 'hero-services', 'Dachzeile', 'Erste Karte', 'Kurzer Text zur Karte.', 'Mehr erfahren', '#' ),
+						meit_b_spot( 'hero-ordination', 'Dachzeile', 'Zweite Karte', 'Kurzer Text zur Karte.', 'Mehr erfahren', '#' ),
+						meit_b_spot( 'hero-neugruender', 'Dachzeile', 'Dritte Karte', 'Kurzer Text zur Karte.', 'Mehr erfahren', '#' ),
+					)
+				),
+			),
+			'stapel'           => array(
+				__( 'Stapel-Karten (schieben sich übereinander)', 'meit' ),
+				meit_b_section(
+					array(
+						meit_b_head( 'Dachzeile', 'Überschrift' ),
+						meit_b_stack(
+							array(
+								array( '01', 'Erster Punkt', 'Text zum ersten Punkt.' ),
+								array( '02', 'Zweiter Punkt', 'Text zum zweiten Punkt.' ),
+								array( '03', 'Dritter Punkt', 'Text zum dritten Punkt.' ),
+							)
+						),
+					)
+				),
+			),
+			'grosse-zahlen'    => array(
+				__( 'Große Zahlen (nur echte Werte verwenden)', 'meit' ),
+				meit_b_section(
+					meit_b_stats(
+						array(
+							array( '1', 'Ansprechpartner für Ihre gesamte IT', true ),
+							array( '24/7', 'Security-Überwachung mit MDR möglich' ),
+						),
+						'22rem',
+						'meit-stats--giant'
+					)
 				),
 			),
 			'sicherheitscheck' => array(

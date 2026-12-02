@@ -49,14 +49,14 @@ function meit_import_find_page( $key ) {
 			}
 		}
 		foreach ( array( 'startseite', 'home' ) as $slug ) {
-			$post = get_page_by_path( $slug, OBJECT, 'page' );
+			$post = meit_find_page( $slug );
 			if ( $post && 'trash' !== $post->post_status ) {
 				return $post;
 			}
 		}
 		return null;
 	}
-	$post = get_page_by_path( $key, OBJECT, 'page' );
+	$post = meit_find_page( $key );
 	return ( $post && 'trash' !== $post->post_status ) ? $post : null;
 }
 
@@ -167,7 +167,7 @@ function meit_run_import( $args ) {
 	// Impressum-Entwurf nach österreichischem Recht (nur auf ausdrücklichen Wunsch).
 	if ( $args['impressum'] ) {
 		require_once MEIT_DIR . '/content/legal.php';
-		$page    = get_page_by_path( 'impressum', OBJECT, 'page' );
+		$page    = meit_find_page( 'impressum' );
 		$content = meit_content_impressum();
 		if ( $page ) {
 			wp_update_post(
@@ -193,7 +193,7 @@ function meit_run_import( $args ) {
 
 	if ( $args['legal'] ) {
 		foreach ( meit_legal_slugs() as $slug ) {
-			$page = get_page_by_path( $slug, OBJECT, 'page' );
+			$page = meit_find_page( $slug );
 			if ( $page ) {
 				update_post_meta( $page->ID, '_wp_page_template', 'page-templates/template-legal.php' );
 				$log[] = sprintf( '✓ %s: Vorlage „Rechtstext“ gesetzt.', $slug );
@@ -247,7 +247,7 @@ function meit_import_menu_items( $menu_id, $items, $parent = 0 ) {
 			'menu-item-description' => isset( $entry['desc'] ) ? $entry['desc'] : '',
 		);
 		if ( ! empty( $entry['slug'] ) ) {
-			$page = get_page_by_path( $entry['slug'], OBJECT, 'page' );
+			$page = meit_find_page( $entry['slug'] );
 			if ( ! $page || 'publish' !== $page->post_status ) {
 				continue;
 			}

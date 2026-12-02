@@ -1,9 +1,12 @@
 # ME-IT WordPress-Theme (www.meit.at)
 
 Eigenes WordPress-Theme mit **Baukasten** für **www.meit.at**. Es ersetzt Colibri WP und den Colibri Page Builder Pro.
+Seit Version 2.0 mit **Motion 2.0**: große Schrift, Wort-Animationen, weiches Scrollen, Laufschrift, Statements, die sich
+beim Scrollen füllen, Horizontal-Reihen und Stapel-Karten – inspiriert von modernen Agentur-Websites, voll responsiv und schnell.
 
 Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Dazu kommen die neue Angebotsseite
-**EDR, MDR & SOC** (`/edr-mdr-soc/`), der interaktive **IT-Sicherheits-Check** (`/it-sicherheitscheck/`), ein optionaler
+**EDR, MDR & SOC** (`/edr-mdr-soc/`), der interaktive **IT-Sicherheits-Check** (`/it-sicherheitscheck/`), die von der bisherigen
+Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **IT-Risikoanalyse** (`/it-risikoanalyse-fuer-unternehmen/`), ein optionaler
 **KI-Assistent** (Chat mit Claude), ein **Rückruf-Service**, optimierte Bilder mit Alt-Texten und ein Impressum-Entwurf nach
 österreichischem Recht.
 
@@ -16,6 +19,7 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Da
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
 | Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
+| Neu in 2.0 (Motion) | **Seitenkopf**: Wörter der Überschrift steigen nacheinander auf, dahinter ein **Netzwerk, das auf die Maus reagiert** · **Weiches Scrollen** (Lenis, nur am Computer) · **Cursor-Begleiter** mit Hinweisen wie „Ansehen“ · **magnetische Buttons** · Überschriften erscheinen **Wort für Wort aus einer Maske**, Bilder werden **enthüllt** · **Riesen-Laufschrift**, die mit dem Scroll-Tempo mitläuft · **Statement**: Sektion wird beim Hineinscrollen dunkel, bleibt stehen, der Text füllt sich Wort für Wort · **Leistungsliste groß** mit Bildvorschau, die der Maus folgt · **Horizontal-Reihe** („Für wen wir arbeiten“): am Computer seitwärts beim Scrollen, am Handy zum Wischen · **Stapel-Karten** · **riesige Kennzahlen** · großer Abschluss **„Reden wir über Ihre IT.“** mit rotierendem Anruf-Button · **Fußzeile als Vorhang** · **Seitenwechsel als Wisch-Übergang** · alles auch im Editor als Block-Stile, Vorlagen und Animations-Optionen |
 | Neu in 1.3 | **KI-Assistent** im Kontakt-Button: beantwortet Fragen rund um die Uhr auf Basis Ihrer Seiteninhalte (Claude von Anthropic, eigener API-Schlüssel nötig, standardmäßig aus) – mit KI-Hinweis und Einwilligung vor dem ersten Satz, Notfall-Sofortmaßnahmen bei Hackerverdacht, Limits und Kostenzähler · **Rückruf-Service** (Formular im Kontakt-Button, kommt per E-Mail, auf Wunsch mit Chat-Verlauf) · **IT-Sicherheits-Check** als Block und eigene Seite: 10 Fragen, Punkte von 0–100, die drei wichtigsten nächsten Schritte, alles nur im Browser · **Fernwartung**-Link im Kontakt-Button (Customizer) · jeder Button mit Link `#ki-assistent` oder `#rueckruf` öffnet Chat bzw. Rückruf |
 | Design | Dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
 | Zoom-Effekte | Hintergrund zoomt beim Scrollen heran; Ken-Burns-Zoom auf Seitenkopf-Bildern; Inhalte blenden gestaffelt mit Zoom ein; großes **Zoom-Statement** (Text zoomt, Kreis öffnet sich); Seitenwechsel mit Zoom; 3D-Neigung; Lichtkegel auf Karten; Zahlen zählen hoch |
@@ -26,13 +30,15 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Da
 | KI-Suche (GEO) | **`/llms.txt`** – automatisches Kurzprofil für ChatGPT, Perplexity, Gemini & Co.; klare Fakten (Sitz, Gründung, Einzugsgebiet, Leistungen) überall gleich; Quellenangaben auf der Security-Seite |
 | Google | Customizer-Felder für **Google-Unternehmensprofil** und **„Bewertung schreiben“-Link** → Buttons im Kontaktbereich, Link in der Fußzeile, `sameAs` in den strukturierten Daten |
 | Rechtliches | Impressum-Entwurf nach § 5 ECG, § 63 GewO und § 25 MedienG; Pflichtangaben kommen aus den Firmendaten. **Kein OS-Plattform-Link mehr** (Plattform seit 20.07.2025 eingestellt). Baustein „Technik dieser Website“ für die Datenschutzerklärung. |
-| Tempo | Selbst gehostete Schriften (DSGVO), 2 CSS + 1 JS (dazu kleine Dateien für Kontakt-Fenster und Check, nur wo gebraucht), kein jQuery, neue JPEG-Uploads erhalten WebP-Unterformate |
+| Tempo | Selbst gehostete Schriften (DSGVO), 2 blockierende CSS-Dateien, die Effekt- und Chat-Stile laden nicht blockierend nach. Effekte werden erst kurz vor dem Hineinscrollen vorbereitet, das Netzwerk im Seitenkopf startet erst nach dem Laden und pausiert außerhalb des Bildes. Weiches Scrollen wird nur am Computer nachgeladen. Kein jQuery; neue JPEG-Uploads erhalten WebP-Unterformate |
+| Rücksicht 2.0 | Bei „Bewegung reduzieren“ sind alle Effekte aus (keine Laufschrift-Bewegung, kein Pinnen, kein weiches Scrollen); ohne JavaScript ist alles lesbar. Am Handy: Wischen statt Pinnen, kein Cursor, kein weiches Scrollen |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver ohne Kompression/Cache): Performance 92–97, Barrierefreiheit 100,
-Best Practices 100, SEO 100, CLS 0. Alle ~1.750 Blöcke der Seiten öffnen im Editor ohne Fehler. (Auf der Check-Seite meldet
-Lighthouse teils 96 bei der Barrierefreiheit: Es misst das Logo gegen Weiß statt gegen den dunklen Seitenkopf – im Browser
-nachgeprüft, ein Messfehler.)
+**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting): Performance 97–99, Barrierefreiheit
+96–100, Best Practices 100, SEO 100, CLS unter 0,01. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
+(LCP = FCP). Alle ~2.000 Blöcke auf 28 Seiten öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
+(Auf einigen Seiten meldet Lighthouse 96 bei der Barrierefreiheit: Es misst das Logo gegen Weiß statt gegen den dunklen
+Seitenkopf – im Browser nachgeprüft, ein Messfehler.)
 
 ## Installation (zuerst auf Staging!)
 
@@ -54,6 +60,13 @@ nachgeprüft, ein Messfehler.)
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]`
+
+**Update auf 2.0:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter Design → ME-IT Inhalte mit
+„überschreiben“ und „Menüs anlegen“ die Seiten **Startseite**, **Dienstleistungen**, **Privatkunden**, **Über uns**,
+**Hardware-Verkauf** und **IT-Risikoanalyse** ausführen (Bilder übernehmen anhaken) – oder
+`wp meit import --overwrite --pages=__front,services,privatkunden,about,hardware-verkauf,it-risikoanalyse-fuer-unternehmen`.
+Die bisherigen Inhalte bleiben als Revision erhalten. Weiches Scrollen und Cursor-Begleiter lassen sich unter
+Customizer → ME-IT SEO & Effekte abschalten.
 
 **Update von 1.2 auf 1.3:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter Design → ME-IT Inhalte die Seiten
 **IT-Sicherheits-Check** und **EDR, MDR & SOC** (mit „überschreiben“) sowie **Menüs anlegen** ausführen –
@@ -145,6 +158,14 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
   IT-Sicherheits-Check, Impressum-Angaben). **Vorlagen**: + → Vorlagen → ME-IT (19 Stück, u. a. Tabs, Kundenstimmen, Karte,
   Sektion mit Welle, Sicherheits-Check).
 - **Chat oder Rückruf aus dem Text öffnen**: einen ganz normalen Button mit dem Link `#ki-assistent` bzw. `#rueckruf` anlegen.
+- **Motion 2.0 im Editor**:
+  - Animations-Panel: neu „Wörter nacheinander“ (Überschriften), „Enthüllen mit Maske“ (Bilder), „Text füllt sich beim
+    Scrollen“, „Magnetisch“ (Buttons).
+  - Block-Stile für Gruppen: „Farbwechsel“, „Statement“, „Horizontal scrollen“, „Stapel-Karten“. Für Absätze:
+    „Riesen-Laufschrift“ (Begriffe mit · trennen) und „Statement groß“.
+  - Block „Leistungsliste groß“: Liste der Seiten per Slug, die Bilder sind die Beitragsbilder.
+  - Vorlagen: Statement, Laufschrift hell/dunkel, Leistungsliste, Horizontal-Scroll, Stapel-Karten, Große Zahlen.
+  - **Große Zahlen nur mit echten Werten** – keine geschätzten Kundenzahlen oder Prozentangaben.
 - **Form-Übergänge**: Sektion (Gruppe) auswählen → „ME-IT: Animation & Sichtbarkeit“ → „Übergang zur Nachbar-Sektion“.
 - **Kundenstimmen**: nur echte Zitate mit Einverständnis der Kunden verwenden (Vorlage „Kundenstimmen“).
 - **Block-Stile**:
@@ -172,7 +193,10 @@ meit/
                     chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check)
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, editor, chat), js (main, editor, chat, check), fonts, icons, img
+  assets/           css (content, main, motion, editor, chat), js (main, motion, editor, chat, check, vendor/lenis),
+                    fonts, icons, img
 ```
+
+Lenis (weiches Scrollen) steht unter MIT-Lizenz, die Lizenzdatei liegt unter `assets/js/vendor/lenis-LICENSE.txt`.
 
 Anforderungen: WordPress ab 6.5, PHP ab 7.4. Getestet mit WordPress 6.9 und PHP 8.3.

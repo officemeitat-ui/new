@@ -918,6 +918,19 @@ add_action(
 	30
 );
 
+// Das Fenster ist anfangs verborgen: seine Stile müssen das erste Bild nicht blockieren.
+add_filter(
+	'style_loader_tag',
+	function ( $tag, $handle ) {
+		if ( 'meit-chat' !== $handle ) {
+			return $tag;
+		}
+		return str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
+	},
+	10,
+	2
+);
+
 /* ---------- Einstellungsseite ---------- */
 
 add_action(

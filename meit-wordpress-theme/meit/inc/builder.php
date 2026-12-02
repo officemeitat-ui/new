@@ -76,8 +76,13 @@ add_filter(
 		if ( in_array( $anim, array( 'scroll-zoom', 'parallax' ), true ) ) {
 			$p->add_class( 'meit-' . $anim );
 			$p->set_attribute( 'data-reveal', 'none' );
-		} elseif ( in_array( $anim, array( 'fade', 'up', 'zoom', 'left', 'right', 'none' ), true ) ) {
+		} elseif ( in_array( $anim, array( 'fade', 'up', 'zoom', 'left', 'right', 'none', 'words', 'mask' ), true ) ) {
 			$p->set_attribute( 'data-reveal', 'up' === $anim ? '' : $anim );
+		} elseif ( 'fill' === $anim ) {
+			$p->add_class( 'meit-fill' );
+			$p->set_attribute( 'data-reveal', 'none' );
+		} elseif ( 'magnetic' === $anim ) {
+			$p->set_attribute( 'data-magnetic', '1' );
 		}
 		if ( ! empty( $a['meitDelay'] ) ) {
 			$p->set_attribute( 'data-reveal-delay', (string) min( 2000, absint( $a['meitDelay'] ) ) );
@@ -428,3 +433,112 @@ function meit_render_karte( $atts ) {
 	<?php
 	return ob_get_clean();
 }
+
+/* ---------- Leistungen: Katalog und große Liste mit Bildvorschau ---------- */
+
+/**
+ * Kurzinfo zu allen Leistungsseiten (Querverweise, Leistungsliste).
+ *
+ * @return array slug => [ Titel, Symbol, Kurztext ]
+ */
+function meit_service_catalog() {
+	return array(
+		'edr-mdr-soc'                              => array( 'EDR, MDR & SOC', 'radar', 'Angriffe rund um die Uhr erkennen und stoppen – mit Security-Analysten im Hintergrund.' ),
+		'it-sicherheitscheck'                      => array( 'IT-Sicherheits-Check', 'target', 'Zehn Fragen, zwei Minuten: Wo steht Ihr Betrieb bei der IT-Sicherheit?' ),
+		'it-risikoanalyse-fuer-unternehmen'        => array( 'IT-Risikoanalyse', 'search', 'Schwachstellen bei Microsoft 365, Firewall, Backup und E-Mail finden – bevor etwas passiert.' ),
+		'securepoint-firewall-it-security'         => array( 'Firewall & IT-Security', 'shield', 'Securepoint-Firewalls, Virenschutz, E-Mail-Sicherheit und Awareness-Schulungen.' ),
+		'cloud-backup-disaster-recovery'           => array( 'Cloud Backup & Disaster Recovery', 'backup', 'Mehrstufige Sicherung mit Kopie außer Haus – und getesteter Wiederherstellung.' ),
+		'windows-server-office-365'                => array( 'Windows Server & Microsoft 365', 'server', 'Einrichtung, Migration und Betreuung von Server, E-Mail, Teams und SharePoint.' ),
+		'netzwerk-wlan-loesungen'                  => array( 'Netzwerk & WLAN', 'network', 'Strukturierte Netzwerke, VLANs und WLAN, das auch unter Last stabil bleibt.' ),
+		'virtualisierung'                          => array( 'Virtualisierung', 'cpu', 'Mehrere Server auf einer Maschine – weniger Hardware, schnellere Wiederherstellung.' ),
+		'voip-video-kommunikation'                 => array( 'VoIP & Video', 'phone', 'Telefonanlage aus der Cloud, Softphones und Anbindung an Microsoft Teams.' ),
+		'hardware-verkauf'                         => array( 'Hardware-Verkauf', 'laptop', 'PCs, Laptops, Server und Netzwerktechnik – passend ausgewählt, eingerichtet und betreut.' ),
+		'drucker-plotter-service-hallein-salzburg' => array( 'Drucker & Plotter', 'printer', 'Beratung, Verkauf und Einrichtung – und Reparatur von HP-DesignJet-Plottern.' ),
+		'it-fuer-ordinationen'                     => array( 'IT für Ordinationen', 'stethoscope', 'Praxis-IT mit Wartung außerhalb der Sprechstunde und geprüften Backups.' ),
+		'neugruender'                              => array( 'IT für Neugründer', 'rocket', 'Vom ersten E-Mail-Postfach bis zum fertigen Arbeitsplatz – mitwachsend.' ),
+		'services'                                 => array( 'Laufende IT-Betreuung', 'layers', 'Ihre externe IT-Abteilung: Monitoring, Updates, Support und Dokumentation.' ),
+		'privatkunden'                             => array( 'Für Privatkunden', 'home', 'PC-Hilfe, WLAN, Backup und Videoüberwachung für zuhause.' ),
+		'pc-laptop-service'                        => array( 'PC- & Laptop-Service', 'laptop', 'Reparatur, Aufrüstung, Virenentfernung und Datenrettung.' ),
+		'wlan-heimnetzwerke'                       => array( 'WLAN & Heimnetzwerk', 'wifi', 'Mesh-WLAN, Access Points und stabiles Internet in jedem Zimmer.' ),
+		'backup-datensicherheit'                   => array( 'Backup & Datensicherheit', 'backup', 'Fotos und Dokumente automatisch sichern – lokal und in der Cloud.' ),
+		'videoueberwachung-zuhause'                => array( 'Videoüberwachung', 'camera', 'Kameras planen, montieren und am Handy einrichten – datenschutzkonform.' ),
+		'contact'                                  => array( 'Kontakt', 'mail', 'Rufen Sie an oder schreiben Sie uns – wir melden uns rasch zurück.' ),
+	);
+}
+
+/**
+ * Standard-Auswahl der Leistungsliste.
+ *
+ * @return string
+ */
+function meit_biglist_default() {
+	return 'edr-mdr-soc, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen';
+}
+
+/**
+ * Block „Leistungsliste groß“: große Zeilen, Bildvorschau folgt der Maus (Desktop),
+ * kleines Vorschaubild am Handy.
+ *
+ * @param array $atts Attribute.
+ * @return string
+ */
+function meit_render_leistungsliste( $atts ) {
+	$slugs = array_filter( array_map( 'trim', explode( ',', (string) ( isset( $atts['slugs'] ) && '' !== trim( (string) $atts['slugs'] ) ? $atts['slugs'] : meit_biglist_default() ) ) ) );
+	$cat   = meit_service_catalog();
+	$rows  = '';
+	$n     = 0;
+	foreach ( $slugs as $slug ) {
+		$page = meit_page_by_slug( sanitize_title( $slug ) );
+		if ( ! $page ) {
+			continue;
+		}
+		++$n;
+		$label = isset( $cat[ $slug ] ) ? $cat[ $slug ][0] : html_entity_decode( wp_strip_all_tags( get_the_title( $page ) ), ENT_QUOTES, 'UTF-8' );
+		$desc  = isset( $cat[ $slug ] ) ? $cat[ $slug ][2] : (string) get_post_meta( $page->ID, '_meit_meta_desc', true );
+		$big   = get_the_post_thumbnail_url( $page, 'medium_large' );
+		$thumb = get_the_post_thumbnail_url( $page, 'thumbnail' );
+		// Seiten ohne Beitragsbild (z. B. EDR mit Radar-Grafik) bekommen ein passendes Bild aus dem Theme.
+		$fallback = array(
+			'edr-mdr-soc'         => 'monitoring',
+			'it-sicherheitscheck' => 'risikoanalyse-matrix',
+		);
+		if ( ! $big && isset( $fallback[ $slug ] ) && function_exists( 'meit_media_id' ) && meit_media_id( $fallback[ $slug ] ) ) {
+			$big   = wp_get_attachment_image_url( meit_media_id( $fallback[ $slug ] ), 'medium_large' );
+			$thumb = wp_get_attachment_image_url( meit_media_id( $fallback[ $slug ] ), 'thumbnail' );
+		}
+		$rows .= '<a class="meit-biglist__row" href="' . esc_url( get_permalink( $page ) ) . '"' . ( $big ? ' data-img="' . esc_url( $big ) . '"' : '' ) . ' data-cursor="' . esc_attr__( 'Ansehen', 'meit' ) . '">'
+			. '<span class="meit-biglist__num">' . esc_html( sprintf( '%02d', $n ) ) . '</span>'
+			. '<span class="meit-biglist__title">' . esc_html( $label ) . '</span>'
+			. '<span class="meit-biglist__desc">' . esc_html( $desc ) . '</span>'
+			. ( $thumb ? '<span class="meit-biglist__thumb"><img src="' . esc_url( $thumb ) . '" alt="" width="150" height="150" loading="lazy" decoding="async"></span>' : '<span class="meit-biglist__thumb"></span>' )
+			. '<span class="meit-biglist__arrow" aria-hidden="true">' . meit_icon( 'arrow-right' ) . '</span>'
+			. '</a>';
+	}
+	if ( '' === $rows ) {
+		return '';
+	}
+	return meit_block_wrap( '<nav class="meit-biglist" data-meit-biglist aria-label="' . esc_attr__( 'Leistungen', 'meit' ) . '">' . $rows . '</nav>' );
+}
+
+add_action(
+	'init',
+	function () {
+		register_block_type(
+			'meit/leistungsliste',
+			array(
+				'editor_script'   => 'meit-editor',
+				'attributes'      => array(
+					'slugs' => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+				),
+				'supports'        => array(
+					'html'  => false,
+					'align' => array( 'wide' ),
+				),
+				'render_callback' => 'meit_render_leistungsliste',
+			)
+		);
+	}
+);

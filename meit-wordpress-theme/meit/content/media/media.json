@@ -270,5 +270,45 @@
   "symbolbild": true,
   "width": 1200,
   "height": 868
+ },
+ "hero-hardware": {
+  "file": "hardware-verkauf-pc-laptop-server-hallein.webp",
+  "alt": "Arbeitsplatz-PCs, Laptop, Monitor, Netzwerk-Switch, IP-Telefon und WLAN-Access-Point vor einem Serverraum (Symbolbild)",
+  "title": "Hardware-Verkauf",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hardware-geraete": {
+  "file": "hardware-monitor-tower-pc-nas-switch.webp",
+  "alt": "Monitor, Tower-PCs, Laptop, NAS-Speicher, Netzwerk-Switch und WLAN-Access-Point auf einem Bürotisch (Symbolbild)",
+  "title": "Hardware für Büro und Homeoffice",
+  "symbolbild": true,
+  "width": 1100,
+  "height": 690
+ },
+ "hero-risikoanalyse": {
+  "file": "it-risikoanalyse-unternehmen-salzburg.webp",
+  "alt": "Laptop und Tablet vor einer eingeblendeten Risikomatrix mit Schutzempfehlungen (Symbolbild)",
+  "title": "IT-Risikoanalyse für Unternehmen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 835
+ },
+ "risikoanalyse-matrix": {
+  "file": "it-risikoanalyse-risikomatrix.webp",
+  "alt": "Risikomatrix von niedrig bis kritisch mit Symbolen für Netzwerk, Server, Konten und Cloud (Symbolbild)",
+  "title": "Risikomatrix der IT-Risikoanalyse",
+  "symbolbild": true,
+  "width": 1100,
+  "height": 826
+ },
+ "server-storage": {
+  "file": "server-storage-nas-serverschrank.webp",
+  "alt": "Geöffneter Server im Serverschrank, daneben NAS-Speicher und Festplatten (Symbolbild)",
+  "title": "Server und Speicher",
+  "symbolbild": true,
+  "width": 1400,
+  "height": 823
  }
 }

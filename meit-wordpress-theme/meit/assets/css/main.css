@@ -1389,89 +1389,146 @@ body:not(.has-dark-hero) .site-header {
 	}
 }
 
-/* ---------- Kontaktband ---------- */
+/* ---------- Großer Abschluss: „Reden wir über Ihre IT.“ ---------- */
 
 .cta-band {
-	padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 2rem);
-	background: linear-gradient(180deg, #fff 0%, #fff 50%, var(--ink) 50%);
-}
-.cta-band__card {
 	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-	gap: clamp(1.5rem, 4vw, 3.5rem);
-	align-items: center;
-	max-width: 1240px;
-	margin: 0 auto;
-	padding: clamp(2rem, 5vw, 4rem);
-	border-radius: 28px;
-	background:
-		radial-gradient(60% 90% at 100% 0%, rgba(3, 205, 212, 0.35), transparent 60%),
-		linear-gradient(135deg, #0f2a40, var(--ink));
+	padding: clamp(5rem, 12vw, 10rem) clamp(1rem, 4vw, 2rem) clamp(4rem, 8vw, 7rem);
+	background: var(--ink);
 	color: #c3cddb;
 	overflow: hidden;
 	isolation: isolate;
-	box-shadow: 0 40px 100px -40px rgba(10, 18, 32, 0.6);
+}
+.cta-band__glow {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background:
+		radial-gradient(45% 60% at 85% 10%, rgba(0, 188, 212, 0.28), transparent 70%),
+		radial-gradient(40% 50% at 0% 100%, rgba(124, 92, 255, 0.14), transparent 70%);
 }
 .cta-band__ring {
 	position: absolute;
-	right: -6rem;
-	bottom: -8rem;
+	right: -10rem;
+	bottom: -14rem;
 	z-index: -1;
-	width: 26rem;
-	color: rgba(3, 205, 212, 0.12);
+	width: min(46rem, 80vw);
+	color: rgba(3, 205, 212, 0.08);
 }
 .cta-band__ring-svg {
 	width: 100%;
 	height: auto;
-	animation: meit-spin 60s linear infinite;
+	animation: meit-spin 80s linear infinite;
 }
-.cta-band h2 {
-	margin: 0.4rem 0 0.8rem;
-	color: #fff;
-	font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+.cta-band__inner {
+	max-width: 1240px;
+	margin: 0 auto;
 }
 .cta-band .eyebrow {
 	color: var(--cyan-2);
 }
-.cta-band__copy p:not(.eyebrow) {
+.cta-band__title {
+	margin: 0.6rem 0 clamp(2rem, 5vw, 3.5rem);
+	color: #fff;
+	font-size: clamp(3rem, 10.5vw, 9.5rem);
+	font-weight: 600;
+	line-height: 0.95;
+	letter-spacing: -0.045em;
+	text-wrap: balance;
+}
+.cta-band__title em {
+	font-style: normal;
+	color: var(--cyan-2);
+}
+.cta-band__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: clamp(2rem, 5vw, 4rem);
+	align-items: center;
+	padding-bottom: clamp(2.5rem, 5vw, 4rem);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.cta-band__copy p {
+	max-width: 36rem;
 	margin: 0;
-	max-width: 34rem;
+	font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+	line-height: 1.6;
 }
 .cta-band .hero-actions {
-	margin-top: 1.6rem;
+	margin-top: 1.8rem;
+}
+.cta-band__circle {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: clamp(9rem, 16vw, 13rem);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: var(--cyan);
+	color: var(--ink);
+	text-decoration: none;
+	box-shadow: 0 30px 80px -30px rgba(0, 188, 212, 0.8);
+	transition: transform 0.5s var(--ease-expo), background 0.3s;
+}
+.cta-band__circle:hover {
+	background: #fff;
+	color: var(--ink);
+}
+.cta-band__circle-text {
+	position: absolute;
+	inset: 0.5rem;
+	width: calc(100% - 1rem);
+	height: calc(100% - 1rem);
+	animation: meit-spin 18s linear infinite;
+	fill: currentColor;
+	font: 700 15px/1 var(--font-display);
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.cta-band__circle-icon .meit-svg {
+	width: clamp(2rem, 3vw, 2.6rem);
+	height: clamp(2rem, 3vw, 2.6rem);
+	transition: transform 0.5s var(--ease-expo);
+}
+.cta-band__circle:hover .meit-svg {
+	transform: rotate(-12deg) scale(1.1);
 }
 .cta-band__facts {
 	display: grid;
-	gap: 1.1rem;
-	margin: 0;
-	padding: 1.6rem;
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	border-radius: 20px;
-	background: rgba(255, 255, 255, 0.04);
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1.5rem;
+	margin: clamp(2rem, 4vw, 3rem) 0 0;
+	padding: 0;
 	list-style: none;
 }
-.cta-band__facts li {
-	display: flex;
-	gap: 0.8rem;
-	align-items: flex-start;
-	line-height: 1.55;
+.cta-band__facts li > span {
+	display: block;
+	margin-bottom: 0.4rem;
+	color: rgba(195, 205, 219, 0.6);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
 }
-.cta-band__facts .meit-svg {
-	width: 1.3rem;
-	height: 1.3rem;
-	margin-top: 0.1rem;
-	color: var(--cyan-2);
-}
-.cta-band__facts a {
+.cta-band__facts a,
+.cta-band__facts p {
+	margin: 0;
 	color: #fff;
+	font-size: clamp(1rem, 1.4vw, 1.15rem);
+	line-height: 1.5;
 	text-decoration: none;
 }
 .cta-band__facts a:hover {
 	color: var(--cyan-2);
 }
-@media (max-width: 860px) {
-	.cta-band__card {
+@media (max-width: 760px) {
+	.cta-band__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.cta-band__circle {
+		justify-self: start;
+	}
+	.cta-band__facts {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
@@ -2132,4 +2189,126 @@ body.nav-open .quick-contact {
 	.quick-contact {
 		display: none;
 	}
+}
+
+/* ==========================================================================
+   Motion 2.0 – kritischer Teil (sichtbarer Seitenkopf). Der Rest steht in motion.css,
+   das nicht blockierend nachgeladen wird.
+   ========================================================================== */
+
+/* ---------- Weiches Scrollen (Lenis) ---------- */
+
+html.lenis,
+html.lenis body {
+	height: auto;
+}
+html.lenis,
+.lenis.lenis-smooth {
+	scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+	overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+	overscroll-behavior: contain;
+}
+.lenis.lenis-smooth iframe {
+	pointer-events: none;
+}
+
+/* ---------- Seitenkopf: Wörter steigen auf, Netzwerk reagiert auf die Maus ---------- */
+
+.hero__title .w {
+	display: inline-block;
+	padding: 0.04em 0 0.14em;
+	margin: -0.04em 0 -0.14em;
+	vertical-align: top;
+}
+.hero__title .wi {
+	display: inline-block;
+}
+/* Verlauf direkt auf den Wörtern, damit er auch mit der Animation sitzt */
+.hero__title em {
+	background: none;
+	animation: none;
+	color: inherit;
+}
+.hero__title em .wi {
+	background: linear-gradient(100deg, var(--cyan) 10%, #8ef0f4 50%, var(--cyan-2) 90%);
+	background-size: 200% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.hero--home .hero__title {
+	font-size: clamp(2.6rem, 5.4vw, 5rem);
+	line-height: 0.98;
+	letter-spacing: -0.045em;
+}
+/* Wörter starten fast unsichtbar statt ganz verdeckt: so zählt der Titel sofort als sichtbar (schnelles LCP) */
+.fx .hero__title .wi {
+	animation: meit-word-rise 0.95s var(--ease-expo) both;
+	animation-delay: calc(0.05s + var(--i, 0) * 0.045s);
+}
+.fx .hero__title em .wi {
+	animation:
+		meit-word-rise 0.95s var(--ease-expo) both,
+		meit-shine 6s linear infinite;
+	animation-delay: calc(0.05s + var(--i, 0) * 0.045s), 0s;
+}
+.fx .hero__kicker,
+.fx .hero__lead,
+.fx .hero .hero-actions,
+.fx .hero__trust,
+.fx .hero .breadcrumbs {
+	animation: meit-fade-up 1s var(--ease-expo) both;
+}
+.fx .hero .breadcrumbs { animation-delay: 0.05s; }
+.fx .hero__kicker { animation-delay: 0.1s; }
+.fx .hero__lead { animation-delay: 0.45s; }
+.fx .hero .hero-actions { animation-delay: 0.58s; }
+.fx .hero__trust { animation-delay: 0.7s; }
+
+.hero__canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	transition: opacity 1.2s ease;
+}
+.has-net-canvas .hero__canvas {
+	opacity: 1;
+}
+.has-net-canvas .hero__network {
+	opacity: 0;
+	transition: opacity 1s;
+}
+
+@keyframes meit-word-rise {
+	from {
+		opacity: 0.01;
+		transform: translate3d(0, 0.5em, 0) rotate(3deg);
+		filter: blur(6px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+		filter: none;
+	}
+}
+@keyframes meit-fade-up {
+	from {
+		opacity: 0;
+		transform: translate3d(0, 24px, 0);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Ohne JavaScript: Kopfzeile immer mit dunklem Hintergrund (kein Wechsel beim Scrollen möglich) */
+html:not(.js) .site-header {
+	background-color: rgba(10, 18, 32, 0.96);
 }

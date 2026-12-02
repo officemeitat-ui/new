@@ -20,26 +20,7 @@ require_once __DIR__ . '/extras.php';
  * @return array slug => [ Titel, Symbol, Kurztext ]
  */
 function meit_c_services() {
-	return array(
-		'edr-mdr-soc'                              => array( 'EDR, MDR & SOC', 'radar', 'Angriffe rund um die Uhr erkennen und stoppen – mit Security-Analysten im Hintergrund.' ),
-		'it-sicherheitscheck'                      => array( 'IT-Sicherheits-Check', 'target', 'Zehn Fragen, zwei Minuten: Wo steht Ihr Betrieb bei der IT-Sicherheit?' ),
-		'securepoint-firewall-it-security'         => array( 'Firewall & IT-Security', 'shield', 'Securepoint-Firewalls, Virenschutz, E-Mail-Sicherheit und Awareness-Schulungen.' ),
-		'cloud-backup-disaster-recovery'           => array( 'Cloud Backup & Disaster Recovery', 'backup', 'Mehrstufige Sicherung mit Kopie außer Haus – und getesteter Wiederherstellung.' ),
-		'windows-server-office-365'                => array( 'Windows Server & Microsoft 365', 'server', 'Einrichtung, Migration und Betreuung von Server, E-Mail, Teams und SharePoint.' ),
-		'netzwerk-wlan-loesungen'                  => array( 'Netzwerk & WLAN', 'network', 'Strukturierte Netzwerke, VLANs und WLAN, das auch unter Last stabil bleibt.' ),
-		'virtualisierung'                          => array( 'Virtualisierung', 'cpu', 'Mehrere Server auf einer Maschine – weniger Hardware, schnellere Wiederherstellung.' ),
-		'voip-video-kommunikation'                 => array( 'VoIP & Video', 'phone', 'Telefonanlage aus der Cloud, Softphones und Anbindung an Microsoft Teams.' ),
-		'drucker-plotter-service-hallein-salzburg' => array( 'Drucker & Plotter', 'printer', 'Beratung, Verkauf und Einrichtung – und Reparatur von HP-DesignJet-Plottern.' ),
-		'it-fuer-ordinationen'                     => array( 'IT für Ordinationen', 'stethoscope', 'Praxis-IT mit Wartung außerhalb der Sprechstunde und geprüften Backups.' ),
-		'neugruender'                              => array( 'IT für Neugründer', 'rocket', 'Vom ersten E-Mail-Postfach bis zum fertigen Arbeitsplatz – mitwachsend.' ),
-		'services'                                 => array( 'Laufende IT-Betreuung', 'layers', 'Ihre externe IT-Abteilung: Monitoring, Updates, Support und Dokumentation.' ),
-		'privatkunden'                             => array( 'Für Privatkunden', 'home', 'PC-Hilfe, WLAN, Backup und Videoüberwachung für zuhause.' ),
-		'pc-laptop-service'                        => array( 'PC- & Laptop-Service', 'laptop', 'Reparatur, Aufrüstung, Virenentfernung und Datenrettung.' ),
-		'wlan-heimnetzwerke'                       => array( 'WLAN & Heimnetzwerk', 'wifi', 'Mesh-WLAN, Access Points und stabiles Internet in jedem Zimmer.' ),
-		'backup-datensicherheit'                   => array( 'Backup & Datensicherheit', 'backup', 'Fotos und Dokumente automatisch sichern – lokal und in der Cloud.' ),
-		'videoueberwachung-zuhause'                => array( 'Videoüberwachung', 'camera', 'Kameras planen, montieren und am Handy einrichten – datenschutzkonform.' ),
-		'contact'                                  => array( 'Kontakt', 'mail', 'Rufen Sie an oder schreiben Sie uns – wir melden uns rasch zurück.' ),
-	);
+	return meit_service_catalog();
 }
 
 /**
@@ -236,6 +217,13 @@ function meit_content_pages() {
 					),
 				),
 				'dark'
+			),
+			meit_b_ticker( 'Beratung · Netzwerk · Microsoft 365 · IT-Security · MDR · Backup · Virtualisierung · Telefonie · Hardware', 'dark' ),
+			meit_b_section(
+				array(
+					meit_b_head( 'Im Detail', 'Alle Leistungen auf einen Blick', 'Jede Zeile führt zur passenden Seite – mit Ablauf, Vorteilen und häufigen Fragen.' ),
+					meit_b_biglist( 'edr-mdr-soc, it-risikoanalyse-fuer-unternehmen, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg' ),
+				)
 			),
 			meit_b_section(
 				array(
@@ -857,6 +845,119 @@ function meit_content_pages() {
 		),
 	);
 
+	/* ------------------------------------------------------------------ Hardware-Verkauf */
+
+	$pages['hardware-verkauf'] = array(
+		'title'   => 'Hardware-Verkauf',
+		'excerpt' => 'PCs, Laptops, Monitore, Server, NAS und Netzwerktechnik – von ME-IT passend ausgewählt, geliefert, eingerichtet und betreut. Für Betriebe und Privatkunden in Hallein, Salzburg und im Tennengau.',
+		'meta'    => array(
+			'_meit_kicker'       => 'Beratung · Beschaffung · Einrichtung',
+			'_meit_hero_title'   => 'Hardware-Verkauf: Geräte, die <em>vom ersten Tag an laufen</em>',
+			'_meit_seo_title'    => 'Hardware-Verkauf: PCs, Laptops, Server | ME-IT Hallein',
+			'_meit_meta_desc'    => 'PCs, Laptops, Monitore, NAS und Netzwerktechnik – passend ausgewählt, eingerichtet und betreut. Hardware-Verkauf von ME-IT in Hallein und Salzburg.',
+			'_meit_service_name' => 'Hardware-Verkauf und Einrichtung',
+		),
+		'content' => meit_c_service_page(
+			array(
+				'slug'           => 'hardware-verkauf',
+				'intro_eyebrow'  => 'Alles aus einer Hand',
+				'intro_title'    => 'Kaufen, einrichten, betreuen – ohne Umweg über den Elektronikmarkt',
+				'intro'          => array(
+					'PCs, Laptops, Server und Netzwerktechnik: Vieles haben wir lagernd, alles andere besorgen wir auf Bestellung. Vorher klären wir gemeinsam, welche Hardware zu Ihrem Einsatz passt – im Betrieb genauso wie im Homeoffice.',
+					'Geliefert wird nicht im Karton, sondern betriebsbereit: mit aktuellen Updates, Ihren Programmen, eingebunden ins Netzwerk und in die Datensicherung. Sie schalten ein und arbeiten.',
+				),
+				'list_title'     => 'Was wir liefern und einrichten',
+				'list'           => array(
+					'Arbeitsplatz-PCs und Laptops für Büro und Homeoffice',
+					'Monitore, Dockingstations und Zubehör',
+					'Server und NAS-Speicher',
+					'Switches, Firewalls und WLAN-Access-Points',
+					'Drucker und Multifunktionsgeräte',
+					'Lieferung, Installation und Inbetriebnahme vor Ort',
+				),
+				'benefits_title' => 'Warum Hardware von ME-IT',
+				'benefits'       => array(
+					array( 'layers', 'Ein einheitliches Setup', 'Geräte, die zusammenpassen, bedeuten weniger Schnittstellen und weniger Fehlerquellen im Alltag.' ),
+					array( 'chart', 'Planbar und skalierbar', 'Vom einzelnen Arbeitsplatz bis zum Server – mit klaren Kosten und einer Planung, die mitwächst.' ),
+					array( 'check-circle', 'Sofort einsatzbereit', 'Fertig eingerichtet statt Eigenrecherche: auspacken, einschalten, loslegen.' ),
+					array( 'user', 'Service statt Kauf im Dunkeln', 'Sie wissen, wer das Gerät eingerichtet hat – und wen Sie anrufen, wenn etwas ist.' ),
+				),
+				'faq'            => array(
+					array( 'Kann ich nur Hardware kaufen, ohne Betreuungsvertrag?', 'Ja. Sie können Geräte einzeln kaufen und bei Bedarf einrichten lassen. Wer bereits von uns betreut wird, bekommt neue Geräte gleich in Überwachung, Datensicherung und Dokumentation eingebunden.' ),
+					array( 'Welche Geräte empfehlen Sie für Betriebe?', 'Wir sind an keinen Hersteller gebunden und wählen nach Einsatzzweck, Qualität und Ersatzteilversorgung aus. Für Firmen empfehlen wir meist Business-Modelle statt Angeboten aus dem Prospekt – sie lassen sich zentral verwalten und halten länger durch.' ),
+					array( 'Übertragen Sie meine Daten vom alten Gerät?', 'Ja. Auf Wunsch übertragen wir Daten und Einstellungen vom alten Gerät und richten Ihre gewohnten Programme ein, damit Sie ohne Unterbrechung weiterarbeiten.' ),
+					array( 'Gilt das Angebot auch für Privatkunden?', 'Ja. Auch für zuhause beraten wir, besorgen und richten Laptops, PCs, WLAN und Speicher ein – fertig konfiguriert und auf Wunsch mit Backup.' ),
+				),
+				'related'        => array( 'pc-laptop-service', 'netzwerk-wlan-loesungen', 'drucker-plotter-service-hallein-salzburg' ),
+			)
+		),
+	);
+
+	/* ------------------------------------------------------------------ IT-Risikoanalyse */
+
+	$pages['it-risikoanalyse-fuer-unternehmen'] = array(
+		'title'   => 'IT-Risikoanalyse für Unternehmen',
+		'excerpt' => 'Wo steht Ihre IT wirklich? Die IT-Risikoanalyse von ME-IT zeigt Schwachstellen bei Microsoft 365, Firewall, Backup und E-Mail – verständlich erklärt, mit klaren Prioritäten.',
+		'meta'    => array(
+			'_meit_kicker'       => 'IT-Sicherheit · Persönlich',
+			'_meit_hero_title'   => 'IT-Risikoanalyse: Schwachstellen finden, <em>bevor sie teuer werden</em>',
+			'_meit_seo_title'    => 'IT-Risikoanalyse für Unternehmen | ME-IT Hallein, Salzburg',
+			'_meit_meta_desc'    => 'Wo steht Ihre IT wirklich? Die IT-Risikoanalyse von ME-IT zeigt Schwachstellen bei Sicherheit, Backup und Ausfallsicherheit – verständlich erklärt.',
+			'_meit_service_name' => 'IT-Risikoanalyse',
+		),
+		'content' => meit_c_service_page(
+			array(
+				'slug'           => 'it-risikoanalyse-fuer-unternehmen',
+				'intro_eyebrow'  => 'Unser Angebot',
+				'intro_title'    => 'Probleme kündigen sich an – wenn jemand hinschaut',
+				'intro'          => array(
+					'Viele IT-Probleme entstehen nicht plötzlich. Sie kündigen sich an: unsichere Microsoft-365-Konten, fehlende Backups, veraltete Server, schwache Firewall-Regeln oder unklare Zugriffe.',
+					'ME-IT macht diese Risiken sichtbar und setzt klare Prioritäten für mehr IT-Sicherheit und Stabilität. Sie bekommen keine automatisch erzeugte Liste mit hundert Punkten, sondern ein persönliches Gespräch und eine Einschätzung, was zuerst wichtig ist.',
+				),
+				'list_title'     => 'Was wir uns ansehen',
+				'list'           => array(
+					'<strong>Microsoft 365:</strong> Konten, Zugriffe, Zwei-Faktor-Anmeldung und grundlegende Sicherheitseinstellungen',
+					'<strong>Firewall &amp; Netzwerk:</strong> Schutz, Verbindungen, WLAN und Netzwerkstruktur',
+					'<strong>Backup &amp; Server:</strong> Datensicherung, Wiederherstellung, Serverzustand und Ausfallsicherheit',
+					'<strong>E-Mail-Schutz:</strong> Phishing, Spam, Betrugsmails und unsichere Einstellungen',
+				),
+				'benefits_title' => 'Was Sie erhalten',
+				'benefits'       => array(
+					array( 'eye', 'Verständlicher Überblick', 'Die möglichen IT-Risiken in Ihrem Betrieb – erklärt ohne Fachchinesisch.' ),
+					array( 'target', 'Klare Prioritäten', 'Konkrete Empfehlungen, welche Punkte zuerst wichtig sind – und welche warten können.' ),
+					array( 'shield', 'Ehrliche Einschätzung', 'Wie es um Sicherheit, Backup und Stabilität Ihrer IT tatsächlich steht.' ),
+					array( 'user', 'Persönliches Gespräch', 'Eine Besprechung mit Ihnen statt einer automatisierten Standardauswertung.' ),
+				),
+				'extra'          => meit_b_section(
+					array(
+						meit_b_head( 'Ablauf', 'In vier Schritten zur klaren Empfehlung' ),
+						meit_b_steps(
+							array(
+								array( 'Anfrage senden', 'Telefonisch, per E-Mail oder über das Formular – ein paar Sätze zu Ihrem Betrieb genügen.' ),
+								array( 'Kurzes Erstgespräch', 'Wir klären, wie Ihre IT aufgebaut ist und wo der Schuh drückt.' ),
+								array( 'Gemeinsame Sichtung', 'Wir sehen uns die wichtigsten IT-Bereiche gemeinsam mit Ihnen an – vor Ort oder per Fernwartung, die Sie selbst freigeben.' ),
+								array( 'Klare Empfehlung', 'Sie erhalten eine Einschätzung mit Prioritäten und den nächsten sinnvollen Schritten.' ),
+							)
+						),
+						meit_b_buttons(
+							array(
+								array( 'Risikoanalyse anfragen', meit_c_url( 'contact' ) ),
+								array( 'Vorab: Online-Check in 2 Minuten', meit_c_url( 'it-sicherheitscheck' ), true ),
+							)
+						),
+					)
+				),
+				'faq'            => array(
+					array( 'Was ist der Unterschied zum Online-Sicherheits-Check?', 'Der Online-Check stellt zehn allgemeine Fragen und gibt eine erste Einschätzung – ohne dass jemand Ihre Systeme sieht. Bei der IT-Risikoanalyse schauen wir uns Ihre tatsächlichen Konten, Geräte, Sicherungen und Einstellungen gemeinsam an.' ),
+					array( 'Muss ich dafür Passwörter herausgeben?', 'Nein. Wir sehen uns die Systeme gemeinsam mit Ihnen an – vor Ort oder per Fernwartung, die Sie selbst freigeben. Passwörter schicken Sie uns dafür nicht per E-Mail.' ),
+					array( 'Was kostet die IT-Risikoanalyse?', 'Das hängt von der Größe Ihrer IT ab. Nach dem kurzen Erstgespräch nennen wir Ihnen den Aufwand vorab, damit Sie wissen, woran Sie sind.' ),
+					array( 'Für wen ist die Analyse sinnvoll?', 'Für kleine und mittlere Unternehmen, Ordinationen und Kanzleien, die wissen wollen, wo sie stehen – etwa vor einer Cyber-Versicherung, nach einem Personalwechsel in der IT oder wenn schon länger niemand genau hingesehen hat.' ),
+				),
+				'related'        => array( 'it-sicherheitscheck', 'edr-mdr-soc', 'cloud-backup-disaster-recovery' ),
+			)
+		),
+	);
+
 	/* ------------------------------------------------------------------ EDR / MDR / SOC (neu) */
 
 	$pages['edr-mdr-soc'] = require __DIR__ . '/page-edr-mdr-soc.php';
@@ -884,7 +985,7 @@ function meit_content_pages() {
 				array(
 					meit_b_answer( 'ME-IT hilft Privatkunden in Hallein, Salzburg und im Tennengau bei PC- und Laptop-Problemen, WLAN und Heimnetzwerk, Datensicherung und Videoüberwachung – bei Ihnen zuhause, in unserer Werkstatt oder per Fernwartung, verständlich erklärt und zu fairen Preisen.' ),
 					meit_b_head( 'Wobei wir helfen', 'Technik, die einfach läuft', 'Der PC ist langsam, der Drucker will nicht oder das WLAN bricht ständig ab? Wir finden die Ursache und lösen das Problem – unkompliziert, verständlich und zu fairen Preisen. Vor Ort, in unserer Werkstatt oder per Fernwartung.' ),
-					meit_b_grid( meit_c_service_cards( array( 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ) ), '14rem' ),
+					meit_b_biglist( 'pc-laptop-service, wlan-heimnetzwerke, backup-datensicherheit, videoueberwachung-zuhause, hardware-verkauf' ),
 				)
 			),
 			meit_b_section(
