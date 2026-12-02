@@ -16,6 +16,16 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#inhalt"><?php esc_html_e( 'Zum Inhalt springen', 'meit' ); ?></a>
+<?php if ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) : ?>
+<div class="meit-intro" aria-hidden="true">
+	<div class="meit-intro__inner">
+		<?php echo meit_logo_mark( 'meit-intro__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+		<p class="meit-intro__word"><span>M</span><span>E</span><span class="meit-intro__dash">-</span><span>I</span><span>T</span></p>
+		<p class="meit-intro__claim"><?php echo esc_html( meit_opt( 'claim' ) ); ?></p>
+		<span class="meit-intro__bar"></span>
+	</div>
+</div>
+<?php endif; ?>
 
 <header class="site-header" data-header>
 	<div class="site-header__bar">
@@ -46,6 +56,7 @@ defined( 'ABSPATH' ) || exit;
 		<a class="site-header__phone" href="<?php echo esc_url( meit_phone_href() ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Telefonnummer */ __( 'Anrufen: %s', 'meit' ), meit_opt( 'phone' ) ) ); ?>">
 			<?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<span><?php echo esc_html( meit_opt( 'phone' ) ); ?></span>
+			<i class="site-header__open" data-meit-open-dot aria-hidden="true"></i>
 		</a>
 
 		<button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>

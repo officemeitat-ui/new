@@ -56,6 +56,10 @@ function meit_defaults() {
 		'effects'        => true,
 		'smooth_scroll'  => true,
 		'cursor'         => true,
+		'intro'          => true,
+		'decode'         => true,
+		'closed_dates'   => '',
+		'hero_video'     => 0,
 		'og_image'       => '',
 	);
 }
@@ -153,6 +157,43 @@ add_action(
 		}
 
 		$wp_customize->add_setting(
+			'meit_closed_dates',
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+		$wp_customize->add_control(
+			'meit_closed_dates',
+			array(
+				'label'       => __( 'Zusätzlich geschlossen (Betriebsurlaub)', 'meit' ),
+				'description' => __( 'Für die Anzeige „Jetzt erreichbar“. Einzelne Tage oder Zeiträume, mit Komma getrennt, z. B. „24.12.2026–06.01.2027, 14.02.2027“. Österreichische Feiertage sind schon eingerechnet.', 'meit' ),
+				'section'     => 'meit_company',
+				'type'        => 'text',
+			)
+		);
+
+		$wp_customize->add_setting(
+			'meit_hero_video',
+			array(
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+			)
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Media_Control(
+				$wp_customize,
+				'meit_hero_video',
+				array(
+					'label'       => __( 'Startseite: Hintergrundvideo (optional)', 'meit' ),
+					'description' => __( 'Kurzes, stummes MP4 (10–20 Sekunden, max. ca. 8 MB, ohne erkennbare Personen ohne deren Einverständnis). Wird nur am Computer und Tablet geladen, nicht bei „Datensparen“ oder „Bewegung reduzieren“.', 'meit' ),
+					'section'     => 'meit_features',
+					'mime_type'   => 'video',
+				)
+			)
+		);
+
+		$wp_customize->add_setting(
 			'meit_hours_text',
 			array(
 				'default'           => $defaults['hours_text'],
@@ -175,6 +216,8 @@ add_action(
 			'effects'      => __( 'Zoom- und Scroll-Effekte (bei „Bewegung reduzieren“ im System immer aus)', 'meit' ),
 			'smooth_scroll' => __( 'Weiches Scrollen am Computer (Maus/Trackpad; am Handy bleibt das normale Scrollen)', 'meit' ),
 			'cursor'       => __( 'Cursor-Begleiter am Computer (Kreis folgt der Maus, Hinweise wie „Ansehen“)', 'meit' ),
+			'intro'        => __( 'Intro-Animation beim ersten Besuch (Logo, ca. 1,5 Sekunden, einmal pro Sitzung)', 'meit' ),
+			'decode'       => __( 'Dachzeilen „entschlüsseln“ sich beim Erscheinen (Cyber-Effekt)', 'meit' ),
 			'lang_at'      => __( 'Sprache als Deutsch (Österreich) kennzeichnen (lang="de-AT", og:locale de_AT)', 'meit' ),
 			'quick_contact' => __( 'Schwebender Kontakt-Button unten rechts (Anrufen, WhatsApp, E-Mail) – ersetzt Plugins wie Chaty', 'meit' ),
 			'callback'     => __( 'Rückruf-Service im Kontakt-Button (Formular, kommt per E-Mail an die Firmenadresse)', 'meit' ),

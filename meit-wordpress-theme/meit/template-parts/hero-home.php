@@ -12,6 +12,12 @@ defined( 'ABSPATH' ) || exit;
 <section class="hero hero--home" data-hero>
 	<div class="hero__bg" data-zoom-scroll aria-hidden="true">
 		<div class="hero__grid"></div>
+		<?php
+		$meit_video = meit_opt( 'hero_video' ) ? wp_get_attachment_url( (int) meit_opt( 'hero_video' ) ) : '';
+		if ( $meit_video ) :
+			?>
+			<video class="hero__video" data-src="<?php echo esc_url( $meit_video ); ?>" muted loop playsinline preload="none" tabindex="-1"></video>
+		<?php endif; ?>
 		<canvas class="hero__canvas" data-net aria-hidden="true"></canvas>
 		<div class="hero__ring"><?php echo meit_logo_mark( 'hero__ring-svg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 		<svg class="hero__network" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">

@@ -20,6 +20,7 @@ $mail    = antispambot( meit_opt( 'email' ) );
 		<h2 id="cta-band-title" class="cta-band__title"><?php echo wp_kses( __( 'Reden wir über <em>Ihre IT.</em>', 'meit' ), array( 'em' => array() ) ); ?></h2>
 		<div class="cta-band__grid">
 			<div class="cta-band__copy">
+				<?php echo meit_open_status( 'meit-open--cta' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<p><?php esc_html_e( 'Ein kurzes Gespräch reicht meist, um zu sehen, wo Ihre IT steht und was sie braucht – unverbindlich, persönlich und ohne Fachchinesisch.', 'meit' ); ?></p>
 				<div class="hero-actions">
 					<a class="btn btn--primary" href="<?php echo esc_url( meit_phone_href() ); ?>"><?php echo meit_icon( 'phone', 'btn-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $phone ); ?></span></a>

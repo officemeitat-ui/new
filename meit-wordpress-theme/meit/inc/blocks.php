@@ -289,6 +289,10 @@ add_action(
 					)
 				),
 			),
+			'einzugsgebiet'    => array(
+				__( 'Einzugsgebiet-Karte (animiert, ohne Google)', 'meit' ),
+				meit_b_section( array( meit_b_head( 'Einzugsgebiet', 'Vor Ort im Tennengau und in Salzburg', '', 'center' ), meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ) ), 'mist' ),
+			),
 			'sicherheitscheck' => array(
 				__( 'IT-Sicherheits-Check (interaktiv)', 'meit' ),
 				meit_b_section( array( meit_b_head( 'Selbsttest', 'Wo steht Ihr Betrieb?', 'Zehn Fragen zeigen, wo die größten Lücken sind.', 'center' ), meit_b_dynamic( 'meit/sicherheitscheck', array( 'level' => 3 ) ) ), 'mist' ),

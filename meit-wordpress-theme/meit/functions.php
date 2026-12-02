@@ -14,6 +14,7 @@
  * - inc/builder.php      Baukasten: eigene Blöcke, Animations- und Sichtbarkeits-Optionen
  * - inc/chat.php         KI-Assistent (Claude) und Rückruf-Service, Einstellungen → KI-Assistent
  * - inc/check.php        Interaktiver IT-Sicherheits-Check (Block)
+ * - inc/area-map.php     Einzugsgebiet-Karte (Block)
  * - assets/js/motion.js  Motion 2.0: weiches Scrollen, Wort-Animationen, Laufschrift, Horizontal-Scroll …
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
  *
@@ -22,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.0.0' );
+define( 'MEIT_VERSION', '2.1.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -39,6 +40,7 @@ require MEIT_DIR . '/inc/blocks.php';
 require MEIT_DIR . '/inc/builder.php';
 require MEIT_DIR . '/inc/chat.php';
 require MEIT_DIR . '/inc/check.php';
+require MEIT_DIR . '/inc/area-map.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

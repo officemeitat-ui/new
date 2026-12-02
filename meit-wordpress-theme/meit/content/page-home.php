@@ -176,7 +176,7 @@ return array(
 		meit_b_section(
 			array(
 				meit_b_head( 'Einzugsgebiet', 'Vor Ort in Hallein, im Tennengau und in der Stadt Salzburg', 'Vieles erledigen wir per sicherer Fernwartung. Wenn es vor Ort sein muss, sind die Wege kurz.', 'center' ),
-				meit_b_list( array( 'Hallein', 'Oberalm', 'Puch bei Hallein', 'Adnet', 'Bad Vigaun', 'Kuchl', 'Golling', 'Abtenau', 'Stadt Salzburg', 'Grödig', 'Anif', 'Elsbethen' ), 'meit-marquee' ),
+				meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ),
 				meit_b_head( 'Technik, mit der wir arbeiten', 'Bewährte Hersteller statt Experimente', '', 'center' ),
 				meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Securepoint', 'ESET', 'Hornetsecurity', 'Veeam', 'Entra ID', 'Microsoft Teams', 'HP DesignJet' ), 'meit-marquee' ),
 			),

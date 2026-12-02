@@ -44,7 +44,7 @@ add_shortcode(
 				<li><?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><a href="<?php echo esc_url( meit_phone_href() ); ?>"><?php echo esc_html( meit_opt( 'phone' ) ); ?></a></li>
 				<li><?php echo meit_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><a href="mailto:<?php echo esc_attr( $mail ); ?>"><?php echo esc_html( $mail ); ?></a></li>
 				<li><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( meit_opt( 'company' ) ); ?><br><?php echo esc_html( meit_opt( 'street' ) ); ?><br><?php echo esc_html( meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) ); ?></span></li>
-				<li><?php echo meit_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo meit_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></li>
+				<li><?php echo meit_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo meit_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo meit_open_status( 'meit-open--card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></li>
 			</ul>
 			<?php if ( meit_opt( 'maps_url' ) ) : ?>
 				<a class="btn btn--ghost" href="<?php echo esc_url( meit_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><span><?php esc_html_e( 'Route in Google Maps', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>

@@ -21,7 +21,7 @@ $meit_remote  = meit_opt( 'remote_support_url' );
 		<li>
 			<a class="quick-contact__item" href="<?php echo esc_url( meit_phone_href() ); ?>">
 				<span class="quick-contact__icon"><?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-				<span class="quick-contact__label"><?php esc_html_e( 'Anrufen', 'meit' ); ?><small><?php echo esc_html( meit_opt( 'phone' ) ); ?></small></span>
+				<span class="quick-contact__label"><?php esc_html_e( 'Anrufen', 'meit' ); ?><small><?php echo esc_html( meit_opt( 'phone' ) ); ?></small><?php echo meit_open_status( 'meit-open--small' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 			</a>
 		</li>
 		<?php if ( meit_chat_active() ) : ?>

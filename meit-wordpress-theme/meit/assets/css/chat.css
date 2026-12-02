@@ -1,6 +1,8 @@
 /* ME-IT: Fenster für KI-Assistent und Rückruf-Wunsch (nur geladen, wenn eingeschaltet) */
 
 .quick-contact__item {
+	width: 100%;
+	box-sizing: border-box;
 	font: inherit;
 	border: 0;
 	cursor: pointer;

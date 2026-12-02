@@ -213,6 +213,102 @@
 		}, { passive: true });
 	}
 
+	/* ---------- Einzugsgebiet-Karte: Liste und Karte heben gemeinsam hervor ---------- */
+
+	$$('[data-meit-area]').forEach(function (area) {
+		var set = function (slug, on) {
+			$$('[data-place="' + slug + '"]', area).forEach(function (el) { el.classList.toggle('is-active', on); });
+			var place = $('.meit-area__place[data-place="' + slug + '"]', area);
+			var n = place ? parseInt(place.style.getPropertyValue('--n'), 10) : -1;
+			var line = n > 0 ? $$('.meit-area__line', area).filter(function (l) { return parseInt(l.style.getPropertyValue('--n'), 10) === n; })[0] : null;
+			if (line) { line.classList.toggle('is-active', on); }
+		};
+		$$('[data-place]', area).forEach(function (el) {
+			var slug = el.getAttribute('data-place');
+			el.addEventListener('mouseenter', function () { set(slug, true); });
+			el.addEventListener('mouseleave', function () { set(slug, false); });
+			if (el.tagName === 'LI') {
+				el.tabIndex = 0;
+				el.addEventListener('focus', function () { set(slug, true); });
+				el.addEventListener('blur', function () { set(slug, false); });
+			}
+		});
+	});
+
+	/* ---------- Live-Status „Jetzt erreichbar“ (Wiener Zeit, österreichische Feiertage) ---------- */
+
+	(function () {
+		var cfg = window.meitHours;
+		var slots = $$('[data-meit-open]');
+		var dots = $$('[data-meit-open-dot]');
+		if (!cfg || !cfg.days || (!slots.length && !dots.length) || !window.Intl) { return; }
+		var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+		var WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+		var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+		var iso = function (d) { return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); };
+		var easter = function (y) {
+			var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4;
+			var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30;
+			var i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+			var month = Math.floor((h + l - 7 * m + 114) / 31), day = ((h + l - 7 * m + 114) % 31) + 1;
+			return Date.UTC(y, month - 1, day);
+		};
+		var holidays = {};
+		var holidayName = function (d) {
+			var y = d.getUTCFullYear();
+			if (!holidays[y]) {
+				var e = easter(y), DAY = 86400000, h = {};
+				[['01-01', 'Neujahr'], ['01-06', 'Heilige Drei Könige'], ['05-01', 'Staatsfeiertag'], ['08-15', 'Mariä Himmelfahrt'], ['10-26', 'Nationalfeiertag'], ['11-01', 'Allerheiligen'], ['12-08', 'Mariä Empfängnis'], ['12-25', 'Christtag'], ['12-26', 'Stefanitag']].forEach(function (x) { h[y + '-' + x[0]] = x[1]; });
+				[[1, 'Ostermontag'], [39, 'Christi Himmelfahrt'], [50, 'Pfingstmontag'], [60, 'Fronleichnam']].forEach(function (x) { h[iso(new Date(e + x[0] * DAY))] = x[1]; });
+				holidays[y] = h;
+			}
+			return holidays[y][iso(d)] || '';
+		};
+		var closedDay = function (d) {
+			var s = iso(d);
+			return (cfg.closed || []).some(function (r) { return s >= r[0] && s <= r[1]; });
+		};
+		var toMin = function (t) { var p = t.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); };
+		var vienna = function () {
+			var parts = {};
+			new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+				.formatToParts(new Date()).forEach(function (p) { parts[p.type] = p.value; });
+			return { date: new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day)), min: (+parts.hour) * 60 + (+parts.minute) };
+		};
+		var status = function () {
+			var now = vienna();
+			var reason = holidayName(now.date) || (closedDay(now.date) ? 'Betriebsurlaub' : '');
+			for (var k = 0; k < 21; k++) {
+				var d = new Date(now.date.getTime() + k * 86400000);
+				var hours = cfg.days[d.getUTCDay()];
+				if (!hours || holidayName(d) || closedDay(d)) { continue; }
+				var o = toMin(hours[0]), c = toMin(hours[1]);
+				if (k === 0 && now.min >= o && now.min < c) {
+					return { open: true, text: 'Jetzt erreichbar · bis ' + hours[1] + ' Uhr' };
+				}
+				if (k === 0 && now.min < o) {
+					return { open: false, text: 'Öffnet heute um ' + hours[0] + ' Uhr' };
+				}
+				if (k === 0) { continue; }
+				var when = k === 1 ? 'morgen ab ' : (k < 7 ? WD[d.getUTCDay()] + ' ab ' : WDL[d.getUTCDay()] + ', ' + d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '. ab ');
+				return { open: false, text: (reason ? 'Heute ' + (reason === 'Betriebsurlaub' ? 'Betriebsurlaub' : 'Feiertag') + ' · wieder ' : 'Geschlossen · wieder ') + when + hours[0] + ' Uhr' };
+			}
+			return null;
+		};
+		var render = function () {
+			var s = status();
+			if (!s) { return; }
+			slots.forEach(function (el) {
+				el.querySelector('.meit-open__text').textContent = s.text;
+				el.classList.toggle('is-open', s.open);
+				el.hidden = false;
+			});
+			dots.forEach(function (el) { el.classList.toggle('is-open', s.open); });
+		};
+		render();
+		window.setInterval(render, 60000);
+	}());
+
 	if (!FX) {
 		// Ohne Effekte: SVG-Animationen anhalten, Rest bleibt statisch.
 		$$('svg').forEach(function (s) { if (s.pauseAnimations) { s.pauseAnimations(); } });

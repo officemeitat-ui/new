@@ -81,6 +81,13 @@ return array(
 				meit_b_p( 'Unter anderem betreuen wir', 'eyebrow', 'center' ),
 				meit_b_logos( array( 'logo-stangl', 'logo-cleanos' ) ),
 			)
+		),
+		meit_b_section(
+			array(
+				meit_b_head( 'Wo wir arbeiten', 'Aus Hallein für den Tennengau und die Stadt Salzburg', 'Kurze Wege, wenn es vor Ort sein muss – und sichere Fernwartung für alles andere.', 'center' ),
+				meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ),
+			),
+			'mist'
 		)
 	),
 );

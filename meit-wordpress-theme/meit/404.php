@@ -1,6 +1,7 @@
 <?php
 /**
- * Seite nicht gefunden.
+ * Seite nicht gefunden: dunkler Seitenkopf mit Netzwerk, „404“ mit Glitch-Effekt,
+ * Suche, Telefon, KI-Assistent und die wichtigsten Seiten.
  *
  * @package meit
  */
@@ -8,23 +9,47 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
+
+$meit_links = array(
+	'services'            => __( 'Dienstleistungen', 'meit' ),
+	'edr-mdr-soc'         => __( 'EDR, MDR & SOC', 'meit' ),
+	'it-sicherheitscheck' => __( 'IT-Sicherheits-Check', 'meit' ),
+	'privatkunden'        => __( 'Privatkunden', 'meit' ),
+	'contact'             => __( 'Kontakt', 'meit' ),
+);
 ?>
 <main id="inhalt" class="site-main" tabindex="-1">
-	<section class="hero hero--light hero--404">
+	<section class="hero hero--404" data-hero>
+		<div class="hero__bg" aria-hidden="true">
+			<div class="hero__grid"></div>
+			<canvas class="hero__canvas" data-net></canvas>
+			<div class="hero__glow"></div>
+		</div>
 		<div class="hero__inner">
 			<div class="hero__copy">
-				<p class="hero__kicker">404</p>
-				<h1 class="hero__title"><?php esc_html_e( 'Diese Seite gibt es nicht (mehr).', 'meit' ); ?></h1>
-				<p class="hero__lead"><?php esc_html_e( 'Vielleicht hilft die Suche – oder Sie rufen uns einfach an.', 'meit' ); ?></p>
+				<p class="hero__kicker"><span class="pulse-dot pulse-dot--warn" aria-hidden="true"></span><span class="e404__kicker-text"><?php esc_html_e( 'Fehler 404 · Verbindung unterbrochen', 'meit' ); ?></span></p>
+				<p class="e404__code" data-text="404" aria-hidden="true">404</p>
+				<h1 class="hero__title"><?php echo meit_hero_title_html( __( 'Diese Seite ist <em>nicht erreichbar.</em>', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
+				<p class="hero__lead"><?php esc_html_e( 'Vielleicht wurde sie verschoben, oder in der Adresse hat sich ein Tippfehler eingeschlichen. Suchen Sie hier weiter – oder fragen Sie uns direkt.', 'meit' ); ?></p>
 				<?php get_search_form(); ?>
 				<?php
-				meit_buttons(
-					array(
-						array( __( 'Zur Startseite', 'meit' ), home_url( '/' ), 'primary' ),
-						array( meit_opt( 'phone' ), meit_phone_href(), 'ghost phone' ),
-					)
+				$meit_buttons = array(
+					array( __( 'Zur Startseite', 'meit' ), home_url( '/' ), 'primary' ),
+					array( meit_opt( 'phone' ), meit_phone_href(), 'ghost phone' ),
 				);
+				if ( function_exists( 'meit_chat_active' ) && meit_chat_active() ) {
+					$meit_buttons[] = array( __( 'KI-Assistent fragen', 'meit' ), '#ki-assistent', 'ghost' );
+				}
+				meit_buttons( $meit_buttons );
 				?>
+				<ul class="e404__links" aria-label="<?php esc_attr_e( 'Beliebte Seiten', 'meit' ); ?>">
+					<?php foreach ( $meit_links as $meit_slug => $meit_label ) : ?>
+						<?php $meit_page = meit_page_by_slug( $meit_slug ); ?>
+						<?php if ( $meit_page ) : ?>
+							<li><a href="<?php echo esc_url( get_permalink( $meit_page ) ); ?>"><?php echo esc_html( $meit_label ); ?></a></li>
+						<?php endif; ?>
+					<?php endforeach; ?>
+				</ul>
 			</div>
 		</div>
 	</section>

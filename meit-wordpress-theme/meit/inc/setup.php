@@ -80,6 +80,8 @@ add_action(
 			)
 		);
 
+		wp_localize_script( 'meit-main', 'meitHours', meit_open_config() );
+
 		// Motion 2.0: weiches Scrollen, Cursor, Wort-Masken, Laufschrift, Horizontal-Scroll …
 		wp_enqueue_script(
 			'meit-motion',
@@ -97,6 +99,7 @@ add_action(
 			array(
 				'smooth' => (bool) meit_opt( 'smooth_scroll' ),
 				'cursor' => (bool) meit_opt( 'cursor' ),
+				'decode' => (bool) meit_opt( 'decode' ),
 				'lenis'  => MEIT_URI . '/assets/js/vendor/lenis.min.js?ver=1.3.27',
 			)
 		);
@@ -119,8 +122,10 @@ add_action(
 	'wp_head',
 	function () {
 		// "fx" = Effekte aktiv. Ohne JavaScript oder bei „Bewegung reduzieren“ bleibt alles sofort sichtbar.
-		$fx = meit_opt( 'effects' ) ? 'true' : 'false';
-		echo "<script>(function(e){e.classList.add('js');if(" . $fx . "&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx')}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		$fx    = meit_opt( 'effects' ) ? 'true' : 'false';
+		$intro = ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) ? 'true' : 'false';
+		// Intro nur beim ersten Seitenaufruf einer Sitzung (sessionStorage) und nur mit Effekten.
+		echo "<script>(function(e){e.classList.add('js');if(" . $fx . "&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');if(" . $intro . "){try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');e.classList.add('intro')}}catch(x){}}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 		$fonts = array( 'inter-var-latin.woff2', 'space-grotesk-var-latin.woff2' );
 		foreach ( $fonts as $font ) {
 			printf(
@@ -207,7 +212,7 @@ add_filter(
 			if ( in_array( $style, array( 'default', 'home', 'security' ), true ) ) {
 				$classes[] = 'has-dark-hero';
 			}
-		} elseif ( ! is_404() && ! is_search() ) {
+		} elseif ( ! is_search() ) {
 			$classes[] = 'has-dark-hero';
 		}
 		return $classes;

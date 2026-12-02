@@ -19,6 +19,7 @@ Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **I
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
 | Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
+| Neu in 2.1 | **Intro** beim ersten Besuch: Das ME-IT-Logo zeichnet sich, dann hebt sich ein Vorhang (ca. 1,5 s, einmal pro Sitzung, reines CSS, blockiert keine Klicks und verzögert die Ladezeit-Messung nicht) · **Live-Status „Jetzt erreichbar“** mit Wiener Zeit und allen österreichischen Feiertagen (auch Ostermontag, Pfingstmontag, Fronleichnam): im Kontakt-Button, im Abschluss, in der Kontaktkarte und als grüner Punkt am Telefon-Knopf; Betriebsurlaub im Customizer eintragbar · **Einzugsgebiet-Karte** (Block): gezeichnete Karte mit den Orten nach echten Koordinaten, Salzach, Entfernungsringen, Radar-Puls ab Hallein und Linien, die sich beim Hineinscrollen zeichnen; daneben die Luftlinie zu jedem Ort – ohne Google, ohne Cookies · **Dachzeilen-Decoder**: kleine Überschriften „entschlüsseln“ sich wie ein Terminal · **Hintergrundvideo** für die Startseite (optional, Customizer): automatisch in Markenfarbe eingefärbt, nur am Computer/Tablet, nicht bei Datensparen · **Neue 404-Seite** mit Glitch-„404“, Netzwerk-Animation, Suche und wichtigsten Links |
 | Neu in 2.0 (Motion) | **Seitenkopf**: Wörter der Überschrift steigen nacheinander auf, dahinter ein **Netzwerk, das auf die Maus reagiert** · **Weiches Scrollen** (Lenis, nur am Computer) · **Cursor-Begleiter** mit Hinweisen wie „Ansehen“ · **magnetische Buttons** · Überschriften erscheinen **Wort für Wort aus einer Maske**, Bilder werden **enthüllt** · **Riesen-Laufschrift**, die mit dem Scroll-Tempo mitläuft · **Statement**: Sektion wird beim Hineinscrollen dunkel, bleibt stehen, der Text füllt sich Wort für Wort · **Leistungsliste groß** mit Bildvorschau, die der Maus folgt · **Horizontal-Reihe** („Für wen wir arbeiten“): am Computer seitwärts beim Scrollen, am Handy zum Wischen · **Stapel-Karten** · **riesige Kennzahlen** · großer Abschluss **„Reden wir über Ihre IT.“** mit rotierendem Anruf-Button · **Fußzeile als Vorhang** · **Seitenwechsel als Wisch-Übergang** · alles auch im Editor als Block-Stile, Vorlagen und Animations-Optionen |
 | Neu in 1.3 | **KI-Assistent** im Kontakt-Button: beantwortet Fragen rund um die Uhr auf Basis Ihrer Seiteninhalte (Claude von Anthropic, eigener API-Schlüssel nötig, standardmäßig aus) – mit KI-Hinweis und Einwilligung vor dem ersten Satz, Notfall-Sofortmaßnahmen bei Hackerverdacht, Limits und Kostenzähler · **Rückruf-Service** (Formular im Kontakt-Button, kommt per E-Mail, auf Wunsch mit Chat-Verlauf) · **IT-Sicherheits-Check** als Block und eigene Seite: 10 Fragen, Punkte von 0–100, die drei wichtigsten nächsten Schritte, alles nur im Browser · **Fernwartung**-Link im Kontakt-Button (Customizer) · jeder Button mit Link `#ki-assistent` oder `#rueckruf` öffnet Chat bzw. Rückruf |
 | Design | Dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
@@ -60,6 +61,12 @@ Seitenkopf – im Browser nachgeprüft, ein Messfehler.)
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]`
+
+**Update auf 2.1:** Theme-ZIP hochladen, dann unter Design → ME-IT Inhalte **Startseite** und **Über uns** mit
+„überschreiben“ ausführen (dort ist die neue Einzugsgebiet-Karte eingebaut) – oder
+`wp meit import --overwrite --skip-media --pages=__front,about`. Neue Schalter im Customizer: unter „ME-IT SEO & Effekte“
+**Intro**, **Dachzeilen-Decoder** und **Hintergrundvideo**; unter „ME-IT Firmendaten“ **Zusätzlich geschlossen
+(Betriebsurlaub)** für den Live-Status.
 
 **Update auf 2.0:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter Design → ME-IT Inhalte mit
 „überschreiben“ und „Menüs anlegen“ die Seiten **Startseite**, **Dienstleistungen**, **Privatkunden**, **Über uns**,
@@ -166,6 +173,12 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
   - Block „Leistungsliste groß“: Liste der Seiten per Slug, die Bilder sind die Beitragsbilder.
   - Vorlagen: Statement, Laufschrift hell/dunkel, Leistungsliste, Horizontal-Scroll, Stapel-Karten, Große Zahlen.
   - **Große Zahlen nur mit echten Werten** – keine geschätzten Kundenzahlen oder Prozentangaben.
+- **Einzugsgebiet-Karte**: + → „ME-IT Baukasten“ → „Einzugsgebiet-Karte“ oder Vorlage „Einzugsgebiet-Karte“. Orte und
+  Koordinaten stehen in `inc/area-map.php` (Funktion `meit_area_places`, per Filter erweiterbar).
+- **Live-Status**: rechnet mit den Öffnungszeiten aus dem Customizer („Öffnungszeit Mo–Do“ / „Fr“ im Format 07:30-16:30).
+  Ohne JavaScript bleibt er verborgen; dann stehen nur die normalen Öffnungszeiten da.
+- **Hintergrundvideo**: kurz (10–20 s), stumm, MP4, möglichst unter 8 MB. Am besten ruhige Bilder (Serverraum, Hände an
+  der Tastatur, Hallein von oben). Personen nur mit deren Einverständnis.
 - **Form-Übergänge**: Sektion (Gruppe) auswählen → „ME-IT: Animation & Sichtbarkeit“ → „Übergang zur Nachbar-Sektion“.
 - **Kundenstimmen**: nur echte Zitate mit Einverständnis der Kunden verwenden (Vorlage „Kundenstimmen“).
 - **Block-Stile**:
@@ -188,9 +201,9 @@ meit/
   style.css, theme.json, functions.php, header.php, footer.php, page.php, …
   page-templates/   Landingpage (ohne Kopf), Rechtstext
   template-parts/   Seitenköpfe, Kontaktband, Autorbox, Beitragsliste, Kontakt-Button, Fenster für Chat/Rückruf
-  inc/              options (Customizer), setup, menu, template-tags, meta-boxes, seo (+ llms.txt),
+  inc/              options (Customizer), setup, menu, template-tags (+ Live-Status), meta-boxes, seo (+ llms.txt),
                     shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer,
-                    chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check)
+                    chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check), area-map (Einzugsgebiet-Karte)
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), helpers.php, media/ (WebP + media.json)
   assets/           css (content, main, motion, editor, chat), js (main, motion, editor, chat, check, vendor/lenis),

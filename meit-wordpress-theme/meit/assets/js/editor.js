@@ -238,6 +238,27 @@
 			});
 		});
 
+	dynamicBlock('meit/einzugsgebiet', 'Einzugsgebiet-Karte', 'location-alt',
+		'Gezeichnete Karte mit den Orten rund um Hallein, Entfernungsringen und der Salzach – dazu eine Liste mit der Luftlinie. Ohne Google, ohne Cookies.',
+		{
+			title: { type: 'string', default: '' },
+			note: { type: 'string', default: '' }
+		},
+		function (props) {
+			return el(Fragment, null,
+				el(c.TextControl, {
+					label: 'Überschrift der Liste (leer = „Unser Einzugsgebiet“)',
+					value: props.attributes.title,
+					onChange: function (v) { props.setAttributes({ title: v }); }
+				}),
+				el(c.TextareaControl, {
+					label: 'Hinweis unter der Liste (leer = Standardtext)',
+					value: props.attributes.note,
+					onChange: function (v) { props.setAttributes({ note: v }); }
+				})
+			);
+		});
+
 	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
 		{

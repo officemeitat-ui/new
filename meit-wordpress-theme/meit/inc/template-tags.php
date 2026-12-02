@@ -376,3 +376,40 @@ function meit_hero_title_html( $title ) {
 	);
 	return meit_split_words( $clean );
 }
+
+/**
+ * Platzhalter für den Live-Status „Jetzt erreichbar“ (wird per JavaScript mit Wiener Zeit gefüllt).
+ * Ohne JavaScript bleibt er verborgen; dann gelten die angezeigten Öffnungszeiten.
+ *
+ * @param string $class Zusätzliche Klasse.
+ * @return string
+ */
+function meit_open_status( $class = '' ) {
+	return '<span class="meit-open ' . esc_attr( $class ) . '" data-meit-open hidden><span class="meit-open__dot" aria-hidden="true"></span><span class="meit-open__text"></span></span>';
+}
+
+/**
+ * Öffnungszeiten und Schließtage für den Live-Status.
+ *
+ * @return array
+ */
+function meit_open_config() {
+	$parse = function ( $v ) {
+		$p = array_map( 'trim', explode( '-', (string) $v ) );
+		return 2 === count( $p ) && preg_match( '/^\d{1,2}:\d{2}$/', $p[0] ) && preg_match( '/^\d{1,2}:\d{2}$/', $p[1] ) ? $p : null;
+	};
+	$closed = array();
+	foreach ( array_filter( array_map( 'trim', explode( ',', (string) meit_opt( 'closed_dates' ) ) ) ) as $part ) {
+		if ( preg_match_all( '/(\d{1,2})\.(\d{1,2})\.(\d{4})/', $part, $m, PREG_SET_ORDER ) ) {
+			$from = sprintf( '%04d-%02d-%02d', $m[0][3], $m[0][2], $m[0][1] );
+			$to   = isset( $m[1] ) ? sprintf( '%04d-%02d-%02d', $m[1][3], $m[1][2], $m[1][1] ) : $from;
+			$closed[] = array( $from, $to );
+		}
+	}
+	$mo_th = $parse( meit_opt( 'hours_mo_th' ) );
+	$fr    = $parse( meit_opt( 'hours_fr' ) );
+	return array(
+		'days'   => array( null, $mo_th, $mo_th, $mo_th, $mo_th, $fr, null ),
+		'closed' => $closed,
+	);
+}
