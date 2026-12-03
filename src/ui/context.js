@@ -143,7 +143,7 @@ const NAV_ORDER = {
   planung: ['week', 'timeline', 'termine', 'coverage', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'waste'],
   personal: ['staff', 'absences', 'bewerber', 'eintritt', 'akte', 'unterweisungen', 'mitteilungen', 'arbeitsschutz', 'akademie', 'subunternehmer'],
   lohn: ['payroll', 'overtime', 'oesterreich'],
-  objekte: ['sites', 'reklamationen', 'nachweis', 'kundenbereich', 'zufriedenheit', 'schluessel', 'anlagen', 'regie', 'qualitaet', 'formulare', 'objektordner', 'schaeden', 'zaehler', 'kontrolle', 'objektmappe'],
+  objekte: ['sites', 'reklamationen', 'nachweis', 'kundenbereich', 'zufriedenheit', 'schluessel', 'anlagen', 'regie', 'qualitaet', 'formulare', 'objektordner', 'schaeden', 'zaehler', 'wz-pruefen', 'kontrolle', 'objektmappe'],
   matten: ['mw-uebersicht', 'mw-liegeplaetze', 'mw-kalender', 'mw-planung', 'mw-touren', 'mw-lieferscheine', 'mw-bestand', 'matten'],
   winter: ['wetter'],
   betrieb: ['material', 'geraete', 'fahrzeuge', 'fahrtenbuch', 'nachhaltigkeit'],

@@ -2,14 +2,14 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 477 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 478 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (22)
 - [Planung](#planung) (45)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
-- [Objekte & Kunden](#objekte-kunden) (123)
+- [Objekte & Kunden](#objekte-kunden) (124)
 - [Material & Fuhrpark](#material-fuhrpark) (30)
 - [Finanzen](#finanzen) (91)
 - [Verwaltung](#verwaltung) (85)
@@ -3111,6 +3111,24 @@ Unter Vertrieb → „Ausschreibungen“ führst du jede Ausschreibung von der B
 > Tipp: Die Quote oben zeigt, wie viele entschiedene Ausschreibungen gewonnen wurden.
 
 *Vollzugriff, Objektleitung*
+
+### Wasserzähler prüfen und Fehlendes zurückholen
+
+*In der App: Wasserzähler prüfen*
+
+Unter Objektservice → „Wasserzähler prüfen“ liest die App alle Listen der Wasserzähler-Ablesung direkt aus SharePoint, dazu ihre früheren Fassungen. Je Ort und Jahr siehst du die Stände je Quartal, ob früher mehr da war und ob eine Liste doppelt liegt. „Fehlende zurückholen“ füllt nur Lücken; was jetzt in der Liste steht, bleibt.
+
+1. Objektservice → „Wasserzähler prüfen“ → „Prüfen“ (dauert ein bis drei Minuten).
+2. In der Spalte „früher mehr da“ steht, wie viele Stände in früheren Fassungen da waren.
+3. „Fehlende zurückholen“ und bestätigen.
+4. Im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.
+
+> Tipp: Zurückholen speichert eine neue Fassung in SharePoint; sie lässt sich dort im Versionsverlauf wieder rückgängig machen.
+> Tipp: Bei einer doppelten Liste (z. B. zweimal „Hallein 2026“) kommt alles in die Datei mit den meisten Ständen; die zweite Datei bleibt liegen.
+> Tipp: Zurückgeholte Stände tragen den Vermerk, aus welcher Fassung sie stammen.
+> Tipp: Gelöschte Dateien zeigt SharePoint im Papierkorb der Website; von dort wiederherstellen und noch einmal prüfen.
+
+*Vollzugriff, Wasserzähler (bearbeiten)*
 
 ### Objektkontrolle per Foto mit KI
 

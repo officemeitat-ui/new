@@ -1,0 +1,59 @@
+// Wasserzähler prüfen (core/wz-pruefung.js): Stände zählen, Lücken aus früheren Fassungen füllen ohne zu überschreiben,
+// doppelte Listen erkennen. Beispieldaten erfunden.
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+
+import { groupFiles, istListe, listStats, mainFile, mergeGaps, restorePlan } from '../src/core/wz-pruefung.js'
+
+const w = (stand, extra = {}) => ({ stand: String(stand), grund: '', bem: '', zeit: '2026-03-31T10:00:00.000Z', fotos: [], ...extra })
+const liste = (runden, extra = {}) => ({ id: 'L-musterort-2026', art: 'wasserablesung', schema: 1, ort: 'Musterort', jahr: '2026', stellen: [{ id: 'S1', anschrift: 'Musterstraße 1' }, { id: 'S2', anschrift: 'Musterstraße 2' }], runden, geaendert: '2026-12-01T10:00:00.000Z', ...extra })
+const VOLL = liste({ Q1: { datum: '2026-03-31', ableser: 'A', werte: { S1: w(100), S2: w(200) } }, Q2: { datum: '2026-06-30', ableser: 'A', werte: { S1: w(110), S2: { stand: '', grund: 'kein_zutritt' } } }, Q3: { werte: { S1: w(120) } }, Q4: { werte: {} } })
+
+test('Stände zählen: Stand oder Grund zählt, leere nicht', () => {
+  assert.deepEqual(listStats(VOLL), { ort: 'Musterort', jahr: '2026', stellen: 2, quartale: { Q1: 2, Q2: 2, Q3: 1, Q4: 0 }, gesamt: 5 })
+  assert.equal(listStats(liste({ Q1: { werte: { S1: { stand: '', grund: '' } } } })).gesamt, 0)
+  assert.ok(istListe(VOLL))
+  assert.ok(!istListe({ ort: 'x' }))
+})
+
+test('Lücken füllen: fehlende Stände und Zählstellen zurück, Vorhandenes bleibt', () => {
+  const jetzt = liste({ Q1: { werte: { S1: w(101, { zeit: '2026-12-02T09:00:00.000Z' }) } }, Q3: { werte: { S1: { stand: '', grund: '', fotos: [{ id: 'F1' }] } } } }, { stellen: [{ id: 'S1', anschrift: 'Musterstraße 1' }] })
+  const r = mergeGaps(jetzt, VOLL, { herkunft: 'Fassung vom 2026-11-30' })
+  assert.deepEqual(r.added, { Q1: 1, Q2: 2, Q3: 1, Q4: 0 })
+  assert.equal(r.stellen, 1)
+  assert.equal(r.summe, 4)
+  assert.equal(r.list.runden.Q1.werte.S1.stand, '101', 'korrigierter Stand bleibt')
+  assert.equal(r.list.runden.Q1.werte.S2.stand, '200')
+  assert.equal(r.list.runden.Q1.werte.S2.wiederhergestellt, 'Fassung vom 2026-11-30')
+  assert.equal(r.list.runden.Q2.werte.S2.grund, 'kein_zutritt')
+  assert.deepEqual(r.list.runden.Q3.werte.S1.fotos, [{ id: 'F1' }], 'Foto der jetzigen Fassung bleibt')
+  assert.equal(r.list.runden.Q3.werte.S1.stand, '120')
+  assert.deepEqual([r.list.runden.Q2.datum, r.list.runden.Q2.ableser], ['2026-06-30', 'A'])
+  assert.equal(r.list.stellen.length, 2)
+  assert.equal(jetzt.runden.Q2, undefined, 'Eingabe unverändert')
+  // nichts zu tun
+  assert.equal(mergeGaps(VOLL, VOLL).summe, 0)
+  assert.equal(mergeGaps(VOLL, { ort: 'kaputt' }).summe, 0)
+})
+
+test('Plan aus mehreren Fassungen: neueste zuerst, jede Lücke nur einmal', () => {
+  const leer = liste({ Q1: { werte: {} } })
+  const halb = liste({ Q1: { werte: { S1: w(100) } } })
+  const p = restorePlan(leer, [{ id: 'v3', at: '2026-12-02T08:00:00Z', list: leer }, { id: 'v2', at: '2026-11-30T08:00:00Z', list: halb }, { id: 'v1', at: '2026-11-01T08:00:00Z', list: VOLL }])
+  assert.equal(p.fehlend, 5)
+  assert.deepEqual(p.quellen.map((q) => [q.id, q.summe]), [['v2', 1], ['v1', 4]])
+  assert.equal(listStats(p.list).gesamt, 5)
+  assert.equal(p.list.runden.Q1.werte.S1.wiederhergestellt, 'Fassung vom 2026-11-30')
+  assert.equal(restorePlan(VOLL, [{ id: 'v1', list: halb }]).fehlend, 0)
+})
+
+test('Doppelte Listen: gleicher Ort und gleiches Jahr in zwei Dateien; Hauptdatei mit den meisten Ständen', () => {
+  const a = { path: 'Wasserzähler - Ablesung/EBG/Musterort/Ablesung_Musterort_2026.json', modified: '2026-12-02', list: VOLL }
+  const b = { path: 'Wasserzähler - Ablesung/Musterort/Ablesung_Musterort_2026.json', modified: '2026-12-03', list: { ...liste({ Q1: { werte: { S1: w(1) } } }), id: 'L-anders' } }
+  const c = { path: 'Wasserzähler - Ablesung/EBG/Musterort/Ablesung_Musterort_2025.json', list: { ...VOLL, id: 'L-2025', jahr: '2025' } }
+  const g = groupFiles([a, b, c, { path: 'x.json', list: { kaputt: 1 } }])
+  assert.deepEqual(g.map((x) => [x.ort, x.jahr, x.dateien.length, x.doppelt]), [['Musterort', '2026', 2, true], ['Musterort', '2025', 1, false]])
+  assert.equal(mainFile(g[0]).path, a.path)
+  // gleiche Schreibweise egal: „musterort“ = „Musterort“
+  assert.equal(groupFiles([a, { ...b, list: { ...b.list, ort: 'musterort' } }])[0].dateien.length, 2)
+})

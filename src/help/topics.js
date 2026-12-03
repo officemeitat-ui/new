@@ -3837,6 +3837,18 @@ export const TOPICS = [
     roles: 'Vollzugriff, Objektleitung',
   },
   {
+    id: 'wasserzaehler-pruefen',
+    section: 'objekte',
+    view: 'wz-pruefen',
+    title: 'Wasserzähler prüfen und Fehlendes zurückholen',
+    q: ['wasserzähler daten fehlen', 'ablesung fehlt', 'wasserzähler 2026 fehlt', 'zählerstände weg', 'wasserzähler wiederherstellen', 'doppelte liste wasserzähler', 'versionsverlauf wasserzähler'],
+    answer: 'Unter Objektservice → „Wasserzähler prüfen“ liest die App alle Listen der Wasserzähler-Ablesung direkt aus SharePoint, dazu ihre früheren Fassungen. Je Ort und Jahr siehst du die Stände je Quartal, ob früher mehr da war und ob eine Liste doppelt liegt. „Fehlende zurückholen“ füllt nur Lücken; was jetzt in der Liste steht, bleibt.',
+    steps: ['Objektservice → „Wasserzähler prüfen“ → „Prüfen“ (dauert ein bis drei Minuten).', 'In der Spalte „früher mehr da“ steht, wie viele Stände in früheren Fassungen da waren.', '„Fehlende zurückholen“ und bestätigen.', 'Im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.'],
+    tips: ['Zurückholen speichert eine neue Fassung in SharePoint; sie lässt sich dort im Versionsverlauf wieder rückgängig machen.', 'Bei einer doppelten Liste (z. B. zweimal „Hallein 2026“) kommt alles in die Datei mit den meisten Ständen; die zweite Datei bleibt liegen.', 'Zurückgeholte Stände tragen den Vermerk, aus welcher Fassung sie stammen.', 'Gelöschte Dateien zeigt SharePoint im Papierkorb der Website; von dort wiederherstellen und noch einmal prüfen.'],
+    related: ['nachhaltigkeit'],
+    roles: 'Vollzugriff, Wasserzähler (bearbeiten)',
+  },
+  {
     id: 'nachhaltigkeit',
     section: 'betrieb',
     view: 'nachhaltigkeit',

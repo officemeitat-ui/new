@@ -1,0 +1,107 @@
+// Wasserzähler-Daten prüfen und wiederherstellen (System → Wasserzähler prüfen, Kürzel wzp-). Die Wasserzähler-Ablesung
+// (werkzeuge/wasserzaehler) legt je Ort und Jahr eine Liste Ablesung_<Ort>_<Jahr>.json in SharePoint ab
+// („Wasserzähler - Ablesung“, darunter EBG/<Ort>, Davisstraße, Revier-Ordner). SharePoint hebt frühere Fassungen auf.
+// Hier: je Liste zählen, wie viele Stände jetzt da sind und wie viele in früheren Fassungen; doppelte Listen (gleicher
+// Ort und gleiches Jahr in zwei Dateien) erkennen; fehlende Stände aus früheren Fassungen bzw. der doppelten Liste
+// ergänzen. Es wird nie ein vorhandener Stand überschrieben – nur Lücken gefüllt (wie das Werkzeug beim Zusammenführen).
+// Rein (test/wz-pruefung.test.js); Oberfläche: ui/views/wz-pruefung.js.
+
+export const QUARTALE = ['Q1', 'Q2', 'Q3', 'Q4']
+
+const hatWert = (w) => !!w && (String(w.stand ?? '').trim() !== '' || !!w.grund)
+const kopie = (x) => JSON.parse(JSON.stringify(x))
+
+/** Ist das eine Liste der Wasserzähler-Ablesung? */
+export const istListe = (l) => !!l && typeof l === 'object' && l.art === 'wasserablesung' && !!l.runden
+
+/** Kennzahlen einer Liste: { ort, jahr, stellen, quartale { Q1: n, … }, gesamt }. */
+export function listStats(l) {
+  const quartale = Object.fromEntries(QUARTALE.map((q) => [q, Object.values(l?.runden?.[q]?.werte || {}).filter(hatWert).length]))
+  return { ort: String(l?.ort || ''), jahr: String(l?.jahr || ''), stellen: (l?.stellen || []).length, quartale, gesamt: Object.values(quartale).reduce((a, b) => a + b, 0) }
+}
+
+/**
+ * Lücken in current aus older füllen: Stände (je Quartal und Zählstelle), die current nicht hat; Zählstellen, die
+ * current nicht kennt; Ablesedatum und Ableser eines Quartals, wenn leer. Vorhandenes bleibt unverändert.
+ * Liefert { list (neue Kopie), added { Q1: n, … }, stellen (neu), summe }. herkunft: Text für den Vermerk am Stand.
+ */
+export function mergeGaps(current, older, { herkunft = '' } = {}) {
+  const list = kopie(current)
+  const added = Object.fromEntries(QUARTALE.map((q) => [q, 0]))
+  let stellen = 0
+  if (!istListe(older)) return { list, added, stellen, summe: 0 }
+  list.stellen ||= []
+  const ids = new Set(list.stellen.map((s) => s.id))
+  for (const s of older.stellen || []) {
+    if (!s?.id || ids.has(s.id)) continue
+    list.stellen.push(kopie(s))
+    ids.add(s.id)
+    stellen++
+  }
+  list.runden ||= {}
+  for (const q of QUARTALE) {
+    const alt = older.runden?.[q]
+    if (!alt) continue
+    const r = (list.runden[q] ||= { werte: {} })
+    r.werte ||= {}
+    for (const [sid, w] of Object.entries(alt.werte || {})) {
+      if (!hatWert(w) || hatWert(r.werte[sid])) continue
+      // Fotos der jetzigen Fassung behalten (z. B. Foto da, Stand verloren)
+      r.werte[sid] = { ...kopie(w), ...(r.werte[sid]?.fotos?.length ? { fotos: r.werte[sid].fotos } : {}), ...(herkunft ? { wiederhergestellt: herkunft } : {}) }
+      added[q]++
+    }
+    for (const f of ['datum', 'ableser', 'bemerkung']) if (!r[f] && alt[f]) r[f] = alt[f]
+  }
+  const summe = Object.values(added).reduce((a, b) => a + b, 0)
+  return { list, added, stellen, summe }
+}
+
+/**
+ * Wie viele Stände fehlen in current gegenüber älteren Fassungen (zusammen)? versions: [{ id, at, list }] neueste
+ * zuerst. Liefert { fehlend, stellen, list (ergänzt), quellen [{ id, at, summe }], added }.
+ */
+export function restorePlan(current, versions = []) {
+  let list = current
+  let fehlend = 0
+  let stellen = 0
+  const added = Object.fromEntries(QUARTALE.map((q) => [q, 0]))
+  const quellen = []
+  for (const v of versions) {
+    const r = mergeGaps(list, v.list, { herkunft: v.at ? `Fassung vom ${String(v.at).slice(0, 10)}` : 'frühere Fassung' })
+    if (!r.summe && !r.stellen) continue
+    list = r.list
+    fehlend += r.summe
+    stellen += r.stellen
+    for (const q of QUARTALE) added[q] += r.added[q]
+    quellen.push({ id: v.id, at: v.at, summe: r.summe, stellen: r.stellen })
+  }
+  return { fehlend, stellen, list, quellen, added }
+}
+
+/** Ort fürs Gruppieren: ohne Groß/klein, Umlaute, Bindestriche. */
+export const ortKey = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/ß/g, 'ss')
+    .normalize('NFKD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '')
+
+/**
+ * Dateien nach Ort und Jahr gruppieren: [{ key, ort, jahr, dateien [file], doppelt }]. file: { path, list, … }.
+ * Doppelt: zwei Dateien mit gleichem Ort und Jahr (zwei Listen „Hallein 2026“ im Werkzeug).
+ */
+export function groupFiles(files = []) {
+  const map = new Map()
+  for (const f of files) {
+    if (!istListe(f.list)) continue
+    const key = `${ortKey(f.list.ort)}|${f.list.jahr}|${ortKey(f.list.bereich || '')}`
+    const g = map.get(key) || { key, ort: String(f.list.ort || ''), jahr: String(f.list.jahr || ''), bereich: f.list.bereich || '', dateien: [] }
+    g.dateien.push(f)
+    map.set(key, g)
+  }
+  return [...map.values()].map((g) => ({ ...g, doppelt: g.dateien.length > 1 || new Set(g.dateien.map((f) => f.list.id)).size > 1 })).sort((a, b) => b.jahr.localeCompare(a.jahr) || a.ort.localeCompare(b.ort, 'de'))
+}
+
+/** Hauptdatei einer Gruppe: die mit den meisten Ständen (bei Gleichstand die zuletzt geänderte). */
+export const mainFile = (g) => [...g.dateien].sort((a, b) => listStats(b.list).gesamt - listStats(a.list).gesamt || String(b.modified || '').localeCompare(String(a.modified || '')))[0]

@@ -11,7 +11,7 @@
 // Beschriftung im Modul → hier nachtragen. Anleitung: docs/ERWEITERN.md, „Später laden“.
 
 import { todayISO } from '../../core/dates.js'
-import { app, registerLazy } from '../context.js'
+import { app, canEdit, registerLazy } from '../context.js'
 import { registerTodo, SOURCES } from '../modals/todo.js'
 import { weatherEnabled, winterOpen } from '../weather.js'
 
@@ -408,6 +408,26 @@ lazy(BUERO, {
   modals: 'nh-manual nh-eco nh-meter nh-read',
   actions: 'nh-year nh-fuel nh-manual nh-manual-save nh-eco nh-eco-save nh-pdf nh-meter-open nh-meter-kind nh-meter-save nh-meter-del nh-read-open nh-read-redraw nh-read-photo nh-read-ki nh-read-save nh-read-del nh-read-photo-open',
   todo: ['betriebszaehler'],
+})
+
+// wz-pruefung.js: Wasserzähler prüfen (Listen der Wasserzähler-Ablesung in SharePoint, frühere Fassungen, Fehlendes
+// zurückholen). Kürzel wzp-
+lazy(BUERO, {
+  views: [
+    {
+      id: 'wz-pruefen',
+      order: 74,
+      label: 'Wasserzähler prüfen',
+      group: 'service',
+      section: 'objekte',
+      module: 'zaehler',
+      noWeek: true,
+      available: () => app.store?.kind === 'sharepoint' && (!app.access || !!app.access.all || canEdit('zaehler')),
+      icon: '<path d="M12 3.5c3 4 5.5 7 5.5 10a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-10z"/><path d="m9.5 14 1.8 1.8 3.2-3.6"/>',
+      text: 'Listen der Wasserzähler-Ablesung in SharePoint prüfen, Fehlendes aus früheren Fassungen zurückholen',
+    },
+  ],
+  actions: 'wzp-scan wzp-repair',
 })
 
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-

@@ -151,6 +151,7 @@ export function storeChoice(store, key, list, defaults) {
  */
 export const SHORT_LABELS = {
   nachhaltigkeit: 'Umwelt',
+  'wz-pruefen': 'WZ prüfen',
   empfehlungen: 'Empfehlung',
   ausschreibungen: 'Vergaben',
   subunternehmer: 'Firmen',
