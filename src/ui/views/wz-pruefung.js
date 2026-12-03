@@ -7,7 +7,9 @@
 import { formatDate } from '../../core/dates.js'
 import { groupFiles, istListe, listStats, mainFile, QUARTALE, restorePlan } from '../../core/wz-pruefung.js'
 import { app, canEdit, confirmStep, registerActions, registerView, renderNow, toast } from '../context.js'
-import { esc } from '../shared.js'
+import { download, esc } from '../shared.js'
+
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
 const GRAPH = 'https://graph.microsoft.com/v1.0'
 export const WZ_BASIS = 'Wasserzähler - Ablesung'
@@ -103,12 +105,24 @@ async function scan() {
   }
 }
 
-/** Plan je Gruppe: Hauptdatei ergänzt aus ihren früheren Fassungen und aus doppelten Dateien (samt deren Fassungen). */
+/**
+ * Plan je Gruppe: Hauptdatei ergänzt aus ihren früheren Fassungen und aus doppelten Dateien (samt deren Fassungen);
+ * jede doppelte Datei danach aus der ergänzten Hauptdatei (und ihren eigenen Fassungen) – so ist jede Liste, die das
+ * Werkzeug zeigt, vollständig. Entfernt wird nichts (das Werkzeug kennt kein „gelöscht“, ein anderes Gerät brächte es zurück).
+ */
 function planFor(g) {
   const main = mainFile(g)
   const others = g.dateien.filter((f) => f !== main)
   const sources = [...(main.versions || []), ...others.flatMap((f) => [{ id: f.path, at: f.modified, list: f.list }, ...(f.versions || [])])]
-  return { main, others, ...restorePlan(main.list, sources) }
+  const p = restorePlan(main.list, sources)
+  const dups = others.map((f) => ({ file: f, ...restorePlan(f.list, [{ id: main.path, at: main.modified, list: p.list }, ...(f.versions || [])]) }))
+  const need = p.fehlend + p.stellen + dups.reduce((a, d) => a + d.fehlend + d.stellen, 0)
+  return { main, others, ...p, dups, need }
+}
+
+async function save(file, list) {
+  const res = await gq(`/drives/${sp().driveId}/items/${file.id}/content`, { method: 'PUT', body: JSON.stringify(list, null, 2), headers: { 'Content-Type': 'application/json', ...(file.eTag ? { 'If-Match': file.eTag } : {}) } })
+  Object.assign(file, { list, stats: listStats(list), eTag: res?.eTag || file.eTag, modified: list.geaendert })
 }
 
 /** Doppelte Zählstellen in einer Liste (gleiche Anschrift und Zählernummer). */
@@ -124,24 +138,78 @@ const doubleStellen = (l) => {
   return n
 }
 
-async function repair(key) {
+/** Eine Gruppe reparieren. Liefert { ok, staende, fehler }. quiet: ohne Meldung (bei „Alles zurückholen“). */
+async function repair(key, { quiet = false } = {}) {
   const s = S()
   const g = s.result?.groups.find((x) => x.key === key)
-  if (!g || !mayRepair()) return
+  if (!g || !mayRepair()) return { ok: false, staende: 0 }
   const p = planFor(g)
-  if (!p.fehlend && !p.stellen) return toast('Hier fehlt nichts.')
-  try {
-    const drive = sp().driveId
-    const list = { ...p.list, geaendert: new Date().toISOString() }
-    const res = await gq(`/drives/${drive}/items/${p.main.id}/content`, { method: 'PUT', body: JSON.stringify(list, null, 2), headers: { 'Content-Type': 'application/json', ...(p.main.eTag ? { 'If-Match': p.main.eTag } : {}) } })
-    Object.assign(p.main, { list, stats: listStats(list), eTag: res?.eTag || p.main.eTag, modified: list.geaendert })
-    s.result.groups = groupFiles(s.result.files)
-    s.done[key] = { fehlend: p.fehlend, stellen: p.stellen, at: list.geaendert }
-    toast(`${g.ort} ${g.jahr}: ${p.fehlend} Stände${p.stellen ? ` und ${p.stellen} Zählstellen` : ''} zurückgeholt. Jetzt im Werkzeug „Jetzt abgleichen“.`)
-  } catch (err) {
-    toast(err.status === 412 ? 'Die Liste wurde inzwischen geändert. Bitte noch einmal „Prüfen“ und dann zurückholen.' : `Nicht gespeichert: ${err.message}`)
+  if (!p.need) {
+    if (!quiet) toast('Hier fehlt nichts.')
+    return { ok: true, staende: 0 }
   }
+  let staende = 0
+  try {
+    const at = new Date().toISOString()
+    if (p.fehlend || p.stellen) {
+      await save(p.main, { ...p.list, geaendert: at })
+      staende += p.fehlend
+    }
+    for (const d of p.dups) {
+      if (!d.fehlend && !d.stellen) continue
+      await save(d.file, { ...d.list, geaendert: at })
+      staende += d.fehlend
+    }
+    s.result.groups = groupFiles(s.result.files)
+    s.done[key] = { fehlend: staende, at }
+    if (!quiet) toast(`${g.ort} ${g.jahr}: ${staende} Stände zurückgeholt${p.dups.some((d) => d.fehlend) ? ' (auch in der doppelten Liste)' : ''}. Jetzt im Werkzeug „Jetzt abgleichen“.`)
+    return { ok: true, staende }
+  } catch (err) {
+    const text = err.status === 412 ? 'Die Liste wurde inzwischen geändert. Bitte noch einmal „Prüfen“ und dann zurückholen.' : `Nicht gespeichert: ${err.message}`
+    s.done[key] = { fehler: text, fehlend: staende }
+    if (!quiet) toast(text)
+    return { ok: false, staende, fehler: text }
+  } finally {
+    if (!quiet) renderNow()
+  }
+}
+
+/** Alle Listen mit Lücken der Reihe nach. */
+async function repairAll() {
+  const s = S()
+  const keys = s.result.groups.filter((g) => planFor(g).need).map((g) => g.key)
+  let staende = 0
+  let fehler = 0
+  s.running = true
+  for (const [i, key] of keys.entries()) {
+    const g = s.result.groups.find((x) => x.key === key)
+    s.text = `Hole zurück: ${g?.ort || ''} ${g?.jahr || ''} (${i + 1} von ${keys.length}) …`
+    renderNow()
+    const r = await repair(key, { quiet: true })
+    staende += r.staende
+    if (!r.ok) fehler++
+  }
+  s.running = false
+  s.text = ''
   renderNow()
+  toast(`${plural(staende, 'Stand', 'Stände')} in ${plural(keys.length - fehler, 'Liste', 'Listen')} zurückgeholt${fehler ? `, ${plural(fehler, 'Liste', 'Listen')} nicht (bitte neu prüfen)` : ''}. Jetzt im Werkzeug „Jetzt abgleichen“.`)
+}
+
+/** Bericht ohne Adressen und Zählernummern: je Datei und Fassung die Zahl der Stände je Quartal. */
+function reportCsv(r) {
+  const rows = [['Ort', 'Jahr', 'Datei', 'Fassung', 'Datum', 'geändert von', ...QUARTALE, 'gesamt']]
+  for (const f of r.files.filter((x) => x.stats)) {
+    const line = (fass, at, by, st) => [f.list.ort, f.list.jahr, f.path.replace(`${WZ_BASIS}/`, ''), fass, at ? String(at).slice(0, 16).replace('T', ' ') : '', by || '', ...QUARTALE.map((q) => st.quartale[q]), st.gesamt]
+    rows.push(line('jetzt', f.modified, f.by, f.stats))
+    for (const v of f.versions || []) rows.push(line(v.id, v.at, v.by, v.stats))
+  }
+  return `\uFEFF${rows.map((x) => x.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n')}`
+}
+
+/** Verlauf einer Liste: jetzige und frühere Fassungen mit Ständen je Quartal. */
+function history(f) {
+  const rows = [{ name: 'jetzt', at: f.modified, by: f.by, stats: f.stats }, ...(f.versions || []).map((v) => ({ name: `Fassung ${v.id}`, at: v.at, by: v.by, stats: v.stats }))]
+  return `<details class="wzp-hist"><summary>Verlauf (${plural(rows.length, 'Fassung', 'Fassungen')} gelesen${f.count > (f.versions || []).length ? ` von ${f.count + 1}` : ''})</summary><table class="data"><thead><tr><th>Fassung</th><th>geändert</th>${QUARTALE.map((q) => `<th class="num">${q}</th>`).join('')}</tr></thead><tbody>${rows.map((x) => `<tr><td>${esc(x.name)}</td><td>${esc(when(x.at))}${x.by ? `<br><span class="muted small">${esc(x.by)}</span>` : ''}</td>${q4(x.stats)}</tr>`).join('')}</tbody></table></details>`
 }
 
 function q4(stats) {
@@ -152,12 +220,12 @@ function view() {
   const s = S()
   const r = s.result
   const head = `<div class="section-head"><div><h2>Wasserzähler prüfen</h2><p>Liest alle Listen der Wasserzähler-Ablesung direkt aus SharePoint, samt früheren Fassungen. Zeigt je Ort und Jahr, wie viele Stände jetzt da sind, was früher mehr da war und ob eine Liste doppelt liegt. „Fehlende zurückholen“ füllt nur Lücken, nichts wird überschrieben.</p></div>
-    <div class="actions"><button class="btn primary" data-action="wzp-scan" ${s.running ? 'disabled' : ''}>${r ? 'Neu prüfen' : 'Prüfen'}</button></div></div>`
+    <div class="actions">${r && !s.running && mayRepair() && r.groups.some((g) => planFor(g).need) ? `<button class="btn ${app.ui.confirm === 'wzp:all' ? 'danger confirm' : 'primary'}" data-action="wzp-all">${app.ui.confirm === 'wzp:all' ? 'Wirklich alles zurückholen?' : 'Alles zurückholen'}</button>` : ''}${r && !s.running ? '<button class="btn" data-action="wzp-csv">Bericht (CSV)</button>' : ''}<button class="btn ${r ? '' : 'primary'}" data-action="wzp-scan" ${s.running ? 'disabled' : ''}>${r ? 'Neu prüfen' : 'Prüfen'}</button></div></div>`
   if (s.running) return `${head}<p class="note" role="status">${esc(s.text)}</p>`
   if (s.error) return `${head}<div class="banner warn-banner"><p>${esc(s.error)}</p></div>`
   if (!r) return `${head}<p class="muted">Dauert je nach Anzahl der Listen und Fassungen eine bis drei Minuten. Es wird nur gelesen, bis du bei einer Liste „Fehlende zurückholen“ tippst.</p>`
   const plans = r.groups.map((g) => ({ g, p: planFor(g) }))
-  const missing = plans.filter((x) => x.p.fehlend || x.p.stellen)
+  const missing = plans.filter((x) => x.p.need)
   const doubles = plans.filter((x) => x.g.doppelt)
   const years = [...new Set(r.groups.map((g) => g.jahr))].sort().reverse()
   const sumYear = (y) => r.groups.filter((g) => g.jahr === y).reduce((a, g) => a + listStats(mainFile(g).list).gesamt, 0)
@@ -168,16 +236,18 @@ function view() {
       const hint = [
         g.doppelt ? `<span class="pill warning">doppelt: ${g.dateien.length} Dateien</span>` : '',
         ds ? `<span class="pill warning">${ds} Zählstellen doppelt</span>` : '',
-        done ? `<span class="pill ok">${done.fehlend} zurückgeholt</span>` : '',
+        done?.fehler ? `<span class="pill error">${esc(done.fehler)}</span>` : done ? `<span class="pill ok">${done.fehlend} zurückgeholt</span>` : '',
       ].join(' ')
-      const old = p.fehlend || p.stellen ? `<strong>${p.fehlend}</strong> Stände${p.stellen ? `, ${p.stellen} Zählstellen` : ''}<br><span class="muted small">aus ${p.quellen.map((x) => esc(when(x.at) || 'doppelter Datei')).slice(0, 3).join(', ')}${p.quellen.length > 3 ? ' …' : ''}</span>` : '<span class="muted">–</span>'
-      return `<tr><td><strong>${esc(g.ort)}</strong>${g.bereich ? ` <span class="muted">(${esc(g.bereich)})</span>` : ''} ${hint}<br><span class="muted small">${esc(p.main.path.replace(`${WZ_BASIS}/`, ''))} · geändert ${esc(when(p.main.modified))}${p.main.by ? ` von ${esc(p.main.by)}` : ''} · ${p.main.count || 0} frühere Fassungen</span></td><td>${esc(g.jahr)}</td>${q4(p.main.stats)}<td>${old}</td><td>${(p.fehlend || p.stellen) && mayRepair() ? `<button class="btn small ${app.ui.confirm === `wzp:${g.key}` ? 'danger confirm' : 'primary'}" data-action="wzp-repair" data-key="${esc(g.key)}">${app.ui.confirm === `wzp:${g.key}` ? 'Wirklich zurückholen?' : 'Fehlende zurückholen'}</button>` : ''}</td></tr>`
+      const dupNeed = p.dups.reduce((a, d) => a + d.fehlend, 0)
+      const old = p.need ? `${p.fehlend || p.stellen ? `<strong>${p.fehlend}</strong> Stände${p.stellen ? `, ${p.stellen} Zählstellen` : ''}<br><span class="muted small">aus ${p.quellen.map((x) => esc(when(x.at) || 'doppelter Datei')).slice(0, 3).join(', ')}${p.quellen.length > 3 ? ' …' : ''}</span>` : ''}${dupNeed ? `<br><span class="muted small">doppelte Liste: ${dupNeed} Stände ergänzen</span>` : ''}` : '<span class="muted">–</span>'
+      const files = g.dateien.map((f) => `<span class="muted small">${esc(f.path.replace(`${WZ_BASIS}/`, ''))} · geändert ${esc(when(f.modified))}${f.by ? ` von ${esc(f.by)}` : ''}</span>${history(f)}`).join('')
+      return `<tr><td><strong>${esc(g.ort)}</strong>${g.bereich ? ` <span class="muted">(${esc(g.bereich)})</span>` : ''} ${hint}<br>${files}</td><td>${esc(g.jahr)}</td>${q4(p.main.stats)}<td>${old}</td><td>${p.need && mayRepair() ? `<button class="btn small ${app.ui.confirm === `wzp:${g.key}` ? 'danger confirm' : 'primary'}" data-action="wzp-repair" data-key="${esc(g.key)}">${app.ui.confirm === `wzp:${g.key}` ? 'Wirklich zurückholen?' : 'Fehlende zurückholen'}</button>` : ''}</td></tr>`
     })
     .join('')
   return `${head}
     <div class="impact-stats tc-stats">${years.slice(0, 3).map((y) => `<div class="stat"><div class="label">Stände ${esc(y)}</div><div class="value">${sumYear(y)}</div><small class="muted">${r.groups.filter((g) => g.jahr === y).length} Listen</small></div>`).join('')}<div class="stat ${missing.length ? 'warn' : 'ok'}"><div class="label">Listen mit Lücken</div><div class="value">${missing.length}</div><small class="muted">in früheren Fassungen mehr da</small></div><div class="stat ${doubles.length ? 'warn' : 'ok'}"><div class="label">Doppelte Listen</div><div class="value">${doubles.length}</div></div></div>
     ${app.testMode ? '<div class="banner warn-banner"><p>Im Testbetrieb wird nur geprüft. Zurückholen geht nur im normalen Betrieb, weil die Wasserzähler-Listen echte Daten sind.</p></div>' : ''}
-    <p class="muted">Geprüft ${esc(when(r.at))}: ${r.files.length} Dateien. Zurückholen speichert eine neue Fassung in SharePoint (im Versionsverlauf umkehrbar). Danach im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.${doubles.length ? ' Bei doppelten Listen kommt alles in die Datei mit den meisten Ständen; die zweite Datei bleibt liegen.' : ''}</p>
+    <p class="muted">Geprüft ${esc(when(r.at))}: ${r.files.length} Dateien. Zurückholen speichert eine neue Fassung in SharePoint (im Versionsverlauf umkehrbar). Danach im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.${doubles.length ? ' Doppelte Listen werden gegenseitig vervollständigt, beide bleiben liegen.' : ''} Unter „Verlauf“ steht je Fassung, wann und von wem sie gespeichert wurde.</p>
     <div class="table-wrap"><table class="data wzp-table"><thead><tr><th>Ort</th><th>Jahr</th>${QUARTALE.map((q) => `<th class="num">${q}</th>`).join('')}<th>früher mehr da</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
 }
 
@@ -197,6 +267,15 @@ registerView({
 
 registerActions({
   'wzp-scan': () => scan(),
+  'wzp-all': () => {
+    if (!mayRepair() || !S().result || S().running) return
+    if (!confirmStep('wzp:all')) return
+    repairAll()
+  },
+  'wzp-csv': () => {
+    const r = S().result
+    if (r) download(`Wasserzaehler-Pruefung_${r.at.slice(0, 10)}.csv`, new Blob([reportCsv(r)], { type: 'text/csv;charset=utf-8' }))
+  },
   'wzp-repair': (el) => {
     if (!mayRepair()) return toast('Zurückholen nur mit Recht auf die Wasserzähler-Ablesung.')
     if (!confirmStep(`wzp:${el.dataset.key}`)) return

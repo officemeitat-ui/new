@@ -3119,12 +3119,13 @@ Unter Vertrieb → „Ausschreibungen“ führst du jede Ausschreibung von der B
 Unter Objektservice → „Wasserzähler prüfen“ liest die App alle Listen der Wasserzähler-Ablesung direkt aus SharePoint, dazu ihre früheren Fassungen. Je Ort und Jahr siehst du die Stände je Quartal, ob früher mehr da war und ob eine Liste doppelt liegt. „Fehlende zurückholen“ füllt nur Lücken; was jetzt in der Liste steht, bleibt.
 
 1. Objektservice → „Wasserzähler prüfen“ → „Prüfen“ (dauert ein bis drei Minuten).
-2. In der Spalte „früher mehr da“ steht, wie viele Stände in früheren Fassungen da waren.
-3. „Fehlende zurückholen“ und bestätigen.
+2. In der Spalte „früher mehr da“ steht, wie viele Stände in früheren Fassungen da waren; „Verlauf“ zeigt je Fassung, wann und von wem sie gespeichert wurde.
+3. „Alles zurückholen“ (oder je Liste „Fehlende zurückholen“) und bestätigen.
 4. Im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.
 
 > Tipp: Zurückholen speichert eine neue Fassung in SharePoint; sie lässt sich dort im Versionsverlauf wieder rückgängig machen.
-> Tipp: Bei einer doppelten Liste (z. B. zweimal „Hallein 2026“) kommt alles in die Datei mit den meisten Ständen; die zweite Datei bleibt liegen.
+> Tipp: Bei einer doppelten Liste (z. B. zweimal „Hallein 2026“) werden beide gegenseitig vervollständigt; entfernt wird nichts, weil ein anderes Gerät sie sonst zurückbrächte.
+> Tipp: „Bericht (CSV)“ enthält je Datei und Fassung nur die Zahl der Stände, keine Anschriften.
 > Tipp: Zurückgeholte Stände tragen den Vermerk, aus welcher Fassung sie stammen.
 > Tipp: Gelöschte Dateien zeigt SharePoint im Papierkorb der Website; von dort wiederherstellen und noch einmal prüfen.
 

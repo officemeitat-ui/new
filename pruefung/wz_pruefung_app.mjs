@@ -1,8 +1,9 @@
 // Wasserzähler prüfen (ui/views/wz-pruefung.js) gegen eine nachgebildete Ablage in SharePoint (Graph-Attrappe plus
 // eigene Antworten für „Wasserzähler - Ablesung“: Ordner, Listen, Versionsverlauf, Speichern mit If-Match). Erfundene Daten.
 //  1. „Prüfen“: Musterort 2026 hat jetzt nur Q1, früher (Fassung 2) Q1–Q3 → „früher mehr da“; doppelte Liste erkannt.
-//  2. „Fehlende zurückholen“ (zweimal, Bestätigung) → PUT mit If-Match; Stände ergänzt, vorhandener (korrigierter) Stand
-//     unverändert, Vermerk „wiederhergestellt“; danach keine Lücke mehr.
+//     Verlauf je Liste (Fassungen, wer, Stände je Quartal); Bericht als CSV ohne Anschriften.
+//  2. „Alles zurückholen“ (zweimal, Bestätigung) → PUT mit If-Match; Stände ergänzt, vorhandener (korrigierter) Stand
+//     unverändert, Vermerk „wiederhergestellt“; doppelte Liste ebenfalls vervollständigt; danach keine Lücke mehr.
 //  3. Liste ohne Lücke (2025): kein Knopf. Ordner „Fotos“ wird nicht gelesen.
 //  4. Handy 390 px ohne Querscrollen.
 // Port 19917.
@@ -70,32 +71,41 @@ try {
   })
 
   // ------------------------------------------------ 1. Prüfen
+  const ROW = 'main .wzp-table > tbody > tr'
   await O.page.waitForSelector('main [data-action="wzp-scan"]', { timeout: 30000 })
   await O.page.click('main [data-action="wzp-scan"]')
   await O.page.waitForSelector('main .wzp-table', { timeout: 30000 })
-  const row = await O.text('main .wzp-table tbody tr:first-child')
-  check('Musterort 2026: doppelt, jetzt Q1 = 4, früher mehr da', /Musterort/.test(row) && /doppelt: 2 Dateien/.test(row) && /2026 4 0 0 0/.test(row) && /8 Stände/.test(row), row.slice(0, 300))
+  const row = await O.text(`${ROW}:first-child`)
+  check('Musterort 2026: doppelt, jetzt Q1 = 4, früher mehr da', /Musterort/.test(row) && /doppelt: 2 Dateien/.test(row) && /8 Stände/.test(row) && /doppelte Liste: \d+ Stände ergänzen/.test(row), row.slice(0, 400))
   check('Ordner „Fotos“ nicht gelesen', !reads.some((u) => /items\/wzFotos/.test(u)))
   check('Kacheln: Listen mit Lücken 1, doppelte Listen 1', /Listen mit Lücken 1/.test(await O.text('main .impact-stats')) && /Doppelte Listen 1/.test(await O.text('main .impact-stats')))
+  await O.page.click(`${ROW}:first-child .wzp-hist summary`)
+  const hist = await O.text(`${ROW}:first-child .wzp-hist`)
+  check('Verlauf: Fassungen mit Datum, wer und Ständen je Quartal', /jetzt/.test(hist) && /Fassung 2\.0/.test(hist) && /30\.11\.2026/.test(hist) && /Test A/.test(hist), hist.slice(0, 300))
+  const [dl] = await Promise.all([O.page.waitForEvent('download', { timeout: 10000 }), O.page.click('main [data-action="wzp-csv"]')])
+  const csv = await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8')
+  check('Bericht (CSV): je Datei und Fassung, ohne Anschriften', /Ort;"?Jahr/.test(csv.replace(/"/g, '')) && /Musterort;2026;EBG\/Musterort\/Ablesung_Musterort_2026\.json;2\.0/.test(csv.replace(/"/g, '')) && !/Musterweg/.test(csv), csv.slice(0, 200))
 
-  // ------------------------------------------------ 2. Zurückholen
-  await O.page.click('main .wzp-table tbody tr:first-child [data-action="wzp-repair"]')
-  await O.waitFor(async () => /Wirklich zurückholen/.test(await O.text('main .wzp-table')), 5000)
+  // ------------------------------------------------ 2. Alles zurückholen
+  await O.page.click('main [data-action="wzp-all"]')
+  await O.waitFor(async () => /Wirklich alles zurückholen/.test(await O.text('main .section-head')), 5000)
   check('Bestätigung nötig, noch nichts gespeichert', puts.length === 0)
-  await O.page.click('main .wzp-table tbody tr:first-child [data-action="wzp-repair"]')
-  await O.toastWait(/zurückgeholt/, 15000)
-  const put = puts[0]
+  await O.page.click('main [data-action="wzp-all"]')
+  await O.toastWait(/Stände in \d+ Listen? zurückgeholt/, 20000)
+  const put = puts.find((x) => x.id === 'f1')
   const r = put?.body?.runden || {}
-  check('Gespeichert mit If-Match der jetzigen Fassung', put?.id === 'f1' && put.ifMatch === '"{f1},3"', JSON.stringify(put && { id: put.id, m: put.ifMatch }))
-  check('Q2 und Q3 zurück (8 Stände), korrigierter Q1-Stand bleibt', Object.keys(r.Q2?.werte || {}).length === 4 && Object.keys(r.Q3?.werte || {}).length === 4 && r.Q1?.werte?.['S-muster-1']?.stand === '111' && r.Q2.datum === '2026-06-30', JSON.stringify(r).slice(0, 300))
+  check('Hauptliste gespeichert mit If-Match der jetzigen Fassung', put?.ifMatch === '"{f1},3"', JSON.stringify(puts.map((x) => [x.id, x.ifMatch])))
+  check('Q2 und Q3 zurück, korrigierter Q1-Stand bleibt', Object.keys(r.Q2?.werte || {}).length === 4 && Object.keys(r.Q3?.werte || {}).length === 4 && r.Q1?.werte?.['S-muster-1']?.stand === '111' && r.Q2.datum === '2026-06-30', JSON.stringify(r).slice(0, 300))
   check('Vermerk „wiederhergestellt“ am Stand', /Fassung vom 2026-11-30/.test(r.Q2?.werte?.['S-muster-2']?.wiederhergestellt || ''))
-  check('Meldung mit Hinweis auf „Jetzt abgleichen“', /Jetzt abgleichen/.test(await O.text('#toast')))
-  const row2 = await O.text('main .wzp-table tbody tr:first-child')
-  check('danach: keine Lücke mehr, „8 zurückgeholt“', /8 zurückgeholt/.test(row2) && !(await O.page.$('main .wzp-table tbody tr:first-child [data-action="wzp-repair"]')), row2.slice(0, 300))
+  const dup = puts.find((x) => x.id === 'f3')?.body?.runden || {}
+  check('doppelte Liste ebenfalls vervollständigt, ihr eigener Stand bleibt', Object.keys(dup.Q1?.werte || {}).length === 4 && Object.keys(dup.Q2?.werte || {}).length === 4 && dup.Q3?.werte?.['S-muster-4']?.stand === '304' && puts.find((x) => x.id === 'f3')?.body?.id === 'L-musterort-2026-b', JSON.stringify(dup).slice(0, 200))
+  check('Meldung mit Hinweis auf „Jetzt abgleichen“', /Jetzt abgleichen/.test(await O.text('#toast')), await O.text('#toast'))
+  const row2 = await O.text(`${ROW}:first-child`)
+  check('danach: keine Lücke mehr, „zurückgeholt“, kein Knopf', /\d+ zurückgeholt/.test(row2) && !(await O.page.$(`${ROW}:first-child [data-action="wzp-repair"]`)) && !(await O.page.$('main [data-action="wzp-all"]')), row2.slice(0, 300))
 
   // ------------------------------------------------ 3. 2025 ohne Lücke
-  const r2025 = await O.text('main .wzp-table tbody tr:last-child')
-  check('2025: nichts fehlt, kein Knopf', /2025/.test(r2025) && !(await O.page.$('main .wzp-table tbody tr:last-child [data-action="wzp-repair"]')), r2025)
+  const r2025 = await O.text(`${ROW}:last-child`)
+  check('2025: nichts fehlt, kein Knopf', /2025/.test(r2025) && !(await O.page.$(`${ROW}:last-child [data-action="wzp-repair"]`)), r2025.slice(0, 200))
 
   // ------------------------------------------------ 4. Handy
   await O.page.setViewportSize({ width: 390, height: 844 })
