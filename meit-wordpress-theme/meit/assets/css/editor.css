@@ -40,3 +40,21 @@ body {
 	font-size: 0.85rem;
 	font-style: italic;
 }
+
+/* Motion-Abschnitte im Editor ruhig zeigen: gleiche Optik wie auf der Website, ohne Kleben und Scroll-Effekt */
+.is-style-stack > * {
+	position: relative;
+	top: auto;
+	transform: none;
+	filter: none;
+}
+.is-style-stack > .is-style-card,
+.is-style-stack > .meit-stack-card {
+	min-height: 0;
+}
+.meit-ticker-band > .is-style-ticker {
+	-webkit-mask-image: none;
+	mask-image: none;
+	white-space: normal;
+	font-size: clamp(1.5rem, 3vw, 2.4rem) !important;
+}

@@ -1,0 +1,296 @@
+<?php
+/**
+ * ME-IT Baukasten: eigener Menüpunkt im Admin – der Einstieg zum Bearbeiten der Website,
+ * wie man ihn von Elementor oder Colibri kennt. Gebaut wird im WordPress-Editor mit den
+ * ME-IT-Blöcken, Vorlagen und dem Animations-Panel (siehe builder.php und blocks.php).
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Bildmarke als Menü-Symbol (Data-URI, färbt WordPress selbst ein).
+ *
+ * @return string
+ */
+function meit_baukasten_menu_icon() {
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 43 1320 1320" fill="black"><path d="M600 158.1A547 547 0 1 0 1044.3 1080H949.9A483 483 0 1 1 600 222.4Z"/><path d="M717 160.4A547 547 0 0 1 1082 370H997.9A483 483 0 0 0 717 225Z"/><path d="M627 48h64v289h-64z"/></svg>';
+	return 'data:image/svg+xml;base64,' . base64_encode( $svg ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+}
+
+add_action(
+	'admin_menu',
+	function () {
+		add_menu_page(
+			__( 'ME-IT Baukasten', 'meit' ),
+			__( 'ME-IT Baukasten', 'meit' ),
+			'edit_pages',
+			'meit-baukasten',
+			'meit_render_baukasten',
+			meit_baukasten_menu_icon(),
+			3
+		);
+	}
+);
+
+add_action(
+	'admin_enqueue_scripts',
+	function ( $hook ) {
+		if ( 'toplevel_page_meit-baukasten' !== $hook ) {
+			return;
+		}
+		wp_enqueue_style( 'meit-admin', MEIT_URI . '/assets/css/admin.css', array(), MEIT_VERSION );
+	}
+);
+
+/**
+ * Admin-Leiste: „Seite bearbeiten“ heißt auf der Website „Im Baukasten bearbeiten“.
+ */
+add_action(
+	'admin_bar_menu',
+	function ( WP_Admin_Bar $bar ) {
+		if ( is_admin() ) {
+			return;
+		}
+		$node = $bar->get_node( 'edit' );
+		if ( $node ) {
+			$node->title = __( 'Im Baukasten bearbeiten', 'meit' );
+			$bar->add_node( (array) $node );
+		}
+	},
+	90
+);
+
+/**
+ * Einträge der Schnellzugriffe.
+ *
+ * @return array
+ */
+function meit_baukasten_actions() {
+	$front   = (int) get_option( 'page_on_front' );
+	$actions = array();
+	if ( $front && current_user_can( 'edit_page', $front ) ) {
+		$actions[] = array( 'home', __( 'Startseite bearbeiten', 'meit' ), __( 'Texte, Bilder und Abschnitte der Startseite ändern.', 'meit' ), get_edit_post_link( $front, 'raw' ) );
+	}
+	$actions[] = array( 'plus', __( 'Neue Seite bauen', 'meit' ), __( 'Leere Seite öffnen und Abschnitte aus den Vorlagen einfügen.', 'meit' ), admin_url( 'post-new.php?post_type=page' ) );
+	if ( current_user_can( 'edit_posts' ) ) {
+		$actions[] = array( 'pen', __( 'Ratgeber-Artikel schreiben', 'meit' ), __( 'Neuer Beitrag für den IT-Ratgeber – mit Inhaltsverzeichnis und Lesezeit.', 'meit' ), admin_url( 'post-new.php' ) );
+	}
+	if ( current_user_can( 'edit_theme_options' ) ) {
+		$actions[] = array( 'brush', __( 'Logo, Farben & Firmendaten', 'meit' ), __( 'Telefon, Adresse, Öffnungszeiten, Logo und Markenfarbe.', 'meit' ), admin_url( 'customize.php?autofocus[section]=meit_company' ) );
+		$actions[] = array( 'sparkles', __( 'Effekte & Animationen', 'meit' ), __( 'Intro, weiches Scrollen, Cursor, Video und weitere Effekte ein- oder ausschalten.', 'meit' ), admin_url( 'customize.php?autofocus[section]=meit_features' ) );
+		$actions[] = array( 'menu', __( 'Menü bearbeiten', 'meit' ), __( 'Reihenfolge und Einträge im Hauptmenü und in der Fußzeile.', 'meit' ), admin_url( 'nav-menus.php' ) );
+		$actions[] = array( 'refresh', __( 'Inhalte einrichten', 'meit' ), __( 'Fertige Seiten, Bilder, Menüs und Artikel einspielen oder auffrischen.', 'meit' ), admin_url( 'themes.php?page=meit-import' ) );
+	}
+	return $actions;
+}
+
+/**
+ * Kleine Linien-Symbole für die Admin-Seite.
+ *
+ * @param string $name Name.
+ * @return string
+ */
+function meit_baukasten_icon( $name ) {
+	$paths = array(
+		'home'     => '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',
+		'plus'     => '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/>',
+		'pen'      => '<path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/>',
+		'brush'    => '<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 20.5c-1.5 0-2-1-2-2s1-1.5 2.5-1.5h2"/>',
+		'sparkles' => '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+		'menu'     => '<path d="M4 7h16M4 12h16M4 17h10"/>',
+		'refresh'  => '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/>',
+		'drag'     => '<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',
+		'eye'      => '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+		'devices'  => '<rect x="2.5" y="4.5" width="13" height="10" rx="1.5"/><path d="M6 18.5h6"/><rect x="16.5" y="8.5" width="5" height="11" rx="1.2"/>',
+		'layers'   => '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+		'motion'   => '<path d="M4 17c3-8 6-8 8-4s5 4 8-4"/><circle cx="20" cy="9" r="1.5"/>',
+		'save'     => '<path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+	);
+	$p = isset( $paths[ $name ] ) ? $paths[ $name ] : $paths['plus'];
+	return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $p . '</svg>';
+}
+
+/**
+ * Admin-Seite „ME-IT Baukasten“.
+ */
+function meit_render_baukasten() {
+	if ( ! current_user_can( 'edit_pages' ) ) {
+		return;
+	}
+	$pages = get_pages(
+		array(
+			'sort_column' => 'menu_order,post_title',
+			'post_status' => array( 'publish', 'draft', 'private' ),
+		)
+	);
+	$front = (int) get_option( 'page_on_front' );
+	$blog  = (int) get_option( 'page_for_posts' );
+
+	$patterns = array();
+	if ( class_exists( 'WP_Block_Patterns_Registry' ) ) {
+		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			if ( ! empty( $pattern['categories'] ) && in_array( 'meit', (array) $pattern['categories'], true ) ) {
+				$patterns[] = $pattern['title'];
+			}
+		}
+	}
+	// Titel wie im Editor (dort registriert editor.js die Blöcke mit Namen und Symbol).
+	$titles = array(
+		'meit/ansprechpartner'   => __( 'Ansprechpartner', 'meit' ),
+		'meit/kontakt'           => __( 'Kontaktkarte', 'meit' ),
+		'meit/formular'          => __( 'Kontaktformular', 'meit' ),
+		'meit/google'            => __( 'Google-Bewertungen', 'meit' ),
+		'meit/impressum'         => __( 'Impressum-Angaben', 'meit' ),
+		'meit/leistungsliste'    => __( 'Leistungsliste mit Bildvorschau', 'meit' ),
+		'meit/einzugsgebiet'     => __( 'Einzugsgebiet-Karte', 'meit' ),
+		'meit/ratgeber'          => __( 'Ratgeber-Artikel', 'meit' ),
+		'meit/sicherheitscheck'  => __( 'IT-Sicherheits-Check', 'meit' ),
+		'meit/karte'             => __( 'Google-Karte (DSGVO)', 'meit' ),
+	);
+	$registry = WP_Block_Type_Registry::get_instance();
+	$blocks   = array();
+	foreach ( $titles as $name => $title ) {
+		if ( $registry->is_registered( $name ) ) {
+			$blocks[] = $title;
+		}
+	}
+	$blocks[] = __( 'Tabs / Reiter', 'meit' );
+
+	$steps = array(
+		array( 'layers', __( 'Abschnitt einfügen', 'meit' ), __( 'Im Editor oben links auf das blaue Plus klicken, dann „Vorlagen“ → „ME-IT“ oder „Blöcke“ → „ME-IT Baukasten“ wählen. Fertige Abschnitte wie Leistungs-Karten, Ablauf, FAQ oder Kennzahlen kommen mit einem Klick auf die Seite.', 'meit' ) ),
+		array( 'pen', __( 'Text und Bilder ändern', 'meit' ), __( 'Direkt in die Seite klicken und tippen – wie in Word. Bilder anklicken und „Ersetzen“ wählen. Farben, Abstände und Schrift stehen rechts in der Seitenleiste.', 'meit' ) ),
+		array( 'drag', __( 'Verschieben und ordnen', 'meit' ), __( 'Abschnitte mit den Pfeilen oder am Griff (⋮⋮) ziehen. Die Listenansicht (Symbol mit drei Strichen oben links) zeigt den Aufbau der Seite wie der Navigator bei Elementor.', 'meit' ) ),
+		array( 'motion', __( 'Animation wählen', 'meit' ), __( 'Block anklicken → rechts „ME-IT: Animation & Sichtbarkeit“: Einblenden, Zoom-in, von links/rechts, Parallax, Zoom beim Scrollen, Verzögerung – oder „nur am Computer“ / „nur am Handy“ anzeigen.', 'meit' ) ),
+		array( 'devices', __( 'Vorschau prüfen', 'meit' ), __( 'Oben rechts auf das Bildschirm-Symbol klicken und zwischen Desktop, Tablet und Handy wechseln. „Vorschau in neuem Tab“ zeigt die Seite mit allen Effekten.', 'meit' ) ),
+		array( 'save', __( 'Speichern', 'meit' ), __( '„Aktualisieren“ klicken – fertig. Jede Version wird gespeichert und lässt sich unter „Revisionen“ wiederherstellen, falls einmal etwas schiefgeht.', 'meit' ) ),
+	);
+	?>
+	<div class="wrap meit-bk">
+		<h1 class="screen-reader-text"><?php esc_html_e( 'ME-IT Baukasten', 'meit' ); ?></h1>
+
+		<section class="meit-bk__hero">
+			<img class="meit-bk__logo" src="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-400.png' ); ?>" width="400" height="293" alt="ME-IT">
+			<div>
+				<p class="meit-bk__kicker"><?php esc_html_e( 'Baukasten', 'meit' ); ?></p>
+				<h2><?php esc_html_e( 'Ihre Website selbst bearbeiten – so einfach wie mit Elementor oder Colibri.', 'meit' ); ?></h2>
+				<p><?php esc_html_e( 'Alles läuft direkt im WordPress-Editor: Abschnitte als Vorlagen einfügen, Texte anklicken und ändern, Animationen per Klick wählen. Ohne zusätzliches Page-Builder-Plugin – deshalb lädt die Website schnell und bleibt sicher.', 'meit' ); ?></p>
+			</div>
+		</section>
+
+		<h2 class="meit-bk__h"><?php esc_html_e( 'Schnellzugriff', 'meit' ); ?></h2>
+		<div class="meit-bk__actions">
+			<?php foreach ( meit_baukasten_actions() as $a ) : ?>
+				<a class="meit-bk__action" href="<?php echo esc_url( $a[3] ); ?>">
+					<span class="meit-bk__icon"><?php echo meit_baukasten_icon( $a[0] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<strong><?php echo esc_html( $a[1] ); ?></strong>
+					<span><?php echo esc_html( $a[2] ); ?></span>
+				</a>
+			<?php endforeach; ?>
+		</div>
+
+		<div class="meit-bk__cols">
+			<section class="meit-bk__panel">
+				<h2 class="meit-bk__h"><?php esc_html_e( 'Ihre Seiten', 'meit' ); ?></h2>
+				<?php if ( $pages ) : ?>
+					<ul class="meit-bk__pages">
+						<?php foreach ( $pages as $page ) : ?>
+							<?php
+							if ( ! current_user_can( 'edit_page', $page->ID ) ) {
+								continue;
+							}
+							$label = '';
+							if ( $page->ID === $front ) {
+								$label = __( 'Startseite', 'meit' );
+							} elseif ( $page->ID === $blog ) {
+								$label = __( 'Ratgeber', 'meit' );
+							} elseif ( 'publish' !== $page->post_status ) {
+								$label = 'draft' === $page->post_status ? __( 'Entwurf', 'meit' ) : __( 'Privat', 'meit' );
+							}
+							?>
+							<li class="<?php echo $page->post_parent ? 'is-child' : ''; ?>">
+								<span class="meit-bk__page-title">
+									<?php echo esc_html( get_the_title( $page ) ? get_the_title( $page ) : __( '(ohne Titel)', 'meit' ) ); ?>
+									<?php if ( $label ) : ?>
+										<em><?php echo esc_html( $label ); ?></em>
+									<?php endif; ?>
+								</span>
+								<span class="meit-bk__page-date">
+									<?php
+									/* translators: %s: Datum */
+									printf( esc_html__( 'geändert %s', 'meit' ), esc_html( get_the_modified_date( 'j. n. Y', $page ) ) );
+									?>
+								</span>
+								<a class="button button-primary" href="<?php echo esc_url( get_edit_post_link( $page->ID, 'raw' ) ); ?>"><?php esc_html_e( 'Bearbeiten', 'meit' ); ?></a>
+								<?php if ( 'publish' === $page->post_status ) : ?>
+									<a class="button" href="<?php echo esc_url( get_permalink( $page ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Ansehen', 'meit' ); ?></a>
+								<?php endif; ?>
+							</li>
+						<?php endforeach; ?>
+					</ul>
+				<?php else : ?>
+					<p><?php esc_html_e( 'Noch keine Seiten. Unter „Inhalte einrichten“ lassen sich alle ME-IT-Seiten mit einem Klick anlegen.', 'meit' ); ?></p>
+				<?php endif; ?>
+			</section>
+
+			<section class="meit-bk__panel">
+				<h2 class="meit-bk__h"><?php esc_html_e( 'So bauen Sie eine Seite', 'meit' ); ?></h2>
+				<ol class="meit-bk__steps">
+					<?php foreach ( $steps as $step ) : ?>
+						<li>
+							<span class="meit-bk__icon"><?php echo meit_baukasten_icon( $step[0] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<div>
+								<strong><?php echo esc_html( $step[1] ); ?></strong>
+								<p><?php echo esc_html( $step[2] ); ?></p>
+							</div>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+				<p class="meit-bk__hint"><?php esc_html_e( 'Tipp: Der Seitenkopf (große Überschrift oben, Dachzeile, Einleitung) steht rechts in der Seitenleiste im Feld „ME-IT: Seitenkopf & SEO“ – dort auch Titel und Beschreibung für Google.', 'meit' ); ?></p>
+			</section>
+		</div>
+
+		<section class="meit-bk__panel">
+			<h2 class="meit-bk__h"><?php esc_html_e( 'Was im Baukasten steckt', 'meit' ); ?></h2>
+			<div class="meit-bk__lib">
+				<div>
+					<h3>
+						<?php
+						/* translators: %d: Anzahl */
+						printf( esc_html__( '%d fertige Abschnitte (Vorlagen)', 'meit' ), count( $patterns ) );
+						?>
+					</h3>
+					<ul class="meit-bk__tags">
+						<?php foreach ( $patterns as $title ) : ?>
+							<li><?php echo esc_html( $title ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+				<div>
+					<h3>
+						<?php
+						/* translators: %d: Anzahl */
+						printf( esc_html__( '%d ME-IT-Blöcke', 'meit' ), count( $blocks ) );
+						?>
+					</h3>
+					<ul class="meit-bk__tags">
+						<?php foreach ( $blocks as $title ) : ?>
+							<li><?php echo esc_html( $title ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+					<h3><?php esc_html_e( 'Animationen für jeden Block', 'meit' ); ?></h3>
+					<ul class="meit-bk__tags">
+						<?php
+						$fx = array( __( 'Von unten', 'meit' ), __( 'Zoom-in', 'meit' ), __( 'Einblenden', 'meit' ), __( 'Von links', 'meit' ), __( 'Von rechts', 'meit' ), __( 'Zoom beim Scrollen', 'meit' ), __( 'Parallax', 'meit' ), __( 'Verzögerung', 'meit' ), __( 'Nur Computer', 'meit' ), __( 'Nur Handy', 'meit' ), __( 'Wellen & Schrägen', 'meit' ) );
+						foreach ( $fx as $f ) :
+							?>
+							<li><?php echo esc_html( $f ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+			</div>
+		</section>
+	</div>
+	<?php
+}

@@ -19,9 +19,7 @@ defined( 'ABSPATH' ) || exit;
 <?php if ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) : ?>
 <div class="meit-intro" aria-hidden="true">
 	<div class="meit-intro__inner">
-		<?php echo meit_logo_mark( 'meit-intro__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		<p class="meit-intro__word"><span>M</span><span>E</span><span class="meit-intro__dash">-</span><span>I</span><span>T</span></p>
-		<p class="meit-intro__claim"><?php echo esc_html( meit_opt( 'claim' ) ); ?></p>
+		<span class="meit-intro__logo"><?php echo meit_logo_img( 'intro', '' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 		<span class="meit-intro__bar"></span>
 	</div>
 </div>

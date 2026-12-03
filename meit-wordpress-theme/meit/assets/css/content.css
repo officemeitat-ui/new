@@ -15,8 +15,10 @@
 :root {
 	--ink: #0a1220;
 	--navy: #10203a;
+	/* Markenfarben aus dem Original-Logo: „ME“ #00bcd4, Ring #00ced4, „IT“ #5a5656, Slogan #767171 */
 	--cyan: #00bcd4;
-	--cyan-2: #03cdd4;
+	--cyan-2: #00ced4;
+	--brand-grey: #5a5656;
 	--cyan-dark: #007a87;
 	--slate: #46536a;
 	--mist: #f3f7fa;

@@ -14,8 +14,7 @@ if ( meit_show_cta_band() ) {
 <footer class="site-footer">
 	<div class="site-footer__inner">
 		<div class="site-footer__brand">
-			<?php meit_logo(); ?>
-			<p class="site-footer__claim"><?php echo esc_html( meit_opt( 'claim' ) ); ?></p>
+			<?php meit_logo( 'footer' ); ?>
 			<p><?php esc_html_e( 'IT-Betreuung, IT-Sicherheit und Managed Security für Unternehmen und Privatkunden in Hallein, Salzburg und im Tennengau.', 'meit' ); ?></p>
 			<?php
 			$socials = array_filter(

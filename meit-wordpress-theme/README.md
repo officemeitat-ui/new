@@ -9,7 +9,8 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Da
 Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **IT-Risikoanalyse** (`/it-risikoanalyse-fuer-unternehmen/`), ein optionaler
 **KI-Assistent** (Chat mit Claude), ein **Rückruf-Service**, optimierte Bilder mit Alt-Texten und ein Impressum-Entwurf nach
 österreichischem Recht. Seit 2.2 außerdem: **IT-Notfall-Seite** (`/it-notfall/`), **Schnellsuche** (Strg+K) und ein
-**IT-Ratgeber** (`/ratgeber/`) mit drei Fachartikeln.
+**IT-Ratgeber** (`/ratgeber/`) mit drei Fachartikeln. Seit 2.3: überall das **Original-Logo**, eine helle, schwebende
+Kopfleiste im ME-IT-Design und ein eigener Menüpunkt **„ME-IT Baukasten“** im WordPress-Admin.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -19,12 +20,13 @@ Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **I
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.3 | **Original-Logo** (ME-IT mit Ring, „sicher \| innovativ \| persönlich“) unverändert in Kopf, Fußzeile, Intro, Google-Daten (Schema) und Vorschaubild für Facebook/LinkedIn/WhatsApp – scharf auf Retina-Bildschirmen, nur 8 KB · **Helle, schwebende Kopfleiste** mit abgerundeten Ecken, die beim Scrollen leicht Schatten bekommt · **Helle Fußzeile** mit Logo · **Intro** zeigt das Original-Logo mit kreisförmiger Enthüllung · Farben exakt aus dem Logo (Türkis `#00bcd4`/`#00ced4`, Grau `#5a5656`) · **Menüpunkt „ME-IT Baukasten“** im Admin: Schnellzugriff (Startseite bearbeiten, neue Seite, Ratgeber-Artikel, Logo/Farben/Firmendaten, Effekte, Menü, Inhalte einrichten), alle Seiten mit „Bearbeiten“/„Ansehen“, Anleitung in sechs Schritten, Übersicht aller Vorlagen, Blöcke und Animationen · In der Admin-Leiste heißt „Seite bearbeiten“ jetzt **„Im Baukasten bearbeiten“** · Der Editor zeigt Stapel-Karten, Laufschrift und Statements jetzt so, wie sie auf der Website aussehen |
 | Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
 | Neu in 2.2 | **IT-Notfall-Seite** (`/it-notfall/`): Sofortmaßnahmen für Hackerangriff/Verschlüsselung, Phishing-Klick, Datenverlust und Geräteausfall als **Abhaklisten** (Punkte anklicken, Fortschrittsbalken, Stand bleibt im Tab erhalten, mit Tastatur und Screenreader bedienbar) – mit Hinweisen zur Meldepflicht (Datenschutzbehörde binnen 72 Stunden) und Notruf 133 · **Schnellsuche** mit **Strg+K**, „/“ oder der Lupe im Kopf: findet Seiten, häufige Fragen und Ratgeber-Artikel sofort im Browser, auch bei Tippfehlern und ohne Umlaute; Aktionen „Anrufen“, „KI-Assistent“, „Rückruf“ direkt aus der Suche · **IT-Ratgeber** (Blog) mit modernem Artikel-Layout: Lesezeit, mitlaufendes Inhaltsverzeichnis, Lesefortschritt, Autorbox (Michael), passende Artikel, Themen-Filter; drei Fachartikel zu **Phishing**, **3-2-1-Backup** und **Microsoft 365 absichern** (strukturierte Daten *BlogPosting* + *FAQPage*); Block „Ratgeber-Artikel“ für jede Seite, auf der Startseite schon eingebaut · **Ablauf-Linie**: Bei den nummerierten Schritten („So starten wir“) füllt sich beim Scrollen eine Linie von Schritt zu Schritt (am Handy senkrecht) · **Schalter „Animationen“** in der Fußzeile: Besucher können alle Effekte ausschalten, die Wahl wird im Browser gemerkt |
 | Neu in 2.1 | **Intro** beim ersten Besuch: Das ME-IT-Logo zeichnet sich, dann hebt sich ein Vorhang (ca. 1,5 s, einmal pro Sitzung, reines CSS, blockiert keine Klicks und verzögert die Ladezeit-Messung nicht) · **Live-Status „Jetzt erreichbar“** mit Wiener Zeit und allen österreichischen Feiertagen (auch Ostermontag, Pfingstmontag, Fronleichnam): im Kontakt-Button, im Abschluss, in der Kontaktkarte und als grüner Punkt am Telefon-Knopf; Betriebsurlaub im Customizer eintragbar · **Einzugsgebiet-Karte** (Block): gezeichnete Karte mit den Orten nach echten Koordinaten, Salzach, Entfernungsringen, Radar-Puls ab Hallein und Linien, die sich beim Hineinscrollen zeichnen; daneben die Luftlinie zu jedem Ort – ohne Google, ohne Cookies · **Dachzeilen-Decoder**: kleine Überschriften „entschlüsseln“ sich wie ein Terminal · **Hintergrundvideo** für die Startseite (optional, Customizer): automatisch in Markenfarbe eingefärbt, nur am Computer/Tablet, nicht bei Datensparen · **Neue 404-Seite** mit Glitch-„404“, Netzwerk-Animation, Suche und wichtigsten Links |
 | Neu in 2.0 (Motion) | **Seitenkopf**: Wörter der Überschrift steigen nacheinander auf, dahinter ein **Netzwerk, das auf die Maus reagiert** · **Weiches Scrollen** (Lenis, nur am Computer) · **Cursor-Begleiter** mit Hinweisen wie „Ansehen“ · **magnetische Buttons** · Überschriften erscheinen **Wort für Wort aus einer Maske**, Bilder werden **enthüllt** · **Riesen-Laufschrift**, die mit dem Scroll-Tempo mitläuft · **Statement**: Sektion wird beim Hineinscrollen dunkel, bleibt stehen, der Text füllt sich Wort für Wort · **Leistungsliste groß** mit Bildvorschau, die der Maus folgt · **Horizontal-Reihe** („Für wen wir arbeiten“): am Computer seitwärts beim Scrollen, am Handy zum Wischen · **Stapel-Karten** · **riesige Kennzahlen** · großer Abschluss **„Reden wir über Ihre IT.“** mit rotierendem Anruf-Button · **Fußzeile als Vorhang** · **Seitenwechsel als Wisch-Übergang** · alles auch im Editor als Block-Stile, Vorlagen und Animations-Optionen |
 | Neu in 1.3 | **KI-Assistent** im Kontakt-Button: beantwortet Fragen rund um die Uhr auf Basis Ihrer Seiteninhalte (Claude von Anthropic, eigener API-Schlüssel nötig, standardmäßig aus) – mit KI-Hinweis und Einwilligung vor dem ersten Satz, Notfall-Sofortmaßnahmen bei Hackerverdacht, Limits und Kostenzähler · **Rückruf-Service** (Formular im Kontakt-Button, kommt per E-Mail, auf Wunsch mit Chat-Verlauf) · **IT-Sicherheits-Check** als Block und eigene Seite: 10 Fragen, Punkte von 0–100, die drei wichtigsten nächsten Schritte, alles nur im Browser · **Fernwartung**-Link im Kontakt-Button (Customizer) · jeder Button mit Link `#ki-assistent` oder `#rueckruf` öffnet Chat bzw. Rückruf |
-| Design | Dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
+| Design | Helle, schwebende Kopfleiste mit Original-Logo, dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, helle Fußzeile mit Logo und Firmendaten |
 | Zoom-Effekte | Hintergrund zoomt beim Scrollen heran; Ken-Burns-Zoom auf Seitenkopf-Bildern; Inhalte blenden gestaffelt mit Zoom ein; großes **Zoom-Statement** (Text zoomt, Kreis öffnet sich); Seitenwechsel mit Zoom; 3D-Neigung; Lichtkegel auf Karten; Zahlen zählen hoch |
 | Rücksicht | Alle Effekte aus bei „Bewegung reduzieren“, per Schalter im Customizer oder – ab 2.2 – vom Besucher selbst per Schalter „Animationen“ in der Fußzeile; ohne JavaScript ist alles sofort sichtbar |
 | Texte (SEO + KI-Suche) | Jede Leistungsseite beginnt mit einer **„Kurz gesagt“-Antwort** (wer, was, wo – genau das zitieren Google und KI-Assistenten). Dazu persönliche **„Tipps von Michael“**, Einzugsgebiet mit Orten, ehrliche FAQ. Keine erfundenen Zahlen, Kunden oder Zertifikate. |
@@ -37,11 +39,9 @@ Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **I
 | Rücksicht 2.0 | Bei „Bewegung reduzieren“ sind alle Effekte aus (keine Laufschrift-Bewegung, kein Pinnen, kein weiches Scrollen); ohne JavaScript ist alles lesbar. Am Handy: Wischen statt Pinnen, kein Cursor, kein weiches Scrollen |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting): Performance 96–99, Barrierefreiheit
-96–100, Best Practices 100, SEO 100, CLS 0. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
+**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.3): Performance 95–98,
+Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
 (LCP = FCP). Alle ~2.400 Blöcke auf 31 Seiten und 3 Artikeln öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
-(Auf einigen Seiten meldet Lighthouse 96 bei der Barrierefreiheit: Es misst das Logo gegen Weiß statt gegen den dunklen
-Seitenkopf – im Browser nachgeprüft, ein Messfehler.)
 
 ## Installation (zuerst auf Staging!)
 
@@ -63,6 +63,13 @@ Seitenkopf – im Browser nachgeprüft, ein Messfehler.)
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--posts|--skip-posts] [--publish-posts] [--overwrite-posts]`
+
+**Update auf 2.3:** Theme-ZIP hochladen („Aktuelle Version ersetzen“) – fertig, ein neuer Import ist nicht nötig.
+- Das Logo kommt jetzt aus dem Theme (Original-Datei, scharf auf allen Bildschirmen). Ist unter Design → Customizer →
+  Website-Informationen noch ein **eigenes Logo** eingetragen, hat dieses Vorrang. Für das neue, scharfe Logo dort
+  „Entfernen“ klicken – oder bewusst ein anderes Logo eintragen.
+- Neuer Menüpunkt links im Admin: **„ME-IT Baukasten“** – der Einstieg für alle Änderungen an der Website.
+- Nach dem Update einmal den Cache leeren (Plugin/Cloudflare), damit Kopfleiste und Vorschaubild neu geladen werden.
 
 **Update auf 2.2:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter Design → ME-IT Inhalte:
 - Seiten **IT-Notfall**, **Ratgeber** und **Startseite** anhaken, **„überschreiben“** und **„Menüs anlegen“** anhaken
@@ -178,11 +185,13 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 
 ## Im Editor arbeiten
 
+- **Startpunkt**: Menüpunkt **„ME-IT Baukasten“** links im Admin. Dort stehen alle Seiten mit „Bearbeiten“, die
+  Schnellzugriffe und eine Kurzanleitung. Auf der Website selbst (eingeloggt): oben in der Leiste „Im Baukasten bearbeiten“.
 - **Baukasten-Panel**: Block auswählen → Seitenleiste → „ME-IT: Animation & Sichtbarkeit“. Gestrichelter Rahmen im Editor:
   türkis = Animation gesetzt, orange = nur auf einem Gerätetyp sichtbar.
 - **Symbole**: Karte auswählen → „ME-IT: Symbol der Karte“.
 - **Eigene Blöcke**: + → „ME-IT Baukasten“ (Ansprechpartner, Kontaktkarte, Formular, Google-Bewertungen, Google-Karte, Tabs,
-  IT-Sicherheits-Check, Impressum-Angaben). **Vorlagen**: + → Vorlagen → ME-IT (19 Stück, u. a. Tabs, Kundenstimmen, Karte,
+  IT-Sicherheits-Check, Impressum-Angaben). **Vorlagen**: + → Vorlagen → ME-IT (27 Stück, u. a. Tabs, Kundenstimmen, Karte,
   Sektion mit Welle, Sicherheits-Check).
 - **Chat oder Rückruf aus dem Text öffnen**: einen ganz normalen Button mit dem Link `#ki-assistent` bzw. `#rueckruf` anlegen.
 - **Motion 2.0 im Editor**:
@@ -224,10 +233,11 @@ meit/
   inc/              options (Customizer), setup, menu, template-tags (+ Live-Status), meta-boxes, seo (+ llms.txt),
                     shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer,
                     chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check), area-map (Einzugsgebiet-Karte),
-                    search (Schnellsuche + Suchindex), blog (Ratgeber: Karten, Inhaltsverzeichnis, Lesezeit, Block)
+                    search (Schnellsuche + Suchindex), blog (Ratgeber: Karten, Inhaltsverzeichnis, Lesezeit, Block),
+                    baukasten (Admin-Zentrale „ME-IT Baukasten“)
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, posts.php (Ratgeber-Artikel), extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, motion, editor, chat), js (main, motion, editor, chat, check, search, vendor/lenis),
+  assets/           css (content, main, motion, editor, chat, admin), js (main, motion, editor, chat, check, search, vendor/lenis),
                     fonts, icons, img
 ```
 

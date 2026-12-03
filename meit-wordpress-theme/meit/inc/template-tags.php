@@ -8,32 +8,52 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Logo: eigenes Logo aus dem Customizer oder das ME-IT-Logo als SVG/Text,
- * das sich hellem und dunklem Hintergrund anpasst.
+ * Logo: das Original-Logo von ME-IT (Ring, Schriftzug, „sicher | innovativ | persönlich“)
+ * als unveränderte Bilddatei. Ein im Customizer gesetztes Logo hat Vorrang.
+ *
+ * @param string $context header|footer|intro – steuert nur das Laden (eager/lazy).
  */
-function meit_logo() {
+function meit_logo( $context = 'header' ) {
 	if ( has_custom_logo() ) {
 		the_custom_logo();
 		return;
 	}
 	$name = meit_opt( 'company' );
 	printf(
-		'<a class="site-logo" href="%1$s" rel="home" aria-label="%2$s">%3$s<span class="site-logo__word"><span class="site-logo__me">ME</span>-IT</span></a>',
+		'<a class="site-logo" href="%1$s" rel="home">%2$s</a>',
 		esc_url( home_url( '/' ) ),
-		/* translators: %s: Firmenname */
-		esc_attr( sprintf( __( '%s – zur Startseite', 'meit' ), $name ) ),
-		meit_logo_mark() // phpcs:ignore WordPress.Security.EscapeOutput
+		meit_logo_img( $context, sprintf( /* translators: %s: Firmenname */ __( '%s – zur Startseite', 'meit' ), $name ) )
 	);
 }
 
 /**
- * Bildmarke: Power-Ring des ME-IT-Logos.
+ * Original-Logo als <img>.
+ *
+ * @param string $context header|footer|intro.
+ * @param string $alt     Alternativtext.
+ * @return string
+ */
+function meit_logo_img( $context = 'header', $alt = '' ) {
+	$base = MEIT_URI . '/assets/img/me-it-logo';
+	return sprintf(
+		'<img class="site-logo__img" src="%1$s-400.png" srcset="%1$s-400.png 400w, %1$s-800.png 800w" sizes="%2$s" width="400" height="293" alt="%3$s"%4$s>',
+		esc_url( $base ),
+		'intro' === $context ? '260px' : ( 'footer' === $context ? '180px' : '100px' ),
+		esc_attr( $alt ),
+		'footer' === $context ? ' loading="lazy" decoding="async"' : ' decoding="async"'
+	);
+}
+
+/**
+ * Bildmarke: der Power-Ring aus dem ME-IT-Logo, exakt nach dem Original vermessen
+ * (Ring mit waagrecht abgeschnittener Öffnung rechts, Ein-Schalter oben).
+ * Zentriert, damit sich der Ring als Gestaltungselement sauber drehen kann.
  *
  * @param string $class Klasse.
  * @return string
  */
 function meit_logo_mark( $class = 'site-logo__mark' ) {
-	return '<svg class="' . esc_attr( $class ) . '" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M27.3 5.3A19 19 0 0 1 38.6 11.8M38.6 36.2A19 19 0 1 1 20.7 5.3" fill="none" stroke="currentColor" stroke-width="4.6"/><path d="M24 1.5V16" stroke="currentColor" stroke-width="4.6"/></svg>';
+	return '<svg class="' . esc_attr( $class ) . '" viewBox="-12 43 1320 1320" fill="currentColor" aria-hidden="true" focusable="false"><path d="M600 158.1A547 547 0 1 0 1044.3 1080H949.9A483 483 0 1 1 600 222.4Z"/><path d="M717 160.4A547 547 0 0 1 1082 370H997.9A483 483 0 0 0 717 225Z"/><path d="M627 48h64v289h-64z"/></svg>';
 }
 
 /**

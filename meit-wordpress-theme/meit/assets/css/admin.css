@@ -1,0 +1,277 @@
+/* ME-IT Baukasten – Admin-Seite (Farben aus dem Logo) */
+.meit-bk {
+	--bk-cyan: #00bcd4;
+	--bk-cyan-dark: #007a87;
+	--bk-grey: #5a5656;
+	--bk-ink: #0a1220;
+	--bk-line: rgba(10, 18, 32, 0.09);
+	max-width: 1240px;
+	color: #2b3445;
+}
+
+.meit-bk h2,
+.meit-bk h3 {
+	color: var(--bk-ink);
+}
+
+.meit-bk__hero {
+	display: grid;
+	grid-template-columns: 190px 1fr;
+	gap: 2rem;
+	align-items: center;
+	margin: 1rem 0 2rem;
+	padding: 2rem 2.4rem;
+	border: 1px solid var(--bk-line);
+	border-radius: 22px;
+	background:
+		radial-gradient(60% 120% at 100% 0%, rgba(0, 188, 212, 0.12), transparent 60%),
+		#fff;
+	box-shadow: 0 18px 50px -30px rgba(10, 18, 32, 0.35);
+}
+
+.meit-bk__logo {
+	width: 190px;
+	height: auto;
+}
+
+.meit-bk__hero h2 {
+	margin: 0.2rem 0 0.6rem;
+	font-size: 1.6rem;
+	line-height: 1.25;
+}
+
+.meit-bk__hero p {
+	max-width: 62ch;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.6;
+}
+
+.meit-bk__kicker {
+	color: var(--bk-cyan-dark);
+	font-weight: 600;
+	font-size: 12px !important;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.meit-bk__h {
+	margin: 1.8rem 0 0.9rem;
+	font-size: 1.15rem;
+}
+
+.meit-bk__actions {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 0.9rem;
+}
+
+.meit-bk__action {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 1.15rem 1.2rem 1.2rem;
+	border: 1px solid var(--bk-line);
+	border-radius: 16px;
+	background: #fff;
+	color: #46536a;
+	text-decoration: none;
+	transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.meit-bk__action strong {
+	color: var(--bk-ink);
+	font-size: 14px;
+}
+
+.meit-bk__action span:last-child {
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.meit-bk__action:hover,
+.meit-bk__action:focus-visible {
+	border-color: rgba(0, 188, 212, 0.55);
+	box-shadow: 0 16px 34px -22px rgba(0, 122, 135, 0.6);
+	color: #46536a;
+	transform: translateY(-2px);
+}
+
+.meit-bk__action:focus-visible {
+	outline: 2px solid var(--bk-cyan-dark);
+	outline-offset: 2px;
+}
+
+.meit-bk__icon {
+	display: inline-grid;
+	flex: none;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	margin-bottom: 0.35rem;
+	border-radius: 12px;
+	background: rgba(0, 188, 212, 0.12);
+	color: var(--bk-cyan-dark);
+}
+
+.meit-bk__cols {
+	display: grid;
+	grid-template-columns: 1.1fr 1fr;
+	gap: 1.2rem;
+	align-items: start;
+}
+
+.meit-bk__panel {
+	margin-top: 1.2rem;
+	padding: 0.4rem 1.6rem 1.4rem;
+	border: 1px solid var(--bk-line);
+	border-radius: 18px;
+	background: #fff;
+}
+
+.meit-bk__pages {
+	margin: 0;
+}
+
+.meit-bk__pages li {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 0.8rem;
+	align-items: center;
+	margin: 0;
+	padding: 0.65rem 0;
+	border-top: 1px solid var(--bk-line);
+}
+
+.meit-bk__pages li:first-child {
+	border-top: 0;
+}
+
+.meit-bk__pages li.is-child .meit-bk__page-title {
+	padding-left: 1.1rem;
+}
+
+.meit-bk__pages li.is-child .meit-bk__page-title::before {
+	content: "↳ ";
+	color: #8a94a6;
+}
+
+.meit-bk__page-title {
+	flex: 1 1 220px;
+	color: var(--bk-ink);
+	font-weight: 600;
+}
+
+.meit-bk__page-title em {
+	margin-left: 0.4rem;
+	padding: 0.1rem 0.5rem;
+	border-radius: 999px;
+	background: rgba(0, 188, 212, 0.12);
+	color: var(--bk-cyan-dark);
+	font-style: normal;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.meit-bk__page-date {
+	color: #6b7588;
+	font-size: 12px;
+}
+
+.meit-bk .button-primary {
+	border-color: var(--bk-cyan-dark);
+	background: var(--bk-cyan-dark);
+}
+
+.meit-bk .button-primary:hover,
+.meit-bk .button-primary:focus {
+	border-color: #00636e;
+	background: #00636e;
+}
+
+.meit-bk__steps {
+	margin: 0;
+	list-style: none;
+}
+
+.meit-bk__steps li {
+	display: flex;
+	gap: 0.9rem;
+	margin: 0 0 1rem;
+}
+
+.meit-bk__steps .meit-bk__icon {
+	margin: 0;
+}
+
+.meit-bk__steps strong {
+	color: var(--bk-ink);
+}
+
+.meit-bk__steps p {
+	margin: 0.2rem 0 0;
+	font-size: 13px;
+	line-height: 1.55;
+}
+
+.meit-bk__hint {
+	margin: 0.4rem 0 0;
+	padding: 0.8rem 1rem;
+	border-left: 3px solid var(--bk-cyan);
+	border-radius: 0 10px 10px 0;
+	background: #f3f7fa;
+	font-size: 13px;
+}
+
+.meit-bk__lib {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 0 2rem;
+}
+
+.meit-bk__lib h3 {
+	margin: 1rem 0 0.6rem;
+	font-size: 14px;
+}
+
+.meit-bk__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0;
+}
+
+.meit-bk__tags li {
+	margin: 0;
+	padding: 0.3rem 0.7rem;
+	border: 1px solid var(--bk-line);
+	border-radius: 999px;
+	background: #f7f9fb;
+	font-size: 12px;
+}
+
+@media (max-width: 960px) {
+	.meit-bk__hero,
+	.meit-bk__cols,
+	.meit-bk__lib {
+		grid-template-columns: 1fr;
+	}
+
+	.meit-bk__hero {
+		padding: 1.4rem;
+	}
+
+	.meit-bk__logo {
+		width: 150px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.meit-bk__action {
+		transition: none;
+	}
+
+	.meit-bk__action:hover {
+		transform: none;
+	}
+}

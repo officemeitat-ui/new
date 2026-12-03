@@ -103,7 +103,7 @@ function meit_logo_url() {
 			return $src[0];
 		}
 	}
-	return MEIT_URI . '/assets/img/logo.png';
+	return MEIT_URI . '/assets/img/me-it-logo.png';
 }
 
 // SEO-Titel aus dem Seitenfeld.

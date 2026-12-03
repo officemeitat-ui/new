@@ -271,7 +271,7 @@ html.fx [data-reveal="mask"].is-visible img {
 	display: flex;
 	gap: clamp(1.25rem, 2vw, 2rem);
 	align-items: stretch;
-	padding: calc(var(--header-h) + 1.5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
+	padding: calc(var(--header-space) + 1.5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
 	will-change: transform;
 }
 .meit-hs__track > * {
@@ -394,7 +394,7 @@ html.fx [data-reveal="mask"].is-visible img {
 	display: flex;
 	gap: clamp(1.25rem, 2vw, 2rem);
 	align-items: stretch;
-	padding: calc(var(--header-h) + 1.5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
+	padding: calc(var(--header-space) + 1.5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
 	will-change: transform;
 }
 .meit-hs__track > * {
@@ -497,7 +497,7 @@ html.fx [data-reveal="mask"].is-visible img {
 }
 .is-style-stack > * {
 	position: sticky;
-	top: calc(var(--header-h) + 1.5rem + var(--si, 0) * 18px);
+	top: calc(var(--header-space) + 1.5rem + var(--si, 0) * 18px);
 	margin: 0 !important;
 	transform-origin: 50% 0;
 	transform: scale(calc(1 - var(--sp, 0) * 0.06));
