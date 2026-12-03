@@ -212,6 +212,16 @@ return array(
 				),
 			)
 		),
+		// Erscheint erst, wenn Ratgeber-Artikel veröffentlicht sind.
+		meit_b_dynamic(
+			'meit/ratgeber',
+			array(
+				'align'   => 'wide',
+				'count'   => 3,
+				'eyebrow' => 'IT-Ratgeber',
+				'title'   => 'Wissen aus der Praxis – <em>verständlich erklärt</em>',
+			)
+		),
 		meit_b_section(
 			array(
 				meit_b_head( 'Häufige Fragen', 'Was Unternehmen uns oft fragen', '', 'center' ),

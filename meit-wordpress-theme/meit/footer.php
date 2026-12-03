@@ -66,7 +66,15 @@ if ( meit_show_cta_band() ) {
 
 	<div class="site-footer__bottom">
 		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . meit_opt( 'company' ) . ' · ' . meit_opt( 'city' ) . ' | ' . meit_opt( 'region' ) ); ?></p>
-		<?php meit_footer_menu( 'legal' ); ?>
+		<div class="site-footer__legal">
+			<?php meit_footer_menu( 'legal' ); ?>
+			<?php if ( meit_opt( 'effects' ) ) : ?>
+				<button type="button" class="fx-switch" role="switch" aria-checked="true" data-fx-toggle hidden>
+					<span class="fx-switch__track" aria-hidden="true"><span class="fx-switch__thumb"></span></span>
+					<?php esc_html_e( 'Animationen', 'meit' ); ?>
+				</button>
+			<?php endif; ?>
+		</div>
 	</div>
 </footer>
 

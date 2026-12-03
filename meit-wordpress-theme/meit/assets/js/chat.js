@@ -126,6 +126,16 @@
 	};
 
 	var focusView = function (view) {
+		if (view === 'chat' && input) {
+			try {
+				var draft = sessionStorage.getItem('meitChatDraft');
+				if (draft) {
+					input.value = draft;
+					sessionStorage.removeItem('meitChatDraft');
+					autosize();
+				}
+			} catch (e) { /* privat */ }
+		}
 		window.setTimeout(function () {
 			var el = view === 'chat' ? input : (view === 'intro' ? $('[data-chat-consent]', box) : $('input[name="name"]', box));
 			if (el) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }

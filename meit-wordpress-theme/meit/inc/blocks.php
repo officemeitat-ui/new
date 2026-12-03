@@ -50,6 +50,13 @@ add_action(
 		register_block_style(
 			'core/list',
 			array(
+				'name'  => 'todo',
+				'label' => __( 'Abhakliste (Besucher können abhaken)', 'meit' ),
+			)
+		);
+		register_block_style(
+			'core/list',
+			array(
 				'name'  => 'checklist',
 				'label' => __( 'Häkchen-Liste', 'meit' ),
 			)

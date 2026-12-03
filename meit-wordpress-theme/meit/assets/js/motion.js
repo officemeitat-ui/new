@@ -82,7 +82,7 @@
 				allowNestedScroll: true,
 				anchors: { offset: -((header ? header.offsetHeight : 76) + 16) },
 				prevent: function (node) {
-					return !!(node && node.closest && node.closest('.meit-assistant, .site-nav, .main-nav, .mega, [data-lenis-prevent], select, textarea'));
+					return !!(node && node.closest && node.closest('.meit-assistant, .meit-search, .site-nav, .main-nav, .mega, [data-lenis-prevent], select, textarea'));
 				}
 			});
 			window.meitLenis.on('scroll', kick);
@@ -682,6 +682,85 @@
 		};
 		if (doc.readyState === 'complete') { later(); } else { window.addEventListener('load', later); }
 	}
+
+	/* ------------------------------------------------------------------ Ablauf-Linie (Schritte) */
+
+	// Eine Linie verbindet die nummerierten Schritte und füllt sich beim Scrollen.
+	// Nebeneinander (Desktop) läuft sie über den Karten, untereinander (Handy) links daneben;
+	// bei gemischten Rastern (z. B. 2 × 2) bleibt sie weg.
+	$$('.meit-steps').forEach(function (grid) { whenNear(grid, function () {
+		var cards = Array.prototype.slice.call(grid.children).filter(function (c) { return c.classList.contains('is-style-card'); });
+		if (cards.length < 2) { return; }
+		var line = doc.createElement('span');
+		line.className = 'meit-steps__line';
+		line.setAttribute('aria-hidden', 'true');
+		var fill = doc.createElement('span');
+		fill.className = 'meit-steps__fill';
+		line.appendChild(fill);
+		var dots = cards.map(function () {
+			var d = doc.createElement('i');
+			line.appendChild(d);
+			return d;
+		});
+		grid.classList.add('has-steps-line');
+		grid.appendChild(line);
+
+		var mode = '';
+		var start = 0;
+		var len = 0;
+		var marks = [];
+		var numberCenter = function (card, axis) {
+			var cs = window.getComputedStyle(card, '::before');
+			if (axis === 'x') {
+				var l = parseFloat(cs.left) || 24;
+				var w = parseFloat(cs.width);
+				return l + (w > 0 && w < 120 ? w / 2 : 16);
+			}
+			var t = parseFloat(cs.top) || 19;
+			var h = parseFloat(cs.height);
+			return t + (h > 0 && h < 120 ? h / 2 : 14);
+		};
+		var measure = function () {
+			grid.classList.remove('has-line', 'has-line--row', 'has-line--col');
+			var tops = cards.map(function (c) { return c.offsetTop; });
+			var lefts = cards.map(function (c) { return c.offsetLeft; });
+			var same = function (arr) { return arr.every(function (v) { return Math.abs(v - arr[0]) < 4; }); };
+			mode = same(tops) ? 'row' : (same(lefts) ? 'col' : '');
+			if (!mode) { return; }
+			grid.classList.add('has-line', 'has-line--' + mode);
+			var pos = cards.map(function (c) {
+				return mode === 'row' ? c.offsetLeft + numberCenter(c, 'x') : c.offsetTop + numberCenter(c, 'y');
+			});
+			start = pos[0];
+			len = Math.max(1, pos[pos.length - 1] - start);
+			marks = pos.map(function (v) { return (v - start) / len; });
+			if (mode === 'row') {
+				line.style.cssText = 'left:' + start + 'px;width:' + len + 'px;top:0.9rem;height:2px';
+			} else {
+				line.style.cssText = 'top:' + start + 'px;height:' + len + 'px;left:0.45rem;width:2px';
+			}
+			dots.forEach(function (d, i) {
+				d.style.cssText = mode === 'row' ? 'left:' + (marks[i] * 100) + '%' : 'top:' + (marks[i] * 100) + '%';
+			});
+			dirty = true;
+			kick();
+		};
+		measure();
+		measurers.push(measure);
+		scrollHandlers.push(function () {
+			if (!mode) { return; }
+			var r = grid.getBoundingClientRect();
+			var p = mode === 'row' ?
+				clamp((vh * 0.85 - r.top) / (vh * 0.45), 0, 1) :
+				clamp((vh * 0.62 - r.top - start) / len, 0, 1);
+			fill.style.transform = (mode === 'row' ? 'scaleX(' : 'scaleY(') + p.toFixed(4) + ')';
+			for (var i = 0; i < marks.length; i++) {
+				var on = p >= marks[i] - 0.001;
+				dots[i].classList.toggle('is-on', on);
+				cards[i].classList.toggle('is-reached', on);
+			}
+		});
+	}); });
 
 	/* ------------------------------------------------------------------ Fußzeile als Vorhang */
 

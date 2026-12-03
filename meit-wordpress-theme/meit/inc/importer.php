@@ -7,7 +7,11 @@
  * „Rechtstext“. Bestehender Inhalt wird nur überschrieben, wenn das ausdrücklich gewählt ist –
  * der alte Stand bleibt dann als Revision erhalten (Seite bearbeiten → Revisionen).
  *
- * Auch per WP-CLI: wp meit import [--overwrite] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--impressum]
+ * Ratgeber-Artikel (Beiträge) werden als Entwurf angelegt, außer „sofort veröffentlichen“ ist gewählt.
+ *
+ * Auch per WP-CLI: wp meit import [--overwrite] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]
+ *                  [--posts|--skip-posts] [--publish-posts] [--overwrite-posts] [--impressum]
+ * (Mit --pages werden Artikel nur zusammen mit --posts angelegt.)
  *
  * @package meit
  */
@@ -63,7 +67,8 @@ function meit_import_find_page( $key ) {
 /**
  * Import ausführen.
  *
- * @param array $args overwrite (bool), pages (array|null), menus (bool), legal (bool), front (bool), meta (bool).
+ * @param array $args overwrite (bool), pages (array|null), menus (bool), legal (bool), front (bool), meta (bool),
+ *                    media (bool), posts (bool), publish_posts (bool), overwrite_posts (bool), impressum (bool).
  * @return array Protokoll (Zeilen).
  */
 function meit_run_import( $args ) {
@@ -76,8 +81,12 @@ function meit_run_import( $args ) {
 			'legal'     => true,
 			'front'     => true,
 			'meta'      => true,
-			'media'     => true,
-			'impressum' => false,
+			'media'         => true,
+			'posts'         => true,
+			'publish_posts' => false,
+			// Bearbeitete Artikel nie versehentlich überschreiben: eigener Schalter.
+			'overwrite_posts' => false,
+			'impressum'     => false,
 		)
 	);
 	$log  = array();
@@ -105,8 +114,8 @@ function meit_run_import( $args ) {
 				$id    = wp_update_post(
 					array(
 						'ID'           => $existing->ID,
-						'post_content' => $content,
-						'post_excerpt' => $def['excerpt'],
+						'post_content' => wp_slash( $content ),
+						'post_excerpt' => wp_slash( $def['excerpt'] ),
 					),
 					true
 				);
@@ -119,10 +128,10 @@ function meit_run_import( $args ) {
 				array(
 					'post_type'    => 'page',
 					'post_status'  => 'publish',
-					'post_title'   => $def['title'],
+					'post_title'   => wp_slash( $def['title'] ),
 					'post_name'    => '__front' === $key ? 'startseite' : $key,
-					'post_content' => $content,
-					'post_excerpt' => $def['excerpt'],
+					'post_content' => wp_slash( $content ),
+					'post_excerpt' => wp_slash( $def['excerpt'] ),
 				),
 				true
 			);
@@ -162,6 +171,21 @@ function meit_run_import( $args ) {
 			update_option( 'page_on_front', (int) $id );
 			$log[] = '✓ Startseite als statische Seite festgelegt.';
 		}
+
+		// Ratgeber = Beitragsseite, aber nur, wenn noch keine andere festgelegt ist.
+		if ( 'ratgeber' === $key && $args['front'] ) {
+			$blog = (int) get_option( 'page_for_posts' );
+			if ( ! $blog ) {
+				update_option( 'page_for_posts', (int) $id );
+				$log[] = '✓ ratgeber: als Beitragsseite (Blog) festgelegt.';
+			} elseif ( $blog !== (int) $id ) {
+				$log[] = sprintf( '• ratgeber: Beitragsseite ist bereits „%s“ – nicht geändert (Einstellungen → Lesen).', get_the_title( $blog ) );
+			}
+		}
+	}
+
+	if ( $args['posts'] ) {
+		$log = array_merge( $log, meit_import_posts( $args['overwrite_posts'], $args['publish_posts'], $home ) );
 	}
 
 	// Impressum-Entwurf nach österreichischem Recht (nur auf ausdrücklichen Wunsch).
@@ -173,7 +197,7 @@ function meit_run_import( $args ) {
 			wp_update_post(
 				array(
 					'ID'           => $page->ID,
-					'post_content' => $content,
+					'post_content' => wp_slash( $content ),
 				)
 			);
 			$log[] = sprintf( '✓ impressum: Entwurf eingesetzt (ID %d, alter Stand als Revision gesichert) – bitte prüfen.', $page->ID );
@@ -184,7 +208,7 @@ function meit_run_import( $args ) {
 					'post_status'  => 'draft',
 					'post_title'   => 'Impressum',
 					'post_name'    => 'impressum',
-					'post_content' => $content,
+					'post_content' => wp_slash( $content ),
 				)
 			);
 			$log[] = '✓ impressum: als Entwurf angelegt (nicht veröffentlicht) – bitte prüfen und veröffentlichen.';
@@ -207,6 +231,129 @@ function meit_run_import( $args ) {
 		$log = array_merge( $log, meit_import_menus() );
 	}
 
+	return $log;
+}
+
+/**
+ * Ratgeber-Artikel anlegen bzw. aktualisieren.
+ *
+ * @param bool   $overwrite Vorhandene Artikel überschreiben.
+ * @param bool   $publish   Sofort veröffentlichen (sonst Entwurf).
+ * @param string $home      Website-Adresse ohne Schrägstrich.
+ * @return array Protokoll.
+ */
+function meit_import_posts( $overwrite, $publish, $home ) {
+	require_once MEIT_DIR . '/content/posts.php';
+	$log    = array();
+	$ids    = array();
+	$author = get_current_user_id();
+	if ( ! $author ) {
+		$admins = get_users(
+			array(
+				'role'   => 'administrator',
+				'number' => 1,
+				'fields' => 'ID',
+			)
+		);
+		$author = $admins ? (int) $admins[0] : 0;
+	}
+	$n = 0;
+	foreach ( meit_content_posts() as $slug => $def ) {
+		$found    = get_posts(
+			array(
+				'post_type'      => 'post',
+				'name'           => $slug,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+				'posts_per_page' => 1,
+			)
+		);
+		$existing = $found ? $found[0] : null;
+
+		$cat = term_exists( $def['category'][1], 'category' );
+		if ( ! $cat ) {
+			$cat = wp_insert_term( $def['category'][0], 'category', array( 'slug' => $def['category'][1] ) );
+		}
+		$cat_id  = ( $cat && ! is_wp_error( $cat ) ) ? (int) ( is_array( $cat ) ? $cat['term_id'] : $cat ) : 0;
+		$content = str_replace( '{{home}}', $home, $def['content'] );
+
+		if ( $existing && ! $overwrite ) {
+			$log[]        = sprintf( '• Ratgeber %s: vorhanden (ID %d) – nicht verändert.', $slug, $existing->ID );
+			$ids[ $slug ] = $existing->ID;
+			continue;
+		}
+		$data = array(
+			'post_type'     => 'post',
+			'post_title'    => wp_slash( $def['title'] ),
+			'post_name'     => $slug,
+			'post_content'  => wp_slash( $content ),
+			'post_excerpt'  => wp_slash( $def['excerpt'] ),
+			'post_category' => $cat_id ? array( $cat_id ) : array(),
+		);
+		if ( $existing ) {
+			$data['ID'] = $existing->ID;
+			$id         = wp_update_post( $data, true );
+		} else {
+			$data['post_status'] = $publish ? 'publish' : 'draft';
+			$data['post_author'] = $author;
+			if ( $publish ) {
+				// Reihenfolge wie in content/posts.php (neueste zuerst).
+				$data['post_date'] = wp_date( 'Y-m-d H:i:s', time() - 60 * $n );
+			}
+			$id = wp_insert_post( $data, true );
+		}
+		++$n;
+		if ( is_wp_error( $id ) || ! $id ) {
+			$log[] = sprintf( '✗ Ratgeber %s: Fehler – %s', $slug, is_wp_error( $id ) ? $id->get_error_message() : '?' );
+			continue;
+		}
+		$ids[ $slug ] = (int) $id;
+		foreach ( $def['meta'] as $meta_key => $value ) {
+			update_post_meta( $id, $meta_key, str_replace( '{{home}}', $home, $value ) );
+		}
+		$thumb = ! empty( $def['image'] ) ? meit_media_id( $def['image'] ) : 0;
+		if ( $thumb ) {
+			set_post_thumbnail( $id, $thumb );
+		}
+		if ( $existing ) {
+			$log[] = sprintf( '✓ Ratgeber %s: aktualisiert (ID %d, alter Stand als Revision gesichert).', $slug, $id );
+		} else {
+			$log[] = $publish
+				? sprintf( '✓ Ratgeber %s: veröffentlicht (ID %d).', $slug, $id )
+				: sprintf( '✓ Ratgeber %s: als Entwurf angelegt (ID %d) – bitte prüfen und veröffentlichen.', $slug, $id );
+		}
+	}
+
+	// Verweise zwischen Artikeln ({{post:slug}}) auflösen – auch für Entwürfe die spätere Adresse.
+	$link = function ( $id ) {
+		$p = get_post( $id );
+		if ( ! $p ) {
+			return home_url( '/' );
+		}
+		if ( 'publish' !== $p->post_status ) {
+			$p              = clone $p;
+			$p->post_status = 'publish';
+		}
+		return get_permalink( $p );
+	};
+	foreach ( $ids as $id ) {
+		$content = (string) get_post_field( 'post_content', $id, 'raw' );
+		if ( false === strpos( $content, '{{post:' ) ) {
+			continue;
+		}
+		$content = preg_replace_callback(
+			'/\{\{post:([a-z0-9-]+)\}\}/',
+			function ( $m ) use ( $ids, $link ) {
+				return isset( $ids[ $m[1] ] ) ? $link( $ids[ $m[1] ] ) : home_url( '/' );
+			},
+			$content
+		);
+		wp_update_post(
+			array(
+				'ID'           => $id,
+				'post_content' => wp_slash( $content ),
+			)
+		);
+	}
 	return $log;
 }
 
@@ -328,8 +475,10 @@ function meit_render_import_page() {
 				'legal'     => ! empty( $_POST['meit_legal'] ),
 				'front'     => ! empty( $_POST['meit_front'] ),
 				'meta'      => true,
-				'media'     => ! empty( $_POST['meit_media'] ),
-				'impressum' => ! empty( $_POST['meit_impressum'] ),
+				'media'         => ! empty( $_POST['meit_media'] ),
+				'posts'         => ! empty( $_POST['meit_posts'] ),
+				'publish_posts' => ! empty( $_POST['meit_publish_posts'] ),
+				'impressum'     => ! empty( $_POST['meit_impressum'] ),
 			)
 		);
 	}
@@ -385,6 +534,8 @@ function meit_render_import_page() {
 			<p><label><input type="checkbox" name="meit_legal" value="1" checked> <?php esc_html_e( 'Impressum, Datenschutz und AGB auf die Vorlage „Rechtstext“ stellen (Inhalt bleibt unverändert)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_front" value="1" checked> <?php esc_html_e( 'Startseite als statische Seite festlegen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365) als Entwurf anlegen – bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
+			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_publish_posts" value="1"> <?php esc_html_e( 'Ratgeber-Artikel sofort veröffentlichen statt als Entwurf', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_impressum" value="1"> <?php esc_html_e( 'Impressum durch den neuen Entwurf nach österreichischem Recht ersetzen (alter Stand bleibt als Revision; vorher Firmendaten im Customizer prüfen)', 'meit' ); ?></label></p>
 			<?php submit_button( __( 'Inhalte einrichten', 'meit' ) ); ?>
 		</form>
@@ -410,8 +561,11 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					'overwrite' => isset( $assoc['overwrite'] ),
 					'pages'     => $pages,
 					'menus'     => ! isset( $assoc['skip-menus'] ),
-					'media'     => ! isset( $assoc['skip-media'] ),
-					'impressum' => isset( $assoc['impressum'] ),
+					'media'         => ! isset( $assoc['skip-media'] ),
+					'posts'           => ! isset( $assoc['skip-posts'] ) && ( null === $pages || isset( $assoc['posts'] ) ),
+					'publish_posts'   => isset( $assoc['publish-posts'] ),
+					'overwrite_posts' => isset( $assoc['overwrite-posts'] ),
+					'impressum'     => isset( $assoc['impressum'] ),
 				)
 			);
 			foreach ( $log as $line ) {

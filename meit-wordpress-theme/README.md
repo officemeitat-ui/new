@@ -8,7 +8,8 @@ Alle bisherigen Seiten sind mit **denselben Adressen (Slugs)** neu aufgebaut. Da
 **EDR, MDR & SOC** (`/edr-mdr-soc/`), der interaktive **IT-Sicherheits-Check** (`/it-sicherheitscheck/`), die von der bisherigen
 Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **IT-Risikoanalyse** (`/it-risikoanalyse-fuer-unternehmen/`), ein optionaler
 **KI-Assistent** (Chat mit Claude), ein **Rückruf-Service**, optimierte Bilder mit Alt-Texten und ein Impressum-Entwurf nach
-österreichischem Recht.
+österreichischem Recht. Seit 2.2 außerdem: **IT-Notfall-Seite** (`/it-notfall/`), **Schnellsuche** (Strg+K) und ein
+**IT-Ratgeber** (`/ratgeber/`) mit drei Fachartikeln.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -19,12 +20,13 @@ Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **I
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
 | Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
+| Neu in 2.2 | **IT-Notfall-Seite** (`/it-notfall/`): Sofortmaßnahmen für Hackerangriff/Verschlüsselung, Phishing-Klick, Datenverlust und Geräteausfall als **Abhaklisten** (Punkte anklicken, Fortschrittsbalken, Stand bleibt im Tab erhalten, mit Tastatur und Screenreader bedienbar) – mit Hinweisen zur Meldepflicht (Datenschutzbehörde binnen 72 Stunden) und Notruf 133 · **Schnellsuche** mit **Strg+K**, „/“ oder der Lupe im Kopf: findet Seiten, häufige Fragen und Ratgeber-Artikel sofort im Browser, auch bei Tippfehlern und ohne Umlaute; Aktionen „Anrufen“, „KI-Assistent“, „Rückruf“ direkt aus der Suche · **IT-Ratgeber** (Blog) mit modernem Artikel-Layout: Lesezeit, mitlaufendes Inhaltsverzeichnis, Lesefortschritt, Autorbox (Michael), passende Artikel, Themen-Filter; drei Fachartikel zu **Phishing**, **3-2-1-Backup** und **Microsoft 365 absichern** (strukturierte Daten *BlogPosting* + *FAQPage*); Block „Ratgeber-Artikel“ für jede Seite, auf der Startseite schon eingebaut · **Ablauf-Linie**: Bei den nummerierten Schritten („So starten wir“) füllt sich beim Scrollen eine Linie von Schritt zu Schritt (am Handy senkrecht) · **Schalter „Animationen“** in der Fußzeile: Besucher können alle Effekte ausschalten, die Wahl wird im Browser gemerkt |
 | Neu in 2.1 | **Intro** beim ersten Besuch: Das ME-IT-Logo zeichnet sich, dann hebt sich ein Vorhang (ca. 1,5 s, einmal pro Sitzung, reines CSS, blockiert keine Klicks und verzögert die Ladezeit-Messung nicht) · **Live-Status „Jetzt erreichbar“** mit Wiener Zeit und allen österreichischen Feiertagen (auch Ostermontag, Pfingstmontag, Fronleichnam): im Kontakt-Button, im Abschluss, in der Kontaktkarte und als grüner Punkt am Telefon-Knopf; Betriebsurlaub im Customizer eintragbar · **Einzugsgebiet-Karte** (Block): gezeichnete Karte mit den Orten nach echten Koordinaten, Salzach, Entfernungsringen, Radar-Puls ab Hallein und Linien, die sich beim Hineinscrollen zeichnen; daneben die Luftlinie zu jedem Ort – ohne Google, ohne Cookies · **Dachzeilen-Decoder**: kleine Überschriften „entschlüsseln“ sich wie ein Terminal · **Hintergrundvideo** für die Startseite (optional, Customizer): automatisch in Markenfarbe eingefärbt, nur am Computer/Tablet, nicht bei Datensparen · **Neue 404-Seite** mit Glitch-„404“, Netzwerk-Animation, Suche und wichtigsten Links |
 | Neu in 2.0 (Motion) | **Seitenkopf**: Wörter der Überschrift steigen nacheinander auf, dahinter ein **Netzwerk, das auf die Maus reagiert** · **Weiches Scrollen** (Lenis, nur am Computer) · **Cursor-Begleiter** mit Hinweisen wie „Ansehen“ · **magnetische Buttons** · Überschriften erscheinen **Wort für Wort aus einer Maske**, Bilder werden **enthüllt** · **Riesen-Laufschrift**, die mit dem Scroll-Tempo mitläuft · **Statement**: Sektion wird beim Hineinscrollen dunkel, bleibt stehen, der Text füllt sich Wort für Wort · **Leistungsliste groß** mit Bildvorschau, die der Maus folgt · **Horizontal-Reihe** („Für wen wir arbeiten“): am Computer seitwärts beim Scrollen, am Handy zum Wischen · **Stapel-Karten** · **riesige Kennzahlen** · großer Abschluss **„Reden wir über Ihre IT.“** mit rotierendem Anruf-Button · **Fußzeile als Vorhang** · **Seitenwechsel als Wisch-Übergang** · alles auch im Editor als Block-Stile, Vorlagen und Animations-Optionen |
 | Neu in 1.3 | **KI-Assistent** im Kontakt-Button: beantwortet Fragen rund um die Uhr auf Basis Ihrer Seiteninhalte (Claude von Anthropic, eigener API-Schlüssel nötig, standardmäßig aus) – mit KI-Hinweis und Einwilligung vor dem ersten Satz, Notfall-Sofortmaßnahmen bei Hackerverdacht, Limits und Kostenzähler · **Rückruf-Service** (Formular im Kontakt-Button, kommt per E-Mail, auf Wunsch mit Chat-Verlauf) · **IT-Sicherheits-Check** als Block und eigene Seite: 10 Fragen, Punkte von 0–100, die drei wichtigsten nächsten Schritte, alles nur im Browser · **Fernwartung**-Link im Kontakt-Button (Customizer) · jeder Button mit Link `#ki-assistent` oder `#rueckruf` öffnet Chat bzw. Rückruf |
 | Design | Dunkle Seitenköpfe in ME-IT-Türkis, Beitragsbild mit langsamem Zoom, Karten, Mega-Menü, Kontaktband, Fußzeile mit Firmendaten |
 | Zoom-Effekte | Hintergrund zoomt beim Scrollen heran; Ken-Burns-Zoom auf Seitenkopf-Bildern; Inhalte blenden gestaffelt mit Zoom ein; großes **Zoom-Statement** (Text zoomt, Kreis öffnet sich); Seitenwechsel mit Zoom; 3D-Neigung; Lichtkegel auf Karten; Zahlen zählen hoch |
-| Rücksicht | Alle Effekte aus bei „Bewegung reduzieren“ oder per Schalter im Customizer; ohne JavaScript ist alles sofort sichtbar |
+| Rücksicht | Alle Effekte aus bei „Bewegung reduzieren“, per Schalter im Customizer oder – ab 2.2 – vom Besucher selbst per Schalter „Animationen“ in der Fußzeile; ohne JavaScript ist alles sofort sichtbar |
 | Texte (SEO + KI-Suche) | Jede Leistungsseite beginnt mit einer **„Kurz gesagt“-Antwort** (wer, was, wo – genau das zitieren Google und KI-Assistenten). Dazu persönliche **„Tipps von Michael“**, Einzugsgebiet mit Orten, ehrliche FAQ. Keine erfundenen Zahlen, Kunden oder Zertifikate. |
 | Bilder | 34 Bilder von der bisherigen Website ausgewählt, als **WebP** optimiert (19 MB → 2,1 MB), mit sprechenden Dateinamen und **beschreibenden Alt-Texten**. KI-generierte Bilder sind im Alt-Text als „(Symbolbild)“ gekennzeichnet. Echte Porträtfotos von Michael und die Referenz-Logos (Stangl, Cleanos) sind prominent eingebunden. |
 | SEO | Eine H1 je Seite, Brotkrumen, strukturierte Daten: **LocalBusiness**, **Person** (Michael), **Service**, **FAQPage**, **WebPage** mit Aktualisierungsdatum, **BreadcrumbList**. Autorbox „zuletzt aktualisiert“ unter Leistungsseiten. Sprache **de-AT**. Keine doppelten Tags, wenn All in One SEO aktiv ist. |
@@ -35,9 +37,9 @@ Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **I
 | Rücksicht 2.0 | Bei „Bewegung reduzieren“ sind alle Effekte aus (keine Laufschrift-Bewegung, kein Pinnen, kein weiches Scrollen); ohne JavaScript ist alles lesbar. Am Handy: Wischen statt Pinnen, kein Cursor, kein weiches Scrollen |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting): Performance 97–99, Barrierefreiheit
-96–100, Best Practices 100, SEO 100, CLS unter 0,01. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
-(LCP = FCP). Alle ~2.000 Blöcke auf 28 Seiten öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
+**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting): Performance 96–99, Barrierefreiheit
+96–100, Best Practices 100, SEO 100, CLS 0. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
+(LCP = FCP). Alle ~2.400 Blöcke auf 31 Seiten und 3 Artikeln öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
 (Auf einigen Seiten meldet Lighthouse 96 bei der Barrierefreiheit: Es misst das Logo gegen Weiß statt gegen den dunklen
 Seitenkopf – im Browser nachgeprüft, ein Messfehler.)
 
@@ -60,7 +62,20 @@ Seitenkopf – im Browser nachgeprüft, ein Messfehler.)
 6. **Colibri Page Builder Pro**, **Colibri WP** und **Chaty** deaktivieren (der Kontakt-Button ist jetzt im Theme;
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
-Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]`
+Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--posts|--skip-posts] [--publish-posts] [--overwrite-posts]`
+
+**Update auf 2.2:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter Design → ME-IT Inhalte:
+- Seiten **IT-Notfall**, **Ratgeber** und **Startseite** anhaken, **„überschreiben“** und **„Menüs anlegen“** anhaken
+  (Ratgeber wird automatisch als Beitragsseite eingestellt, wenn noch keine festgelegt ist).
+- **„Ratgeber-Artikel anlegen“** bleibt angehakt: Die drei Artikel kommen als **Entwurf**. Bitte unter Beiträge lesen,
+  bei Bedarf anpassen und dann veröffentlichen. (Oder „sofort veröffentlichen“ anhaken.)
+- Per WP-CLI: `wp meit import --overwrite --skip-media --pages=__front,it-notfall,ratgeber --posts`
+  (mit `--publish-posts` direkt veröffentlicht, mit `--overwrite-posts` vorhandene Artikel ersetzen, mit `--skip-posts` ohne Artikel).
+- **Wichtig:** Ältere Importe konnten in einigen Block-Einstellungen Sonderzeichen verlieren (z. B. Klassen wie
+  `meit-stats--giant`, `<em>` in Überschriften). Das ist in 2.2 behoben. Wer alle Seiten einmal mit „überschreiben“ neu
+  einspielt, repariert solche Stellen – der alte Stand bleibt als Revision erhalten.
+- Als Autor der Artikel erscheint immer der **Gründer aus dem Customizer** (ME-IT Firmendaten), nicht der WordPress-Benutzer;
+  `/author/…` leitet auf „Über uns“ weiter, damit kein Benutzername öffentlich wird.
 
 **Update auf 2.1:** Theme-ZIP hochladen, dann unter Design → ME-IT Inhalte **Startseite** und **Über uns** mit
 „überschreiben“ ausführen (dort ist die neue Einzugsgebiet-Karte eingebaut) – oder
@@ -137,6 +152,10 @@ E-Mail an die Firmenadresse. Bitte einmal testen – wenn WordPress keine Mails 
   - Zu prüfen: Gewerbewortlaut, Behörde und ob eine Schlichtungsstelle angegeben werden muss. Das ist nur nötig, wenn ihr euch einer angeschlossen habt (§ 19 AStG).
   - Das alte Impressum verwies auf deutsche Gesetze („§ 5 DDG“, „deutsches Urheberrecht“) und nannte die Kammer als Aufsichtsbehörde. Das ist im Entwurf korrigiert.
 - **AGB**: Eine eventuelle Verlinkung der OS-Plattform entfernen, denn die Plattform gibt es seit 20.07.2025 nicht mehr.
+- **Ratgeber-Artikel** (Entwurf): fachlich gegenlesen, besonders die Fristen im Backup-Artikel (§ 132 BAO 7 Jahre,
+  § 51 ÄrzteG 10 Jahre, Papierkorb-Fristen von OneDrive/SharePoint und Exchange) und die Microsoft-365-Lizenzangaben
+  (Stand Dezember 2026). Erst dann veröffentlichen. **IT-Notfall**: die eigene Notfallnummer bzw. Erreichbarkeit
+  außerhalb der Bürozeiten prüfen – es ist nichts Zusätzliches versprochen.
 - **KI-Assistent** (falls eingeschaltet): ein paar typische Fragen stellen und die Antworten prüfen, Datenschutzerklärung
   ergänzen, Ausgabenlimit bei Anthropic setzen. **Rückruf**: einmal selbst einen Rückruf anfordern und prüfen, ob die Mail ankommt.
 
@@ -154,7 +173,8 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 4. **Erwähnungen und Links aus der Region**: Referenzkunden, Vereine, Gemeinde, Kooperationspartner (Praxissoftware-Hersteller, Securepoint-Partnerliste).
 5. **Search Console und Bing Webmaster Tools** einrichten (z. B. über AIOSEO) und die Sitemap einreichen.
 6. **Cloudflare**: Unter „AI Crawl Control“ bzw. „Block AI bots“ prüfen, dass KI-Crawler (GPTBot, ClaudeBot, PerplexityBot …) **nicht blockiert** sind. Cloudflare blockiert sie bei neuen Domains standardmäßig, und dann kann die Seite in KI-Antworten nicht auftauchen.
-7. **Regelmäßig Neues**: z. B. ein kurzer Beitrag pro Monat zu echten Fragen aus dem Alltag („Phishing-Mail erhalten – was tun?“), geschrieben von Michael.
+7. **Regelmäßig Neues**: Der Ratgeber ist dafür vorbereitet – z. B. ein kurzer Artikel pro Monat zu echten Fragen aus dem Alltag,
+   geschrieben von Michael. Aufbau wie die drei Beispiel-Artikel: zuerst die kurze Antwort, dann Schritte, Checkliste, FAQ.
 
 ## Im Editor arbeiten
 
@@ -203,10 +223,11 @@ meit/
   template-parts/   Seitenköpfe, Kontaktband, Autorbox, Beitragsliste, Kontakt-Button, Fenster für Chat/Rückruf
   inc/              options (Customizer), setup, menu, template-tags (+ Live-Status), meta-boxes, seo (+ llms.txt),
                     shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer,
-                    chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check), area-map (Einzugsgebiet-Karte)
-  content/          Seiteninhalte als Blöcke: pages.php, page-*.php, extras.php (Kurz gesagt/Tipps/Bilder),
+                    chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check), area-map (Einzugsgebiet-Karte),
+                    search (Schnellsuche + Suchindex), blog (Ratgeber: Karten, Inhaltsverzeichnis, Lesezeit, Block)
+  content/          Seiteninhalte als Blöcke: pages.php, page-*.php, posts.php (Ratgeber-Artikel), extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, motion, editor, chat), js (main, motion, editor, chat, check, vendor/lenis),
+  assets/           css (content, main, motion, editor, chat), js (main, motion, editor, chat, check, search, vendor/lenis),
                     fonts, icons, img
 ```
 

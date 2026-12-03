@@ -121,11 +121,12 @@ add_action(
 add_action(
 	'wp_head',
 	function () {
-		// "fx" = Effekte aktiv. Ohne JavaScript oder bei „Bewegung reduzieren“ bleibt alles sofort sichtbar.
+		// "fx" = Effekte aktiv. Ohne JavaScript, bei „Bewegung reduzieren“ oder wenn Besucher
+		// die Animationen im Fußbereich ausgeschaltet haben (localStorage meitFx), bleibt alles ruhig.
 		$fx    = meit_opt( 'effects' ) ? 'true' : 'false';
 		$intro = ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) ? 'true' : 'false';
 		// Intro nur beim ersten Seitenaufruf einer Sitzung (sessionStorage) und nur mit Effekten.
-		echo "<script>(function(e){e.classList.add('js');if(" . $fx . "&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');if(" . $intro . "){try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');e.classList.add('intro')}}catch(x){}}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo "<script>(function(e){e.classList.add('js');var o=0;try{o=localStorage.getItem('meitFx')==='off'}catch(x){}if(o){e.classList.add('fx-off')}if(" . $fx . "&&!o&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');if(" . $intro . "){try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');e.classList.add('intro')}}catch(x){}}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 		$fonts = array( 'inter-var-latin.woff2', 'space-grotesk-var-latin.woff2' );
 		foreach ( $fonts as $font ) {
 			printf(

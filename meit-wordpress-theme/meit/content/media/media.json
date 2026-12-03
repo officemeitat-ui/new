@@ -310,5 +310,13 @@
   "symbolbild": true,
   "width": 1400,
   "height": 823
+ },
+ "ratgeber-phishing": {
+  "file": "phishing-e-mails-erkennen.webp",
+  "alt": "Hände tippen auf ein Smartphone, aus dem zahlreiche E-Mail-Symbole strömen (Symbolbild)",
+  "title": "Phishing-E-Mails erkennen",
+  "symbolbild": true,
+  "width": 861,
+  "height": 657
  }
 }

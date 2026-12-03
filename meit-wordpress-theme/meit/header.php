@@ -53,6 +53,12 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 		</nav>
 
+		<button class="site-header__search" type="button" data-search-open aria-label="<?php esc_attr_e( 'Website durchsuchen (Strg+K)', 'meit' ); ?>">
+			<?php echo meit_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			<span class="site-header__search-text"><?php esc_html_e( 'Suchen', 'meit' ); ?></span>
+			<kbd class="site-header__kbd" aria-hidden="true"><span data-kbd-mod>Strg</span>&nbsp;K</kbd>
+		</button>
+
 		<a class="site-header__phone" href="<?php echo esc_url( meit_phone_href() ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Telefonnummer */ __( 'Anrufen: %s', 'meit' ), meit_opt( 'phone' ) ) ); ?>">
 			<?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<span><?php echo esc_html( meit_opt( 'phone' ) ); ?></span>

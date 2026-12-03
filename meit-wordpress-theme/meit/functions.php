@@ -23,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.1.0' );
+define( 'MEIT_VERSION', '2.2.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -41,6 +41,8 @@ require MEIT_DIR . '/inc/builder.php';
 require MEIT_DIR . '/inc/chat.php';
 require MEIT_DIR . '/inc/check.php';
 require MEIT_DIR . '/inc/area-map.php';
+require MEIT_DIR . '/inc/search.php';
+require MEIT_DIR . '/inc/blog.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

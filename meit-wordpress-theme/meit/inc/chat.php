@@ -262,6 +262,34 @@ function meit_chat_build_knowledge() {
 		}
 		$budget -= strlen( $body ) + ( $faq ? 1800 : 0 );
 	}
+
+	// Ratgeber-Artikel: Titel, Adresse, Kurzfassung und Gliederung (zum Verlinken passender Artikel).
+	$posts = get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => 20,
+			'has_password'   => false,
+		)
+	);
+	if ( $posts ) {
+		$out[] = '';
+		$out[] = '## Ratgeber-Artikel';
+		foreach ( $posts as $post ) {
+			$out[] = '';
+			$out[] = '### ' . html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' );
+			$out[] = 'URL: ' . get_permalink( $post );
+			if ( has_excerpt( $post ) ) {
+				$out[] = 'Kurz: ' . meit_chat_plain( get_the_excerpt( $post ) );
+			}
+			if ( preg_match( '#meit-answer__label[^>]*>.*?</p>\s*(?:<!--[^>]*-->\s*)*<p[^>]*>(.*?)</p>#si', (string) $post->post_content, $m ) ) {
+				$out[] = 'Kurz gesagt: ' . str_replace( "\n", ' ', meit_chat_plain( $m[1] ) );
+			}
+			if ( preg_match_all( '#<h2[^>]*>(.*?)</h2>#si', (string) $post->post_content, $hm ) ) {
+				$out[] = 'Abschnitte: ' . implode( ' · ', array_map( 'meit_chat_plain', $hm[1] ) );
+			}
+		}
+	}
 	return trim( implode( "\n", $out ) );
 }
 
@@ -296,6 +324,14 @@ function meit_chat_flush_knowledge() {
 }
 add_action(
 	'save_post_page',
+	function ( $post_id ) {
+		if ( ! wp_is_post_revision( $post_id ) && ! wp_is_post_autosave( $post_id ) ) {
+			meit_chat_flush_knowledge();
+		}
+	}
+);
+add_action(
+	'save_post_post',
 	function ( $post_id ) {
 		if ( ! wp_is_post_revision( $post_id ) && ! wp_is_post_autosave( $post_id ) ) {
 			meit_chat_flush_knowledge();

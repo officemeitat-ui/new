@@ -365,6 +365,84 @@
 	background-clip: text;
 }
 
+/* Ablauf-Linie: wird von motion.js eingefügt (nur mit Effekten) */
+.meit-steps.has-steps-line {
+	position: relative;
+}
+.meit-steps.has-line--row {
+	padding-top: 2.6rem !important;
+}
+.meit-steps.has-line--col {
+	padding-left: 1.9rem !important;
+}
+.meit-steps__line {
+	position: absolute;
+	display: none;
+	border-radius: 2px;
+	background: var(--line);
+	pointer-events: none;
+}
+.meit-steps.has-line > .meit-steps__line {
+	display: block;
+}
+.meit-steps__fill {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cyan-dark), var(--cyan-2));
+	transform: scaleX(0);
+	transform-origin: 0 0;
+	box-shadow: 0 0 12px rgba(0, 188, 212, 0.45);
+}
+.has-line--col .meit-steps__fill {
+	background: linear-gradient(180deg, var(--cyan-dark), var(--cyan-2));
+	transform: scaleY(0);
+}
+.meit-steps__line i {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	border: 2px solid var(--line);
+	border-radius: 50%;
+	background: #fff;
+	transition:
+		border-color 0.4s,
+		background-color 0.4s,
+		box-shadow 0.4s,
+		transform 0.5s var(--ease-expo);
+}
+.has-line--row .meit-steps__line i {
+	left: auto;
+	margin-left: -7px;
+}
+.has-line--col .meit-steps__line i {
+	top: auto;
+	margin-top: -7px;
+}
+.meit-steps__line i.is-on {
+	border-color: var(--cyan);
+	background: var(--cyan);
+	box-shadow: 0 0 0 5px rgba(0, 188, 212, 0.16);
+	transform: scale(1.1);
+}
+.meit-steps > .is-style-card.is-reached {
+	border-color: rgba(0, 188, 212, 0.4);
+}
+.is-style-section-dark .meit-steps__line {
+	background: rgba(255, 255, 255, 0.14);
+}
+.is-style-section-dark .meit-steps__line i {
+	border-color: rgba(255, 255, 255, 0.25);
+	background: var(--ink, #0a1220);
+}
+.is-style-section-dark .meit-steps__line i.is-on {
+	border-color: var(--cyan);
+	background: var(--cyan);
+}
+
 /* ---------- Checkliste ---------- */
 
 ul.meit-checklist,
@@ -2041,5 +2119,136 @@ dl.meit-legal-data dt {
 @media (max-width: 420px) {
 	.meit-area__list {
 		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Abhakliste (Listen-Stil „todo“) ---------- */
+
+ul.is-style-todo {
+	display: grid;
+	gap: 0.5rem;
+	margin: 1rem 0 0 !important;
+	padding: 0 !important;
+	list-style: none;
+}
+ul.is-style-todo > li {
+	position: relative;
+	margin: 0 !important;
+	padding: 0.85rem 1rem 0.85rem 3.1rem !important;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: #fff;
+	line-height: 1.5;
+	transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+ul.is-style-todo > li::before {
+	content: "";
+	position: absolute;
+	left: 1rem;
+	top: 0.95rem;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 2px solid rgba(10, 18, 32, 0.25);
+	border-radius: 6px;
+	background: #fff center / 0.85rem no-repeat;
+	transition: background-color 0.2s, border-color 0.2s, transform 0.3s var(--ease-expo);
+}
+.meit-todo > li {
+	user-select: none;
+}
+.meit-todo__box {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	background: none;
+	cursor: pointer;
+}
+.meit-todo__box:focus-visible {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
+.meit-todo__text a {
+	position: relative;
+	z-index: 2;
+}
+.meit-todo > li:hover {
+	border-color: rgba(0, 122, 135, 0.4);
+}
+.meit-todo > li.is-checked {
+	border-color: rgba(16, 185, 129, 0.45);
+	background: rgba(16, 185, 129, 0.07);
+	color: var(--slate);
+}
+.meit-todo > li.is-checked::before {
+	border-color: var(--green);
+	background-color: var(--green);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+	transform: scale(1.08);
+}
+.meit-todo-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	margin: 1.2rem 0 0.4rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--slate);
+}
+.meit-todo-bar__track {
+	flex: 1;
+	height: 6px;
+	border-radius: 99px;
+	background: rgba(10, 18, 32, 0.08);
+	overflow: hidden;
+}
+.meit-todo-bar__fill {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cyan), var(--green));
+	transition: width 0.45s var(--ease-expo);
+}
+.meit-todo-bar.is-done {
+	color: #0b7a55;
+}
+.meit-todo-bar__reset {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--cyan-dark);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+.meit-todo-bar__reset[hidden] {
+	display: none;
+}
+
+/* Tabs am Handy/Tablet: eine wischbare Zeile statt mehrerer umbrochener Reihen */
+@media (max-width: 1100px) {
+	.meit-tabs__list {
+		flex-wrap: nowrap;
+		width: auto;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+		scroll-snap-type: x proximity;
+		-webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+		mask-image: linear-gradient(90deg, #000 85%, transparent);
+	}
+	.meit-tabs__list::-webkit-scrollbar {
+		display: none;
+	}
+	.meit-tabs__tab {
+		flex: none;
+		white-space: nowrap;
+		scroll-snap-align: start;
 	}
 }

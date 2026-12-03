@@ -162,6 +162,13 @@ function meit_breadcrumb_items() {
 			'url'  => get_permalink( (int) get_option( 'page_for_posts' ) ),
 		);
 	} elseif ( is_archive() ) {
+		$blog = is_category() ? (int) get_option( 'page_for_posts' ) : 0;
+		if ( $blog ) {
+			$items[] = array(
+				'name' => get_the_title( $blog ),
+				'url'  => get_permalink( $blog ),
+			);
+		}
 		$items[] = array(
 			'name' => wp_strip_all_tags( get_the_archive_title() ),
 			'url'  => '',
@@ -229,10 +236,10 @@ function meit_hero_buttons( $post_id ) {
 /**
  * Seitenkopf (Hero) ausgeben.
  *
- * @param array $args Überschreibungen: title, lead, kicker, style.
+ * @param array $args Überschreibungen: title, lead, kicker, style, buttons, post_id (Felder/Bild einer anderen Seite).
  */
 function meit_hero( $args = array() ) {
-	$post_id = is_singular() ? get_queried_object_id() : 0;
+	$post_id = isset( $args['post_id'] ) ? (int) $args['post_id'] : ( is_singular() ? get_queried_object_id() : 0 );
 	$post    = $post_id ? get_post( $post_id ) : null;
 	$style   = isset( $args['style'] ) ? $args['style'] : meit_hero_style( $post_id );
 	if ( 'none' === $style ) {

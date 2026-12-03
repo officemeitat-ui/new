@@ -36,6 +36,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'services', 'title' => 'Alle Dienstleistungen', 'classes' => 'icon-layers', 'desc' => 'Laufende IT-Betreuung aus einer Hand' ),
 						array( 'slug' => 'it-fuer-ordinationen', 'title' => 'Ordinationen & Praxen', 'classes' => 'icon-stethoscope', 'desc' => 'Praxis-IT ohne Stillstand' ),
 						array( 'slug' => 'neugruender', 'title' => 'Neugründer & Start-ups', 'classes' => 'icon-rocket', 'desc' => 'Vom ersten Tag an professionell' ),
+						array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber', 'classes' => 'icon-graduation', 'desc' => 'Praxistipps zu Sicherheit, Backup & M365' ),
 					),
 				),
 				array(
@@ -58,6 +59,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery', 'classes' => 'icon-backup', 'desc' => 'In Stunden wieder arbeitsfähig' ),
 						array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check', 'classes' => 'icon-target', 'desc' => '10 Fragen, 2 Minuten, sofort ein Ergebnis' ),
 						array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse', 'classes' => 'icon-search', 'desc' => 'Schwachstellen finden, Prioritäten setzen' ),
+						array( 'slug' => 'it-notfall', 'title' => 'IT-Notfall', 'classes' => 'icon-alert', 'desc' => 'Sofortmaßnahmen bei Angriff oder Ausfall' ),
 					),
 				),
 				array(
@@ -112,6 +114,7 @@ function meit_footer_structure( $location ) {
 		);
 	}
 	return array(
+		array( 'slug' => 'it-notfall', 'title' => 'IT-Notfall: Sofort-Hilfe' ),
 		array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC' ),
 		array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check' ),
 		array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse' ),
@@ -122,6 +125,7 @@ function meit_footer_structure( $location ) {
 		array( 'slug' => 'netzwerk-wlan-loesungen', 'title' => 'Netzwerk & WLAN' ),
 		array( 'slug' => 'it-fuer-ordinationen', 'title' => 'IT für Ordinationen' ),
 		array( 'slug' => 'privatkunden', 'title' => 'Privatkunden' ),
+		array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
 	);
 }
 
@@ -235,7 +239,7 @@ function meit_structure_to_items( $structure, $parent = 0, &$counter = 0 ) {
 		$object_id = 0;
 		if ( ! empty( $entry['slug'] ) ) {
 			$page = meit_page_by_slug( $entry['slug'] );
-			if ( ! $page ) {
+			if ( ! $page || ( 'ratgeber' === $entry['slug'] && function_exists( 'meit_blog_has_posts' ) && ! meit_blog_has_posts() ) ) {
 				continue;
 			}
 			$url       = get_permalink( $page );
@@ -322,7 +326,7 @@ function meit_footer_menu( $location ) {
 	echo '<ul class="footer-menu">';
 	foreach ( meit_footer_structure( $location ) as $entry ) {
 		$page = meit_page_by_slug( $entry['slug'] );
-		if ( $page ) {
+		if ( $page && ( 'ratgeber' !== $entry['slug'] || ! function_exists( 'meit_blog_has_posts' ) || meit_blog_has_posts() ) ) {
 			printf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $page ) ), esc_html( $entry['title'] ) );
 		}
 	}

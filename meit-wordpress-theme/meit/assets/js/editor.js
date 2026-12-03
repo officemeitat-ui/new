@@ -259,6 +259,45 @@
 			);
 		});
 
+	dynamicBlock('meit/ratgeber', 'Ratgeber-Artikel', 'welcome-learn-more',
+		'Die neuesten Ratgeber-Artikel als Karten – auf Wunsch nur aus einem Thema. Ohne veröffentlichte Artikel bleibt der Block auf der Website unsichtbar.',
+		{
+			count: { type: 'number', default: 3 },
+			category: { type: 'string', default: '' },
+			title: { type: 'string', default: '' },
+			eyebrow: { type: 'string', default: '' },
+			link: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			return el(Fragment, null,
+				el(c.RangeControl, {
+					label: 'Anzahl Artikel', min: 1, max: 12, value: a.count,
+					onChange: function (v) { props.setAttributes({ count: v || 3 }); }
+				}),
+				el(c.TextControl, {
+					label: 'Nur Thema (Titelform der Kategorie, z. B. it-sicherheit – leer = alle)',
+					value: a.category,
+					onChange: function (v) { props.setAttributes({ category: v }); }
+				}),
+				el(c.TextControl, {
+					label: 'Überschrift (leer = keine, <em>…</em> für Türkis)',
+					value: a.title,
+					onChange: function (v) { props.setAttributes({ title: v }); }
+				}),
+				el(c.TextControl, {
+					label: 'Kleine Zeile über der Überschrift',
+					value: a.eyebrow,
+					onChange: function (v) { props.setAttributes({ eyebrow: v }); }
+				}),
+				el(c.ToggleControl, {
+					label: 'Link „Alle Artikel“ anzeigen',
+					checked: !!a.link,
+					onChange: function (v) { props.setAttributes({ link: v }); }
+				})
+			);
+		});
+
 	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
 		{

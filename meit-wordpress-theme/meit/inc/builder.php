@@ -444,6 +444,7 @@ function meit_render_karte( $atts ) {
 function meit_service_catalog() {
 	return array(
 		'edr-mdr-soc'                              => array( 'EDR, MDR & SOC', 'radar', 'Angriffe rund um die Uhr erkennen und stoppen – mit Security-Analysten im Hintergrund.' ),
+		'it-notfall'                               => array( 'IT-Notfall', 'alert', 'Hackerangriff, Erpressungstrojaner, Phishing oder Ausfall: Sofortmaßnahmen und direkte Hilfe.' ),
 		'it-sicherheitscheck'                      => array( 'IT-Sicherheits-Check', 'target', 'Zehn Fragen, zwei Minuten: Wo steht Ihr Betrieb bei der IT-Sicherheit?' ),
 		'it-risikoanalyse-fuer-unternehmen'        => array( 'IT-Risikoanalyse', 'search', 'Schwachstellen bei Microsoft 365, Firewall, Backup und E-Mail finden – bevor etwas passiert.' ),
 		'securepoint-firewall-it-security'         => array( 'Firewall & IT-Security', 'shield', 'Securepoint-Firewalls, Virenschutz, E-Mail-Sicherheit und Awareness-Schulungen.' ),

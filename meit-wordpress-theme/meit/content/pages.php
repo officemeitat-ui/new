@@ -962,6 +962,10 @@ function meit_content_pages() {
 
 	$pages['edr-mdr-soc'] = require __DIR__ . '/page-edr-mdr-soc.php';
 
+	/* ------------------------------------------------------------------ IT-Notfall (neu) */
+
+	$pages['it-notfall'] = require __DIR__ . '/page-notfall.php';
+
 	/* ------------------------------------------------------------------ IT-Sicherheits-Check (neu) */
 
 	$pages['it-sicherheitscheck'] = require __DIR__ . '/page-sicherheitscheck.php';
@@ -1188,6 +1192,22 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Kontakt */
 
 	$pages['contact'] = require __DIR__ . '/page-contact.php';
+
+	/* ------------------------------------------------------------------ Ratgeber (Beitragsseite) */
+
+	// Ist die Seite als Beitragsseite festgelegt, zeigt WordPress dort die Artikel-Übersicht
+	// und ignoriert den Inhalt. Sonst listet der Block die Artikel auf.
+	$pages['ratgeber'] = array(
+		'title'   => 'Ratgeber',
+		'excerpt' => 'Praxistipps aus dem Alltag eines IT-Technikers in Hallein: Phishing erkennen, Daten richtig sichern, Microsoft 365 absichern – verständlich erklärt, ohne Fachchinesisch.',
+		'meta'    => array(
+			'_meit_kicker'     => 'IT-Ratgeber',
+			'_meit_hero_title' => 'IT-Wissen aus der Praxis – <em>verständlich erklärt.</em>',
+			'_meit_seo_title'  => 'IT-Ratgeber: Tipps zu Sicherheit, Backup & Microsoft 365 | ME-IT',
+			'_meit_meta_desc'  => 'Praxistipps von ME-IT aus Hallein: Phishing erkennen, Backup nach der 3-2-1-Regel, Microsoft 365 absichern und mehr – für Betriebe, Ordinationen und Privatkunden.',
+		),
+		'content' => meit_b_dynamic( 'meit/ratgeber', array( 'count' => 12 ) ),
+	);
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

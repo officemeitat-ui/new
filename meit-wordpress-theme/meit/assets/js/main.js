@@ -179,6 +179,11 @@
 				buttons[j].tabIndex = on ? 0 : -1;
 			});
 			if (focus) { buttons[index].focus(); }
+			// Gewählten Reiter in der wischbaren Zeile sichtbar machen (ohne die Seite zu scrollen).
+			var b = buttons[index];
+			if (list.scrollWidth > list.clientWidth) {
+				list.scrollTo({ left: Math.max(0, b.offsetLeft - 16), behavior: 'smooth' });
+			}
 		};
 		buttons.forEach(function (btn, i) {
 			btn.addEventListener('click', function () { select(i); });
@@ -212,6 +217,64 @@
 			});
 		}, { passive: true });
 	}
+
+	/* ---------- Abhakliste: Punkte anklicken, Fortschritt bleibt im Tab erhalten ---------- */
+
+	$$('ul.is-style-todo').forEach(function (list, n) {
+		var items = Array.prototype.slice.call(list.children).filter(function (li) { return li.tagName === 'LI'; });
+		if (!items.length) { return; }
+		var key = 'meitTodo:' + location.pathname + ':' + n;
+		var saved = [];
+		try { saved = JSON.parse(sessionStorage.getItem(key)) || []; } catch (e) { saved = []; }
+		list.classList.add('meit-todo');
+		var bar = doc.createElement('div');
+		bar.className = 'meit-todo-bar';
+		bar.innerHTML = '<span class="meit-todo-bar__track" aria-hidden="true"><span class="meit-todo-bar__fill"></span></span><span class="meit-todo-bar__text" role="status" aria-live="polite"></span><button type="button" class="meit-todo-bar__reset" hidden>Zurücksetzen</button>';
+		list.parentNode.insertBefore(bar, list);
+		var fill = $('.meit-todo-bar__fill', bar);
+		var text = $('.meit-todo-bar__text', bar);
+		var reset = $('.meit-todo-bar__reset', bar);
+		var boxes = [];
+		var isOn = function (i) { return boxes[i].getAttribute('aria-checked') === 'true'; };
+		var update = function () {
+			var done = items.filter(function (li, i) { return isOn(i); }).length;
+			fill.style.width = (done / items.length * 100) + '%';
+			text.textContent = done === items.length ? 'Alles erledigt – gut gemacht.' : done + ' von ' + items.length + ' erledigt';
+			bar.classList.toggle('is-done', done === items.length);
+			reset.hidden = !done;
+			try { sessionStorage.setItem(key, JSON.stringify(items.map(function (li, i) { return isOn(i); }))); } catch (e) { /* privat */ }
+		};
+		var set = function (i, on) {
+			boxes[i].setAttribute('aria-checked', on ? 'true' : 'false');
+			items[i].classList.toggle('is-checked', on);
+		};
+		// Jeder Punkt bekommt einen echten Schalter (Button mit Rolle „checkbox“), der die ganze
+		// Zeile abdeckt – Links im Text bleiben darüber klickbar.
+		items.forEach(function (li, i) {
+			var label = doc.createElement('span');
+			label.className = 'meit-todo__text';
+			label.id = 'todo-' + n + '-' + i;
+			while (li.firstChild) { label.appendChild(li.firstChild); }
+			var box = doc.createElement('button');
+			box.type = 'button';
+			box.className = 'meit-todo__box';
+			box.setAttribute('role', 'checkbox');
+			box.setAttribute('aria-labelledby', label.id);
+			li.appendChild(box);
+			li.appendChild(label);
+			boxes.push(box);
+			set(i, !!saved[i]);
+			box.addEventListener('click', function () {
+				set(i, !isOn(i));
+				update();
+			});
+		});
+		reset.addEventListener('click', function () {
+			items.forEach(function (li, i) { set(i, false); });
+			update();
+		});
+		update();
+	});
 
 	/* ---------- Einzugsgebiet-Karte: Liste und Karte heben gemeinsam hervor ---------- */
 
@@ -307,6 +370,82 @@
 		};
 		render();
 		window.setInterval(render, 60000);
+	}());
+
+	/* ---------- Ratgeber-Artikel: Lesefortschritt und mitlaufendes Inhaltsverzeichnis ---------- */
+
+	(function () {
+		var article = $('[data-article]');
+		if (!article) { return; }
+		var body = $('.article__body', article);
+		var bar = $('[data-article-progress]', article);
+		var toc = $('[data-toc]', article);
+		var wide = window.matchMedia('(min-width: 1100px)');
+		var links = toc ? $$('a[href^="#"]', toc) : [];
+		var idOf = function (a) { return decodeURIComponent(a.getAttribute('href').slice(1)); };
+		var heads = links.map(function (a) { return doc.getElementById(idOf(a)); });
+		var active = -1;
+		var ticking = false;
+
+		var update = function () {
+			ticking = false;
+			var vh = window.innerHeight;
+			if (bar && body) {
+				var r = body.getBoundingClientRect();
+				var total = r.height - vh * 0.5;
+				var p = total > 0 ? Math.min(1, Math.max(0, (vh * 0.25 - r.top) / total)) : 0;
+				bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+			}
+			// Aktiver Abschnitt = letzte Überschrift oberhalb von 30 % der Fensterhöhe.
+			var now = links.length ? 0 : -1;
+			heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < vh * 0.3) { now = i; } });
+			if (now !== active) {
+				active = now;
+				links.forEach(function (a, i) {
+					a.classList.toggle('is-active', i === now);
+					if (i === now) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
+				});
+			}
+		};
+		var request = function () {
+			if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+		};
+		window.addEventListener('scroll', request, { passive: true });
+		window.addEventListener('resize', request);
+		update();
+
+		if (!toc) { return; }
+		// Am Computer steht das Inhaltsverzeichnis offen daneben, am Handy ist es eingeklappt.
+		var sync = function () { toc.open = wide.matches; };
+		sync();
+		if (wide.addEventListener) { wide.addEventListener('change', sync); }
+		$('summary', toc).addEventListener('click', function (e) {
+			if (wide.matches) { e.preventDefault(); }
+		});
+		links.forEach(function (a) {
+			a.addEventListener('click', function () {
+				if (!wide.matches) { toc.open = false; }
+			});
+		});
+	}());
+
+	/* ---------- Schalter „Animationen“ im Fußbereich ---------- */
+
+	(function () {
+		var sw = $('[data-fx-toggle]');
+		if (!sw) { return; }
+		// Wer im System „Bewegung reduzieren“ eingestellt hat, bekommt ohnehin keine Animationen.
+		if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { return; }
+		sw.hidden = false;
+		sw.setAttribute('aria-checked', FX ? 'true' : 'false');
+		sw.addEventListener('click', function () {
+			try {
+				if (FX) { localStorage.setItem('meitFx', 'off'); } else { localStorage.removeItem('meitFx'); }
+			} catch (e) { return; }
+			sw.setAttribute('aria-checked', FX ? 'false' : 'true');
+			// Neu laden, damit alle Effekte sauber ein- bzw. ausgeschaltet starten (Position bleibt erhalten).
+			window.setTimeout(function () { window.location.reload(); }, 180);
+		});
 	}());
 
 	if (!FX) {

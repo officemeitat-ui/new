@@ -51,8 +51,18 @@ function meit_meta_description() {
 		if ( ! $desc ) {
 			$desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', $id ) ) ), 30, '…' );
 		}
+	} elseif ( is_home() && ! is_front_page() && get_option( 'page_for_posts' ) ) {
+		$id   = (int) get_option( 'page_for_posts' );
+		$desc = (string) get_post_meta( $id, '_meit_meta_desc', true );
+		if ( ! $desc && has_excerpt( $id ) ) {
+			$desc = get_the_excerpt( $id );
+		}
 	} elseif ( is_category() || is_tag() || is_tax() ) {
 		$desc = wp_strip_all_tags( term_description() );
+		if ( ! $desc && is_category() ) {
+			/* translators: %s: Thema */
+			$desc = sprintf( __( 'Ratgeber-Artikel von ME-IT zum Thema %s: verständliche Praxistipps für Betriebe, Ordinationen und Privatkunden in Salzburg.', 'meit' ), single_cat_title( '', false ) );
+		}
 	}
 	if ( ! $desc ) {
 		$desc = get_bloginfo( 'description' );
@@ -100,10 +110,11 @@ function meit_logo_url() {
 add_filter(
 	'pre_get_document_title',
 	function ( $title ) {
-		if ( ! meit_seo_fallback_enabled() || ! is_singular() ) {
+		$blog = ( is_home() && ! is_front_page() ) ? (int) get_option( 'page_for_posts' ) : 0;
+		if ( ! meit_seo_fallback_enabled() || ( ! is_singular() && ! $blog ) || is_paged() ) {
 			return $title;
 		}
-		$custom = (string) get_post_meta( get_queried_object_id(), '_meit_seo_title', true );
+		$custom = (string) get_post_meta( $blog ? $blog : get_queried_object_id(), '_meit_seo_title', true );
 		return $custom ? wp_strip_all_tags( $custom ) : $title;
 	},
 	20
@@ -182,6 +193,14 @@ add_action(
 		foreach ( $og as $prop => $content ) {
 			if ( $content ) {
 				printf( '<meta property="%1$s" content="%2$s">' . "\n", esc_attr( $prop ), esc_attr( $content ) );
+			}
+		}
+		if ( is_singular( 'post' ) ) {
+			printf( '<meta property="article:published_time" content="%s">' . "\n", esc_attr( get_the_date( 'c' ) ) );
+			printf( '<meta property="article:modified_time" content="%s">' . "\n", esc_attr( get_the_modified_date( 'c' ) ) );
+			$cat = function_exists( 'meit_post_category' ) ? meit_post_category() : null;
+			if ( $cat ) {
+				printf( '<meta property="article:section" content="%s">' . "\n", esc_attr( $cat->name ) );
 			}
 		}
 		echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
@@ -393,6 +412,30 @@ function meit_schema_graph() {
 			);
 		}
 
+		// Ratgeber-Artikel: BlogPosting mit Autor (Person) und Herausgeber (Unternehmen).
+		if ( 'post' === $post->post_type && ! meit_seo_plugin_active() ) {
+			$cat     = function_exists( 'meit_post_category' ) ? meit_post_category( $post ) : null;
+			$text    = wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) );
+			$graph[] = array_filter(
+				array(
+					'@type'            => 'BlogPosting',
+					'@id'              => get_permalink( $post ) . '#article',
+					'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
+					'description'      => meit_meta_description(),
+					'image'            => has_post_thumbnail( $post ) ? meit_og_image() : '',
+					'datePublished'    => get_the_date( 'c', $post ),
+					'dateModified'     => get_the_modified_date( 'c', $post ),
+					'author'           => array( '@id' => $home . '#person' ),
+					'publisher'        => array( '@id' => $business ),
+					'mainEntityOfPage' => array( '@id' => get_permalink( $post ) . '#webpage' ),
+					'inLanguage'       => meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' ),
+					'articleSection'   => $cat ? $cat->name : '',
+					'wordCount'        => count( preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ) ),
+					'isAccessibleForFree' => true,
+				)
+			);
+		}
+
 		$faq = meit_extract_faq( $post->post_content );
 		if ( count( $faq ) >= 2 ) {
 			$graph[] = array(
@@ -498,10 +541,13 @@ function meit_llms_txt() {
 	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
 	$lines[] = '';
 	$groups = array(
-		'Leistungen für Unternehmen' => array( 'services', 'edr-mdr-soc', 'it-sicherheitscheck', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
+		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-sicherheitscheck', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
 		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
 		'Über ME-IT' => array( 'about', 'contact', 'impressum' ),
 	);
+	if ( function_exists( 'meit_blog_has_posts' ) && meit_blog_has_posts() ) {
+		$groups['Über ME-IT'][] = 'ratgeber';
+	}
 	foreach ( $groups as $title => $slugs ) {
 		$lines[] = '## ' . $title;
 		$lines[] = '';
@@ -512,6 +558,23 @@ function meit_llms_txt() {
 			}
 			$desc    = has_excerpt( $page ) ? wp_strip_all_tags( get_the_excerpt( $page ) ) : '';
 			$lines[] = '- [' . html_entity_decode( wp_strip_all_tags( get_the_title( $page ) ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $page ) . ')' . ( $desc ? ': ' . html_entity_decode( $desc, ENT_QUOTES, 'UTF-8' ) : '' );
+		}
+		$lines[] = '';
+	}
+
+	$posts = get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => 30,
+		)
+	);
+	if ( $posts ) {
+		$lines[] = '## Ratgeber-Artikel';
+		$lines[] = '';
+		foreach ( $posts as $post ) {
+			$desc    = has_excerpt( $post ) ? wp_strip_all_tags( get_the_excerpt( $post ) ) : '';
+			$lines[] = '- [' . html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $post ) . ')' . ( $desc ? ': ' . html_entity_decode( $desc, ENT_QUOTES, 'UTF-8' ) : '' );
 		}
 		$lines[] = '';
 	}
