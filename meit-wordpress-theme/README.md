@@ -10,7 +10,8 @@ Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **I
 **KI-Assistent** (Chat mit Claude), ein **Rückruf-Service**, optimierte Bilder mit Alt-Texten und ein Impressum-Entwurf nach
 österreichischem Recht. Seit 2.2 außerdem: **IT-Notfall-Seite** (`/it-notfall/`), **Schnellsuche** (Strg+K) und ein
 **IT-Ratgeber** (`/ratgeber/`) mit drei Fachartikeln. Seit 2.3: überall das **Original-Logo**, eine helle, schwebende
-Kopfleiste im ME-IT-Design und ein eigener Menüpunkt **„ME-IT Baukasten“** im WordPress-Admin.
+Kopfleiste im ME-IT-Design und ein eigener Menüpunkt **„ME-IT Baukasten“** im WordPress-Admin. Seit 2.4: **Bearbeiten direkt
+auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs-, Branchen- und Aktionsseiten.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -20,6 +21,7 @@ Kopfleiste im ME-IT-Design und ein eigener Menüpunkt **„ME-IT Baukasten“** 
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.4 | **Bearbeiten direkt auf der Website**: Wer eingeloggt ist, fährt mit der Maus über einen Abschnitt und klickt „Abschnitt bearbeiten“ – der Editor öffnet sich genau an diesem Block. „Seitenkopf bearbeiten“ springt zu Überschrift, Dachzeile und Buttons. Besucher sehen davon nichts; ein- und ausblenden über die Admin-Leiste („Im Baukasten bearbeiten“ → „Bearbeiten-Knöpfe ausblenden“) · **Seitenvorlagen** in der Baukasten-Zentrale: **Leistungsseite**, **Branchenseite** und **Aktions-/Angebotsseite** mit fertigem Aufbau für Google und KI-Suche (Kurz gesagt, Vorteile, Ablauf, Tipp, häufige Fragen, Einzugsgebiet bzw. Formular). Die Seite entsteht als Entwurf, alle Stellen zum Ausfüllen sind als „[Hier: …]“ markiert · **Platzhalter-Wächter** im Editor: Hinweis mit Anzahl und „Zum nächsten Platzhalter“, zusätzlich im Schritt „Veröffentlichen“ · Feinschliff: Rechtstexte mit bündiger Überschrift, Inhalt hebt sich unten wie eine Karte von der Fußzeile ab, lange Button-Texte brechen am kleinen Handy um |
 | Neu in 2.3 | **Original-Logo** (ME-IT mit Ring, „sicher \| innovativ \| persönlich“) unverändert in Kopf, Fußzeile, Intro, Google-Daten (Schema) und Vorschaubild für Facebook/LinkedIn/WhatsApp – scharf auf Retina-Bildschirmen, nur 8 KB · **Helle, schwebende Kopfleiste** mit abgerundeten Ecken, die beim Scrollen leicht Schatten bekommt · **Helle Fußzeile** mit Logo · **Intro** zeigt das Original-Logo mit kreisförmiger Enthüllung · Farben exakt aus dem Logo (Türkis `#00bcd4`/`#00ced4`, Grau `#5a5656`) · **Menüpunkt „ME-IT Baukasten“** im Admin: Schnellzugriff (Startseite bearbeiten, neue Seite, Ratgeber-Artikel, Logo/Farben/Firmendaten, Effekte, Menü, Inhalte einrichten), alle Seiten mit „Bearbeiten“/„Ansehen“, Anleitung in sechs Schritten, Übersicht aller Vorlagen, Blöcke und Animationen · In der Admin-Leiste heißt „Seite bearbeiten“ jetzt **„Im Baukasten bearbeiten“** · Der Editor zeigt Stapel-Karten, Laufschrift und Statements jetzt so, wie sie auf der Website aussehen |
 | Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
 | Neu in 2.2 | **IT-Notfall-Seite** (`/it-notfall/`): Sofortmaßnahmen für Hackerangriff/Verschlüsselung, Phishing-Klick, Datenverlust und Geräteausfall als **Abhaklisten** (Punkte anklicken, Fortschrittsbalken, Stand bleibt im Tab erhalten, mit Tastatur und Screenreader bedienbar) – mit Hinweisen zur Meldepflicht (Datenschutzbehörde binnen 72 Stunden) und Notruf 133 · **Schnellsuche** mit **Strg+K**, „/“ oder der Lupe im Kopf: findet Seiten, häufige Fragen und Ratgeber-Artikel sofort im Browser, auch bei Tippfehlern und ohne Umlaute; Aktionen „Anrufen“, „KI-Assistent“, „Rückruf“ direkt aus der Suche · **IT-Ratgeber** (Blog) mit modernem Artikel-Layout: Lesezeit, mitlaufendes Inhaltsverzeichnis, Lesefortschritt, Autorbox (Michael), passende Artikel, Themen-Filter; drei Fachartikel zu **Phishing**, **3-2-1-Backup** und **Microsoft 365 absichern** (strukturierte Daten *BlogPosting* + *FAQPage*); Block „Ratgeber-Artikel“ für jede Seite, auf der Startseite schon eingebaut · **Ablauf-Linie**: Bei den nummerierten Schritten („So starten wir“) füllt sich beim Scrollen eine Linie von Schritt zu Schritt (am Handy senkrecht) · **Schalter „Animationen“** in der Fußzeile: Besucher können alle Effekte ausschalten, die Wahl wird im Browser gemerkt |
@@ -39,7 +41,7 @@ Kopfleiste im ME-IT-Design und ein eigener Menüpunkt **„ME-IT Baukasten“** 
 | Rücksicht 2.0 | Bei „Bewegung reduzieren“ sind alle Effekte aus (keine Laufschrift-Bewegung, kein Pinnen, kein weiches Scrollen); ohne JavaScript ist alles lesbar. Am Handy: Wischen statt Pinnen, kein Cursor, kein weiches Scrollen |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.3): Performance 95–98,
+**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.4): Performance 94–98,
 Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
 (LCP = FCP). Alle ~2.400 Blöcke auf 31 Seiten und 3 Artikeln öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
 
@@ -63,6 +65,9 @@ Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser ersc
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--posts|--skip-posts] [--publish-posts] [--overwrite-posts]`
+
+**Update auf 2.4:** Theme-ZIP hochladen („Aktuelle Version ersetzen“) – fertig, kein Import nötig. Danach eingeloggt eine
+Seite ansehen und mit der Maus über einen Abschnitt fahren.
 
 **Update auf 2.3:** Theme-ZIP hochladen („Aktuelle Version ersetzen“) – fertig, ein neuer Import ist nicht nötig.
 - Das Logo kommt jetzt aus dem Theme (Original-Datei, scharf auf allen Bildschirmen). Ist unter Design → Customizer →
@@ -187,6 +192,11 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 
 - **Startpunkt**: Menüpunkt **„ME-IT Baukasten“** links im Admin. Dort stehen alle Seiten mit „Bearbeiten“, die
   Schnellzugriffe und eine Kurzanleitung. Auf der Website selbst (eingeloggt): oben in der Leiste „Im Baukasten bearbeiten“.
+- **Direkt auf der Website**: eingeloggt mit der Maus über einen Abschnitt fahren → „Abschnitt bearbeiten“. Funktioniert auf
+  allen Seiten und Ratgeber-Artikeln. Abschalten für alle per Filter `add_filter( 'meit_frontend_edit', '__return_false' );`.
+- **Seitenvorlagen**: ME-IT Baukasten → „Neue Seite aus Vorlage“. Die Seite kommt als Entwurf; erst alle „[Hier: …]“ ersetzen,
+  dann veröffentlichen (der Editor zählt mit). Eigene Vorlagen lassen sich über den Filter `meit_page_templates` ergänzen
+  (`content/templates.php`).
 - **Baukasten-Panel**: Block auswählen → Seitenleiste → „ME-IT: Animation & Sichtbarkeit“. Gestrichelter Rahmen im Editor:
   türkis = Animation gesetzt, orange = nur auf einem Gerätetyp sichtbar.
 - **Symbole**: Karte auswählen → „ME-IT: Symbol der Karte“.
@@ -234,10 +244,11 @@ meit/
                     shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer,
                     chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check), area-map (Einzugsgebiet-Karte),
                     search (Schnellsuche + Suchindex), blog (Ratgeber: Karten, Inhaltsverzeichnis, Lesezeit, Block),
-                    baukasten (Admin-Zentrale „ME-IT Baukasten“)
+                    baukasten (Admin-Zentrale, Bearbeiten auf der Website, Seitenvorlagen)
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, posts.php (Ratgeber-Artikel), extras.php (Kurz gesagt/Tipps/Bilder),
-                    legal.php (Impressum-Entwurf, Datenschutz-Baustein), helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, motion, editor, chat, admin), js (main, motion, editor, chat, check, search, vendor/lenis),
+                    legal.php (Impressum-Entwurf, Datenschutz-Baustein), templates.php (Seitenvorlagen), helpers.php, media/ (WebP + media.json)
+  assets/           css (content, main, motion, editor, chat, admin, frontend-edit),
+                    js (main, motion, editor, editor-checks, frontend-edit, chat, check, search, vendor/lenis),
                     fonts, icons, img
 ```
 

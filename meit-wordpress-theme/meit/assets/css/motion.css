@@ -819,6 +819,12 @@ body.has-footer-reveal .cta-band {
 	border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
 	box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
 }
+/* Seiten ohne Kontaktband (Rechtstexte, Kontakt, Aktionsseiten): der Inhalt hebt sich selbst wie eine Karte ab */
+body.has-footer-reveal:not(:has(.cta-band)) .site-main {
+	overflow: clip;
+	border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+	box-shadow: 0 40px 70px -40px rgba(10, 18, 32, 0.38);
+}
 body.has-footer-reveal .site-footer {
 	position: sticky;
 	bottom: 0;

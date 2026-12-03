@@ -58,6 +58,16 @@ add_action(
 			$node->title = __( 'Im Baukasten bearbeiten', 'meit' );
 			$bar->add_node( (array) $node );
 		}
+		if ( meit_frontend_edit_enabled() ) {
+			$bar->add_node(
+				array(
+					'id'     => 'meit-fe-toggle',
+					'parent' => $node ? 'edit' : null,
+					'title'  => __( 'Bearbeiten-Knöpfe ausblenden', 'meit' ),
+					'href'   => '#',
+				)
+			);
+		}
 	},
 	90
 );
@@ -107,6 +117,7 @@ function meit_baukasten_icon( $name ) {
 		'layers'   => '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
 		'motion'   => '<path d="M4 17c3-8 6-8 8-4s5 4 8-4"/><circle cx="20" cy="9" r="1.5"/>',
 		'save'     => '<path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+		'users'    => '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 14.8c1.6.6 2.7 2.2 3 4.7"/>',
 	);
 	$p = isset( $paths[ $name ] ) ? $paths[ $name ] : $paths['plus'];
 	return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $p . '</svg>';
@@ -159,6 +170,7 @@ function meit_render_baukasten() {
 	$blocks[] = __( 'Tabs / Reiter', 'meit' );
 
 	$steps = array(
+		array( 'eye', __( 'Direkt auf der Website', 'meit' ), __( 'Eingeloggt die Seite ansehen und mit der Maus über einen Abschnitt fahren: „Abschnitt bearbeiten“ öffnet den Editor genau an dieser Stelle, „Seitenkopf bearbeiten“ springt zur großen Überschrift oben.', 'meit' ) ),
 		array( 'layers', __( 'Abschnitt einfügen', 'meit' ), __( 'Im Editor oben links auf das blaue Plus klicken, dann „Vorlagen“ → „ME-IT“ oder „Blöcke“ → „ME-IT Baukasten“ wählen. Fertige Abschnitte wie Leistungs-Karten, Ablauf, FAQ oder Kennzahlen kommen mit einem Klick auf die Seite.', 'meit' ) ),
 		array( 'pen', __( 'Text und Bilder ändern', 'meit' ), __( 'Direkt in die Seite klicken und tippen – wie in Word. Bilder anklicken und „Ersetzen“ wählen. Farben, Abstände und Schrift stehen rechts in der Seitenleiste.', 'meit' ) ),
 		array( 'drag', __( 'Verschieben und ordnen', 'meit' ), __( 'Abschnitte mit den Pfeilen oder am Griff (⋮⋮) ziehen. Die Listenansicht (Symbol mit drei Strichen oben links) zeigt den Aufbau der Seite wie der Navigator bei Elementor.', 'meit' ) ),
@@ -190,6 +202,24 @@ function meit_render_baukasten() {
 			<?php endforeach; ?>
 		</div>
 
+		<?php if ( current_user_can( 'edit_pages' ) && function_exists( 'meit_baukasten_templates' ) ) : ?>
+			<h2 class="meit-bk__h"><?php esc_html_e( 'Neue Seite aus Vorlage', 'meit' ); ?></h2>
+			<p class="meit-bk__sub"><?php esc_html_e( 'Fertiger Aufbau im ME-IT-Design, gemacht für Google und KI-Suche. Die Seite entsteht als Entwurf – alle Stellen zum Ausfüllen sind als „[Hier: …]“ markiert, der Editor erinnert daran, bis alle ersetzt sind.', 'meit' ); ?></p>
+			<div class="meit-bk__actions meit-bk__actions--tpl">
+				<?php foreach ( meit_baukasten_templates() as $slug => $tpl ) : ?>
+					<form class="meit-bk__action meit-bk__tpl" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<input type="hidden" name="action" value="meit_new_page">
+						<input type="hidden" name="tpl" value="<?php echo esc_attr( $slug ); ?>">
+						<?php wp_nonce_field( 'meit_new_page' ); ?>
+						<span class="meit-bk__icon"><?php echo meit_baukasten_icon( $tpl['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+						<strong><?php echo esc_html( $tpl['title'] ); ?></strong>
+						<span><?php echo esc_html( $tpl['description'] ); ?></span>
+						<button type="submit" class="button"><?php esc_html_e( 'Seite anlegen', 'meit' ); ?></button>
+					</form>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
+
 		<div class="meit-bk__cols">
 			<section class="meit-bk__panel">
 				<h2 class="meit-bk__h"><?php esc_html_e( 'Ihre Seiten', 'meit' ); ?></h2>
@@ -205,6 +235,8 @@ function meit_render_baukasten() {
 								$label = __( 'Startseite', 'meit' );
 							} elseif ( $page->ID === $blog ) {
 								$label = __( 'Ratgeber', 'meit' );
+							} elseif ( false !== strpos( $page->post_content, '[Hier:' ) ) {
+								$label = __( 'Platzhalter offen', 'meit' );
 							} elseif ( 'publish' !== $page->post_status ) {
 								$label = 'draft' === $page->post_status ? __( 'Entwurf', 'meit' ) : __( 'Privat', 'meit' );
 							}
@@ -247,7 +279,7 @@ function meit_render_baukasten() {
 						</li>
 					<?php endforeach; ?>
 				</ol>
-				<p class="meit-bk__hint"><?php esc_html_e( 'Tipp: Der Seitenkopf (große Überschrift oben, Dachzeile, Einleitung) steht rechts in der Seitenleiste im Feld „ME-IT: Seitenkopf & SEO“ – dort auch Titel und Beschreibung für Google.', 'meit' ); ?></p>
+				<p class="meit-bk__hint"><?php esc_html_e( 'Tipp: Der Seitenkopf (große Überschrift oben, Dachzeile, Einleitung, Buttons) steht unter dem Seiteninhalt im Feld „ME-IT: Seitenkopf & SEO“ – dort auch Titel und Beschreibung für Google. Auf der Website führt „Seitenkopf bearbeiten“ direkt dorthin.', 'meit' ); ?></p>
 			</section>
 		</div>
 
@@ -294,3 +326,201 @@ function meit_render_baukasten() {
 	</div>
 	<?php
 }
+
+/*
+ * ---------------------------------------------------------------------------
+ * Bearbeiten direkt auf der Website: Wer die Seite bearbeiten darf, sieht beim
+ * Überfahren eines Abschnitts „Abschnitt bearbeiten“. Der Klick öffnet den Editor
+ * genau an diesem Block (wie bei Elementor). Besucher bekommen davon nichts.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Ist das Bearbeiten auf der Website für diese Anfrage aktiv?
+ *
+ * @return bool
+ */
+function meit_frontend_edit_enabled() {
+	static $on = null;
+	if ( null !== $on ) {
+		return $on;
+	}
+	if ( ! did_action( 'wp' ) || is_admin() ) {
+		return false;
+	}
+	$id = (int) get_queried_object_id();
+	$on = $id && is_singular( array( 'page', 'post' ) ) && ! is_customize_preview() && current_user_can( 'edit_post', $id );
+	/**
+	 * Bearbeiten-Knöpfe auf der Website ein- oder ausschalten.
+	 *
+	 * @param bool $on Aktiv.
+	 * @param int  $id Seiten-ID.
+	 */
+	$on = (bool) apply_filters( 'meit_frontend_edit', $on, $id );
+	return $on;
+}
+
+// Zählung nur für den Hauptinhalt der aufgerufenen Seite (do_blocks läuft auf Priorität 9).
+add_filter(
+	'the_content',
+	function ( $content ) {
+		if ( meit_frontend_edit_enabled() && in_the_loop() && (int) get_the_ID() === (int) get_queried_object_id() ) {
+			$GLOBALS['meit_edit_count'] = array(
+				'index' => 0,
+				'depth' => 0,
+			);
+		}
+		return $content;
+	},
+	8
+);
+add_filter(
+	'the_content',
+	function ( $content ) {
+		$GLOBALS['meit_edit_count'] = null;
+		return $content;
+	},
+	10
+);
+
+// Oberste Blöcke nummerieren – in derselben Reihenfolge, die der Editor anzeigt.
+add_filter(
+	'render_block_data',
+	function ( $parsed, $source = null, $parent = null ) {
+		if ( empty( $GLOBALS['meit_edit_count'] ) || null !== $parent ) {
+			return $parsed;
+		}
+		$count   = &$GLOBALS['meit_edit_count'];
+		$visible = ! empty( $parsed['blockName'] ) || '' !== trim( (string) ( isset( $parsed['innerHTML'] ) ? $parsed['innerHTML'] : '' ) );
+		$parsed['meitEditIndex'] = ( $visible && 0 === $count['depth'] ) ? $count['index']++ : -1;
+		++$count['depth'];
+		return $parsed;
+	},
+	10,
+	3
+);
+
+add_filter(
+	'render_block',
+	function ( $html, $block ) {
+		if ( empty( $GLOBALS['meit_edit_count'] ) || ! isset( $block['meitEditIndex'] ) ) {
+			return $html;
+		}
+		$count = &$GLOBALS['meit_edit_count'];
+		--$count['depth'];
+		$index = (int) $block['meitEditIndex'];
+		if ( $index < 0 || 0 !== $count['depth'] || '' === trim( (string) $html ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $html;
+		}
+		$p = new WP_HTML_Tag_Processor( $html );
+		while ( $p->next_tag() ) {
+			if ( in_array( $p->get_tag(), array( 'STYLE', 'SCRIPT', 'LINK', 'META', 'NOSCRIPT', 'TEMPLATE' ), true ) ) {
+				continue;
+			}
+			$p->set_attribute( 'data-meit-edit', (string) $index );
+			return $p->get_updated_html();
+		}
+		return $html;
+	},
+	20,
+	2
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! meit_frontend_edit_enabled() ) {
+			return;
+		}
+		$id = (int) get_queried_object_id();
+		wp_enqueue_style( 'meit-frontend-edit', MEIT_URI . '/assets/css/frontend-edit.css', array(), meit_asset_version( 'assets/css/frontend-edit.css' ) );
+		wp_enqueue_script( 'meit-frontend-edit', MEIT_URI . '/assets/js/frontend-edit.js', array(), meit_asset_version( 'assets/js/frontend-edit.js' ), true );
+		wp_localize_script(
+			'meit-frontend-edit',
+			'meitFrontEdit',
+			array(
+				'edit'    => esc_url_raw( add_query_arg( array( 'post' => $id, 'action' => 'edit' ), admin_url( 'post.php' ) ) ),
+				'isPage'  => 'page' === get_post_type( $id ),
+				'section' => __( 'Abschnitt bearbeiten', 'meit' ),
+				'hero'    => 'page' === get_post_type( $id ) ? __( 'Seitenkopf bearbeiten', 'meit' ) : __( 'Artikel bearbeiten', 'meit' ),
+				'off'     => __( 'Bearbeiten-Knöpfe ausblenden', 'meit' ),
+				'on'      => __( 'Bearbeiten-Knöpfe einblenden', 'meit' ),
+			)
+		);
+	}
+);
+
+
+/*
+ * ---------------------------------------------------------------------------
+ * Seitenvorlagen: neue Seite im ME-IT-Aufbau als Entwurf anlegen.
+ * ---------------------------------------------------------------------------
+ */
+
+/**
+ * Vorlagen laden (nur bei Bedarf).
+ *
+ * @return array
+ */
+function meit_baukasten_templates() {
+	require_once MEIT_DIR . '/content/templates.php';
+	return meit_page_templates();
+}
+
+add_action(
+	'admin_post_meit_new_page',
+	function () {
+		if ( ! current_user_can( 'edit_pages' ) ) {
+			wp_die( esc_html__( 'Keine Berechtigung.', 'meit' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'meit_new_page' );
+		$slug      = isset( $_POST['tpl'] ) ? sanitize_key( wp_unslash( $_POST['tpl'] ) ) : '';
+		$templates = meit_baukasten_templates();
+		if ( ! isset( $templates[ $slug ] ) ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=meit-baukasten' ) );
+			exit;
+		}
+		$tpl  = $templates[ $slug ];
+		$meta = array();
+		foreach ( (array) $tpl['meta'] as $key => $value ) {
+			$meta[ $key ] = '_meit_cta1_url' === $key && 0 !== strpos( $value, '#' ) ? esc_url_raw( $value ) : sanitize_text_field( $value );
+		}
+		$id = wp_insert_post(
+			wp_slash(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'draft',
+					'post_title'   => $tpl['page_title'],
+					'post_content' => $tpl['content'],
+					'meta_input'   => $meta,
+				)
+			),
+			true
+		);
+		if ( is_wp_error( $id ) ) {
+			wp_die( esc_html( $id->get_error_message() ) );
+		}
+		wp_safe_redirect( add_query_arg( 'meit_new', $slug, get_edit_post_link( $id, 'raw' ) ) );
+		exit;
+	}
+);
+
+/**
+ * Editor-Hilfe: erinnert an offene Platzhalter „[Hier: …]“ (Hinweis oben und vor dem Veröffentlichen).
+ */
+add_action(
+	'enqueue_block_editor_assets',
+	function () {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || 'post' !== $screen->base ) {
+			return;
+		}
+		wp_enqueue_script(
+			'meit-editor-checks',
+			MEIT_URI . '/assets/js/editor-checks.js',
+			array( 'wp-data', 'wp-element', 'wp-plugins', 'wp-editor' ),
+			meit_asset_version( 'assets/js/editor-checks.js' ),
+			true
+		);
+	}
+);

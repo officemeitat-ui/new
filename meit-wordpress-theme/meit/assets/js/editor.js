@@ -408,4 +408,77 @@
 			);
 		}
 	});
+	/* ---------- Von der Website kommend: Abschnitt auswählen oder Seitenkopf zeigen ---------- */
+	(function () {
+		if (!window.URLSearchParams) {
+			return;
+		}
+		var q = new URLSearchParams(window.location.search);
+		var idx = q.get('meit_block');
+		var focus = q.get('meit_focus');
+		if (idx === null && focus !== 'kopf') {
+			return;
+		}
+		var tries = 0;
+		function notice(t) {
+			try { wp.data.dispatch('core/notices').createNotice('info', t, { type: 'snackbar', isDismissible: true }); } catch (e) {}
+		}
+		function clean() {
+			q.delete('meit_block');
+			q.delete('meit_focus');
+			var s = q.toString();
+			try { window.history.replaceState(window.history.state, '', window.location.pathname + (s ? '?' + s : '') + window.location.hash); } catch (e) {}
+		}
+		function canvasDoc() {
+			var f = document.querySelector('iframe[name="editor-canvas"]');
+			return f && f.contentDocument ? f.contentDocument : document;
+		}
+		function again() {
+			if (++tries < 80) {
+				setTimeout(tick, 250);
+			} else {
+				clean();
+			}
+		}
+		function tick() {
+			var store = wp.data.select('core/block-editor');
+			var blocks = store ? store.getBlocks() : [];
+			if (!blocks.length) {
+				return again();
+			}
+			if (idx !== null) {
+				var b = blocks[parseInt(idx, 10)];
+				if (!b) {
+					return clean();
+				}
+				var node = canvasDoc().querySelector('[data-block="' + b.clientId + '"]');
+				if (!node) {
+					return again();
+				}
+				wp.data.dispatch('core/block-editor').selectBlock(b.clientId);
+				setTimeout(function () { node.scrollIntoView({ block: 'center' }); }, 120);
+				notice('Abschnitt ausgewählt – Text direkt anklicken und ändern, dann „Speichern“ bzw. „Aktualisieren“.');
+			} else {
+				var box = document.getElementById('meit_page_settings');
+				if (!box) {
+					return again();
+				}
+				var opener = document.querySelector('.edit-post-meta-boxes-main__presenter[aria-expanded="false"], .edit-post-meta-boxes-main__presenter button[aria-expanded="false"]');
+				if (opener) {
+					opener.click();
+				}
+				box.classList.remove('closed');
+				setTimeout(function () {
+					box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+					var field = box.querySelector('input[type="text"], textarea');
+					if (field) {
+						field.focus({ preventScroll: true });
+					}
+				}, 350);
+				notice('Hier steht der Seitenkopf: Überschrift, Dachzeile, Einleitung und Buttons.');
+			}
+			clean();
+		}
+		setTimeout(tick, 500);
+	})();
 })(window.wp, window.meitEditor);

@@ -275,3 +275,35 @@
 		transform: none;
 	}
 }
+
+/* Seitenvorlagen */
+.meit-bk__sub {
+	max-width: 80ch;
+	margin: -0.4rem 0 1rem;
+	color: #46536a;
+	font-size: 13px;
+}
+
+.meit-bk__tpl {
+	margin: 0;
+}
+
+.meit-bk__tpl .button {
+	align-self: flex-start;
+	margin-top: auto;
+	border-color: var(--bk-cyan-dark);
+	color: var(--bk-cyan-dark);
+}
+
+.meit-bk__tpl span:last-of-type {
+	margin-bottom: 0.8rem;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.meit-bk__tpl .button:hover,
+.meit-bk__tpl .button:focus {
+	border-color: var(--bk-cyan-dark);
+	background: var(--bk-cyan-dark);
+	color: #fff;
+}

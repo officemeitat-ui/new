@@ -3534,3 +3534,34 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 		animation: none;
 	}
 }
+
+/* Rechtstexte: Überschrift bündig mit dem Text, ohne große Lücke darunter */
+.site-main--legal .hero--light {
+	padding-bottom: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+.site-main--legal .hero--light .hero__inner {
+	max-width: calc(var(--wp--style--global--content-size, 780px) + 2 * clamp(1rem, 4vw, 2rem));
+}
+.site-main--legal .entry--legal .entry-content > :first-child,
+.site-main--legal .entry--legal .entry-content > :first-child > :first-child {
+	margin-top: 0 !important;
+}
+.entry--legal .entry-content h2 {
+	margin-bottom: 1rem;
+	font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+	line-height: 1.25;
+	text-wrap: balance;
+}
+.entry--legal .entry-content h3 {
+	font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+
+/* Kleine Handys: lange Button-Texte umbrechen statt abschneiden */
+@media (max-width: 480px) {
+	.btn,
+	.wp-block-button__link {
+		white-space: normal;
+		text-align: center;
+		text-wrap: balance;
+	}
+}
