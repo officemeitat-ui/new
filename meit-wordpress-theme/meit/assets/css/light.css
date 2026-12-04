@@ -870,3 +870,127 @@ body.meit-light.has-footer-reveal .cta-band {
 	background: var(--tint);
 	color: var(--tq-deep);
 }
+
+/* ==========================================================================
+   Grafiken im Security-Seitenkopf (Notfall, Check, Phishing, Passwort, NIS2, Tools)
+   ========================================================================== */
+
+.meit-light .status-panel .warn {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .status-panel .info {
+	background: rgba(0, 188, 212, 0.12);
+	color: #006a74;
+}
+.meit-light .hv-badge {
+	background: var(--tint);
+	color: #006d77;
+}
+.meit-light .hv-badge--alert {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .hv-badge--ok {
+	background: rgba(16, 185, 129, 0.12);
+	color: #08724f;
+}
+.meit-light .hv-steps__num {
+	border-color: rgba(0, 131, 143, 0.4);
+	background: #fff;
+	color: var(--tq-deep);
+}
+.meit-light .hv-steps small,
+.meit-light .hv-progress__label,
+.meit-light .hv-score__num span,
+.meit-light .hv-tools span {
+	color: var(--slate);
+}
+.meit-light .hv-steps li.is-current {
+	background: #fff;
+	box-shadow: inset 0 0 0 1.5px rgba(0, 151, 167, 0.55);
+}
+.meit-light .hv-progress {
+	background: var(--tint);
+}
+.meit-light .hv-progress span {
+	background: linear-gradient(90deg, var(--tq-mid), var(--tq));
+}
+.meit-light .hv-score__track {
+	stroke: var(--tint);
+}
+.meit-light .hv-score__bar {
+	stroke: var(--tq);
+}
+.meit-light .hv-score__num strong,
+.meit-light .hv-mail__who strong,
+.meit-light .hv-mail__subject,
+.meit-light .hv-pw__field,
+.meit-light .hv-result strong,
+.meit-light .hv-tools strong {
+	color: var(--ink);
+}
+.meit-light .hv-mail__avatar {
+	background: var(--tint);
+	color: var(--tq-deep);
+}
+.meit-light .hv-mail__who,
+.meit-light .hv-pw__verdict,
+.meit-light .hv-result {
+	color: var(--slate);
+}
+.meit-light .hv-flag {
+	background: rgba(245, 158, 11, 0.16);
+	color: #8a4b05;
+}
+.meit-light .hv-mail__line {
+	background: rgba(10, 18, 32, 0.07);
+}
+.meit-light .hv-mail__url {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .hv-mail__choice {
+	border-top-color: var(--line-tq);
+}
+.meit-light .hv-mail__choice span {
+	border-color: rgba(10, 18, 32, 0.14);
+	color: var(--slate);
+}
+.meit-light .hv-mail__choice .is-picked {
+	border-color: rgba(225, 29, 72, 0.45);
+	background: rgba(244, 63, 94, 0.08);
+	color: #be123c;
+}
+.meit-light .hv-pw,
+.meit-light .hv-tools li {
+	background: var(--tint-soft);
+}
+.meit-light .hv-pw__field .meit-svg,
+.meit-light .hv-tools .meit-svg,
+.meit-light .status-panel__foot > .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hv-pw__meter i {
+	background: rgba(10, 18, 32, 0.08);
+}
+.meit-light .hv-pw__meter[data-level="0"] i:first-child {
+	background: #e11d48;
+}
+.meit-light .hv-pw__meter[data-level="4"] i {
+	background: #0f9f6e;
+}
+.meit-light .hv-result {
+	border-color: rgba(0, 151, 167, 0.35);
+	background: linear-gradient(160deg, var(--tint-soft), var(--tint));
+}
+.meit-light .hv-result__label {
+	color: var(--tq-deep);
+}
+.meit-light .hv-chip--call .meit-svg,
+.meit-light .hv-chip--info .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hv-chip--warn .meit-svg {
+	color: #b45309;
+}

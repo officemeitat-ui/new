@@ -265,6 +265,61 @@ function meit_hero_buttons( $post_id ) {
 }
 
 /**
+ * Grafiken für den Security-Seitenkopf (Schlüssel => Name im Editor).
+ *
+ * @return array
+ */
+function meit_hero_visuals() {
+	return array(
+		'radar'    => __( 'Radar + SOC-Protokoll (EDR, MDR & SOC)', 'meit' ),
+		'notfall'  => __( 'IT-Notfall: erste Schritte zum Abhaken', 'meit' ),
+		'check'    => __( 'Sicherheits-Check: Ergebnis-Ring', 'meit' ),
+		'phishing' => __( 'Phishing: verdächtige Mail mit Warnzeichen', 'meit' ),
+		'passwort' => __( 'Passwort: schwach gegen stark', 'meit' ),
+		'nis2'     => __( 'NIS2: Einstufung in drei Schritten', 'meit' ),
+		'tools'    => __( 'Werkzeugkasten: alle kostenlosen Tools', 'meit' ),
+	);
+}
+
+/**
+ * Welche Grafik der Security-Seitenkopf einer Seite zeigt.
+ * Reihenfolge: Feld „Grafik im Security-Seitenkopf“, sonst passend zur Seite (Adresse), sonst Radar.
+ *
+ * @param WP_Post|int|null $post Seite.
+ * @return string Schlüssel aus meit_hero_visuals().
+ */
+function meit_hero_visual( $post ) {
+	$post    = $post ? get_post( $post ) : null;
+	$visuals = meit_hero_visuals();
+	$visual  = $post ? (string) get_post_meta( $post->ID, '_meit_hero_visual', true ) : '';
+	if ( '' === $visual && $post ) {
+		$by_slug = array(
+			'it-notfall'           => 'notfall',
+			'it-sicherheitscheck'  => 'check',
+			'phishing-test'        => 'phishing',
+			'passwort-check'       => 'passwort',
+			'nis2-check'           => 'nis2',
+			'it-sicherheit-testen' => 'tools',
+		);
+		$visual = isset( $by_slug[ $post->post_name ] ) ? $by_slug[ $post->post_name ] : '';
+	}
+	$visual = (string) apply_filters( 'meit_hero_visual', $visual, $post );
+	return isset( $visuals[ $visual ] ) ? $visual : 'radar';
+}
+
+/**
+ * Grafik des Security-Seitenkopfs ausgeben.
+ *
+ * @param WP_Post|int|null $post Seite.
+ */
+function meit_hero_visual_part( $post ) {
+	$file = MEIT_DIR . '/template-parts/hero-visual-' . meit_hero_visual( $post ) . '.php';
+	if ( file_exists( $file ) ) {
+		include $file;
+	}
+}
+
+/**
  * Seitenkopf (Hero) ausgeben.
  *
  * @param array $args Überschreibungen: title, lead, kicker, style, buttons, post_id (Felder/Bild einer anderen Seite).

@@ -21,9 +21,17 @@ function meit_meta_fields() {
 				''         => __( 'Automatisch (Startseite groß, sonst Standard)', 'meit' ),
 				'default'  => __( 'Standard (dunkel, mit Zoom-Hintergrund)', 'meit' ),
 				'home'     => __( 'Startseite (groß, Netzwerk-Animation)', 'meit' ),
-				'security' => __( 'Security (Radar-Animation)', 'meit' ),
+				'security' => __( 'Security (Grafik rechts, passend zur Seite)', 'meit' ),
 				'light'    => __( 'Hell (schlicht)', 'meit' ),
 				'none'     => __( 'Kein Seitenkopf', 'meit' ),
+			),
+		),
+		'_meit_hero_visual'  => array(
+			'label'   => __( 'Grafik im Security-Seitenkopf', 'meit' ),
+			'type'    => 'select',
+			'options' => array_merge(
+				array( '' => __( 'Automatisch (passend zur Seite, sonst Radar)', 'meit' ) ),
+				function_exists( 'meit_hero_visuals' ) ? meit_hero_visuals() : array()
 			),
 		),
 		'_meit_kicker'       => array(
