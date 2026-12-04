@@ -994,3 +994,50 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .hv-chip--warn .meit-svg {
 	color: #b45309;
 }
+
+/* Über uns (Visitenkarte) und Kontakt (Wochenplan) */
+.meit-light .hv-profile__avatar {
+	background: linear-gradient(135deg, var(--tq), var(--tq-mid));
+	box-shadow: 0 0 0 4px var(--tint);
+	color: var(--on-tq);
+}
+.meit-light .hv-profile__dot {
+	box-shadow: 0 0 0 3px #fff;
+}
+.meit-light .hv-profile__who strong {
+	color: var(--ink);
+}
+.meit-light .hv-profile__who span,
+.meit-light .hv-facts small,
+.meit-light .hv-week__day,
+.meit-light .hv-week__legend {
+	color: var(--slate);
+}
+.meit-light .hv-quote {
+	border-left-color: var(--tq);
+	color: var(--ink);
+}
+.meit-light .hv-open {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .hv-open.is-open {
+	background: rgba(16, 185, 129, 0.12);
+	color: #08724f;
+}
+.meit-light .hv-week__col {
+	background: var(--tint-soft);
+}
+.meit-light .hv-week__bar {
+	background: linear-gradient(180deg, var(--tq), var(--tq-mid));
+}
+.meit-light .hv-week__day.is-today {
+	color: var(--tq-deep);
+}
+.meit-light .hv-week__day.is-today .hv-week__col {
+	background: var(--tint);
+	box-shadow: inset 0 0 0 1.5px rgba(0, 151, 167, 0.55);
+}
+.meit-light .hv-week__now {
+	background: #d97706;
+}

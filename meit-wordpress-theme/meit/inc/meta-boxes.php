@@ -19,7 +19,7 @@ function meit_meta_fields() {
 			'type'    => 'select',
 			'options' => array(
 				''         => __( 'Automatisch (Startseite groß, sonst Standard)', 'meit' ),
-				'default'  => __( 'Standard (dunkel, mit Zoom-Hintergrund)', 'meit' ),
+				'default'  => __( 'Standard (Beitragsbild mit Zoom, rechts Symbol oder Grafik)', 'meit' ),
 				'home'     => __( 'Startseite (groß, Netzwerk-Animation)', 'meit' ),
 				'security' => __( 'Security (Grafik rechts, passend zur Seite)', 'meit' ),
 				'light'    => __( 'Hell (schlicht)', 'meit' ),
@@ -27,10 +27,13 @@ function meit_meta_fields() {
 			),
 		),
 		'_meit_hero_visual'  => array(
-			'label'   => __( 'Grafik im Security-Seitenkopf', 'meit' ),
+			'label'   => __( 'Grafik im Seitenkopf (rechts)', 'meit' ),
 			'type'    => 'select',
 			'options' => array_merge(
-				array( '' => __( 'Automatisch (passend zur Seite, sonst Radar)', 'meit' ) ),
+				array(
+					''     => __( 'Automatisch (passend zur Seite; Security-Kopf sonst Radar)', 'meit' ),
+					'none' => __( 'Keine Grafik (Standard-Kopf zeigt dann das Symbol)', 'meit' ),
+				),
 				function_exists( 'meit_hero_visuals' ) ? meit_hero_visuals() : array()
 			),
 		),

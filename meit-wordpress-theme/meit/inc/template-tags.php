@@ -278,17 +278,21 @@ function meit_hero_visuals() {
 		'passwort' => __( 'Passwort: schwach gegen stark', 'meit' ),
 		'nis2'     => __( 'NIS2: Einstufung in drei Schritten', 'meit' ),
 		'tools'    => __( 'Werkzeugkasten: alle kostenlosen Tools', 'meit' ),
+		'profil'   => __( 'Über uns: Visitenkarte mit Eckdaten', 'meit' ),
+		'kontakt'  => __( 'Kontakt: Erreichbarkeit und Öffnungszeiten', 'meit' ),
 	);
 }
 
 /**
- * Welche Grafik der Security-Seitenkopf einer Seite zeigt.
- * Reihenfolge: Feld „Grafik im Security-Seitenkopf“, sonst passend zur Seite (Adresse), sonst Radar.
+ * Welche Grafik der Seitenkopf einer Seite rechts zeigt.
+ * Reihenfolge: Feld „Grafik im Seitenkopf“, sonst passend zur Seite (Adresse),
+ * sonst im Security-Kopf das Radar und im Standard-Kopf keine Grafik (dann Symbol oder nur Text).
  *
- * @param WP_Post|int|null $post Seite.
- * @return string Schlüssel aus meit_hero_visuals().
+ * @param WP_Post|int|null $post    Seite.
+ * @param string           $context 'security' oder 'default' (Seitenkopf-Stil).
+ * @return string Schlüssel aus meit_hero_visuals() oder '' für keine Grafik.
  */
-function meit_hero_visual( $post ) {
+function meit_hero_visual( $post, $context = 'security' ) {
 	$post    = $post ? get_post( $post ) : null;
 	$visuals = meit_hero_visuals();
 	$visual  = $post ? (string) get_post_meta( $post->ID, '_meit_hero_visual', true ) : '';
@@ -300,23 +304,38 @@ function meit_hero_visual( $post ) {
 			'passwort-check'       => 'passwort',
 			'nis2-check'           => 'nis2',
 			'it-sicherheit-testen' => 'tools',
+			'about'                => 'profil',
+			'ueber-uns'            => 'profil',
+			'contact'              => 'kontakt',
+			'kontakt'              => 'kontakt',
 		);
 		$visual = isset( $by_slug[ $post->post_name ] ) ? $by_slug[ $post->post_name ] : '';
 	}
-	$visual = (string) apply_filters( 'meit_hero_visual', $visual, $post );
-	return isset( $visuals[ $visual ] ) ? $visual : 'radar';
+	$visual = (string) apply_filters( 'meit_hero_visual', $visual, $post, $context );
+	if ( 'none' === $visual ) {
+		return '';
+	}
+	if ( isset( $visuals[ $visual ] ) ) {
+		return $visual;
+	}
+	return 'security' === $context ? 'radar' : '';
 }
 
 /**
- * Grafik des Security-Seitenkopfs ausgeben.
+ * Grafik des Seitenkopfs ausgeben.
  *
- * @param WP_Post|int|null $post Seite.
+ * @param WP_Post|int|null $post    Seite.
+ * @param string           $context 'security' oder 'default'.
+ * @return bool true, wenn eine Grafik ausgegeben wurde.
  */
-function meit_hero_visual_part( $post ) {
-	$file = MEIT_DIR . '/template-parts/hero-visual-' . meit_hero_visual( $post ) . '.php';
-	if ( file_exists( $file ) ) {
-		include $file;
+function meit_hero_visual_part( $post, $context = 'security' ) {
+	$visual = meit_hero_visual( $post, $context );
+	$file   = MEIT_DIR . '/template-parts/hero-visual-' . $visual . '.php';
+	if ( '' === $visual || ! file_exists( $file ) ) {
+		return false;
 	}
+	include $file;
+	return true;
 }
 
 /**

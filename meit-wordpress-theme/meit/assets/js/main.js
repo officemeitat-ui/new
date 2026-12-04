@@ -304,7 +304,8 @@
 		var cfg = window.meitHours;
 		var slots = $$('[data-meit-open]');
 		var dots = $$('[data-meit-open-dot]');
-		if (!cfg || !cfg.days || (!slots.length && !dots.length) || !window.Intl) { return; }
+		var weeks = $$('[data-meit-week]');
+		if (!cfg || !cfg.days || (!slots.length && !dots.length && !weeks.length) || !window.Intl) { return; }
 		var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 		var WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 		var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -358,7 +359,18 @@
 			}
 			return null;
 		};
+		var markWeek = function () {
+			var now = vienna(), wd = now.date.getUTCDay();
+			weeks.forEach(function (w) {
+				var start = +w.getAttribute('data-start') || 360, span = +w.getAttribute('data-span') || 780;
+				var pos = (now.min - start) / span;
+				w.classList.toggle('has-now', pos > 0 && pos < 1);
+				w.style.setProperty('--now', (pos * 100).toFixed(2) + '%');
+				$$('[data-wd]', w).forEach(function (d) { d.classList.toggle('is-today', +d.getAttribute('data-wd') === wd); });
+			});
+		};
 		var render = function () {
+			markWeek();
 			var s = status();
 			if (!s) { return; }
 			slots.forEach(function (el) {

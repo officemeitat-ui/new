@@ -1,7 +1,7 @@
 <?php
 /**
- * Standard-Seitenkopf: dunkel, Beitragsbild mit langsamem Zoom (Ken Burns) oder
- * abstraktes Raster, Symbol der Leistung, Brotkrumen.
+ * Standard-Seitenkopf: Beitragsbild mit langsamem Zoom (Ken Burns) oder Raster mit Logo-Ring,
+ * Brotkrumen. Rechts eine Grafik passend zur Seite (z. B. Über uns, Kontakt) oder das Symbol der Leistung.
  *
  * @package meit
  * @var array $hero
@@ -9,9 +9,10 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$has_image = $hero['post'] && has_post_thumbnail( $hero['post'] );
+$has_image  = $hero['post'] && has_post_thumbnail( $hero['post'] );
+$has_visual = '' !== meit_hero_visual( $hero['post'], 'default' );
 ?>
-<section class="hero hero--default<?php echo $has_image ? ' has-image' : ''; ?>" data-hero>
+<section class="hero hero--default<?php echo $has_image ? ' has-image' : ''; ?><?php echo $has_visual ? ' has-visual' : ''; ?>" data-hero>
 	<div class="hero__bg" data-zoom-scroll aria-hidden="true">
 		<?php if ( $has_image ) : ?>
 			<div class="hero__image">
@@ -47,7 +48,9 @@ $has_image = $hero['post'] && has_post_thumbnail( $hero['post'] );
 			<?php endif; ?>
 			<?php meit_buttons( $hero['buttons'] ); ?>
 		</div>
-		<?php if ( $hero['icon'] ) : ?>
+		<?php if ( $has_visual ) : ?>
+			<?php meit_hero_visual_part( $hero['post'], 'default' ); ?>
+		<?php elseif ( $hero['icon'] ) : ?>
 			<div class="hero__icon-tile" aria-hidden="true" data-tilt>
 				<span class="hero__icon-orbit"></span>
 				<?php echo meit_icon( $hero['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
