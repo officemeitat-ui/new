@@ -208,6 +208,12 @@ add_filter(
 		if ( $css ) {
 			$settings['styles'][] = array( 'css' => str_replace( ':root', ':root,.editor-styles-wrapper', $css ) );
 		}
+		// Heller Farbstil: dieselben Regeln, .meit-light wird zur Editor-Fläche.
+		if ( meit_is_light() && is_readable( MEIT_DIR . '/assets/css/light.css' ) ) {
+			$light = (string) file_get_contents( MEIT_DIR . '/assets/css/light.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$light = str_replace( array( '.fx .meit-light', '.meit-light.fx', '.meit-light' ), array( '.editor-styles-wrapper', '.editor-styles-wrapper', '.editor-styles-wrapper' ), $light );
+			$settings['styles'][] = array( 'css' => $light );
+		}
 		return $settings;
 	}
 );

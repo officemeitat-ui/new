@@ -68,6 +68,9 @@ add_action(
 		wp_enqueue_style( 'meit-content', MEIT_URI . '/assets/css/content.css', array(), meit_asset_version( 'assets/css/content.css' ) );
 		wp_enqueue_style( 'meit-main', MEIT_URI . '/assets/css/main.css', array( 'meit-content' ), meit_asset_version( 'assets/css/main.css' ) );
 		wp_enqueue_style( 'meit-motion', MEIT_URI . '/assets/css/motion.css', array( 'meit-main' ), meit_asset_version( 'assets/css/motion.css' ) );
+		if ( meit_is_light() ) {
+			wp_enqueue_style( 'meit-light', MEIT_URI . '/assets/css/light.css', array( 'meit-main' ), meit_asset_version( 'assets/css/light.css' ) );
+		}
 
 		wp_enqueue_script(
 			'meit-main',
@@ -134,7 +137,7 @@ add_action(
 				esc_url( MEIT_URI . '/assets/fonts/' . $font )
 			);
 		}
-		echo '<meta name="theme-color" content="#0a1220">' . "\n";
+		echo '<meta name="theme-color" content="' . ( meit_is_light() ? '#ffffff' : '#0a1220' ) . '">' . "\n";
 	},
 	1
 );
@@ -207,6 +210,9 @@ add_filter(
 add_filter(
 	'body_class',
 	function ( $classes ) {
+		if ( meit_is_light() ) {
+			$classes[] = 'meit-light';
+		}
 		if ( is_singular() ) {
 			$style     = meit_hero_style( get_queried_object_id() );
 			$classes[] = 'hero-' . sanitize_html_class( $style );

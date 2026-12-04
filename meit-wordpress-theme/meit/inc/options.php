@@ -53,6 +53,7 @@ function meit_defaults() {
 		'seo_fallback'   => true,
 		'schema'         => true,
 		'cta_band'       => true,
+		'color_style'    => 'light',
 		'effects'        => true,
 		'smooth_scroll'  => true,
 		'cursor'         => true,
@@ -75,6 +76,15 @@ function meit_opt( $key ) {
 	$defaults = meit_defaults();
 	$default  = isset( $defaults[ $key ] ) ? $defaults[ $key ] : '';
 	return get_theme_mod( 'meit_' . $key, $default );
+}
+
+/**
+ * Heller Farbstil aktiv? (Standard; Filter `meit_light_style` für Sonderfälle.)
+ *
+ * @return bool
+ */
+function meit_is_light() {
+	return (bool) apply_filters( 'meit_light_style', 'dark' !== meit_opt( 'color_style' ) );
 }
 
 /**
@@ -241,6 +251,29 @@ add_action(
 				)
 			);
 		}
+
+		$wp_customize->add_setting(
+			'meit_color_style',
+			array(
+				'default'           => $defaults['color_style'],
+				'sanitize_callback' => static function ( $value ) {
+					return 'dark' === $value ? 'dark' : 'light';
+				},
+			)
+		);
+		$wp_customize->add_control(
+			'meit_color_style',
+			array(
+				'label'       => __( 'Farbstil', 'meit' ),
+				'description' => __( 'Hell: Weiß und Türkis wie die bisherige meit.at, große Momente in ME-IT-Türkis. Dunkel: Seitenköpfe und Sektionen in Nachtblau (Cyber-Look).', 'meit' ),
+				'section'     => 'meit_features',
+				'type'        => 'radio',
+				'choices'     => array(
+					'light' => __( 'Hell (empfohlen)', 'meit' ),
+					'dark'  => __( 'Dunkel', 'meit' ),
+				),
+			)
+		);
 
 		foreach ( array(
 			'color_accent' => array( __( 'Markenfarbe (Akzent)', 'meit' ), '#00bcd4' ),

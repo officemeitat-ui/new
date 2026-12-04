@@ -588,6 +588,11 @@
 		var visible = true;
 		var raf = 0;
 		var LINK = 130;
+		/* Farben aus dem CSS (heller Farbstil setzt --net-line / --net-node), sonst Türkis auf Dunkel */
+		var css = window.getComputedStyle(hero);
+		var cLine = (css.getPropertyValue('--net-line') || '').trim() || '0,188,212';
+		var cNode = (css.getPropertyValue('--net-node') || '').trim() || '142,240,244';
+		var boost = cNode === '142,240,244' ? 1 : 1.35;
 		var resize = function () {
 			W = canvas.clientWidth;
 			H = canvas.clientHeight;
@@ -629,8 +634,8 @@
 					var dy = a.y - b.y;
 					var d2 = dx * dx + dy * dy;
 					if (d2 < LINK * LINK) {
-						var al = (1 - Math.sqrt(d2) / LINK) * 0.32;
-						ctx.strokeStyle = 'rgba(0,188,212,' + al.toFixed(3) + ')';
+						var al = (1 - Math.sqrt(d2) / LINK) * 0.32 * boost;
+						ctx.strokeStyle = 'rgba(' + cLine + ',' + al.toFixed(3) + ')';
 						ctx.beginPath();
 						ctx.moveTo(a.x, a.y);
 						ctx.lineTo(b.x, b.y);
@@ -641,13 +646,13 @@
 				var ey = a.y - mouse.y;
 				var e2 = ex * ex + ey * ey;
 				if (e2 < 190 * 190) {
-					ctx.strokeStyle = 'rgba(142,240,244,' + ((1 - Math.sqrt(e2) / 190) * 0.55).toFixed(3) + ')';
+					ctx.strokeStyle = 'rgba(' + cNode + ',' + ((1 - Math.sqrt(e2) / 190) * 0.55).toFixed(3) + ')';
 					ctx.beginPath();
 					ctx.moveTo(a.x, a.y);
 					ctx.lineTo(mouse.x, mouse.y);
 					ctx.stroke();
 				}
-				ctx.fillStyle = 'rgba(142,240,244,0.75)';
+				ctx.fillStyle = 'rgba(' + cNode + ',0.75)';
 				ctx.beginPath();
 				ctx.arc(a.x, a.y, a.r, 0, 6.2832);
 				ctx.fill();

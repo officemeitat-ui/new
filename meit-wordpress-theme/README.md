@@ -17,6 +17,8 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 (`/phishing-test/`), ein **Passwort-Check mit Passphrasen-Generator** (`/passwort-check/`) und die Übersichtsseite
 **„IT-Sicherheit selbst testen“** (`/it-sicherheit-testen/`) mit allen kostenlosen Tools. Seit 2.7: der **NIS2-Check**
 (`/nis2-check/`) – in zwei Minuten sehen, ob ein Betrieb unter das österreichische NISG 2026 fällt und was bis wann zu tun ist.
+Seit 2.8: der **helle Farbstil** – Weiß und ME-IT-Türkis wie auf der bisherigen meit.at, freundlicher und heller. Der dunkle
+„Cyber-Look“ bleibt im Customizer wählbar.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -26,6 +28,7 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.8 | **Farbstil „Hell“** (Standard): Seitenköpfe hell mit zartem Türkis-Verlauf, Netzwerk-Animation und Status-Karten in Türkis auf Weiß · Sektionen, die bisher nachtblau waren, sind jetzt **helltürkis** · große Momente – Statement „Wir schon.“, Zoom-Statement, Laufschrift-Band, dritte Stapel-Karte, Kontaktkarte, empfohlenes Paket und der Abschluss **„Reden wir über Ihre IT.“** – in kräftigem **ME-IT-Türkis** mit dunkler Schrift und einer Markierung wie mit dem Leuchtstift · Mega-Menü, Handy-Menü, Schnellsuche (Strg+K), Ausfallkosten-Rechner, Einzugsgebiet-Karte, Ratgeber-Hilfekasten und 404-Seite ebenfalls hell · Türkis-Hervorhebungen in Überschriften kräftiger, damit sie auf Weiß gut lesbar sind (Kontrast nach WCAG geprüft) · Cursor-Begleiter als türkiser Ring · Der Editor zeigt die Seiten im gewählten Stil, die Stil-Namen passen sich an („Sektion (helltürkis)“, „Farbwechsel: wird beim Hineinscrollen türkis“) · **Umschalten** unter Design → Customizer → „ME-IT SEO & Effekte“ → **Farbstil**: „Hell (empfohlen)“ oder „Dunkel“ – Inhalte bleiben gleich, nur die Farben ändern sich |
 | Neu in 2.7 | **NIS2-Check** (Block + Seite `/nis2-check/`): In drei kurzen Schritten – Branche, Mitarbeitende, Umsatz und Bilanzsumme – zeigt der Check, ob ein Betrieb nach dem **NISG 2026** als **wesentliche** oder **wichtige Einrichtung** gilt, nicht direkt betroffen ist oder als **Zulieferer** indirekt Nachweise liefern muss. Alle 18 Sektoren aus Anlage 1 und 2 sind drin, dazu die Sonderfälle Kommunikationsnetze, Vertrauensdienste, DNS/TLD und öffentliche Verwaltung. Die **Branchen-Suche** findet den Sektor auch über Alltagswörter („Ordination“, „Kläranlage“, „Bäckerei“, „Systemhaus“). Je nach Branche gibt es Hinweise zu DORA (Banken), Gesundheitswesen, Konzernzugehörigkeit und Bescheid-Einstufung. Im Ergebnis stehen eine **Zeitleiste mit Live-Countdown** bis zur Registrierung und zur Selbstdeklaration, ab wann Prüfungen möglich sind, die **zehn Mindestmaßnahmen** mit Links zu den passenden Leistungen, **Meldefristen 24 h / 72 h / 1 Monat**, Strafrahmen und die Verantwortung der Geschäftsführung. Bedienbar per Tastatur (Enter = weiter, im Ergebnis Escape = zurück), am Handy mit großen Auswahl-Kacheln. Ohne JavaScript erscheint eine vollständige Regel-Tabelle. Nichts wird gespeichert oder gesendet · **Seite „NIS2-Check“** mit Kurz-gesagt-Antwort, „Wer betroffen ist“, sechs Schritten, Maßnahmen-Tabelle, Fristen, Strafen, Lieferkette, acht FAQ und Quellen (RIS, WKO, EUR-Lex) · eingebunden im **Mega-Menü** (Firmenkunden › IT-Sicherheit, „Neu“), in der Fußzeile, in der **Tools-Übersicht** (jetzt sieben Werkzeuge), in der Schnellsuche, beim Lexikon-Begriff **NIS2** und in den FAQ von EDR/MDR/SOC und IT-Notfall · Vorlage **„NIS2-Check“** im Baukasten · **Cookie-Richtlinie** und Link **„Cookie-Einstellungen“** (Real Cookie Banner) in der Fußzeile – damit sind alle 25 Seiten der bisherigen Website eingebunden |
 | Neu in 2.6 | **Phishing-Test** (Block + Seite `/phishing-test/`): neun nachgebaute Mails und SMS, wie sie in Österreich täglich ankommen – gefälschte Microsoft-Warnung, Chef-Masche, Paket-SMS, falsche FinanzOnline-Rückerstattung, geänderte Lieferanten-Bankdaten, ZIP-„Mahnung“ und dazwischen echte Nachrichten. Pro Nachricht „Echt“ oder „Phishing“ wählen, danach werden die Warnzeichen **direkt in der Mail markiert** und erklärt; Links zeigen beim Darüberfahren (am Handy: Antippen) ihr wahres Ziel. Am Ende Ergebnis-Ring, fünf Regeln, Buttons zu Schulung und IT-Notfall. Ohne JavaScript: alle Nachrichten mit aufklappbarer Auflösung · **Passwort-Check** (Block + Seite `/passwort-check/`): schätzt die Zeit zum Knacken so, wie Angreifer wirklich vorgehen – erkennt häufige Passwörter, Namen, deutsche Wörter, Jahreszahlen, Tastaturfolgen wie „qwertz“, Muster wie „Sommer2026!“ – mit Stärke-Balken und konkreten Tipps; nichts verlässt den Browser · **Passphrasen-Generator**: 5–8 zufällige deutsche Wörter (sicherer Zufall des Browsers), Trennzeichen und Zahl wählbar, Kopieren-Knopf, „Im Check testen“ · **Übersicht „IT-Sicherheit selbst testen“** (`/it-sicherheit-testen/`) mit allen Tools und eingebautem Ausfallkosten-Rechner, im Mega-Menü „Firmenkunden“, Spalte IT-Sicherheit („Neu“), und in der Fußzeile; Brotkrumen Startseite › IT-Sicherheit selbst testen › Tool · Ratgeber „Phishing erkennen“ verlinkt auf den Test · **Datum immer auf Deutsch** („4. Dezember 2026“, mit „Jänner“) – unabhängig von der WordPress-Sprache |
 | Neu in 2.5 | **IT-Lexikon** (`/it-lexikon/`): 38 Fachbegriffe von 3-2-1-Regel bis Zero-Day in einfachem Deutsch, mit A–Z-Leiste, Sofort-Filter (findet auch „2FA“, „MFA“ oder „Schadsoftware“), Sprungmarken und Link zur passenden Leistung oder zum Ratgeber-Artikel; für Google und KI-Suche als *DefinedTermSet* ausgezeichnet · **Begriffe im Text erklärt**: Kommt ein Fachbegriff in einem Text vor, ist das erste Vorkommen dezent unterstrichen – ein Klick öffnet ein kleines Erklär-Kästchen mit Link ins Lexikon (Tastatur und Screenreader inklusive, abschaltbar im Customizer) · Begriffe **pflegen wie Seiten**: eigener Menüpunkt „IT-Lexikon“ im Admin (Titel, „Kurz erklärt“, Text, andere Schreibweisen, passende Seite) · Begriffe auch in der **Schnellsuche** (Strg+K) · **Ausfallkosten-Rechner** (Block + Vorlage): Mitarbeitende, Dauer, Stundensatz, wie stark die Arbeit stillsteht und optional entgangener Umsatz – das Ergebnis zählt live hoch, am Handy bleibt der Betrag unten sichtbar; ohne JavaScript steht eine Beispielrechnung da. Eingebaut auf der Startseite und auf der Seite IT-Risikoanalyse |
@@ -49,7 +52,7 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 | Rücksicht 2.0 | Bei „Bewegung reduzieren“ sind alle Effekte aus (keine Laufschrift-Bewegung, kein Pinnen, kein weiches Scrollen); ohne JavaScript ist alles lesbar. Am Handy: Wischen statt Pinnen, kein Cursor, kein weiches Scrollen |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.7): Performance 94–98 (Tool-Seiten inkl. NIS2-Check: 97),
+**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.8, heller und dunkler Stil gleich schnell): Performance 93–98 (Tool-Seiten inkl. NIS2-Check: 96–97),
 Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
 (LCP = FCP). Alle ~2.700 Blöcke auf 35 Seiten und 3 Artikeln öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
 
@@ -73,6 +76,12 @@ Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser ersc
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--posts|--skip-posts] [--publish-posts] [--overwrite-posts]`
+
+**Update auf 2.8:** Theme-ZIP hochladen („Aktuelle Version ersetzen“) – fertig. Die Website erscheint sofort im **hellen Farbstil**;
+Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will: Design → Customizer → „ME-IT SEO & Effekte“ →
+**Farbstil** → „Dunkel“. Für Entwickler: Filter `meit_light_style` (true/false) überstimmt die Einstellung, die Farben des hellen
+Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
+Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
 
 **Update auf 2.7:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter **Design → ME-IT Inhalte**:
 - bei den Seiten **NIS2-Check** anhaken, dazu **„Hauptmenü … anlegen“** (bringt den Menüpunkt „NIS2-Check“ in Firmenkunden › IT-Sicherheit);
@@ -279,7 +288,7 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
   - Block-Stile für Gruppen: „Farbwechsel“, „Statement“, „Horizontal scrollen“, „Stapel-Karten“. Für Absätze:
     „Riesen-Laufschrift“ (Begriffe mit · trennen) und „Statement groß“.
   - Block „Leistungsliste groß“: Liste der Seiten per Slug, die Bilder sind die Beitragsbilder.
-  - Vorlagen: Statement, Laufschrift hell/dunkel, Leistungsliste, Horizontal-Scroll, Stapel-Karten, Große Zahlen.
+  - Vorlagen: Statement, Laufschrift hell/dunkel (im hellen Farbstil: auf Türkis), Leistungsliste, Horizontal-Scroll, Stapel-Karten, Große Zahlen.
   - **Große Zahlen nur mit echten Werten** – keine geschätzten Kundenzahlen oder Prozentangaben.
 - **Einzugsgebiet-Karte**: + → „ME-IT Baukasten“ → „Einzugsgebiet-Karte“ oder Vorlage „Einzugsgebiet-Karte“. Orte und
   Koordinaten stehen in `inc/area-map.php` (Funktion `meit_area_places`, per Filter erweiterbar).
@@ -290,7 +299,7 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 - **Form-Übergänge**: Sektion (Gruppe) auswählen → „ME-IT: Animation & Sichtbarkeit“ → „Übergang zur Nachbar-Sektion“.
 - **Kundenstimmen**: nur echte Zitate mit Einverständnis der Kunden verwenden (Vorlage „Kundenstimmen“).
 - **Block-Stile**:
-  - Gruppe: Sektion (weiß/hellgrau/dunkel), Karte, Glas-Karte
+  - Gruppe: Sektion (weiß/hellgrau/dunkel – im hellen Farbstil „helltürkis“), Karte, Glas-Karte
   - Liste: Häkchen-Liste
   - Bild: Zoom beim Scrollen
 - **Seitenkopf je Seite**: Feld „ME-IT: Seitenkopf & SEO“ unter dem Editor. Das **Beitragsbild** wird zum Hintergrund im Seitenkopf.
@@ -319,7 +328,7 @@ meit/
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, posts.php (Ratgeber-Artikel), extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), templates.php (Seitenvorlagen), glossary.php (IT-Lexikon),
                     helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, motion, editor, chat, admin, frontend-edit, lexikon, tools),
+  assets/           css (content, main, motion, light [heller Farbstil], editor, chat, admin, frontend-edit, lexikon, tools),
                     js (main, motion, editor, editor-checks, frontend-edit, chat, check, search, lexikon, ausfall,
                         phishing, passwort, nis2, vendor/lenis),
                     fonts, icons, img

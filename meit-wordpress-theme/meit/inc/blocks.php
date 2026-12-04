@@ -13,13 +13,15 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	function () {
+		// Im hellen Farbstil erscheinen die „dunklen“ Stile helltürkis bzw. türkis – die Namen sagen das auch.
+		$light        = function_exists( 'meit_is_light' ) && meit_is_light();
 		$group_styles = array(
 			'section'      => __( 'Sektion (weiß)', 'meit' ),
 			'section-mist' => __( 'Sektion (hellgrau)', 'meit' ),
-			'section-dark' => __( 'Sektion (dunkel)', 'meit' ),
+			'section-dark' => $light ? __( 'Sektion (helltürkis)', 'meit' ) : __( 'Sektion (dunkel)', 'meit' ),
 			'card'         => __( 'Karte', 'meit' ),
-			'card-glass'   => __( 'Glas-Karte (für dunkle Sektionen)', 'meit' ),
-			'switch-dark'  => __( 'Farbwechsel: wird beim Hineinscrollen dunkel', 'meit' ),
+			'card-glass'   => $light ? __( 'Glas-Karte (für helltürkise Sektionen)', 'meit' ) : __( 'Glas-Karte (für dunkle Sektionen)', 'meit' ),
+			'switch-dark'  => $light ? __( 'Farbwechsel: wird beim Hineinscrollen türkis', 'meit' ) : __( 'Farbwechsel: wird beim Hineinscrollen dunkel', 'meit' ),
 			'statement'    => __( 'Statement: bleibt stehen, Text füllt sich', 'meit' ),
 			'hscroll'      => __( 'Horizontal scrollen (Karten nebeneinander)', 'meit' ),
 			'stack'        => __( 'Stapel-Karten (schieben sich übereinander)', 'meit' ),
@@ -242,7 +244,7 @@ add_action(
 				),
 			),
 			'statement'        => array(
-				__( 'Statement: Sektion wird dunkel, Text füllt sich beim Scrollen', 'meit' ),
+				$light ? __( 'Statement: Sektion wird türkis, Text füllt sich beim Scrollen', 'meit' ) : __( 'Statement: Sektion wird dunkel, Text füllt sich beim Scrollen', 'meit' ),
 				meit_b_statement( 'Unser Versprechen', 'Ein starker Satz, der hängen bleibt. <em>Mit Akzent.</em> Er füllt sich Wort für Wort, während man scrollt.' ),
 			),
 			'laufschrift'      => array(
@@ -250,7 +252,7 @@ add_action(
 				meit_b_ticker( 'IT-Betreuung · Cyber Security · Backup · Microsoft 365 · Netzwerk · Telefonie' ),
 			),
 			'laufschrift-dunkel' => array(
-				__( 'Riesen-Laufschrift dunkel', 'meit' ),
+				$light ? __( 'Riesen-Laufschrift auf Türkis', 'meit' ) : __( 'Riesen-Laufschrift dunkel', 'meit' ),
 				meit_b_ticker( 'Persönlich · Vorausschauend · Ehrlich · Aus Hallein', 'dark' ),
 			),
 			'leistungsliste'   => array(
