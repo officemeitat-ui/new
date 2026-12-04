@@ -249,7 +249,7 @@ figure {
 	max-width: 100% !important;
 	break-inside: avoid;
 }
-.entry-content a[href^="http"]:not([href*="meit.at"])::after {
+.entry-content a.meit-print-ext::after {
 	content: " (" attr(href) ")";
 	font-size: 0.82em;
 	word-break: break-all;

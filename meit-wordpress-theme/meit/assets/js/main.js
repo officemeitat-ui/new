@@ -470,6 +470,11 @@
 			opened = $$('details:not([open])');
 			opened.forEach(function (d) { d.open = true; });
 			$$('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+			// Nur Links auf fremde Seiten (Quellen, Behörden) zeigen auf Papier ihre Adresse –
+			// egal, unter welcher Domain die Website gerade läuft (auch auf Staging).
+			$$('.entry-content a[href^="http"]').forEach(function (a) {
+				if (a.hostname && a.hostname !== location.hostname) { a.classList.add('meit-print-ext'); }
+			});
 		});
 		window.addEventListener('afterprint', function () {
 			opened.forEach(function (d) { d.open = false; });
