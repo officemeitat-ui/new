@@ -1,0 +1,578 @@
+/* ME-IT IT-Lexikon: Lexikon-Seite (A–Z) und Erklärungen im Text */
+
+/* ---------- Lexikon-Seite ---------- */
+
+.meit-lex {
+	position: relative;
+	--lex-top: calc(var(--header-space, 92px) + 0.75rem);
+}
+
+body.admin-bar .meit-lex {
+	--lex-top: calc(var(--header-space, 92px) + 0.75rem + var(--wp-admin--admin-bar--height, 32px));
+}
+
+body:has(.site-header.is-hidden) .meit-lex {
+	--lex-top: 0.75rem;
+}
+
+body.admin-bar:has(.site-header.is-hidden) .meit-lex {
+	--lex-top: calc(0.75rem + var(--wp-admin--admin-bar--height, 32px));
+}
+
+.meit-lex__bar {
+	position: sticky;
+	top: var(--lex-top);
+	z-index: 20;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 0.9rem;
+	margin: 0 0 0.75rem;
+	padding: 0.55rem;
+	border: 1px solid var(--line);
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.88);
+	-webkit-backdrop-filter: blur(14px) saturate(1.4);
+	backdrop-filter: blur(14px) saturate(1.4);
+	box-shadow: var(--shadow-soft);
+	transition: top 0.35s var(--ease);
+}
+
+.meit-lex__search {
+	position: relative;
+	flex: 1 1 15rem;
+	max-width: 22rem;
+}
+
+.meit-lex__search[hidden] {
+	display: none;
+}
+
+.meit-lex__search .meit-svg {
+	position: absolute;
+	z-index: 1;
+	top: 50%;
+	left: 0.95rem;
+	width: 18px;
+	height: 18px;
+	color: var(--cyan-dark);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.meit-lex .meit-lex__search input[type="search"] {
+	width: 100%;
+	height: 2.75rem;
+	margin: 0;
+	padding: 0 1rem 0 2.6rem;
+	border: 1px solid rgba(10, 18, 32, 0.14);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ink);
+	font: inherit;
+	font-size: 1rem;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meit-lex .meit-lex__search input[type="search"]::placeholder {
+	color: #6b7588;
+}
+
+.meit-lex .meit-lex__search input[type="search"]:focus {
+	border-color: var(--cyan-dark);
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.22);
+}
+
+.meit-lex__az {
+	display: flex;
+	flex: 999 1 18rem;
+	flex-wrap: wrap;
+	gap: 2px;
+}
+
+.meit-lex__az a,
+.meit-lex__az span {
+	display: inline-grid;
+	place-items: center;
+	min-width: 2rem;
+	height: 2rem;
+	padding: 0 0.35rem;
+	border-radius: 9px;
+	font-family: var(--font-display);
+	font-size: 0.92rem;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	text-decoration: none;
+}
+
+.meit-lex__az a {
+	color: var(--ink);
+	transition: background 0.2s ease, color 0.2s ease;
+}
+
+.meit-lex__az a:hover,
+.meit-lex__az a:focus-visible {
+	background: rgba(0, 188, 212, 0.14);
+	color: var(--cyan-dark);
+}
+
+.meit-lex__az a:focus-visible {
+	outline: 2px solid var(--cyan-dark);
+	outline-offset: 1px;
+}
+
+.meit-lex__az span,
+.meit-lex__az a.is-off {
+	color: #b3bcc9;
+	pointer-events: none;
+}
+
+.meit-lex__status {
+	margin: 0 0 0.5rem;
+	padding-left: 0.4rem;
+	color: var(--slate);
+	font-size: 0.88rem;
+}
+
+.meit-lex__status:empty {
+	display: none;
+}
+
+.meit-lex__none {
+	margin: 1.5rem 0;
+	padding: 1.4rem 1.6rem;
+	border-radius: var(--radius);
+	background: var(--mist);
+	text-align: center;
+}
+
+.meit-lex__none[hidden] {
+	display: none;
+}
+
+.meit-lex__none p {
+	margin: 0;
+}
+
+.meit-lex__none a {
+	color: var(--cyan-dark);
+	font-weight: 600;
+}
+
+.meit-lex__group {
+	display: grid;
+	grid-template-columns: clamp(3.5rem, 8vw, 6.5rem) minmax(0, 1fr);
+	gap: clamp(1rem, 3vw, 2.5rem);
+	margin-top: 1.25rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid var(--line);
+	scroll-margin-top: calc(var(--lex-top) + 5rem);
+}
+
+.meit-lex__group[hidden] {
+	display: none;
+}
+
+.meit-lex .meit-lex__letter {
+	position: sticky;
+	top: calc(var(--lex-top) + 5.5rem);
+	align-self: start;
+	margin: 0;
+	color: var(--cyan-dark);
+	font-family: var(--font-display);
+	font-size: clamp(2.6rem, 6vw, 4.5rem);
+	font-weight: 600;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+	transition: top 0.35s var(--ease);
+}
+
+.meit-lex__list {
+	min-width: 0;
+}
+
+.meit-lex__term {
+	position: relative;
+	padding: 0.2rem 0 1.5rem;
+	scroll-margin-top: calc(var(--lex-top) + 5.5rem);
+}
+
+.meit-lex__term + .meit-lex__term {
+	padding-top: 1.4rem;
+	border-top: 1px dashed rgba(10, 18, 32, 0.1);
+}
+
+.meit-lex__term[hidden] {
+	display: none;
+}
+
+.meit-lex__term::before {
+	content: "";
+	position: absolute;
+	inset: 0 -1rem;
+	z-index: -1;
+	border-radius: 16px;
+	background: rgba(0, 188, 212, 0.1);
+	opacity: 0;
+	pointer-events: none;
+}
+
+.meit-lex__term.is-flash::before {
+	animation: meit-lex-flash 2.4s var(--ease) both;
+}
+
+@keyframes meit-lex-flash {
+	0%,
+	35% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+	}
+}
+
+.meit-lex .meit-lex__title {
+	margin: 0 0 0.3rem;
+	font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+	line-height: 1.3;
+}
+
+.meit-lex__anchor {
+	color: inherit;
+	text-decoration: none;
+}
+
+.meit-lex__anchor::after {
+	content: "#";
+	margin-left: 0.4em;
+	color: var(--cyan-dark);
+	font-weight: 500;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.meit-lex__anchor:hover::after,
+.meit-lex__anchor:focus-visible::after {
+	opacity: 0.7;
+}
+
+.meit-lex__term.is-title-hit .meit-lex__anchor {
+	color: var(--cyan-dark);
+}
+
+.meit-lex .meit-lex__also {
+	margin: 0 0 0.65rem;
+	color: var(--slate);
+	font-size: 0.86rem;
+}
+
+.meit-lex .meit-lex__short {
+	max-width: 68ch;
+	margin: 0 0 0.7rem;
+	padding-left: 0.95rem;
+	border-left: 3px solid var(--cyan);
+	color: var(--ink);
+	font-size: clamp(1.02rem, 1.3vw, 1.1rem);
+	font-weight: 500;
+	line-height: 1.6;
+}
+
+.meit-lex__text p {
+	max-width: 68ch;
+	margin: 0 0 0.65rem;
+	color: var(--slate);
+	line-height: 1.7;
+}
+
+.meit-lex .meit-lex__more,
+.meit-lex .meit-lex__edit {
+	margin: 0.35rem 0 0;
+}
+
+.meit-lex__more a {
+	color: var(--cyan-dark);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.meit-lex__more a:hover,
+.meit-lex__more a:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.meit-lex__edit a {
+	color: var(--slate);
+	font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+	.meit-lex__bar {
+		flex-wrap: nowrap;
+		flex-direction: column;
+		align-items: stretch;
+		padding: 0.45rem;
+		border-radius: 16px;
+	}
+
+	.meit-lex__search {
+		flex: none;
+		max-width: none;
+	}
+
+	.meit-lex .meit-lex__search input[type="search"] {
+		height: 2.5rem;
+	}
+
+	.meit-lex__az {
+		flex: none;
+		flex-wrap: nowrap;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+		mask-image: linear-gradient(90deg, #000 85%, transparent);
+	}
+
+	.meit-lex__az::-webkit-scrollbar {
+		display: none;
+	}
+
+	.meit-lex__az span {
+		display: none;
+	}
+
+	.meit-lex__az a {
+		flex: none;
+	}
+
+	.meit-lex__group {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.35rem;
+		scroll-margin-top: calc(var(--lex-top) + 7rem);
+	}
+
+	.meit-lex .meit-lex__letter {
+		position: static;
+		font-size: 2.2rem;
+	}
+
+	.meit-lex__term {
+		scroll-margin-top: calc(var(--lex-top) + 7rem);
+	}
+
+	.meit-lex__term::before {
+		inset: 0 -0.6rem;
+	}
+}
+
+/* ---------- Erklärungen im Text ---------- */
+
+.entry-content .meit-term {
+	display: inline;
+	min-height: 0;
+	margin: 0;
+	padding: 0 0.06em;
+	border: 0;
+	border-radius: 4px;
+	background: none;
+	box-shadow: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: inherit;
+	text-transform: inherit;
+	text-decoration: underline dotted;
+	text-decoration-color: var(--cyan);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.22em;
+	cursor: help;
+	transition: background-color 0.2s ease;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.entry-content .meit-term:hover,
+.entry-content .meit-term.is-open {
+	background: rgba(0, 188, 212, 0.13);
+	text-decoration-style: solid;
+}
+
+.entry-content .meit-term:focus-visible {
+	outline: 2px solid var(--cyan-dark);
+	outline-offset: 2px;
+}
+
+.meit-term-pop {
+	position: fixed;
+	inset: auto;
+	z-index: 1000;
+	box-sizing: border-box;
+	width: min(21rem, calc(100vw - 24px));
+	height: auto;
+	margin: 0;
+	padding: 1rem 2.4rem 1.05rem 1.15rem;
+	overflow: visible;
+	border: 1px solid rgba(0, 206, 212, 0.35);
+	border-radius: 16px;
+	background: #0a1220;
+	box-shadow: 0 26px 60px -22px rgba(10, 18, 32, 0.6);
+	color: #d6dfea;
+	font-family: var(--wp--preset--font-family--body, "Inter", system-ui, sans-serif);
+	font-size: 0.95rem;
+	font-style: normal;
+	font-weight: 400;
+	line-height: 1.55;
+	letter-spacing: normal;
+	text-align: left;
+	text-transform: none;
+	text-shadow: none;
+	white-space: normal;
+	opacity: 0;
+	transform: translateY(6px);
+	transition: opacity 0.18s ease, transform 0.25s var(--ease);
+}
+
+.meit-term-pop.is-above {
+	transform: translateY(-6px);
+}
+
+.meit-term-pop.is-in {
+	opacity: 1;
+	transform: none;
+}
+
+.meit-term-pop::before {
+	content: "";
+	position: absolute;
+	top: -7px;
+	left: var(--arrow, 50%);
+	width: 12px;
+	height: 12px;
+	border-top: 1px solid rgba(0, 206, 212, 0.35);
+	border-left: 1px solid rgba(0, 206, 212, 0.35);
+	background: #0a1220;
+	transform: translateX(-50%) rotate(45deg);
+}
+
+.meit-term-pop.is-above::before {
+	top: auto;
+	bottom: -7px;
+	transform: translateX(-50%) rotate(225deg);
+}
+
+.meit-term-pop__kicker {
+	display: block;
+	margin-bottom: 0.15rem;
+	color: var(--cyan-2);
+	font-family: var(--font-display);
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+
+.meit-term-pop__title {
+	display: block;
+	margin-bottom: 0.3rem;
+	color: #fff;
+	font-family: var(--font-display);
+	font-size: 1.08rem;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.meit-term-pop__text {
+	display: block;
+}
+
+.meit-term-pop__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.3rem 1rem;
+	margin-top: 0.7rem;
+}
+
+.meit-term-pop__links:empty {
+	display: none;
+}
+
+.meit-term-pop a {
+	color: var(--cyan-2);
+	font-size: 0.88rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.meit-term-pop a:hover,
+.meit-term-pop a:focus-visible {
+	color: #fff;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.meit-term-pop__more {
+	color: #b9c6d6 !important;
+	font-weight: 500 !important;
+}
+
+.meit-term-pop__close {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.06);
+	color: #9fb0c3;
+	font-size: 1.1rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.meit-term-pop__close:hover,
+.meit-term-pop__close:focus-visible {
+	background: rgba(255, 255, 255, 0.14);
+	color: #fff;
+}
+
+.meit-term-pop__close:focus-visible,
+.meit-term-pop a:focus-visible {
+	outline: 2px solid var(--cyan-2);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.meit-lex__bar,
+	.meit-lex .meit-lex__letter,
+	.meit-term-pop {
+		transition: none;
+	}
+
+	.meit-term-pop,
+	.meit-term-pop.is-above {
+		transform: none;
+	}
+
+	.meit-lex__term.is-flash::before {
+		animation-duration: 0.01s;
+		opacity: 0;
+	}
+}
+
+@media print {
+	.meit-lex__bar,
+	.meit-lex__edit,
+	.meit-term-pop {
+		display: none !important;
+	}
+
+	.entry-content .meit-term {
+		text-decoration: none;
+	}
+}

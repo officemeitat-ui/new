@@ -2254,3 +2254,308 @@ ul.is-style-todo > li::before {
 		scroll-snap-align: start;
 	}
 }
+
+/* ---------- Ausfallkosten-Rechner (Block meit/ausfallrechner) ---------- */
+
+.meit-ausfall {
+	max-width: 1080px;
+	margin-inline: auto;
+	color: var(--ink);
+}
+.meit-ausfall__intro {
+	max-width: 46rem;
+	margin-bottom: clamp(1.2rem, 3vw, 2rem);
+}
+.meit-ausfall__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0 0 0.5rem;
+	color: var(--cyan-dark);
+	font-family: var(--font-display);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.meit-ausfall__eyebrow .meit-svg {
+	width: 1.35em;
+	height: 1.35em;
+}
+.meit-ausfall .meit-ausfall__title {
+	margin: 0 0 0.6rem;
+	font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+.meit-ausfall__lead {
+	margin: 0;
+	color: var(--slate);
+	font-size: clamp(1rem, 1.3vw, 1.1rem);
+	line-height: 1.65;
+}
+.meit-ausfall__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	gap: clamp(1rem, 3vw, 2rem);
+	align-items: start;
+}
+.meit-ausfall__form {
+	display: grid;
+	gap: 1.5rem;
+	margin: 0;
+	padding: clamp(1.2rem, 3vw, 2rem);
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: var(--shadow-soft), 0 0 0 1px var(--line);
+}
+.meit-ausfall__field {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.meit-ausfall__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.2rem 1rem;
+}
+.meit-ausfall__row label,
+.meit-ausfall__impact legend {
+	padding: 0;
+	color: var(--ink);
+	font-size: 0.98rem;
+	font-weight: 600;
+}
+.meit-ausfall__row output {
+	color: var(--cyan-dark);
+	font-family: var(--font-display);
+	font-size: 1rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+.meit-ausfall__hint {
+	margin: 0.3rem 0 0;
+	color: var(--slate);
+	font-size: 0.82rem;
+	line-height: 1.5;
+}
+.meit-ausfall input[type="range"] {
+	--fill: 50%;
+	display: block;
+	width: 100%;
+	height: 28px;
+	margin: 0.45rem 0 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.meit-ausfall input[type="range"]::-webkit-slider-runnable-track {
+	height: 6px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--cyan) 0, var(--cyan-2) var(--fill), rgba(10, 18, 32, 0.1) var(--fill));
+}
+.meit-ausfall input[type="range"]::-webkit-slider-thumb {
+	width: 24px;
+	height: 24px;
+	margin-top: -9px;
+	border: 2px solid var(--cyan-dark);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 4px 12px -4px rgba(0, 122, 135, 0.6);
+	transition: transform 0.2s var(--ease);
+	-webkit-appearance: none;
+	appearance: none;
+}
+.meit-ausfall input[type="range"]:active::-webkit-slider-thumb {
+	transform: scale(1.12);
+}
+.meit-ausfall input[type="range"]::-moz-range-track {
+	height: 6px;
+	border-radius: 999px;
+	background: rgba(10, 18, 32, 0.1);
+}
+.meit-ausfall input[type="range"]::-moz-range-progress {
+	height: 6px;
+	border-radius: 999px;
+	background: var(--cyan);
+}
+.meit-ausfall input[type="range"]::-moz-range-thumb {
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--cyan-dark);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 4px 12px -4px rgba(0, 122, 135, 0.6);
+}
+.meit-ausfall input[type="range"]:focus {
+	border: 0;
+	outline: none;
+	box-shadow: none;
+}
+.meit-ausfall input[type="range"]:focus-visible::-webkit-slider-thumb {
+	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.35);
+}
+.meit-ausfall input[type="range"]:focus-visible::-moz-range-thumb {
+	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.35);
+}
+.meit-ausfall__impact legend {
+	margin-bottom: 0.6rem;
+}
+.meit-ausfall__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.meit-ausfall__chip {
+	position: relative;
+	margin: 0;
+	cursor: pointer;
+}
+.meit-ausfall__chip input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.meit-ausfall__chip span {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.4em;
+	padding: 0.55rem 0.95rem;
+	border: 1.5px solid rgba(10, 18, 32, 0.14);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--slate);
+	font-size: 0.92rem;
+	font-weight: 500;
+	transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.meit-ausfall__chip small {
+	color: #5f6b7e;
+	font-size: 0.78rem;
+}
+.meit-ausfall__chip:hover span {
+	border-color: rgba(0, 122, 135, 0.5);
+}
+.meit-ausfall__chip input:checked + span {
+	border-color: var(--cyan-dark);
+	background: rgba(0, 188, 212, 0.1);
+	color: var(--ink);
+}
+.meit-ausfall__chip input:focus-visible + span {
+	outline: 2px solid var(--cyan-dark);
+	outline-offset: 2px;
+}
+.meit-ausfall__result {
+	position: sticky;
+	top: calc(var(--header-space, 92px) + 1rem);
+	padding: clamp(1.4rem, 3vw, 2.2rem);
+	border-radius: var(--radius);
+	background: var(--ink) radial-gradient(120% 120% at 80% 0%, #10304a 0%, var(--ink) 55%);
+	box-shadow: var(--shadow-lift);
+	color: #fff;
+}
+.meit-ausfall .meit-ausfall__label {
+	margin: 0;
+	color: var(--cyan-2);
+	font-family: var(--font-display);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.meit-ausfall .meit-ausfall__total {
+	margin: 0.35rem 0 1.1rem;
+	color: #fff;
+	font-family: var(--font-display);
+	font-size: clamp(2.5rem, 5vw, 3.6rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+.meit-ausfall__rows {
+	margin: 0 0 1.1rem;
+}
+.meit-ausfall__rows div {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.6rem 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	transition: opacity 0.25s;
+}
+.meit-ausfall__rows dt {
+	color: #b9c6d6;
+	font-size: 0.92rem;
+}
+.meit-ausfall__rows dd {
+	margin: 0;
+	color: #fff;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.meit-ausfall:not(.has-revenue) .meit-ausfall__rows div:nth-child(2) {
+	opacity: 0.6;
+}
+.meit-ausfall .meit-ausfall__note {
+	margin: 0 0 1.3rem;
+	color: #a9b7c8;
+	font-size: 0.82rem;
+	line-height: 1.55;
+}
+.meit-ausfall__cta {
+	width: 100%;
+}
+.meit-ausfall__mini {
+	display: none;
+}
+@media (max-width: 860px) {
+	.meit-ausfall__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.meit-ausfall__result {
+		position: static;
+	}
+	/* Am Handy läuft das Ergebnis beim Schieben unten mit. */
+	.meit-ausfall__mini {
+		position: sticky;
+		bottom: 0.75rem;
+		z-index: 2;
+		display: flex;
+		flex-direction: row-reverse;
+		align-items: baseline;
+		justify-content: flex-end;
+		gap: 0.6rem;
+		margin: -0.25rem -0.4rem -0.4rem;
+		/* rechts Platz für den schwebenden Kontakt-Knopf */
+		padding: 0.75rem 4.9rem 0.75rem 1.1rem;
+		border-radius: 14px;
+		background: var(--ink);
+		box-shadow: 0 14px 30px -14px rgba(10, 18, 32, 0.7);
+		color: #b9c6d6;
+		font-size: 0.85rem;
+		text-decoration: none;
+	}
+	.meit-ausfall__mini strong {
+		color: #fff;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-variant-numeric: tabular-nums;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.meit-ausfall input[type="range"]::-webkit-slider-thumb {
+		transition: none;
+	}
+}

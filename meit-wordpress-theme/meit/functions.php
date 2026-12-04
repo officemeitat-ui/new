@@ -16,6 +16,8 @@
  * - inc/check.php        Interaktiver IT-Sicherheits-Check (Block)
  * - inc/area-map.php     Einzugsgebiet-Karte (Block)
  * - assets/js/motion.js  Motion 2.0: weiches Scrollen, Wort-Animationen, Laufschrift, Horizontal-Scroll …
+ * - inc/lexikon.php      IT-Lexikon: Begriffe (Admin), Lexikon-Block, Erklärungen im Text
+ * - inc/ausfall.php      Ausfallkosten-Rechner (Block)
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
  *
  * @package meit
@@ -23,7 +25,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.4.0' );
+define( 'MEIT_VERSION', '2.5.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -44,6 +46,8 @@ require MEIT_DIR . '/inc/area-map.php';
 require MEIT_DIR . '/inc/search.php';
 require MEIT_DIR . '/inc/blog.php';
 require MEIT_DIR . '/inc/baukasten.php';
+require MEIT_DIR . '/inc/lexikon.php';
+require MEIT_DIR . '/inc/ausfall.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

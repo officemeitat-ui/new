@@ -11,7 +11,9 @@
  *
  * Auch per WP-CLI: wp meit import [--overwrite] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media]
  *                  [--posts|--skip-posts] [--publish-posts] [--overwrite-posts] [--impressum]
- * (Mit --pages werden Artikel nur zusammen mit --posts angelegt.)
+ *                  [--glossary|--skip-glossary] [--overwrite-glossary]
+ * (Mit --pages werden Artikel nur zusammen mit --posts angelegt, Lexikon-Begriffe nur mit
+ * --glossary oder wenn it-lexikon unter den Seiten ist.)
  *
  * @package meit
  */
@@ -87,6 +89,9 @@ function meit_run_import( $args ) {
 			// Bearbeitete Artikel nie versehentlich überschreiben: eigener Schalter.
 			'overwrite_posts' => false,
 			'impressum'     => false,
+			// IT-Lexikon: fehlende Begriffe anlegen; vorhandene nur mit eigenem Schalter überschreiben.
+			'glossary'           => true,
+			'overwrite_glossary' => false,
 		)
 	);
 	$log  = array();
@@ -188,6 +193,10 @@ function meit_run_import( $args ) {
 		$log = array_merge( $log, meit_import_posts( $args['overwrite_posts'], $args['publish_posts'], $home ) );
 	}
 
+	if ( $args['glossary'] && function_exists( 'meit_lexikon_terms' ) ) {
+		$log = array_merge( $log, meit_import_glossary( $args['overwrite_glossary'] ) );
+	}
+
 	// Impressum-Entwurf nach österreichischem Recht (nur auf ausdrücklichen Wunsch).
 	if ( $args['impressum'] ) {
 		require_once MEIT_DIR . '/content/legal.php';
@@ -232,6 +241,78 @@ function meit_run_import( $args ) {
 	}
 
 	return $log;
+}
+
+/**
+ * Begriffe für das IT-Lexikon anlegen (vorhandene bleiben unverändert, außer $overwrite).
+ *
+ * @param bool $overwrite Vorhandene Begriffe mit dem Startbestand überschreiben.
+ * @return array Protokoll.
+ */
+function meit_import_glossary( $overwrite = false ) {
+	require_once MEIT_DIR . '/content/glossary.php';
+	$new  = 0;
+	$upd  = 0;
+	$kept = 0;
+	foreach ( meit_content_glossary() as $slug => $def ) {
+		$found    = get_posts(
+			array(
+				'post_type'        => MEIT_LEX_TYPE,
+				'name'             => $slug,
+				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'trash' ),
+				'posts_per_page'   => 1,
+				'suppress_filters' => true,
+			)
+		);
+		$existing = $found ? $found[0] : null;
+		if ( $existing && ( ! $overwrite || 'trash' === $existing->post_status ) ) {
+			++$kept;
+			continue;
+		}
+		$link = 0;
+		if ( ! empty( $def['link'] ) ) {
+			if ( 0 === strpos( $def['link'], 'post:' ) ) {
+				$posts = get_posts(
+					array(
+						'post_type'      => 'post',
+						'name'           => substr( $def['link'], 5 ),
+						'post_status'    => array( 'publish', 'draft', 'pending', 'future' ),
+						'posts_per_page' => 1,
+					)
+				);
+				$link  = $posts ? (int) $posts[0]->ID : 0;
+			} else {
+				$page = meit_find_page( $def['link'] );
+				$link = $page ? (int) $page->ID : 0;
+			}
+		}
+		$data = array(
+			'post_type'    => MEIT_LEX_TYPE,
+			'post_status'  => 'publish',
+			'post_title'   => wp_slash( $def['title'] ),
+			'post_name'    => $slug,
+			'post_excerpt' => wp_slash( $def['short'] ),
+			'post_content' => wp_slash( $def['text'] ),
+			'meta_input'   => array(
+				'_meit_term_also' => $def['also'],
+				'_meit_term_link' => $link,
+			),
+		);
+		if ( $existing ) {
+			$data['ID'] = $existing->ID;
+			$id         = wp_update_post( $data, true );
+			$upd       += is_wp_error( $id ) ? 0 : 1;
+		} else {
+			$id   = wp_insert_post( $data, true );
+			$new += is_wp_error( $id ) ? 0 : 1;
+		}
+	}
+	if ( function_exists( 'meit_lexikon_flush' ) ) {
+		meit_lexikon_flush();
+	}
+	return array(
+		sprintf( '✓ IT-Lexikon: %1$d Begriffe angelegt, %2$d aktualisiert, %3$d vorhanden und unverändert – Begriffe bearbeiten unter „IT-Lexikon“.', $new, $upd, $kept ),
+	);
 }
 
 /**
@@ -479,6 +560,7 @@ function meit_render_import_page() {
 				'posts'         => ! empty( $_POST['meit_posts'] ),
 				'publish_posts' => ! empty( $_POST['meit_publish_posts'] ),
 				'impressum'     => ! empty( $_POST['meit_impressum'] ),
+				'glossary'      => ! empty( $_POST['meit_glossary'] ),
 			)
 		);
 	}
@@ -536,6 +618,7 @@ function meit_render_import_page() {
 			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365) als Entwurf anlegen – bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
 			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_publish_posts" value="1"> <?php esc_html_e( 'Ratgeber-Artikel sofort veröffentlichen statt als Entwurf', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_glossary" value="1" checked> <?php esc_html_e( 'IT-Lexikon: 38 fertige Begriffe anlegen (Phishing, EDR, NIS2, 3-2-1-Regel …) – vorhandene Begriffe bleiben unverändert', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_impressum" value="1"> <?php esc_html_e( 'Impressum durch den neuen Entwurf nach österreichischem Recht ersetzen (alter Stand bleibt als Revision; vorher Firmendaten im Customizer prüfen)', 'meit' ); ?></label></p>
 			<?php submit_button( __( 'Inhalte einrichten', 'meit' ) ); ?>
 		</form>
@@ -566,6 +649,8 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 					'publish_posts'   => isset( $assoc['publish-posts'] ),
 					'overwrite_posts' => isset( $assoc['overwrite-posts'] ),
 					'impressum'     => isset( $assoc['impressum'] ),
+					'glossary'           => ! isset( $assoc['skip-glossary'] ) && ( null === $pages || isset( $assoc['glossary'] ) || in_array( 'it-lexikon', $pages, true ) ),
+					'overwrite_glossary' => isset( $assoc['overwrite-glossary'] ),
 				)
 			);
 			foreach ( $log as $line ) {

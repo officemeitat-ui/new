@@ -929,6 +929,16 @@ function meit_content_pages() {
 					array( 'user', 'Persönliches Gespräch', 'Eine Besprechung mit Ihnen statt einer automatisierten Standardauswertung.' ),
 				),
 				'extra'          => meit_b_section(
+					meit_b_dynamic(
+						'meit/ausfallrechner',
+						array(
+							'align' => 'wide',
+							'title' => 'Was würde ein Ausfall Ihren Betrieb kosten?',
+							'intro' => 'Bevor wir über Risiken sprechen, lohnt ein Blick auf die Größenordnung. Schieben Sie die Regler auf Ihre Werte – die Rechnung bleibt in Ihrem Browser.',
+						)
+					),
+					'mist'
+				) . "\n\n" . meit_b_section(
 					array(
 						meit_b_head( 'Ablauf', 'In vier Schritten zur klaren Empfehlung' ),
 						meit_b_steps(
@@ -1207,6 +1217,29 @@ function meit_content_pages() {
 			'_meit_meta_desc'  => 'Praxistipps von ME-IT aus Hallein: Phishing erkennen, Backup nach der 3-2-1-Regel, Microsoft 365 absichern und mehr – für Betriebe, Ordinationen und Privatkunden.',
 		),
 		'content' => meit_b_dynamic( 'meit/ratgeber', array( 'count' => 12 ) ),
+	);
+
+	/* ------------------------------------------------------------------ IT-Lexikon (neu in 2.5) */
+
+	// Die Begriffe selbst stehen im Admin unter „IT-Lexikon“ (Startbestand: content/glossary.php).
+	$pages['it-lexikon'] = array(
+		'title'   => 'IT-Lexikon',
+		'excerpt' => 'Phishing, EDR, NIS2, VLAN oder 3-2-1-Regel: Das IT-Lexikon von ME-IT erklärt die wichtigsten Begriffe aus IT-Sicherheit, Datensicherung, Netzwerk und Microsoft 365 – kurz und verständlich.',
+		'meta'    => array(
+			'_meit_kicker'     => 'IT-Lexikon',
+			'_meit_hero_title' => 'IT-Begriffe, <em>einfach erklärt.</em>',
+			'_meit_hero_lead'  => 'Von der 3-2-1-Regel bis zur Zero-Day-Lücke: die Fachwörter, die in Angeboten, Zeitungsberichten und Gesprächen über IT immer wieder fallen – jeweils in ein, zwei Sätzen und ohne Fachchinesisch.',
+			'_meit_cta1_text'  => 'Frage stellen',
+			'_meit_cta1_url'   => meit_c_url( 'contact' ),
+			'_meit_seo_title'  => 'IT-Lexikon: IT-Sicherheit, Backup & Netzwerk einfach erklärt | ME-IT',
+			'_meit_meta_desc'  => 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT aus Hallein erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
+		),
+		'content' => meit_b_section(
+			array(
+				meit_b_answer( 'Das IT-Lexikon von ME-IT erklärt die wichtigsten Begriffe aus IT-Sicherheit, Datensicherung, Netzwerk und Microsoft 365 – so, wie wir sie auch im Gespräch mit Betrieben und Privatkunden in Hallein, Salzburg und im Tennengau erklären. Fehlt ein Begriff oder bleibt etwas unklar? Fragen Sie einfach nach.' ),
+				meit_b_dynamic( 'meit/lexikon', array( 'align' => 'wide' ) ),
+			)
+		),
 	);
 
 	foreach ( meit_content_extras() as $slug => $x ) {

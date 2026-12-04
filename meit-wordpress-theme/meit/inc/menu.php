@@ -37,6 +37,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'it-fuer-ordinationen', 'title' => 'Ordinationen & Praxen', 'classes' => 'icon-stethoscope', 'desc' => 'Praxis-IT ohne Stillstand' ),
 						array( 'slug' => 'neugruender', 'title' => 'Neugründer & Start-ups', 'classes' => 'icon-rocket', 'desc' => 'Vom ersten Tag an professionell' ),
 						array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber', 'classes' => 'icon-graduation', 'desc' => 'Praxistipps zu Sicherheit, Backup & M365' ),
+						array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon', 'classes' => 'icon-book', 'desc' => 'Fachbegriffe von A bis Z einfach erklärt' ),
 					),
 				),
 				array(
@@ -126,6 +127,7 @@ function meit_footer_structure( $location ) {
 		array( 'slug' => 'it-fuer-ordinationen', 'title' => 'IT für Ordinationen' ),
 		array( 'slug' => 'privatkunden', 'title' => 'Privatkunden' ),
 		array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
+		array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon' ),
 	);
 }
 

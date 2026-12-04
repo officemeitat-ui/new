@@ -298,6 +298,52 @@
 			);
 		});
 
+	dynamicBlock('meit/lexikon', 'IT-Lexikon (A–Z)', 'book-alt',
+		'Alle Begriffe aus dem IT-Lexikon mit A–Z-Leiste und Suchfeld. Die Begriffe selbst bearbeiten Sie links im Menü unter „IT-Lexikon“.',
+		{ search: { type: 'boolean', default: true } },
+		function (props) {
+			return el(c.ToggleControl, {
+				label: 'Suchfeld anzeigen',
+				checked: !!props.attributes.search,
+				onChange: function (v) { props.setAttributes({ search: v }); }
+			});
+		});
+
+	dynamicBlock('meit/ausfallrechner', 'Ausfallkosten-Rechner', 'calculator',
+		'Interaktiver Rechner: Was kostet ein IT-Ausfall? Schieberegler für Mitarbeitende, Dauer, Personalkosten und Umsatz – das Ergebnis rechnet live mit.',
+		{
+			title: { type: 'string', default: 'Was kostet eine Stunde Stillstand?' },
+			intro: { type: 'string', default: 'Rechnen Sie es für Ihren Betrieb grob durch: Wie viele Leute können nicht arbeiten, wie lange, und was kostet Sie eine Arbeitsstunde? Die Werte bleiben in Ihrem Browser.' },
+			level: { type: 'number', default: 2 },
+			people: { type: 'number', default: 10 },
+			hours: { type: 'number', default: 4 },
+			rate: { type: 'number', default: 40 },
+			revenue: { type: 'number', default: 0 },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.RangeControl, { label: 'Startwert: Mitarbeitende', min: 1, max: 100, value: a.people, onChange: set('people') }),
+				el(c.SelectControl, {
+					label: 'Startwert: Dauer', value: String(a.hours),
+					options: [0.5, 1, 2, 3, 4, 6, 8, 16, 24, 40].map(function (h) { return { label: h < 1 ? '30 Minuten' : h + ' Stunden', value: String(h) }; }),
+					onChange: function (v) { props.setAttributes({ hours: parseFloat(v) }); }
+				}),
+				el(c.RangeControl, { label: 'Startwert: Personalkosten pro Stunde (€)', min: 15, max: 120, step: 5, value: a.rate, onChange: set('rate') }),
+				el(c.RangeControl, { label: 'Startwert: Umsatz pro Stunde (€, 0 = aus)', min: 0, max: 5000, step: 50, value: a.revenue, onChange: set('revenue') }),
+				el(c.ToggleControl, { label: 'Button „Ausfallrisiko prüfen lassen“', checked: !!a.cta, onChange: set('cta') })
+			);
+		});
+
 	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
 		{

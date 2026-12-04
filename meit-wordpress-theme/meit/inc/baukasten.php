@@ -87,6 +87,9 @@ function meit_baukasten_actions() {
 	if ( current_user_can( 'edit_posts' ) ) {
 		$actions[] = array( 'pen', __( 'Ratgeber-Artikel schreiben', 'meit' ), __( 'Neuer Beitrag für den IT-Ratgeber – mit Inhaltsverzeichnis und Lesezeit.', 'meit' ), admin_url( 'post-new.php' ) );
 	}
+	if ( post_type_exists( 'meit_begriff' ) ) {
+		$actions[] = array( 'book', __( 'IT-Lexikon pflegen', 'meit' ), __( 'Fachbegriffe anlegen oder ändern – erscheinen im Lexikon und als Erklärung im Text.', 'meit' ), admin_url( 'edit.php?post_type=meit_begriff' ) );
+	}
 	if ( current_user_can( 'edit_theme_options' ) ) {
 		$actions[] = array( 'brush', __( 'Logo, Farben & Firmendaten', 'meit' ), __( 'Telefon, Adresse, Öffnungszeiten, Logo und Markenfarbe.', 'meit' ), admin_url( 'customize.php?autofocus[section]=meit_company' ) );
 		$actions[] = array( 'sparkles', __( 'Effekte & Animationen', 'meit' ), __( 'Intro, weiches Scrollen, Cursor, Video und weitere Effekte ein- oder ausschalten.', 'meit' ), admin_url( 'customize.php?autofocus[section]=meit_features' ) );
@@ -117,6 +120,7 @@ function meit_baukasten_icon( $name ) {
 		'layers'   => '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
 		'motion'   => '<path d="M4 17c3-8 6-8 8-4s5 4 8-4"/><circle cx="20" cy="9" r="1.5"/>',
 		'save'     => '<path d="M5 4h11l3 3v13H5V4Z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/>',
+		'book'     => '<path d="M12 6.5C10.2 5 7.6 4.5 4 4.5v13c3.6 0 6.2.5 8 2 1.8-1.5 4.4-2 8-2v-13c-3.6 0-6.2.5-8 2Z"/><path d="M12 6.5v13"/>',
 		'users'    => '<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6"/><path d="M17.5 14.8c1.6.6 2.7 2.2 3 4.7"/>',
 	);
 	$p = isset( $paths[ $name ] ) ? $paths[ $name ] : $paths['plus'];
@@ -159,6 +163,8 @@ function meit_render_baukasten() {
 		'meit/ratgeber'          => __( 'Ratgeber-Artikel', 'meit' ),
 		'meit/sicherheitscheck'  => __( 'IT-Sicherheits-Check', 'meit' ),
 		'meit/karte'             => __( 'Google-Karte (DSGVO)', 'meit' ),
+		'meit/lexikon'           => __( 'IT-Lexikon (A–Z)', 'meit' ),
+		'meit/ausfallrechner'    => __( 'Ausfallkosten-Rechner', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();
 	$blocks   = array();

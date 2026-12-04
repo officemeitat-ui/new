@@ -91,7 +91,12 @@ function meit_search_build_index() {
 			'key' => preg_match_all( '#<h[23][^>]*>(.*?)</h[23]>#si', (string) $post->post_content, $hm ) ? meit_search_norm( $clean( implode( ' ', $hm[1] ), 600 ) ) : '',
 		);
 	}
-	return $items;
+	/**
+	 * Weitere Einträge für die Schnellsuche (z. B. Begriffe aus dem IT-Lexikon).
+	 *
+	 * @param array $items Einträge (t Titel, d Beschreibung, u Adresse, k Art, p Bereich, i Symbol, key Suchwörter).
+	 */
+	return (array) apply_filters( 'meit_search_items', $items );
 }
 
 /**

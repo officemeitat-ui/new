@@ -40,6 +40,8 @@ return array(
 				),
 			)
 		),
+		// Ausfallkosten selbst ausrechnen (neu in 2.5).
+		meit_b_section( meit_b_dynamic( 'meit/ausfallrechner', array( 'align' => 'wide' ) ), 'mist' ),
 		// Statement: wird dunkel, bleibt stehen, Text füllt sich.
 		meit_b_statement(
 			'Unser Versprechen',

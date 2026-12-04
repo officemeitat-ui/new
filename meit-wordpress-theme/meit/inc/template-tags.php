@@ -109,6 +109,10 @@ function meit_breadcrumb_parent( $post ) {
 		return get_post( $post->post_parent );
 	}
 	$slug = $post->post_name;
+	// Wissensseiten stehen für sich (Startseite › IT-Lexikon statt unter „Dienstleistungen“).
+	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_standalone', array( 'ratgeber', 'it-lexikon' ) ), true ) ) {
+		return null;
+	}
 	foreach ( meit_menu_structure() as $top ) {
 		if ( empty( $top['children'] ) ) {
 			continue;

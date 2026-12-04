@@ -11,7 +11,9 @@ Website übernommenen Seiten **Hardware-Verkauf** (`/hardware-verkauf/`) und **I
 österreichischem Recht. Seit 2.2 außerdem: **IT-Notfall-Seite** (`/it-notfall/`), **Schnellsuche** (Strg+K) und ein
 **IT-Ratgeber** (`/ratgeber/`) mit drei Fachartikeln. Seit 2.3: überall das **Original-Logo**, eine helle, schwebende
 Kopfleiste im ME-IT-Design und ein eigener Menüpunkt **„ME-IT Baukasten“** im WordPress-Admin. Seit 2.4: **Bearbeiten direkt
-auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs-, Branchen- und Aktionsseiten.
+auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs-, Branchen- und Aktionsseiten. Seit 2.5:
+**IT-Lexikon** (`/it-lexikon/`) mit 38 Fachbegriffen, die auch direkt im Text erklärt werden, und ein interaktiver
+**Ausfallkosten-Rechner** auf der Startseite und der Seite IT-Risikoanalyse.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -21,6 +23,7 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.5 | **IT-Lexikon** (`/it-lexikon/`): 38 Fachbegriffe von 3-2-1-Regel bis Zero-Day in einfachem Deutsch, mit A–Z-Leiste, Sofort-Filter (findet auch „2FA“, „MFA“ oder „Schadsoftware“), Sprungmarken und Link zur passenden Leistung oder zum Ratgeber-Artikel; für Google und KI-Suche als *DefinedTermSet* ausgezeichnet · **Begriffe im Text erklärt**: Kommt ein Fachbegriff in einem Text vor, ist das erste Vorkommen dezent unterstrichen – ein Klick öffnet ein kleines Erklär-Kästchen mit Link ins Lexikon (Tastatur und Screenreader inklusive, abschaltbar im Customizer) · Begriffe **pflegen wie Seiten**: eigener Menüpunkt „IT-Lexikon“ im Admin (Titel, „Kurz erklärt“, Text, andere Schreibweisen, passende Seite) · Begriffe auch in der **Schnellsuche** (Strg+K) · **Ausfallkosten-Rechner** (Block + Vorlage): Mitarbeitende, Dauer, Stundensatz, wie stark die Arbeit stillsteht und optional entgangener Umsatz – das Ergebnis zählt live hoch, am Handy bleibt der Betrag unten sichtbar; ohne JavaScript steht eine Beispielrechnung da. Eingebaut auf der Startseite und auf der Seite IT-Risikoanalyse |
 | Neu in 2.4 | **Bearbeiten direkt auf der Website**: Wer eingeloggt ist, fährt mit der Maus über einen Abschnitt und klickt „Abschnitt bearbeiten“ – der Editor öffnet sich genau an diesem Block. „Seitenkopf bearbeiten“ springt zu Überschrift, Dachzeile und Buttons. Besucher sehen davon nichts; ein- und ausblenden über die Admin-Leiste („Im Baukasten bearbeiten“ → „Bearbeiten-Knöpfe ausblenden“) · **Seitenvorlagen** in der Baukasten-Zentrale: **Leistungsseite**, **Branchenseite** und **Aktions-/Angebotsseite** mit fertigem Aufbau für Google und KI-Suche (Kurz gesagt, Vorteile, Ablauf, Tipp, häufige Fragen, Einzugsgebiet bzw. Formular). Die Seite entsteht als Entwurf, alle Stellen zum Ausfüllen sind als „[Hier: …]“ markiert · **Platzhalter-Wächter** im Editor: Hinweis mit Anzahl und „Zum nächsten Platzhalter“, zusätzlich im Schritt „Veröffentlichen“ · Feinschliff: Rechtstexte mit bündiger Überschrift, Inhalt hebt sich unten wie eine Karte von der Fußzeile ab, lange Button-Texte brechen am kleinen Handy um |
 | Neu in 2.3 | **Original-Logo** (ME-IT mit Ring, „sicher \| innovativ \| persönlich“) unverändert in Kopf, Fußzeile, Intro, Google-Daten (Schema) und Vorschaubild für Facebook/LinkedIn/WhatsApp – scharf auf Retina-Bildschirmen, nur 8 KB · **Helle, schwebende Kopfleiste** mit abgerundeten Ecken, die beim Scrollen leicht Schatten bekommt · **Helle Fußzeile** mit Logo · **Intro** zeigt das Original-Logo mit kreisförmiger Enthüllung · Farben exakt aus dem Logo (Türkis `#00bcd4`/`#00ced4`, Grau `#5a5656`) · **Menüpunkt „ME-IT Baukasten“** im Admin: Schnellzugriff (Startseite bearbeiten, neue Seite, Ratgeber-Artikel, Logo/Farben/Firmendaten, Effekte, Menü, Inhalte einrichten), alle Seiten mit „Bearbeiten“/„Ansehen“, Anleitung in sechs Schritten, Übersicht aller Vorlagen, Blöcke und Animationen · In der Admin-Leiste heißt „Seite bearbeiten“ jetzt **„Im Baukasten bearbeiten“** · Der Editor zeigt Stapel-Karten, Laufschrift und Statements jetzt so, wie sie auf der Website aussehen |
 | Neu in 1.2 | **Schwebender Kontakt-Button** (Anrufen, WhatsApp, E-Mail, Anfrage) – ersetzt das Plugin Chaty, lädt nichts von Dritten · **Google-Karte mit 2-Klick-Lösung** (Block „Google-Karte“, lädt erst nach Klick, Entscheidung optional gemerkt) · **Tabs** (Block „Tabs“ mit beliebigem Inhalt pro Reiter, ohne JavaScript alle Inhalte untereinander) · **Kundenstimmen** (Zitat-Block im Stil „Kundenstimme“ + Vorlage) · **Wellen, Schrägen und Bögen** als Übergang zwischen Sektionen (Seitenleiste → „Übergang zur Nachbar-Sektion“, Farbe passt sich automatisch an) |
@@ -41,7 +44,7 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 | Rücksicht 2.0 | Bei „Bewegung reduzieren“ sind alle Effekte aus (keine Laufschrift-Bewegung, kein Pinnen, kein weiches Scrollen); ohne JavaScript ist alles lesbar. Am Handy: Wischen statt Pinnen, kein Cursor, kein weiches Scrollen |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.4): Performance 94–98,
+**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.5): Performance 94–98,
 Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
 (LCP = FCP). Alle ~2.400 Blöcke auf 31 Seiten und 3 Artikeln öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
 
@@ -65,6 +68,16 @@ Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser ersc
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--posts|--skip-posts] [--publish-posts] [--overwrite-posts]`
+
+**Update auf 2.5:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter **Design → ME-IT Inhalte**:
+- bei den Seiten nur **IT-Lexikon** anhaken, außerdem **„IT-Lexikon: 38 fertige Begriffe anlegen“** und **„Hauptmenü … anlegen“**;
+  die übrigen Häkchen (Bilder, Ratgeber-Artikel, Startseite festlegen …) entfernen → Inhalte einrichten.
+  Vorhandene Begriffe werden dabei nicht überschrieben.
+- **Ausfallkosten-Rechner**: Wer Startseite und IT-Risikoanalyse bisher nicht selbst geändert hat, kann beide Seiten mit
+  „überschreiben“ neu einspielen. Sonst im Editor an passender Stelle + → „ME-IT Baukasten“ → **„Ausfallkosten-Rechner“** einfügen
+  (oder Vorlage „Ausfallkosten-Rechner“) – so bleiben eigene Änderungen erhalten.
+- Per WP-CLI: `wp meit import --overwrite --pages=it-lexikon --skip-media`
+- Erklär-Kästchen im Text abschalten: Customizer → „ME-IT SEO & Effekte“ → „Fachbegriffe im Text erklären“.
 
 **Update auf 2.4:** Theme-ZIP hochladen („Aktuelle Version ersetzen“) – fertig, kein Import nötig. Danach eingeloggt eine
 Seite ansehen und mit der Maus über einen Abschnitt fahren.
@@ -203,6 +216,15 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 - **Eigene Blöcke**: + → „ME-IT Baukasten“ (Ansprechpartner, Kontaktkarte, Formular, Google-Bewertungen, Google-Karte, Tabs,
   IT-Sicherheits-Check, Impressum-Angaben). **Vorlagen**: + → Vorlagen → ME-IT (27 Stück, u. a. Tabs, Kundenstimmen, Karte,
   Sektion mit Welle, Sicherheits-Check).
+- **IT-Lexikon**: Menüpunkt **„IT-Lexikon“** links im Admin (oder Baukasten → „IT-Lexikon pflegen“). Jeder Begriff hat
+  „Kurz erklärt“ (ein, zwei Sätze, erscheint im Erklär-Kästchen), den ausführlichen Text, **andere Schreibweisen** (mit Komma
+  getrennt, z. B. „2FA, MFA“) und eine **passende Seite**. Häkchen „Auf anderen Seiten im Text erklären“ entfernen, wenn ein Begriff nur im Lexikon
+  stehen soll. Pro Seite werden höchstens 6 Begriffe erklärt, jeder nur beim ersten Vorkommen, nie in Überschriften, Buttons,
+  Links, Formularen oder Tabellenköpfen und nicht auf der Seite, auf die der Begriff selbst verweist. Für Entwickler: Filter `meit_lexikon_tips`
+  (`false` = aus), `meit_lexikon_max_tips`, `meit_lexikon_page_slug`, `meit_search_items`.
+- **Ausfallkosten-Rechner**: Block-Einstellungen rechts: Überschrift, Einleitung, Startwerte (Mitarbeitende, Stundensatz,
+  Umsatz, Dauer) und der Button zur Risikoanalyse. Die Rechnung ist bewusst einfach und transparent
+  (Personen × Stundensatz × Dauer × Anteil Stillstand + Umsatz × Dauer) – es werden keine Daten gespeichert oder gesendet.
 - **Chat oder Rückruf aus dem Text öffnen**: einen ganz normalen Button mit dem Link `#ki-assistent` bzw. `#rueckruf` anlegen.
 - **Motion 2.0 im Editor**:
   - Animations-Panel: neu „Wörter nacheinander“ (Überschriften), „Enthüllen mit Maske“ (Bilder), „Text füllt sich beim
@@ -244,11 +266,13 @@ meit/
                     shortcodes, blocks (Stile/Vorlagen), builder (Baukasten), media, importer,
                     chat (KI-Assistent + Rückruf), check (IT-Sicherheits-Check), area-map (Einzugsgebiet-Karte),
                     search (Schnellsuche + Suchindex), blog (Ratgeber: Karten, Inhaltsverzeichnis, Lesezeit, Block),
-                    baukasten (Admin-Zentrale, Bearbeiten auf der Website, Seitenvorlagen)
+                    baukasten (Admin-Zentrale, Bearbeiten auf der Website, Seitenvorlagen),
+                    lexikon (IT-Lexikon: Begriffe, Block, Erklär-Kästchen), ausfall (Ausfallkosten-Rechner)
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, posts.php (Ratgeber-Artikel), extras.php (Kurz gesagt/Tipps/Bilder),
-                    legal.php (Impressum-Entwurf, Datenschutz-Baustein), templates.php (Seitenvorlagen), helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, motion, editor, chat, admin, frontend-edit),
-                    js (main, motion, editor, editor-checks, frontend-edit, chat, check, search, vendor/lenis),
+                    legal.php (Impressum-Entwurf, Datenschutz-Baustein), templates.php (Seitenvorlagen), glossary.php (IT-Lexikon),
+                    helpers.php, media/ (WebP + media.json)
+  assets/           css (content, main, motion, editor, chat, admin, frontend-edit, lexikon),
+                    js (main, motion, editor, editor-checks, frontend-edit, chat, check, search, lexikon, ausfall, vendor/lenis),
                     fonts, icons, img
 ```
 
