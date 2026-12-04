@@ -59,20 +59,7 @@ get_header();
 					</div>
 
 					<footer class="article-author">
-						<?php
-						if ( $meit_photo ) {
-							echo wp_get_attachment_image(
-								$meit_photo,
-								'thumbnail',
-								false,
-								array(
-									'alt'     => '',
-									'class'   => 'article-author__photo',
-									'loading' => 'lazy',
-								)
-							);
-						}
-						?>
+						<?php echo meit_face( 'article-author__photo' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						<div class="article-author__text">
 							<p class="article-author__label"><?php esc_html_e( 'Geschrieben von', 'meit' ); ?></p>
 							<p class="article-author__name">

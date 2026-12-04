@@ -1724,17 +1724,6 @@ body.admin-bar .site-header {
 .hv-profile__avatar.has-photo {
 	width: 4.2rem;
 	height: 4.2rem;
-	overflow: hidden;
-	background: #dfe7ee;
-}
-.hv-profile__avatar img {
-	display: block;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	object-position: 50% 0;
-	transform: scale(2.1);
-	transform-origin: 50% 11%;
 }
 .hv-profile__dot {
 	position: absolute;
@@ -2163,6 +2152,9 @@ body.admin-bar .site-header {
 .site-footer__brand p:last-child {
 	margin-bottom: 0;
 }
+.site-footer__brand .site-footer__area {
+	margin-top: 0;
+}
 .site-footer__title {
 	margin: 0 0 1rem;
 	color: var(--ink);
@@ -2205,8 +2197,15 @@ body.admin-bar .site-header {
 	color: var(--cyan-dark);
 }
 .site-footer__hours {
-	margin: 0;
+	margin: 1rem 0 0;
 	line-height: 1.8;
+}
+.site-footer__open-status {
+	margin-top: 0.35rem;
+}
+.site-footer__maps {
+	display: flex;
+	width: fit-content;
 }
 .site-footer__social {
 	display: flex;
@@ -2611,9 +2610,6 @@ body.admin-bar .site-header {
 	width: 2.5rem;
 	height: 2.5rem;
 	border: 2px solid rgba(3, 205, 212, 0.6);
-	border-radius: 50%;
-	object-fit: cover;
-	object-position: 50% 15%;
 }
 .hero__meta-author {
 	color: #fff;
@@ -2769,12 +2765,8 @@ html:not(.js) .article__progress,
 	background: var(--mist);
 }
 .article-author__photo {
-	flex: none;
 	width: 4.5rem;
 	height: 4.5rem;
-	border-radius: 50%;
-	object-fit: cover;
-	object-position: 50% 15%;
 }
 .article-author p {
 	margin: 0 0 0.4rem;
@@ -3247,13 +3239,36 @@ html:not(.js) .article__progress,
 	font-size: 0.92rem;
 	color: var(--slate);
 }
-.author-box img {
-	flex: none;
+.author-box__photo {
 	width: 3.2rem;
 	height: 3.2rem;
+}
+
+/* Rundes Porträt, aufs Gesicht zugeschnitten (meit_face) */
+.meit-face {
+	--face-scale: 2.1;
+	--face-x: 50%;
+	--face-y: 11%;
+	display: inline-block;
+	flex: none;
+	overflow: hidden;
 	border-radius: 50%;
+	background: #dfe7ee;
+	vertical-align: middle;
+}
+/* stärker als die Bildregeln im Inhalt und die Enthüllen-Animation ([data-reveal]) */
+.meit-face img.meit-face__img,
+html.fx [data-reveal] .meit-face img.meit-face__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	border: 0;
+	border-radius: 0;
 	object-fit: cover;
-	object-position: 50% 15%;
+	object-position: 50% 0;
+	transform: scale(var(--face-scale));
+	transform-origin: var(--face-x) var(--face-y);
 }
 .author-box strong {
 	color: var(--ink);

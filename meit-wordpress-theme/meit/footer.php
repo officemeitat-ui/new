@@ -16,6 +16,7 @@ if ( meit_show_cta_band() ) {
 		<div class="site-footer__brand">
 			<?php meit_logo( 'footer' ); ?>
 			<p><?php esc_html_e( 'IT-Betreuung, IT-Sicherheit und Managed Security für Unternehmen und Privatkunden in Hallein, Salzburg und im Tennengau.', 'meit' ); ?></p>
+			<p class="site-footer__area"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Hallein · Tennengau · Stadt Salzburg', 'meit' ); ?></p>
 			<?php
 			$socials = array_filter(
 				array(
@@ -40,6 +41,11 @@ if ( meit_show_cta_band() ) {
 		</div>
 
 		<div class="site-footer__col">
+			<h2 class="site-footer__title"><?php esc_html_e( 'Selbst testen & Wissen', 'meit' ); ?></h2>
+			<?php meit_footer_menu( 'footer_tools' ); ?>
+		</div>
+
+		<div class="site-footer__col">
 			<h2 class="site-footer__title"><?php esc_html_e( 'Kontakt', 'meit' ); ?></h2>
 			<address class="site-footer__address">
 				<strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br>
@@ -48,18 +54,14 @@ if ( meit_show_cta_band() ) {
 				<a href="<?php echo esc_url( meit_phone_href() ); ?>"><?php echo esc_html( meit_opt( 'phone' ) ); ?></a><br>
 				<a href="mailto:<?php echo esc_attr( antispambot( meit_opt( 'email' ) ) ); ?>"><?php echo esc_html( antispambot( meit_opt( 'email' ) ) ); ?></a>
 			</address>
+			<p class="site-footer__hours"><?php echo meit_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+			<?php echo meit_open_status( 'meit-open--card site-footer__open-status' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<?php if ( meit_opt( 'maps_url' ) ) : ?>
 				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Route planen', 'meit' ); ?></a><br>
 			<?php endif; ?>
 			<?php if ( meit_opt( 'google_profile' ) ) : ?>
 				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'google_profile' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'sparkles' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Bewertungen auf Google', 'meit' ); ?></a>
 			<?php endif; ?>
-		</div>
-
-		<div class="site-footer__col">
-			<h2 class="site-footer__title"><?php esc_html_e( 'Erreichbarkeit', 'meit' ); ?></h2>
-			<p class="site-footer__hours"><?php echo meit_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
-			<p class="site-footer__area"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Hallein · Salzburg · Tennengau', 'meit' ); ?></p>
 		</div>
 	</div>
 

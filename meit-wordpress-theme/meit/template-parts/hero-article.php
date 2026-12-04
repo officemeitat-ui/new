@@ -47,20 +47,7 @@ $modified  = get_the_modified_date( 'U', $hero['post'] );
 				<p class="hero__lead"><?php echo esc_html( $hero['lead'] ); ?></p>
 			<?php endif; ?>
 			<p class="hero__meta">
-				<?php
-				if ( $photo ) {
-					echo wp_get_attachment_image(
-						$photo,
-						'thumbnail',
-						false,
-						array(
-							'alt'     => '',
-							'class'   => 'hero__meta-photo',
-							'loading' => 'eager',
-						)
-					);
-				}
-				?>
+				<?php echo meit_face( 'hero__meta-photo', 'eager' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<span class="hero__meta-author"><?php echo esc_html( meit_opt( 'founder' ) ); ?></span>
 				<time datetime="<?php echo esc_attr( get_the_date( 'c', $hero['post'] ) ); ?>"><?php echo esc_html( meit_date( $hero['post'] ) ); ?></time>
 				<?php if ( $modified - $published > DAY_IN_SECONDS ) : ?>

@@ -1060,7 +1060,8 @@ ul.meit-timeline::before {
 	flex: none;
 	width: 4.5rem;
 }
-.meit-tip .meit-tip__photo img {
+.meit-tip .meit-tip__photo img:not(.meit-face__img),
+.meit-tip .meit-tip__photo .meit-face {
 	width: 4.5rem;
 	height: 4.5rem;
 	border-radius: 50%;

@@ -296,6 +296,27 @@
 		linear-gradient(rgba(0, 151, 167, 0.07) 1px, transparent 1px),
 		linear-gradient(90deg, rgba(0, 151, 167, 0.07) 1px, transparent 1px);
 }
+/* Bildkarten im Horizontal-Scroll bleiben dunkel: Schrift dort hell lassen */
+.meit-light .is-style-section-dark .meit-spot :where(h1, h2, h3, h4, h5, h6, strong, b) {
+	color: #fff;
+}
+.meit-light .is-style-section-dark .meit-spot .eyebrow {
+	color: var(--cyan-2);
+}
+.meit-light .is-style-section-dark .meit-spot a:not(.wp-block-button__link) {
+	color: #fff;
+}
+.meit-light .is-style-section-dark .meit-spot a:not(.wp-block-button__link):hover {
+	color: var(--cyan-2);
+}
+.meit-light .is-style-section-dark .meit-hs__bar {
+	background: rgba(0, 109, 119, 0.14);
+}
+.meit-light .is-style-section-dark .meit-hs__btn {
+	border-color: rgba(0, 109, 119, 0.25);
+	background: #fff;
+	color: var(--ink);
+}
 .meit-light .is-style-section-dark :where(h1, h2, h3, h4, h5, h6, strong, b) {
 	color: var(--ink);
 }

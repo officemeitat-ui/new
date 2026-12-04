@@ -103,10 +103,21 @@ function meit_menu_structure() {
 /**
  * Fußzeilen-Menüs als einfache Listen (Ersatz, falls kein Menü zugewiesen ist).
  *
- * @param string $location footer|legal.
+ * @param string $location footer|footer_tools|legal.
  * @return array
  */
 function meit_footer_structure( $location ) {
+	if ( 'footer_tools' === $location ) {
+		return array(
+			array( 'slug' => 'it-sicherheit-testen', 'title' => 'Alle kostenlosen Tools' ),
+			array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check' ),
+			array( 'slug' => 'phishing-test', 'title' => 'Phishing-Test' ),
+			array( 'slug' => 'passwort-check', 'title' => 'Passwort-Check' ),
+			array( 'slug' => 'nis2-check', 'title' => 'NIS2-Check' ),
+			array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
+			array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon' ),
+		);
+	}
 	if ( 'legal' === $location ) {
 		$items = array(
 			array( 'slug' => 'impressum', 'title' => 'Impressum' ),
@@ -124,23 +135,99 @@ function meit_footer_structure( $location ) {
 	return array(
 		array( 'slug' => 'it-notfall', 'title' => 'IT-Notfall: Sofort-Hilfe' ),
 		array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC' ),
-		array( 'slug' => 'it-sicherheit-testen', 'title' => 'Kostenlose IT-Tools' ),
-		array( 'slug' => 'it-sicherheitscheck', 'title' => 'IT-Sicherheits-Check' ),
-		array( 'slug' => 'phishing-test', 'title' => 'Phishing-Test' ),
-		array( 'slug' => 'passwort-check', 'title' => 'Passwort-Check' ),
-		array( 'slug' => 'nis2-check', 'title' => 'NIS2-Check' ),
-		array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse' ),
-		array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf' ),
 		array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security' ),
 		array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery' ),
 		array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365' ),
 		array( 'slug' => 'netzwerk-wlan-loesungen', 'title' => 'Netzwerk & WLAN' ),
+		array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse' ),
+		array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf' ),
 		array( 'slug' => 'it-fuer-ordinationen', 'title' => 'IT für Ordinationen' ),
 		array( 'slug' => 'privatkunden', 'title' => 'Privatkunden' ),
-		array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
-		array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon' ),
+		array( 'slug' => 'services', 'title' => 'Alle Dienstleistungen' ),
 	);
 }
+
+/**
+ * Einmalige Umstellung (ab 2.9.1): Die Fußzeile hat eine eigene Spalte „Selbst testen & Wissen“.
+ * Stammt das Leistungs-Menü aus dem Inhalts-Import („ME-IT Leistungen“), wandern Tools, Ratgeber und
+ * Lexikon in ein neues Menü an dieser Stelle; „Alle Dienstleistungen“ kommt ans Ende. Selbst angelegte
+ * Menüs und eine bereits belegte neue Stelle bleiben unberührt.
+ */
+function meit_footer_split_menus() {
+	if ( get_option( 'meit_footer_split' ) ) {
+		return;
+	}
+	update_option( 'meit_footer_split', 1 );
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	if ( empty( $locations['footer'] ) || ! empty( $locations['footer_tools'] ) ) {
+		return;
+	}
+	$menu = wp_get_nav_menu_object( $locations['footer'] );
+	if ( ! $menu || 'ME-IT Leistungen' !== $menu->name ) {
+		return;
+	}
+	$tools = wp_list_pluck( meit_footer_structure( 'footer_tools' ), 'slug' );
+	$moved = 0;
+	$pages = array();
+	$last  = 0;
+	foreach ( (array) wp_get_nav_menu_items( $menu->term_id, array( 'post_status' => 'any' ) ) as $item ) {
+		$slug = 'page' === $item->object ? get_post_field( 'post_name', (int) $item->object_id ) : '';
+		if ( in_array( $slug, $tools, true ) ) {
+			wp_delete_post( $item->ID, true );
+			++$moved;
+		} else {
+			$pages[] = $slug;
+			$last    = max( $last, (int) $item->menu_order );
+		}
+	}
+	if ( ! $moved ) {
+		return;
+	}
+	$services = meit_page_by_slug( 'services' );
+	if ( $services && ! in_array( 'services', $pages, true ) ) {
+		wp_update_nav_menu_item(
+			$menu->term_id,
+			0,
+			array(
+				'menu-item-title'     => 'Alle Dienstleistungen',
+				'menu-item-status'    => 'publish',
+				'menu-item-type'      => 'post_type',
+				'menu-item-object'    => 'page',
+				'menu-item-object-id' => $services->ID,
+				'menu-item-position'  => $last + 1,
+			)
+		);
+	}
+	$existing = wp_get_nav_menu_object( 'ME-IT Selbst testen & Wissen' );
+	$new_id   = $existing ? (int) $existing->term_id : wp_create_nav_menu( 'ME-IT Selbst testen & Wissen' );
+	if ( is_wp_error( $new_id ) || ! $new_id ) {
+		return;
+	}
+	if ( ! $existing ) {
+		$position = 0;
+		foreach ( meit_footer_structure( 'footer_tools' ) as $entry ) {
+			$page = meit_page_by_slug( $entry['slug'] );
+			if ( ! $page ) {
+				continue;
+			}
+			wp_update_nav_menu_item(
+				$new_id,
+				0,
+				array(
+					'menu-item-title'     => $entry['title'],
+					'menu-item-status'    => 'publish',
+					'menu-item-type'      => 'post_type',
+					'menu-item-object'    => 'page',
+					'menu-item-object-id' => $page->ID,
+					'menu-item-position'  => ++$position,
+				)
+			);
+		}
+	}
+	$locations['footer_tools'] = (int) $new_id;
+	set_theme_mod( 'nav_menu_locations', $locations );
+}
+add_action( 'init', 'meit_footer_split_menus', 20 );
 
 /**
  * Seite per Slug finden (nur veröffentlichte).

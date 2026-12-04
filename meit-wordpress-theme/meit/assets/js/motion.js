@@ -392,6 +392,8 @@
 		var track;
 		var dist = 0;
 		var pin = function () {
+			// Wischleiste vom Handy (main.js) erst auflösen.
+			if (el._meitUnrow) { el._meitUnrow(); }
 			track = doc.createElement('div');
 			track.className = 'meit-hs__track';
 			while (el.firstChild) { track.appendChild(el.firstChild); }
@@ -408,6 +410,7 @@
 			el.classList.remove('is-pinned');
 			el.style.height = '';
 			pinned = false;
+			if (el._meitRow) { el._meitRow(); }
 		};
 		var measure = function () {
 			var want = vw >= 1000;

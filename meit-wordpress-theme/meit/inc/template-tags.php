@@ -424,6 +424,50 @@ function meit_show_cta_band() {
 }
 
 /**
+ * Rundes Porträt von Michael Esterbauer, auf das Gesicht zugeschnitten.
+ * Nutzt die mittlere Bildgröße (statt des mittig beschnittenen Vorschaubilds, das beim Hochformat
+ * nur Hemd zeigt) und zoomt per CSS auf das Gesicht. Ausschnitt anpassbar über die CSS-Variablen
+ * --face-scale, --face-x und --face-y an .meit-face.
+ *
+ * @param string $class   Zusätzliche Klassen für den Rahmen.
+ * @param string $loading lazy|eager.
+ * @return string HTML oder '' ohne Foto.
+ */
+function meit_face( $class = '', $loading = 'lazy' ) {
+	$id  = function_exists( 'meit_media_id' ) ? meit_media_id( 'michael' ) : 0;
+	$src = $id ? wp_get_attachment_image_src( $id, 'medium' ) : false;
+	if ( ! $src ) {
+		return '';
+	}
+	return sprintf(
+		'<span class="meit-face %1$s"><img class="meit-face__img" src="%2$s" width="%3$d" height="%4$d" alt="" loading="%5$s" decoding="async"></span>',
+		esc_attr( $class ),
+		esc_url( $src[0] ),
+		(int) $src[1],
+		(int) $src[2],
+		'eager' === $loading ? 'eager' : 'lazy'
+	);
+}
+
+/**
+ * Block „Mein Tipp“: Das Porträt im Tipp-Kasten zeigt das Gesicht statt des mittigen Bildausschnitts.
+ */
+add_filter(
+	'render_block_core/image',
+	function ( $html, $block ) {
+		$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+		if ( false === strpos( $class, 'meit-tip__photo' ) || is_admin() ) {
+			return $html;
+		}
+		$face = meit_face();
+		// data-reveal="none": keine Masken-Animation – sie würde den Ring um das Foto abschneiden.
+		return $face ? '<figure class="wp-block-image ' . esc_attr( $class ) . '" data-reveal="none">' . $face . '</figure>' : $html;
+	},
+	10,
+	2
+);
+
+/**
  * Öffnungszeiten als HTML-Zeilen.
  *
  * @return string

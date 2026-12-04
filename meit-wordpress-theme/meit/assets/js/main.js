@@ -384,6 +384,84 @@
 		window.setInterval(render, 60000);
 	}());
 
+	/* ---------- Wisch-Karten (Horizontal-Scroll) auf Handy und Tablet ---------- */
+
+	// Die Einleitung bleibt oben stehen, die Karten liegen darunter in einer Wischleiste mit
+	// Fortschrittsbalken und Pfeilen. Auf großen Bildschirmen mit Effekten übernimmt motion.js
+	// (gepinnter Horizontal-Scroll) und ruft _meitUnrow/_meitRow beim Umschalten auf.
+	$$('.is-style-hscroll').forEach(function (el) {
+		var row = null;
+		var ui = null;
+		var prev;
+		var next;
+		// Neu messen, sobald sich die Leiste ändert (z. B. wenn motion.css verzögert geladen ist).
+		var ro = 'ResizeObserver' in window ? new ResizeObserver(function () { update(); }) : null;
+		var arrow = function (dir) {
+			return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="' +
+				(dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') +
+				'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+		};
+		var update = function () {
+			if (!row) { return; }
+			var max = row.scrollWidth - row.clientWidth;
+			var hw = row.scrollWidth ? Math.min(1, row.clientWidth / row.scrollWidth) : 1;
+			var p = max > 0 ? Math.min(1, Math.max(0, row.scrollLeft / max)) : 0;
+			ui.hidden = max <= 4;
+			el.style.setProperty('--hw', hw.toFixed(3));
+			el.style.setProperty('--hx', (hw < 1 ? p * (1 - hw) / hw * 100 : 0).toFixed(1) + '%');
+			prev.disabled = row.scrollLeft <= 4;
+			next.disabled = row.scrollLeft >= max - 4;
+		};
+		var step = function (dir) {
+			var card = row.firstElementChild;
+			var gap = parseFloat(window.getComputedStyle(row).columnGap) || 0;
+			var w = card ? card.getBoundingClientRect().width + gap : row.clientWidth * 0.8;
+			row.scrollBy({ left: dir * w, behavior: FX ? 'smooth' : 'auto' });
+		};
+		var up = function () {
+			if (row || el.classList.contains('is-pinned')) { return; }
+			var intro = $(':scope > .meit-hs-intro', el);
+			row = doc.createElement('div');
+			row.className = 'meit-hs__row';
+			Array.prototype.slice.call(el.children).forEach(function (c) {
+				if (c !== intro && !c.matches('script, style')) { row.appendChild(c); }
+			});
+			ui = doc.createElement('div');
+			ui.className = 'meit-hs__ui';
+			ui.innerHTML = '<span class="meit-hs__bar" aria-hidden="true"><i></i></span>' +
+				'<button type="button" class="meit-hs__btn" aria-label="Vorherige Karte">' + arrow(-1) + '</button>' +
+				'<button type="button" class="meit-hs__btn" aria-label="Nächste Karte">' + arrow(1) + '</button>';
+			prev = ui.children[1];
+			next = ui.children[2];
+			prev.addEventListener('click', function () { step(-1); });
+			next.addEventListener('click', function () { step(1); });
+			el.appendChild(row);
+			el.appendChild(ui);
+			el.classList.add('has-row');
+			row.addEventListener('scroll', update, { passive: true });
+			if (ro) { ro.observe(row); }
+			update();
+		};
+		var down = function () {
+			if (!row) { return; }
+			if (ro) { ro.disconnect(); }
+			while (row.firstChild) { el.insertBefore(row.firstChild, row); }
+			row.remove();
+			ui.remove();
+			row = null;
+			ui = null;
+			el.classList.remove('has-row');
+		};
+		var want = function () { return !FX || window.innerWidth < 1000; };
+		el._meitRow = function () { if (want()) { up(); } };
+		el._meitUnrow = down;
+		el._meitRow();
+		window.addEventListener('load', update);
+		window.addEventListener('resize', function () {
+			if (want()) { up(); update(); } else { down(); }
+		});
+	});
+
 	/* ---------- Ratgeber-Artikel: Lesefortschritt und mitlaufendes Inhaltsverzeichnis ---------- */
 
 	(function () {

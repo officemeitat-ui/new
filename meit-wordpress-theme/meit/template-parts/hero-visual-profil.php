@@ -12,7 +12,6 @@ defined( 'ABSPATH' ) || exit;
 $meit_founder  = trim( (string) meit_opt( 'founder' ) );
 $meit_year     = trim( (string) meit_opt( 'founding_year' ) );
 $meit_city     = trim( (string) meit_opt( 'city' ) );
-$meit_photo   = function_exists( 'meit_media_id' ) ? meit_media_id( 'michael' ) : 0;
 $meit_initials = '';
 foreach ( array_slice( preg_split( '/\s+/u', $meit_founder, -1, PREG_SPLIT_NO_EMPTY ), 0, 2 ) as $meit_part ) {
 	$meit_initials .= mb_strtoupper( mb_substr( $meit_part, 0, 1 ) );
@@ -34,22 +33,15 @@ foreach ( array_slice( preg_split( '/\s+/u', $meit_founder, -1, PREG_SPLIT_NO_EM
 		</div>
 		<div class="hv-profile">
 			<span class="hv-profile__pic">
-				<span class="hv-profile__avatar<?php echo $meit_photo && wp_get_attachment_image_src( $meit_photo, 'medium' ) ? ' has-photo' : ''; ?>">
-					<?php
-					// Kleine Bildgröße genügt: Der Kreis zeigt nur das Gesicht. Lädt nach Text und Schrift.
-					$meit_src = $meit_photo ? wp_get_attachment_image_src( $meit_photo, 'medium' ) : false;
-					if ( $meit_src ) {
-						printf(
-							'<img src="%1$s" width="%2$d" height="%3$d" alt="" loading="lazy" decoding="async" fetchpriority="low">',
-							esc_url( $meit_src[0] ),
-							(int) $meit_src[1],
-							(int) $meit_src[2]
-						);
-					} else {
-						echo esc_html( $meit_initials );
-					}
-					?>
-				</span>
+				<?php
+				// Kleine Bildgröße genügt: Der Kreis zeigt nur das Gesicht. Lädt nach Text und Schrift.
+				$meit_face = meit_face( 'hv-profile__avatar has-photo' );
+				if ( $meit_face ) {
+					echo $meit_face; // phpcs:ignore WordPress.Security.EscapeOutput
+				} else {
+					echo '<span class="hv-profile__avatar">' . esc_html( $meit_initials ) . '</span>';
+				}
+				?>
 				<span class="hv-profile__dot" data-meit-open-dot></span>
 			</span>
 			<span class="hv-profile__who">

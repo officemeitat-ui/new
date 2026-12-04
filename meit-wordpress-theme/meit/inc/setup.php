@@ -37,6 +37,7 @@ add_action(
 			array(
 				'primary' => __( 'Hauptmenü', 'meit' ),
 				'footer'  => __( 'Fußzeile: Leistungen', 'meit' ),
+				'footer_tools' => __( 'Fußzeile: Selbst testen & Wissen', 'meit' ),
 				'legal'   => __( 'Fußzeile: Rechtliches', 'meit' ),
 			)
 		);

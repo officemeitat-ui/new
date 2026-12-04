@@ -509,8 +509,9 @@ function meit_import_menus() {
 		$log[]                = '✓ Hauptmenü „ME-IT Hauptmenü“ angelegt und zugewiesen.';
 	}
 	foreach ( array(
-		'footer' => 'ME-IT Leistungen',
-		'legal'  => 'ME-IT Rechtliches',
+		'footer'       => 'ME-IT Leistungen',
+		'footer_tools' => 'ME-IT Selbst testen & Wissen',
+		'legal'        => 'ME-IT Rechtliches',
 	) as $loc => $name ) {
 		$id = meit_import_menu_reset( $name );
 		if ( $id ) {

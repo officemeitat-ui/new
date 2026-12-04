@@ -253,6 +253,102 @@ html.fx [data-reveal="mask"].is-visible img {
 .meit-hs__track > .meit-hs-intro {
 	flex-basis: min(84vw, 520px);
 }
+
+/* Handy und Tablet: Einleitung oben, Karten darunter zum Wischen (main.js) */
+.is-style-hscroll.has-row {
+	display: block !important;
+	overflow: visible;
+	padding-inline: 0 !important;
+	scroll-snap-type: none;
+}
+.is-style-hscroll.has-row > .meit-hs-intro {
+	max-width: 40rem !important;
+	margin: 0 0 clamp(1.5rem, 4vw, 2.25rem) !important;
+	padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.is-style-hscroll.has-row > .meit-hs__row {
+	max-width: none !important;
+	margin: 0 !important;
+}
+.meit-hs__row {
+	display: flex;
+	gap: clamp(1rem, 2vw, 1.75rem);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: clamp(1rem, 4vw, 2rem);
+	scrollbar-width: none;
+	padding: 0 clamp(1rem, 4vw, 2rem) 0.5rem;
+	-webkit-overflow-scrolling: touch;
+}
+.meit-hs__row::-webkit-scrollbar {
+	display: none;
+}
+.meit-hs__row > * {
+	flex: 0 0 min(78vw, 400px);
+	max-width: none !important;
+	margin: 0 !important;
+	scroll-snap-align: start;
+}
+.is-style-hscroll.has-row > .meit-hs__ui {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	max-width: none !important;
+	margin: 1rem 0 0 !important;
+	padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.is-style-hscroll.has-row > .meit-hs__ui[hidden] {
+	display: none;
+}
+.meit-hs__bar {
+	flex: 1;
+	height: 3px;
+	margin-right: 0.6rem;
+	overflow: hidden;
+	border-radius: 3px;
+	background: rgba(10, 18, 32, 0.1);
+}
+.meit-hs__bar i {
+	display: block;
+	width: calc(var(--hw, 0.3) * 100%);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--cyan);
+	transform: translateX(var(--hx, 0%));
+	transition: transform 0.12s linear;
+}
+.meit-hs__btn {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid rgba(10, 18, 32, 0.16);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--ink);
+	cursor: pointer;
+	transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.meit-hs__btn:hover:not(:disabled) {
+	border-color: var(--cyan);
+	background: var(--cyan);
+	color: var(--ink);
+}
+.meit-hs__btn:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.is-style-section-dark .meit-hs__bar {
+	background: rgba(255, 255, 255, 0.14);
+}
+.is-style-section-dark .meit-hs__btn {
+	border-color: rgba(255, 255, 255, 0.22);
+	background: rgba(255, 255, 255, 0.06);
+	color: #fff;
+}
 .is-style-hscroll.is-pinned {
 	display: block !important;
 	overflow: visible;
