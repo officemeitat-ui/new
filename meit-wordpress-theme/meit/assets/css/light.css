@@ -66,6 +66,13 @@
 .meit-light .breadcrumbs a {
 	color: var(--slate);
 }
+/* Artikelkopf im Ratgeber: Autor, Datum und Lesezeit dunkel auf hellem Grund (vorher weiß) */
+.meit-light .hero__meta {
+	color: var(--slate);
+}
+.meit-light .hero__meta-author {
+	color: var(--ink);
+}
 .meit-light .breadcrumbs a:hover {
 	color: var(--tq-deep);
 }

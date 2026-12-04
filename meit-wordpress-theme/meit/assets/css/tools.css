@@ -649,6 +649,7 @@
 	gap: 0.55rem;
 	margin: 0.45rem 0 0;
 }
+/* Nummern-Punkte: etwas dunkler als die Signalfarbe, damit die weiße Ziffer lesbar ist (WCAG 4,5 : 1) */
 .meit-phish__badge {
 	display: grid;
 	flex: none;
@@ -657,12 +658,12 @@
 	height: 1.25rem;
 	margin-top: 0.05rem;
 	border-radius: 50%;
-	background: var(--bad);
+	background: #c62a2f;
 	color: #fff;
 	font: 700 0.7rem/1 system-ui, sans-serif;
 }
 [data-answer="legit"] .meit-phish__badge {
-	background: var(--good);
+	background: #0a7d56;
 }
 .meit-phish__next,
 .meit-phish__restart {
