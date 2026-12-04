@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * @return string[]
  */
 function meit_legal_slugs() {
-	return array( 'impressum', 'dsgvo', 'agb-unternehmen', 'agb-privatkunden' );
+	return array( 'impressum', 'dsgvo', 'cookie-richtlinie', 'agb-unternehmen', 'agb-privatkunden' );
 }
 
 /**
@@ -613,7 +613,7 @@ function meit_render_import_page() {
 			<h2><?php esc_html_e( 'Optionen', 'meit' ); ?></h2>
 			<p><label><input type="checkbox" name="meit_overwrite" value="1"> <?php esc_html_e( 'Vorhandene Seiten mit dem neuen Inhalt überschreiben (alter Inhalt bleibt als Revision erhalten)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_menus" value="1" checked> <?php esc_html_e( 'Hauptmenü (Mega-Menü) und Fußzeilen-Menüs anlegen und zuweisen', 'meit' ); ?></label></p>
-			<p><label><input type="checkbox" name="meit_legal" value="1" checked> <?php esc_html_e( 'Impressum, Datenschutz und AGB auf die Vorlage „Rechtstext“ stellen (Inhalt bleibt unverändert)', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_legal" value="1" checked> <?php esc_html_e( 'Impressum, Datenschutz, Cookie-Richtlinie und AGB auf die Vorlage „Rechtstext“ stellen (Inhalt bleibt unverändert)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_front" value="1" checked> <?php esc_html_e( 'Startseite als statische Seite festlegen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365) als Entwurf anlegen – bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>

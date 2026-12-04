@@ -108,12 +108,18 @@ function meit_menu_structure() {
  */
 function meit_footer_structure( $location ) {
 	if ( 'legal' === $location ) {
-		return array(
+		$items = array(
 			array( 'slug' => 'impressum', 'title' => 'Impressum' ),
 			array( 'slug' => 'dsgvo', 'title' => 'Datenschutz' ),
+			array( 'slug' => 'cookie-richtlinie', 'title' => 'Cookie-Richtlinie' ),
 			array( 'slug' => 'agb-unternehmen', 'title' => 'AGB Unternehmen' ),
 			array( 'slug' => 'agb-privatkunden', 'title' => 'AGB Privatkunden' ),
 		);
+		$consent = meit_consent_link();
+		if ( $consent ) {
+			array_splice( $items, 3, 0, array( $consent ) );
+		}
+		return $items;
 	}
 	return array(
 		array( 'slug' => 'it-notfall', 'title' => 'IT-Notfall: Sofort-Hilfe' ),
@@ -314,6 +320,32 @@ function meit_primary_menu_fallback( $args ) {
 }
 
 /**
+ * Link „Cookie-Einstellungen“, wenn ein Cookie-Plugin aktiv ist, das ihn braucht.
+ * Real Cookie Banner öffnet seinen Dialog bei Links auf #consent-change (so auch auf der bisherigen Website).
+ * Eigener Link oder anderes Plugin: Filter `meit_consent_link` (Array mit title/url oder false).
+ *
+ * @return array|false
+ */
+function meit_consent_link() {
+	$plugins = (array) get_option( 'active_plugins', array() );
+	if ( is_multisite() ) {
+		$plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+	}
+	$rcb = false;
+	foreach ( $plugins as $plugin ) {
+		if ( 0 === strpos( (string) $plugin, 'real-cookie-banner' ) ) {
+			$rcb = true;
+			break;
+		}
+	}
+	$link = $rcb ? array(
+		'title' => __( 'Cookie-Einstellungen', 'meit' ),
+		'url'   => '#consent-change',
+	) : false;
+	return apply_filters( 'meit_consent_link', $link );
+}
+
+/**
  * Einfaches Fußzeilen-Menü (zugewiesen oder Ersatz).
  *
  * @param string $location footer|legal.
@@ -332,6 +364,13 @@ function meit_footer_menu( $location ) {
 	}
 	echo '<ul class="footer-menu">';
 	foreach ( meit_footer_structure( $location ) as $entry ) {
+		if ( empty( $entry['slug'] ) ) {
+			if ( ! empty( $entry['url'] ) ) {
+				$is_hash = 0 === strpos( $entry['url'], '#' );
+				printf( '<li><a href="%s"%s>%s</a></li>', $is_hash ? esc_attr( $entry['url'] ) : esc_url( $entry['url'] ), $is_hash ? ' role="button"' : '', esc_html( $entry['title'] ) );
+			}
+			continue;
+		}
 		$page = meit_page_by_slug( $entry['slug'] );
 		if ( $page && ( 'ratgeber' !== $entry['slug'] || ! function_exists( 'meit_blog_has_posts' ) || meit_blog_has_posts() ) ) {
 			printf( '<li><a href="%s">%s</a></li>', esc_url( get_permalink( $page ) ), esc_html( $entry['title'] ) );
