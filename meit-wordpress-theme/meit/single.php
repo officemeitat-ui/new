@@ -90,7 +90,7 @@ get_header();
 							</p>
 							<p class="article-author__meta">
 								<?php esc_html_e( 'Zuletzt geprüft am', 'meit' ); ?>
-								<time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date( 'j. F Y' ) ); ?></time>
+								<time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( meit_date( null, true ) ); ?></time>
 							</p>
 						</div>
 					</footer>

@@ -58,3 +58,24 @@ body {
 	white-space: normal;
 	font-size: clamp(1.5rem, 3vw, 2.4rem) !important;
 }
+
+/* Phishing-Test: im Editor nur die ersten zwei Nachrichten als Vorschau */
+.meit-phish .meit-phish__item:nth-child(n+3) {
+	display: none;
+}
+.meit-phish .meit-phish__list::after {
+	content: "… und weitere Nachrichten. Auf der Website erscheint eine nach der anderen mit „Echt“/„Phishing“ und Auswertung.";
+	display: block;
+	margin-top: 1.5rem;
+	color: #46536a;
+	font-size: 0.85rem;
+	font-style: italic;
+}
+
+/* Passwort-Check: im Editor die Bedienelemente zeigen (dort läuft kein Theme-JavaScript) */
+.meit-pw .meit-pw__js {
+	display: block !important;
+}
+.meit-pw .meit-pw__nojs {
+	display: none !important;
+}

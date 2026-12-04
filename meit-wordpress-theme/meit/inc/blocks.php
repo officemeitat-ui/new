@@ -308,6 +308,14 @@ add_action(
 				__( 'Ausfallkosten-Rechner (interaktiv)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/ausfallrechner', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'phishing-test'    => array(
+				__( 'Phishing-Test (Quiz mit Beispiel-Mails)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/phishing-test', array( 'align' => 'wide' ) ), 'mist' ),
+			),
+			'passwort-check'   => array(
+				__( 'Passwort-Check mit Generator', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/passwort-check', array( 'align' => 'wide' ) ), 'mist' ),
+			),
 			'lexikon'          => array(
 				__( 'IT-Lexikon (A–Z mit Suche)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/lexikon', array( 'align' => 'wide' ) ) ),

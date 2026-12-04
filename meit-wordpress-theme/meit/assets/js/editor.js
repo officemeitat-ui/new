@@ -344,6 +344,53 @@
 			);
 		});
 
+	dynamicBlock('meit/phishing-test', 'Phishing-Test', 'email-alt',
+		'Quiz mit neun nachgebauten Mails und SMS: echt oder Phishing? Danach werden die Warnzeichen in der Nachricht markiert und erklärt.',
+		{
+			title: { type: 'string', default: 'Echt oder Falle?' },
+			intro: { type: 'string', default: 'Neun Nachrichten, wie sie täglich in Postfächern landen. Entscheiden Sie bei jeder: echt oder Phishing? Danach sehen Sie, woran man es erkennt.' },
+			level: { type: 'number', default: 2 },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Button „Schulung für Ihr Team anfragen“ im Ergebnis', checked: !!a.cta, onChange: set('cta') }),
+				el('p', { className: 'components-base-control__help' }, 'Die Nachrichten stehen in inc/phishing.php und lassen sich über den Filter meit_phishing_items anpassen.')
+			);
+		});
+
+	dynamicBlock('meit/passwort-check', 'Passwort-Check', 'lock',
+		'Besucher testen, wie lange ein Passwort zum Knacken bräuchte, und erzeugen sichere Passphrasen. Alles bleibt im Browser.',
+		{
+			title: { type: 'string', default: 'Wie sicher ist Ihr Passwort?' },
+			intro: { type: 'string', default: 'Tippen Sie ein Passwort ein und sehen Sie sofort, wie lange ein Angreifer bräuchte, um es zu knacken – und was es stärker macht.' },
+			level: { type: 'number', default: 2 },
+			generator: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Passphrasen-Generator anzeigen', checked: !!a.generator, onChange: set('generator') })
+			);
+		});
+
 	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
 		{

@@ -942,8 +942,10 @@ ul.meit-timeline::before {
 
 .meit-icon-alert { --icon: url("../icons/alert.svg"); }
 .meit-icon-backup { --icon: url("../icons/backup.svg"); }
+.meit-icon-book { --icon: url("../icons/book.svg"); }
 .meit-icon-bug { --icon: url("../icons/bug.svg"); }
 .meit-icon-building { --icon: url("../icons/building.svg"); }
+.meit-icon-calculator { --icon: url("../icons/calculator.svg"); }
 .meit-icon-camera { --icon: url("../icons/camera.svg"); }
 .meit-icon-chart { --icon: url("../icons/chart.svg"); }
 .meit-icon-check-circle { --icon: url("../icons/check-circle.svg"); }
@@ -952,10 +954,12 @@ ul.meit-timeline::before {
 .meit-icon-cpu { --icon: url("../icons/cpu.svg"); }
 .meit-icon-eye { --icon: url("../icons/eye.svg"); }
 .meit-icon-file-check { --icon: url("../icons/file-check.svg"); }
+.meit-icon-fingerprint { --icon: url("../icons/fingerprint.svg"); }
 .meit-icon-globe { --icon: url("../icons/globe.svg"); }
 .meit-icon-graduation { --icon: url("../icons/graduation.svg"); }
 .meit-icon-headset { --icon: url("../icons/headset.svg"); }
 .meit-icon-home { --icon: url("../icons/home.svg"); }
+.meit-icon-hook { --icon: url("../icons/hook.svg"); }
 .meit-icon-isolate { --icon: url("../icons/isolate.svg"); }
 .meit-icon-key { --icon: url("../icons/key.svg"); }
 .meit-icon-laptop { --icon: url("../icons/laptop.svg"); }
@@ -963,6 +967,7 @@ ul.meit-timeline::before {
 .meit-icon-lock { --icon: url("../icons/lock.svg"); }
 .meit-icon-mail { --icon: url("../icons/mail.svg"); }
 .meit-icon-map-pin { --icon: url("../icons/map-pin.svg"); }
+.meit-icon-message { --icon: url("../icons/message.svg"); }
 .meit-icon-network { --icon: url("../icons/network.svg"); }
 .meit-icon-phone { --icon: url("../icons/phone.svg"); }
 .meit-icon-power { --icon: url("../icons/power.svg"); }

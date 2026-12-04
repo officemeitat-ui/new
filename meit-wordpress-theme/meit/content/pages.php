@@ -58,6 +58,25 @@ function meit_c_related( $slugs, $title = 'Das passt dazu' ) {
 }
 
 /**
+ * Sektion „Weitere kostenlose Tools“ mit Karten und Link zur Übersicht.
+ *
+ * @param string[] $slugs Seiten-Slugs aus dem Leistungskatalog.
+ */
+function meit_c_tools_section( $slugs ) {
+	return meit_b_section(
+		array(
+			meit_b_head( 'Selbst testen', 'Weitere kostenlose Tools' ),
+			meit_b_grid( meit_c_service_cards( $slugs, 'Öffnen' ), '16rem' ),
+			meit_b_buttons(
+				array(
+					array( 'Alle Tools im Überblick', meit_c_url( 'it-sicherheit-testen' ), 'outline' ),
+				)
+			),
+		)
+	);
+}
+
+/**
  * Standard-Leistungsseite: Einleitung + Leistungsliste, Vorteile, optional Ablauf/FAQ, Querverweise.
  *
  * @param array $p intro_eyebrow, intro_title, intro (Absätze), list_title, list, benefits_title, benefits (Karten), extra (Blöcke), faq, related.
@@ -1241,6 +1260,12 @@ function meit_content_pages() {
 			)
 		),
 	);
+
+	/* ------------------------------------------------------------------ Kostenlose Tools (neu in 2.6) */
+
+	$pages['it-sicherheit-testen'] = require __DIR__ . '/page-it-tools.php';
+	$pages['phishing-test']        = require __DIR__ . '/page-phishing-test.php';
+	$pages['passwort-check']       = require __DIR__ . '/page-passwort-check.php';
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

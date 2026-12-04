@@ -62,12 +62,12 @@ $modified  = get_the_modified_date( 'U', $hero['post'] );
 				}
 				?>
 				<span class="hero__meta-author"><?php echo esc_html( meit_opt( 'founder' ) ); ?></span>
-				<time datetime="<?php echo esc_attr( get_the_date( 'c', $hero['post'] ) ); ?>"><?php echo esc_html( get_the_date( 'j. F Y', $hero['post'] ) ); ?></time>
+				<time datetime="<?php echo esc_attr( get_the_date( 'c', $hero['post'] ) ); ?>"><?php echo esc_html( meit_date( $hero['post'] ) ); ?></time>
 				<?php if ( $modified - $published > DAY_IN_SECONDS ) : ?>
 					<span>
 						<?php
 						/* translators: %s: Datum */
-						printf( esc_html__( 'aktualisiert am %s', 'meit' ), esc_html( get_the_modified_date( 'j. F Y', $hero['post'] ) ) );
+						printf( esc_html__( 'aktualisiert am %s', 'meit' ), esc_html( meit_date( $hero['post'], true ) ) );
 						?>
 					</span>
 				<?php endif; ?>

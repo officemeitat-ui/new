@@ -110,8 +110,15 @@ function meit_breadcrumb_parent( $post ) {
 	}
 	$slug = $post->post_name;
 	// Wissensseiten stehen für sich (Startseite › IT-Lexikon statt unter „Dienstleistungen“).
-	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_standalone', array( 'ratgeber', 'it-lexikon' ) ), true ) ) {
+	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_standalone', array( 'ratgeber', 'it-lexikon', 'it-sicherheit-testen' ) ), true ) ) {
 		return null;
+	}
+	// Selbsttests hängen unter der Übersicht „IT-Sicherheit selbst testen“ (falls es sie gibt).
+	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check' ) ), true ) ) {
+		$tools = meit_page_by_slug( 'it-sicherheit-testen' );
+		if ( $tools ) {
+			return $tools;
+		}
 	}
 	foreach ( meit_menu_structure() as $top ) {
 		if ( empty( $top['children'] ) ) {
@@ -359,6 +366,30 @@ function meit_hours_html() {
  */
 function meit_address_line() {
 	return trim( meit_opt( 'street' ) . ', ' . meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) );
+}
+
+/**
+ * Datum eines Beitrags auf Deutsch („4. Dezember 2026“, österreichisch mit „Jänner“) –
+ * unabhängig davon, auf welche Sprache WordPress selbst eingestellt ist.
+ * Monatsnamen lassen sich über den Filter „meit_month_names“ ändern (z. B. „Januar“).
+ *
+ * @param int|WP_Post|null $post     Beitrag (Standard: aktueller).
+ * @param bool             $modified true = Datum der letzten Änderung.
+ * @return string
+ */
+function meit_date( $post = null, $modified = false ) {
+	// Ohne GMT liefert WordPress hier „Ortszeit als Zeitstempel“ – gmdate() ergibt daher das lokale Datum.
+	$ts = $modified ? get_post_modified_time( 'U', false, $post ) : get_post_time( 'U', false, $post );
+	if ( ! $ts ) {
+		return '';
+	}
+	$months = apply_filters(
+		'meit_month_names',
+		array( 1 => 'Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember' )
+	);
+	$ts = (int) $ts;
+	$m  = (int) gmdate( 'n', $ts );
+	return gmdate( 'j', $ts ) . '. ' . ( isset( $months[ $m ] ) ? $months[ $m ] : gmdate( 'm', $ts ) ) . ' ' . gmdate( 'Y', $ts );
 }
 
 /**

@@ -25,7 +25,7 @@ get_header();
 			<p class="entry-updated">
 				<?php
 				/* translators: %s: Datum */
-				printf( esc_html__( 'Stand: %s', 'meit' ), esc_html( get_the_modified_date() ) );
+				printf( esc_html__( 'Stand: %s', 'meit' ), esc_html( meit_date( null, true ) ) );
 				?>
 			</p>
 		</article>

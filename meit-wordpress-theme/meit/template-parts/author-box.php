@@ -30,6 +30,6 @@ $meit_photo = meit_media_id( 'michael' );
 		<strong><?php echo $meit_about ? '<a href="' . esc_url( get_permalink( $meit_about ) ) . '">' . esc_html( meit_opt( 'founder' ) ) . '</a>' : esc_html( meit_opt( 'founder' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></strong>,
 		<?php echo esc_html( sprintf( /* translators: %s: Firma */ __( 'Gründer von %s', 'meit' ), meit_opt( 'company' ) ) ); ?> ·
 		<?php esc_html_e( 'zuletzt aktualisiert am', 'meit' ); ?>
-		<time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( get_the_modified_date( 'j. F Y' ) ); ?></time>
+		<time datetime="<?php echo esc_attr( get_the_modified_date( 'c' ) ); ?>"><?php echo esc_html( meit_date( null, true ) ); ?></time>
 	</p>
 </aside>

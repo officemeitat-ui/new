@@ -63,6 +63,7 @@ function meit_content_posts() {
 			meit_b_h( '8. Perfektes Deutsch ist kein Beweis', 3 ),
 			meit_b_p( 'Früher verrieten holprige Sätze die Fälschung. Heute schreiben Betrüger mit Hilfe von KI-Werkzeugen fehlerfrei, im passenden Ton und oft mit echten Details aus Ihrem Umfeld. Verlassen Sie sich deshalb auf die anderen Prüfpunkte, nicht auf die Rechtschreibung.' ),
 			meit_b_tip( 'Machen Sie es zur festen Regel: Geht es um Geld, Passwörter oder eine geänderte Bankverbindung, wird zurückgerufen – unter der Nummer, die Sie schon kennen. Dieser eine Anruf kostet eine Minute und verhindert genau die Schäden, gegen die keine Software hilft.' ),
+			meit_b_p( '<strong>Gleich selbst ausprobieren?</strong> Im <a href="' . $home . '/phishing-test/">Phishing-Test</a> entscheiden Sie bei neun nachgebauten Mails und SMS, ob sie echt sind oder eine Falle. Danach sehen Sie die Warnzeichen direkt in der Nachricht markiert – das dauert rund drei Minuten.' ),
 			meit_b_h( 'Schon geklickt? So gehen Sie vor' ),
 			meit_b_p( 'Vorweg: Das passiert auch sehr vorsichtigen Menschen. Wichtig ist jetzt, schnell und ruhig zu handeln – und es nicht aus Scham zu verschweigen. Je nachdem, was passiert ist:' ),
 			meit_b_h( 'Sie haben nur den Link geöffnet', 3 ),

@@ -165,6 +165,8 @@ function meit_render_baukasten() {
 		'meit/karte'             => __( 'Google-Karte (DSGVO)', 'meit' ),
 		'meit/lexikon'           => __( 'IT-Lexikon (A–Z)', 'meit' ),
 		'meit/ausfallrechner'    => __( 'Ausfallkosten-Rechner', 'meit' ),
+		'meit/phishing-test'     => __( 'Phishing-Test', 'meit' ),
+		'meit/passwort-check'    => __( 'Passwort-Check', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();
 	$blocks   = array();
