@@ -907,6 +907,8 @@ body.admin-bar .site-header {
 	opacity: 0.5;
 }
 .breadcrumbs a {
+	display: inline-block;
+	padding-block: 0.15rem;
 	color: #c3cddb;
 	text-decoration: none;
 }
@@ -3520,9 +3522,10 @@ html.lenis,
 		filter: none;
 	}
 }
+/* Startet fast unsichtbar statt ganz unsichtbar: Der Einleitungstext zählt so sofort als sichtbar (LCP) */
 @keyframes meit-fade-up {
 	from {
-		opacity: 0;
+		opacity: 0.01;
 		transform: translate3d(0, 24px, 0);
 	}
 	to {

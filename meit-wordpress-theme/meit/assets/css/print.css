@@ -1,0 +1,299 @@
+/*
+ * ME-IT – Druckansicht.
+ * Wird mit media="print" geladen und bremst die Bildschirmansicht nicht.
+ * Ziel: alle Inhalte vollständig, schwarz auf weiß, ohne Effekte – mit Logo und Kontakt oben
+ * (wichtig z. B. für die ausgedruckte IT-Notfall-Checkliste neben dem Server).
+ */
+
+@page {
+	margin: 15mm 14mm 16mm;
+}
+
+html,
+body {
+	background: #fff !important;
+	color: #111 !important;
+	font-size: 10.5pt;
+	line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+	box-shadow: none !important;
+	text-shadow: none !important;
+	animation: none !important;
+	transition: none !important;
+}
+
+/* ---------- Was nicht aufs Papier gehört ---------- */
+
+.skip-link,
+.scroll-progress,
+.meit-intro,
+.site-nav,
+.site-header__search,
+.site-header__phone,
+.nav-toggle,
+.quick-contact,
+.meit-assistant,
+.meit-cursor,
+.meit-search,
+.hero__canvas,
+.hero__bg,
+.hero__visual,
+.hero__icon-tile,
+.hero__trust,
+.hero .hero-actions,
+.hero .breadcrumbs,
+.breadcrumbs,
+.cta-band,
+.site-footer,
+.meit-shape,
+.meit-ticker-band,
+.is-style-ticker,
+.meit-marquee-wrap,
+.meit-hs__ui,
+.meit-todo-bar,
+.zoom-stage::before,
+.zoom-stage::after,
+.meit-spot > figure,
+.wp-block-buttons,
+.wp-block-button,
+.article__aside,
+.article__progress,
+.post-related,
+.post-navigation,
+.meit-map,
+.fx-switch,
+video,
+iframe,
+dialog {
+	display: none !important;
+}
+
+/* ---------- Kopf: Logo und Kontakt ---------- */
+
+.site-header {
+	position: static !important;
+	inset: auto !important;
+	display: flex !important;
+	align-items: center;
+	gap: 6mm;
+	margin: 0 0 6mm !important;
+	padding: 0 0 4mm !important;
+	border-bottom: 1.5pt solid #111;
+	background: none !important;
+	transform: none !important;
+	opacity: 1 !important;
+}
+.site-header__bar {
+	position: static !important;
+	display: block !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+.site-header .site-logo__img {
+	width: 32mm !important;
+	height: auto !important;
+}
+.print-contact[hidden] {
+	display: block !important;
+	margin: 0;
+	font-size: 9.5pt;
+	line-height: 1.45;
+}
+
+/* ---------- Alles sichtbar, nichts animiert ---------- */
+
+[data-reveal],
+[data-reveal] *,
+.hero__title .w,
+.hero__title .wi,
+[data-split] .wi,
+.hero__kicker,
+.hero__lead,
+.zoom-stage > *,
+.meit-zoom-statement h2 {
+	opacity: 1 !important;
+	transform: none !important;
+	filter: none !important;
+	clip-path: none !important;
+}
+.meit-zoom-statement.is-enhanced,
+.is-style-hscroll,
+.is-style-hscroll.is-pinned {
+	height: auto !important;
+}
+.zoom-stage,
+.meit-hs__sticky {
+	position: static !important;
+	height: auto !important;
+	overflow: visible !important;
+}
+.is-style-hscroll,
+.meit-hs__row,
+.meit-hs__track {
+	display: block !important;
+	overflow: visible !important;
+	transform: none !important;
+	padding: 0 !important;
+}
+.is-style-hscroll > *,
+.meit-hs__row > *,
+.meit-hs__track > * {
+	width: auto !important;
+	min-height: 0 !important;
+	margin: 0 0 4mm !important;
+}
+[style*="position: sticky"],
+.is-style-stack > * {
+	position: static !important;
+}
+
+/* ---------- Farben und Flächen ---------- */
+
+/* Bildschirmhöhen (Bühnen, Stapel, große Karten) gelten auf Papier nicht */
+main * {
+	min-height: 0 !important;
+}
+/* Raster und Stapel als einfache Folge: so greift „nicht über Seiten trennen“ zuverlässig */
+.meit-steps,
+.is-style-stack {
+	display: block !important;
+}
+.meit-steps > *,
+.is-style-stack > * {
+	margin: 0 0 3mm !important;
+	break-inside: avoid;
+}
+.meit-steps > *,
+.is-style-stack > *,
+.meit-zoom-statement,
+.is-style-statement {
+	height: auto !important;
+	padding-top: 3mm !important;
+	padding-bottom: 3mm !important;
+}
+.is-style-card {
+	padding: 4mm !important;
+}
+
+main,
+main * {
+	color: #111 !important;
+	-webkit-text-fill-color: currentColor !important;
+	background: transparent !important;
+	border-color: #bbb !important;
+}
+.hero {
+	min-height: 0 !important;
+	margin: 0 !important;
+	padding: 0 0 4mm !important;
+}
+.hero__inner {
+	display: block !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+}
+.hero__title {
+	font-size: 22pt !important;
+	line-height: 1.15 !important;
+}
+section,
+.wp-block-group.alignfull,
+.wp-block-cover {
+	min-height: 0 !important;
+	padding-top: 4mm !important;
+	padding-bottom: 4mm !important;
+}
+.is-style-card,
+.meit-card,
+.meit-spot,
+.meit-tip,
+.meit-stat,
+.wp-block-details,
+.meit-faq details,
+table {
+	border: 0.75pt solid #bbb !important;
+	border-radius: 2mm !important;
+	break-inside: avoid;
+}
+.meit-spot {
+	justify-content: flex-start !important;
+	padding: 4mm !important;
+}
+.meit-spot::before {
+	display: none !important;
+}
+
+/* ---------- Text, Bilder, Links ---------- */
+
+h1,
+h2,
+h3,
+h4 {
+	break-after: avoid;
+	page-break-after: avoid;
+}
+p,
+li {
+	orphans: 3;
+	widows: 3;
+}
+img,
+figure {
+	max-width: 100% !important;
+	break-inside: avoid;
+}
+.entry-content a[href^="http"]:not([href*="meit.at"])::after {
+	content: " (" attr(href) ")";
+	font-size: 0.82em;
+	word-break: break-all;
+}
+.entry-content a {
+	text-decoration: underline;
+}
+
+/* ---------- Abhaklisten: leere Kästchen zum Abhaken mit Stift ---------- */
+
+ul.is-style-todo {
+	gap: 1.5mm !important;
+}
+ul.is-style-todo > li {
+	padding: 1.6mm 3mm 1.6mm 10mm !important;
+	border-radius: 1.5mm !important;
+	break-inside: avoid;
+}
+ul.is-style-todo > li::before {
+	left: 3mm !important;
+	top: 1.9mm !important;
+	width: 4mm !important;
+	height: 4mm !important;
+	border: 1pt solid #111 !important;
+	border-radius: 0.8mm !important;
+	background: #fff !important;
+	transform: none !important;
+}
+.meit-todo > li.is-checked::before {
+	content: "✓";
+	font-size: 9pt;
+	line-height: 4mm;
+	text-align: center;
+}
+/* Unsichtbare Klickfläche über dem Punkt – auf Papier nicht nötig */
+.meit-todo__box {
+	display: none !important;
+}
+
+/* ---------- Tabs: alle Inhalte untereinander ---------- */
+
+.meit-tabs__list {
+	display: none !important;
+}
+.meit-tabs [role="tabpanel"][hidden] {
+	display: block !important;
+}

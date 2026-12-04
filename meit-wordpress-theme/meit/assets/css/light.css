@@ -7,12 +7,13 @@
  * durch .editor-styles-wrapper ersetzt, damit die Vorschau genauso aussieht.
  *
  * Lesbarkeit: Weiße Schrift auf hellem Türkis (#00bcd4) hätte nur 2,3 : 1 Kontrast.
- * Darum steht auf Türkis dunkle Schrift (8 : 1), und Türkis als Textfarbe auf Weiß ist dunkler (#00838f, 4,5 : 1).
+ * Darum steht auf Türkis dunkle Schrift (8 : 1), und Türkis als Textfarbe ist dunkler (#00727d):
+ * mindestens 4,5 : 1 auf Weiß und allen hellen Türkis-Flächen (WCAG AA).
  */
 
 .meit-light {
 	--tq: var(--cyan, #00bcd4);
-	--tq-deep: #00838f;
+	--tq-deep: #00727d;
 	--tq-mid: #0097a7;
 	--tint: #e6f7fa;
 	--tint-soft: #f2fbfc;

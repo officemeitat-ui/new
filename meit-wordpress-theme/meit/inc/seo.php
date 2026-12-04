@@ -149,12 +149,13 @@ add_filter(
 	2
 );
 
-// Sprache: Deutsch (Österreich) – präziser für lokale Suche in Salzburg.
+// Sprache: Deutsch (Österreich) – präziser für lokale Suche in Salzburg. Gilt auch, wenn WordPress
+// selbst auf Englisch steht: Die Inhalte sind deutsch, Screenreader sollen sie deutsch vorlesen.
 add_filter(
 	'language_attributes',
 	function ( $output ) {
-		if ( meit_opt( 'lang_at' ) && false !== strpos( $output, 'lang="de' ) ) {
-			$output = preg_replace( '/lang="de(-[A-Z]{2})?"/', 'lang="de-AT"', $output );
+		if ( meit_opt( 'lang_at' ) ) {
+			$output = preg_replace( '/lang="[a-z]{2,3}(-[A-Za-z]{2,4})?"/', 'lang="de-AT"', $output );
 		}
 		return $output;
 	}

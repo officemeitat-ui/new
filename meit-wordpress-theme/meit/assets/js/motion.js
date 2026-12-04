@@ -135,14 +135,15 @@
 
 	/* ------------------------------------------------------------------ Einblenden: Wörter und Maske */
 
+	// Wie in main.js: auch sehr lange Elemente werden eingeblendet (Stück im Bild statt Anteil).
 	var revealIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
 		entries.forEach(function (e) {
-			if (e.isIntersecting) {
+			if (e.isIntersecting && (e.intersectionRatio >= 0.1 || e.intersectionRect.height >= window.innerHeight * 0.15)) {
 				e.target.classList.add('is-visible');
 				revealIO.unobserve(e.target);
 			}
 		});
-	}, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 }) : null;
+	}, { rootMargin: '0px 0px -10% 0px', threshold: [0, 0.01, 0.02, 0.05, 0.1] }) : null;
 
 	function observeReveal(el) {
 		if (revealIO) { revealIO.observe(el); } else { el.classList.add('is-visible'); }
@@ -334,6 +335,7 @@
 			var sep = doc.createElement('span');
 			sep.className = 'meit-ticker__sep';
 			sep.textContent = '✦';
+			sep.setAttribute('aria-hidden', 'true');
 			group.appendChild(a);
 			group.appendChild(sep);
 		});

@@ -262,6 +262,18 @@ add_filter(
 );
 
 /**
+ * Druckansicht: eigene Datei mit media="print" – blockiert die Bildschirmansicht nicht und kommt
+ * als letzte, damit sie alle anderen Stile (auch Chat, Lexikon, Tools) überschreibt.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'meit-print', MEIT_URI . '/assets/css/print.css', array( 'meit-main' ), meit_asset_version( 'assets/css/print.css' ), 'print' );
+	},
+	99
+);
+
+/**
  * motion.css nicht blockierend laden: Der sichtbare Seitenkopf steckt in main.css,
  * die Effekte weiter unten brauchen ihre Stile erst beim Scrollen. Ohne JavaScript
  * lädt der Browser die Datei normal (noscript).

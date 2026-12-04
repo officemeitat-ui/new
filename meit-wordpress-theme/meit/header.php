@@ -68,5 +68,13 @@ defined( 'ABSPATH' ) || exit;
 			<span class="screen-reader-text"><?php esc_html_e( 'Menü', 'meit' ); ?></span>
 		</button>
 	</div>
+	<?php // Nur im Ausdruck sichtbar (assets/css/print.css): Kontakt neben dem Logo, z. B. auf der ausgedruckten Notfall-Checkliste. ?>
+	<p class="print-contact" hidden>
+		<strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong>
+		· <?php echo esc_html( trim( meit_opt( 'street' ) . ', ' . meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ), ', ' ) ); ?>
+		<br><?php echo esc_html( sprintf( /* translators: %s: Telefonnummer */ __( 'Tel. %s', 'meit' ), meit_opt( 'phone' ) ) ); ?>
+		· <?php echo esc_html( meit_opt( 'email' ) ); ?>
+		· <?php echo esc_html( preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ); ?>
+	</p>
 	<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
 </header>

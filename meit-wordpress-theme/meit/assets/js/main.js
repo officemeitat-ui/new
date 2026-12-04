@@ -462,6 +462,21 @@
 		});
 	});
 
+	/* ---------- Drucken: Aufklapper öffnen, alle Bilder laden ---------- */
+
+	(function () {
+		var opened = [];
+		window.addEventListener('beforeprint', function () {
+			opened = $$('details:not([open])');
+			opened.forEach(function (d) { d.open = true; });
+			$$('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+		});
+		window.addEventListener('afterprint', function () {
+			opened.forEach(function (d) { d.open = false; });
+			opened = [];
+		});
+	}());
+
 	/* ---------- Ratgeber-Artikel: Lesefortschritt und mitlaufendes Inhaltsverzeichnis ---------- */
 
 	(function () {
@@ -587,14 +602,17 @@
 		if (delay) { el.style.transitionDelay = parseInt(delay, 10) + 'ms'; }
 	});
 	if ('IntersectionObserver' in window) {
+		// Sichtbar ab 8 % des Elements – oder sobald ein ordentliches Stück davon im Bild ist.
+		// Sonst würden sehr lange Blöcke (z. B. das Lexikon am Handy) nie eingeblendet:
+		// Ein Bildschirm zeigt dort nie 8 % des ganzen Blocks.
 		var io = new IntersectionObserver(function (entries) {
 			entries.forEach(function (entry) {
-				if (entry.isIntersecting) {
+				if (entry.isIntersecting && (entry.intersectionRatio >= 0.08 || entry.intersectionRect.height >= window.innerHeight * 0.15)) {
 					entry.target.classList.add('is-visible');
 					io.unobserve(entry.target);
 				}
 			});
-		}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+		}, { rootMargin: '0px 0px -8% 0px', threshold: [0, 0.01, 0.02, 0.04, 0.08] });
 		revealTargets.forEach(function (el) { io.observe(el); });
 	} else {
 		revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
