@@ -1267,6 +1267,10 @@ function meit_content_pages() {
 	$pages['phishing-test']        = require __DIR__ . '/page-phishing-test.php';
 	$pages['passwort-check']       = require __DIR__ . '/page-passwort-check.php';
 
+	/* ------------------------------------------------------------------ NIS2-Check (neu in 2.7) */
+
+	$pages['nis2-check'] = require __DIR__ . '/page-nis2-check.php';
+
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {
 			$pages[ $slug ]['image'] = $x['hero'];

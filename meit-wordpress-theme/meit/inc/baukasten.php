@@ -167,6 +167,7 @@ function meit_render_baukasten() {
 		'meit/ausfallrechner'    => __( 'Ausfallkosten-Rechner', 'meit' ),
 		'meit/phishing-test'     => __( 'Phishing-Test', 'meit' ),
 		'meit/passwort-check'    => __( 'Passwort-Check', 'meit' ),
+		'meit/nis2-check'        => __( 'NIS2-Check', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();
 	$blocks   = array();

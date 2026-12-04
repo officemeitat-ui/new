@@ -391,6 +391,30 @@
 			);
 		});
 
+	dynamicBlock('meit/nis2-check', 'NIS2-Check', 'clipboard',
+		'Fällt der Betrieb unter das NISG 2026? Fragt Branche und Größe ab und zeigt Einstufung, Fristen, Mindestmaßnahmen und Meldepflichten.',
+		{
+			title: { type: 'string', default: 'Fällt Ihr Betrieb unter NIS2?' },
+			intro: { type: 'string', default: 'Drei kurze Fragen zu Branche und Größe – danach wissen Sie, wie das NISG 2026 Ihren Betrieb voraussichtlich einstuft und welche Pflichten und Fristen gelten.' },
+			level: { type: 'number', default: 2 },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Button „Technische Umsetzung besprechen“ im Ergebnis', checked: !!a.cta, onChange: set('cta') }),
+				el('p', { className: 'components-base-control__help' }, 'Branchen und Regeln stehen in inc/nis2.php (Filter meit_nis2_sectors). Fristen und Texte bitte bei Gesetzesänderungen prüfen.')
+			);
+		});
+
 	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
 		{

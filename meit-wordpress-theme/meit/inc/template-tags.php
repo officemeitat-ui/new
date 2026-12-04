@@ -114,7 +114,7 @@ function meit_breadcrumb_parent( $post ) {
 		return null;
 	}
 	// Selbsttests hängen unter der Übersicht „IT-Sicherheit selbst testen“ (falls es sie gibt).
-	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check' ) ), true ) ) {
+	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check' ) ), true ) ) {
 		$tools = meit_page_by_slug( 'it-sicherheit-testen' );
 		if ( $tools ) {
 			return $tools;

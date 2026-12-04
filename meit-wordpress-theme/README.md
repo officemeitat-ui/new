@@ -15,7 +15,8 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 **IT-Lexikon** (`/it-lexikon/`) mit 38 Fachbegriffen, die auch direkt im Text erklärt werden, und ein interaktiver
 **Ausfallkosten-Rechner** auf der Startseite und der Seite IT-Risikoanalyse. Seit 2.6: ein interaktiver **Phishing-Test**
 (`/phishing-test/`), ein **Passwort-Check mit Passphrasen-Generator** (`/passwort-check/`) und die Übersichtsseite
-**„IT-Sicherheit selbst testen“** (`/it-sicherheit-testen/`) mit allen kostenlosen Tools.
+**„IT-Sicherheit selbst testen“** (`/it-sicherheit-testen/`) mit allen kostenlosen Tools. Seit 2.7: der **NIS2-Check**
+(`/nis2-check/`) – in zwei Minuten sehen, ob ein Betrieb unter das österreichische NISG 2026 fällt und was bis wann zu tun ist.
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
@@ -25,6 +26,7 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Kontaktformular, Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.7 | **NIS2-Check** (Block + Seite `/nis2-check/`): In drei kurzen Schritten – Branche, Mitarbeitende, Umsatz und Bilanzsumme – zeigt der Check, ob ein Betrieb nach dem **NISG 2026** als **wesentliche** oder **wichtige Einrichtung** gilt, nicht direkt betroffen ist oder als **Zulieferer** indirekt Nachweise liefern muss. Alle 18 Sektoren aus Anlage 1 und 2 sind drin, dazu die Sonderfälle Kommunikationsnetze, Vertrauensdienste, DNS/TLD und öffentliche Verwaltung. Die **Branchen-Suche** findet den Sektor auch über Alltagswörter („Ordination“, „Kläranlage“, „Bäckerei“, „Systemhaus“). Je nach Branche gibt es Hinweise zu DORA (Banken), Gesundheitswesen, Konzernzugehörigkeit und Bescheid-Einstufung. Im Ergebnis stehen eine **Zeitleiste mit Live-Countdown** bis zur Registrierung und zur Selbstdeklaration, ab wann Prüfungen möglich sind, die **zehn Mindestmaßnahmen** mit Links zu den passenden Leistungen, **Meldefristen 24 h / 72 h / 1 Monat**, Strafrahmen und die Verantwortung der Geschäftsführung. Bedienbar per Tastatur (Enter = weiter, im Ergebnis Escape = zurück), am Handy mit großen Auswahl-Kacheln. Ohne JavaScript erscheint eine vollständige Regel-Tabelle. Nichts wird gespeichert oder gesendet · **Seite „NIS2-Check“** mit Kurz-gesagt-Antwort, „Wer betroffen ist“, sechs Schritten, Maßnahmen-Tabelle, Fristen, Strafen, Lieferkette, acht FAQ und Quellen (RIS, WKO, EUR-Lex) · eingebunden im **Mega-Menü** (Firmenkunden › IT-Sicherheit, „Neu“), in der Fußzeile, in der **Tools-Übersicht** (jetzt sieben Werkzeuge), in der Schnellsuche, beim Lexikon-Begriff **NIS2** und in den FAQ von EDR/MDR/SOC und IT-Notfall · Vorlage **„NIS2-Check“** im Baukasten |
 | Neu in 2.6 | **Phishing-Test** (Block + Seite `/phishing-test/`): neun nachgebaute Mails und SMS, wie sie in Österreich täglich ankommen – gefälschte Microsoft-Warnung, Chef-Masche, Paket-SMS, falsche FinanzOnline-Rückerstattung, geänderte Lieferanten-Bankdaten, ZIP-„Mahnung“ und dazwischen echte Nachrichten. Pro Nachricht „Echt“ oder „Phishing“ wählen, danach werden die Warnzeichen **direkt in der Mail markiert** und erklärt; Links zeigen beim Darüberfahren (am Handy: Antippen) ihr wahres Ziel. Am Ende Ergebnis-Ring, fünf Regeln, Buttons zu Schulung und IT-Notfall. Ohne JavaScript: alle Nachrichten mit aufklappbarer Auflösung · **Passwort-Check** (Block + Seite `/passwort-check/`): schätzt die Zeit zum Knacken so, wie Angreifer wirklich vorgehen – erkennt häufige Passwörter, Namen, deutsche Wörter, Jahreszahlen, Tastaturfolgen wie „qwertz“, Muster wie „Sommer2026!“ – mit Stärke-Balken und konkreten Tipps; nichts verlässt den Browser · **Passphrasen-Generator**: 5–8 zufällige deutsche Wörter (sicherer Zufall des Browsers), Trennzeichen und Zahl wählbar, Kopieren-Knopf, „Im Check testen“ · **Übersicht „IT-Sicherheit selbst testen“** (`/it-sicherheit-testen/`) mit allen Tools und eingebautem Ausfallkosten-Rechner, im Mega-Menü „Firmenkunden“, Spalte IT-Sicherheit („Neu“), und in der Fußzeile; Brotkrumen Startseite › IT-Sicherheit selbst testen › Tool · Ratgeber „Phishing erkennen“ verlinkt auf den Test · **Datum immer auf Deutsch** („4. Dezember 2026“, mit „Jänner“) – unabhängig von der WordPress-Sprache |
 | Neu in 2.5 | **IT-Lexikon** (`/it-lexikon/`): 38 Fachbegriffe von 3-2-1-Regel bis Zero-Day in einfachem Deutsch, mit A–Z-Leiste, Sofort-Filter (findet auch „2FA“, „MFA“ oder „Schadsoftware“), Sprungmarken und Link zur passenden Leistung oder zum Ratgeber-Artikel; für Google und KI-Suche als *DefinedTermSet* ausgezeichnet · **Begriffe im Text erklärt**: Kommt ein Fachbegriff in einem Text vor, ist das erste Vorkommen dezent unterstrichen – ein Klick öffnet ein kleines Erklär-Kästchen mit Link ins Lexikon (Tastatur und Screenreader inklusive, abschaltbar im Customizer) · Begriffe **pflegen wie Seiten**: eigener Menüpunkt „IT-Lexikon“ im Admin (Titel, „Kurz erklärt“, Text, andere Schreibweisen, passende Seite) · Begriffe auch in der **Schnellsuche** (Strg+K) · **Ausfallkosten-Rechner** (Block + Vorlage): Mitarbeitende, Dauer, Stundensatz, wie stark die Arbeit stillsteht und optional entgangener Umsatz – das Ergebnis zählt live hoch, am Handy bleibt der Betrag unten sichtbar; ohne JavaScript steht eine Beispielrechnung da. Eingebaut auf der Startseite und auf der Seite IT-Risikoanalyse |
 | Neu in 2.4 | **Bearbeiten direkt auf der Website**: Wer eingeloggt ist, fährt mit der Maus über einen Abschnitt und klickt „Abschnitt bearbeiten“ – der Editor öffnet sich genau an diesem Block. „Seitenkopf bearbeiten“ springt zu Überschrift, Dachzeile und Buttons. Besucher sehen davon nichts; ein- und ausblenden über die Admin-Leiste („Im Baukasten bearbeiten“ → „Bearbeiten-Knöpfe ausblenden“) · **Seitenvorlagen** in der Baukasten-Zentrale: **Leistungsseite**, **Branchenseite** und **Aktions-/Angebotsseite** mit fertigem Aufbau für Google und KI-Suche (Kurz gesagt, Vorteile, Ablauf, Tipp, häufige Fragen, Einzugsgebiet bzw. Formular). Die Seite entsteht als Entwurf, alle Stellen zum Ausfüllen sind als „[Hier: …]“ markiert · **Platzhalter-Wächter** im Editor: Hinweis mit Anzahl und „Zum nächsten Platzhalter“, zusätzlich im Schritt „Veröffentlichen“ · Feinschliff: Rechtstexte mit bündiger Überschrift, Inhalt hebt sich unten wie eine Karte von der Fußzeile ab, lange Button-Texte brechen am kleinen Handy um |
@@ -47,9 +49,9 @@ auf der Website** (wie bei Elementor) und **Seitenvorlagen** für neue Leistungs
 | Rücksicht 2.0 | Bei „Bewegung reduzieren“ sind alle Effekte aus (keine Laufschrift-Bewegung, kein Pinnen, kein weiches Scrollen); ohne JavaScript ist alles lesbar. Am Handy: Wischen statt Pinnen, kein Cursor, kein weiches Scrollen |
 | Sicherheit | XML-RPC aus, keine Versionsnummer im Quelltext, keine Benutzernamen über `?author=` oder Sitemap |
 
-**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.6): Performance 94–98 (neue Tool-Seiten: 97),
+**Messwerte lokal** (Lighthouse Mobil, Testserver mit gzip wie auf einem normalen Hosting, Stand 2.7): Performance 94–98 (Tool-Seiten inkl. NIS2-Check: 97),
 Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser erscheint der Seitenkopf-Titel mit dem ersten Bild
-(LCP = FCP). Alle ~2.600 Blöcke auf 34 Seiten und 3 Artikeln öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
+(LCP = FCP). Alle ~2.700 Blöcke auf 35 Seiten und 3 Artikeln öffnen im Editor ohne Fehler; kein horizontales Scrollen von 360 bis 1920 px.
 
 ## Installation (zuerst auf Staging!)
 
@@ -71,6 +73,17 @@ Barrierefreiheit 100, Best Practices 100, SEO 100, CLS 0. Im echten Browser ersc
    WhatsApp-Nummer im Customizer unter „ME-IT Firmendaten“ eintragen, Schalter unter „ME-IT SEO & Effekte“).
 
 Per WP-CLI: `wp meit import --overwrite [--impressum] [--pages=edr-mdr-soc,contact] [--skip-menus] [--skip-media] [--posts|--skip-posts] [--publish-posts] [--overwrite-posts]`
+
+**Update auf 2.7:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter **Design → ME-IT Inhalte**:
+- bei den Seiten **NIS2-Check** anhaken, dazu **„Hauptmenü … anlegen“** (bringt den Menüpunkt „NIS2-Check“ in Firmenkunden › IT-Sicherheit);
+  die übrigen Häkchen entfernen → Inhalte einrichten. Wer das Menü selbst angepasst hat, lässt das Menü-Häkchen weg und
+  fügt die Seite unter Design → Menüs ein (Klassen `icon-file-check badge-neu`).
+- Wer **IT-Sicherheit selbst testen**, **EDR, MDR & SOC** und **IT-Notfall** nicht selbst geändert hat, spielt sie mit
+  „überschreiben“ neu ein: Die Tools-Übersicht bekommt die NIS2-Karte, die beiden anderen Seiten einen Link in den FAQ.
+  Sonst die NIS2-Karte im Editor von Hand ergänzen (Karte duplizieren, Symbol „Dokument mit Haken“, Link `/nis2-check/`).
+- **Lexikon-Begriff NIS2**: Vorhandene Begriffe werden beim Import nicht überschrieben. Darum einmal unter **IT-Lexikon → NIS2**
+  als „passende Seite“ **NIS2-Check** wählen (bisher: IT-Risikoanalyse).
+- Per WP-CLI: `wp meit import --overwrite --skip-media --skip-glossary --pages=nis2-check,it-sicherheit-testen,edr-mdr-soc,it-notfall`
 
 **Update auf 2.6:** Theme-ZIP hochladen („Aktuelle Version ersetzen“), dann unter **Design → ME-IT Inhalte**:
 - bei den Seiten nur **IT-Sicherheit selbst testen**, **Phishing-Test** und **Passwort-Check** anhaken, dazu
@@ -192,6 +205,11 @@ E-Mail an die Firmenadresse. Bitte einmal testen – wenn WordPress keine Mails 
   § 51 ÄrzteG 10 Jahre, Papierkorb-Fristen von OneDrive/SharePoint und Exchange) und die Microsoft-365-Lizenzangaben
   (Stand Dezember 2026). Erst dann veröffentlichen. **IT-Notfall**: die eigene Notfallnummer bzw. Erreichbarkeit
   außerhalb der Bürozeiten prüfen – es ist nichts Zusätzliches versprochen.
+- **NIS2-Check** (Rechtsstand Dezember 2026: NISG 2026, BGBl. I Nr. 94/2025, und die WKO-Infoseiten): Er ersetzt keine
+  Rechtsberatung, das steht auch im Check. Zur **Registrierungsfrist** sagt das Gesetz „drei Monate ab Inkrafttreten“; die WKO
+  nennt auf der Übersichtsseite den **4. Jänner 2027**, in den FAQ den 31.12.2026. Der Text nennt deshalb beides. Bitte vor dem
+  Veröffentlichen kurz prüfen. Ändern sich Fristen, Schwellen oder Strafen, die Daten in `inc/nis2.php` (Zeitleiste
+  `data-date`, Ergebnis-Texte, Regel-Tabelle) und in `content/page-nis2-check.php` (Fristen-Tabelle, FAQ) anpassen.
 - **KI-Assistent** (falls eingeschaltet): ein paar typische Fragen stellen und die Antworten prüfen, Datenschutzerklärung
   ergänzen, Ausgabenlimit bei Anthropic setzen. **Rückruf**: einmal selbst einen Rückruf anfordern und prüfen, ob die Mail ankommt.
 
@@ -225,8 +243,8 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
   türkis = Animation gesetzt, orange = nur auf einem Gerätetyp sichtbar.
 - **Symbole**: Karte auswählen → „ME-IT: Symbol der Karte“.
 - **Eigene Blöcke**: + → „ME-IT Baukasten“ (Ansprechpartner, Kontaktkarte, Formular, Google-Bewertungen, Google-Karte, Tabs,
-  IT-Sicherheits-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner, IT-Lexikon, Impressum-Angaben). **Vorlagen**:
-  + → Vorlagen → ME-IT (31 Stück, u. a. Tabs, Kundenstimmen, Karte, Sektion mit Welle, Sicherheits-Check, Phishing-Test).
+  IT-Sicherheits-Check, NIS2-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner, IT-Lexikon, Impressum-Angaben). **Vorlagen**:
+  + → Vorlagen → ME-IT (32 Stück, u. a. Tabs, Kundenstimmen, Karte, Sektion mit Welle, Sicherheits-Check, NIS2-Check, Phishing-Test).
 - **IT-Lexikon**: Menüpunkt **„IT-Lexikon“** links im Admin (oder Baukasten → „IT-Lexikon pflegen“). Jeder Begriff hat
   „Kurz erklärt“ (ein, zwei Sätze, erscheint im Erklär-Kästchen), den ausführlichen Text, **andere Schreibweisen** (mit Komma
   getrennt, z. B. „2FA, MFA“) und eine **passende Seite**. Häkchen „Auf anderen Seiten im Text erklären“ entfernen, wenn ein Begriff nur im Lexikon
@@ -243,7 +261,11 @@ Suchen („IT-Betreuung Hallein“, „IT-Dienstleister Salzburg“) und KI-Antw
 - **Passwort-Check**: + → „ME-IT Baukasten“ → **„Passwort-Check“** (oder Vorlage). Rechts: Überschrift, Einleitung,
   Überschrift-Ebene, Generator ein/aus. Die Schätzung rechnet mit 10 Milliarden Versuchen pro Sekunde (ungünstiger Fall)
   und steht als Hinweis unter dem Ergebnis. Eingaben werden weder gesendet noch gespeichert.
-- **Tools-Stylesheet** (`tools.css`) lädt nur auf Seiten mit Phishing-Test oder Passwort-Check (Filter `meit_tools_blocks`).
+- **NIS2-Check**: + → „ME-IT Baukasten“ → **„NIS2-Check“** (oder Vorlage). Rechts: Überschrift, Einleitung, Überschrift-Ebene,
+  Button „Technische Umsetzung besprechen“ im Ergebnis. Im Editor erscheint die erste Frage als Vorschau. Sektoren, Suchwörter
+  und Hinweise stehen in `inc/nis2.php` (Filter `meit_nis2_sectors`), die Texte für Countdown und Größen im Filter
+  `meit_nis2_config`. Die Einstufung selbst (§ 24 NISG 2026) rechnet `assets/js/nis2.js`.
+- **Tools-Stylesheet** (`tools.css`) lädt nur auf Seiten mit Phishing-Test, Passwort-Check oder NIS2-Check (Filter `meit_tools_blocks`).
   Brotkrumen der Tool-Seiten: Filter `meit_breadcrumb_tools`. Monatsnamen im Datum: Filter `meit_month_names`.
 - **Chat oder Rückruf aus dem Text öffnen**: einen ganz normalen Button mit dem Link `#ki-assistent` bzw. `#rueckruf` anlegen.
 - **Motion 2.0 im Editor**:
@@ -288,13 +310,13 @@ meit/
                     search (Schnellsuche + Suchindex), blog (Ratgeber: Karten, Inhaltsverzeichnis, Lesezeit, Block),
                     baukasten (Admin-Zentrale, Bearbeiten auf der Website, Seitenvorlagen),
                     lexikon (IT-Lexikon: Begriffe, Block, Erklär-Kästchen), ausfall (Ausfallkosten-Rechner),
-                    phishing (Phishing-Test), passwort (Passwort-Check + Generator)
+                    phishing (Phishing-Test), passwort (Passwort-Check + Generator), nis2 (NIS2-Check)
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, posts.php (Ratgeber-Artikel), extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), templates.php (Seitenvorlagen), glossary.php (IT-Lexikon),
                     helpers.php, media/ (WebP + media.json)
   assets/           css (content, main, motion, editor, chat, admin, frontend-edit, lexikon, tools),
                     js (main, motion, editor, editor-checks, frontend-edit, chat, check, search, lexikon, ausfall,
-                        phishing, passwort, vendor/lenis),
+                        phishing, passwort, nis2, vendor/lenis),
                     fonts, icons, img
 ```
 

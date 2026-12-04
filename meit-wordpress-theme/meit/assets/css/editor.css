@@ -79,3 +79,24 @@ body {
 .meit-pw .meit-pw__nojs {
 	display: none !important;
 }
+
+/* NIS2-Check: im Editor die erste Frage als Vorschau zeigen */
+.meit-nis2 .meit-nis2__js {
+	display: block !important;
+}
+.meit-nis2 .meit-nis2__nojs {
+	display: none !important;
+}
+.meit-nis2 .meit-nis2__group--a2,
+.meit-nis2 .meit-nis2__group--special,
+.meit-nis2 .meit-nis2__search {
+	display: none;
+}
+.meit-nis2 .meit-nis2__group--a1::after {
+	content: "… und weitere Branchen. Auf der Website folgen Fragen zur Größe und ein Ergebnis mit Fristen und Pflichten.";
+	display: block;
+	margin-top: 1rem;
+	color: #46536a;
+	font-size: 0.85rem;
+	font-style: italic;
+}

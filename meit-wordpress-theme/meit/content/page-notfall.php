@@ -170,7 +170,7 @@ return array(
 						array( 'Soll ich das Lösegeld zahlen?', 'Nein. Es gibt keine Garantie, dass Sie Ihre Daten zurückbekommen, Sie finanzieren damit weitere Angriffe, und oft wird später erneut gefordert. Mit funktionierenden Backups lässt sich ein Betrieb in den meisten Fällen ohne Zahlung wiederherstellen.' ),
 						array( 'Warum soll ich das Gerät nicht ausschalten?', 'Im Arbeitsspeicher eines laufenden Geräts stecken oft Spuren, die helfen, den Angriff zu verstehen und manchmal sogar Daten zu retten. Vom Netzwerk getrennt kann sich die Schadsoftware nicht weiter ausbreiten – das reicht für den Moment.' ),
 						array( 'Hilft ME-IT auch, wenn wir noch kein Kunde sind?', 'Ja. Rufen Sie an und schildern Sie, was passiert ist. Wir sagen Ihnen offen, was wir tun können und was es voraussichtlich kostet, bevor wir loslegen.' ),
-						array( 'Muss ich einen Vorfall melden?', 'Sind personenbezogene Daten betroffen, ist meist eine Meldung an die Datenschutzbehörde binnen 72 Stunden nötig. Unternehmen, die unter das NISG 2026 fallen, haben zusätzliche Meldepflichten. Wir helfen bei der Einschätzung und Dokumentation.' ),
+						array( 'Muss ich einen Vorfall melden?', 'Sind personenbezogene Daten betroffen, ist meist eine Meldung an die Datenschutzbehörde binnen 72 Stunden nötig. Unternehmen, die unter das NISG 2026 fallen, haben zusätzliche Meldepflichten – Frühwarnung binnen 24 Stunden; ob das für Sie gilt, zeigt der <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>. Wir helfen bei der Einschätzung und Dokumentation.' ),
 					)
 				),
 			),

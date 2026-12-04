@@ -168,7 +168,7 @@ function meit_content_glossary() {
 			'also'  => 'NIS-2, NIS2-Richtlinie, NISG 2026',
 			'short' => 'EU-Richtlinie für mehr Cybersicherheit (EU 2022/2555). In Österreich gilt dafür das NISG 2026 – vor allem für mittlere und große Unternehmen in bestimmten Sektoren.',
 			'text'  => "Betroffene Einrichtungen müssen die Risiken ihrer IT bewerten, angemessene Schutzmaßnahmen umsetzen, erhebliche Sicherheitsvorfälle fristgerecht melden, und die Geschäftsleitung trägt dafür Verantwortung. Ob ein Betrieb betroffen ist, hängt von Branche und Größe ab.\n\nAuch kleinere Firmen spüren NIS2 oft indirekt: als Zulieferer oder Dienstleister, von denen betroffene Kunden Nachweise zur IT-Sicherheit verlangen.",
-			'link'  => 'it-risikoanalyse-fuer-unternehmen',
+			'link'  => 'nis2-check',
 		),
 		'passwort-manager'             => array(
 			'title' => 'Passwort-Manager',
