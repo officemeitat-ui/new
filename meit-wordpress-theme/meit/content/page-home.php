@@ -136,7 +136,7 @@ return array(
 				meit_b_spot( 'hero-services', 'Unternehmen & KMU', 'Ihre externe IT-Abteilung', 'Monitoring, Updates, Support und Dokumentation – mit festen Leistungen und planbaren Kosten.', 'Laufende IT-Betreuung', meit_c_url( 'services' ) ),
 				meit_b_spot( 'hero-ordination', 'Ordinationen & Praxen', 'Praxis-IT ohne Stillstand', 'Wartung außerhalb der Sprechstunde, geprüfte Backups und Datenschutz, der zu Gesundheitsdaten passt.', 'IT für Ordinationen', meit_c_url( 'it-fuer-ordinationen' ) ),
 				meit_b_spot( 'hero-neugruender', 'Neugründer & Start-ups', 'Vom ersten Tag an professionell', 'E-Mail, Microsoft 365, Laptops und Sicherheit – so eingerichtet, dass es mitwächst.', 'IT für Neugründer', meit_c_url( 'neugruender' ) ),
-				meit_b_spot( 'foto-switch-laptop', 'Hardware', 'Geräte, die sofort funktionieren', 'PCs, Laptops, Server und Netzwerktechnik – ausgewählt, eingerichtet und betreut aus einer Hand.', 'Hardware-Verkauf', meit_c_url( 'hardware-verkauf' ) ),
+				meit_b_spot( 'hero-hardware', 'Hardware', 'Geräte, die sofort funktionieren', 'PCs, Laptops, Server und Netzwerktechnik – ausgewählt, eingerichtet und betreut aus einer Hand.', 'Hardware-Verkauf', meit_c_url( 'hardware-verkauf' ) ),
 				meit_b_spot( 'hero-privat', 'Privatkunden', 'Hilfe für zuhause', 'PC- und Laptop-Service, WLAN im ganzen Haus, Backups für Fotos und Videoüberwachung.', 'Für Privatkunden', meit_c_url( 'privatkunden' ) ),
 			),
 			'fuer-wen'

@@ -318,21 +318,5 @@
   "symbolbild": true,
   "width": 861,
   "height": 657
- },
- "foto-netzwerk-switch": {
-  "file": "netzwerk-switch-48-ports-10g-laptop.webp",
-  "alt": "Netzwerk-Switch mit 48 Anschlüssen und vier 10-Gigabit-Steckplätzen auf einem Holztisch, darauf ein aufgeklappter Laptop",
-  "title": "Netzwerk-Switch mit 48 Anschlüssen und 10-Gigabit-Steckplätzen",
-  "symbolbild": false,
-  "width": 1600,
-  "height": 900
- },
- "foto-switch-laptop": {
-  "file": "netzwerk-switch-laptop-nahaufnahme.webp",
-  "alt": "Nahaufnahme eines Netzwerk-Switches mit aufgeklapptem Laptop, im Hintergrund unscharf ein Büro mit Fenstern",
-  "title": "Netzwerk-Switch und Laptop – Nahaufnahme",
-  "symbolbild": false,
-  "width": 1400,
-  "height": 1050
  }
 }

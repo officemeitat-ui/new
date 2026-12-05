@@ -304,8 +304,6 @@ function meit_hero_visual_setting( $post, $context = 'default' ) {
 			'ueber-uns'            => 'profil',
 			'contact'              => 'kontakt',
 			'kontakt'              => 'kontakt',
-			// Eigene Fotos statt Symbolbild: frei zeigen (neu in 2.12).
-			'netzwerk-wlan-loesungen' => 'photo',
 		);
 		$visual = isset( $by_slug[ $post->post_name ] ) ? $by_slug[ $post->post_name ] : '';
 	}
