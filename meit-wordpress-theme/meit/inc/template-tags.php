@@ -284,18 +284,14 @@ function meit_hero_visuals() {
 }
 
 /**
- * Welche Grafik der Seitenkopf einer Seite rechts zeigt.
- * Reihenfolge: Feld „Grafik im Seitenkopf“, sonst passend zur Seite (Adresse),
- * sonst im Security-Kopf das Radar und im Standard-Kopf keine Grafik (dann Symbol oder nur Text).
+ * Eingestellte Grafik des Seitenkopfs: Feld „Grafik im Seitenkopf“, sonst passend zur Seite (Adresse).
  *
- * @param WP_Post|int|null $post    Seite.
- * @param string           $context 'security' oder 'default' (Seitenkopf-Stil).
- * @return string Schlüssel aus meit_hero_visuals() oder '' für keine Grafik.
+ * @param WP_Post|null $post    Seite.
+ * @param string       $context 'security' oder 'default' (Seitenkopf-Stil).
+ * @return string Schlüssel, 'none', 'photo' oder ''.
  */
-function meit_hero_visual( $post, $context = 'security' ) {
-	$post    = $post ? get_post( $post ) : null;
-	$visuals = meit_hero_visuals();
-	$visual  = $post ? (string) get_post_meta( $post->ID, '_meit_hero_visual', true ) : '';
+function meit_hero_visual_setting( $post, $context = 'default' ) {
+	$visual = $post ? (string) get_post_meta( $post->ID, '_meit_hero_visual', true ) : '';
 	if ( '' === $visual && $post ) {
 		$by_slug = array(
 			'it-notfall'           => 'notfall',
@@ -308,17 +304,46 @@ function meit_hero_visual( $post, $context = 'security' ) {
 			'ueber-uns'            => 'profil',
 			'contact'              => 'kontakt',
 			'kontakt'              => 'kontakt',
+			// Eigene Fotos statt Symbolbild: frei zeigen (neu in 2.12).
+			'netzwerk-wlan-loesungen' => 'photo',
 		);
 		$visual = isset( $by_slug[ $post->post_name ] ) ? $by_slug[ $post->post_name ] : '';
 	}
-	$visual = (string) apply_filters( 'meit_hero_visual', $visual, $post, $context );
-	if ( 'none' === $visual ) {
+	return (string) apply_filters( 'meit_hero_visual', $visual, $post, $context );
+}
+
+/**
+ * Welche Grafik der Seitenkopf einer Seite rechts zeigt.
+ * Reihenfolge: Feld „Grafik im Seitenkopf“, sonst passend zur Seite (Adresse),
+ * sonst im Security-Kopf das Radar und im Standard-Kopf keine Grafik (dann Symbol oder nur Text).
+ *
+ * @param WP_Post|int|null $post    Seite.
+ * @param string           $context 'security' oder 'default' (Seitenkopf-Stil).
+ * @return string Schlüssel aus meit_hero_visuals() oder '' für keine Grafik.
+ */
+function meit_hero_visual( $post, $context = 'security' ) {
+	$post    = $post ? get_post( $post ) : null;
+	$visuals = meit_hero_visuals();
+	$visual  = meit_hero_visual_setting( $post, $context );
+	if ( 'none' === $visual || 'photo' === $visual ) {
 		return '';
 	}
 	if ( isset( $visuals[ $visual ] ) ) {
 		return $visual;
 	}
 	return 'security' === $context ? 'radar' : '';
+}
+
+/**
+ * Foto-Kopf: Das Beitragsbild ist ein echtes Foto und soll frei zu sehen sein
+ * (kein Symbol, rechts kaum abgedunkelt, am Handy als Bildstreifen unter dem Text).
+ *
+ * @param WP_Post|int|null $post Seite.
+ * @return bool
+ */
+function meit_hero_is_photo( $post ) {
+	$post = $post ? get_post( $post ) : null;
+	return $post && has_post_thumbnail( $post ) && 'photo' === meit_hero_visual_setting( $post, 'default' );
 }
 
 /**

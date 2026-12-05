@@ -33,7 +33,7 @@ function meit_content_extras() {
 			'tip'    => 'Microsoft 365 ist nicht automatisch gesichert. Gelöschte Mails und überschriebene Dateien holt Microsoft nur eine begrenzte Zeit zurück. Ein eigenes Backup für Postfächer, OneDrive und SharePoint ist deshalb kein Luxus, sondern Pflicht, sobald dort Geschäftsdaten liegen.',
 		),
 		'netzwerk-wlan-loesungen'                  => array(
-			'hero'   => 'hero-netzwerk',
+			'hero'   => 'foto-netzwerk-switch',
 			'img'    => 'netzwerk-switch',
 			'answer' => 'ME-IT plant, verkabelt und betreut Netzwerke und WLAN für Büros, Ordinationen und Gewerbebetriebe im Tennengau und in Salzburg. Gäste, Geräte und Büro bekommen getrennte Netze (VLANs), damit ein Problem dort bleibt, wo es entsteht.',
 			'tip'    => 'Wenn das WLAN langsam ist, liegt es selten am Internetanschluss. Meist hängen zu viele Geräte an einem Access Point oder der Router steht im Kasten. Bevor Sie einen schnelleren Tarif kaufen: erst messen lassen.',

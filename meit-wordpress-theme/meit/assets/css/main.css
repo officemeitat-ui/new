@@ -1002,6 +1002,29 @@ body.admin-bar .site-header {
 	animation: none;
 }
 
+/* Foto-Kopf: eigenes Foto statt Symbolbild – rechts frei, kein Symbol darüber */
+.hero--default.has-photo .hero__glow {
+	background: linear-gradient(90deg, rgba(10, 18, 32, 0.94) 0%, rgba(10, 18, 32, 0.84) 38%, rgba(10, 18, 32, 0.3) 62%, rgba(10, 18, 32, 0) 82%);
+}
+@media (max-width: 960px) {
+	/* Am Handy: Text oben, darunter das ganze Foto als Bildstreifen (16:9) */
+	.hero--default.has-photo {
+		--photo-band: 56.25vw;
+		padding-bottom: calc(var(--photo-band) + 1.75rem);
+	}
+	.hero--default.has-photo .hero__image {
+		top: auto;
+		height: var(--photo-band);
+	}
+	.hero--default.has-photo .hero__glow {
+		background: linear-gradient(180deg, transparent 0, transparent calc(100% - var(--photo-band) - 3px), var(--ink) calc(100% - var(--photo-band) - 2px), transparent calc(100% - var(--photo-band) + 3.5rem));
+	}
+	.fx .hero--default.has-photo .hero__bg {
+		transform: none;
+		opacity: 1;
+	}
+}
+
 /* Netzwerk-Animation (Startseite) */
 .hero__network {
 	position: absolute;

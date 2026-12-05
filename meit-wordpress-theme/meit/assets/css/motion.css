@@ -64,6 +64,8 @@ html.fx [data-reveal="mask"]:not([data-reveal="none"]) {
 	transform: none;
 	clip-path: inset(18% 8% 18% 8% round 28px);
 	transition: clip-path 1.3s var(--ease-expo);
+	/* clip-path schneidet nur sichtbar ab: ohne overflow ragt das vergrößerte Bild am Handy über den Rand (seitlich wischbar) */
+	overflow: hidden;
 }
 html.fx [data-reveal="mask"] img {
 	transform: scale(1.18);

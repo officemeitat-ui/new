@@ -32,7 +32,8 @@ function meit_meta_fields() {
 			'options' => array_merge(
 				array(
 					''     => __( 'Automatisch (passend zur Seite; Security-Kopf sonst Radar)', 'meit' ),
-					'none' => __( 'Keine Grafik (Standard-Kopf zeigt dann das Symbol)', 'meit' ),
+					'none'  => __( 'Keine Grafik (Standard-Kopf zeigt dann das Symbol)', 'meit' ),
+					'photo' => __( 'Foto frei zeigen (eigenes Beitragsbild, ohne Symbol)', 'meit' ),
 				),
 				function_exists( 'meit_hero_visuals' ) ? meit_hero_visuals() : array()
 			),

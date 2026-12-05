@@ -132,6 +132,16 @@
 	}
 }
 
+/* Foto-Kopf: eigenes Foto rechts frei, links hell für die Schrift */
+.meit-light .hero--default.has-photo .hero__glow {
+	background: linear-gradient(90deg, rgba(242, 251, 252, 0.97) 0%, rgba(242, 251, 252, 0.9) 38%, rgba(242, 251, 252, 0.32) 60%, rgba(242, 251, 252, 0) 80%);
+}
+@media (max-width: 960px) {
+	.meit-light .hero--default.has-photo .hero__glow {
+		background: linear-gradient(180deg, transparent 0, transparent calc(100% - var(--photo-band) - 3px), var(--tint) calc(100% - var(--photo-band) - 2px), transparent calc(100% - var(--photo-band) + 3.5rem));
+	}
+}
+
 /* Symbol-Kachel (Seitenkopf ohne Bild) */
 .meit-light .hero__icon-tile {
 	border-color: rgba(0, 151, 167, 0.22);

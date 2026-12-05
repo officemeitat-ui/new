@@ -572,6 +572,7 @@ function meit_content_pages() {
 			'_meit_seo_title'    => 'Netzwerk- und WLAN-Lösungen für Firmen | ME-IT',
 			'_meit_meta_desc'    => 'Strukturierte Verkabelung, Switches und WLAN für Betriebe: ME-IT plant Netzwerke, die auch unter Last stabil bleiben – in Salzburg und Umgebung.',
 			'_meit_service_name' => 'Netzwerk- und WLAN-Lösungen',
+			'_meit_hero_visual'  => 'photo',
 		),
 		'content' => meit_c_service_page(
 			array(
