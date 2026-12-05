@@ -463,6 +463,64 @@
 			);
 		});
 
+	dynamicBlock('meit/warnungen', 'Aktuelle Sicherheitswarnungen', 'warning',
+		'Die neuesten Warnungen von CERT.at, stündlich automatisch abgerufen – mit Kennzeichen „wird ausgenutzt“, CVSS-Wert und „Update verfügbar“, Themen-Filter und Lagebild.',
+		{
+			title: { type: 'string', default: 'Aktuelle Sicherheitswarnungen aus Österreich' },
+			intro: { type: 'string', default: 'Die neuesten Warnungen von CERT.at, dem nationalen Computer-Notfallteam – automatisch aktualisiert und auf einen Blick eingeordnet.' },
+			level: { type: 'number', default: 2 },
+			source: { type: 'string', default: 'all' },
+			count: { type: 'number', default: 6 },
+			topics: { type: 'string', default: '' },
+			filter: { type: 'boolean', default: true },
+			stats: { type: 'boolean', default: true },
+			style: { type: 'string', default: 'full' },
+			teaser: { type: 'boolean', default: true },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			var all = [['microsoft', 'Microsoft & Windows'], ['perimeter', 'Firewall & Fernzugang'], ['server', 'Server & Web'], ['virt', 'Virtualisierung & Backup'], ['network', 'Router & Netzwerk'], ['fraud', 'Betrug & Phishing'], ['apps', 'Browser & Programme']];
+			var on = a.topics ? a.topics.split(',') : [];
+			var toggle = function (key) {
+				return function (checked) {
+					var next = all.map(function (g) { return g[0]; }).filter(function (k) { return k === key ? checked : on.indexOf(k) !== -1; });
+					props.setAttributes({ topics: next.join(',') });
+				};
+			};
+			var compact = a.style === 'compact';
+			return el(Fragment, null,
+				el(c.SelectControl, {
+					label: 'Darstellung', value: a.style,
+					options: [{ label: 'Ausführlich (mit Lagebild, Filter und Auszügen)', value: 'full' }, { label: 'Kompakt (Kacheln, z. B. auf Leistungsseiten)', value: 'compact' }],
+					onChange: set('style')
+				}),
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				!compact && el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.SelectControl, {
+					label: 'Meldungen', value: a.source,
+					options: [{ label: 'Warnungen und Aktuelles', value: 'all' }, { label: 'Nur Warnungen', value: 'warnung' }, { label: 'Nur Aktuelles', value: 'aktuelles' }],
+					onChange: set('source')
+				}),
+				el(c.RangeControl, { label: 'Anzahl sichtbar', value: a.count, min: 1, max: 20, onChange: set('count') }),
+				el('p', { className: 'components-base-control__label' }, 'Nur diese Themen (leer = alle)'),
+				all.map(function (g) {
+					return el(c.CheckboxControl, { key: g[0], label: g[1], checked: on.indexOf(g[0]) !== -1, onChange: toggle(g[0]) });
+				}),
+				!compact && el(c.ToggleControl, { label: 'Lagebild (Zahlen der letzten 90 Tage)', checked: !!a.stats, onChange: set('stats') }),
+				!compact && el(c.ToggleControl, { label: 'Themen-Filter zum Anklicken', checked: !!a.filter, onChange: set('filter') }),
+				!compact && el(c.ToggleControl, { label: 'Kurze Auszüge aus der Meldung', checked: !!a.teaser, onChange: set('teaser') }),
+				!compact && el(c.ToggleControl, { label: 'Kasten „Prüfung anfragen“', checked: !!a.cta, onChange: set('cta') }),
+				el('p', { className: 'components-base-control__help' }, 'Die Meldungen holt die Website etwa stündlich selbst von CERT.at. Findet sich zu den gewählten Themen gerade nichts, werden alle gezeigt. Die fertige Liste sehen Sie auf der Seite selbst.')
+			);
+		});
+
 	dynamicBlock('meit/lifecycle', 'Support-Ende-Check', 'calendar-alt',
 		'Besucher wählen ihre Software aus (Windows, Server, Office, Exchange, SQL Server, VMware) und sehen, bis wann es Sicherheitsupdates gibt – mit Zeitstrahl und Kalender-Erinnerung.',
 		{

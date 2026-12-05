@@ -1284,6 +1284,10 @@ function meit_content_pages() {
 
 	$pages['support-ende-check'] = require __DIR__ . '/page-support-ende-check.php';
 
+	/* ------------------------------------------------------------------ Sicherheitswarnungen live (neu in 2.16) */
+
+	$pages['sicherheitswarnungen'] = require __DIR__ . '/page-sicherheitswarnungen.php';
+
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {
 			$pages[ $slug ]['image'] = $x['hero'];

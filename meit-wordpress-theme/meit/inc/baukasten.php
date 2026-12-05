@@ -172,6 +172,7 @@ function meit_render_baukasten() {
 		'meit/mailcheck'         => __( 'E-Mail-Check (SPF, DKIM, DMARC)', 'meit' ),
 		'meit/webcheck'          => __( 'Website-Check (HTTPS, Zertifikat, Header)', 'meit' ),
 		'meit/lifecycle'         => __( 'Support-Ende-Check (Windows, Server, Office)', 'meit' ),
+		'meit/warnungen'         => __( 'Aktuelle Sicherheitswarnungen (CERT.at)', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();
 	$blocks   = array();

@@ -457,6 +457,7 @@ function meit_service_catalog() {
 		'e-mail-check'                             => array( 'E-Mail-Check', 'mail-check', 'Kann man Ihre Absenderadresse fälschen? SPF, DKIM und DMARC Ihrer Domain in Sekunden prüfen.' ),
 		'website-check'                            => array( 'Website-Check', 'web-check', 'Wie sicher ist Ihre Website eingerichtet? Zertifikat, HTTPS, HSTS und Schutz-Header in Sekunden prüfen.' ),
 		'support-ende-check'                       => array( 'Support-Ende-Check', 'calendar-check', 'Bekommen Windows, Server und Office noch Sicherheitsupdates? Alle Termine mit Zeitstrahl und Kalender-Erinnerung.' ),
+		'sicherheitswarnungen'                     => array( 'Aktuelle Sicherheitswarnungen', 'shield-alert', 'Die neuesten Warnungen von CERT.at, stündlich aktualisiert – mit Einordnung: ausgenutzt, kritisch, Update da?' ),
 		'phishing-test'                            => array( 'Phishing-Test', 'hook', 'Neun typische Mails und SMS: echt oder Falle? Mit Auflösung und markierten Warnzeichen.' ),
 		'passwort-check'                           => array( 'Passwort-Check', 'key', 'Wie lange bräuchte ein Angreifer für Ihr Passwort? Mit Generator für sichere Passphrasen.' ),
 		'it-lexikon'                               => array( 'IT-Lexikon', 'book', 'Fachbegriffe von 3-2-1-Regel bis Zero-Day, kurz und verständlich erklärt.' ),

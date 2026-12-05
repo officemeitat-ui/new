@@ -1471,6 +1471,39 @@ body.admin-bar .site-header {
 	background: rgba(229, 72, 77, 0.18);
 	color: #ff8f93;
 }
+.hv--cw .status-panel__head .meit-svg {
+	width: 0.85rem;
+	height: 0.85rem;
+	margin-right: 0.2rem;
+	vertical-align: -0.1em;
+	color: #ff8f93;
+}
+.hv-badge--live {
+	background: rgba(229, 72, 77, 0.16);
+	color: #ff8f93;
+}
+.hv-badge--live::before {
+	content: "";
+	width: 0.42rem;
+	height: 0.42rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+.fx .hv-badge--live::before {
+	animation: hv-live 1.4s ease-in-out infinite;
+}
+@keyframes hv-live {
+	50% {
+		opacity: 0.25;
+	}
+}
+.hv-cw__title {
+	display: -webkit-box;
+	overflow: hidden;
+	line-height: 1.3;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+}
 .hv-steps li > span:nth-child(2) {
 	display: grid;
 	gap: 0.1rem;

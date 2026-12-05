@@ -24,6 +24,7 @@
  * - inc/mailcheck.php    E-Mail-Sicherheits-Check: SPF, DKIM und DMARC einer Domain (Block, REST)
  * - inc/webcheck.php     Website-Sicherheits-Check: HTTPS, Zertifikat, HSTS, Schutz-Header (Block, REST)
  * - inc/lifecycle.php    Support-Ende-Check: Windows, Server, Office, Exchange, SQL – Termine und Zeitstrahl (Block)
+ * - inc/warnungen.php    Aktuelle Sicherheitswarnungen: CERT.at-Feeds stündlich abrufen, einordnen, anzeigen (Block)
  * - inc/anfrage.php      Anfrage-Assistent: Kontaktformular in drei Schritten (Block, ohne Plugin)
  * - inc/cloudflare.php   Spam-Schutz mit Cloudflare Turnstile, echte Besucher-IP hinter Cloudflare
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
@@ -33,7 +34,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.15.0' );
+define( 'MEIT_VERSION', '2.16.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -62,6 +63,7 @@ require MEIT_DIR . '/inc/nis2.php';
 require MEIT_DIR . '/inc/mailcheck.php';
 require MEIT_DIR . '/inc/webcheck.php';
 require MEIT_DIR . '/inc/lifecycle.php';
+require MEIT_DIR . '/inc/warnungen.php';
 require MEIT_DIR . '/inc/cloudflare.php';
 require MEIT_DIR . '/inc/anfrage.php';
 

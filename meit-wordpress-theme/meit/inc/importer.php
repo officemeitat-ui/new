@@ -619,7 +619,7 @@ function meit_render_import_page() {
 			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365) als Entwurf anlegen – bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
 			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_publish_posts" value="1"> <?php esc_html_e( 'Ratgeber-Artikel sofort veröffentlichen statt als Entwurf', 'meit' ); ?></label></p>
-			<p><label><input type="checkbox" name="meit_glossary" value="1" checked> <?php esc_html_e( 'IT-Lexikon: 45 fertige Begriffe anlegen (Phishing, EDR, NIS2, DMARC, HTTPS, ESU, 3-2-1-Regel …) – vorhandene Begriffe bleiben unverändert', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_glossary" value="1" checked> <?php esc_html_e( 'IT-Lexikon: 47 fertige Begriffe anlegen (Phishing, EDR, NIS2, DMARC, HTTPS, ESU, CVE, 3-2-1-Regel …) – vorhandene Begriffe bleiben unverändert', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_impressum" value="1"> <?php esc_html_e( 'Impressum durch den neuen Entwurf nach österreichischem Recht ersetzen (alter Stand bleibt als Revision; vorher Firmendaten im Customizer prüfen)', 'meit' ); ?></label></p>
 			<?php submit_button( __( 'Inhalte einrichten', 'meit' ) ); ?>
 		</form>

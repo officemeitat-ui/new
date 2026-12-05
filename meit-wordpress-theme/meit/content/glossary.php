@@ -58,6 +58,20 @@ function meit_content_glossary() {
 			'text'  => 'Die Nachrichten sind oft gut vorbereitet: richtige Namen, passender Ton, ein glaubwürdiger Anlass wie ein vertrauliches Geschäft oder eine neue Bankverbindung. Technisch lässt sich das kaum zuverlässig abfangen. Wirksam ist eine klare Regel im Betrieb: Zahlungen und geänderte Kontodaten werden immer über einen zweiten, bekannten Weg bestätigt – zum Beispiel per Rückruf unter der gewohnten Nummer.',
 			'link'  => 'post:phishing-erkennen',
 		),
+		'cve'                          => array(
+			'title' => 'CVE',
+			'also'  => 'CVE-Nummer, Common Vulnerabilities and Exposures',
+			'short' => 'Die eindeutige Kennung einer bekannten Sicherheitslücke, aufgebaut aus „CVE“, dem Jahr und einer laufenden Nummer.',
+			'text'  => "Sobald eine Sicherheitslücke öffentlich bekannt wird, bekommt sie eine CVE-Nummer. Hersteller, Behörden wie CERT.at und Sicherheitsfirmen verwenden dieselbe Nummer – so ist klar, dass alle von derselben Lücke sprechen.\n\nMit der CVE-Nummer finden Sie beim Hersteller die passende Anleitung und sehen, welche Versionen betroffen sind und welches Update die Lücke schließt.",
+			'link'  => 'sicherheitswarnungen',
+		),
+		'cvss'                         => array(
+			'title' => 'CVSS',
+			'also'  => 'CVSS-Wert, CVSS-Score, Common Vulnerability Scoring System',
+			'short' => 'Ein Wert von 0 bis 10, der beschreibt, wie schwer eine Sicherheitslücke wiegt. Ab 9,0 gilt sie als kritisch, ab 7,0 als hoch.',
+			'text'  => "In den Wert fließt unter anderem ein, ob die Lücke aus der Ferne und ohne Anmeldung ausgenutzt werden kann und was ein Angreifer danach anrichten kann. Die Stufen: 0,1 bis 3,9 niedrig, 4,0 bis 6,9 mittel, 7,0 bis 8,9 hoch, 9,0 bis 10,0 kritisch.\n\nDer CVSS-Wert sagt nichts darüber, ob Ihr Betrieb betroffen ist, und auch nicht, ob die Lücke schon ausgenutzt wird. Eine Lücke mit 7,5, die Angreifer bereits nutzen, ist oft dringender als eine mit 9,8, für die es noch keinen Angriff gibt.",
+			'link'  => 'sicherheitswarnungen',
+		),
 		'disaster-recovery'            => array(
 			'title' => 'Disaster Recovery',
 			'also'  => 'Notfallwiederherstellung',

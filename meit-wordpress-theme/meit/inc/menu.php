@@ -63,6 +63,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'e-mail-check', 'title' => 'E-Mail-Check', 'classes' => 'icon-mail-check badge-neu', 'desc' => 'SPF, DKIM, DMARC: Ist Ihr Absender fälschbar?' ),
 						array( 'slug' => 'it-sicherheit-testen', 'title' => 'Kostenlose Sicherheits-Tools', 'classes' => 'icon-target', 'desc' => 'Website-, E-Mail- und Sicherheits-Check' ),
 						array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse', 'classes' => 'icon-search', 'desc' => 'Schwachstellen finden, Prioritäten setzen' ),
+						array( 'slug' => 'sicherheitswarnungen', 'title' => 'Aktuelle Warnungen', 'classes' => 'icon-shield-alert badge-neu', 'desc' => 'Live von CERT.at: Was gerade zählt' ),
 						array( 'slug' => 'it-notfall', 'title' => 'IT-Notfall', 'classes' => 'icon-alert', 'desc' => 'Sofortmaßnahmen bei Angriff oder Ausfall' ),
 					),
 				),
@@ -119,6 +120,7 @@ function meit_footer_structure( $location ) {
 			array( 'slug' => 'e-mail-check', 'title' => 'E-Mail-Check' ),
 			array( 'slug' => 'website-check', 'title' => 'Website-Check' ),
 			array( 'slug' => 'support-ende-check', 'title' => 'Support-Ende-Check' ),
+			array( 'slug' => 'sicherheitswarnungen', 'title' => 'Aktuelle Sicherheitswarnungen' ),
 			array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
 			array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon' ),
 		);

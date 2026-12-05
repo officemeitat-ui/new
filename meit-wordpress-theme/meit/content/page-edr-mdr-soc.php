@@ -128,6 +128,19 @@ return array(
 			'tilt-top'
 		),
 
+		// 1b2. Sicherheitslage live: die neuesten Warnungen von CERT.at (neu in 2.16).
+		meit_b_section(
+			meit_b_dynamic(
+				'meit/warnungen',
+				array(
+					'align' => 'wide',
+					'style' => 'compact',
+					'count' => 3,
+					'title' => 'Gerade aktuell: Warnungen von CERT.at',
+				)
+			)
+		),
+
 		// 1c. Die häufigsten Gefahren – und was dagegen hilft.
 		meit_b_section(
 			array(

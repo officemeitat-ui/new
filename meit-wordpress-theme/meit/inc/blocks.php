@@ -334,6 +334,24 @@ add_action(
 				__( 'Support-Ende-Check (Windows, Server, Office)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/lifecycle', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'warnungen'        => array(
+				__( 'Aktuelle Sicherheitswarnungen (CERT.at, live)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/warnungen', array( 'align' => 'wide' ) ), 'mist' ),
+			),
+			'warnungen-kurz'   => array(
+				__( 'Sicherheitswarnungen kompakt (3 neueste)', 'meit' ),
+				meit_b_section(
+					meit_b_dynamic(
+						'meit/warnungen',
+						array(
+							'align' => 'wide',
+							'style' => 'compact',
+							'count' => 3,
+							'title' => 'Gerade aktuell: Warnungen von CERT.at',
+						)
+					)
+				),
+			),
 			'lexikon'          => array(
 				__( 'IT-Lexikon (A–Z mit Suche)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/lexikon', array( 'align' => 'wide' ) ) ),
