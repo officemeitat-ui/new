@@ -1252,7 +1252,7 @@ function meit_content_pages() {
 			'_meit_hero_lead'  => 'Von der 3-2-1-Regel bis zur Zero-Day-Lücke: die Fachwörter, die in Angeboten, Zeitungsberichten und Gesprächen über IT immer wieder fallen – jeweils in ein, zwei Sätzen und ohne Fachchinesisch.',
 			'_meit_cta1_text'  => 'Frage stellen',
 			'_meit_cta1_url'   => meit_c_url( 'contact' ),
-			'_meit_seo_title'  => 'IT-Lexikon: IT-Sicherheit, Backup & Netzwerk einfach erklärt | ME-IT',
+			'_meit_seo_title'  => 'IT-Lexikon: Sicherheit, Backup & Netzwerk erklärt | ME-IT',
 			'_meit_meta_desc'  => 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT aus Hallein erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
 		),
 		'content' => meit_b_section(

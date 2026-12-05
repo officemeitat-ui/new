@@ -507,11 +507,21 @@
 	color: var(--on-tq-soft);
 }
 .meit-light .is-style-switch-dark :where(h1, h2, h3, h4, strong, b),
-.meit-light .is-style-switch-dark .eyebrow {
+.meit-light .is-style-switch-dark .eyebrow,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .eyebrow {
 	color: var(--on-tq);
+}
+/* Strich vor der Kleinüberschrift: auf Türkis in Schriftfarbe statt unsichtbar türkis */
+.meit-light .is-style-switch-dark .eyebrow::before {
+	background: currentColor;
+	opacity: 0.55;
 }
 .meit-light .is-style-switch-dark .is-style-statement-text em,
 .meit-light .is-style-switch-dark .meit-fill em,
+.meit-light.fx .is-style-switch-dark.has-tone.is-dark .is-style-statement-text em,
+.meit-light.fx .is-style-switch-dark.has-tone.is-dark .meit-fill em,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .is-style-statement-text em,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .meit-fill em,
 .meit-light .meit-zoom-statement h2 em,
 .meit-light .cta-band__title em {
 	/* Markierung wie mit dem Leuchtstift: dunkle Schrift auf weißem Strich */

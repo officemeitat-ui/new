@@ -389,6 +389,55 @@ function meit_schema_graph() {
 			);
 		}
 
+		// Kostenlose Selbsttests: als Web-Anwendung beschreiben – kostenlos, im Browser, von ME-IT.
+		// (SEO-Plugins liefern dafür nichts eigenes, deshalb auch mit Plugin.)
+		$lang = meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' );
+		if ( 'page' === $post->post_type && function_exists( 'meit_tool_slugs' ) && in_array( $post->post_name, meit_tool_slugs(), true ) ) {
+			$graph[] = array(
+				'@type'               => 'WebApplication',
+				'@id'                 => get_permalink( $post ) . '#app',
+				'name'                => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ),
+				'description'         => meit_meta_description(),
+				'url'                 => get_permalink( $post ),
+				'applicationCategory' => 'SecurityApplication',
+				'operatingSystem'     => 'Webbrowser',
+				'browserRequirements' => 'JavaScript',
+				'isAccessibleForFree' => true,
+				'offers'              => array(
+					'@type'         => 'Offer',
+					'price'         => '0',
+					'priceCurrency' => 'EUR',
+				),
+				'inLanguage'          => $lang,
+				'provider'            => array( '@id' => $business ),
+			);
+		}
+		// Übersicht der Selbsttests: alle Werkzeuge als Liste.
+		if ( 'page' === $post->post_type && 'it-sicherheit-testen' === $post->post_name && function_exists( 'meit_tool_slugs' ) ) {
+			$items = array();
+			foreach ( meit_tool_slugs() as $slug ) {
+				$tool = meit_page_by_slug( $slug );
+				if ( ! $tool ) {
+					continue;
+				}
+				$items[] = array(
+					'@type'    => 'ListItem',
+					'position' => count( $items ) + 1,
+					'url'      => get_permalink( $tool ),
+					'name'     => html_entity_decode( wp_strip_all_tags( get_the_title( $tool ) ), ENT_QUOTES, 'UTF-8' ),
+				);
+			}
+			if ( $items ) {
+				$graph[] = array(
+					'@type'           => 'ItemList',
+					'@id'             => get_permalink( $post ) . '#tools',
+					'name'            => 'Kostenlose IT-Sicherheits-Selbsttests',
+					'numberOfItems'   => count( $items ),
+					'itemListElement' => $items,
+				);
+			}
+		}
+
 		// Seite mit Datum und Autor (nur ohne SEO-Plugin, das liefert sonst eine eigene WebPage).
 		if ( ! meit_seo_plugin_active() ) {
 			$graph[] = array_filter(
@@ -541,26 +590,38 @@ function meit_llms_txt() {
 	$lines[] = '- Öffnungszeiten: ' . str_replace( "\n", ', ', (string) meit_opt( 'hours_text' ) );
 	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
 	$lines[] = '';
+	$tools  = function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array();
 	$groups = array(
-		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-sicherheitscheck', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
+		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
 		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
-		'Über ME-IT' => array( 'about', 'contact', 'impressum' ),
+		'Kostenlose Selbsttests und Werkzeuge (ohne Anmeldung)' => array_merge( array( 'it-sicherheit-testen' ), $tools, array( 'sicherheitswarnungen' ) ),
+		'Wissen'                     => array( 'it-lexikon' ),
+		'Über ME-IT'                 => array( 'about', 'contact', 'impressum' ),
 	);
 	if ( function_exists( 'meit_blog_has_posts' ) && meit_blog_has_posts() ) {
-		$groups['Über ME-IT'][] = 'ratgeber';
+		$groups['Wissen'][] = 'ratgeber';
 	}
+	/**
+	 * Gruppen und Seiten-Slugs in /llms.txt anpassen.
+	 *
+	 * @param array $groups Überschrift => Slugs.
+	 */
+	$groups = (array) apply_filters( 'meit_llms_groups', $groups );
 	foreach ( $groups as $title => $slugs ) {
-		$lines[] = '## ' . $title;
-		$lines[] = '';
-		foreach ( $slugs as $slug ) {
+		$items = array();
+		foreach ( array_unique( (array) $slugs ) as $slug ) {
 			$page = meit_page_by_slug( $slug );
 			if ( ! $page ) {
 				continue;
 			}
 			$desc    = has_excerpt( $page ) ? wp_strip_all_tags( get_the_excerpt( $page ) ) : '';
-			$lines[] = '- [' . html_entity_decode( wp_strip_all_tags( get_the_title( $page ) ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $page ) . ')' . ( $desc ? ': ' . html_entity_decode( $desc, ENT_QUOTES, 'UTF-8' ) : '' );
+			$items[] = '- [' . html_entity_decode( wp_strip_all_tags( get_the_title( $page ) ), ENT_QUOTES, 'UTF-8' ) . '](' . get_permalink( $page ) . ')' . ( $desc ? ': ' . html_entity_decode( $desc, ENT_QUOTES, 'UTF-8' ) : '' );
 		}
-		$lines[] = '';
+		// Leere Gruppen (Seiten noch nicht angelegt) weglassen.
+		if ( $items ) {
+			$lines   = array_merge( $lines, array( '## ' . $title, '' ), $items );
+			$lines[] = '';
+		}
 	}
 
 	$posts = get_posts(

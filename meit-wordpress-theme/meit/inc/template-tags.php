@@ -99,6 +99,15 @@ function meit_page_icon( $post ) {
 }
 
 /**
+ * Die kostenlosen Selbsttests (Seiten-Slugs) – für Brotkrumen, Schema (WebApplication) und llms.txt.
+ *
+ * @return string[]
+ */
+function meit_tool_slugs() {
+	return (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check', 'backup-check' ) );
+}
+
+/**
  * Übergeordnete Seite für Brotkrumen (die Seiten liegen flach, die Ordnung kommt aus dem Menü).
  *
  * @param WP_Post $post Seite.
@@ -114,7 +123,7 @@ function meit_breadcrumb_parent( $post ) {
 		return null;
 	}
 	// Selbsttests hängen unter der Übersicht „IT-Sicherheit selbst testen“ (falls es sie gibt).
-	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check', 'backup-check' ) ), true ) ) {
+	if ( in_array( $slug, meit_tool_slugs(), true ) ) {
 		$tools = meit_page_by_slug( 'it-sicherheit-testen' );
 		if ( $tools ) {
 			return $tools;

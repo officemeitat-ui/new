@@ -107,7 +107,7 @@ html.fx [data-reveal="mask"].is-visible img {
 }
 /* Gepinnt: die Sektion ist hoch, der Inhalt bleibt in der Mitte stehen */
 .fx .is-style-statement {
-	min-height: 230vh;
+	min-height: 200vh;
 	padding-top: 0 !important;
 	padding-bottom: 0 !important;
 }

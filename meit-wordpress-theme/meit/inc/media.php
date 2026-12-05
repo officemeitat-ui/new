@@ -146,3 +146,19 @@ add_filter(
 		return $formats;
 	}
 );
+
+/*
+ * Bilder im Inhalt liegen bei diesem Theme unter dem eigenen Seitenkopf – nie ganz oben. WordPress hält
+ * sonst die ersten drei Inhaltsbilder für sichtbar: Sie laden sofort (kein lazy), das erste sogar mit
+ * fetchpriority="high", und bremsen Schriften und Text des Seitenkopfs. Seiten ohne Theme-Kopf
+ * (Vorlage „Landingpage“, Kopfbereich „Kein“) behalten die WordPress-Regel.
+ */
+add_filter(
+	'wp_omit_loading_attr_threshold',
+	function ( $threshold ) {
+		if ( is_singular() && function_exists( 'meit_hero_style' ) && 'none' === meit_hero_style( get_queried_object_id() ) ) {
+			return $threshold;
+		}
+		return 0;
+	}
+);

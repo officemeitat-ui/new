@@ -642,6 +642,10 @@ add_action(
 			return;
 		}
 		wp_enqueue_style( 'meit-lexikon', MEIT_URI . '/assets/css/lexikon.css', array( 'meit-main' ), meit_asset_version( 'assets/css/lexikon.css' ) );
+		if ( ! $has_lex ) {
+			// Nur Erklär-Kästchen: Die markiert erst lexikon.js (später) – die Stile dürfen das erste Bild nicht aufhalten.
+			wp_style_add_data( 'meit-lexikon', 'meit_async', true );
+		}
 		wp_enqueue_script(
 			'meit-lexikon',
 			MEIT_URI . '/assets/js/lexikon.js',
@@ -673,6 +677,19 @@ add_action(
 		);
 	},
 	30
+);
+
+// Stile ohne Einfluss auf das erste Bild nachladen (Erklär-Kästchen im Text).
+add_filter(
+	'style_loader_tag',
+	function ( $tag, $handle ) {
+		if ( 'meit-lexikon' !== $handle || ! wp_styles()->get_data( $handle, 'meit_async' ) ) {
+			return $tag;
+		}
+		return str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
+	},
+	10,
+	2
 );
 
 /* ---------- Schnellsuche ---------- */
