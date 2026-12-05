@@ -851,7 +851,7 @@ body.admin-bar .site-header {
 .hero__title {
 	margin: 0;
 	color: #fff;
-	font-size: clamp(2.2rem, 4.6vw, 3.9rem);
+	font-size: clamp(min(2.2rem, 8vw), 4.6vw, 3.9rem);
 	line-height: 1.04;
 	letter-spacing: -0.035em;
 	text-wrap: balance;
@@ -2820,7 +2820,7 @@ body.admin-bar .site-header {
 	max-width: 54rem;
 }
 .hero--article .hero__title {
-	font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+	font-size: clamp(min(2.1rem, 7.6vw), 4.6vw, 3.6rem);
 }
 .hero__meta {
 	display: flex;
@@ -3674,6 +3674,16 @@ html.lenis,
 }
 .hero__title .wi {
 	display: inline-block;
+}
+/* Sehr lange Wörter („Unternehmenssicherheit“) auf schmalen Handys trennen statt abschneiden */
+.hero__title .w,
+.hero__title .wi {
+	max-width: 100%;
+}
+.hero__title .wi {
+	overflow-wrap: break-word;
+	-webkit-hyphens: auto;
+	hyphens: auto;
 }
 /* Verlauf direkt auf den Wörtern, damit er auch mit der Animation sitzt */
 .hero__title em {

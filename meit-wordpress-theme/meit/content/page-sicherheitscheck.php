@@ -58,7 +58,7 @@ return array(
 				meit_b_head( 'Häufige Fragen', 'Zum Sicherheits-Check', '', 'center' ),
 				meit_b_faq(
 					array(
-						array( 'Werden meine Antworten gespeichert?', 'Nein. Die Auswertung passiert ausschließlich in Ihrem Browser. Es wird nichts an ME-IT oder an Dritte übertragen, und es werden keine Cookies gesetzt. Wenn Sie das Fenster schließen, sind die Antworten weg.' ),
+						array( 'Werden meine Antworten gespeichert?', 'Nicht ohne Ihr Zutun. Die Auswertung passiert ausschließlich in Ihrem Browser. Es wird nichts an ME-IT oder an Dritte übertragen, und es werden keine Cookies gesetzt. Wenn Sie das Fenster schließen, sind die Antworten weg – außer Sie wählen beim Ergebnis „Im Profil merken“: Dann bleiben Ergebnis und Empfehlungen im Sicherheitsprofil in Ihrem Browser, bis Sie es löschen.' ),
 						array( 'Für wen ist der Check gedacht?', 'Für kleine und mittlere Unternehmen, Ordinationen, Kanzleien und Vereine – also überall, wo Daten von Kunden oder Patienten verarbeitet werden und ein Ausfall der IT den Betrieb lahmlegt.' ),
 						array( 'Wie aussagekräftig ist das Ergebnis?', 'Der Check zeigt, ob die wichtigsten Grundlagen vorhanden sind. Er ersetzt keine Prüfung vor Ort: Ob ein Backup wirklich funktioniert oder eine Firewall richtig eingestellt ist, sieht man erst, wenn man nachsieht.' ),
 						array( 'Was ist, wenn mein Ergebnis schlecht ist?', 'Dann sind Sie in guter Gesellschaft – und wissen jetzt, wo Sie anfangen. Meist bringen schon zwei, drei Maßnahmen wie Zwei-Faktor-Anmeldung und ein Backup außer Haus einen großen Teil des Schutzes. Rufen Sie uns an, wir helfen beim ersten Schritt.' ),

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'title'   => 'IT-Sicherheit selbst testen',
-	'excerpt' => 'Kostenlose Online-Tools von ME-IT: IT-Sicherheits-Check, NIS2-Check, E-Mail-Check, Website-Check, Support-Ende-Check, Backup-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner und IT-Lexikon – ohne Anmeldung, es wird nichts gespeichert.',
+	'excerpt' => 'Kostenlose Online-Tools von ME-IT: IT-Sicherheits-Check, NIS2-Check, E-Mail-Check, Website-Check, Support-Ende-Check, Backup-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner und IT-Lexikon – ohne Anmeldung. Auf Wunsch alle Ergebnisse im Sicherheitsprofil, nur in Ihrem Browser.',
 	'meta'    => array(
 		'_meit_hero_style' => 'security',
 		'_meit_kicker'     => 'Kostenlos · ohne Anmeldung',
@@ -22,7 +22,7 @@ return array(
 	),
 	'content' => meit_b_join(
 		meit_b_section(
-			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Backup-Check</strong> nach der 3-2-1-1-0-Regel, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und Ihre Eingaben werden nicht gespeichert.' )
+			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Backup-Check</strong> nach der 3-2-1-1-0-Regel, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und auf unserem Server wird nichts gespeichert. Wer möchte, sammelt die Ergebnisse im <strong>Sicherheitsprofil</strong> – mit Gesamtbild und den nächsten Schritten, gespeichert nur im eigenen Browser.' )
 		),
 		meit_b_section(
 			array(
@@ -46,6 +46,19 @@ return array(
 			'',
 			'',
 			'tools'
+		),
+		meit_b_section(
+			array(
+				meit_b_dynamic(
+					'meit/sicherheitsprofil',
+					array(
+						'align' => 'wide',
+					)
+				),
+			),
+			'mist',
+			'',
+			'sicherheitsprofil'
 		),
 		meit_b_section(
 			array(
@@ -86,7 +99,8 @@ return array(
 				meit_b_faq(
 					array(
 						array( 'Kosten die Tools etwas?', 'Nein. Alle Tools auf dieser Seite sind kostenlos und ohne Anmeldung nutzbar.' ),
-						array( 'Werden meine Eingaben gespeichert?', 'Nein. Fast alle Tools – auch der Support-Ende- und der Backup-Check – werten nur in Ihrem Browser aus, es wird nichts übertragen. Ausnahmen sind der E-Mail- und der Website-Check: Sie schicken die eingegebene Domain an unseren Server, der damit öffentliche DNS-Einträge abfragt beziehungsweise die Startseite abruft – gespeichert wird dabei nichts. Die Tools setzen keine Cookies.' ),
+						array( 'Werden meine Eingaben gespeichert?', 'Auf unserem Server nicht. Fast alle Tools – auch der Support-Ende- und der Backup-Check – werten nur in Ihrem Browser aus, es wird nichts übertragen. Ausnahmen sind der E-Mail- und der Website-Check: Sie schicken die eingegebene Domain an unseren Server, der damit öffentliche DNS-Einträge abfragt beziehungsweise die Startseite abruft – gespeichert wird dabei nichts. Die Tools setzen keine Cookies.' ),
+						array( 'Was ist das Sicherheitsprofil?', 'Eine Übersicht über alle Ihre Selbsttests: welcher Test wie ausgefallen ist, ein Gesamtbild und die wichtigsten nächsten Schritte – zum Ausdrucken oder als PDF. Es entsteht nur, wenn Sie bei einem Test auf „Im Profil merken“ klicken. Gespeichert wird dann ausschließlich im Speicher Ihres Browsers (localStorage), nicht bei uns; andere Geräte sehen es nicht. Mit „Profil löschen“ ist es wieder weg.' ),
 						array( 'Für wen sind die Tools gedacht?', 'Sicherheits-Check und Ausfallkosten-Rechner richten sich an kleine und mittlere Betriebe, Ordinationen, Kanzleien und Vereine. Der NIS2-Check hilft Geschäftsführungen bei der Frage, ob das NISG 2026 gilt, E-Mail- und Website-Check allen, die eine eigene Domain für Mails oder Website nutzen, der Support-Ende-Check allen, die Windows-PCs oder einen Server betreiben. Phishing-Test und Passwort-Check passen genauso für zuhause.' ),
 						array( 'Kann ich die Tools mit meinem Team nutzen?', 'Gerne – schicken Sie den Link einfach weiter. Der Phishing-Test eignet sich gut als Einstieg für eine Teambesprechung. Wenn Sie tiefer gehen wollen, bieten wir Awareness-Schulungen für Ihr Team an.' ),
 					)

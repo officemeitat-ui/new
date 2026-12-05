@@ -491,6 +491,28 @@
 			);
 		});
 
+	dynamicBlock('meit/sicherheitsprofil', 'Sicherheitsprofil (alle Tests)', 'shield',
+		'Zeigt die Ergebnisse aller Selbsttests zusammen: Stand je Test, Gesamtbild, nächste Schritte, Drucken und „Mit ME-IT besprechen“. Gemerkt wird nur auf Wunsch der Besucher und nur in deren Browser.',
+		{
+			title: { type: 'string', default: 'Ihr Sicherheitsprofil' },
+			intro: { type: 'string', default: 'Alle Ihre Selbsttests auf einen Blick: wo es passt, wo es hakt und was zuerst drankommt. Das Profil entsteht nur, wenn Sie bei einem Test „Im Profil merken“ wählen – und es liegt nur in Ihrem Browser.' },
+			level: { type: 'number', default: 2 }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el('p', { className: 'components-base-control__help' }, 'Die Tests bieten „Im Profil merken“ nur an, wenn dieser Block auf der Seite „IT-Sicherheit selbst testen“ steht (Filter meit_profil_page für eine andere Seite). Das Profil liegt nur im Browser der Besucher – im Editor sehen Sie den leeren Zustand.')
+			);
+		});
+
 	dynamicBlock('meit/warnungen', 'Aktuelle Sicherheitswarnungen', 'warning',
 		'Die neuesten Warnungen von CERT.at, stündlich automatisch abgerufen – mit Kennzeichen „wird ausgenutzt“, CVSS-Wert und „Update verfügbar“, Themen-Filter und Lagebild.',
 		{

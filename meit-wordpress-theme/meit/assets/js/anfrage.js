@@ -239,6 +239,20 @@
 			}
 		});
 
+		/* ---------- Text aus dem Sicherheitsprofil übernehmen („Ergebnis mit ME-IT besprechen“) ---------- */
+
+		(function () {
+			var text = '';
+			try {
+				text = sessionStorage.getItem('meitAnfrageText') || '';
+				sessionStorage.removeItem('meitAnfrageText');
+			} catch (e) { return; }
+			var box = form.querySelector('[data-af-message]');
+			if (!text || !box || box.value.trim()) { return; }
+			box.value = text.slice(0, parseInt(box.getAttribute('maxlength'), 10) || 3000);
+			box.dispatchEvent(new Event('input', { bubbles: true }));
+		}());
+
 		/* ---------- Vorauswahl nach der Seite, von der Besucher kommen ---------- */
 
 		(function () {

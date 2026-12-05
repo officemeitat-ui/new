@@ -73,6 +73,29 @@
 			}, 320);
 		}
 
+		// Ergebnis an das Sicherheitsprofil melden (gemerkt wird nur auf Wunsch, nur im Browser).
+		function profil(res) {
+			var map = { good: 'good', warn: 'mid', bad: 'bad' };
+			var level = map[res.getAttribute('data-grade')];
+			if (!level) { return; }
+			var txt = function (el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+			var todo = [];
+			['bad', 'warn'].forEach(function (st) {
+				Array.prototype.forEach.call(res.querySelectorAll('.meit-mc__item[data-status="' + st + '"]'), function (it) {
+					var head = it.querySelector('.meit-mc__item-title');
+					var name = head && head.firstChild ? txt(head.firstChild) : '';
+					var badge = txt(it.querySelector('.meit-mc__badge'));
+					if (name) { todo.push(name + (badge ? ' – ' + badge : '')); }
+				});
+			});
+			(window.meitProfilQ = window.meitProfilQ || []).push([res, root.hasAttribute('data-meit-webcheck') ? 'webcheck' : 'mailcheck', {
+				level: level,
+				title: txt(res.querySelector('.meit-mc__grade')),
+				label: txt(res.querySelector('.meit-mc__for strong')),
+				todo: todo.slice(0, 4)
+			}]);
+		}
+
 		function finish(d) {
 			progress(false);
 			busy = false;
@@ -91,6 +114,7 @@
 				var grade = res.querySelector('.meit-mc__grade');
 				if (live) { live.textContent = (labels.done || '%s').replace('%s', grade ? grade.textContent : ''); }
 				requestAnimationFrame(function () { res.classList.add('is-in'); });
+				profil(res);
 				try { res.focus({ preventScroll: true }); } catch (e) { res.focus(); }
 				out.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
 			} else {

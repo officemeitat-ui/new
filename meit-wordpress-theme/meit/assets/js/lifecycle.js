@@ -320,6 +320,19 @@
 				'</div>' + cta;
 			out.hidden = false;
 
+			var pfT = (window.meitProfilCfg && window.meitProfilCfg.t) || {};
+			var pfTodo = [];
+			var pfNames = function (list) { return list.slice(0, 6).map(function (r) { return r.it.name; }).join(', ') + (list.length > 6 ? ' …' : ''); };
+			if (groups.bad.length && pfT.lcBad) { pfTodo.push(fmt(pfT.lcBad, pfNames(groups.bad))); }
+			if (groups.warn.length && pfT.lcWarn) { pfTodo.push(fmt(pfT.lcWarn, pfNames(groups.warn))); }
+			var pfLabel = pfT.lcLabel ? (rows.length === 1 ? pfT.lcLabel[0] : fmt(pfT.lcLabel[1], rows.length)) : '';
+			(window.meitProfilQ = window.meitProfilQ || []).push([out, 'lifecycle', {
+				level: { bad: 'bad', warn: 'mid', ok: 'good' }[grade],
+				title: v[0],
+				label: pfLabel,
+				todo: pfTodo
+			}]);
+
 			if (!still) {
 				// Neue Zeilen wachsen im Zeitstrahl ein, schon gezeigte bleiben ruhig.
 				window.requestAnimationFrame(function () {

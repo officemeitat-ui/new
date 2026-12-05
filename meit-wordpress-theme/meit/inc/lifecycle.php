@@ -660,7 +660,7 @@ function meit_render_lifecycle( $a ) {
 		</details>
 	<?php endif; ?>
 
-	<p class="meit-lc__note"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Die Auswahl bleibt in Ihrem Browser. Es wird nichts übertragen oder gespeichert.', 'meit' ); ?></span></p>
+	<p class="meit-lc__note"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Die Auswahl bleibt in Ihrem Browser. Es wird nichts an uns übertragen.', 'meit' ); ?></span></p>
 	<?php
 	$html  = ob_get_clean();
 	$json  = wp_json_encode(

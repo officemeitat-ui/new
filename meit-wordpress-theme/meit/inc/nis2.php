@@ -609,7 +609,7 @@ function meit_render_nis2_check( $a ) {
 
 	<p class="meit-nis2__note">
 		<?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		<span><?php esc_html_e( 'Erste Orientierung nach § 24 und § 25 NISG 2026 (BGBl. I Nr. 94/2025) und den Informationen der WKO, Stand Dezember 2026 – keine Rechtsberatung. Ihre Angaben bleiben in Ihrem Browser und werden nicht gespeichert oder übertragen.', 'meit' ); ?></span>
+		<span><?php esc_html_e( 'Erste Orientierung nach § 24 und § 25 NISG 2026 (BGBl. I Nr. 94/2025) und den Informationen der WKO, Stand Dezember 2026 – keine Rechtsberatung. Ihre Angaben bleiben in Ihrem Browser und werden nicht an uns übertragen.', 'meit' ); ?></span>
 	</p>
 	<?php
 	$html = ob_get_clean();

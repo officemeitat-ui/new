@@ -140,6 +140,14 @@
 			result.style.setProperty('--score', String(Math.round(score / total * 100)));
 			result.classList.toggle('is-good', score >= total - 2);
 			result.classList.toggle('is-bad', score < Math.ceil(total / 2));
+			var pfT = (window.meitProfilCfg && window.meitProfilCfg.t) || {};
+			var pfLevel = score >= total - 2 ? 'good' : (score < Math.ceil(total / 2) ? 'bad' : 'mid');
+			(window.meitProfilQ = window.meitProfilQ || []).push([result, 'phishing', {
+				level: pfLevel,
+				title: rating.title || '',
+				label: fmt(pfT.phishLabel || '%1$d/%2$d', [score, total]),
+				todo: pfLevel === 'good' ? [] : [pfT.phishTodo]
+			}]);
 			result.hidden = false;
 			if (!reduce) {
 				result.classList.remove('is-in');

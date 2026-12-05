@@ -610,7 +610,7 @@ function meit_render_backup( $a ) {
 		</details>
 	<?php endif; ?>
 
-	<p class="meit-bk__note"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Der Check läuft in Ihrem Browser. Ihre Angaben werden nicht übertragen oder gespeichert – nur wenn Sie den Link kopieren, stehen sie im Link.', 'meit' ); ?></span></p>
+	<p class="meit-bk__note"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Der Check läuft in Ihrem Browser. Ihre Angaben werden nicht an uns übertragen – nur wenn Sie den Link kopieren, stehen sie im Link.', 'meit' ); ?></span></p>
 	<p class="screen-reader-text" role="status" aria-live="polite" data-bk-live></p>
 	<?php
 	$html = ob_get_clean();

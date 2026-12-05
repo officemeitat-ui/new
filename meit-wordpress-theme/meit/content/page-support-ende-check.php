@@ -77,7 +77,7 @@ return array(
 						array( 'Mein PC schafft Windows 11 nicht – was nun?', 'Windows 11 braucht unter anderem TPM 2.0 und einen unterstützten Prozessor. Ältere Geräte erfüllen das oft nicht. Dann lohnt der Vergleich: ESU für mehrere Jahre oder gleich ein neues Gerät, das wir fertig eingerichtet liefern – mit Ihren Programmen und eingebunden ins Netzwerk.' ),
 						array( 'Was ist mit Windows Server 2016?', 'Sicherheitsupdates gibt es bis 12. Jänner 2027. Danach bietet Microsoft bezahlte Extended Security Updates für bis zu drei Jahre an. Planen Sie den Umstieg auf Windows Server 2025 – je nach Umgebung auf neuer Hardware oder als virtuelle Maschine mit Hyper-V.' ),
 						array( 'Wie aktuell sind die Termine?', 'Wir haben die Termine im Dezember 2026 zusammengestellt, die Microsoft-Produkte abgeglichen mit den Lifecycle-Seiten von Microsoft. Maßgeblich sind immer die Angaben der Hersteller – bei VMware die von Broadcom. Verschiebt sich ein Termin, passen wir den Check an.' ),
-						array( 'Wird meine Auswahl gespeichert?', 'Nein. Der Check läuft vollständig in Ihrem Browser, die Auswahl wird nicht übertragen. Nur wenn Sie „Link zum Ergebnis kopieren“ wählen, steht sie im Link – zum Weiterschicken an Kollegen oder an uns. Die Kalender-Datei entsteht ebenfalls in Ihrem Browser.' ),
+						array( 'Wird meine Auswahl gespeichert?', 'Nicht auf unserem Server. Der Check läuft vollständig in Ihrem Browser, die Auswahl wird nicht übertragen. Nur wenn Sie „Link zum Ergebnis kopieren“ wählen, steht sie im Link – zum Weiterschicken an Kollegen oder an uns. Die Kalender-Datei entsteht ebenfalls in Ihrem Browser. Und wenn Sie „Im Profil merken“ wählen, bleibt das Ergebnis im Sicherheitsprofil in Ihrem Browser.' ),
 					)
 				),
 			)

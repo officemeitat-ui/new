@@ -314,6 +314,17 @@
 			});
 
 			sum.className = 'meit-bk__side-in is-' + E.verdict;
+			var pfBar = sum.querySelector('.meit-pf-offer');
+			if (pfBar) { pfBar.hidden = E.verdict === 'none'; }
+			if (E.verdict !== 'none') {
+				var pfT = (window.meitProfilCfg && window.meitProfilCfg.t) || {};
+				(window.meitProfilQ = window.meitProfilQ || []).push([sum, 'backup', {
+					level: { ok: 'good', warn: 'mid', bad: 'bad' }[E.verdict],
+					title: T.verdict[E.verdict][0],
+					label: pfT.bkLabel ? fmt(pfT.bkLabel, E.score, RULES.length) : '',
+					todo: E.recs.slice(0, 4).map(function (k) { return (pfT.bkTodo || {})[k] || (T.recs[k] ? T.recs[k][1] : ''); })
+				}]);
+			}
 			vt.textContent = T.verdict[E.verdict][0];
 			vx.textContent = T.verdict[E.verdict][1];
 			lossEl.textContent = T.loss[s.q.f || ''] || '–';

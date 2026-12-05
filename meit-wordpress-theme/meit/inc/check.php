@@ -185,7 +185,7 @@ function meit_render_sicherheitscheck( $atts ) {
 	<div class="meit-check-tool__result" data-check-result hidden tabindex="-1"></div>
 	<p class="meit-check-tool__note">
 		<?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		<span class="meit-check-tool__note-js"><?php esc_html_e( 'Ihre Antworten bleiben in Ihrem Browser – es wird nichts gespeichert oder übertragen. Der Check ersetzt keine Prüfung vor Ort.', 'meit' ); ?></span>
+		<span class="meit-check-tool__note-js"><?php esc_html_e( 'Ihre Antworten bleiben in Ihrem Browser – an uns wird nichts übertragen. Der Check ersetzt keine Prüfung vor Ort.', 'meit' ); ?></span>
 		<span class="meit-check-tool__note-nojs"><?php esc_html_e( 'Für die automatische Auswertung bitte JavaScript aktivieren – oder nutzen Sie die Fragen als Checkliste.', 'meit' ); ?></span>
 	</p>
 	<?php

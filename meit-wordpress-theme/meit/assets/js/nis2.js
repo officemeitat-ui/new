@@ -183,6 +183,14 @@
 			}
 
 			badges();
+			var pfT = (window.meitProfilCfg && window.meitProfilCfg.t) || {};
+			var pfTitle = $('.meit-nis2__verdict-title [data-for="' + kind + '"]', root);
+			(window.meitProfilQ = window.meitProfilQ || []).push([result, 'nis2', {
+				level: 'info',
+				title: pfTitle ? pfTitle.textContent.trim() : '',
+				label: sector ? (sector.getAttribute('data-title') || '') : '',
+				todo: (pfT.nis2Todo || {})[kind] ? [pfT.nis2Todo[kind]] : []
+			}]);
 			history.push(current);
 			form.hidden = true;
 			result.hidden = false;

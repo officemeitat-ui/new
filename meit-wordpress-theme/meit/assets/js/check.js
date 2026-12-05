@@ -107,6 +107,15 @@
 					'<p>' + esc(info.text) + '</p>' + recs + actions +
 				'</div>';
 
+			// Sicherheitsprofil (nur auf Wunsch, nur im Browser).
+			var pfCfg = window.meitProfilCfg && window.meitProfilCfg.t;
+			(window.meitProfilQ = window.meitProfilQ || []).push([result.querySelector('.meit-check-result__text'), 'sicherheitscheck', {
+				level: level,
+				title: info.title,
+				label: pfCfg ? pfCfg.checkLabel.replace('%d', score) : score + '/100',
+				todo: gaps.map(function (g) { return g.rec; })
+			}]);
+
 			form.hidden = true;
 			bar.style.width = '100%';
 			result.hidden = false;

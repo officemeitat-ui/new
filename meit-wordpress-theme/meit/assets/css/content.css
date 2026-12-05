@@ -1746,7 +1746,7 @@ dl.meit-legal-data dt {
 .meit-check-result {
 	--level: var(--amber);
 	display: grid;
-	grid-template-columns: auto 1fr;
+	grid-template-columns: auto minmax(0, 1fr);
 	gap: clamp(1.2rem, 4vw, 2.4rem);
 	align-items: start;
 	outline: none;
@@ -1843,14 +1843,13 @@ dl.meit-legal-data dt {
 	font-weight: 700;
 }
 .meit-check-result__recs a {
-	display: inline-block;
+	display: inline;
 	margin-left: 0.2rem;
 	color: var(--cyan-dark);
 	font-weight: 600;
-	white-space: nowrap;
 }
 .meit-check-result__recs a::after {
-	content: " →";
+	content: "\00a0→";
 }
 .meit-check-result__actions {
 	display: flex;
@@ -1865,7 +1864,7 @@ dl.meit-legal-data dt {
 		margin-left: 0;
 	}
 	.meit-check-result {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
 	}
 	.meit-check-result__text {
