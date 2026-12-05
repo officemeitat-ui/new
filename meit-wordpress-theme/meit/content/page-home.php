@@ -201,6 +201,8 @@ return array(
 				''
 			)
 		),
+		// Alle Selbsttests als Kacheln mit Live-Vorschau (Block meit/werkzeuge).
+		meit_b_section( meit_b_dynamic( 'meit/werkzeuge', array( 'align' => 'wide' ) ), 'mist', '', 'werkzeuge' ),
 		meit_b_section(
 			array(
 				meit_b_head( 'So starten wir', 'In vier Schritten zu einer betreuten IT' ),

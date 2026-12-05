@@ -550,6 +550,26 @@
 			);
 		});
 
+	dynamicBlock('meit/werkzeuge', 'Werkzeug-Vitrine (alle Selbsttests)', 'screenoptions',
+		'Alle kostenlosen Selbsttests als Kachel-Raster mit kleinen Live-Vorschauen: Sicherheits-Check, E-Mail-, Website-, NIS2-, Backup-, Passwort- und Support-Ende-Check, Phishing-Test, Ausfallkosten-Rechner, Lexikon und Sicherheitsprofil. Adressen kommen automatisch aus den Seiten.',
+		{
+			eyebrow: { type: 'string', default: 'Kostenlos · ohne Anmeldung' },
+			title: { type: 'string', default: 'Wo steht Ihre IT? Finden Sie es selbst heraus.' },
+			intro: { type: 'string', default: 'Jedes Werkzeug gibt sofort eine Antwort: vom Sicherheits-Check in zwei Minuten bis zum Phishing-Test fürs ganze Team. Fast alle werten nur in Ihrem Browser aus.' },
+			button: { type: 'string', default: 'Alle Werkzeuge ansehen' }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.TextControl, { label: 'Knopf unter dem Raster (leer = kein Knopf)', value: a.button, onChange: set('button') }),
+				el('p', { className: 'components-base-control__help' }, 'Fehlt eine Werkzeug-Seite, fällt ihre Kachel automatisch weg. Die Vorschauen bewegen sich nur auf der Website und nur, solange das Raster im Bild ist.')
+			);
+		});
+
 	dynamicBlock('meit/warnungen', 'Aktuelle Sicherheitswarnungen', 'warning',
 		'Die neuesten Warnungen von CERT.at, stündlich automatisch abgerufen – mit Kennzeichen „wird ausgenutzt“, CVSS-Wert und „Update verfügbar“, Themen-Filter und Lagebild.',
 		{

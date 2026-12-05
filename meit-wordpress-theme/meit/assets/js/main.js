@@ -13,6 +13,92 @@
 	var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
 	var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
 
+	// Weiches Scrollen zu Ankern erst, wenn die Seite geladen und die Scroll-Position wiederhergestellt ist
+	// (main.css: html.meit-loaded). Davor springt der Browser sofort an die richtige Stelle.
+	(function () {
+		var on = function () { window.setTimeout(function () { root.classList.add('meit-loaded'); }, 300); };
+		if (doc.readyState === 'complete') { on(); } else { window.addEventListener('load', on); }
+	}());
+
+	/* ---------- Später nachladen: Suche, Chat, Erklär-Kästchen ---------- */
+	// Diese Skripte braucht das erste Bild nicht (siehe meit_script_late() in inc/setup.php).
+	// Sie laden nach dem Seitenaufbau in einer Ruhephase – oder sofort, wenn jemand die Seite bedient.
+	// Ein Klick auf Chat oder Suche bzw. Strg+K vor dem Laden wird danach nachgeholt.
+	(function () {
+		var late = $$('script[data-meit-late]');
+		if (!late.length) { return; }
+		var state = 0; // 0 = wartet, 1 = lädt, 2 = fertig
+		var replay = null;
+		var TRIGGER = '[data-chat-open], [data-callback-open], [data-search-open], a[href$="#ki-assistent"], a[href$="#rueckruf"]';
+		var start = function () {
+			if (state) { return; }
+			state = 1;
+			var left = late.length;
+			late.forEach(function (ph) {
+				var s = doc.createElement('script');
+				s.src = ph.getAttribute('data-meit-late');
+				s.async = false; // parallel laden, in Reihenfolge ausführen
+				s.onload = s.onerror = function () {
+					left -= 1;
+					if (left) { return; }
+					state = 2;
+					if (replay) { var r = replay; replay = null; r(); }
+				};
+				ph.parentNode.insertBefore(s, ph.nextSibling);
+			});
+		};
+		doc.addEventListener('click', function (e) {
+			if (state === 2) { return; }
+			var t = e.target.closest && e.target.closest(TRIGGER);
+			if (!t) { return; }
+			e.preventDefault();
+			e.stopPropagation();
+			replay = function () { t.click(); };
+			start();
+		}, true);
+		doc.addEventListener('keydown', function (e) {
+			if (state === 2) { return; }
+			if ((e.key === 'k' || e.key === 'K') && (e.ctrlKey || e.metaKey)) {
+				e.preventDefault();
+				replay = function () { var b = $('[data-search-open]'); if (b) { b.click(); } };
+			}
+			start();
+		}, true);
+		['pointerdown', 'touchstart', 'focusin', 'scroll'].forEach(function (ev) {
+			window.addEventListener(ev, start, { once: true, passive: true, capture: true });
+		});
+		var idle = function () {
+			if ('requestIdleCallback' in window) { window.requestIdleCallback(start, { timeout: 2500 }); } else { window.setTimeout(start, 800); }
+		};
+		if (doc.readyState === 'complete') { idle(); } else { window.addEventListener('load', idle); }
+	}());
+
+	/* ---------- Seitenwechsel: alte Seite für die Überblendung vorbereiten ---------- */
+	// Gegenstück im <head> (inc/setup.php, „pagereveal“): Dort öffnet sich die neue Seite vom Klickpunkt aus.
+	doc.addEventListener('click', function (e) {
+		if (!FX || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.detail) { return; }
+		var a = e.target.closest && e.target.closest('a[href]');
+		if (!a || a.target === '_blank' || a.hasAttribute('download') || a.origin !== window.location.origin) { return; }
+		try {
+			sessionStorage.setItem('meitVt', JSON.stringify({
+				x: Math.round(e.clientX / window.innerWidth * 100),
+				y: Math.round(e.clientY / window.innerHeight * 100),
+				t: Date.now()
+			}));
+		} catch (x) {}
+	});
+	window.addEventListener('pageswap', function (e) {
+		if (!e.viewTransition) { return; }
+		if (!root.classList.contains('fx')) { e.viewTransition.skipTransition(); return; }
+		var hd = $('[data-header]');
+		if (hd) { hd.style.viewTransitionName = 'meit-header'; }
+	});
+	// Zurück aus dem Browser-Cache: Namen wieder entfernen (sonst bleibt der Kopf eine eigene Ebene).
+	window.addEventListener('pageshow', function (e) {
+		var hd = e.persisted && $('[data-header]');
+		if (hd) { hd.style.viewTransitionName = ''; }
+	});
+
 	/* ---------- Kopfbereich: Hintergrund, Ein-/Ausblenden, Fortschritt ---------- */
 
 	var header = $('[data-header]');

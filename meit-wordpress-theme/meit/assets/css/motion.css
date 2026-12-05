@@ -244,6 +244,12 @@ html.fx [data-reveal="mask"].is-visible img {
 .is-style-hscroll::-webkit-scrollbar {
 	display: none;
 }
+/* Mit JavaScript: bis main.js die Wischleiste (bzw. motion.js die gepinnte Reihe) gebaut hat, kein eigener
+   Scroll-Bereich. Sonst wertet Chrome den Umbau als große Layout-Verschiebung (CLS um 0,86), obwohl er weit
+   unterhalb des sichtbaren Bereichs passiert. Ohne JavaScript bleibt die Reihe wie oben zum Wischen. */
+.js .is-style-hscroll:not(.has-row):not(.is-pinned) {
+	overflow: clip;
+}
 .is-style-hscroll > *,
 .meit-hs__track > * {
 	flex: 0 0 min(84vw, 430px);
@@ -955,31 +961,6 @@ body.has-footer-reveal .site-footer {
 	position: sticky;
 	bottom: 0;
 	z-index: 0;
-}
-
-/* ---------- Seitenwechsel: Vorhang von unten ---------- */
-
-@media (prefers-reduced-motion: no-preference) {
-	::view-transition-old(root) {
-		animation: meit-vt-out2 0.45s var(--ease) both;
-	}
-	::view-transition-new(root) {
-		animation: meit-vt-in2 0.75s var(--ease-expo) both;
-	}
-}
-@keyframes meit-vt-out2 {
-	to {
-		opacity: 0.4;
-		transform: scale(0.97) translateY(-2%);
-	}
-}
-@keyframes meit-vt-in2 {
-	from {
-		clip-path: inset(100% 0 0 0 round 40px 40px 0 0);
-	}
-	to {
-		clip-path: inset(0 0 0 0 round 0);
-	}
 }
 
 /* ---------- Keyframes ---------- */

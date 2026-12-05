@@ -971,6 +971,7 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		meit_script_late( 'meit-chat' );
 		$s           = meit_chat_settings();
 		$suggestions = array_slice( array_filter( array_map( 'trim', explode( "\n", (string) $s['suggestions'] ) ) ), 0, 4 );
 		wp_localize_script(

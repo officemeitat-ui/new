@@ -184,6 +184,7 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		meit_script_late( 'meit-search' );
 		$page = function ( $slug ) {
 			$p = meit_page_by_slug( $slug );
 			return $p ? get_permalink( $p ) : '';

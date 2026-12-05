@@ -131,6 +131,13 @@ add_action(
 		$intro = ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) ? 'true' : 'false';
 		// Intro nur beim ersten Seitenaufruf einer Sitzung (sessionStorage) und nur mit Effekten.
 		echo "<script>(function(e){e.classList.add('js');var o=0;try{o=localStorage.getItem('meitFx')==='off'}catch(x){}if(o){e.classList.add('fx-off')}if(" . $fx . "&&!o&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');if(" . $intro . "){try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');e.classList.add('intro')}}catch(x){}}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		// Weicher Seitenwechsel (View Transitions zwischen Seiten): Die neue Seite öffnet sich kreisförmig
+		// vom Klickpunkt aus, der Seitenkopf bleibt stehen. Nur mit Effekten und ohne „Bewegung reduzieren“;
+		// Browser ohne Unterstützung wechseln die Seite wie gewohnt. Den alten Zustand bereitet main.js vor.
+		if ( meit_opt( 'effects' ) ) {
+			echo "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n";
+			echo "<script>addEventListener('pagereveal',function(v){var t=v.viewTransition,h=document.documentElement;if(!t){return}if(!h.classList.contains('fx')){t.skipTransition();return}var p=null;try{p=JSON.parse(sessionStorage.getItem('meitVt'));sessionStorage.removeItem('meitVt')}catch(x){}if(p&&Date.now()-p.t<10000){h.style.setProperty('--vt-x',p.x+'%');h.style.setProperty('--vt-y',p.y+'%')}var a=window.navigation&&navigation.activation;if(a&&a.navigationType==='traverse'){h.classList.add('vt-back')}var hd=document.querySelector('[data-header]');if(hd){hd.style.viewTransitionName='meit-header'}t.finished.finally(function(){h.classList.remove('vt-back');h.style.removeProperty('--vt-x');h.style.removeProperty('--vt-y');if(hd){hd.style.viewTransitionName=''}})});</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
 		$fonts = array( 'inter-var-latin.woff2', 'space-grotesk-var-latin.woff2' );
 		foreach ( $fonts as $font ) {
 			printf(
@@ -289,4 +296,33 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/**
+ * Skripte, die das erste Bild nicht brauchen (Suche, Chat, Erklär-Kästchen), erst nach dem
+ * Seitenaufbau laden. main.js lädt sie nach dem „load“-Ereignis in Ruhephasen nach – oder sofort,
+ * sobald jemand die Seite bedient. Ein früher Klick auf Chat oder Suche wird danach nachgeholt.
+ *
+ * @param string $handle Skript-Handle.
+ */
+function meit_script_late( $handle ) {
+	wp_script_add_data( $handle, 'meit_late', true );
+}
+
+add_filter(
+	'script_loader_tag',
+	function ( $tag, $handle, $src ) {
+		if ( is_admin() || ! wp_scripts()->get_data( $handle, 'meit_late' ) ) {
+			return $tag;
+		}
+		$id = preg_quote( $handle, '/' );
+		return (string) preg_replace(
+			'/<script\b[^>]*\bid=([\'"])' . $id . '-js\1[^>]*><\/script>/',
+			'<script type="text/plain" data-meit-late="' . esc_url( $src ) . '" id="' . esc_attr( $handle ) . '-js"></script>',
+			$tag,
+			1
+		);
+	},
+	10,
+	3
 );

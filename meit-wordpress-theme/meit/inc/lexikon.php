@@ -656,6 +656,9 @@ add_action(
 				'strategy'  => 'defer',
 			)
 		);
+		if ( ! $has_lex ) {
+			meit_script_late( 'meit-lexikon' );
+		}
 		wp_localize_script(
 			'meit-lexikon',
 			'meitLex',

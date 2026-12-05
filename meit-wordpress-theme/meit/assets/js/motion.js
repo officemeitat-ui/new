@@ -7,8 +7,14 @@
  *
  * Läuft nur mit <html class="fx"> (Effekte an, „Bewegung reduzieren“ aus). Ohne JavaScript
  * bleiben alle Inhalte normal lesbar; auf dem Handy werden Effekte vereinfacht.
+ *
+ * Start erst nach dem ersten gezeichneten Bild: So erscheint der Seitenkopf am Handy sofort,
+ * die Effekte kommen einen Augenblick später dazu (alle Startzustände regelt das CSS).
  */
-(function () {
+(function (boot) {
+	if (!document.documentElement.classList.contains('fx')) { return; }
+	window.requestAnimationFrame(function () { window.setTimeout(boot, 0); });
+}(function () {
 	'use strict';
 
 	var doc = document;
@@ -24,6 +30,12 @@
 	var lerp = function (a, b, t) { return a + (b - a) * t; };
 	var vh = window.innerHeight;
 	var vw = window.innerWidth;
+	// Stellt der Browser gerade eine alte Scroll-Position wieder her? („Zurück“, Neu laden, ohne Sprungziel)
+	var restoring = (function () {
+		if (window.location.hash) { return false; }
+		var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+		return !!nav && (nav.type === 'back_forward' || nav.type === 'reload');
+	}());
 
 	/* ------------------------------------------------------------------ Takt */
 
@@ -422,10 +434,22 @@
 			dist = Math.max(0, track.scrollWidth - sticky.clientWidth);
 			el.style.height = (vh + dist) + 'px';
 		};
-		whenNear(el, function () {
+		var init = function () {
 			measure();
 			measurers.push(measure);
-		});
+		};
+		if (restoring) {
+			// Nach „Zurück“ oder Neu laden setzt der Browser die alte Scroll-Position, die zur fertig gemessenen
+			// Seite gehört. Deshalb sofort messen – ohne Scroll-Verankerung, damit der Inhalt an diese Stelle rückt.
+			root.style.overflowAnchor = 'none';
+			doc.body.style.overflowAnchor = 'none';
+			init();
+			void root.offsetHeight;
+			root.style.overflowAnchor = '';
+			doc.body.style.overflowAnchor = '';
+		} else {
+			whenNear(el, init);
+		}
 		scrollHandlers.push(function () {
 			if (!pinned) { return; }
 			var r = el.getBoundingClientRect();
@@ -643,6 +667,40 @@
 		});
 	}
 
+	/* ------------------------------------------------------------------ Werkzeug-Vitrine */
+	// Vorschauen laufen nur, solange das Raster im Bild ist (spart Akku); am Computer folgt
+	// eine Lichtkante der Maus über alle Kacheln.
+
+	$$('[data-meit-tools]').forEach(function (box) {
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				entries.forEach(function (e) { box.classList.toggle('is-live', e.isIntersecting); });
+			}, { rootMargin: '80px 0px' }).observe(box);
+		} else {
+			box.classList.add('is-live');
+		}
+		if (!FINE) { return; }
+		var grid = $('.meit-tools__grid', box);
+		var tiles = $$('.meit-tools__tile', box);
+		if (!grid || !tiles.length) { return; }
+		var raf = 0;
+		var pe = null;
+		grid.addEventListener('pointermove', function (e) {
+			pe = e;
+			if (raf) { return; }
+			raf = requestAnimationFrame(function () {
+				raf = 0;
+				box.classList.add('has-glow');
+				tiles.forEach(function (t) {
+					var r = t.getBoundingClientRect();
+					t.style.setProperty('--mx', Math.round(pe.clientX - r.left) + 'px');
+					t.style.setProperty('--my', Math.round(pe.clientY - r.top) + 'px');
+				});
+			});
+		});
+		grid.addEventListener('pointerleave', function () { box.classList.remove('has-glow'); });
+	});
+
 	/* ------------------------------------------------------------------ Netzwerk im Seitenkopf */
 
 	function startNet(canvas) {
@@ -852,9 +910,10 @@
 
 	measureAll();
 	kick();
-	window.addEventListener('load', function () {
+	var afterLoad = function () {
 		measureAll();
 		dirty = true;
 		kick();
-	});
-}());
+	};
+	if (doc.readyState === 'complete') { window.setTimeout(afterLoad, 0); } else { window.addEventListener('load', afterLoad); }
+}));
