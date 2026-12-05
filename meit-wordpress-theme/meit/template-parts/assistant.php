@@ -12,6 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 $meit_privacy = meit_privacy_url();
 $meit_chat_on = meit_chat_active();
+$meit_ts_on   = function_exists( 'meit_turnstile_active' ) && meit_turnstile_active();
 ?>
 <div class="meit-assistant" id="meit-assistant" role="dialog" aria-modal="false" aria-labelledby="meit-assistant-title" data-meit-assistant hidden>
 	<div class="meit-assistant__head">
@@ -53,12 +54,18 @@ $meit_chat_on = meit_chat_active();
 							· <button type="button" class="meit-assistant__link" data-callback-open><?php esc_html_e( 'Rückruf anfordern', 'meit' ); ?></button>
 						<?php endif; ?>
 					</p>
+					<?php if ( $meit_ts_on ) : ?>
+						<p class="meit-assistant__fineprint"><?php echo meit_turnstile_notice(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+					<?php endif; ?>
 				</div>
 			</div>
 
 			<div class="meit-assistant__view meit-assistant__chat" data-view="chat" hidden>
 				<div class="meit-assistant__log" data-chat-log role="log" aria-live="polite" aria-relevant="additions"></div>
 				<div class="meit-assistant__chips" data-chat-chips></div>
+				<?php if ( $meit_ts_on ) : ?>
+					<div class="meit-assistant__ts meit-assistant__ts--chat" data-chat-ts></div>
+				<?php endif; ?>
 			</div>
 		<?php endif; ?>
 
@@ -108,7 +115,7 @@ $meit_chat_on = meit_chat_active();
 					<label for="meit-cb-website">Website</label>
 					<input id="meit-cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
 				</p>
-				<?php if ( function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ) : ?>
+				<?php if ( $meit_ts_on ) : ?>
 					<div class="meit-assistant__ts" data-callback-ts></div>
 				<?php endif; ?>
 				<div class="meit-assistant__actions">
@@ -118,7 +125,7 @@ $meit_chat_on = meit_chat_active();
 					<?php endif; ?>
 				</div>
 				<p class="meit-assistant__status" data-callback-status role="status" aria-live="polite"></p>
-				<?php if ( function_exists( 'meit_turnstile_notice' ) && meit_turnstile_active() ) : ?>
+				<?php if ( $meit_ts_on ) : ?>
 					<p class="meit-assistant__fineprint"><?php echo meit_turnstile_notice(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 				<?php endif; ?>
 			</form>

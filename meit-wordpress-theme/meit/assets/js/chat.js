@@ -5,6 +5,7 @@
  * oder über Links auf #ki-assistent bzw. #rueckruf (z. B. ein normaler Button im Editor).
  * Der Verlauf liegt nur in dieser Browser-Sitzung (sessionStorage) und höchstens
  * 2 Stunden auf dem Server; der API-Schlüssel bleibt auf dem Server.
+ * Mit Cloudflare Turnstile prüft der Chat einmal beim Beginn eines Gesprächs, ob ein Mensch schreibt.
  */
 (function () {
 	'use strict';
@@ -224,6 +225,21 @@
 		});
 	};
 
+	/* Cloudflare Turnstile (nur wenn eingerichtet): eine Prüfung pro Gespräch, meist unsichtbar. */
+	var chatTsBox = $('[data-chat-ts]', box);
+	var chatTs = chatTsBox && window.meitTurnstile ? window.meitTurnstile.widget(chatTsBox, 'chat', {
+		interactive: function (on) { if (on) { window.requestAnimationFrame(scrollDown); } }
+	}) : null;
+	var primeChatTs = function () {
+		if (chatTs && !state.token) { chatTs.prime().catch(function () { /* Meldung erst beim Senden */ }); }
+	};
+	var tsMessage = function (code) {
+		var call = '[' + cfg.phone + '](' + cfg.phoneHref + ')';
+		return code === 'challenge'
+			? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal – oder rufen Sie uns an: ' + call
+			: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden – vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal – oder rufen Sie uns an: ' + call;
+	};
+
 	var offline = function () {
 		return 'Die Verbindung hat gerade nicht geklappt. Bitte versuchen Sie es noch einmal – oder rufen Sie uns an: [' + cfg.phone + '](' + cfg.phoneHref + ')';
 	};
@@ -252,22 +268,48 @@
 		scrollDown();
 
 		var hp = form ? form.querySelector('[name="website"]') : null;
-		post('chat', {
+		var payload = {
 			message: text,
 			token: state.token,
 			page: window.location.pathname,
 			website: hp ? hp.value : ''
-		}).then(function (res) {
+		};
+		var ask = function (retry) {
+			// Neues Gespräch: erst die (meist unsichtbare) Prüfung abwarten.
+			var needTs = !!chatTs && !payload.token;
+			var verify = needTs
+				? chatTs.token(25000).then(function (t) { payload.turnstile = t; }, function (err) {
+					var er = new Error('turnstile');
+					er.ts = (err && err.message) || 'unknown';
+					throw er;
+				})
+				: Promise.resolve();
+			return verify.then(function () { return post('chat', payload); }).then(function (res) {
+				if (needTs) { chatTs.drop(); }
+				// Gespräch auf dem Server abgelaufen oder Prüfung abgelehnt: einmal neu prüfen und nachsenden.
+				if (res && res.code === 'turnstile' && chatTs && !retry) {
+					payload.token = '';
+					delete payload.turnstile;
+					return ask(true);
+				}
+				return res;
+			}, function (er) {
+				if (needTs) { chatTs.drop(); }
+				throw er;
+			});
+		};
+		ask(false).then(function (res) {
 			if (res && res.token) { state.token = res.token; }
+			if (res && res.code === 'turnstile') { state.token = ''; }
 			var reply = res && res.reply ? res.reply : offline();
 			var role = res && res.ok ? 'a' : 'e';
 			typing.remove();
 			state.log.push({ r: role, t: reply });
 			save();
 			bubble(role, reply);
-		}).catch(function () {
+		}).catch(function (er) {
 			typing.remove();
-			var t = offline();
+			var t = er && er.ts ? tsMessage(er.ts) : offline();
 			state.log.push({ r: 'e', t: t });
 			save();
 			bubble('e', t);
@@ -284,6 +326,7 @@
 			send(input.value);
 		});
 		input.addEventListener('input', autosize);
+		input.addEventListener('focus', primeChatTs);
 		input.addEventListener('keydown', function (e) {
 			if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
 				e.preventDefault();
@@ -297,6 +340,7 @@
 		consentBtn.addEventListener('click', function () {
 			state.consent = true;
 			save();
+			primeChatTs();
 			show('chat');
 			renderLog();
 			focusView('chat');
@@ -309,6 +353,7 @@
 			state.log = [];
 			save();
 			renderLog();
+			primeChatTs();
 			resetBtn.hidden = true;
 			focusView('chat');
 		});

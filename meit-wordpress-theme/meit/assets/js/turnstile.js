@@ -3,10 +3,13 @@
  * Das Cloudflare-Skript lädt erst, wenn jemand ein Formular benutzt. Die Prüfung läuft meist unsichtbar;
  * nur wenn Cloudflare unsicher ist, erscheint im Formular ein kurzes Kästchen zum Anklicken.
  *
- * window.meitTurnstile.widget(box, action) liefert:
+ * window.meitTurnstile.widget(box, action, opts) liefert:
  *   prime()      – Skript laden und Prüfung starten (bei der ersten Eingabe aufrufen)
  *   token(ms)    – Promise mit dem Token; wartet, bis die Prüfung fertig ist
  *   used()       – nach dem Absenden: Token verbraucht, neue Prüfung vorbereiten
+ *   drop()       – Token verbraucht, Prüfung entfernen; erst der nächste token()-Aufruf prüft neu
+ *                  (für den Chat: Eine Prüfung pro Gespräch reicht, im Hintergrund läuft nichts weiter)
+ * opts.interactive(on) – wird aufgerufen, wenn das Kästchen zum Anklicken erscheint bzw. wieder verschwindet.
  */
 (function () {
 	'use strict';
@@ -32,7 +35,8 @@
 		return loading;
 	}
 
-	function widget(box, action) {
+	function widget(box, action, opts) {
+		opts = opts || {};
 		var id = null;
 		var tok = '';
 		var failed = false;
@@ -67,8 +71,14 @@
 				},
 				'expired-callback': function () { tok = ''; },
 				'timeout-callback': function () { tok = ''; },
-				'before-interactive-callback': function () { box.classList.add('is-interactive'); },
-				'after-interactive-callback': function () { box.classList.remove('is-interactive'); }
+				'before-interactive-callback': function () {
+					box.classList.add('is-interactive');
+					if (opts.interactive) { opts.interactive(true); }
+				},
+				'after-interactive-callback': function () {
+					box.classList.remove('is-interactive');
+					if (opts.interactive) { opts.interactive(false); }
+				}
 			});
 			return ts;
 		}
@@ -107,7 +117,17 @@
 			}
 		}
 
-		return { prime: prime, token: token, used: used };
+		function drop() {
+			tok = '';
+			failed = false;
+			box.classList.remove('is-interactive');
+			if (id !== null && window.turnstile) {
+				try { window.turnstile.remove(id); } catch (e) { /* schon entfernt */ }
+			}
+			id = null;
+		}
+
+		return { prime: prime, token: token, used: used, drop: drop };
 	}
 
 	window.meitTurnstile = { widget: widget };

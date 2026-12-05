@@ -2,10 +2,11 @@
 /**
  * Cloudflare: Spam-Schutz mit Turnstile und echte Besucher-IP hinter dem Cloudflare-Proxy.
  *
- * - Turnstile schützt den Anfrage-Assistenten und das Rückruf-Formular. Aktiv, sobald im Customizer
+ * - Turnstile schützt den Anfrage-Assistenten, das Rückruf-Formular und den KI-Chat (eine Prüfung beim
+ *   Beginn eines Gesprächs, danach gilt das Gesprächs-Token). Aktiv, sobald im Customizer
  *   (ME-IT Spam-Schutz) Websiteschlüssel und Geheimschlüssel eingetragen sind – oder in der wp-config.php
  *   die Konstanten MEIT_TURNSTILE_SITEKEY und MEIT_TURNSTILE_SECRET stehen (empfohlen für den Geheimschlüssel).
- * - Das Cloudflare-Skript lädt erst, wenn jemand ein Formular benutzt (assets/js/turnstile.js).
+ * - Das Cloudflare-Skript lädt erst, wenn jemand ein Formular benutzt oder den Chat startet (assets/js/turnstile.js).
  * - Der Server prüft jeden Token bei Cloudflare (Siteverify). Ist Cloudflare nicht erreichbar oder der
  *   Geheimschlüssel falsch, geht die Anfrage trotzdem durch (die übrigen Schutzmaßnahmen bleiben aktiv),
  *   die Mail trägt dann einen Hinweis – so geht keine Kundenanfrage verloren.
@@ -67,7 +68,7 @@ function meit_turnstile_sanitize_key( $value ) {
  * Token bei Cloudflare prüfen.
  *
  * @param mixed  $token  Token aus dem Formular (Feld cf-turnstile-response).
- * @param string $action Erwartete Aktion (anfrage, rueckruf).
+ * @param string $action Erwartete Aktion (anfrage, rueckruf, chat).
  * @return string ok | off | missing | invalid | unreachable | config
  */
 function meit_turnstile_check( $token, $action ) {
@@ -300,7 +301,7 @@ add_action(
 			array(
 				'title'       => __( 'ME-IT Spam-Schutz (Cloudflare)', 'meit' ),
 				'priority'    => 32,
-				'description' => __( 'Cloudflare Turnstile prüft unauffällig, ob ein Mensch das Anfrage- oder Rückruf-Formular abschickt – ohne Bilderrätsel. Kostenlos: im Cloudflare-Dashboard unter „Turnstile“ → „Add widget“ ein Widget anlegen (Region „Rest of World“, Ihre Domain unter „Hostname management“, Modus „Managed“) und die beiden Schlüssel hier eintragen. Sind beide Felder leer, ist der Schutz aus; die übrigen Schutzmaßnahmen (Lockfeld, Zeitfalle, Begrenzung pro Tag) gelten immer.', 'meit' ),
+				'description' => __( 'Cloudflare Turnstile prüft unauffällig, ob ein Mensch das Anfrage- oder Rückruf-Formular abschickt oder den KI-Chat beginnt – ohne Bilderrätsel. Kostenlos: im Cloudflare-Dashboard unter „Turnstile“ → „Add widget“ ein Widget anlegen (Region „Rest of World“, Ihre Domain unter „Hostname management“, Modus „Managed“) und die beiden Schlüssel hier eintragen. Sind beide Felder leer, ist der Schutz aus; die übrigen Schutzmaßnahmen (Lockfeld, Zeitfalle, Begrenzung pro Tag) gelten immer.', 'meit' ),
 			)
 		);
 

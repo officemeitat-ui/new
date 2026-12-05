@@ -678,13 +678,35 @@ function meit_chat_rest( WP_REST_Request $request ) {
 	if ( preg_match( '/^[a-f0-9]{32}$/', $token ) ) {
 		$conv = get_transient( 'meit_chat_c_' . $token );
 	}
-	$new = ! is_array( $conv );
+	$new    = ! is_array( $conv );
+	$stored = ! $new;
 	if ( $new ) {
+		// Cloudflare Turnstile (wenn eingerichtet): einmal beim Beginn eines Gesprächs. Danach gilt das
+		// Gesprächs-Token als Nachweis – es entsteht nur nach bestandener Prüfung und hält 2 Stunden.
+		$ts = function_exists( 'meit_turnstile_check' ) ? meit_turnstile_check( $request->get_param( 'turnstile' ), 'chat' ) : 'off';
+		if ( function_exists( 'meit_turnstile_blocks' ) && meit_turnstile_blocks( $ts ) ) {
+			// Ein abgelaufenes Gespräch ohne neuen Nachweis ist kein Angriff: Der Browser prüft dann neu.
+			if ( ! ( 'missing' === $ts && preg_match( '/^[a-f0-9]{32}$/', $token ) ) ) {
+				meit_chat_track( array( 'blocked' => 1 ) );
+			}
+			return meit_chat_reply(
+				array(
+					'ok'    => false,
+					'code'  => 'turnstile',
+					'reply' => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie Ihre Frage noch einmal – oder rufen Sie uns an: %s.', $phone ),
+				)
+			);
+		}
 		$token = bin2hex( random_bytes( 16 ) );
 		$conv  = array(
 			'messages' => array(),
 			'count'    => 0,
 		);
+		if ( 'off' !== $ts ) {
+			// Geprüftes Gespräch gleich merken: Ein Fehler beim Antworten verlangt dann keine neue Prüfung.
+			set_transient( 'meit_chat_c_' . $token, $conv, 2 * HOUR_IN_SECONDS );
+			$stored = true;
+		}
 	}
 
 	$usage = get_option( 'meit_chat_usage', array() );
@@ -746,7 +768,7 @@ function meit_chat_rest( WP_REST_Request $request ) {
 		$reply = 'busy' === $result['error']
 			? sprintf( 'Ich bin gerade etwas ausgelastet. Versuchen Sie es bitte in einer Minute noch einmal – oder rufen Sie direkt an: %s.', $phone )
 			: $fail;
-		return meit_chat_reply( array( 'ok' => false, 'code' => $result['error'], 'token' => $new ? '' : $token, 'reply' => $reply ) );
+		return meit_chat_reply( array( 'ok' => false, 'code' => $result['error'], 'token' => $stored ? $token : '', 'reply' => $reply ) );
 	}
 
 	$text = $result['text'];
@@ -942,7 +964,7 @@ add_action(
 		wp_enqueue_script(
 			'meit-chat',
 			MEIT_URI . '/assets/js/chat.js',
-			meit_callback_active() && function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ? array( 'meit-turnstile' ) : array(),
+			function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ? array( 'meit-turnstile' ) : array(),
 			meit_asset_version( 'assets/js/chat.js' ),
 			array(
 				'in_footer' => true,
@@ -1236,6 +1258,9 @@ function meit_chat_admin_page() {
 						<th><?php esc_html_e( 'Tokens ein / aus', 'meit' ); ?></th>
 						<th><?php esc_html_e( 'aus Cache', 'meit' ); ?></th>
 						<th><?php esc_html_e( 'Fehler', 'meit' ); ?></th>
+						<?php if ( function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ) : ?>
+							<th><?php esc_html_e( 'Abgewehrt (Turnstile)', 'meit' ); ?></th>
+						<?php endif; ?>
 						<th><?php esc_html_e( 'Kosten ca. (USD)', 'meit' ); ?></th>
 					</tr>
 				</thead>
@@ -1248,6 +1273,9 @@ function meit_chat_admin_page() {
 							<td><?php echo esc_html( number_format_i18n( ( isset( $row['input'] ) ? $row['input'] : 0 ) + ( isset( $row['cache_write'] ) ? $row['cache_write'] : 0 ) ) . ' / ' . number_format_i18n( isset( $row['output'] ) ? $row['output'] : 0 ) ); ?></td>
 							<td><?php echo esc_html( number_format_i18n( isset( $row['cache_read'] ) ? $row['cache_read'] : 0 ) ); ?></td>
 							<td><?php echo esc_html( number_format_i18n( isset( $row['errors'] ) ? $row['errors'] : 0 ) ); ?></td>
+							<?php if ( function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ) : ?>
+								<td><?php echo esc_html( number_format_i18n( isset( $row['blocked'] ) ? $row['blocked'] : 0 ) ); ?></td>
+							<?php endif; ?>
 							<td><?php echo esc_html( number_format_i18n( isset( $row['cost'] ) ? $row['cost'] : 0, 2 ) ); ?></td>
 						</tr>
 					<?php endforeach; ?>
