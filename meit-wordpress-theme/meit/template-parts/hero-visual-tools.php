@@ -10,10 +10,10 @@ defined( 'ABSPATH' ) || exit;
 $meit_tools = array(
 	array( 'target', __( 'Sicherheits-Check', 'meit' ), __( '2 Min.', 'meit' ) ),
 	array( 'file-check', __( 'NIS2-Check', 'meit' ), __( '2 Min.', 'meit' ) ),
+	array( 'mail-check', __( 'E-Mail-Check', 'meit' ), __( 'Sekunden', 'meit' ) ),
 	array( 'hook', __( 'Phishing-Test', 'meit' ), __( '3 Min.', 'meit' ) ),
 	array( 'key', __( 'Passwort-Check', 'meit' ), __( 'sofort', 'meit' ) ),
 	array( 'calculator', __( 'Ausfallkosten', 'meit' ), __( '1 Min.', 'meit' ) ),
-	array( 'book', __( 'IT-Lexikon', 'meit' ), __( 'A–Z', 'meit' ) ),
 );
 ?>
 <div class="hero__visual hv hv--tools" aria-hidden="true">

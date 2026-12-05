@@ -65,6 +65,20 @@ function meit_content_glossary() {
 			'text'  => 'Ein Backup sichert Daten. Disaster Recovery beschreibt den ganzen Weg zurück: Welche Systeme kommen zuerst wieder, wo laufen sie notfalls übergangsweise, wer macht was? Ziel ist, dass ein Betrieb nach Stunden statt nach Tagen wieder arbeiten kann. Wie schnell das gehen muss, legt man vorab mit RTO und RPO fest.',
 			'link'  => 'cloud-backup-disaster-recovery',
 		),
+		'dkim'                         => array(
+			'title' => 'DKIM',
+			'also'  => 'DomainKeys Identified Mail',
+			'short' => 'Eine digitale Unterschrift für E-Mails: Der Mailserver signiert jede Mail, Empfänger prüfen die Unterschrift mit einem öffentlichen Schlüssel aus dem DNS.',
+			'text'  => "Stimmt die Unterschrift, ist klar, dass die Mail von einem berechtigten Server der Domain kommt und unterwegs nicht verändert wurde. Der öffentliche Schlüssel steht unter einem Namen wie „selector1._domainkey.firma.at“; den vorderen Teil, den Selektor, legt der Mail-Anbieter fest.\n\nBei Microsoft 365 und Google Workspace muss DKIM für die eigene Domain meist erst eingerichtet und eingeschaltet werden. Empfohlen sind Schlüssel mit mindestens 2048 Bit. Wirklich wirksam gegen gefälschte Absender wird DKIM zusammen mit DMARC.",
+			'link'  => 'e-mail-check',
+		),
+		'dmarc'                        => array(
+			'title' => 'DMARC',
+			'also'  => '',
+			'short' => 'Eine Regel im DNS, die Empfängern sagt, was mit Mails passieren soll, die weder SPF noch DKIM passend zur sichtbaren Absenderadresse bestehen: zustellen, in den Spam-Ordner legen oder ablehnen.',
+			'text'  => "DMARC verbindet SPF und DKIM mit der Absenderadresse, die man im Mailprogramm sieht – erst damit fallen gefälschte Absender zuverlässig auf. Die Regel steht unter „_dmarc.firma.at“ und kennt drei Stufen: „p=none“ (nur beobachten), „p=quarantine“ (Spam-Ordner) und „p=reject“ (ablehnen).\n\nÜber die Angabe „rua“ bekommen Domain-Inhaber regelmäßig Berichte, welche Server in ihrem Namen senden. Google und Microsoft verlangen von Großversendern mindestens DMARC mit „p=none“. Im Mai 2026 wurde der Standard als RFC 9989 neu gefasst.",
+			'link'  => 'e-mail-check',
+		),
 		'dsgvo'                        => array(
 			'title' => 'DSGVO',
 			'also'  => 'Datenschutz-Grundverordnung',
@@ -232,6 +246,13 @@ function meit_content_glossary() {
 			'short' => 'Angriffe, die nicht die Technik, sondern Menschen austricksen – mit Hilfsbereitschaft, Zeitdruck oder vorgetäuschter Autorität.',
 			'text'  => 'Ein Anruf vom angeblichen IT-Support, der kurz das Passwort braucht. Eine E-Mail vom Chef, der dringend eine Zahlung will. Ein USB-Stick, der auf dem Parkplatz liegt. Phishing und CEO-Fraud sind die bekanntesten Formen. Am besten schützen klare Abläufe und Mitarbeitende, die wissen, dass sie bei Unsicherheit nachfragen dürfen.',
 			'link'  => 'securepoint-firewall-it-security',
+		),
+		'spf'                          => array(
+			'title' => 'SPF',
+			'also'  => 'Sender Policy Framework',
+			'short' => 'Ein DNS-Eintrag, der festlegt, welche Server E-Mails mit der Absenderadresse einer Domain verschicken dürfen.',
+			'text'  => "Empfangende Mailserver prüfen bei jeder Mail, ob der sendende Server auf dieser Liste steht. Der Eintrag beginnt mit „v=spf1“, nennt die erlaubten Server und Dienste und endet meist mit „-all“ oder „~all“ für alle anderen.\n\nPro Domain darf es nur einen SPF-Eintrag geben, und er darf beim Prüfen höchstens zehn weitere DNS-Abfragen auslösen – sonst gilt er als fehlerhaft. Allein schützt SPF nur begrenzt, weil er die technische Absenderadresse prüft und nicht die, die man im Mailprogramm sieht. Wirksam wird er zusammen mit DKIM und DMARC.",
+			'link'  => 'e-mail-check',
 		),
 		'usv'                          => array(
 			'title' => 'USV',

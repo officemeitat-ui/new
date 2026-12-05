@@ -322,6 +322,10 @@ add_action(
 				__( 'NIS2-Check (Betroffenheit nach NISG 2026)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/nis2-check', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'mailcheck'        => array(
+				__( 'E-Mail-Check (SPF, DKIM, DMARC einer Domain)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/mailcheck', array( 'align' => 'wide' ) ), 'mist' ),
+			),
 			'lexikon'          => array(
 				__( 'IT-Lexikon (A–Z mit Suche)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/lexikon', array( 'align' => 'wide' ) ) ),

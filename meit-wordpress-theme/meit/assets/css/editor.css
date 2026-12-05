@@ -100,3 +100,8 @@ body {
 	font-size: 0.85rem;
 	font-style: italic;
 }
+
+/* E-Mail-Check: im Editor nur das Formular als Vorschau (Prüfung läuft auf der Seite) */
+.meit-mc .meit-mc__form {
+	pointer-events: none;
+}

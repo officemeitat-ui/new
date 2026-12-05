@@ -59,7 +59,7 @@ function meit_anfrage_topics() {
 				'label' => 'Cyber Security',
 				'desc'  => 'EDR, Firewall, Sicherheits-Check',
 				'icon'  => 'shield',
-				'match' => array( 'edr-mdr-soc', 'securepoint', 'firewall', 'it-sicherheit', 'sicherheitscheck', 'risikoanalyse', 'nis2', 'phishing', 'passwort' ),
+				'match' => array( 'edr-mdr-soc', 'securepoint', 'firewall', 'it-sicherheit', 'sicherheitscheck', 'risikoanalyse', 'nis2', 'phishing', 'passwort', 'e-mail-check' ),
 			),
 			'beratung'  => array(
 				'label' => 'Beratung oder Angebot',

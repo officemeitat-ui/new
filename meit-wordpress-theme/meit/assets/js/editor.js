@@ -415,6 +415,30 @@
 			);
 		});
 
+	dynamicBlock('meit/mailcheck', 'E-Mail-Check', 'email',
+		'Prüft SPF, DKIM und DMARC einer Domain: Kann man die Absenderadresse fälschen? Mit verständlicher Erklärung und Lösungsvorschlag.',
+		{
+			title: { type: 'string', default: 'Wie gut ist Ihre E-Mail-Domain gegen Fälschung geschützt?' },
+			intro: { type: 'string', default: 'Geben Sie Ihre Domain oder E-Mail-Adresse ein. Der Check liest die öffentlichen DNS-Einträge für SPF, DKIM und DMARC und sagt Ihnen in einfachen Worten, was passt und was fehlt.' },
+			level: { type: 'number', default: 2 },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Button „Einrichtung anfragen“ im Ergebnis', checked: !!a.cta, onChange: set('cta') }),
+				el('p', { className: 'components-base-control__help' }, 'Die Prüfung liest öffentliche DNS-Einträge am Server. Die Vorschau im Editor zeigt nur das Formular – testen Sie den Check auf der Seite selbst.')
+			);
+		});
+
 	dynamicBlock('meit/anfrage', 'Anfrage-Assistent', 'email-alt',
 		'Kontaktformular in drei kurzen Schritten (Thema, Situation, Kontakt). Die Anfrage kommt per E-Mail an die Firmenadresse – ohne Plugin.',
 		{
