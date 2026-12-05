@@ -399,6 +399,7 @@ function meit_mailcheck_item( $key, $name, $question ) {
 		'notes'    => array(),
 		'fix'      => '',
 		'record'   => null,
+		'code'     => array(),
 		'raw'      => array(),
 	);
 }
@@ -1029,51 +1030,54 @@ function meit_mailcheck_contact_url() {
 }
 
 /**
- * Ergebnis als HTML.
+ * Ergebnis als HTML. Wird auch vom Website-Check (inc/webcheck.php) verwendet – Texte über $args.
  *
- * @param array $r    Ergebnis aus meit_mailcheck_run().
- * @param array $args level (2/3), cta (bool).
+ * @param array $r    Ergebnis aus meit_mailcheck_run() (oder meit_webcheck_run()).
+ * @param array $args level (2/3), cta (bool); optional verdicts, empty, cta_texts, lights (Schlüssel der Ampel),
+ *                    info_icon, fix_hint.
  * @return string
  */
 function meit_mailcheck_render_result( $r, $args = array() ) {
 	$args  = wp_parse_args(
 		$args,
 		array(
-			'level' => 2,
-			'cta'   => true,
+			'level'     => 2,
+			'cta'       => true,
+			'verdicts'  => null,
+			'empty'     => null,
+			'cta_texts' => null,
+			'lights'    => null,
+			'info_icon' => 'mail',
+			'fix_hint'  => __( 'Manche Anbieter wollen beim Namen nur den vorderen Teil – etwa „_dmarc“ statt „_dmarc.firma.at“ oder „@“ für die Domain selbst. Änderungen im DNS wirken meist nach wenigen Minuten, manchmal erst nach Stunden.', 'meit' ),
 		)
 	);
 	$h_res  = 3 === (int) $args['level'] ? 'h4' : 'h3';
 	$h_item = 3 === (int) $args['level'] ? 'h5' : 'h4';
 	$domain = $r['domain'];
 
-	if ( in_array( $r['grade'], array( 'missing', 'error' ), true ) ) {
+	$empty = is_array( $args['empty'] ) ? $args['empty'] : array(
+		/* translators: %s: Domain */
+		'error'   => array( __( 'Keine Antwort vom DNS', 'meit' ), __( 'Für %s kam keine Antwort. Bitte in ein paar Minuten noch einmal versuchen.', 'meit' ) ),
+		/* translators: %s: Domain */
+		'missing' => array( __( 'Keine Einträge gefunden', 'meit' ), __( 'Für %s gibt es weder Mail- noch Website-Einträge. Bitte prüfen Sie die Schreibweise – zum Beispiel firma.at statt firma.com.', 'meit' ) ),
+	);
+	if ( isset( $empty[ $r['grade'] ] ) ) {
 		ob_start();
 		?>
 		<div class="meit-mc__result meit-mc__result--empty" data-grade="unknown" tabindex="-1">
-			<<?php echo esc_attr( $h_res ); ?> class="meit-mc__grade"><?php echo 'error' === $r['grade'] ? esc_html__( 'Keine Antwort vom DNS', 'meit' ) : esc_html__( 'Keine Einträge gefunden', 'meit' ); ?></<?php echo esc_attr( $h_res ); ?>>
-			<p class="meit-mc__lead">
-				<?php
-				if ( 'error' === $r['grade'] ) {
-					/* translators: %s: Domain */
-					echo esc_html( sprintf( __( 'Für %s kam keine Antwort. Bitte in ein paar Minuten noch einmal versuchen.', 'meit' ), $domain ) );
-				} else {
-					/* translators: %s: Domain */
-					echo esc_html( sprintf( __( 'Für %s gibt es weder Mail- noch Website-Einträge. Bitte prüfen Sie die Schreibweise – zum Beispiel firma.at statt firma.com.', 'meit' ), $domain ) );
-				}
-				?>
-			</p>
+			<<?php echo esc_attr( $h_res ); ?> class="meit-mc__grade"><?php echo esc_html( $empty[ $r['grade'] ][0] ); ?></<?php echo esc_attr( $h_res ); ?>>
+			<p class="meit-mc__lead"><?php echo esc_html( sprintf( $empty[ $r['grade'] ][1], $domain ) ); ?></p>
 		</div>
 		<?php
 		return (string) ob_get_clean();
 	}
 
-	$verdicts = array(
+	$verdicts = is_array( $args['verdicts'] ) ? $args['verdicts'] : array(
 		'good' => array( __( 'Gut geschützt', 'meit' ), __( 'Ihre Domain ist gut gegen Fälschung geschützt: Empfänger können prüfen, ob eine Mail wirklich von Ihnen kommt, und gefälschte Mails werden aussortiert.', 'meit' ), 'shield' ),
 		'warn' => array( __( 'Ausbaufähig', 'meit' ), __( 'Die Grundlagen sind da, aber noch nicht dicht: Gefälschte Mails in Ihrem Namen kommen je nach Empfänger noch durch, und eigene Mails landen leichter im Spam.', 'meit' ), 'shield-alert' ),
 		'bad'  => array( __( 'Fälschen leicht gemacht', 'meit' ), __( 'Betrüger können derzeit recht einfach E-Mails verschicken, die aussehen, als kämen sie von Ihnen – etwa gefälschte Rechnungen an Ihre Kunden. Das lässt sich mit ein paar DNS-Einträgen beheben.', 'meit' ), 'alert' ),
 	);
-	if ( 'nomail' === $r['mode'] ) {
+	if ( 'nomail' === $r['mode'] && ! is_array( $args['verdicts'] ) ) {
 		$verdicts['good'][1] = __( 'Diese Domain verschickt keine E-Mails und sagt das auch ausdrücklich. So kann niemand glaubwürdig in ihrem Namen Mails fälschen.', 'meit' );
 		$verdicts['warn'][1] = __( 'Diese Domain verschickt offenbar keine E-Mails. Damit niemand das ausnutzt, sollte sie das ausdrücklich sagen – mit zwei kurzen Einträgen.', 'meit' );
 		$verdicts['bad'][1]  = __( 'Diese Domain verschickt offenbar keine E-Mails, sagt das aber nicht. Betrüger können sie so für gefälschte Mails nutzen – zwei kurze Einträge schließen die Lücke.', 'meit' );
@@ -1085,9 +1089,37 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 		'warn'    => 'alert',
 		'bad'     => 'close',
 		'unknown' => 'search',
-		'info'    => 'mail',
+		'info'    => $args['info_icon'],
 		'na'      => 'check',
 	);
+
+	$lights = array_slice( $r['items'], 0, 3 );
+	if ( is_array( $args['lights'] ) ) {
+		$by_key = array();
+		foreach ( $r['items'] as $it ) {
+			$by_key[ $it['key'] ] = $it;
+		}
+		$lights = array();
+		foreach ( $args['lights'] as $k ) {
+			if ( isset( $by_key[ $k ] ) ) {
+				$lights[] = $by_key[ $k ];
+			}
+		}
+	}
+
+	$cta_texts = is_array( $args['cta_texts'] ) ? $args['cta_texts'] : array(
+		'good'  => array(
+			__( 'Gut gemacht. Wollen Sie den Rest auch so sicher haben?', 'meit' ),
+			__( 'Gefälschte Absender sind nur ein Weg für Betrüger. Wir prüfen auch Postfächer, Anmeldung und Geräte.', 'meit' ),
+			__( 'Sicherheit besprechen', 'meit' ),
+		),
+		'other' => array(
+			__( 'Wir richten SPF, DKIM und DMARC für Sie ein.', 'meit' ),
+			__( 'Sauber und Schritt für Schritt, ohne dass Ihre eigenen Mails hängen bleiben – für Microsoft 365, Google Workspace und andere Anbieter.', 'meit' ),
+			__( 'Einrichtung anfragen', 'meit' ),
+		),
+	);
+	$cta_text = 'good' === $r['grade'] ? $cta_texts['good'] : $cta_texts['other'];
 
 	$contact = $args['cta'] ? meit_mailcheck_contact_url() : '';
 	$uid     = wp_unique_id( 'meitmcr-' );
@@ -1103,7 +1135,7 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 				<p class="meit-mc__lead"><?php echo esc_html( $v[1] ); ?></p>
 			</div>
 			<ul class="meit-mc__lights" aria-label="<?php esc_attr_e( 'Überblick', 'meit' ); ?>">
-				<?php foreach ( array_slice( $r['items'], 0, 3 ) as $i => $it ) : ?>
+				<?php foreach ( $lights as $i => $it ) : ?>
 					<li data-status="<?php echo esc_attr( $it['status'] ); ?>" style="--i:<?php echo (int) $i; ?>">
 						<span class="meit-mc__light" aria-hidden="true"><?php echo meit_icon( $status_icon[ $it['status'] ] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 						<strong><?php echo esc_html( $it['name'] ); ?></strong>
@@ -1132,7 +1164,7 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 							<?php endforeach; ?>
 						</ul>
 					<?php endif; ?>
-					<?php if ( $it['fix'] || $it['record'] ) : ?>
+					<?php if ( $it['fix'] || $it['record'] || ! empty( $it['code'] ) ) : ?>
 						<div class="meit-mc__fix">
 							<p class="meit-mc__fix-title"><?php echo meit_icon( 'tool' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'So beheben Sie das', 'meit' ); ?></p>
 							<?php if ( $it['fix'] ) : ?>
@@ -1144,13 +1176,19 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 									<div><dt><?php esc_html_e( 'Typ', 'meit' ); ?></dt><dd><code><?php echo esc_html( $it['record'][1] ); ?></code></dd></div>
 									<div class="meit-mc__rec-value"><dt><?php esc_html_e( 'Wert', 'meit' ); ?></dt><dd><code data-mc-copy><?php echo esc_html( $it['record'][2] ); ?></code></dd></div>
 								</dl>
-								<p class="meit-mc__fix-hint"><?php esc_html_e( 'Manche Anbieter wollen beim Namen nur den vorderen Teil – etwa „_dmarc“ statt „_dmarc.firma.at“ oder „@“ für die Domain selbst. Änderungen im DNS wirken meist nach wenigen Minuten, manchmal erst nach Stunden.', 'meit' ); ?></p>
+								<p class="meit-mc__fix-hint"><?php echo esc_html( $args['fix_hint'] ); ?></p>
 							<?php endif; ?>
+							<?php foreach ( (array) ( isset( $it['code'] ) ? $it['code'] : array() ) as $snip ) : ?>
+								<div class="meit-mc__snippet">
+									<p class="meit-mc__snippet-label"><?php echo esc_html( $snip[0] ); ?></p>
+									<div class="meit-mc__snippet-body"><code data-mc-copy><?php echo esc_html( $snip[1] ); ?></code></div>
+								</div>
+							<?php endforeach; ?>
 						</div>
 					<?php endif; ?>
 					<?php if ( ! empty( $it['raw']['values'] ) ) : ?>
 						<details class="meit-mc__raw">
-							<summary><?php esc_html_e( 'Gefundene Einträge anzeigen', 'meit' ); ?></summary>
+							<summary><?php echo esc_html( isset( $it['raw']['label'] ) ? $it['raw']['label'] : __( 'Gefundene Einträge anzeigen', 'meit' ) ); ?></summary>
 							<p class="meit-mc__raw-name"><?php echo esc_html( $it['raw']['name'] ); ?></p>
 							<?php foreach ( array_slice( $it['raw']['values'], 0, 8 ) as $val ) : ?>
 								<code><?php echo esc_html( mb_strimwidth( (string) $val, 0, 600, '…' ) ); ?></code>
@@ -1164,22 +1202,10 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 		<?php if ( $contact ) : ?>
 			<div class="meit-mc__cta">
 				<div>
-					<p class="meit-mc__cta-title">
-						<?php
-						echo 'good' === $r['grade']
-							? esc_html__( 'Gut gemacht. Wollen Sie den Rest auch so sicher haben?', 'meit' )
-							: esc_html__( 'Wir richten SPF, DKIM und DMARC für Sie ein.', 'meit' );
-						?>
-					</p>
-					<p>
-						<?php
-						echo 'good' === $r['grade']
-							? esc_html__( 'Gefälschte Absender sind nur ein Weg für Betrüger. Wir prüfen auch Postfächer, Anmeldung und Geräte.', 'meit' )
-							: esc_html__( 'Sauber und Schritt für Schritt, ohne dass Ihre eigenen Mails hängen bleiben – für Microsoft 365, Google Workspace und andere Anbieter.', 'meit' );
-						?>
-					</p>
+					<p class="meit-mc__cta-title"><?php echo esc_html( $cta_text[0] ); ?></p>
+					<p><?php echo esc_html( $cta_text[1] ); ?></p>
 				</div>
-				<a class="btn" href="<?php echo esc_url( $contact ); ?>"><span><?php echo 'good' === $r['grade'] ? esc_html__( 'Sicherheit besprechen', 'meit' ) : esc_html__( 'Einrichtung anfragen', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+				<a class="btn" href="<?php echo esc_url( $contact ); ?>"><span><?php echo esc_html( $cta_text[2] ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			</div>
 		<?php endif; ?>
 	</div>

@@ -1453,6 +1453,13 @@ body.admin-bar .site-header {
 	font-size: 0.66rem;
 	letter-spacing: 0.06em;
 }
+.hv--web .status-panel__head .meit-svg {
+	width: 0.85rem;
+	height: 0.85rem;
+	margin-right: 0.2rem;
+	vertical-align: -0.1em;
+	color: #4ee0ad;
+}
 .hv-steps li > span:nth-child(2) {
 	display: grid;
 	gap: 0.1rem;

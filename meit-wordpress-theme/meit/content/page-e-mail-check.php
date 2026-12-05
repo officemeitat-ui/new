@@ -78,6 +78,6 @@ return array(
 				),
 			)
 		),
-		meit_c_tools_section( array( 'phishing-test', 'passwort-check', 'it-sicherheitscheck' ) )
+		meit_c_tools_section( array( 'website-check', 'phishing-test', 'it-sicherheitscheck' ) )
 	),
 );

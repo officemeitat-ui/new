@@ -60,7 +60,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery', 'classes' => 'icon-backup', 'desc' => 'In Stunden wieder arbeitsfähig' ),
 						array( 'slug' => 'nis2-check', 'title' => 'NIS2-Check', 'classes' => 'icon-file-check', 'desc' => 'Betrifft Sie das NISG 2026? In 2 Minuten prüfen' ),
 						array( 'slug' => 'e-mail-check', 'title' => 'E-Mail-Check', 'classes' => 'icon-mail-check badge-neu', 'desc' => 'SPF, DKIM, DMARC: Ist Ihr Absender fälschbar?' ),
-						array( 'slug' => 'it-sicherheit-testen', 'title' => 'Kostenlose Sicherheits-Tools', 'classes' => 'icon-target', 'desc' => 'Sicherheits-Check, E-Mail-Check, Phishing-Test' ),
+						array( 'slug' => 'it-sicherheit-testen', 'title' => 'Kostenlose Sicherheits-Tools', 'classes' => 'icon-target', 'desc' => 'Website-, E-Mail- und Sicherheits-Check' ),
 						array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse', 'classes' => 'icon-search', 'desc' => 'Schwachstellen finden, Prioritäten setzen' ),
 						array( 'slug' => 'it-notfall', 'title' => 'IT-Notfall', 'classes' => 'icon-alert', 'desc' => 'Sofortmaßnahmen bei Angriff oder Ausfall' ),
 					),
@@ -116,6 +116,7 @@ function meit_footer_structure( $location ) {
 			array( 'slug' => 'passwort-check', 'title' => 'Passwort-Check' ),
 			array( 'slug' => 'nis2-check', 'title' => 'NIS2-Check' ),
 			array( 'slug' => 'e-mail-check', 'title' => 'E-Mail-Check' ),
+			array( 'slug' => 'website-check', 'title' => 'Website-Check' ),
 			array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
 			array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon' ),
 		);

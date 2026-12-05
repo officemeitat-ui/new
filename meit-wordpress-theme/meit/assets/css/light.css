@@ -169,6 +169,9 @@
 .meit-light .status-panel__dots i {
 	background: rgba(10, 18, 32, 0.12);
 }
+.meit-light .hv--web .status-panel__head .meit-svg {
+	color: #08724f;
+}
 .meit-light .status-panel__rows li {
 	background: var(--tint-soft);
 	color: var(--ink);

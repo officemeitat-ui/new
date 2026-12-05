@@ -326,6 +326,10 @@ add_action(
 				__( 'E-Mail-Check (SPF, DKIM, DMARC einer Domain)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/mailcheck', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'webcheck'         => array(
+				__( 'Website-Check (HTTPS, Zertifikat, Schutz-Header)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/webcheck', array( 'align' => 'wide' ) ), 'mist' ),
+			),
 			'lexikon'          => array(
 				__( 'IT-Lexikon (A–Z mit Suche)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/lexikon', array( 'align' => 'wide' ) ) ),

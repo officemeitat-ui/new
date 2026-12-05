@@ -439,6 +439,30 @@
 			);
 		});
 
+	dynamicBlock('meit/webcheck', 'Website-Check', 'admin-site-alt3',
+		'Prüft eine Website von außen: HTTPS und Zertifikat, Weiterleitung, HSTS, Schutz-Header und sichtbare Software-Versionen – mit Erklärung und Lösung.',
+		{
+			title: { type: 'string', default: 'Wie sicher ist Ihre Website eingerichtet?' },
+			intro: { type: 'string', default: 'Geben Sie die Adresse Ihrer Website ein. Der Check ruft die Startseite ab wie ein Browser und prüft Verschlüsselung, Zertifikat, Weiterleitung und Schutz-Header – mit Erklärung in einfachen Worten.' },
+			level: { type: 'number', default: 2 },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Button „Hilfe anfragen“ im Ergebnis', checked: !!a.cta, onChange: set('cta') }),
+				el('p', { className: 'components-base-control__help' }, 'Die Prüfung ruft die Startseite der eingegebenen Website vom Server aus ab. Die Vorschau im Editor zeigt nur das Formular – testen Sie den Check auf der Seite selbst.')
+			);
+		});
+
 	dynamicBlock('meit/anfrage', 'Anfrage-Assistent', 'email-alt',
 		'Kontaktformular in drei kurzen Schritten (Thema, Situation, Kontakt). Die Anfrage kommt per E-Mail an die Firmenadresse – ohne Plugin.',
 		{

@@ -114,7 +114,7 @@ function meit_breadcrumb_parent( $post ) {
 		return null;
 	}
 	// Selbsttests hängen unter der Übersicht „IT-Sicherheit selbst testen“ (falls es sie gibt).
-	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check' ) ), true ) ) {
+	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check' ) ), true ) ) {
 		$tools = meit_page_by_slug( 'it-sicherheit-testen' );
 		if ( $tools ) {
 			return $tools;
@@ -278,6 +278,7 @@ function meit_hero_visuals() {
 		'passwort' => __( 'Passwort: schwach gegen stark', 'meit' ),
 		'nis2'     => __( 'NIS2: Einstufung in drei Schritten', 'meit' ),
 		'mail'     => __( 'E-Mail-Check: SPF, DKIM und DMARC', 'meit' ),
+		'web'      => __( 'Website-Check: HTTPS, HSTS und Schutz-Header', 'meit' ),
 		'tools'    => __( 'Werkzeugkasten: alle kostenlosen Tools', 'meit' ),
 		'profil'   => __( 'Über uns: Visitenkarte mit Eckdaten', 'meit' ),
 		'kontakt'  => __( 'Kontakt: Erreichbarkeit und Öffnungszeiten', 'meit' ),
@@ -301,6 +302,7 @@ function meit_hero_visual_setting( $post, $context = 'default' ) {
 			'passwort-check'       => 'passwort',
 			'nis2-check'           => 'nis2',
 			'e-mail-check'         => 'mail',
+			'website-check'        => 'web',
 			'it-sicherheit-testen' => 'tools',
 			'about'                => 'profil',
 			'ueber-uns'            => 'profil',

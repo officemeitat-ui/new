@@ -1,6 +1,7 @@
 /**
- * ME-IT E-Mail-Sicherheits-Check: Formular ohne Neuladen absenden, Fortschritt zeigen, Ergebnis einsetzen.
- * Die eigentliche Prüfung (DNS-Abfragen für MX, SPF, DKIM, DMARC) läuft am Server – siehe inc/mailcheck.php.
+ * ME-IT E-Mail- und Website-Check: Formular ohne Neuladen absenden, Fortschritt zeigen, Ergebnis einsetzen.
+ * Die eigentliche Prüfung läuft am Server – siehe inc/mailcheck.php (SPF, DKIM, DMARC) und inc/webcheck.php
+ * (HTTPS, Zertifikat, Schutz-Header).
  * Ohne JavaScript schickt das Formular ganz normal ab und das Ergebnis kommt mit der Seite.
  */
 (function () {
@@ -150,7 +151,7 @@
 	}
 
 	function boot() {
-		[].forEach.call(document.querySelectorAll('[data-meit-mailcheck]'), init);
+		[].forEach.call(document.querySelectorAll('[data-meit-mailcheck], [data-meit-webcheck]'), init);
 	}
 	if (document.readyState === 'loading') {
 		document.addEventListener('DOMContentLoaded', boot);

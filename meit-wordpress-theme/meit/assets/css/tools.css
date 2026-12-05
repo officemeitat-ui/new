@@ -3058,3 +3058,64 @@ html.js .meit-nis2__nojs {
 		animation: none;
 	}
 }
+
+/* ==========================================================================
+   Website-Check (nutzt die Bausteine des E-Mail-Checks)
+   ========================================================================== */
+
+.meit-mc__at--icon {
+	display: flex;
+	align-items: center;
+}
+.meit-mc__at--icon .meit-svg {
+	width: 1.25rem;
+	height: 1.25rem;
+	stroke-width: 2.2;
+}
+.meit-mc__notes li[data-type="info"]::before {
+	background: var(--cyan, #00bcd4);
+}
+
+/* Zeilen zum Kopieren (Server-Einstellungen, security.txt) */
+.meit-mc__snippet {
+	margin: 0.75rem 0 0;
+}
+.meit-mc__fix .meit-mc__snippet-label {
+	margin: 0 0 0.3rem;
+	color: var(--slate);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.meit-mc__snippet-body {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+.meit-mc__snippet-body code {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.65rem 0.8rem;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: #fff;
+	color: var(--ink);
+	font: 500 0.84rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	white-space: pre;
+	overflow-x: auto;
+	tab-size: 4;
+}
+/* Lange Code-Zeilen dürfen die Karten nicht verbreitern – sie scrollen in sich. */
+.meit-mc__items {
+	grid-template-columns: minmax(0, 1fr);
+}
+.meit-mc__item,
+.meit-mc__fix,
+.meit-mc__snippet,
+.meit-mc__snippet-body {
+	min-width: 0;
+	max-width: 100%;
+}

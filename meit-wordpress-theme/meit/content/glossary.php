@@ -121,6 +121,20 @@ function meit_content_glossary() {
 			'text'  => 'Eine Firewall für Unternehmen kann mehr als Verbindungen erlauben oder sperren. Sie prüft den Datenverkehr auf Schadsoftware, filtert gefährliche Webseiten, stellt VPN-Zugänge für das Homeoffice bereit und trennt Netzbereiche voneinander. Solche Geräte heißen oft UTM-Firewall (Unified Threat Management), weil sie mehrere Schutzfunktionen in einem Gerät vereinen.',
 			'link'  => 'securepoint-firewall-it-security',
 		),
+		'hsts'                         => array(
+			'title' => 'HSTS',
+			'also'  => 'HTTP Strict Transport Security, Strict-Transport-Security',
+			'short' => 'Anweisung einer Website an den Browser, sie für eine bestimmte Zeit nur noch verschlüsselt über HTTPS aufzurufen.',
+			'text'  => "Ohne HSTS ruft der Browser eine Adresse, die jemand ohne „https://“ eintippt oder über einen alten Link öffnet, zuerst unverschlüsselt auf. In einem offenen WLAN könnte ein Angreifer genau diesen ersten Aufruf abfangen und umleiten. Mit HSTS merkt sich der Browser, dass er die Website nur verschlüsselt öffnen darf – meist für ein Jahr.\n\nEingeschaltet wird HSTS mit einer Kopfzeile, die der Server bei jedem Aufruf mitschickt. Vorher muss die ganze Website zuverlässig über HTTPS laufen.",
+			'link'  => 'website-check',
+		),
+		'https'                        => array(
+			'title' => 'HTTPS',
+			'also'  => 'SSL-Zertifikat, TLS-Zertifikat, SSL/TLS',
+			'short' => 'Verschlüsselte Verbindung zwischen Browser und Website, erkennbar am Schloss in der Adresszeile. Ein Zertifikat bestätigt dabei, dass die Website wirklich zu der Adresse gehört.',
+			'text'  => "HTTPS ist HTTP mit Verschlüsselung durch TLS, früher SSL genannt. Was zwischen Browser und Server hin- und hergeht – Formulareingaben, Passwörter, Cookies –, kann unterwegs niemand mitlesen oder verändern. Das Zertifikat stellt eine anerkannte Stelle aus, etwa Let’s Encrypt; es gilt nur für bestimmte Adressen und nur für eine begrenzte Zeit.\n\nSeit 15. März 2026 dürfen öffentliche Zertifikate höchstens 200 Tage gelten, ab März 2029 nur noch 47 Tage. Die Verlängerung sollte deshalb automatisch laufen. Läuft ein Zertifikat ab, zeigen Browser eine ganzseitige Warnung.",
+			'link'  => 'website-check',
+		),
 		'hyper-v'                      => array(
 			'title' => 'Hyper-V',
 			'also'  => '',
