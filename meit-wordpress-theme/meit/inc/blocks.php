@@ -330,6 +330,10 @@ add_action(
 				__( 'Website-Check (HTTPS, Zertifikat, Schutz-Header)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/webcheck', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'lifecycle'        => array(
+				__( 'Support-Ende-Check (Windows, Server, Office)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/lifecycle', array( 'align' => 'wide' ) ), 'mist' ),
+			),
 			'lexikon'          => array(
 				__( 'IT-Lexikon (A–Z mit Suche)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/lexikon', array( 'align' => 'wide' ) ) ),

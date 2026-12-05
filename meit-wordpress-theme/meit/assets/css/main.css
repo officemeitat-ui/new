@@ -1460,6 +1460,17 @@ body.admin-bar .site-header {
 	vertical-align: -0.1em;
 	color: #4ee0ad;
 }
+.hv--lc .status-panel__head .meit-svg {
+	width: 0.85rem;
+	height: 0.85rem;
+	margin-right: 0.2rem;
+	vertical-align: -0.1em;
+	color: var(--cyan-2);
+}
+.status-panel__rows .bad {
+	background: rgba(229, 72, 77, 0.18);
+	color: #ff8f93;
+}
 .hv-steps li > span:nth-child(2) {
 	display: grid;
 	gap: 0.1rem;

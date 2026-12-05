@@ -1,5 +1,5 @@
 /*
- * ME-IT – interaktive Werkzeuge: Phishing-Test, Passwort-Check, NIS2-Check und E-Mail-Check.
+ * ME-IT – interaktive Werkzeuge: Phishing-Test, Passwort-Check, NIS2-Check, E-Mail-, Website- und Support-Ende-Check.
  * Wird nur auf Seiten geladen, die einen dieser Blöcke enthalten.
  */
 
@@ -8,7 +8,8 @@
 .meit-phish,
 .meit-pw,
 .meit-nis2,
-.meit-mc {
+.meit-mc,
+.meit-lc {
 	--bad: #e5484d;
 	--bad-soft: rgba(229, 72, 77, 0.1);
 	--good: #0f9f6e;
@@ -25,13 +26,15 @@
 .meit-phish.alignwide,
 .meit-pw.alignwide,
 .meit-nis2.alignwide,
-.meit-mc.alignwide {
+.meit-mc.alignwide,
+.meit-lc.alignwide {
 	max-width: 1120px;
 }
 .meit-phish__eyebrow,
 .meit-pw__eyebrow,
 .meit-nis2__eyebrow,
-.meit-mc__eyebrow {
+.meit-mc__eyebrow,
+.meit-lc__eyebrow {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
@@ -45,14 +48,16 @@
 .meit-phish__eyebrow .meit-svg,
 .meit-pw__eyebrow .meit-svg,
 .meit-nis2__eyebrow .meit-svg,
-.meit-mc__eyebrow .meit-svg {
+.meit-mc__eyebrow .meit-svg,
+.meit-lc__eyebrow .meit-svg {
 	width: 1.1rem;
 	height: 1.1rem;
 }
 .meit-phish__title,
 .meit-pw__title,
 .meit-nis2__title,
-.meit-mc__title {
+.meit-mc__title,
+.meit-lc__title {
 	margin: 0 0 0.4rem;
 	font-family: var(--font-display);
 	font-size: clamp(1.5rem, 3vw, 2.1rem);
@@ -61,7 +66,8 @@
 .meit-phish__intro,
 .meit-pw__intro,
 .meit-nis2__intro,
-.meit-mc__intro {
+.meit-mc__intro,
+.meit-lc__intro {
 	max-width: 44rem;
 	margin: 0;
 	color: var(--slate);
@@ -69,7 +75,8 @@
 .meit-phish__note,
 .meit-pw__note,
 .meit-nis2__note,
-.meit-mc__note {
+.meit-mc__note,
+.meit-lc__note {
 	display: flex;
 	gap: 0.55rem;
 	align-items: flex-start;
@@ -81,7 +88,8 @@
 .meit-phish__note .meit-svg,
 .meit-pw__note .meit-svg,
 .meit-nis2__note .meit-svg,
-.meit-mc__note .meit-svg {
+.meit-mc__note .meit-svg,
+.meit-lc__note .meit-svg {
 	flex: none;
 	width: 1rem;
 	height: 1rem;
@@ -3118,4 +3126,742 @@ html.js .meit-nis2__nojs {
 .meit-mc__snippet-body {
 	min-width: 0;
 	max-width: 100%;
+}
+
+/* ==========================================================================
+   Support-Ende-Check
+   ========================================================================== */
+
+.meit-lc {
+	--warn: #b45309;
+	--warn-soft: rgba(245, 158, 11, 0.14);
+}
+.meit-lc__head {
+	margin-bottom: 1.5rem;
+}
+
+/* Auswahl */
+.meit-lc__groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+	gap: 0.9rem;
+}
+.meit-lc__group {
+	min-width: 0;
+	margin: 0;
+	padding: 0.95rem 1rem 1.05rem;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: var(--mist);
+}
+.meit-lc__group legend {
+	float: left;
+	display: flex;
+	align-items: center;
+	gap: 0.45rem;
+	width: 100%;
+	margin: 0 0 0.7rem;
+	padding: 0;
+	font-size: 0.92rem;
+	font-weight: 700;
+}
+.meit-lc__group legend .meit-svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	color: var(--cyan-dark);
+}
+.meit-lc__opts {
+	clear: both;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+}
+.meit-lc__opt {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.45rem 0.8rem 0.45rem 0.5rem;
+	border: 1.5px solid rgba(10, 18, 32, 0.13);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ink);
+	font-size: 0.88rem;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.meit-lc__opt:hover {
+	border-color: var(--cyan);
+}
+.meit-lc__opt input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.meit-lc__opt-box {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 1.5px solid rgba(10, 18, 32, 0.25);
+	border-radius: 6px;
+	background: #fff;
+	color: transparent;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.meit-lc__opt-box .meit-svg {
+	width: 0.85rem;
+	height: 0.85rem;
+	stroke-width: 3;
+}
+.meit-lc__opt-name small {
+	color: var(--slate);
+	font-size: 0.78rem;
+	font-weight: 500;
+}
+.meit-lc__opt input:checked + .meit-lc__opt-box {
+	border-color: var(--cyan-dark);
+	background: var(--cyan-dark);
+	color: #fff;
+}
+.meit-lc__opt input:focus-visible + .meit-lc__opt-box {
+	box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.4);
+}
+.meit-lc__opt[data-st] {
+	--c: var(--good);
+	--c-soft: var(--good-soft);
+	border-color: var(--c);
+	background: var(--c-soft);
+}
+.meit-lc__opt[data-st="warn"] {
+	--c: var(--warn);
+	--c-soft: var(--warn-soft);
+}
+.meit-lc__opt[data-st="bad"] {
+	--c: var(--bad);
+	--c-soft: var(--bad-soft);
+}
+.meit-lc__opt[data-st] input:checked + .meit-lc__opt-box {
+	border-color: var(--c);
+	background: var(--c);
+}
+.meit-lc__tip {
+	display: flex;
+	gap: 0.5rem;
+	align-items: flex-start;
+	margin: 1rem 0 0;
+	color: var(--slate);
+	font-size: 0.84rem;
+	line-height: 1.5;
+}
+.meit-lc__tip .meit-svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	margin-top: 0.15rem;
+	color: var(--cyan-dark);
+}
+.meit-lc__tip strong {
+	color: var(--ink);
+}
+.meit-lc kbd {
+	padding: 0.05rem 0.4rem;
+	border: 1px solid rgba(10, 18, 32, 0.18);
+	border-bottom-width: 2px;
+	border-radius: 6px;
+	background: #fff;
+	color: var(--ink);
+	font: 600 0.82em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* Ergebnis */
+.meit-lc__out {
+	--tone: var(--good);
+	--tone-soft: var(--good-soft);
+	margin-top: 1.8rem;
+	padding-top: 1.8rem;
+	border-top: 1px solid var(--line);
+	scroll-margin-top: calc(var(--header-space, 90px) + 1rem);
+}
+.meit-lc__out.is-warn {
+	--tone: var(--warn);
+	--tone-soft: var(--warn-soft);
+}
+.meit-lc__out.is-bad {
+	--tone: var(--bad);
+	--tone-soft: var(--bad-soft);
+}
+.meit-lc__verdict {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	gap: 1.1rem 1.4rem;
+	align-items: start;
+}
+.meit-lc__verdict-icon {
+	display: grid;
+	place-items: center;
+	width: 3.6rem;
+	height: 3.6rem;
+	border-radius: 18px;
+	background: var(--tone-soft);
+	color: var(--tone);
+}
+.meit-lc__verdict-icon .meit-svg {
+	width: 1.8rem;
+	height: 1.8rem;
+	stroke-width: 2.2;
+}
+.meit-lc__verdict-text p {
+	max-width: 40rem;
+	margin: 0.4rem 0 0;
+	line-height: 1.55;
+}
+.meit-lc__verdict-text .meit-lc__verdict-kicker {
+	margin: 0 0 0.1rem;
+	color: var(--slate);
+	font-size: 0.85rem;
+}
+.meit-lc__verdict-text .meit-lc__verdict-title {
+	margin: 0;
+	color: var(--tone);
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3vw, 2.05rem);
+	line-height: 1.15;
+}
+.meit-lc__counts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-lc__counts li {
+	--c: var(--good);
+	--c-soft: var(--good-soft);
+	display: grid;
+	justify-items: center;
+	min-width: 5.4rem;
+	margin: 0;
+	padding: 0.7rem 0.7rem 0.6rem;
+	border-radius: 14px;
+	background: var(--c-soft);
+	color: var(--c);
+	font-size: 0.75rem;
+	font-weight: 650;
+	line-height: 1.2;
+	text-align: center;
+}
+.meit-lc__counts b {
+	font-family: var(--font-display);
+	font-size: 1.6rem;
+	line-height: 1.1;
+}
+.meit-lc__counts .is-warn {
+	--c: var(--warn);
+	--c-soft: var(--warn-soft);
+}
+.meit-lc__counts .is-bad {
+	--c: var(--bad);
+	--c-soft: var(--bad-soft);
+}
+.fx .meit-lc__verdict.is-new {
+	animation: meit-phish-in 0.5s var(--ease-expo) both;
+}
+
+/* Zeitstrahl */
+.meit-lc__tl {
+	--name: 10.5rem;
+	margin-top: 1.6rem;
+	padding: 1rem 1.3rem 2.1rem;
+	border-radius: 16px;
+	background: var(--mist);
+}
+.meit-lc__tl-axis {
+	position: relative;
+	height: 1.3rem;
+	margin-left: var(--name);
+	color: var(--slate);
+	font-size: 0.72rem;
+	font-weight: 650;
+}
+.meit-lc__tl-axis span {
+	position: absolute;
+	top: 0;
+	transform: translateX(-50%);
+}
+.meit-lc__tl-rows {
+	position: relative;
+	display: grid;
+	gap: 0.7rem;
+	padding: 0.4rem 0;
+}
+.meit-lc__tl-lines {
+	position: absolute;
+	inset: 0 0 0 var(--name);
+	pointer-events: none;
+}
+.meit-lc__tl-lines i {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	background: rgba(10, 18, 32, 0.08);
+}
+.meit-lc__tl-today {
+	position: absolute;
+	top: -0.3rem;
+	bottom: -0.3rem;
+	z-index: 2;
+	width: 2px;
+	margin-left: -1px;
+	border-radius: 2px;
+	background: var(--ink);
+}
+.meit-lc__tl-today span {
+	position: absolute;
+	bottom: -1.45rem;
+	left: 50%;
+	padding: 0.12rem 0.5rem;
+	border-radius: 999px;
+	background: var(--ink);
+	color: #fff;
+	font-size: 0.68rem;
+	font-weight: 700;
+	white-space: nowrap;
+	transform: translateX(-50%);
+}
+.meit-lc__tl-row {
+	--c: var(--good);
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: var(--name) minmax(0, 1fr);
+	align-items: center;
+}
+.meit-lc__tl-row.is-esu,
+.meit-lc__tl-row.is-soon {
+	--c: var(--warn);
+}
+.meit-lc__tl-row.is-bad {
+	--c: var(--bad);
+}
+.meit-lc__tl-name {
+	overflow: hidden;
+	padding-right: 0.8rem;
+	font-size: 0.82rem;
+	font-weight: 650;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.meit-lc__tl-track {
+	position: relative;
+	height: 0.7rem;
+	border-radius: 999px;
+	background: rgba(10, 18, 32, 0.07);
+}
+.meit-lc__tl-bar {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	border-radius: 999px;
+	background: var(--c);
+	transform-origin: left center;
+}
+.meit-lc__tl-bar.is-live {
+	background: linear-gradient(90deg, var(--good) 75%, rgba(15, 159, 110, 0.15));
+}
+.meit-lc__tl-live {
+	position: absolute;
+	top: -1.15rem;
+	right: 0.2rem;
+	color: var(--good);
+	font-size: 0.68rem;
+	font-style: normal;
+	font-weight: 700;
+}
+.meit-lc__tl-esu {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	border-radius: 0 999px 999px 0;
+	background: repeating-linear-gradient(135deg, var(--warn) 0 3px, rgba(245, 158, 11, 0.25) 3px 7px);
+	background: repeating-linear-gradient(135deg, var(--c) 0 3px, color-mix(in srgb, var(--c) 25%, transparent) 3px 7px);
+}
+.meit-lc__tl-dot {
+	position: absolute;
+	top: 50%;
+	z-index: 1;
+	width: 0.95rem;
+	height: 0.95rem;
+	border: 3px solid var(--c);
+	border-radius: 50%;
+	background: #fff;
+	transform: translate(-50%, -50%);
+}
+.fx .meit-lc__tl-row.is-new .meit-lc__tl-bar {
+	transform: scaleX(0);
+}
+.fx .meit-lc__tl-row.is-new .meit-lc__tl-esu,
+.fx .meit-lc__tl-row.is-new .meit-lc__tl-dot,
+.fx .meit-lc__tl-row.is-new .meit-lc__tl-live {
+	opacity: 0;
+}
+.fx .meit-lc__tl-row.is-new.is-in .meit-lc__tl-bar {
+	transform: scaleX(1);
+	transition: transform 0.9s var(--ease-expo) calc(var(--i, 0) * 0.06s);
+}
+.fx .meit-lc__tl-row.is-new.is-in .meit-lc__tl-esu,
+.fx .meit-lc__tl-row.is-new.is-in .meit-lc__tl-dot,
+.fx .meit-lc__tl-row.is-new.is-in .meit-lc__tl-live {
+	opacity: 1;
+	transition: opacity 0.4s ease calc(0.6s + var(--i, 0) * 0.06s);
+}
+
+/* Karten */
+.meit-lc__cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+	gap: 0.9rem;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-lc__card {
+	--c: var(--good);
+	--c-soft: var(--good-soft);
+	--c-text: #08724f;
+	position: relative;
+	min-width: 0;
+	margin: 0;
+	padding: 1.1rem 1.25rem 1.15rem 1.45rem;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: #fff;
+}
+.meit-lc__card::before {
+	content: "";
+	position: absolute;
+	inset: 0.9rem auto 0.9rem 0;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: var(--c);
+}
+.meit-lc__card.is-esu,
+.meit-lc__card.is-soon,
+.meit-lc__badge.is-esu,
+.meit-lc__badge.is-soon {
+	--c: var(--warn);
+	--c-soft: var(--warn-soft);
+	--c-text: #8a4b05;
+}
+.meit-lc__card.is-bad,
+.meit-lc__badge.is-bad {
+	--c: var(--bad);
+	--c-soft: var(--bad-soft);
+	--c-text: #b4262c;
+}
+.fx .meit-lc__card.is-new {
+	animation: meit-phish-in 0.5s var(--ease-expo) both;
+}
+.meit-lc__card-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 0.4rem 0.8rem;
+}
+.meit-lc__card .meit-lc__card-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.08rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+.meit-lc__card-name small {
+	color: var(--slate);
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: 0.8rem;
+	font-weight: 500;
+}
+.meit-lc__badge {
+	--c: var(--good);
+	--c-soft: var(--good-soft);
+	--c-text: #08724f;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.22rem 0.6rem;
+	border-radius: 999px;
+	background: var(--c-soft);
+	color: var(--c-text);
+	font-size: 0.75rem;
+	font-weight: 700;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+.meit-lc__badge .meit-svg {
+	width: 0.85rem;
+	height: 0.85rem;
+	stroke-width: 2.6;
+}
+.meit-lc__card p {
+	margin: 0.55rem 0 0;
+	font-size: 0.92rem;
+	line-height: 1.55;
+}
+.meit-lc__card .meit-lc__card-esu {
+	font-size: 0.88rem;
+}
+.meit-lc__card .meit-lc__card-note {
+	color: var(--slate);
+	font-size: 0.86rem;
+}
+.meit-lc__card .meit-lc__card-next {
+	padding: 0.6rem 0.8rem;
+	border-radius: 12px;
+	background: var(--mist);
+	font-size: 0.88rem;
+}
+.meit-lc__card-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.7rem;
+	color: var(--cyan-dark);
+	font-size: 0.88rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+.meit-lc__card-link:hover {
+	text-decoration: underline;
+}
+.meit-lc__card-link .meit-svg {
+	width: 0.95rem;
+	height: 0.95rem;
+}
+
+/* Aktionen und Abschluss */
+.meit-lc__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem 0.8rem;
+	margin-top: 1.4rem;
+}
+.meit-lc__actions .btn {
+	gap: 0.5rem;
+	min-height: 2.9rem;
+	padding-inline: 1.15rem;
+	font-size: 0.92rem;
+}
+.meit-lc__actions .btn .meit-svg {
+	width: 1.05rem;
+	height: 1.05rem;
+}
+.meit-lc__actions .btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+.meit-lc__clear {
+	padding: 0.4rem 0.2rem;
+	border: 0;
+	background: none;
+	color: var(--slate);
+	font: inherit;
+	font-size: 0.88rem;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.meit-lc__clear:hover {
+	color: var(--ink);
+}
+.meit-lc__cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 1.6rem;
+	margin-top: 1.6rem;
+	padding: 1.3rem 1.5rem;
+	border-radius: 18px;
+	background: linear-gradient(120deg, rgba(0, 188, 212, 0.12), rgba(0, 188, 212, 0.04));
+	box-shadow: inset 0 0 0 1px rgba(0, 188, 212, 0.25);
+}
+.meit-lc__cta > div {
+	flex: 1 1 22rem;
+}
+.meit-lc__cta p {
+	margin: 0;
+	color: var(--slate);
+	font-size: 0.92rem;
+	line-height: 1.5;
+}
+.meit-lc__cta .meit-lc__cta-title {
+	margin-bottom: 0.25rem;
+	color: var(--ink);
+	font-family: var(--font-display);
+	font-size: 1.15rem;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+/* Alle Termine */
+.meit-lc__all {
+	margin-top: 1.6rem;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: #fff;
+}
+.meit-lc__all summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.2rem 0.6rem;
+	padding: 1rem 1.25rem;
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+.meit-lc__all summary::-webkit-details-marker {
+	display: none;
+}
+.meit-lc__all summary::before {
+	content: "";
+	align-self: center;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.3rem;
+	border-right: 2px solid var(--cyan-dark);
+	border-bottom: 2px solid var(--cyan-dark);
+	transform: rotate(-45deg);
+	transition: transform 0.25s var(--ease-expo);
+}
+.meit-lc__all[open] summary::before {
+	transform: rotate(45deg);
+}
+.meit-lc__all summary span {
+	color: var(--slate);
+	font-size: 0.85rem;
+	font-weight: 500;
+}
+.meit-lc__table-wrap {
+	overflow-x: auto;
+	border-top: 1px solid var(--line);
+}
+.meit-lc__table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+	font-size: 0.9rem;
+}
+.meit-lc__table th,
+.meit-lc__table td {
+	padding: 0.6rem 1.25rem;
+	border: 0;
+	border-top: 1px solid var(--line);
+	text-align: left;
+	vertical-align: top;
+}
+.meit-lc__table thead th {
+	border-top: 0;
+	color: var(--slate);
+	font-size: 0.78rem;
+	font-weight: 650;
+}
+.meit-lc__table tbody th {
+	font-weight: 650;
+}
+.meit-lc__table small {
+	display: block;
+	color: var(--slate);
+	font-size: 0.78rem;
+	font-weight: 500;
+}
+.meit-lc__table .meit-lc__table-group th {
+	padding-block: 0.5rem;
+	background: var(--mist);
+	color: var(--cyan-dark);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.meit-lc__source {
+	margin: 0;
+	padding: 0.9rem 1.25rem 1.1rem;
+	border-top: 1px solid var(--line);
+	color: var(--slate);
+	font-size: 0.78rem;
+	line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+	.meit-lc__verdict {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+	.meit-lc__counts {
+		grid-column: 1 / -1;
+	}
+	.meit-lc__counts li {
+		flex: 1 1 0;
+	}
+}
+@media (max-width: 640px) {
+	.meit-lc__tl {
+		--name: 0px;
+		padding-inline: 1rem;
+	}
+	.meit-lc__tl-rows {
+		gap: 0.45rem;
+	}
+	.meit-lc__tl-row {
+		z-index: auto;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.3rem;
+	}
+	/* Name liegt über der Heute-Linie, die Linie läuft nur durch die Balken */
+	.meit-lc__tl-name {
+		position: relative;
+		z-index: 3;
+		justify-self: start;
+		max-width: 100%;
+		padding: 0 0.5rem 0 0;
+		background: var(--mist);
+	}
+	.meit-lc__verdict-icon {
+		width: 3rem;
+		height: 3rem;
+		border-radius: 14px;
+	}
+	.meit-lc__verdict-icon .meit-svg {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+	.meit-lc__card {
+		padding: 1rem 1rem 1.05rem 1.2rem;
+	}
+	.meit-lc__table th,
+	.meit-lc__table td {
+		padding-inline: 0.9rem;
+	}
+	.meit-lc__actions .btn,
+	.meit-lc__cta .btn {
+		width: 100%;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.meit-lc__verdict,
+	.meit-lc__card {
+		animation: none;
+	}
 }

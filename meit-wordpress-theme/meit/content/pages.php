@@ -555,6 +555,7 @@ function meit_content_pages() {
 					array( 'Brauchen wir noch einen eigenen Server?', 'Nicht immer. Viele kleine Betriebe kommen mit Microsoft 365 aus. Branchensoftware, große Datenmengen oder Geräte im Netzwerk sprechen manchmal für einen Server vor Ort. Wir beraten ehrlich, was in Ihrem Fall sinnvoll ist.' ),
 					array( 'Ist Microsoft 365 automatisch gesichert?', 'Microsoft sorgt für Verfügbarkeit, aber nicht für ein klassisches Backup gegen Löschen, Ransomware oder Fehlbedienung. Ein separates Microsoft-365-Backup ist deshalb empfehlenswert.' ),
 					array( 'Wie läuft eine E-Mail-Migration ab?', 'Wir planen die Umstellung, übertragen Postfächer, Kalender und Kontakte und stellen die Domain in einer Randzeit um. Ihr Team arbeitet am nächsten Tag im neuen System weiter.' ),
+					array( 'Wie lange bekommt unser Server noch Updates?', 'Das hängt von der Version ab: Windows Server 2016 bekommt Sicherheitsupdates bis 12. Jänner 2027, Server 2019 bis 9. Jänner 2029 und Server 2022 bis 14. Oktober 2031. Alle Termine – auch für Windows, Office, Exchange und SQL Server – zeigt unser kostenloser <a href="' . meit_c_url( 'support-ende-check' ) . '">Support-Ende-Check</a>.' ),
 				),
 				'related'        => array( 'edr-mdr-soc', 'cloud-backup-disaster-recovery', 'virtualisierung' ),
 			)
@@ -1278,6 +1279,10 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Website-Check (neu in 2.14) */
 
 	$pages['website-check'] = require __DIR__ . '/page-website-check.php';
+
+	/* ------------------------------------------------------------------ Support-Ende-Check (neu in 2.15) */
+
+	$pages['support-ende-check'] = require __DIR__ . '/page-support-ende-check.php';
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

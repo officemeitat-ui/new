@@ -93,6 +93,13 @@ function meit_content_glossary() {
 			'text'  => 'Ein herkömmlicher Virenschutz vergleicht Dateien vor allem mit bekannten Mustern. EDR beobachtet zusätzlich, was auf dem Gerät passiert: Startet ein Programm plötzlich Hunderte Verschlüsselungen, meldet sich jemand nachts mit ungewöhnlichen Rechten an oder werden Schutzfunktionen abgeschaltet, schlägt EDR Alarm und kann das Gerät vom Netzwerk isolieren. Die Aufzeichnungen helfen danach, den Ablauf eines Angriffs nachzuvollziehen.',
 			'link'  => 'edr-mdr-soc',
 		),
+		'end-of-life'                  => array(
+			'title' => 'Support-Ende',
+			'also'  => 'End of Support, End of Life, EOL, Supportende, Lebenszyklus',
+			'short' => 'Der Tag, ab dem ein Hersteller für ein Produkt keine Sicherheitsupdates mehr liefert. Die Software läuft weiter, neu entdeckte Lücken bleiben aber offen.',
+			'text'  => "Microsoft legt für jedes Produkt vorab fest, wie lange es unterstützt wird. Bei Windows Server und den Office-Kaufversionen sind das feste Termine, bei Windows 11 bekommt jede Version 24 Monate (Home und Pro) beziehungsweise 36 Monate (Enterprise und Education) Updates. Danach gibt es keine Sicherheitsupdates mehr – auch nicht für schwere Lücken.\n\nVor allem Systeme, die aus dem Internet erreichbar sind, etwa ein Mailserver oder ein Fernzugang, sollten vor dem Support-Ende ersetzt oder aktualisiert werden. Für einige Produkte gibt es danach noch bezahlte Zusatz-Updates (ESU) als Überbrückung.",
+			'link'  => 'support-ende-check',
+		),
 		'endpoint'                     => array(
 			'title' => 'Endpoint',
 			'also'  => 'Endpoints',
@@ -106,6 +113,13 @@ function meit_content_glossary() {
 			'short' => 'Microsofts Cloud-Dienst für Benutzerkonten, Anmeldungen und Berechtigungen in Microsoft 365 – früher Azure Active Directory (Azure AD).',
 			'text'  => 'In Entra ID wird festgelegt, wer sich anmelden darf, mit welchen Geräten und unter welchen Bedingungen. Dort werden die Zwei-Faktor-Anmeldung und – ab Entra ID P1, das etwa in Microsoft 365 Business Premium enthalten ist – der bedingte Zugriff eingerichtet. Damit lässt sich zum Beispiel festlegen, dass Anmeldungen nur von verwalteten Geräten aus möglich sind.',
 			'link'  => 'windows-server-office-365',
+		),
+		'esu'                          => array(
+			'title' => 'ESU',
+			'also'  => 'Extended Security Updates, erweiterte Sicherheitsupdates',
+			'short' => 'Bezahlte Sicherheitsupdates, die Microsoft nach dem Support-Ende für einige Produkte noch eine begrenzte Zeit anbietet – als Überbrückung bis zum Umstieg.',
+			'text'  => "ESU gibt es nur für ausgewählte Produkte und nur für begrenzte Zeit, etwa für Windows 10 (für Firmen jahresweise bis Oktober 2028) sowie für Windows Server 2016 und SQL Server 2016 (jeweils bis zu drei Jahre). Geliefert werden nur Updates für kritische und wichtige Sicherheitslücken – keine neuen Funktionen und keine sonstigen Fehlerbehebungen.\n\nFirmen zahlen pro Gerät beziehungsweise Server und Jahr; bei Windows 10 verdoppelt sich der Preis mit jedem Jahr. ESU ist deshalb eine Brücke, um den Umstieg in Ruhe zu planen – keine Dauerlösung.",
+			'link'  => 'support-ende-check',
 		),
 		'fernwartung'                  => array(
 			'title' => 'Fernwartung',

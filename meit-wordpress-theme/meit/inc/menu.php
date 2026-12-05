@@ -49,6 +49,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'virtualisierung', 'title' => 'Virtualisierung', 'classes' => 'icon-cpu', 'desc' => 'Hyper-V, weniger Hardware' ),
 						array( 'slug' => 'drucker-plotter-service-hallein-salzburg', 'title' => 'Drucker & Plotter', 'classes' => 'icon-printer', 'desc' => 'Verkauf, Wartung, HP-Plotter' ),
 						array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf', 'classes' => 'icon-laptop', 'desc' => 'PCs, Laptops, Server – eingerichtet' ),
+						array( 'slug' => 'support-ende-check', 'title' => 'Support-Ende-Check', 'classes' => 'icon-calendar-check badge-neu', 'desc' => 'Windows 10, Server 2016: noch Updates?' ),
 					),
 				),
 				array(
@@ -117,6 +118,7 @@ function meit_footer_structure( $location ) {
 			array( 'slug' => 'nis2-check', 'title' => 'NIS2-Check' ),
 			array( 'slug' => 'e-mail-check', 'title' => 'E-Mail-Check' ),
 			array( 'slug' => 'website-check', 'title' => 'Website-Check' ),
+			array( 'slug' => 'support-ende-check', 'title' => 'Support-Ende-Check' ),
 			array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
 			array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon' ),
 		);

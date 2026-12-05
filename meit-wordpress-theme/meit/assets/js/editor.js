@@ -463,6 +463,51 @@
 			);
 		});
 
+	dynamicBlock('meit/lifecycle', 'Support-Ende-Check', 'calendar-alt',
+		'Besucher wählen ihre Software aus (Windows, Server, Office, Exchange, SQL Server, VMware) und sehen, bis wann es Sicherheitsupdates gibt – mit Zeitstrahl und Kalender-Erinnerung.',
+		{
+			title: { type: 'string', default: 'Bekommt Ihre Software noch Sicherheitsupdates?' },
+			intro: { type: 'string', default: 'Wählen Sie aus, was in Ihrem Betrieb läuft. Sie sehen sofort, wie lange es noch Updates gibt – und was zu tun ist, wenn nicht.' },
+			level: { type: 'number', default: 2 },
+			groups: { type: 'string', default: '' },
+			preset: { type: 'string', default: '' },
+			table: { type: 'boolean', default: true },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			var all = [['windows', 'Windows auf PCs und Laptops'], ['server', 'Windows Server'], ['office', 'Office'], ['apps', 'Exchange, SharePoint und SQL Server'], ['virt', 'Virtualisierung']];
+			var on = a.groups ? a.groups.split(',') : all.map(function (g) { return g[0]; });
+			var toggle = function (key) {
+				return function (checked) {
+					var next = all.map(function (g) { return g[0]; }).filter(function (k) { return k === key ? checked : on.indexOf(k) !== -1; });
+					if (!next.length) { return; }
+					props.setAttributes({ groups: next.length === all.length ? '' : next.join(',') });
+				};
+			};
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el('p', { className: 'components-base-control__label' }, 'Diese Bereiche anzeigen'),
+				all.map(function (g) {
+					return el(c.CheckboxControl, { key: g[0], label: g[1], checked: on.indexOf(g[0]) !== -1, onChange: toggle(g[0]) });
+				}),
+				el(c.TextControl, {
+					label: 'Schon angehakt (Kürzel, mit Komma getrennt)', value: a.preset, onChange: set('preset'),
+					help: 'Zum Beispiel: win10,ws2016,office2019. Kürzel: win7, win81, win10, win11-23h2 … win11-26h2, ws2008, ws2012, ws2016, ws2019, ws2022, ws2025, office2013 … office2024, m365apps, ex2013, ex2016, exse, sp2016, sql2012 … sql2022, esxi6, esxi7, esxi8.'
+				}),
+				el(c.ToggleControl, { label: 'Tabelle „Alle Termine auf einen Blick“', checked: !!a.table, onChange: set('table') }),
+				el(c.ToggleControl, { label: 'Button „Umstieg besprechen“ im Ergebnis', checked: !!a.cta, onChange: set('cta') }),
+				el('p', { className: 'components-base-control__help' }, 'Die Termine pflegt das Theme (Stand Dezember 2026). Die Auswahl läuft im Browser – testen Sie den Check auf der Seite selbst.')
+			);
+		});
+
 	dynamicBlock('meit/anfrage', 'Anfrage-Assistent', 'email-alt',
 		'Kontaktformular in drei kurzen Schritten (Thema, Situation, Kontakt). Die Anfrage kommt per E-Mail an die Firmenadresse – ohne Plugin.',
 		{

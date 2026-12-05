@@ -47,7 +47,7 @@ function meit_anfrage_topics() {
 				'label' => 'Server & Microsoft 365',
 				'desc'  => 'Windows Server, E-Mail, Teams',
 				'icon'  => 'server',
-				'match' => array( 'windows-server', 'office-365', 'microsoft-365', 'virtualisierung' ),
+				'match' => array( 'windows-server', 'office-365', 'microsoft-365', 'virtualisierung', 'support-ende-check' ),
 			),
 			'backup'    => array(
 				'label' => 'Backup & Datensicherung',

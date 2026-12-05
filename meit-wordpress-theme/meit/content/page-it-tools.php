@@ -9,12 +9,12 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'title'   => 'IT-Sicherheit selbst testen',
-	'excerpt' => 'Kostenlose Online-Tools von ME-IT: IT-Sicherheits-Check, NIS2-Check, E-Mail-Check, Website-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner und IT-Lexikon – ohne Anmeldung, es wird nichts gespeichert.',
+	'excerpt' => 'Kostenlose Online-Tools von ME-IT: IT-Sicherheits-Check, NIS2-Check, E-Mail-Check, Website-Check, Support-Ende-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner und IT-Lexikon – ohne Anmeldung, es wird nichts gespeichert.',
 	'meta'    => array(
 		'_meit_hero_style' => 'security',
 		'_meit_kicker'     => 'Kostenlos · ohne Anmeldung',
 		'_meit_hero_title' => 'IT-Sicherheit selbst testen. <em>Kostenlos und in Minuten.</em>',
-		'_meit_hero_lead'  => 'Wo steht Ihr Betrieb bei der IT-Sicherheit? Betrifft Sie NIS2? Kann man Ihren E-Mail-Absender fälschen? Ist Ihre Website sicher eingerichtet? Erkennen Sie Phishing? Wie stark sind Ihre Passwörter – und was würde ein Ausfall kosten? Hier finden Sie die Antworten, ohne Anmeldung.',
+		'_meit_hero_lead'  => 'Wo steht Ihr Betrieb bei der IT-Sicherheit? Betrifft Sie NIS2? Kann man Ihren E-Mail-Absender fälschen? Ist Ihre Website sicher eingerichtet? Bekommt Ihre Software noch Updates? Erkennen Sie Phishing? Wie stark sind Ihre Passwörter – und was würde ein Ausfall kosten? Hier finden Sie die Antworten, ohne Anmeldung.',
 		'_meit_cta1_text'  => 'Zu den Tools',
 		'_meit_cta1_url'   => '#tools',
 		'_meit_seo_title'  => 'Kostenlose IT-Sicherheits-Tools & Selbsttests | ME-IT Hallein',
@@ -22,17 +22,18 @@ return array(
 	),
 	'content' => meit_b_join(
 		meit_b_section(
-			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und Ihre Eingaben werden nicht gespeichert.' )
+			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und Ihre Eingaben werden nicht gespeichert.' )
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'Selbst testen', 'Neun Werkzeuge, ein Ziel: weniger Risiko' ),
+				meit_b_head( 'Selbst testen', 'Zehn Werkzeuge, ein Ziel: weniger Risiko' ),
 				meit_b_grid(
 					array(
 						meit_b_card( 'target', 'IT-Sicherheits-Check', array( 'Zehn Fragen zu Backup, Updates, Firewall und Zwei-Faktor-Anmeldung. Ergebnis von 0 bis 100 und die drei wichtigsten nächsten Schritte.', '<strong>Dauer:</strong> rund 2 Minuten' ), 'Check starten', meit_c_url( 'it-sicherheitscheck' ) ),
 						meit_b_card( 'file-check', 'NIS2-Check', array( 'Fällt Ihr Betrieb unter das NISG 2026? Branche und Größe angeben – Einstufung, Fristen und Pflichten sehen.', '<strong>Dauer:</strong> rund 2 Minuten' ), 'Jetzt prüfen', meit_c_url( 'nis2-check' ) ),
 						meit_b_card( 'mail-check', 'E-Mail-Check', array( 'Kann man Ihre Absenderadresse fälschen? Domain eingeben – SPF, DKIM und DMARC werden geprüft, mit Lösungsvorschlag.', '<strong>Ergebnis:</strong> in Sekunden' ), 'Domain prüfen', meit_c_url( 'e-mail-check' ) ),
 						meit_b_card( 'web-check', 'Website-Check', array( 'Wie sicher ist Ihre Website eingerichtet? Adresse eingeben – Zertifikat, HTTPS, HSTS und Schutz-Header werden geprüft.', '<strong>Ergebnis:</strong> in Sekunden' ), 'Website prüfen', meit_c_url( 'website-check' ) ),
+						meit_b_card( 'calendar-check', 'Support-Ende-Check', array( 'Bekommen Windows, Server und Office noch Sicherheitsupdates? Software anhaken – Termine, Zeitstrahl und nächster Schritt.', '<strong>Dauer:</strong> 1 Minute' ), 'Jetzt prüfen', meit_c_url( 'support-ende-check' ) ),
 						meit_b_card( 'hook', 'Phishing-Test', array( 'Neun typische Mails und SMS: echt oder Falle? Danach sehen Sie die Warnzeichen direkt in der Nachricht markiert.', '<strong>Dauer:</strong> rund 3 Minuten' ), 'Test starten', meit_c_url( 'phishing-test' ) ),
 						meit_b_card( 'key', 'Passwort-Check', array( 'Wie lange bräuchte ein Angreifer für Ihr Passwort? Mit konkreten Tipps und einem Generator für sichere Passphrasen.', '<strong>Ergebnis:</strong> sofort' ), 'Passwort testen', meit_c_url( 'passwort-check' ) ),
 						meit_b_card( 'calculator', 'Ausfallkosten-Rechner', array( 'Was kostet eine Stunde Stillstand in Ihrem Betrieb? Mitarbeitende, Dauer und Stundensatz einstellen – das Ergebnis rechnet live mit.', '<strong>Dauer:</strong> 1 Minute' ), 'Jetzt rechnen', '#ausfallrechner' ),
@@ -84,8 +85,8 @@ return array(
 				meit_b_faq(
 					array(
 						array( 'Kosten die Tools etwas?', 'Nein. Alle Tools auf dieser Seite sind kostenlos und ohne Anmeldung nutzbar.' ),
-						array( 'Werden meine Eingaben gespeichert?', 'Nein. Fast alle Tools werten nur in Ihrem Browser aus, es wird nichts übertragen. Ausnahmen sind der E-Mail- und der Website-Check: Sie schicken die eingegebene Domain an unseren Server, der damit öffentliche DNS-Einträge abfragt beziehungsweise die Startseite abruft – gespeichert wird dabei nichts. Die Tools setzen keine Cookies.' ),
-						array( 'Für wen sind die Tools gedacht?', 'Sicherheits-Check und Ausfallkosten-Rechner richten sich an kleine und mittlere Betriebe, Ordinationen, Kanzleien und Vereine. Der NIS2-Check hilft Geschäftsführungen bei der Frage, ob das NISG 2026 gilt, E-Mail- und Website-Check allen, die eine eigene Domain für Mails oder Website nutzen. Phishing-Test und Passwort-Check passen genauso für zuhause.' ),
+						array( 'Werden meine Eingaben gespeichert?', 'Nein. Fast alle Tools – auch der Support-Ende-Check – werten nur in Ihrem Browser aus, es wird nichts übertragen. Ausnahmen sind der E-Mail- und der Website-Check: Sie schicken die eingegebene Domain an unseren Server, der damit öffentliche DNS-Einträge abfragt beziehungsweise die Startseite abruft – gespeichert wird dabei nichts. Die Tools setzen keine Cookies.' ),
+						array( 'Für wen sind die Tools gedacht?', 'Sicherheits-Check und Ausfallkosten-Rechner richten sich an kleine und mittlere Betriebe, Ordinationen, Kanzleien und Vereine. Der NIS2-Check hilft Geschäftsführungen bei der Frage, ob das NISG 2026 gilt, E-Mail- und Website-Check allen, die eine eigene Domain für Mails oder Website nutzen, der Support-Ende-Check allen, die Windows-PCs oder einen Server betreiben. Phishing-Test und Passwort-Check passen genauso für zuhause.' ),
 						array( 'Kann ich die Tools mit meinem Team nutzen?', 'Gerne – schicken Sie den Link einfach weiter. Der Phishing-Test eignet sich gut als Einstieg für eine Teambesprechung. Wenn Sie tiefer gehen wollen, bieten wir Awareness-Schulungen für Ihr Team an.' ),
 					)
 				),

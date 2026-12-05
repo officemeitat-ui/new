@@ -172,6 +172,13 @@
 .meit-light .hv--web .status-panel__head .meit-svg {
 	color: #08724f;
 }
+.meit-light .hv--lc .status-panel__head .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .status-panel .bad {
+	background: rgba(229, 72, 77, 0.12);
+	color: #b4262c;
+}
 .meit-light .status-panel__rows li {
 	background: var(--tint-soft);
 	color: var(--ink);
