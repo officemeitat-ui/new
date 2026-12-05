@@ -173,6 +173,7 @@ function meit_render_baukasten() {
 		'meit/webcheck'          => __( 'Website-Check (HTTPS, Zertifikat, Header)', 'meit' ),
 		'meit/lifecycle'         => __( 'Support-Ende-Check (Windows, Server, Office)', 'meit' ),
 		'meit/warnungen'         => __( 'Aktuelle Sicherheitswarnungen (CERT.at)', 'meit' ),
+		'meit/backup'            => __( 'Backup-Check (3-2-1-1-0)', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();
 	$blocks   = array();

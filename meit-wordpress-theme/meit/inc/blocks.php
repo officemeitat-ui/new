@@ -334,6 +334,10 @@ add_action(
 				__( 'Support-Ende-Check (Windows, Server, Office)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/lifecycle', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'backup'           => array(
+				__( 'Backup-Check (3-2-1-1-0, Wiederherstellungszeit)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/backup', array( 'align' => 'wide' ) ), 'mist' ),
+			),
 			'warnungen'        => array(
 				__( 'Aktuelle Sicherheitswarnungen (CERT.at, live)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/warnungen', array( 'align' => 'wide' ) ), 'mist' ),

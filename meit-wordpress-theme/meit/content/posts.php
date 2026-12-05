@@ -184,6 +184,7 @@ function meit_content_posts() {
 					'Die Sicherungen sind verschlüsselt, besonders die Kopie außer Haus',
 				)
 			),
+			meit_b_p( 'Lieber mit Auswertung? Unser kostenloser <a href="{{home}}/backup-check/">Backup-Check</a> prüft Ihre Sicherung nach der 3-2-1-1-0-Regel, spielt vier Ernstfälle durch und rechnet aus, wie lange das Zurückholen dauert – direkt im Browser, ohne dass etwas gespeichert wird.' ),
 			meit_b_h( 'So testen Sie die Wiederherstellung' ),
 			meit_b_list(
 				array(

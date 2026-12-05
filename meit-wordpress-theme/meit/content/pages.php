@@ -816,6 +816,7 @@ function meit_content_pages() {
 					array( 'Wie oft wird gesichert?', 'Das richtet sich danach, wie viel Arbeit Sie im Ernstfall maximal verlieren dürfen. Für die meisten Betriebe sichern wir mindestens täglich, wichtige Systeme auch mehrmals am Tag.' ),
 					array( 'Wie lange dauert eine Wiederherstellung?', 'Einzelne Dateien sind in Minuten zurück. Für komplette Server legen wir im Wiederanlaufplan fest, welche Systeme zuerst laufen müssen – und testen, ob die Zeiten realistisch sind.' ),
 					array( 'Ersetzt ein Backup den Virenschutz?', 'Nein. Backup sorgt dafür, dass Sie nach einem Vorfall wieder arbeiten können. Virenschutz, EDR und Firewall sollen verhindern, dass es überhaupt so weit kommt. Beides gehört zusammen.' ),
+					array( 'Wie gut ist unsere jetzige Sicherung?', 'Das zeigt unser kostenloser <a href="' . meit_c_url( 'backup-check' ) . '">Backup-Check</a> in zwei Minuten: Er prüft Ihre Sicherung nach der 3-2-1-1-0-Regel, spielt Defekt, Verschlüsselungstrojaner, Brand und einen spät bemerkten Fehler durch und rechnet aus, wie lange das Zurückholen dauert.' ),
 				),
 				'related'        => array( 'edr-mdr-soc', 'virtualisierung', 'windows-server-office-365' ),
 			)
@@ -1287,6 +1288,10 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Sicherheitswarnungen live (neu in 2.16) */
 
 	$pages['sicherheitswarnungen'] = require __DIR__ . '/page-sicherheitswarnungen.php';
+
+	/* ------------------------------------------------------------------ Backup-Check (neu in 2.17) */
+
+	$pages['backup-check'] = require __DIR__ . '/page-backup-check.php';
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

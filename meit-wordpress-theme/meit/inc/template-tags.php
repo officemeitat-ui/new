@@ -114,7 +114,7 @@ function meit_breadcrumb_parent( $post ) {
 		return null;
 	}
 	// Selbsttests hängen unter der Übersicht „IT-Sicherheit selbst testen“ (falls es sie gibt).
-	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check' ) ), true ) ) {
+	if ( in_array( $slug, (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check', 'backup-check' ) ), true ) ) {
 		$tools = meit_page_by_slug( 'it-sicherheit-testen' );
 		if ( $tools ) {
 			return $tools;
@@ -281,6 +281,7 @@ function meit_hero_visuals() {
 		'web'      => __( 'Website-Check: HTTPS, HSTS und Schutz-Header', 'meit' ),
 		'lifecycle' => __( 'Support-Ende-Check: Windows, Server, Office', 'meit' ),
 		'warnungen' => __( 'Sicherheitslage live: neueste Warnungen von CERT.at', 'meit' ),
+		'backup'    => __( 'Backup-Check: 3-2-1-1-0 und Dauer der Wiederherstellung', 'meit' ),
 		'tools'    => __( 'Werkzeugkasten: alle kostenlosen Tools', 'meit' ),
 		'profil'   => __( 'Über uns: Visitenkarte mit Eckdaten', 'meit' ),
 		'kontakt'  => __( 'Kontakt: Erreichbarkeit und Öffnungszeiten', 'meit' ),
@@ -307,6 +308,7 @@ function meit_hero_visual_setting( $post, $context = 'default' ) {
 			'website-check'        => 'web',
 			'support-ende-check'   => 'lifecycle',
 			'sicherheitswarnungen' => 'warnungen',
+			'backup-check'         => 'backup',
 			'it-sicherheit-testen' => 'tools',
 			'about'                => 'profil',
 			'ueber-uns'            => 'profil',

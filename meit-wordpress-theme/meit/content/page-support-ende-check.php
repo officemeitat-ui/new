@@ -82,6 +82,6 @@ return array(
 				),
 			)
 		),
-		meit_c_tools_section( array( 'website-check', 'it-sicherheitscheck', 'e-mail-check' ) )
+		meit_c_tools_section( array( 'backup-check', 'website-check', 'it-sicherheitscheck' ) )
 	),
 );

@@ -25,7 +25,7 @@ function meit_content_glossary() {
 	return array(
 		'3-2-1-regel'                  => array(
 			'title' => '3-2-1-Regel',
-			'also'  => '3-2-1-Backup, 3-2-1-Prinzip',
+			'also'  => '3-2-1-Backup, 3-2-1-Prinzip, 3-2-1-1-0-Regel',
 			'short' => 'Faustregel für eine sichere Datensicherung: drei Kopien Ihrer Daten, auf zwei verschiedenen Speichermedien, eine davon außer Haus.',
 			'text'  => "Die Originaldaten zählen als erste Kopie. Dazu kommt zum Beispiel eine Sicherung auf einem NAS im Büro und eine weitere in der Cloud oder auf einer Festplatte, die nicht ständig angesteckt ist. Fällt ein Gerät aus, brennt es oder verschlüsselt ein Erpressungstrojaner das Netzwerk, bleibt immer noch eine Kopie übrig.\n\nHeute wird die Regel oft erweitert: Eine Kopie sollte offline oder unveränderlich sein, und die Wiederherstellung wird regelmäßig getestet. Erst dann ist ein Backup wirklich verlässlich.",
 			'link'  => 'post:backup-3-2-1-regel',
@@ -43,6 +43,13 @@ function meit_content_glossary() {
 			'short' => 'Der Verzeichnisdienst von Windows Server: Er verwaltet Benutzer, Computer, Gruppen und Berechtigungen im Firmennetzwerk zentral.',
 			'text'  => 'Über das Active Directory melden sich Mitarbeitende im Büro am PC an, bekommen Zugriff auf freigegebene Ordner und Drucker, und Einstellungen werden zentral an alle Geräte verteilt. In vielen Betrieben arbeitet es heute mit Entra ID zusammen, damit im Büro und in Microsoft 365 dieselben Konten gelten.',
 			'link'  => 'windows-server-office-365',
+		),
+		'air-gap'                      => array(
+			'title' => 'Air Gap',
+			'also'  => 'Offline-Backup, Offline-Kopie, Air-Gap',
+			'short' => 'Eine Sicherung ohne Verbindung zum Netzwerk – etwa eine abgesteckte Festplatte oder ein ausgelagertes Band. Was nicht erreichbar ist, kann ein Angreifer nicht verschlüsseln.',
+			'text'  => "Der Name kommt von der „Luftlücke“ zwischen Sicherung und Netzwerk. Erpressungstrojaner suchen gezielt nach erreichbaren Sicherungen auf NAS, Servern und angesteckten Festplatten. Eine Kopie, die nach der Sicherung getrennt wird, übersteht so einen Angriff.\n\nDer Nachteil: Jemand muss die Festplatte zuverlässig wechseln und abstecken. Eine Alternative ohne Handarbeit ist ein unveränderbares Backup (Immutable Backup), das sich für eine festgelegte Zeit nicht löschen lässt. Beides ist die zweite „1“ in der 3-2-1-1-0-Regel.",
+			'link'  => 'backup-check',
 		),
 		'backup'                       => array(
 			'title' => 'Backup',

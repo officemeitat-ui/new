@@ -53,7 +53,7 @@ function meit_anfrage_topics() {
 				'label' => 'Backup & Datensicherung',
 				'desc'  => 'Sichern und wiederherstellen',
 				'icon'  => 'backup',
-				'match' => array( 'backup', 'datensicherheit', 'disaster-recovery' ),
+				'match' => array( 'backup', 'datensicherheit', 'disaster-recovery', 'backup-check' ),
 			),
 			'security'  => array(
 				'label' => 'Cyber Security',

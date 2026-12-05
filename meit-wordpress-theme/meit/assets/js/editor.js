@@ -463,6 +463,34 @@
 			);
 		});
 
+	dynamicBlock('meit/backup', 'Backup-Check', 'backup',
+		'Besucher haken an, wo ihre Sicherungen liegen, und beantworten vier kurze Fragen. Ergebnis: 3-2-1-1-0-Regel, vier Ernstfälle (Defekt, Verschlüsselungstrojaner, Brand, spät bemerkter Fehler), Dauer der Wiederherstellung und Empfehlungen.',
+		{
+			title: { type: 'string', default: 'Wären Ihre Daten morgen wieder da?' },
+			intro: { type: 'string', default: 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie vier kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.' },
+			level: { type: 'number', default: 2 },
+			m365: { type: 'boolean', default: true },
+			table: { type: 'boolean', default: true },
+			cta: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Frage zu Microsoft 365', help: 'Für Privatkunden-Seiten ausschalten.', checked: !!a.m365, onChange: set('m365') }),
+				el(c.ToggleControl, { label: 'Tabelle „Wie lange dauert das Zurückholen?“', checked: !!a.table, onChange: set('table') }),
+				el(c.ToggleControl, { label: 'Kasten „Backup-Prüfung anfragen“ im Ergebnis', checked: !!a.cta, onChange: set('cta') }),
+				el('p', { className: 'components-base-control__help' }, 'Der Check läuft im Browser der Besucher – testen Sie ihn auf der Seite selbst. Es wird nichts übertragen oder gespeichert.')
+			);
+		});
+
 	dynamicBlock('meit/warnungen', 'Aktuelle Sicherheitswarnungen', 'warning',
 		'Die neuesten Warnungen von CERT.at, stündlich automatisch abgerufen – mit Kennzeichen „wird ausgenutzt“, CVSS-Wert und „Update verfügbar“, Themen-Filter und Lagebild.',
 		{

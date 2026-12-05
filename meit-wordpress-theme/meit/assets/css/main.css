@@ -1497,6 +1497,122 @@ body.admin-bar .site-header {
 		opacity: 0.25;
 	}
 }
+.hv--bk .status-panel__head .meit-svg {
+	width: 0.85rem;
+	height: 0.85rem;
+	margin-right: 0.2rem;
+	vertical-align: -0.1em;
+	color: var(--cyan-2);
+}
+.hv-bk__rule {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.hv-bk__rule li {
+	--c: #4ee0ad;
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 0.1rem;
+	padding: 0.6rem 0.2rem 0.5rem;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.04);
+	box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--c) 45%, transparent);
+	color: var(--c);
+}
+.hv-bk__rule .is-warn {
+	--c: #fbbf4a;
+}
+.hv-bk__rule .is-bad {
+	--c: #ff8f93;
+}
+.hv-bk__rule b {
+	font: 700 1.6rem/1 var(--font-display);
+}
+.hv-bk__rule span {
+	color: #a8b5c7;
+	font-size: 0.64rem;
+	font-weight: 600;
+}
+.hv-bk__rule li::after {
+	position: absolute;
+	top: -0.35rem;
+	right: -0.25rem;
+	display: grid;
+	place-items: center;
+	width: 0.95rem;
+	height: 0.95rem;
+	border-radius: 50%;
+	background: var(--c);
+	color: #0a1220;
+	font-size: 0.58rem;
+	font-weight: 800;
+	line-height: 1;
+	content: "✓";
+}
+.hv-bk__rule .is-warn::after {
+	content: "!";
+}
+.hv-bk__rule .is-bad::after {
+	content: "✕";
+}
+.hv-bk__bars {
+	display: grid;
+	gap: 0.45rem;
+	margin-top: 0.7rem;
+	padding: 0.8rem 0.85rem;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.04);
+	font-size: 0.78rem;
+}
+.hv-bk__bars p {
+	margin: 0;
+	color: #a8b5c7;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.hv-bk__bar {
+	display: grid;
+	grid-template-columns: 7.6rem minmax(0, 1fr) auto;
+	gap: 0.6rem;
+	align-items: center;
+	color: #fff;
+}
+.hv-bk__bar > i {
+	height: 6px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.08);
+	overflow: hidden;
+}
+.hv-bk__bar > i > i {
+	display: block;
+	width: var(--w, 50%);
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cyan), var(--cyan-2));
+}
+.hv-bk__bar:first-of-type > i > i {
+	background: linear-gradient(90deg, #10b981, #4ee0ad);
+}
+.hv-bk__bar b {
+	font-weight: 650;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.fx .hv-bk__rule li {
+	animation: meit-row-in 0.6s var(--ease-expo) both;
+	animation-delay: calc(0.5s + var(--d, 0) * 0.09s);
+}
+.fx .hv-bk__bar > i > i {
+	animation: meit-hv-grow 1.3s var(--ease-expo) both;
+	animation-delay: calc(1s + var(--d, 0) * 0.25s);
+}
 .hv-cw__title {
 	display: -webkit-box;
 	overflow: hidden;

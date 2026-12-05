@@ -175,6 +175,41 @@
 .meit-light .hv--lc .status-panel__head .meit-svg {
 	color: var(--tq-deep);
 }
+.meit-light .hv--bk .status-panel__head .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hv-bk__rule li {
+	--c: #08724f;
+	background: #fff;
+}
+.meit-light .hv-bk__rule .is-warn {
+	--c: #8a4b05;
+}
+.meit-light .hv-bk__rule .is-bad {
+	--c: #b4262c;
+}
+.meit-light .hv-bk__rule li::after {
+	color: #fff;
+}
+.meit-light .hv-bk__rule span,
+.meit-light .hv-bk__bars p {
+	color: var(--slate);
+}
+.meit-light .hv-bk__bars {
+	background: var(--tint-soft);
+}
+.meit-light .hv-bk__bar {
+	color: var(--ink);
+}
+.meit-light .hv-bk__bar > i {
+	background: rgba(10, 18, 32, 0.08);
+}
+.meit-light .hv-bk__bar > i > i {
+	background: linear-gradient(90deg, var(--tq-mid), var(--tq));
+}
+.meit-light .hv-bk__bar:first-of-type > i > i {
+	background: linear-gradient(90deg, #10b981, #0f9f6e);
+}
 .meit-light .hv--cw .status-panel__head .meit-svg,
 .meit-light .hv-badge--live {
 	color: #b4262c;
