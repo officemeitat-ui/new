@@ -2,8 +2,8 @@
 /**
  * Backup-Check: Wie gut ist die Datensicherung – und wie lange dauert die Wiederherstellung?
  *
- * Besucher haken an, wo ihre Sicherungen liegen, und beantworten vier kurze Fragen (wie oft,
- * wie weit zurück, zuletzt getestet, wer merkt Fehler). Das Ergebnis prüft die 3-2-1-1-0-Regel,
+ * Besucher haken an, wo ihre Sicherungen liegen, und beantworten bis zu fünf kurze Fragen (wie oft,
+ * wie weit zurück, zuletzt getestet, wer merkt Fehler, Microsoft 365). Das Ergebnis prüft die 3-2-1-1-0-Regel,
  * spielt vier Ernstfälle durch (Defekt, Verschlüsselungstrojaner, Brand, spät bemerkter Fehler)
  * und rechnet aus, wie lange es dauert, die Daten zurückzuholen. Alles läuft im Browser –
  * es wird nichts übertragen oder gespeichert.
@@ -273,7 +273,7 @@ function meit_render_backup( $a ) {
 		(array) $a,
 		array(
 			'title' => 'Wären Ihre Daten morgen wieder da?',
-			'intro' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie vier kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.',
+			'intro' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.',
 			'level' => 2,
 			'm365'  => true,
 			'table' => true,
@@ -678,7 +678,7 @@ add_action(
 					),
 					'intro' => array(
 						'type'    => 'string',
-						'default' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie vier kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.',
+						'default' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.',
 					),
 					'level' => array(
 						'type'    => 'number',

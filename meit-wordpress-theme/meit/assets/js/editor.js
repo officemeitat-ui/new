@@ -464,10 +464,10 @@
 		});
 
 	dynamicBlock('meit/backup', 'Backup-Check', 'backup',
-		'Besucher haken an, wo ihre Sicherungen liegen, und beantworten vier kurze Fragen. Ergebnis: 3-2-1-1-0-Regel, vier Ernstfälle (Defekt, Verschlüsselungstrojaner, Brand, spät bemerkter Fehler), Dauer der Wiederherstellung und Empfehlungen.',
+		'Besucher haken an, wo ihre Sicherungen liegen, und beantworten ein paar kurze Fragen. Ergebnis: 3-2-1-1-0-Regel, vier Ernstfälle (Defekt, Verschlüsselungstrojaner, Brand, spät bemerkter Fehler), Dauer der Wiederherstellung und Empfehlungen.',
 		{
 			title: { type: 'string', default: 'Wären Ihre Daten morgen wieder da?' },
-			intro: { type: 'string', default: 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie vier kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.' },
+			intro: { type: 'string', default: 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.' },
 			level: { type: 'number', default: 2 },
 			m365: { type: 'boolean', default: true },
 			table: { type: 'boolean', default: true },
