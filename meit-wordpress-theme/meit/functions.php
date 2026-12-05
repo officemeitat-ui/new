@@ -21,6 +21,7 @@
  * - inc/phishing.php     Phishing-Test: nachgebaute Mails und SMS, echt oder Falle? (Block)
  * - inc/passwort.php     Passwort-Check mit Passphrasen-Generator (Block), Stil der Werkzeuge
  * - inc/nis2.php         NIS2-Check: Betroffenheit nach NISG 2026 (Block)
+ * - inc/anfrage.php      Anfrage-Assistent: Kontaktformular in drei Schritten (Block, ohne Plugin)
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
  *
  * @package meit
@@ -28,7 +29,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.9.2' );
+define( 'MEIT_VERSION', '2.10.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -54,6 +55,7 @@ require MEIT_DIR . '/inc/ausfall.php';
 require MEIT_DIR . '/inc/phishing.php';
 require MEIT_DIR . '/inc/passwort.php';
 require MEIT_DIR . '/inc/nis2.php';
+require MEIT_DIR . '/inc/anfrage.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

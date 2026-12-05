@@ -3683,7 +3683,7 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 .meit-open--card {
 	display: flex;
 	margin-top: 0.5rem;
-	color: var(--ink);
+	color: inherit; /* Schriftfarbe der Box übernehmen – helle wie dunkle Kontaktkarte */
 }
 .site-header__phone {
 	position: relative;

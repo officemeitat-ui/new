@@ -3,7 +3,7 @@
  * Shortcodes für dynamische Inhalte im Block-Editor (Block „Shortcode“).
  *
  * [meit_kontakt]   Kontaktkarte mit Telefon, E-Mail, Adresse, Öffnungszeiten
- * [meit_formular]  Contact-Form-7-Formular (ID im Customizer oder erstes Formular)
+ * [meit_formular]  Anfrage-Assistent (eingebaut) – oder Contact Form 7, wenn im Customizer so gewählt
  * [meit_telefon]   Telefonnummer als Link
  * [meit_email]     E-Mail-Adresse als Link (gegen Spam kodiert)
  *
@@ -58,6 +58,9 @@ add_shortcode(
 add_shortcode(
 	'meit_formular',
 	function () {
+		if ( function_exists( 'meit_anfrage_active' ) && meit_anfrage_active() ) {
+			return meit_render_anfrage();
+		}
 		if ( shortcode_exists( 'contact-form-7' ) ) {
 			$id = (int) meit_opt( 'cf7_id' );
 			if ( ! $id ) {

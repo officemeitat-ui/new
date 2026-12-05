@@ -415,6 +415,44 @@
 			);
 		});
 
+	dynamicBlock('meit/anfrage', 'Anfrage-Assistent', 'email-alt',
+		'Kontaktformular in drei kurzen Schritten (Thema, Situation, Kontakt). Die Anfrage kommt per E-Mail an die Firmenadresse – ohne Plugin.',
+		{
+			title: { type: 'string', default: '' },
+			intro: { type: 'string', default: '' },
+			topic: { type: 'string', default: '' },
+			level: { type: 'number', default: 2 }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift (leer = keine)', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung (leer = keine)', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Thema vorauswählen', value: a.topic,
+					options: [
+						{ label: 'Automatisch (nach der Seite, von der Besucher kommen)', value: '' },
+						{ label: 'Störung oder Reparatur', value: 'stoerung' },
+						{ label: 'Neue Geräte', value: 'hardware' },
+						{ label: 'Netzwerk & WLAN', value: 'netzwerk' },
+						{ label: 'Server & Microsoft 365', value: 'microsoft' },
+						{ label: 'Backup & Datensicherung', value: 'backup' },
+						{ label: 'Cyber Security', value: 'security' },
+						{ label: 'Beratung oder Angebot', value: 'beratung' },
+						{ label: 'Etwas anderes', value: 'anderes' }
+					],
+					onChange: set('topic')
+				}),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el('p', { className: 'components-base-control__help' }, 'Empfänger ist die E-Mail-Adresse unter Design → Customizer → ME-IT Firmendaten. Links wie /contact/?thema=backup wählen das Thema ebenfalls vor.')
+			);
+		});
+
 	dynamicBlock('meit/sicherheitscheck', 'IT-Sicherheits-Check', 'shield',
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
 		{

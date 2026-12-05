@@ -50,6 +50,7 @@ function meit_defaults() {
 		'remote_support_url' => '',
 		'callback'       => true,
 		'cf7_id'         => '',
+		'form_engine'    => 'meit',
 		'seo_fallback'   => true,
 		'schema'         => true,
 		'cta_band'       => true,
@@ -142,7 +143,7 @@ add_action(
 			'linkedin'       => __( 'LinkedIn (URL)', 'meit' ),
 			'facebook'       => __( 'Facebook (URL)', 'meit' ),
 			'instagram'      => __( 'Instagram (URL)', 'meit' ),
-			'cf7_id'         => __( 'Contact Form 7: Formular-ID (leer = erstes Formular)', 'meit' ),
+			'cf7_id'         => __( 'Contact Form 7: Formular-ID (nur wenn unter „Effekte“ das Kontaktformular auf Contact Form 7 steht; leer = erstes Formular)', 'meit' ),
 			'whatsapp'       => __( 'WhatsApp-Nummer für den Kontakt-Button (z. B. +43 664 1234567; leer = kein WhatsApp)', 'meit' ),
 			'remote_support_url' => __( 'Fernwartung: Link zum Support-Programm (z. B. TeamViewer QuickSupport oder AnyDesk; leer = ausblenden)', 'meit' ),
 		);
@@ -251,6 +252,29 @@ add_action(
 				)
 			);
 		}
+
+		$wp_customize->add_setting(
+			'meit_form_engine',
+			array(
+				'default'           => $defaults['form_engine'],
+				'sanitize_callback' => static function ( $value ) {
+					return 'cf7' === $value ? 'cf7' : 'meit';
+				},
+			)
+		);
+		$wp_customize->add_control(
+			'meit_form_engine',
+			array(
+				'label'       => __( 'Kontaktformular', 'meit' ),
+				'description' => __( 'Der Anfrage-Assistent ist eingebaut (kein Plugin nötig): drei kurze Schritte, die Anfrage kommt per E-Mail an die Firmenadresse. Contact Form 7 nur wählen, wenn das Plugin schon eingerichtet ist.', 'meit' ),
+				'section'     => 'meit_features',
+				'type'        => 'radio',
+				'choices'     => array(
+					'meit' => __( 'ME-IT Anfrage-Assistent (empfohlen)', 'meit' ),
+					'cf7'  => __( 'Contact Form 7 (Plugin)', 'meit' ),
+				),
+			)
+		);
 
 		$wp_customize->add_setting(
 			'meit_color_style',
