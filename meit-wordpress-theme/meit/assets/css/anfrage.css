@@ -565,6 +565,21 @@
 	color: var(--slate) !important;
 	font-size: 0.8rem;
 }
+.meit-anfrage__fineprint a {
+	color: inherit !important;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* Cloudflare Turnstile: meist unsichtbar, nur bei Rückfrage ein Kästchen (min. 300 px breit). */
+.meit-anfrage__ts:empty {
+	display: none;
+}
+.meit-anfrage__ts {
+	margin: 1rem 0 0;
+	max-width: 100%;
+	overflow-x: auto;
+}
 
 /* ---------- Bestätigung ---------- */
 

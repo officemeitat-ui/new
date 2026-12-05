@@ -53,6 +53,18 @@
 		var cur = 1;
 		var wegTouched = false;
 
+		// Cloudflare Turnstile (nur wenn eingerichtet): startet bei der ersten Eingabe, damit die
+		// Prüfung beim Absenden längst fertig ist.
+		var tsBox = $('[data-af-ts]');
+		var ts = tsBox && window.meitTurnstile ? window.meitTurnstile.widget(tsBox, 'anfrage') : null;
+		if (ts) {
+			var primeTs = function () {
+				['pointerdown', 'focusin', 'keydown'].forEach(function (t) { form.removeEventListener(t, primeTs); });
+				ts.prime().catch(function () { /* Meldung erst beim Absenden */ });
+			};
+			['pointerdown', 'focusin', 'keydown'].forEach(function (t) { form.addEventListener(t, primeTs); });
+		}
+
 		root.classList.add('is-stepped');
 		form.noValidate = true;
 
@@ -334,15 +346,24 @@
 			btnSend.classList.add('is-busy');
 			btnSend.setAttribute('aria-busy', 'true');
 
-			fetch(root.getAttribute('data-af-rest'), {
-				method: 'POST',
-				body: new FormData(form),
-				credentials: 'same-origin',
-				headers: { Accept: 'application/json' }
-			})
+			var verify = ts
+				? ts.token(25000).catch(function (err) { var e = new Error('turnstile'); e.ts = (err && err.message) || 'unknown'; throw e; })
+				: Promise.resolve('');
+
+			verify
+				.then(function () {
+					return fetch(root.getAttribute('data-af-rest'), {
+						method: 'POST',
+						body: new FormData(form),
+						credentials: 'same-origin',
+						headers: { Accept: 'application/json' }
+					});
+				})
 				.then(function (r) { return r.json(); })
 				.then(function (d) {
 					if (d && d.ok) { finish(d); return; }
+					// Token wurde am Server geprüft (verbraucht): für den nächsten Versuch neu holen.
+					if (ts && !(d && d.errors && Object.keys(d.errors).length)) { ts.used(); }
 					if (d && d.errors && Object.keys(d.errors).length) {
 						var keys = Object.keys(d.errors);
 						var step = Math.min.apply(null, keys.map(function (k) { return STEP_OF[k] || total; }));
@@ -355,7 +376,16 @@
 					}
 					fail(d && d.reply, !!(d && d.mailto));
 				})
-				.catch(function () { fail('', true); })
+				.catch(function (e) {
+					if (e && e.ts) {
+						var tel = root.getAttribute('data-af-phone') || '';
+						fail(e.ts === 'challenge'
+							? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal – oder rufen Sie uns an: ' + tel + '.'
+							: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden – vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: ' + tel + '.', true);
+						return;
+					}
+					fail('', true);
+				})
 				.then(function () {
 					btnSend.disabled = false;
 					btnSend.classList.remove('is-busy');

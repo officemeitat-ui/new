@@ -108,6 +108,9 @@ $meit_chat_on = meit_chat_active();
 					<label for="meit-cb-website">Website</label>
 					<input id="meit-cb-website" name="website" type="text" tabindex="-1" autocomplete="off">
 				</p>
+				<?php if ( function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ) : ?>
+					<div class="meit-assistant__ts" data-callback-ts></div>
+				<?php endif; ?>
 				<div class="meit-assistant__actions">
 					<button class="meit-assistant__primary" type="submit"><?php esc_html_e( 'Rückruf anfordern', 'meit' ); ?></button>
 					<?php if ( $meit_chat_on ) : ?>
@@ -115,6 +118,9 @@ $meit_chat_on = meit_chat_active();
 					<?php endif; ?>
 				</div>
 				<p class="meit-assistant__status" data-callback-status role="status" aria-live="polite"></p>
+				<?php if ( function_exists( 'meit_turnstile_notice' ) && meit_turnstile_active() ) : ?>
+					<p class="meit-assistant__fineprint"><?php echo meit_turnstile_notice(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+				<?php endif; ?>
 			</form>
 		<?php endif; ?>
 	</div>

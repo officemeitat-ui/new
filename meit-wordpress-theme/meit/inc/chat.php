@@ -832,6 +832,17 @@ function meit_callback_rest( WP_REST_Request $request ) {
 			)
 		);
 	}
+	// Cloudflare Turnstile (wenn eingerichtet).
+	$ts = function_exists( 'meit_turnstile_check' ) ? meit_turnstile_check( $request->get_param( 'turnstile' ), 'rueckruf' ) : 'off';
+	if ( function_exists( 'meit_turnstile_blocks' ) && meit_turnstile_blocks( $ts ) ) {
+		return meit_chat_reply(
+			array(
+				'ok'    => false,
+				'code'  => 'turnstile',
+				'reply' => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie noch einmal – oder rufen Sie uns direkt an: %s.', $phone ),
+			)
+		);
+	}
 	if ( ! meit_rate_hit( 'callback-day-' . wp_date( 'Ymd' ), 5, DAY_IN_SECONDS ) || ! meit_rate_hit( 'callback-hour-' . wp_date( 'YmdH' ), 30, HOUR_IN_SECONDS, false ) ) {
 		return meit_chat_reply( array( 'ok' => false, 'reply' => $fail ) );
 	}
@@ -864,6 +875,10 @@ function meit_callback_rest( WP_REST_Request $request ) {
 	}
 	$lines[] = '';
 	$lines[] = 'Gesendet am ' . wp_date( 'd.m.Y \u\m H:i' ) . ' Uhr. Einwilligung zur Verarbeitung für den Rückruf wurde erteilt.';
+	$ts_note = function_exists( 'meit_turnstile_mail_note' ) ? meit_turnstile_mail_note( $ts ) : '';
+	if ( '' !== $ts_note ) {
+		$lines[] = $ts_note;
+	}
 
 	$sent = wp_mail(
 		meit_opt( 'email' ),
@@ -927,7 +942,7 @@ add_action(
 		wp_enqueue_script(
 			'meit-chat',
 			MEIT_URI . '/assets/js/chat.js',
-			array(),
+			meit_callback_active() && function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ? array( 'meit-turnstile' ) : array(),
 			meit_asset_version( 'assets/js/chat.js' ),
 			array(
 				'in_footer' => true,

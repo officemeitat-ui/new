@@ -328,6 +328,18 @@
 	if (cbForm) {
 		var status = $('[data-callback-status]', cbForm);
 		var submit = $('button[type="submit"]', cbForm);
+		// Cloudflare Turnstile (nur wenn eingerichtet): startet, sobald jemand das Formular benutzt.
+		var tsBox = $('[data-callback-ts]', cbForm);
+		var ts = tsBox && window.meitTurnstile ? window.meitTurnstile.widget(tsBox, 'rueckruf') : null;
+		if (ts) {
+			var primeTs = function () {
+				cbForm.removeEventListener('focusin', primeTs);
+				cbForm.removeEventListener('pointerdown', primeTs);
+				ts.prime().catch(function () { /* Meldung erst beim Absenden */ });
+			};
+			cbForm.addEventListener('focusin', primeTs);
+			cbForm.addEventListener('pointerdown', primeTs);
+		}
 		var setError = function (name, msg) {
 			var slot = $('[data-error="' + name + '"]', cbForm);
 			var field = cbForm.elements[name];
@@ -360,7 +372,10 @@
 			}
 			submit.disabled = true;
 			status.textContent = 'Wird gesendet …';
-			post('rueckruf', data).then(function (res) {
+			var verify = ts
+				? ts.token(25000).then(function (t) { data.turnstile = t; }, function (err) { var er = new Error('turnstile'); er.ts = (err && err.message) || 'unknown'; throw er; })
+				: Promise.resolve();
+			verify.then(function () { return post('rueckruf', data); }).then(function (res) {
 				if (res && res.ok) {
 					cbForm.classList.add('is-done');
 					status.textContent = res.reply;
@@ -371,9 +386,14 @@
 					var errs = (res && res.errors) || {};
 					Object.keys(errs).forEach(function (k) { setError(k, errs[k]); });
 					status.textContent = (res && res.reply) || '';
+					if (ts && !Object.keys(errs).length) { ts.used(); }
 				}
-			}).catch(function () {
-				status.textContent = 'Das hat leider nicht geklappt. Bitte rufen Sie uns direkt an: ' + cfg.phone;
+			}).catch(function (er) {
+				status.textContent = !(er && er.ts)
+					? 'Das hat leider nicht geklappt. Bitte rufen Sie uns direkt an: ' + cfg.phone
+					: (er.ts === 'challenge'
+						? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal – oder rufen Sie uns direkt an: ' + cfg.phone
+						: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden – vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal oder rufen Sie uns direkt an: ' + cfg.phone);
 			}).then(function () {
 				submit.disabled = false;
 			});

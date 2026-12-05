@@ -51,6 +51,8 @@ function meit_defaults() {
 		'callback'       => true,
 		'cf7_id'         => '',
 		'form_engine'    => 'meit',
+		'turnstile_site' => '',
+		'turnstile_secret' => '',
 		'seo_fallback'   => true,
 		'schema'         => true,
 		'cta_band'       => true,

@@ -207,6 +207,19 @@ function meit_render_anfrage( $a = array() ) {
 			</p>
 		</div>
 
+		<?php if ( 'pruefung' === $state ) : ?>
+			<p class="meit-anfrage__alert" role="alert">
+				<?php
+				printf(
+					/* translators: 1: Telefonnummer, 2: E-Mail-Adresse */
+					esc_html__( 'Die Anfrage konnte nicht gesendet werden: Die Sicherheitsprüfung von Cloudflare hat nicht geklappt (sie braucht JavaScript). Bitte versuchen Sie es noch einmal, rufen Sie uns an (%1$s) oder schreiben Sie an %2$s.', 'meit' ),
+					'<a href="' . esc_url( $phone_url ) . '">' . esc_html( $phone ) . '</a>', // phpcs:ignore WordPress.Security.EscapeOutput
+					'<a href="' . esc_url( 'mailto:' . meit_opt( 'email' ) ) . '">' . esc_html( meit_opt( 'email' ) ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput
+				);
+				?>
+			</p>
+		<?php endif; ?>
+
 		<?php if ( 'fehler' === $state ) : ?>
 			<p class="meit-anfrage__alert" role="alert">
 				<?php
@@ -352,6 +365,21 @@ function meit_render_anfrage( $a = array() ) {
 				<p class="meit-anfrage__err" id="<?php echo $id( 'err-consent' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="consent" hidden></p>
 			</fieldset>
 
+			<?php if ( function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ) : ?>
+				<div class="meit-anfrage__ts" data-af-ts></div>
+				<noscript>
+					<p class="meit-anfrage__alert">
+						<?php
+						printf(
+							/* translators: 1: Telefonnummer, 2: E-Mail-Adresse */
+							esc_html__( 'Zum Absenden braucht der Spam-Schutz (Cloudflare Turnstile) JavaScript. Ohne JavaScript erreichen Sie uns telefonisch unter %1$s oder per E-Mail an %2$s.', 'meit' ),
+							'<a href="' . esc_url( $phone_url ) . '">' . esc_html( $phone ) . '</a>', // phpcs:ignore WordPress.Security.EscapeOutput
+							'<a href="' . esc_url( 'mailto:' . meit_opt( 'email' ) ) . '">' . esc_html( meit_opt( 'email' ) ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput
+						);
+						?>
+					</p>
+				</noscript>
+			<?php endif; ?>
 			<p class="meit-anfrage__alert" role="alert" data-af-alert hidden></p>
 
 			<div class="meit-anfrage__nav">
@@ -359,7 +387,10 @@ function meit_render_anfrage( $a = array() ) {
 				<button type="button" class="btn btn--primary meit-anfrage__next" data-af-next><?php esc_html_e( 'Weiter', 'meit' ); ?> <?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 				<button type="submit" class="btn btn--primary meit-anfrage__send" data-af-send><?php esc_html_e( 'Anfrage senden', 'meit' ); ?> <?php echo meit_icon( 'send' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 			</div>
-			<p class="meit-anfrage__fineprint"><?php esc_html_e( 'Kein Newsletter, keine Weitergabe. Ihre Anfrage geht direkt per E-Mail an unser Büro in Hallein.', 'meit' ); ?></p>
+			<p class="meit-anfrage__fineprint">
+				<?php esc_html_e( 'Kein Newsletter, keine Weitergabe. Ihre Anfrage geht direkt per E-Mail an unser Büro in Hallein.', 'meit' ); ?>
+				<?php echo function_exists( 'meit_turnstile_notice' ) ? meit_turnstile_notice() : ''; // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			</p>
 		</form>
 	</div>
 	<?php
@@ -454,6 +485,17 @@ function meit_anfrage_handle( array $in ) {
 		);
 	}
 
+	// Cloudflare Turnstile (wenn eingerichtet). Erst nach den Feldern prüfen: so bleibt der Token bei Tippfehlern gültig.
+	$ts = function_exists( 'meit_turnstile_check' ) ? meit_turnstile_check( isset( $in['cf-turnstile-response'] ) ? $in['cf-turnstile-response'] : '', 'anfrage' ) : 'off';
+	if ( meit_turnstile_blocks( $ts ) ) {
+		return array(
+			'ok'     => false,
+			'errors' => array(),
+			'code'   => 'turnstile',
+			'reply'  => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie noch einmal – oder rufen Sie uns an: %s.', $phone ),
+		);
+	}
+
 	if ( ! meit_rate_hit( 'anfrage-day-' . wp_date( 'Ymd' ), 10, DAY_IN_SECONDS ) || ! meit_rate_hit( 'anfrage-hour-' . wp_date( 'YmdH' ), 40, HOUR_IN_SECONDS, false ) ) {
 		return array(
 			'ok'     => false,
@@ -491,6 +533,10 @@ function meit_anfrage_handle( array $in ) {
 		$lines[] = 'Gesendet von: ' . $page;
 	}
 	$lines[] = 'Gesendet am ' . wp_date( 'd.m.Y \u\m H:i' ) . ' Uhr. Einwilligung zur Verarbeitung der Anfrage wurde erteilt.';
+	$ts_note = function_exists( 'meit_turnstile_mail_note' ) ? meit_turnstile_mail_note( $ts ) : '';
+	if ( '' !== $ts_note ) {
+		$lines[] = $ts_note;
+	}
 
 	$subject = sprintf(
 		'%sAnfrage: %s – %s',
@@ -567,7 +613,8 @@ function meit_anfrage_post() {
 	// phpcs:ignore WordPress.Security.NonceVerification -- öffentliches Formular; Schutz über Herkunft, Zeitfalle und Begrenzung.
 	$res  = $ok_src ? meit_anfrage_handle( wp_unslash( $_POST ) ) : array( 'ok' => false );
 	$back = remove_query_arg( array( 'anfrage', 'thema' ), preg_replace( '/#.*$/', '', $back ) );
-	wp_safe_redirect( add_query_arg( 'anfrage', $res['ok'] ? 'danke' : 'fehler', $back ) . '#anfrage', 303 );
+	$state = $res['ok'] ? 'danke' : ( isset( $res['code'] ) && 'turnstile' === $res['code'] ? 'pruefung' : 'fehler' );
+	wp_safe_redirect( add_query_arg( 'anfrage', $state, $back ) . '#anfrage', 303 );
 	exit;
 }
 add_action( 'admin_post_nopriv_meit_anfrage', 'meit_anfrage_post' );
@@ -596,7 +643,7 @@ add_action(
 		wp_register_script(
 			'meit-anfrage',
 			MEIT_URI . '/assets/js/anfrage.js',
-			array(),
+			function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ? array( 'meit-turnstile' ) : array(),
 			meit_asset_version( 'assets/js/anfrage.js' ),
 			array(
 				'in_footer' => true,

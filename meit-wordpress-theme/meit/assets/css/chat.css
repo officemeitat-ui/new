@@ -455,6 +455,25 @@
 .meit-assistant__status:empty {
 	display: none;
 }
+.meit-assistant__ts:empty {
+	display: none;
+}
+.meit-assistant__ts {
+	max-width: 100%;
+	overflow-x: auto;
+}
+.meit-assistant__fineprint {
+	margin: 0;
+	color: var(--slate);
+	font-size: 0.76rem;
+}
+.meit-assistant__fineprint a {
+	color: inherit;
+	text-decoration: underline;
+}
+.meit-assistant__callback.is-done .meit-assistant__fineprint {
+	display: none;
+}
 .meit-assistant__status {
 	margin: 0;
 	padding: 0.7rem 0.9rem;
