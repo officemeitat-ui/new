@@ -226,37 +226,16 @@ return array(
 			'Angreifer wählen bewusst Nächte, Wochenenden und Feiertage – dann, wenn niemand hinsieht. Mit MDR sieht jemand hin.'
 		),
 
-		// 5. Ablauf bei einem Angriff.
+		// 5. Ablauf bei einem Angriff: Scroll-Story mit Nacht-Konsole.
 		meit_b_section(
-			meit_b_columns(
-				array(
+			array(
+				meit_b_dynamic(
+					'meit/scroll-story',
 					array(
-						array(
-							meit_b_p( 'Im Ernstfall', 'eyebrow' ),
-							meit_b_h( 'Was passiert bei einem Angriff um 2 Uhr nachts?' ),
-							meit_b_p( 'Ein Mitarbeiter hat am Abend auf einen Link geklickt. In der Nacht startet auf seinem Laptop ein verdächtiges Skript. So läuft es mit MDR:' ),
-							meit_b_note( 'Welche Sofortmaßnahmen ohne Rückfrage erlaubt sind – etwa ein Gerät isolieren oder ein Konto sperren –, legen wir vorab schriftlich fest. Unsere AGB für Unternehmen sehen solche Schutzmaßnahmen bei akuten Sicherheitsvorfällen ausdrücklich vor (Punkt 8.5).' ),
-						),
-						'45%',
-					),
-					array(
-						array(
-							meit_b_list(
-								array(
-									'<strong>Erkennen</strong> Der EDR-Sensor meldet ungewöhnliches Verhalten: ein Skript, das Zugangsdaten ausliest und sich im Netzwerk umsieht.',
-									'<strong>Bewerten</strong> Security-Analysten prüfen den Alarm im Kontext: echter Angriff oder harmlose Software? Fehlalarme werden aussortiert.',
-									'<strong>Eindämmen</strong> Das Gerät wird vom Netzwerk isoliert, der Prozess gestoppt, betroffene Konten werden gesperrt – auch mitten in der Nacht.',
-									'<strong>Bereinigen &amp; wiederherstellen</strong> ME-IT entfernt die Ursache, setzt Passwörter zurück und stellt bei Bedarf aus dem Backup wieder her.',
-									'<strong>Berichten &amp; verbessern</strong> Sie erhalten einen verständlichen Bericht: was passiert ist, was getan wurde und wie es künftig verhindert wird.',
-								),
-								'meit-timeline',
-								true
-							),
-						),
-						'55%',
-					),
+						'align' => 'wide',
+						'note'  => 'Welche Sofortmaßnahmen ohne Rückfrage erlaubt sind – etwa ein Gerät isolieren oder ein Konto sperren –, legen wir vorab schriftlich fest. Unsere AGB für Unternehmen sehen solche Schutzmaßnahmen bei akuten Sicherheitsvorfällen ausdrücklich vor (Punkt 8.5).',
+					)
 				),
-				'meit-split'
 			),
 			'dark'
 		),

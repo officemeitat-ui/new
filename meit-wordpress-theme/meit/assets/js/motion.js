@@ -579,6 +579,70 @@
 		});
 	}
 
+	/* ------------------------------------------------------------------ Knopf-Beschriftung rollt */
+
+	// Beim Überfahren rollt die Beschriftung nach oben und kommt von unten neu herein. Die zweite Zeile
+	// ist nur ein Textschatten – Screenreader lesen den Text also weiterhin genau einmal.
+	if (FINE) {
+		var inlineOnly = /^(STRONG|EM|B|I)$/;
+		$$('a.btn, a.wp-block-button__link').forEach(function (a) {
+			if (a.closest('.meit-assistant, .quick-contact, .site-nav, .main-nav') || a.querySelector('.roll')) { return; }
+			var host = a;
+			var label = Array.prototype.filter.call(a.children, function (c) { return c.tagName === 'SPAN' && !c.className; });
+			if (label.length === 1) { host = label[0]; }
+			var text = host.textContent.replace(/\s+/g, ' ').trim();
+			if (!text || text.length > 42) { return; }
+			var nodes = Array.prototype.filter.call(host.childNodes, function (n) {
+				return n.nodeType === 3 ? n.nodeValue.trim() !== '' : !inlineOnly.test(n.tagName);
+			});
+			// Nur reiner Text (gern mit Fett/Kursiv); Knöpfe mit Symbolen mitten im Text bleiben, wie sie sind.
+			var parts = Array.prototype.slice.call(host.childNodes);
+			if (host === a) {
+				parts = parts.filter(function (n) { return n.nodeType === 3 && n.nodeValue.trim() !== ''; });
+				if (parts.length !== 1) { return; }
+			} else if (nodes.some(function (n) { return n.nodeType === 1; })) {
+				return;
+			}
+			var roll = doc.createElement('span');
+			roll.className = 'roll';
+			var inner = doc.createElement('span');
+			inner.className = 'roll__in';
+			roll.appendChild(inner);
+			host.insertBefore(roll, parts[0]);
+			parts.forEach(function (n) { inner.appendChild(n); });
+			if (inner.firstChild && inner.firstChild.nodeType === 3) { inner.firstChild.nodeValue = inner.firstChild.nodeValue.replace(/^\s+/, ''); }
+			if (inner.lastChild && inner.lastChild.nodeType === 3) { inner.lastChild.nodeValue = inner.lastChild.nodeValue.replace(/\s+$/, ''); }
+		});
+	}
+
+	/* ------------------------------------------------------------------ Klickbare Karten neigen sich */
+
+	if (FINE) {
+		$$('.is-style-card, .is-style-card-glass, .post-card').forEach(function (card) {
+			if (!card.classList.contains('post-card') && !card.querySelector('.card-link a')) { return; }
+			if (card.closest('.is-style-stack, .is-style-hscroll')) { return; }
+			var frame = 0;
+			var last = null;
+			card.addEventListener('pointermove', function (e) {
+				last = e;
+				if (frame) { return; }
+				frame = requestAnimationFrame(function () {
+					frame = 0;
+					var r = card.getBoundingClientRect();
+					var px = clamp((last.clientX - r.left) / r.width, 0, 1) - 0.5;
+					var py = clamp((last.clientY - r.top) / r.height, 0, 1) - 0.5;
+					card.style.transform = 'perspective(1100px) translateY(-6px) rotateX(' + (-py * 7).toFixed(2) + 'deg) rotateY(' + (px * 7).toFixed(2) + 'deg)';
+					card.classList.add('is-tilt');
+				});
+			});
+			card.addEventListener('pointerleave', function () {
+				if (frame) { cancelAnimationFrame(frame); frame = 0; }
+				card.style.transform = '';
+				card.classList.remove('is-tilt');
+			});
+		});
+	}
+
 	/* ------------------------------------------------------------------ Netzwerk im Seitenkopf */
 
 	function startNet(canvas) {

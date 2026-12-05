@@ -27,6 +27,7 @@
  * - inc/warnungen.php    Aktuelle Sicherheitswarnungen: CERT.at-Feeds stündlich abrufen, einordnen, anzeigen (Block)
  * - inc/backup.php       Backup-Check: 3-2-1-1-0-Regel, vier Ernstfälle, Dauer der Wiederherstellung (Block)
  * - inc/profil.php       Sicherheitsprofil: Ergebnisse aller Selbsttests zusammen, nur im Browser (Block)
+ * - inc/story.php        Scroll-Story: stehende Grafik, Schritte ziehen vorbei (Block)
  * - inc/anfrage.php      Anfrage-Assistent: Kontaktformular in drei Schritten (Block, ohne Plugin)
  * - inc/cloudflare.php   Spam-Schutz mit Cloudflare Turnstile, echte Besucher-IP hinter Cloudflare
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
@@ -36,7 +37,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.19.0' );
+define( 'MEIT_VERSION', '2.20.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -68,6 +69,7 @@ require MEIT_DIR . '/inc/lifecycle.php';
 require MEIT_DIR . '/inc/warnungen.php';
 require MEIT_DIR . '/inc/backup.php';
 require MEIT_DIR . '/inc/profil.php';
+require MEIT_DIR . '/inc/story.php';
 require MEIT_DIR . '/inc/cloudflare.php';
 require MEIT_DIR . '/inc/anfrage.php';
 

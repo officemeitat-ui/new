@@ -513,6 +513,43 @@
 			);
 		});
 
+	dynamicBlock('meit/scroll-story', 'Scroll-Story (Grafik bleibt stehen)', 'video-alt3',
+		'Eine Grafik bleibt beim Scrollen stehen, daneben ziehen die Schritte vorbei – die Grafik zeigt jeweils, was gerade passiert. Szene „Angriff stoppen“: Alarm, Prüfung im SOC, Isolieren, Wiederherstellen, Bericht.',
+		{
+			scene: { type: 'string', default: 'mdr' },
+			eyebrow: { type: 'string', default: 'Im Ernstfall' },
+			title: { type: 'string', default: 'Was passiert bei einem Angriff um 2 Uhr nachts?' },
+			intro: { type: 'string', default: 'Ein Mitarbeiter hat am Abend auf einen Link geklickt. In der Nacht startet auf seinem Laptop ein verdächtiges Skript. So läuft es mit MDR:' },
+			note: { type: 'string', default: '' },
+			steps: { type: 'string', default: [
+				'Erkennen | Der EDR-Sensor meldet ungewöhnliches Verhalten: ein Skript, das Zugangsdaten ausliest und sich im Netzwerk umsieht.',
+				'Bewerten | Security-Analysten prüfen den Alarm im Kontext: echter Angriff oder harmlose Software? Fehlalarme werden aussortiert.',
+				'Eindämmen | Das Gerät wird vom Netzwerk isoliert, der Prozess gestoppt, betroffene Konten werden gesperrt – auch mitten in der Nacht.',
+				'Bereinigen & wiederherstellen | ME-IT entfernt die Ursache, setzt Passwörter zurück und stellt bei Bedarf aus dem Backup wieder her.',
+				'Berichten & verbessern | Sie erhalten einen verständlichen Bericht: was passiert ist, was getan wurde und wie es künftig verhindert wird.'
+			].join('\n') }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.SelectControl, {
+					label: 'Szene (Grafik)', value: a.scene,
+					options: [{ label: 'Angriff stoppen (EDR, MDR, SOC)', value: 'mdr' }],
+					onChange: set('scene')
+				}),
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.TextareaControl, {
+					label: 'Schritte', rows: 8, value: a.steps,
+					help: 'Eine Zeile pro Schritt: Titel | Text. Die Grafik hat 5 Zustände – ab dem 6. Schritt bleibt sie beim letzten. Erlaubt: <strong>, <em>, Links.',
+					onChange: set('steps')
+				}),
+				el(c.TextareaControl, { label: 'Hinweis unter den Schritten (optional)', value: a.note, onChange: set('note') })
+			);
+		});
+
 	dynamicBlock('meit/warnungen', 'Aktuelle Sicherheitswarnungen', 'warning',
 		'Die neuesten Warnungen von CERT.at, stündlich automatisch abgerufen – mit Kennzeichen „wird ausgenutzt“, CVSS-Wert und „Update verfügbar“, Themen-Filter und Lagebild.',
 		{

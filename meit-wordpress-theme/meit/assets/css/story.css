@@ -1,0 +1,397 @@
+/*
+ * ME-IT Scroll-Story (Block meit/scroll-story): stehende Grafik, Schritte ziehen vorbei.
+ * Zustände der Grafik: data-step am Element .meit-story__stage (1–5).
+ */
+
+.meit-story {
+	--st-cyan: #22d3e2;
+	--st-red: #ff5d62;
+	--st-red-soft: rgba(255, 93, 98, 0.16);
+	--st-line: #2a4864;
+	--st-node: #12283d;
+	--st-node-line: #5d84a6;
+	--st-label: #93b3cb;
+	--st-ease: cubic-bezier(0.16, 1, 0.3, 1);
+	position: relative;
+}
+
+/* ---------- Kopf ---------- */
+
+.meit-story__head {
+	max-width: 46rem;
+	margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.meit-story__head .eyebrow {
+	margin-bottom: 0.9rem;
+}
+.meit-story__title {
+	margin: 0 0 1rem;
+}
+.meit-story__intro {
+	margin: 0;
+	font-size: 1.12rem;
+	line-height: 1.7;
+}
+.meit-story__note {
+	max-width: 46rem;
+	margin: clamp(1.5rem, 4vw, 2.5rem) 0 0;
+	padding: 1rem 1.2rem;
+	border-left: 3px solid var(--cyan);
+	border-radius: 0 14px 14px 0;
+	background: rgba(255, 255, 255, 0.7);
+	font-size: 0.95rem;
+	line-height: 1.65;
+}
+.is-style-section-dark .meit-story__note {
+	background: rgba(255, 255, 255, 0.06);
+}
+.meit-light .is-style-section-dark .meit-story__note {
+	background: rgba(255, 255, 255, 0.75);
+}
+
+/* ---------- Raster: Bühne links (steht), Schritte rechts ---------- */
+
+/* Abschnitte schneiden Verzierungen ab; „clip“ statt „hidden“, sonst bleibt die Bühne nicht stehen */
+.wp-block-group:has(.meit-story) {
+	overflow: clip;
+}
+
+.meit-story__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: start;
+}
+.meit-story__stage {
+	position: sticky;
+	top: calc(var(--header-space, 6rem) + 1.5rem);
+	z-index: 2;
+	transition: top 0.45s var(--st-ease);
+}
+/* Blendet sich die Kopfzeile beim Scrollen aus, rückt die Bühne nach oben */
+body:has(.site-header.is-hidden:not(.is-menu-open):not(:focus-within)) .meit-story__stage {
+	top: 1.5rem;
+}
+.meit-story__screen {
+	position: relative;
+	padding: 0.9rem 0.9rem 1.1rem;
+	border-radius: 28px;
+	background:
+		radial-gradient(70% 60% at 50% 30%, rgba(34, 211, 226, 0.1), transparent 70%),
+		linear-gradient(160deg, #10243a, #07111d 70%);
+	box-shadow:
+		0 50px 90px -50px rgba(3, 32, 52, 0.75),
+		0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+	overflow: hidden;
+	color: #e3f2fb;
+}
+.meit-story__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	font-family: var(--font-display);
+}
+.meit-story__now {
+	display: flex;
+	align-items: baseline;
+	gap: 0.7rem;
+	margin: 0.4rem 0.4rem 0.7rem;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.02rem;
+}
+.meit-story__count {
+	color: var(--st-cyan);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+}
+.meit-story__bars {
+	display: flex;
+	gap: 6px;
+	margin: 0 0.4rem;
+}
+.meit-story__bars span {
+	flex: 1;
+	height: 4px;
+	border-radius: 2px;
+	background: rgba(255, 255, 255, 0.12);
+	transition: background-color 0.5s var(--st-ease);
+}
+.meit-story__bars span.is-on {
+	background: var(--st-cyan);
+}
+
+/* ---------- Schritte ---------- */
+
+.meit-story__steps {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-story__step {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 1.2rem 0;
+}
+.meit-story.is-live .meit-story__steps {
+	padding-bottom: 18vh;
+}
+.meit-story.is-live .meit-story__step {
+	min-height: 62vh;
+	opacity: 0.32;
+	transition: opacity 0.5s var(--st-ease);
+}
+.meit-story.is-live .meit-story__step:first-child {
+	min-height: 48vh;
+	justify-content: flex-start;
+}
+.meit-story.is-live .meit-story__step.is-active {
+	opacity: 1;
+}
+.meit-story__num {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	font-family: var(--font-display);
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	opacity: 0.75;
+}
+.meit-story__num::after {
+	content: "";
+	width: 2.2rem;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--cyan);
+	transform-origin: left;
+	transition: transform 0.6s var(--st-ease);
+}
+.meit-story.is-live .meit-story__step:not(.is-active) .meit-story__num::after {
+	transform: scaleX(0.35);
+}
+.meit-story__step h3 {
+	margin: 0.5rem 0 0.6rem;
+	font-size: clamp(1.4rem, 2.4vw, 1.95rem);
+	letter-spacing: -0.02em;
+}
+.meit-story__step p {
+	margin: 0;
+	max-width: 32rem;
+	font-size: 1.08rem;
+	line-height: 1.7;
+}
+
+/* ---------- Grafik: Grundzustand ---------- */
+
+.meit-story .st-dot { fill: rgba(147, 179, 203, 0.16); }
+.meit-story .st-moon path { fill: #f4e7b8; }
+.meit-story .st-night {
+	fill: var(--st-label);
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.meit-story .st-label {
+	fill: var(--st-label);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+.meit-story .st-link {
+	fill: none;
+	stroke: var(--st-line);
+	stroke-width: 2.5;
+	stroke-linecap: round;
+	transition: stroke 0.6s var(--st-ease), opacity 0.6s var(--st-ease);
+}
+.meit-story .st-link--bk { stroke-dasharray: 4 7; }
+.meit-story .st-node {
+	fill: var(--st-node);
+	stroke: var(--st-node-line);
+	stroke-width: 1.8;
+	transition: fill 0.6s var(--st-ease), stroke 0.6s var(--st-ease);
+}
+.meit-story .st-hub circle,
+.meit-story .st-led { fill: var(--st-cyan); opacity: 0.8; }
+.meit-story .st-bk__ring { fill: none; stroke: var(--st-node-line); stroke-width: 1.5; }
+
+/* Alles, was nur in bestimmten Schritten auftaucht */
+.meit-story :is(.st-alarm, .st-alarm-dot, .st-scan, .st-probe, .st-restore, .st-pulse, .st-quarantine, .st-cut, .st-tag, .st-report, .st-lap__warn, .st-lap__lock, .st-lap__ok, .st-soc__lens, .st-soc__check, .st-soc__halo, .st-badge) {
+	opacity: 0;
+	transition: opacity 0.55s var(--st-ease), transform 0.7s var(--st-ease);
+}
+.meit-story .st-alarm {
+	fill: none;
+	stroke: var(--st-red);
+	stroke-width: 2.5;
+	stroke-dasharray: 7 7;
+	animation: meit-st-dash 1.2s linear infinite;
+}
+.meit-story .st-alarm-dot,
+.meit-story .st-probe circle { fill: var(--st-red); }
+.meit-story .st-restore circle { fill: var(--st-cyan); }
+.meit-story .st-scan {
+	stroke: var(--st-cyan);
+	stroke-width: 2;
+	stroke-dasharray: 3 6;
+	animation: meit-st-dash 1.6s linear infinite reverse;
+}
+.meit-story .st-pulse {
+	fill: none;
+	stroke: var(--st-red);
+	stroke-width: 2;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.meit-story .st-quarantine {
+	fill: rgba(34, 211, 226, 0.06);
+	stroke: var(--st-cyan);
+	stroke-width: 2;
+	stroke-dasharray: 10 8;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.meit-story .st-cut rect { fill: #3a1420; stroke: var(--st-red); stroke-width: 1.8; }
+.meit-story .st-cut path,
+.meit-story .st-lap__warn { fill: none; stroke: var(--st-red); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.meit-story .st-lap__lock { fill: none; stroke: #ffb3b5; stroke-width: 2.2; stroke-linecap: round; }
+.meit-story .st-lap__ok,
+.meit-story .st-soc__check { fill: none; stroke: var(--st-cyan); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.meit-story .st-soc__eye { fill: none; stroke: var(--st-label); stroke-width: 1.8; transition: opacity 0.5s; }
+.meit-story .st-soc__lens { fill: none; stroke: var(--st-cyan); stroke-width: 2.4; stroke-linecap: round; }
+.meit-story .st-soc__halo { fill: rgba(34, 211, 226, 0.13); stroke: rgba(34, 211, 226, 0.4); stroke-width: 1.5; }
+.meit-story .st-tag rect { fill: var(--st-red-soft); stroke: var(--st-red); stroke-width: 1.5; }
+.meit-story .st-tag text { fill: #ffc9cb; font-size: 13px; font-weight: 700; }
+.meit-story .st-tag--iso rect { fill: rgba(34, 211, 226, 0.12); stroke: var(--st-cyan); }
+.meit-story .st-tag--iso text { fill: #b9f3f8; }
+.meit-story .st-badge circle { fill: #0f3a46; stroke: var(--st-cyan); stroke-width: 1.5; }
+.meit-story .st-badge path { fill: none; stroke: var(--st-cyan); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.meit-story .st-report {
+	transform: translate(376px, 28px);
+}
+.meit-story .st-report rect { fill: #f3fbfd; }
+.meit-story .st-report text { fill: #0b1b2b; font-size: 14px; font-weight: 700; }
+.meit-story .st-report__rows path { fill: none; stroke: #0b8a96; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Schritt 1: Erkennen ---------- */
+.meit-story [data-step="1"] :is(.st-alarm, .st-alarm-dot, .st-probe, .st-pulse, .st-lap__warn),
+.meit-story [data-step="2"] :is(.st-probe, .st-lap__warn, .st-scan, .st-tag:not(.st-tag--iso), .st-soc__lens, .st-soc__halo) {
+	opacity: 1;
+}
+.meit-story [data-step="2"] .st-alarm { opacity: 0.35; }
+.meit-story :is([data-step="1"], [data-step="2"]) .st-lap__screen {
+	fill: #3a1420;
+	stroke: var(--st-red);
+}
+.meit-story :is([data-step="1"], [data-step="2"]) .st-link--lap { stroke: #7a2d3a; }
+.meit-story [data-step="1"] .st-pulse { animation: meit-st-pulse 1.8s var(--st-ease) infinite; }
+.meit-story [data-step="1"] .st-pulse--2 { animation-delay: 0.9s; }
+.meit-story [data-step="2"] .st-soc__shield { stroke: var(--st-cyan); fill: #0f3443; }
+.meit-story [data-step="2"] .st-soc__halo { animation: meit-st-breathe 1.8s ease-in-out infinite alternate; }
+
+/* ---------- Schritt 3: Eindämmen ---------- */
+.meit-story [data-step="3"] :is(.st-quarantine, .st-cut, .st-lap__lock, .st-tag--iso, .st-badge, .st-soc__check) {
+	opacity: 1;
+}
+.meit-story [data-step="3"] .st-quarantine { animation: meit-st-spin 14s linear infinite; }
+.meit-story [data-step="3"] .st-link--lap { opacity: 0.25; }
+.meit-story [data-step="3"] .st-lap__screen { fill: #2a1520; stroke: #9a4b55; }
+.meit-story [data-step="3"] .st-soc__eye { opacity: 0; }
+.meit-story [data-step="3"] .st-soc__shield { stroke: var(--st-cyan); }
+
+/* ---------- Schritt 4: Bereinigen & wiederherstellen ---------- */
+.meit-story [data-step="4"] :is(.st-restore, .st-lap__ok, .st-badge) { opacity: 1; }
+.meit-story [data-step="4"] .st-quarantine { opacity: 0.25; }
+.meit-story [data-step="4"] :is(.st-link--lap, .st-link--bk) { stroke: var(--st-cyan); }
+.meit-story [data-step="4"] .st-bk .st-node { stroke: var(--st-cyan); fill: #0f3443; }
+.meit-story [data-step="4"] .st-lap__screen { fill: #0f3443; stroke: var(--st-cyan); }
+
+/* ---------- Schritt 5: Berichten & verbessern ---------- */
+.meit-story [data-step="5"] :is(.st-lap__ok, .st-badge, .st-soc__check, .st-report) { opacity: 1; }
+.meit-story [data-step="5"] .st-report { transform: translate(376px, 12px); }
+.meit-story [data-step="5"] .st-soc__eye { opacity: 0; }
+.meit-story [data-step="5"] :is(.st-link--lap, .st-link--srv, .st-link--pc) { stroke: #1f6f7d; }
+.meit-story [data-step="5"] .st-lap__screen { fill: #0f3443; stroke: var(--st-cyan); }
+.meit-story [data-step="5"] .st-soc__shield { stroke: var(--st-cyan); }
+
+@keyframes meit-st-dash { to { stroke-dashoffset: -28; } }
+@keyframes meit-st-pulse {
+	from { transform: scale(0.9); opacity: 0.9; }
+	to { transform: scale(1.9); opacity: 0; }
+}
+@keyframes meit-st-breathe {
+	from { transform: scale(0.94); }
+	to { transform: scale(1.06); }
+}
+@keyframes meit-st-spin { to { transform: rotate(360deg); } }
+
+/* ---------- Tablet und Handy: Bühne bleibt oben stehen, Schritte ziehen darunter vorbei ---------- */
+
+@media (max-width: 860px) {
+	.meit-story__grid {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.5rem;
+	}
+	.meit-story__stage {
+		top: calc(var(--header-space, 5rem) + 0.4rem);
+	}
+	body:has(.site-header.is-hidden:not(.is-menu-open):not(:focus-within)) .meit-story__stage {
+		top: 0.5rem;
+	}
+	.meit-story__screen {
+		padding: 0.5rem 0.6rem 0.8rem;
+		border-radius: 22px;
+	}
+	.meit-story__svg {
+		max-height: 25vh;
+		margin: 0 auto;
+	}
+	.meit-story__now {
+		margin: 0.2rem 0.3rem 0.5rem;
+		font-size: 0.95rem;
+	}
+	.meit-story.is-live .meit-story__step {
+		min-height: 46vh;
+	}
+	.meit-story.is-live .meit-story__step:first-child {
+		min-height: 40vh;
+		justify-content: center;
+	}
+	.meit-story.is-live .meit-story__steps {
+		padding-bottom: 8vh;
+	}
+}
+
+/* Ohne Bewegung: Zustände wechseln sofort, laufende Punkte und Pulse bleiben weg */
+@media (prefers-reduced-motion: reduce) {
+	.meit-story *,
+	.meit-story *::after {
+		animation: none !important;
+		transition: none !important;
+	}
+	.meit-story .st-move {
+		display: none;
+	}
+}
+html:not(.fx) .meit-story .st-move {
+	display: none;
+}
+html:not(.fx) .meit-story * {
+	animation: none !important;
+}
+
+@media print {
+	.meit-story__stage {
+		display: none;
+	}
+	.meit-story__grid {
+		display: block;
+	}
+	.meit-story .meit-story__step {
+		min-height: 0 !important;
+		opacity: 1 !important;
+	}
+}

@@ -903,6 +903,34 @@ html.fx [data-reveal="mask"].is-visible img {
 	transition-duration: 0.15s !important;
 }
 
+/* ---------- Knopf-Beschriftung rollt (zweite Zeile = Textschatten) ---------- */
+
+.fx .roll {
+	display: inline-block;
+	overflow: hidden;
+	height: 1.6em;
+	margin-block: -0.3em;
+	line-height: 1.6em;
+	white-space: nowrap;
+	vertical-align: top;
+}
+.fx .roll__in {
+	display: block;
+	text-shadow: 0 1.6em currentColor;
+	transition: translate 0.55s var(--ease-expo);
+}
+.fx a:hover .roll__in,
+.fx a:focus-visible .roll__in {
+	translate: 0 -1.6em;
+}
+
+/* ---------- Klickbare Karten neigen sich zur Maus ---------- */
+
+.fx .is-tilt {
+	transition-duration: 0.2s !important;
+	will-change: transform;
+}
+
 /* ---------- Fußzeile als Vorhang ---------- */
 
 body.has-footer-reveal .site-main,

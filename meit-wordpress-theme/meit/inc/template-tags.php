@@ -574,7 +574,10 @@ function meit_split_words( $html ) {
 				$out .= ' ';
 				continue;
 			}
-			$out .= '<span class="w"><span class="wi" style="--i:' . $i . '">' . $part . '</span></span>';
+			// Sehr lange Wörter („Unternehmenssicherheit“) markieren: Der Titel wird dann etwas kleiner
+			// gesetzt, damit das Wort ganz bleibt, statt mitten drin getrennt zu werden.
+			$long = function_exists( 'mb_strlen' ) ? mb_strlen( wp_strip_all_tags( $part ) ) : strlen( $part );
+			$out .= '<span class="w' . ( $long >= 18 ? ' w--long' : '' ) . '"><span class="wi" style="--i:' . $i . '">' . $part . '</span></span>';
 			++$i;
 		}
 	}

@@ -707,6 +707,15 @@
 		var vh = window.innerHeight;
 		updateHeader(y);
 
+		// Seitenkopf: Fortschritt 0–1, solange er zu sehen ist (Tiefe beim Wegscrollen, Ring-Zoom).
+		heroes.forEach(function (hero) {
+			var hp = clamp01(y / (hero.offsetHeight || vh));
+			if (hp !== hero._hp) {
+				hero._hp = hp;
+				hero.style.setProperty('--hp', hp.toFixed(4));
+			}
+		});
+
 		zoomBgs.forEach(function (bg) {
 			var hero = bg.closest('[data-hero]');
 			var h = hero ? hero.offsetHeight : vh;
