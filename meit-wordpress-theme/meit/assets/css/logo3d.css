@@ -1,0 +1,300 @@
+/*
+ * ME-IT Logo-Szene (Block meit/logo-szene): Logo als 3D-Partikelwolke, Textkarten ziehen vorbei.
+ *
+ * Ohne Effekte (kein JavaScript, „Animationen aus“, „Bewegung reduzieren“): Logo als Bild,
+ * darunter drei Karten nebeneinander. Mit Effekten (html.fx): Bühne bleibt stehen (sticky),
+ * die Karten scrollen darüber; logo3d.js zeichnet die Partikel in die Bühne.
+ * Farben der Partikel liest logo3d.js aus --l3d-tq1/--l3d-tq2 (RGB) und --l3d-dark.
+ */
+
+.meit-l3d {
+	--l3d-dark: 1;
+	--l3d-tq1: 64, 220, 230;
+	--l3d-tq2: 150, 238, 244;
+	--l3d-text-bg: rgba(7, 17, 29, 0.82);
+	position: relative;
+	padding: clamp(3.5rem, 8vw, 6rem) 0;
+	background:
+		radial-gradient(55% 45% at 70% 45%, rgba(34, 211, 226, 0.12), transparent 70%),
+		linear-gradient(180deg, #0b1b2c, #07111d);
+	color: #d6e6f2;
+	overflow: clip;
+}
+.meit-light .meit-l3d {
+	--l3d-dark: 0;
+	--l3d-tq1: 0, 150, 168;
+	--l3d-tq2: 3, 190, 204;
+	--l3d-text-bg: rgba(255, 255, 255, 0.88);
+	background:
+		radial-gradient(50% 45% at 72% 48%, rgba(var(--tq-rgb, 0, 188, 212), 0.13), transparent 72%),
+		linear-gradient(180deg, var(--tint-soft, #f5fafb) 0%, #fff 18%, #fff 82%, var(--tint-soft, #f5fafb) 100%);
+	color: var(--slate, #334155);
+}
+
+/* Volle Breite ohne Abstand zu den Nachbar-Abschnitten */
+body .entry-content .meit-l3d {
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/* ---------- Bühne und Logo ---------- */
+
+.meit-l3d__stage {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	padding: 0 1.5rem clamp(1.5rem, 4vw, 2.5rem);
+}
+.meit-l3d__logo {
+	display: block;
+	width: min(22rem, 72vw);
+	height: auto;
+}
+.meit-l3d__canvas {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+
+/* ---------- Karten (ohne Effekte: Raster) ---------- */
+
+.meit-l3d__cards {
+	position: relative;
+	z-index: 1;
+	width: min(var(--container, 1200px), 100% - 3rem);
+	margin-inline: auto;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.25rem;
+}
+@media (min-width: 860px) {
+	.meit-l3d__cards {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+.meit-l3d__card--intro,
+.meit-l3d__card--end {
+	grid-column: 1 / -1;
+	text-align: center;
+}
+.meit-l3d__card--intro .meit-l3d__text {
+	max-width: 40rem;
+	margin: 0 auto clamp(0.5rem, 2vw, 1rem);
+}
+.meit-l3d__card--end:not(:has(.meit-l3d__text)) {
+	display: none;
+}
+.meit-l3d__card--shield .meit-l3d__text,
+.meit-l3d__card--globe .meit-l3d__text,
+.meit-l3d__card--person .meit-l3d__text {
+	height: 100%;
+	padding: 1.4rem 1.4rem 1.5rem;
+	border-radius: 20px;
+	background: rgba(255, 255, 255, 0.05);
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+}
+.meit-light .meit-l3d__card--shield .meit-l3d__text,
+.meit-light .meit-l3d__card--globe .meit-l3d__text,
+.meit-light .meit-l3d__card--person .meit-l3d__text {
+	background: #fff;
+	box-shadow: var(--panel-shadow, 0 20px 50px -30px rgba(0, 98, 110, 0.35));
+}
+
+/* ---------- Texte ---------- */
+
+.meit-l3d .eyebrow {
+	margin-bottom: 0.9rem;
+}
+.meit-l3d__card--intro .eyebrow {
+	justify-content: center;
+}
+.fx .meit-l3d__card--intro .eyebrow {
+	justify-content: flex-start;
+}
+.meit-l3d__title {
+	margin: 0 0 1rem;
+	color: #fff;
+}
+.meit-light .meit-l3d__title {
+	color: var(--ink, #0a1220);
+}
+.meit-l3d__intro {
+	margin: 0;
+	font-size: 1.12rem;
+	line-height: 1.7;
+}
+.meit-l3d__num {
+	display: block;
+	margin-bottom: 0.35rem;
+	font-family: var(--font-display);
+	font-size: 0.85rem;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	color: rgb(var(--l3d-tq2));
+}
+.meit-light .meit-l3d__num {
+	color: var(--tq-deep, #00727d);
+}
+.meit-l3d__step {
+	margin: 0 0 0.7rem;
+	font-size: clamp(1.6rem, 3vw, 2.1rem);
+	line-height: 1.1;
+	color: #fff;
+}
+.meit-light .meit-l3d__step {
+	color: var(--ink, #0a1220);
+}
+.meit-l3d__text p {
+	margin: 0;
+	line-height: 1.7;
+}
+.meit-l3d__outro {
+	font-family: var(--font-display);
+	font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+	font-weight: 600;
+	line-height: 1.35;
+	color: #fff;
+}
+.meit-light .meit-l3d__outro {
+	color: var(--ink, #0a1220);
+}
+.meit-l3d .hero-actions {
+	justify-content: center;
+	margin-top: 1.2rem;
+}
+
+/* ==========================================================================
+   Mit Effekten: Bühne steht, Karten scrollen darüber
+   ========================================================================== */
+
+.fx .meit-l3d {
+	padding: 0;
+}
+.fx .meit-l3d__stage {
+	position: sticky;
+	top: 0;
+	display: block;
+	height: 100vh;
+	height: 100svh;
+	padding: 0;
+	overflow: hidden;
+}
+.fx .meit-l3d__logo {
+	position: absolute;
+	top: 50%;
+	left: 72%;
+	width: min(40vw, 36rem);
+	transform: translate(-50%, -50%);
+	transition: opacity 0.8s ease;
+}
+.fx .meit-l3d.is-gl .meit-l3d__logo {
+	opacity: 0;
+}
+.fx .meit-l3d__cards {
+	display: block;
+	margin-top: -100vh;
+	margin-top: -100svh;
+	pointer-events: none;
+}
+.fx .meit-l3d__text {
+	pointer-events: auto;
+}
+.fx .meit-l3d__card {
+	display: flex;
+	align-items: center;
+	min-height: 88vh;
+	min-height: 88svh;
+	text-align: left;
+}
+.fx .meit-l3d__card--intro {
+	min-height: 100vh;
+	min-height: 100svh;
+}
+.fx .meit-l3d__card--end {
+	display: flex;
+	min-height: 80vh;
+	min-height: 80svh;
+	align-items: flex-end;
+	justify-content: center;
+	padding-bottom: 9vh;
+	text-align: center;
+}
+.fx .meit-l3d__card--intro .meit-l3d__text {
+	margin: 0;
+}
+.fx .meit-l3d__text {
+	width: min(30rem, 42vw);
+	max-width: none;
+}
+.fx .meit-l3d__text--end {
+	width: min(36rem, 100%);
+	padding: 1rem 1.4rem;
+	border-radius: 18px;
+	background: var(--l3d-text-bg);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+.fx .meit-l3d__card--shield .meit-l3d__text,
+.fx .meit-l3d__card--globe .meit-l3d__text,
+.fx .meit-l3d__card--person .meit-l3d__text {
+	height: auto;
+	padding: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+}
+.fx .meit-l3d__step {
+	font-size: clamp(2.4rem, 5vw, 4rem);
+	letter-spacing: -0.02em;
+}
+.fx .meit-l3d__text p:not(.eyebrow) {
+	font-size: 1.12rem;
+}
+
+/* Handy und Tablet hochkant: Form oben, Text unten auf ruhiger Fläche */
+@media (max-width: 900px) {
+	.fx .meit-l3d__logo {
+		top: 29%;
+		left: 50%;
+		width: min(84vw, 26rem);
+	}
+	.fx .meit-l3d__card,
+	.fx .meit-l3d__card--intro {
+		min-height: 92vh;
+		min-height: 92svh;
+		align-items: flex-end;
+		padding-bottom: 6vh;
+		padding-bottom: 6svh;
+	}
+	.fx .meit-l3d__card--end {
+		min-height: 70vh;
+		min-height: 70svh;
+	}
+	.fx .meit-l3d__text,
+	.fx .meit-l3d__card--shield .meit-l3d__text,
+	.fx .meit-l3d__card--globe .meit-l3d__text,
+	.fx .meit-l3d__card--person .meit-l3d__text {
+		width: 100%;
+		padding: 1.1rem 1.25rem 1.2rem;
+		border-radius: 18px;
+		background: var(--l3d-text-bg);
+		-webkit-backdrop-filter: blur(8px);
+		backdrop-filter: blur(8px);
+		box-shadow: 0 18px 40px -26px rgba(0, 60, 70, 0.45);
+	}
+	.fx .meit-l3d__step {
+		font-size: clamp(2rem, 9vw, 2.6rem);
+	}
+	.fx .meit-l3d__text p:not(.eyebrow) {
+		font-size: 1rem;
+	}
+}
+
+/* Blendet sich die Kopfzeile beim Scrollen nicht aus, liegt sie über der Bühne: Inhalt etwas tiefer */
+@media (min-width: 901px) {
+	.fx .meit-l3d__card--intro {
+		padding-top: 4rem;
+	}
+}

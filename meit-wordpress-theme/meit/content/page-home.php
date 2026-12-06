@@ -141,6 +141,8 @@ return array(
 			),
 			'fuer-wen'
 		),
+		// Wofür ME-IT steht: das Logo als 3D-Partikelwolke, passend zu „sicher | innovativ | persönlich“.
+		meit_b_dynamic( 'meit/logo-szene', array( 'align' => 'full' ) ),
 		// Der Mensch dahinter.
 		meit_b_section(
 			array(

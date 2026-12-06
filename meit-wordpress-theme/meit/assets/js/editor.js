@@ -173,7 +173,7 @@
 
 	/* ---------- Eigene Blöcke ---------- */
 
-	function dynamicBlock(name, title, icon, description, attributes, controls) {
+	function dynamicBlock(name, title, icon, description, attributes, controls, supports) {
 		wp.blocks.registerBlockType(name, {
 			apiVersion: 2,
 			title: title,
@@ -181,7 +181,7 @@
 			category: 'meit',
 			description: description,
 			attributes: attributes,
-			supports: { html: false, align: ['wide'] },
+			supports: supports || { html: false, align: ['wide'] },
 			edit: function (props) {
 				var blockProps = be.useBlockProps();
 				return el(Fragment, null,
@@ -573,6 +573,41 @@
 				el(c.TextareaControl, { label: 'Hinweis unter den Schritten (optional)', value: a.note, onChange: set('note') })
 			);
 		});
+
+	dynamicBlock('meit/logo-szene', 'Logo-Szene (3D-Partikel beim Scrollen)', 'admin-site-alt3',
+		'Das ME-IT-Logo als 3D-Wolke aus Partikeln: Beim Scrollen wird es zu Schild, Globus und Person und am Ende wieder zum Logo – passend zu „sicher | innovativ | persönlich“. Die Partikel weichen der Maus aus. Ohne Effekte steht das Logo als Bild über drei Karten.',
+		{
+			eyebrow: { type: 'string', default: 'Wofür ME-IT steht' },
+			title: { type: 'string', default: 'Sicher, innovativ, persönlich' },
+			intro: { type: 'string', default: 'Drei Worte stehen in unserem Logo. Das bedeuten sie im Alltag Ihres Betriebs:' },
+			steps: { type: 'string', default: [
+				'Sicher | Firewall, Virenschutz bzw. EDR, Zwei-Faktor-Anmeldung und Backups greifen ineinander. Sicherungen werden nicht nur gemacht, sondern regelmäßig zurückgespielt und geprüft.',
+				'Innovativ | Microsoft 365, Cloud-Backup, Virtualisierung und EDR mit 24/7-Überwachung durch ein Security Operations Center: moderne Technik dort, wo sie Ihrem Betrieb nützt – von bewährten Herstellern statt Experimenten.',
+				'Persönlich | IT-Betreuung direkt aus Hallein: Vieles lösen wir sofort per Fernwartung, die Sie selbst freigeben. Muss es vor Ort sein, sind die Wege im Tennengau kurz.'
+			].join('\n') },
+			outro: { type: 'string', default: '' },
+			btnText: { type: 'string', default: '' },
+			btnUrl: { type: 'string', default: '' },
+			align: { type: 'string', default: 'full' }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift (dazu zeigt sich das Logo)', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.TextareaControl, {
+					label: 'Drei Zeilen', rows: 8, value: a.steps,
+					help: 'Eine Zeile pro Bild: Titel | Text. Zeile 1 = Schild, Zeile 2 = Globus, Zeile 3 = Person. Erlaubt: <strong>, <em>, Links.',
+					onChange: set('steps')
+				}),
+				el(c.TextareaControl, { label: 'Schlusssatz (optional, erscheint beim Logo am Ende)', value: a.outro, onChange: set('outro') }),
+				el(c.TextControl, { label: 'Knopf-Text (optional)', value: a.btnText, onChange: set('btnText') }),
+				el(c.TextControl, { label: 'Knopf-Link', value: a.btnUrl, onChange: set('btnUrl') })
+			);
+		},
+		{ html: false, align: ['full'] });
 
 	dynamicBlock('meit/werkzeuge', 'Werkzeug-Vitrine (alle Selbsttests)', 'screenoptions',
 		'Alle kostenlosen Selbsttests als Kachel-Raster mit kleinen Live-Vorschauen: Sicherheits-Check, E-Mail-, Website-, NIS2-, Backup-, Passwort- und Support-Ende-Check, Phishing-Test, Ausfallkosten-Rechner, Lexikon, Sicherheitsprofil und IT-Notfall. Mit „Nur diese Werkzeuge“ und Anordnung „Reihe“ auch als kurze, passende Auswahl auf einer Leistungsseite. Adressen kommen automatisch aus den Seiten.',
