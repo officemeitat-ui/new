@@ -292,7 +292,7 @@ function meit_story_scene( $scene, $uid ) {
 				<path d="M6 6 L12 12" />
 			</g>
 		</g>
-		<text class="st-label" x="262" y="118" text-anchor="middle"><?php echo esc_html( $t['soc'] ); ?></text>
+		<text class="st-label st-label--soc" x="262" y="118" text-anchor="middle"><?php echo esc_html( $t['soc'] ); ?></text>
 
 		<g class="st-hub" transform="translate(262 205)">
 			<rect class="st-node" x="-24" y="-14" width="48" height="28" rx="8" />
@@ -312,13 +312,13 @@ function meit_story_scene( $scene, $uid ) {
 			</g>
 			<path class="st-lap__ok" d="M-11 -9 L-3 -1 L12 -17" />
 		</g>
-		<text class="st-label" x="112" y="270" text-anchor="middle"><?php echo esc_html( $t['lap'] ); ?></text>
+		<text class="st-label st-label--lap" x="112" y="270" text-anchor="middle"><?php echo esc_html( $t['lap'] ); ?></text>
 		<g class="st-tag" transform="translate(112 300)">
-			<rect x="-56" y="-14" width="112" height="28" rx="14" />
+			<rect x="-68" y="-14" width="136" height="28" rx="14" />
 			<text y="5" text-anchor="middle"><?php echo esc_html( $t['tag'] ); ?></text>
 		</g>
 		<g class="st-tag st-tag--iso" transform="translate(112 300)">
-			<rect x="-46" y="-14" width="92" height="28" rx="14" />
+			<rect x="-54" y="-14" width="108" height="28" rx="14" />
 			<text y="5" text-anchor="middle"><?php echo esc_html( $t['iso'] ); ?></text>
 		</g>
 

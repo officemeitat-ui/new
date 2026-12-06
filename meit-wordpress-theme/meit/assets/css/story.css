@@ -346,9 +346,16 @@ body:has(.site-header.is-hidden:not(.is-menu-open):not(:focus-within)) .meit-sto
 		border-radius: 22px;
 	}
 	.meit-story__svg {
-		max-height: 25vh;
+		max-height: 30vh;
 		margin: 0 auto;
 	}
+	/* Die Grafik ist hier stark verkleinert (ca. 60 %): Beschriftungen größer, damit sie lesbar bleiben */
+	.meit-story .st-label { font-size: 17px; letter-spacing: 0.03em; }
+	.meit-story .st-label--soc { transform: translateY(9px); }
+	.meit-story .st-label--lap { transform: translateY(6px); }
+	.meit-story .st-night { font-size: 17px; letter-spacing: 0.06em; }
+	.meit-story .st-tag text { font-size: 16.5px; }
+	.meit-story .st-report text { font-size: 16px; }
 	.meit-story__now {
 		margin: 0.2rem 0.3rem 0.5rem;
 		font-size: 0.95rem;

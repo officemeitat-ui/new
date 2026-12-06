@@ -531,7 +531,7 @@ function meit_content_posts() {
 	$posts['microsoft-365-absichern'] = array(
 		'title'    => 'Microsoft 365 absichern: 8 Einstellungen, die jeder Betrieb prüfen sollte',
 		'category' => array( 'Microsoft 365', 'microsoft-365' ),
-		'image'    => 'm365-laptop',
+		'image'    => 'ratgeber-m365',
 		'excerpt'  => 'Microsoft 365 ist sicher – wenn es richtig eingestellt ist. Diese acht Punkte schließen die häufigsten Lücken in kleinen Betrieben: von der Zwei-Faktor-Anmeldung über Admin-Konten bis zur eigenen Datensicherung.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Microsoft 365 absichern: 8 Einstellungen für Betriebe | ME-IT',

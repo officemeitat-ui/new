@@ -83,8 +83,9 @@ function meit_import_media( $update_alt = true ) {
 	require_once ABSPATH . 'wp-admin/includes/media.php';
 	require_once ABSPATH . 'wp-admin/includes/image.php';
 
-	$log   = array();
-	$added = 0;
+	$log      = array();
+	$added    = 0;
+	$upgraded = 0;
 	foreach ( meit_media_manifest() as $key => $item ) {
 		$id = meit_media_id( $key );
 		if ( ! $id ) {
@@ -117,6 +118,9 @@ function meit_import_media( $update_alt = true ) {
 			$update = true;
 		} else {
 			$update = $update_alt;
+			if ( meit_media_upgrade_file( $id, $item ) ) {
+				++$upgraded;
+			}
 		}
 		if ( $update ) {
 			update_post_meta( $id, '_wp_attachment_image_alt', $item['alt'] );
@@ -130,7 +134,50 @@ function meit_import_media( $update_alt = true ) {
 		}
 	}
 	$log[] = sprintf( '✓ Bilder: %d neu in der Mediathek, %d insgesamt mit Alt-Text.', $added, count( meit_media_manifest() ) );
+	if ( $upgraded ) {
+		$log[] = sprintf( '✓ Bilder: %d in höherer Auflösung ersetzt (gleicher Dateiname, Unterformate neu erzeugt).', $upgraded );
+	}
 	return $log;
+}
+
+/**
+ * Theme-Bild in der Mediathek durch die größere Fassung aus dem Theme ersetzen.
+ *
+ * Nur wenn es eindeutig die ältere Fassung desselben Theme-Bilds ist: gleicher Dateiname (ggf. mit
+ * WordPress-Zähler -1, -2 …), gleiches Seitenverhältnis und kleiner als die Fassung im Theme. Ein in
+ * der Mediathek selbst ausgetauschtes Bild bleibt unberührt. Der Dateiname bleibt gleich, die
+ * Unterformate werden neu erzeugt; Verweise in Seiten funktionieren weiter.
+ *
+ * @param int   $id   Anhang-ID.
+ * @param array $item Eintrag aus media.json.
+ * @return bool Ersetzt.
+ */
+function meit_media_upgrade_file( $id, $item ) {
+	if ( empty( $item['width'] ) || empty( $item['height'] ) ) {
+		return false;
+	}
+	$meta   = wp_get_attachment_metadata( $id );
+	$file   = get_attached_file( $id );
+	$source = MEIT_DIR . '/content/media/' . $item['file'];
+	if ( ! is_array( $meta ) || empty( $meta['width'] ) || empty( $meta['height'] ) || ! $file || ! file_exists( $file ) || ! file_exists( $source ) ) {
+		return false;
+	}
+	if ( (int) $item['width'] <= (int) $meta['width'] ) {
+		return false;
+	}
+	if ( preg_replace( '/-\d+(\.[a-z0-9]+)$/i', '$1', wp_basename( $file ) ) !== $item['file'] && wp_basename( $file ) !== $item['file'] ) {
+		return false;
+	}
+	$ratio_old = $meta['width'] / $meta['height'];
+	$ratio_new = $item['width'] / $item['height'];
+	if ( abs( $ratio_old / $ratio_new - 1 ) > 0.01 ) {
+		return false;
+	}
+	if ( ! wp_is_writable( dirname( $file ) ) || ! copy( $source, $file ) ) {
+		return false;
+	}
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+	return true;
 }
 
 /**
@@ -161,4 +208,50 @@ add_filter(
 		}
 		return 0;
 	}
+);
+
+/*
+ * Karten „Für wen wir arbeiten“ (Gruppe mit Klasse meit-spot): Das Bild füllt eine hohe, schmale
+ * Karte (object-fit: cover). Der Browser wählt aus srcset aber nach der Breite der Karte und lädt so
+ * eine zu kleine Variante (z. B. 1024 px breit, 349 px hoch für eine 558 px hohe Karte) – das Bild
+ * wird hochgezogen und unscharf. Hier bekommt das Bild die Originaldatei ohne srcset. Gilt auch für
+ * bereits angelegte Seiten, ohne neuen Import.
+ */
+add_filter(
+	'render_block_core/group',
+	function ( $html, $block ) {
+		$cls = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+		if ( ! preg_match( '/(^|\s)meit-spot(\s|$)/', $cls ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $html;
+		}
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( ! $tags->next_tag( 'img' ) ) {
+			return $html;
+		}
+		$img_cls = (string) $tags->get_attribute( 'class' );
+		if ( ! preg_match( '/wp-image-(\d+)/', $img_cls, $m ) ) {
+			return $html;
+		}
+		$full = wp_get_attachment_image_src( (int) $m[1], 'full' );
+		if ( ! $full ) {
+			return $html;
+		}
+		$tags->set_attribute( 'src', $full[0] );
+		$tags->set_attribute( 'width', (string) $full[1] );
+		$tags->set_attribute( 'height', (string) $full[2] );
+		$tags->remove_attribute( 'srcset' );
+		$tags->remove_attribute( 'sizes' );
+		$tags->add_class( 'meit-spot__img' );
+		return $tags->get_updated_html();
+	},
+	10,
+	2
+);
+add_filter(
+	'wp_img_tag_add_srcset_and_sizes_attr',
+	function ( $add, $image ) {
+		return false !== strpos( $image, 'meit-spot__img' ) ? false : $add;
+	},
+	10,
+	2
 );

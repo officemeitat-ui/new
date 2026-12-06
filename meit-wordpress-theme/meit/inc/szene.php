@@ -98,7 +98,8 @@ function meit_sz_chip( $x, $y, $icon, $s = 32, $cls = '' ) {
 function meit_sz_pill( $cx, $y, $text, $cls = '', $icon = '', $left = false ) {
 	$w = (int) round( mb_strlen( $text ) * 6.5 + ( $icon ? 36 : 22 ) );
 	$x = $left ? $cx : (int) round( $cx - $w / 2 );
-	$o = '<g class="sz-pill ' . esc_attr( $cls ) . '"><rect x="' . $x . '" y="' . $y . '" width="' . $w . '" height="22" rx="11"/>';
+	// sz-pill--l: links verankert. szene.js verbreitert Pillen, wenn die Schrift am Handy größer ist.
+	$o = '<g class="sz-pill' . ( $left ? ' sz-pill--l' : '' ) . ( $cls ? ' ' . esc_attr( $cls ) : '' ) . '"><rect x="' . $x . '" y="' . $y . '" width="' . $w . '" height="22" rx="11"/>';
 	if ( $icon ) {
 		$o .= meit_sz_ico( $icon, $x + 9, $y + 4, 14 );
 		$o .= meit_sz_t( $x + 27, $y + 15, $text, 'sz-pill-t' );
@@ -416,7 +417,7 @@ function meit_sz_art_virt() {
 	$o .= meit_sz_g( 's2 u4 sz-pop', meit_sz_pill( 210, 60, '3 Server auf 1 Maschine', 'sz-pill--acc' ), '--sd:1s' );
 	foreach ( $servers as $i => $s ) {
 		$box = '<g class="h1">' . meit_sz_box( $s[0], 34, 100, 80, 'server', $s[1] ) . '</g>';
-		$o  .= meit_sz_g( 'm2', $box, '--tx:' . $s[2] . 'px;--ty:162px;--ts:.7;--sd:' . ( 0.15 + $i * 0.15 ) . 's' );
+		$o  .= meit_sz_g( 'm2 sz-shrink', $box, '--tx:' . $s[2] . 'px;--ty:162px;--ts:.7;--sd:' . ( 0.15 + $i * 0.15 ) . 's' );
 	}
 
 	// Schritt 3: Sicherung jeder VM.
@@ -813,7 +814,7 @@ function meit_sz_art_cyber() {
 	$fix  = array( 'Updates', 'EDR', 'Notfallplan' );
 	foreach ( $fix as $i => $f ) {
 		$y   = 60 + $i * 17;
-		$c2 .= meit_sz_t( 14, $y + 4, $f, 'sz-sub sz-sub--ink' ) . '<rect class="sz-track" x="86" y="' . ( $y - 3 ) . '" width="78" height="7" rx="3.5"/><rect class="sz-fill sz-fill--grow" x="86" y="' . ( $y - 3 ) . '" width="78" height="7" rx="3.5" style="animation-delay:' . ( 0.2 + $i * 0.3 ) . 's"/>';
+		$c2 .= meit_sz_t( 14, $y + 4, $f, 'sz-sub sz-sub--ink' ) . '<rect class="sz-track" x="96" y="' . ( $y - 3 ) . '" width="74" height="7" rx="3.5"/><rect class="sz-fill sz-fill--grow" x="96" y="' . ( $y - 3 ) . '" width="74" height="7" rx="3.5" style="animation-delay:' . ( 0.2 + $i * 0.3 ) . 's"/>';
 	}
 	$c2 .= '</g>';
 	$o  .= meit_sz_g( 's3 sz-pop h3', $c2 );
@@ -844,7 +845,7 @@ function meit_sz_art_video() {
 	$o .= meit_sz_g( 's3', '<path class="sz-flow sz-flow--on" d="M214 140C258 140 296 128 330 112"/>' );
 	$ph  = '<rect class="sz-card sz-dev" x="330" y="24" width="76" height="140" rx="14"/><rect class="sz-screen" x="336" y="36" width="64" height="104" rx="6"/>';
 	$ph .= '<path class="sz-mini" d="M346 100L368 84L390 100M350 98V122H386V98"/><rect class="sz-mini-door" x="363" y="110" width="10" height="12" rx="1"/>';
-	$ph .= '<g class="sz-live"><rect x="342" y="42" width="34" height="14" rx="7"/><circle cx="350" cy="49" r="3"/><text x="355" y="52.5">LIVE</text></g><rect class="sz-skel" x="356" y="150" width="24" height="4" rx="2"/>';
+	$ph .= '<g class="sz-live"><rect x="340" y="41" width="50" height="16" rx="8"/><circle cx="348" cy="49" r="3"/><text x="354" y="53.2">LIVE</text></g><rect class="sz-skel" x="356" y="150" width="24" height="4" rx="2"/>';
 	$o  .= meit_sz_g( 's3 sz-pop h3', $ph, '--sd:.15s' );
 	// Schritt 4: Aufzeichnung.
 	$o .= meit_sz_g( 's4 sz-pop h4', meit_sz_node( 214, 20, 104, 40, 'hard-drive', 'lokal' ), '--sd:.1s' );

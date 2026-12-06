@@ -164,64 +164,64 @@
   "alt": "Rote Securepoint-Firewall-Appliance, in der Hand gehalten, vor einem Serverschrank (Symbolbild)",
   "title": "Securepoint Firewall",
   "symbolbild": true,
-  "width": 1100,
-  "height": 1100
+  "width": 1254,
+  "height": 1254
  },
  "firewall-blackdwarf": {
   "file": "securepoint-black-dwarf-g5-firewall.webp",
   "alt": "Securepoint Black Dwarf G5 Firewall auf einem Bürotisch (Symbolbild)",
   "title": "Securepoint Black Dwarf G5",
   "symbolbild": true,
-  "width": 1000,
-  "height": 1000
+  "width": 1024,
+  "height": 1024
  },
  "eset": {
   "file": "eset-protect-endpoint-security.webp",
   "alt": "Verpackung von ESET PROTECT Advanced neben einem Laptop mit Sicherheitskonsole (Symbolbild)",
   "title": "ESET Endpoint Security",
   "symbolbild": true,
-  "width": 1100,
-  "height": 1100
+  "width": 1254,
+  "height": 1254
  },
  "monitoring": {
   "file": "it-monitoring-dashboard.webp",
   "alt": "Mehrere Monitore mit Dashboards zur Überwachung von Servern und Netzwerk (Symbolbild)",
   "title": "IT-Monitoring",
   "symbolbild": true,
-  "width": 1100,
-  "height": 1100
+  "width": 1254,
+  "height": 1254
  },
  "hyperv": {
   "file": "hyper-v-virtuelle-maschinen-uebersicht.webp",
   "alt": "Schematische Hyper-V-Übersicht mit mehreren virtuellen Maschinen und Auslastungsanzeigen (Symbolbild)",
   "title": "Hyper-V Übersicht",
   "symbolbild": true,
-  "width": 1300,
-  "height": 867
+  "width": 1536,
+  "height": 1024
  },
  "cloud-backup-veeam": {
   "file": "backup-veeam-nas-hornetsecurity.webp",
   "alt": "Laptop mit Veeam-Oberfläche, NAS-Speicher und Hornetsecurity 365 Total Protection (Symbolbild)",
   "title": "Backup mit Veeam und NAS",
   "symbolbild": true,
-  "width": 1300,
-  "height": 867
+  "width": 1536,
+  "height": 1024
  },
  "drucker-geraete": {
   "file": "multifunktionsdrucker-buero.webp",
   "alt": "Zwei Multifunktionsdrucker in einem Büro, an einem wird gerade gearbeitet",
   "title": "Multifunktionsdrucker",
   "symbolbild": false,
-  "width": 1200,
-  "height": 675
+  "width": 1366,
+  "height": 768
  },
  "server-techniker": {
   "file": "techniker-serverschrank.webp",
   "alt": "Techniker arbeitet an einem Serverschrank (Symbolbild)",
   "title": "Serverbetreuung",
   "symbolbild": false,
-  "width": 1200,
-  "height": 960
+  "width": 1500,
+  "height": 1200
  },
  "m365-laptop": {
   "file": "microsoft-365-apps-laptop.webp",
@@ -236,24 +236,24 @@
   "alt": "Finger wählt eine Nummer auf einem VoIP-Tischtelefon",
   "title": "VoIP-Tischtelefon",
   "symbolbild": false,
-  "width": 1200,
-  "height": 960
+  "width": 1500,
+  "height": 1200
  },
  "video-app": {
   "file": "videoueberwachung-live-bild-smartphone.webp",
   "alt": "Laptop und Smartphone zeigen Live-Bilder mehrerer Überwachungskameras",
   "title": "Live-Bild der Kameras am Handy",
   "symbolbild": false,
-  "width": 1300,
-  "height": 731
+  "width": 1366,
+  "height": 768
  },
  "backup-privat-cloud": {
   "file": "cloud-backup-privat-laptop.webp",
   "alt": "Laptop auf einem Schreibtisch, darüber ein Cloud-Symbol mit Schloss (Symbolbild)",
   "title": "Cloud-Backup für zuhause",
   "symbolbild": true,
-  "width": 1400,
-  "height": 700
+  "width": 1600,
+  "height": 800
  },
  "startup-notizbuch": {
   "file": "it-startpaket-gruender.webp",
@@ -268,8 +268,8 @@
   "alt": "Zwei WLAN-Access-Points vor einem Netzwerk-Switch im Serverraum (Symbolbild)",
   "title": "Access Points und Switch",
   "symbolbild": true,
-  "width": 1200,
-  "height": 868
+  "width": 1415,
+  "height": 1024
  },
  "hero-hardware": {
   "file": "hardware-verkauf-pc-laptop-server-hallein.webp",
@@ -318,6 +318,14 @@
   "symbolbild": true,
   "width": 861,
   "height": 657
+ },
+ "ratgeber-m365": {
+  "file": "microsoft-365-absichern-laptop-schloss.webp",
+  "alt": "Laptop mit Schloss-Symbol auf dem Bildschirm, daneben ein Vorhängeschloss, im Hintergrund ein Serverraum (Symbolbild)",
+  "title": "Microsoft 365 absichern",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
  },
  "ratgeber-2fa": {
   "alt": "Zwei-Faktor-Anmeldung mit Zahlenabgleich: Die Anmeldeseite zeigt die Zahl 42, das Handy fragt in der Authenticator-App nach genau dieser Zahl; daneben Passkey und FIDO2-Sicherheitsschlüssel (Grafik)",

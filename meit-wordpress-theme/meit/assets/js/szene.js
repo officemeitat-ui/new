@@ -10,10 +10,51 @@
 	'use strict';
 
 	var doc = document;
-	if (!doc.documentElement.classList.contains('fx')) { return; }
 	var boxes = doc.querySelectorAll('[data-meit-szene]');
 	if (!boxes.length) { return; }
 	var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+
+	// Pillen an die Schrift anpassen: Am Handy ist die Schrift größer (Klasse sz-fit, szene.css),
+	// die Breite aus PHP ist für die kleinere Schrift gerechnet. Pillen werden nur breiter, nie schmaler;
+	// mittige Pillen wachsen nach beiden Seiten, links verankerte (sz-pill--l) nach rechts.
+	var fitPills = function () {
+		each(boxes, function (box) {
+			box.classList.add('sz-fit');
+			each(box.querySelectorAll('.sz-pill'), function (g) {
+				var r = g.querySelector('rect');
+				var t = g.querySelector('.sz-pill-t');
+				if (!r || !t || !t.getComputedTextLength) { return; }
+				var ico = g.querySelector('svg');
+				var d = g.dataset;
+				if (!d.w) {
+					d.w = r.getAttribute('width');
+					d.x = r.getAttribute('x');
+					d.tx = t.getAttribute('x');
+					d.ix = ico ? ico.getAttribute('x') : '';
+				}
+				var w0 = parseFloat(d.w);
+				var len = t.getComputedTextLength();
+				var grow = len > 0 ? Math.max(0, Math.ceil(len + (ico ? 38 : 22)) - w0) : 0;
+				var shift = g.classList.contains('sz-pill--l') ? 0 : grow / 2;
+				var x = parseFloat(d.x) - shift;
+				r.setAttribute('x', String(x));
+				r.setAttribute('width', String(w0 + grow));
+				if (ico) {
+					ico.setAttribute('x', String(parseFloat(d.ix) - shift));
+					t.setAttribute('x', String(parseFloat(d.tx) - shift));
+				} else {
+					t.setAttribute('x', String(x + (w0 + grow) / 2));
+				}
+			});
+		});
+	};
+	if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(fitPills); } else { fitPills(); }
+	if (window.matchMedia) {
+		var mq = window.matchMedia('(max-width: 600px)');
+		if (mq.addEventListener) { mq.addEventListener('change', fitPills); }
+	}
+
+	if (!doc.documentElement.classList.contains('fx')) { return; }
 
 	each(boxes, function (box) {
 		var items = box.querySelectorAll('.sz__step');

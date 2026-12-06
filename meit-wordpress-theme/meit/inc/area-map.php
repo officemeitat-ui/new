@@ -82,11 +82,12 @@ function meit_render_einzugsgebiet( $atts ) {
 		$river_d .= ( $i ? ' L' : 'M' ) . $q[0] . ' ' . $q[1];
 	}
 
+	// Ring-Beschriftung rechts oben im Winkel von 30° – dort liegt kein Ort (bei 45° verdeckte „Puch bei Hallein“ die „5 km“).
 	$rings = '';
 	foreach ( array( 5, 10, 15, 20 ) as $km ) {
 		$r      = round( $km * $km_px, 1 );
 		$rings .= '<circle class="meit-area__ring" cx="' . $c[0] . '" cy="' . $c[1] . '" r="' . $r . '" />';
-		$rings .= '<text class="meit-area__ring-label" x="' . round( $c[0] + $r * 0.71 + 4, 1 ) . '" y="' . round( $c[1] - $r * 0.71 - 4, 1 ) . '">' . $km . ' km</text>';
+		$rings .= '<text class="meit-area__ring-label" x="' . round( $c[0] + $r * 0.866 + 4, 1 ) . '" y="' . round( $c[1] - $r * 0.5 - 4, 1 ) . '">' . $km . ' km</text>';
 	}
 
 	$lines = '';

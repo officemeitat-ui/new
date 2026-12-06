@@ -650,12 +650,20 @@ function meit_b_statement( $eyebrow, $html, $note = '', $buttons = '', $anchor =
 
 /**
  * Karte für den Horizontal-Scroll („Spotlight“): Bild im Hintergrund, Text unten.
+ *
+ * Das Bild füllt eine hohe, schmale Karte (object-fit: cover) und wird deshalb in voller Größe
+ * eingebunden. $focus wählt den Ausschnitt von links (0) bis rechts (100), z. B. 90 für ein
+ * Panorama mit dem Motiv am rechten Rand (Klasse meit-fokus-90, siehe content.css).
  */
-function meit_b_spot( $img, $eyebrow, $title, $text, $link_text = '', $url = '' ) {
+function meit_b_spot( $img, $eyebrow, $title, $text, $link_text = '', $url = '', $focus = null ) {
+	$opts = array( 'size' => 'full' );
+	if ( null !== $focus ) {
+		$opts['class'] = 'meit-fokus-' . (int) $focus;
+	}
 	return meit_b_group(
 		array_filter(
 			array(
-				meit_b_image( $img, array( 'size' => 'large' ) ),
+				meit_b_image( $img, $opts ),
 				meit_b_p( $eyebrow, 'eyebrow' ),
 				meit_b_h( $title, 3 ),
 				meit_b_p( $text ),

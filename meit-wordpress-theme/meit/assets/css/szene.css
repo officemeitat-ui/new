@@ -388,6 +388,10 @@
 	font-weight: 600;
 	fill: var(--sz-bad-text);
 }
+/* Verkleinert eingezogene Kästen (Virtualisierung): Beschriftung größer, damit sie nach dem Verkleinern lesbar bleibt */
+.sz-shrink .sz-label {
+	font-size: 15px;
+}
 
 /* Leitungen */
 .sz-wire {
@@ -745,7 +749,7 @@
 .sz-mini-door { fill: var(--sz-acc-dark); opacity: 0.6; }
 .sz-live rect { fill: #fff; }
 .sz-live circle { fill: var(--sz-bad); }
-.sz-live text { font-size: 8px; font-weight: 700; fill: var(--sz-bad-text); letter-spacing: 0.06em; }
+.sz-live text { font-size: 10px; font-weight: 700; fill: var(--sz-bad-text); letter-spacing: 0.03em; }
 .sz-rec { fill: var(--sz-bad); }
 .fx .sz.is-live :is(.sz-live circle, .sz-rec) {
 	animation: sz-blink 1.2s steps(2, jump-none) infinite;
@@ -759,12 +763,15 @@
 .sz-photo-m { fill: var(--sz-acc); opacity: 0.55; }
 .sz-photo-s { fill: #f5c451; }
 
-/* Handy: Die Grafik wird auf etwa 80 % verkleinert. Beschriftungen etwas größer setzen,
-   damit sie gut lesbar bleiben (mind. ca. 10 px), und dem Anhalten-Knopf einen eigenen
-   Streifen unter der Grafik geben, damit er nichts verdeckt. */
+/* Handy: Die Bühne reicht fast bis an den Bildschirmrand (8 px Abstand), damit die Grafik so groß
+   wie möglich bleibt (ca. 86 % der Originalgröße). Beschriftungen etwas größer setzen, damit sie
+   gut lesbar bleiben (mind. ca. 10,5 px), und dem Anhalten-Knopf einen eigenen Streifen unter der
+   Grafik geben, damit er nichts verdeckt. Pillen verbreitert szene.js passend zur größeren Schrift. */
 @media (max-width: 600px) {
 	.sz__stage {
-		padding: 8px 6px;
+		margin-inline: max(-1rem, calc((100% - 100vw) / 2 + 8px));
+		padding: 6px 4px;
+		border-radius: 22px;
 	}
 	.sz.is-js .sz__stage {
 		padding-bottom: 44px;
@@ -776,12 +783,13 @@
 		height: 30px;
 	}
 	.sz-label { font-size: 13.5px; }
-	.sz-sub { font-size: 12px; }
-	.sz-sub--ink { font-size: 12.5px; }
-	.sz-ghost-t { font-size: 12.5px; }
+	.sz-sub { font-size: 12.5px; }
+	.sz-sub--ink { font-size: 13px; }
+	.sz-ghost-t { font-size: 13px; }
 	.sz-pill-t { font-size: 11.5px; }
-	.sz-num-t { font-size: 12px; }
-	.sz-live text { font-size: 9.5px; letter-spacing: 0.02em; }
+	.sz.sz-fit .sz-pill-t { font-size: 12.5px; }
+	.sz-num-t { font-size: 12.5px; }
+	.sz-live text { font-size: 12px; letter-spacing: 0.02em; }
 }
 
 /* Schleifen anhalten, solange die Szene nicht im Bild ist */

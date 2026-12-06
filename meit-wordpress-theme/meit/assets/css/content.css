@@ -2241,8 +2241,8 @@ dl.meit-legal-data dt {
 	stroke-dasharray: 3 5;
 }
 .meit-area__ring-label {
-	fill: rgba(195, 205, 219, 0.55);
-	font: 600 10px var(--font-display);
+	fill: rgba(195, 205, 219, 0.6);
+	font: 600 11.5px var(--font-display);
 	letter-spacing: 0.08em;
 }
 .meit-area__river {
@@ -2253,8 +2253,8 @@ dl.meit-legal-data dt {
 	stroke-linejoin: round;
 }
 .meit-area__river-label {
-	fill: rgba(120, 170, 255, 0.7);
-	font: italic 600 11px var(--font-display);
+	fill: rgba(120, 170, 255, 0.75);
+	font: italic 600 12px var(--font-display);
 	letter-spacing: 0.1em;
 }
 .meit-area__line {
@@ -2886,3 +2886,19 @@ ul.is-style-todo > li::before {
 		transition: none;
 	}
 }
+
+/* ---------- Bildausschnitt für Bilder, die eine Fläche füllen ----------
+   Bild-Block → Erweitert → Zusätzliche CSS-Klasse(n), z. B. „meit-fokus-90“: zeigt den Ausschnitt
+   90 % von links (0 = linker Rand, 50 = Mitte, 100 = rechter Rand). Wirkt, wo ein Bild eine Fläche
+   ausfüllt und beschnitten wird, etwa in den Karten „Für wen wir arbeiten“ auf der Startseite. */
+.meit-fokus-0 img { object-position: 0% 50%; }
+.meit-fokus-10 img { object-position: 10% 50%; }
+.meit-fokus-20 img { object-position: 20% 50%; }
+.meit-fokus-30 img { object-position: 30% 50%; }
+.meit-fokus-40 img { object-position: 40% 50%; }
+.meit-fokus-50 img { object-position: 50% 50%; }
+.meit-fokus-60 img { object-position: 60% 50%; }
+.meit-fokus-70 img { object-position: 70% 50%; }
+.meit-fokus-80 img { object-position: 80% 50%; }
+.meit-fokus-90 img { object-position: 90% 50%; }
+.meit-fokus-100 img { object-position: 100% 50%; }

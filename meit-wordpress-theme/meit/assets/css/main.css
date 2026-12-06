@@ -2330,7 +2330,7 @@ meit-nw {
 	position: relative;
 	display: grid;
 	place-items: center;
-	width: clamp(9rem, 16vw, 13rem);
+	width: clamp(10rem, 16vw, 13rem);
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background: var(--cyan);
@@ -2394,8 +2394,10 @@ meit-nw {
 	.cta-band__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	/* Einspaltig ist Platz: Kreis etwas größer, damit der umlaufende Text lesbar bleibt (ca. 12,5 px) */
 	.cta-band__circle {
 		justify-self: start;
+		width: 11.5rem;
 	}
 	.cta-band__facts {
 		grid-template-columns: minmax(0, 1fr);
