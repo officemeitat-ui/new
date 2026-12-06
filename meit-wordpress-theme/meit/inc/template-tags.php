@@ -512,6 +512,38 @@ add_filter(
 );
 
 /**
+ * Quellenlisten: Statt der vollen Adresse („bmi.gv.at/504/berichte/139_2026_…pdf“) zeigt der Link
+ * nur die Website und ob es ein PDF ist („bmi.gv.at · PDF“). Das Ziel des Links bleibt gleich.
+ * Gilt nur für Links, deren Text die Adresse selbst ist – eigene Linktexte bleiben unverändert.
+ */
+add_filter(
+	'render_block_core/list',
+	function ( $html, $block ) {
+		$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
+		if ( false === strpos( $class, 'meit-sources' ) || is_admin() ) {
+			return $html;
+		}
+		return preg_replace_callback(
+			'#(<a\s[^>]*href="(https?://[^"]+)"[^>]*>)([^<]+)</a>#i',
+			function ( $m ) {
+				$url  = html_entity_decode( $m[2], ENT_QUOTES );
+				$bare = preg_replace( '#^https?://(www\.)?#i', '', $url );
+				$text = html_entity_decode( trim( $m[3] ), ENT_QUOTES );
+				if ( $text !== $bare && $text !== $url ) {
+					return $m[0];
+				}
+				$host  = preg_replace( '#^www\.#i', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
+				$label = $host . ( preg_match( '#\.pdf($|\?)#i', $url ) ? ' · PDF' : '' );
+				return $m[1] . esc_html( $label ) . '</a>';
+			},
+			$html
+		);
+	},
+	10,
+	2
+);
+
+/**
  * Öffnungszeiten als HTML-Zeilen.
  *
  * @return string

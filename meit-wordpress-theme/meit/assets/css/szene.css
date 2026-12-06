@@ -759,6 +759,31 @@
 .sz-photo-m { fill: var(--sz-acc); opacity: 0.55; }
 .sz-photo-s { fill: #f5c451; }
 
+/* Handy: Die Grafik wird auf etwa 80 % verkleinert. Beschriftungen etwas größer setzen,
+   damit sie gut lesbar bleiben (mind. ca. 10 px), und dem Anhalten-Knopf einen eigenen
+   Streifen unter der Grafik geben, damit er nichts verdeckt. */
+@media (max-width: 600px) {
+	.sz__stage {
+		padding: 8px 6px;
+	}
+	.sz.is-js .sz__stage {
+		padding-bottom: 44px;
+	}
+	.sz__pause {
+		right: 10px;
+		bottom: 8px;
+		width: 30px;
+		height: 30px;
+	}
+	.sz-label { font-size: 13.5px; }
+	.sz-sub { font-size: 12px; }
+	.sz-sub--ink { font-size: 12.5px; }
+	.sz-ghost-t { font-size: 12.5px; }
+	.sz-pill-t { font-size: 11.5px; }
+	.sz-num-t { font-size: 12px; }
+	.sz-live text { font-size: 9.5px; letter-spacing: 0.02em; }
+}
+
 /* Schleifen anhalten, solange die Szene nicht im Bild ist */
 .sz:not(.is-live) svg * {
 	animation-play-state: paused !important;

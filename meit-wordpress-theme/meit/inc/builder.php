@@ -393,10 +393,24 @@ function meit_render_impressum_daten() {
 		__( 'Kammer', 'meit' )                            => meit_opt( 'chamber' ),
 		__( 'Anwendbare Rechtsvorschriften', 'meit' )     => 'Gewerbeordnung (GewO), abrufbar unter <a href="https://www.ris.bka.gv.at" target="_blank" rel="noopener">www.ris.bka.gv.at</a>',
 	);
+	// Leere Angaben: Besucher sehen keinen Platzhaltertext („bitte ergänzen“ wirkt unfertig),
+	// angemeldete Administratoren einen deutlichen Hinweis, was noch fehlt.
+	$admin = current_user_can( 'edit_theme_options' );
+	$empty = function ( $v ) {
+		return '' === trim( wp_strip_all_tags( (string) $v ) );
+	};
+	if ( $empty( meit_opt( 'trade' ) ) && ! $admin ) {
+		unset( $rows[ __( 'Verliehen in', 'meit' ) ] );
+	}
 	$out = '<dl ' . get_block_wrapper_attributes( array( 'class' => 'meit-legal-data' ) ) . '>';
 	foreach ( $rows as $label => $value ) {
-		$value = trim( wp_strip_all_tags( (string) $value ) ) === '' ? '<em>' . esc_html__( 'bitte im Customizer ergänzen', 'meit' ) . '</em>' : $value;
-		$out  .= '<dt>' . esc_html( $label ) . '</dt><dd>' . wp_kses_post( $value ) . '</dd>';
+		if ( $empty( $value ) ) {
+			if ( ! $admin ) {
+				continue;
+			}
+			$value = '<em class="meit-legal-data__missing">' . esc_html__( 'Fehlt noch – bitte im Customizer unter „ME-IT Firmendaten“ ergänzen (nur für Administratoren sichtbar)', 'meit' ) . '</em>';
+		}
+		$out .= '<dt>' . esc_html( $label ) . '</dt><dd>' . wp_kses_post( $value ) . '</dd>';
 	}
 	return $out . '</dl>';
 }

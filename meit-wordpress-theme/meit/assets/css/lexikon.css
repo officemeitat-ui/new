@@ -186,7 +186,12 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 	font-weight: 600;
 	line-height: 0.95;
 	letter-spacing: -0.03em;
+	white-space: nowrap;
 	transition: top 0.35s var(--ease);
+}
+/* „0–9“ ist breiter als ein Buchstabe: kleiner setzen, damit es in die Spalte passt */
+.meit-lex #lexikon-0-9-h {
+	font-size: clamp(1.6rem, 3.4vw, 2.6rem);
 }
 
 .meit-lex__list {
@@ -369,6 +374,11 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 
 /* ---------- Erklärungen im Text ---------- */
 
+/* Begriff + folgendes Satzzeichen (lexikon.js) – als echtes Inline-Element, damit der Umbruch davor sicher entfällt */
+meit-nw.meit-term-nw {
+	display: inline;
+	white-space: nowrap;
+}
 .entry-content .meit-term {
 	display: inline;
 	min-height: 0;
@@ -466,7 +476,7 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 	margin-bottom: 0.15rem;
 	color: var(--cyan-2);
 	font-family: var(--font-display);
-	font-size: 0.7rem;
+	font-size: 0.74rem;
 	font-weight: 600;
 	letter-spacing: 0.16em;
 	text-transform: uppercase;

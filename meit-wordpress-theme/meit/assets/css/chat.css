@@ -379,7 +379,7 @@
 	padding: 0.1rem var(--a-pad) 0.7rem;
 	background: #fff;
 	color: var(--slate);
-	font-size: 0.74rem;
+	font-size: 0.8rem;
 	text-align: center;
 }
 
@@ -465,7 +465,7 @@
 .meit-assistant__fineprint {
 	margin: 0;
 	color: var(--slate);
-	font-size: 0.76rem;
+	font-size: 0.82rem;
 }
 .meit-assistant__fineprint a {
 	color: inherit;

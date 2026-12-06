@@ -159,7 +159,7 @@
 	border-radius: 999px;
 	background: rgba(var(--tq-rgb, 0, 188, 212), 0.13);
 	color: var(--cy-acc-dark);
-	font-size: 0.72rem;
+	font-size: 0.76rem;
 	font-style: normal;
 	font-weight: 650;
 	letter-spacing: 0.02em;
@@ -405,7 +405,7 @@
 .meit-cyb__gstate {
 	padding: 0.12rem 0.5rem;
 	border-radius: 999px;
-	font-size: 0.72rem;
+	font-size: 0.76rem;
 	font-weight: 700;
 	white-space: nowrap;
 }
@@ -548,7 +548,7 @@
 .meit-cyb__note {
 	display: flex;
 	gap: 0.6rem;
-	max-width: 52rem;
+	max-width: 72ch;
 	margin: 1.5rem 0 0;
 	color: var(--cy-text);
 	font-size: 0.85rem;

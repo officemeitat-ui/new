@@ -141,13 +141,15 @@
 }
 
 /* Seitenkopf mit Beitragsbild: Bild rechts sichtbar, links hell für die Schrift */
+/* Viele Symbolbilder tragen eigene Schrift (App-Namen, Etiketten): hinter dem Text deckend genug,
+   dass nichts davon mitgelesen wird – rechts bleibt das Bild sichtbar. */
 .meit-light .hero--default.has-image .hero__glow {
 	background:
-		linear-gradient(90deg, rgba(242, 251, 252, 0.97) 0%, rgba(242, 251, 252, 0.9) 42%, rgba(242, 251, 252, 0.35) 75%, rgba(242, 251, 252, 0.1) 100%);
+		linear-gradient(90deg, rgba(242, 251, 252, 0.98) 0%, rgba(242, 251, 252, 0.95) 46%, rgba(242, 251, 252, 0.55) 70%, rgba(242, 251, 252, 0.12) 100%);
 }
 @media (max-width: 960px) {
 	.meit-light .hero--default.has-image .hero__glow {
-		background: linear-gradient(180deg, rgba(242, 251, 252, 0.9) 0%, rgba(242, 251, 252, 0.94) 100%);
+		background: linear-gradient(180deg, rgba(242, 251, 252, 0.95) 0%, rgba(242, 251, 252, 0.97) 100%);
 	}
 }
 

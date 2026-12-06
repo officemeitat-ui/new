@@ -202,7 +202,8 @@ function meit_c_service_page( $p ) {
 	}
 	$parts[] = meit_b_section(
 		array(
-			meit_b_head( 'Ihre Vorteile', $p['benefits_title'], isset( $p['benefits_lead'] ) ? $p['benefits_lead'] : '' ),
+			// Dachzeile nicht doppelt („IHRE VORTEILE“ über „Ihre Vorteile“).
+			meit_b_head( 'Ihre Vorteile' === $p['benefits_title'] ? 'Warum ME-IT' : 'Ihre Vorteile', $p['benefits_title'], isset( $p['benefits_lead'] ) ? $p['benefits_lead'] : '' ),
 			meit_b_grid( $cards, '15rem' ),
 			! empty( $x['tip'] ) ? meit_b_tip( $x['tip'] ) : '',
 		),

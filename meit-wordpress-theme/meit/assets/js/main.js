@@ -20,17 +20,45 @@
 		if (doc.readyState === 'complete') { on(); } else { window.addEventListener('load', on); }
 	}());
 
-	/* ---------- Schlichte Tabellen: am Handy als Karten ---------- */
-	// Jede Zelle bekommt ihren Spaltenkopf als Beschriftung (content.css: .meit-compare--plain).
+	/* ---------- Vergleichstabellen: am Handy als Karten ---------- */
+	// Jede Zelle bekommt ihren Spaltenkopf als Beschriftung (content.css: .meit-compare, Handy-Ansicht).
 	// Nur im Browser – der gespeicherte Block bleibt unverändert und im Editor gültig.
-	$$('.meit-compare--plain table').forEach(function (t) {
+	$$('.meit-compare table').forEach(function (t) {
 		var heads = $$('thead th', t).map(function (th) { return th.textContent.trim(); });
+		var shortCells = true;
 		$$('tbody tr', t).forEach(function (tr) {
 			Array.prototype.forEach.call(tr.children, function (td, i) {
 				if (heads[i]) { td.setAttribute('data-label', heads[i]); }
+				if (i > 0 && td.textContent.trim().length > 12) { shortCells = false; }
 			});
 		});
+		// Häkchen-Tabellen (✓/–, kurze Werte): am Handy Beschriftung und Wert nebeneinander statt untereinander.
+		if (shortCells && t.parentNode) { t.parentNode.classList.add('meit-compare--matrix'); }
 	});
+
+	/* ---------- Wischbare Leisten: weicher Rand zeigt, dass es weitergeht ---------- */
+	// Reiter (IT-Notfall), Themenfilter (Warnungen), A–Z-Leiste (Lexikon): Der Rand blendet nur dort aus,
+	// wo noch etwas verborgen ist (main.css: .meit-scrollhint).
+	(function () {
+		var bars = [];
+		var update = function (el) {
+			var max = el.scrollWidth - el.clientWidth;
+			el.classList.toggle('has-more-left', max > 4 && el.scrollLeft > 4);
+			el.classList.toggle('has-more-right', max > 4 && el.scrollLeft < max - 4);
+		};
+		var init = function () {
+			$$('.meit-tabs__list, .meit-cw__filter, .meit-lex__az').forEach(function (el) {
+				if (bars.indexOf(el) !== -1) { return; }
+				bars.push(el);
+				el.classList.add('meit-scrollhint');
+				el.addEventListener('scroll', function () { update(el); }, { passive: true });
+				update(el);
+			});
+		};
+		init();
+		window.addEventListener('load', init);
+		window.addEventListener('resize', function () { bars.forEach(update); }, { passive: true });
+	}());
 
 	/* ---------- Später nachladen: Suche, Chat, Erklär-Kästchen ---------- */
 	// Diese Skripte braucht das erste Bild nicht (siehe meit_script_late() in inc/setup.php).
@@ -446,14 +474,15 @@
 				if (!hours || holidayName(d) || closedDay(d)) { continue; }
 				var o = toMin(hours[0]), c = toMin(hours[1]);
 				if (k === 0 && now.min >= o && now.min < c) {
-					return { open: true, text: 'Jetzt erreichbar · bis ' + hours[1] + ' Uhr' };
+					return { open: true, text: 'Jetzt erreichbar\u00a0· bis\u00a0' + hours[1] + '\u00a0Uhr' };
 				}
 				if (k === 0 && now.min < o) {
-					return { open: false, text: 'Öffnet heute um ' + hours[0] + ' Uhr' };
+					return { open: false, text: 'Öffnet heute um\u00a0' + hours[0] + '\u00a0Uhr' };
 				}
 				if (k === 0) { continue; }
-				var when = k === 1 ? 'morgen ab ' : (k < 7 ? WD[d.getUTCDay()] + ' ab ' : WDL[d.getUTCDay()] + ', ' + d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '. ab ');
-				return { open: false, text: (reason ? 'Heute ' + (reason === 'Betriebsurlaub' ? 'Betriebsurlaub' : 'Feiertag') + ' · wieder ' : 'Geschlossen · wieder ') + when + hours[0] + ' Uhr' };
+				// Geschützte Leerzeichen: „ab 07:30 Uhr“ bricht nicht mitten in der Angabe um.
+				var when = k === 1 ? 'morgen ab\u00a0' : (k < 7 ? WD[d.getUTCDay()] + ' ab\u00a0' : WDL[d.getUTCDay()] + ', ' + d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '. ab\u00a0');
+				return { open: false, text: (reason ? 'Heute ' + (reason === 'Betriebsurlaub' ? 'Betriebsurlaub' : 'Feiertag') + '\u00a0· wieder ' : 'Geschlossen\u00a0· wieder ') + when + hours[0] + '\u00a0Uhr' };
 			}
 			return null;
 		};

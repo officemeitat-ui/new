@@ -40,6 +40,21 @@ body {
 	text-rendering: optimizeLegibility;
 	font-feature-settings: "cv11", "ss01";
 }
+/* Ausgewogene Zeilen: kein einzelnes Wort allein in der letzten Zeile einer Überschrift,
+   keine Ein-Wort-Zeile am Ende eines Absatzes (geringe Spezifität, Blöcke dürfen überschreiben). */
+:where(h1, h2, h3, h4, h5, h6, summary, figcaption, .post-card__title, .article__toc a, .eyebrow) {
+	text-wrap: balance;
+}
+:where(p, li, dd, td, blockquote) {
+	text-wrap: pretty;
+}
+/* Fußnotenzeichen [1] vergrößern den Zeilenabstand nicht. */
+sup {
+	position: relative;
+	top: -0.45em;
+	line-height: 0;
+	vertical-align: baseline;
+}
 img,
 svg,
 video {
@@ -799,6 +814,12 @@ body.admin-bar .site-header {
 .hero--home {
 	min-height: max(100svh, 680px);
 }
+@media (max-width: 960px) {
+	/* Seitenkopf nur mit Text (z. B. Themen-Seiten im Ratgeber): so hoch wie der Inhalt, ohne leere Fläche */
+	.hero--default:not(:has(.hero__visual)):not(.has-image):not(.has-photo) {
+		min-height: 0;
+	}
+}
 .hero--light {
 	min-height: 0;
 	background: #fff linear-gradient(180deg, var(--mist), #fff);
@@ -904,12 +925,39 @@ body.admin-bar .site-header {
 	color: var(--cyan-2);
 }
 
+/* Wischbare Leisten (main.js): weicher Rand dort, wo noch Einträge verborgen sind */
+.meit-scrollhint.meit-scrollhint {
+	-webkit-mask-image: none;
+	mask-image: none;
+}
+.meit-scrollhint.meit-scrollhint.has-more-right {
+	-webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3.5rem), transparent);
+	mask-image: linear-gradient(90deg, #000 calc(100% - 3.5rem), transparent);
+}
+.meit-scrollhint.meit-scrollhint.has-more-left {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem);
+	mask-image: linear-gradient(90deg, transparent, #000 2.5rem);
+}
+.meit-scrollhint.meit-scrollhint.has-more-left.has-more-right {
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 3.5rem), transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 2.5rem, #000 calc(100% - 3.5rem), transparent);
+}
+
+/* Feinsatz (inc/typo.php): kurze Wortanfänge mit Bindestrich zusammenhalten (<meit-nw>) */
+/* Eigenes Element statt <span>, damit keine „… span“-Regel des Themes es trifft.
+   display: contents – die Hülle bildet keine eigene Box: In Flex- und Grid-Elementen
+   (Inhaltsverzeichnis, Brotkrumen, Knöpfe) bleibt der Text ein einziges Element. */
+meit-nw {
+	display: contents;
+	white-space: nowrap;
+}
+
 /* Brotkrumen (lange Artikeltitel am Ende einzeilig gekürzt) */
 .breadcrumbs li:last-child:not(:first-child) {
 	min-width: 0;
 	max-width: 100%;
 }
-.breadcrumbs li:last-child:not(:first-child) span {
+.breadcrumbs li:last-child:not(:first-child) > span {
 	display: block;
 	overflow: hidden;
 	max-width: min(40ch, 70vw);
@@ -931,7 +979,8 @@ body.admin-bar .site-header {
 	gap: 0.3rem;
 	color: #8d9bb0;
 }
-.breadcrumbs li + li::before {
+/* Trenner hängt am vorigen Eintrag: Bricht die Zeile um, beginnt sie mit einem Namen, nicht mit „/“. */
+.breadcrumbs li:not(:last-child)::after {
 	content: "/";
 	opacity: 0.5;
 }
@@ -1241,7 +1290,7 @@ body.admin-bar .site-header {
 }
 .float-chip--b {
 	right: -1.5rem;
-	top: -1.2rem;
+	top: -2.4rem; /* über der Karte, verdeckt das LIVE-Schild nicht */
 	animation-delay: -3s;
 }
 .float-chip--b .meit-svg {
@@ -2590,6 +2639,31 @@ body.admin-bar .site-header {
 	grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 	gap: 1.5rem;
 }
+/* Nur ein oder zwei Artikel (z. B. in einer Themen-Seite): größer und ohne leere Spalten */
+@media (min-width: 900px) {
+	.post-grid:has(> .post-card:only-child) {
+		grid-template-columns: minmax(0, 60rem);
+	}
+	.post-grid > .post-card:only-child {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+	}
+	.post-grid > .post-card:only-child .post-card__media {
+		aspect-ratio: auto;
+		min-height: 100%;
+	}
+	.post-grid > .post-card:only-child .post-card__body {
+		justify-content: center;
+		padding: clamp(1.6rem, 3vw, 2.4rem);
+	}
+	.post-grid > .post-card:only-child .post-card__title {
+		font-size: 1.6rem;
+	}
+	.post-grid:has(> .post-card:nth-child(2):last-child) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		max-width: 60rem;
+	}
+}
 .post-card {
 	position: relative;
 	display: flex;
@@ -2641,7 +2715,7 @@ body.admin-bar .site-header {
 .post-card__cat {
 	color: var(--cyan-dark);
 	font-weight: 700;
-	font-size: 0.72rem;
+	font-size: 0.76rem;
 	letter-spacing: 0.08em;
 	text-transform: uppercase;
 }
@@ -2857,6 +2931,18 @@ body.admin-bar .site-header {
 	.hero__meta-author + time::before {
 		content: none;
 	}
+	/* Trennpunkt ans Ende des vorigen Eintrags: eine neue Zeile beginnt nie mit „·“ */
+	.hero__meta {
+		column-gap: 0.55rem;
+	}
+	.hero__meta-author ~ *::before {
+		content: none;
+	}
+	.hero__meta-author ~ *:not(:last-child)::after {
+		content: "·";
+		margin-left: 0.55rem;
+		opacity: 0.55;
+	}
 }
 
 .article__progress {
@@ -2893,6 +2979,13 @@ html:not(.js) .article__progress,
 }
 .article__body .entry-content :where(p, li) {
 	line-height: 1.75;
+}
+/* Fließtext im Artikel: höchstens rund 80 Zeichen pro Zeile */
+.article__body .entry-content > :where(p, ul, ol) {
+	max-width: 68ch;
+	/* bündig links mit Überschriften und Tabellen (WordPress zentriert sonst) */
+	margin-left: 0 !important;
+	margin-right: auto !important;
 }
 .article__body .entry-content > h2 {
 	margin-top: clamp(2.75rem, 5vw, 3.75rem);
@@ -2979,6 +3072,13 @@ html:not(.js) .article__progress,
 .article__toc a.is-active::before {
 	color: var(--cyan);
 }
+/* Überschriften bringen ihre Nummer selbst mit („1. …“): keine zweite Zählung */
+.article__toc--plain a {
+	grid-template-columns: minmax(0, 1fr);
+}
+.article__toc--plain a::before {
+	content: none;
+}
 .article__help {
 	display: none;
 }
@@ -3007,7 +3107,7 @@ html:not(.js) .article__progress,
 	margin: 0;
 	color: var(--cyan-dark);
 	font-weight: 700;
-	font-size: 0.72rem;
+	font-size: 0.76rem;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 }
@@ -3043,14 +3143,28 @@ html:not(.js) .article__progress,
 		justify-content: center;
 		column-gap: clamp(3rem, 5vw, 5.5rem);
 	}
+	/* Seitenleiste: Ein langes Inhaltsverzeichnis scrollt in sich, der Kasten „Fragen zum Thema?“
+	   bleibt darunter immer ganz sichtbar. */
 	.article__aside {
 		position: sticky;
 		top: calc(var(--header-space) + 2rem);
 		align-self: start;
+		display: flex;
+		flex-direction: column;
 		max-height: calc(100vh - var(--header-space) - 3rem);
 		padding-top: clamp(3rem, 6vw, 5rem);
+	}
+	.article__aside > .article__toc {
+		flex: 0 1 auto;
+		margin-left: -3px;
+		padding-left: 3px;
+		min-height: 0;
 		overflow: auto;
 		scrollbar-width: thin;
+		overscroll-behavior: contain;
+	}
+	.article__aside > .article__help {
+		flex: none;
 	}
 	.article__body .entry-content {
 		padding-top: clamp(3rem, 6vw, 5rem);
@@ -3063,7 +3177,7 @@ html:not(.js) .article__progress,
 	.article__toc summary {
 		padding: 0 0 0.85rem;
 		color: var(--slate);
-		font-size: 0.72rem;
+		font-size: 0.78rem;
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		cursor: default;
@@ -3681,6 +3795,7 @@ html.lenis,
 	overflow-wrap: break-word;
 	-webkit-hyphens: auto;
 	hyphens: auto;
+	hyphenate-limit-chars: 12 5 5;
 }
 .hero__title:has(.w--long) {
 	font-size: calc(clamp(min(2.2rem, 8vw), 4.6vw, 3.9rem) * 0.88);
@@ -3740,6 +3855,17 @@ html.lenis,
 }
 .has-net-canvas .hero__canvas {
 	opacity: 1;
+}
+/* Punkte und Linien nicht quer durch Überschrift und Text: links (Desktop) bzw. oben (Handy) ausgeblendet */
+.hero__canvas {
+	-webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.2) 38%, #000 62%);
+	mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.2) 38%, #000 62%);
+}
+@media (max-width: 960px) {
+	.hero__canvas {
+		-webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.12) 70%, #000 100%);
+		mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.12) 70%, #000 100%);
+	}
 }
 .has-net-canvas .hero__network {
 	opacity: 0;
@@ -4376,7 +4502,7 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 	border-radius: 999px;
 	background: rgba(255, 255, 255, 0.06);
 	color: rgba(195, 205, 219, 0.75);
-	font-size: 0.7rem;
+	font-size: 0.74rem;
 	font-weight: 600;
 }
 .meit-search__empty {

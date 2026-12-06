@@ -95,7 +95,7 @@
 		return;
 	}
 
-	var SKIP = 'a, button, h1, h2, h3, h4, h5, h6, summary, details, label, input, textarea, select, code, pre, kbd, script, style, svg, th, figcaption, nav, form, '
+	var SKIP = 'a, button, h1, h2, h3, h4, h5, h6, summary, details, label, legend, input, textarea, select, code, pre, kbd, script, style, svg, th, figcaption, nav, form, '
 		+ '.eyebrow, [data-split], .is-style-statement-text, .meit-fill, [data-reveal="fill"], [data-reveal="words"], .meit-ticker, .is-style-ticker, '
 		+ '.meit-lex, .meit-check-tool, .meit-ausfall, .meit-stat, .wp-block-buttons, .meit-term, .meit-term-pop, .screen-reader-text, [aria-hidden="true"], [hidden], '
 		+ '.meit-answer__label, .meit-tabs__list, [data-meit-biglist], [data-no-terms]';
@@ -160,6 +160,19 @@
 			b.textContent = m[1];
 			hit.parentNode.replaceChild(b, hit);
 			buttons.push(b);
+			// Satzzeichen direkt nach dem Begriff an ihn binden: Ein <button> lässt sonst
+			// einen Zeilenumbruch vor dem Komma oder Punkt zu („Backup⏎, Microsoft 365“).
+			var rest = b.nextSibling;
+			var punct = rest && rest.nodeType === 3 ? /^[.,;:!?)\]»“”"'…]+/.exec(rest.nodeValue) : null;
+			if (punct) {
+				var keep = document.createElement('meit-nw');
+				keep.className = 'meit-term-nw';
+				b.parentNode.insertBefore(keep, b);
+				keep.appendChild(b);
+				var tail = rest.splitText(punct[0].length);
+				keep.appendChild(rest);
+				return tail;
+			}
 			// Im Rest des Textstücks weitersuchen.
 			return b.nextSibling && b.nextSibling.nodeType === 3 ? b.nextSibling : null;
 		}

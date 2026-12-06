@@ -223,6 +223,7 @@
 .meit-anfrage__tile-title {
 	align-self: end;
 	hyphens: auto;
+	hyphenate-limit-chars: 12 5 5;
 	overflow-wrap: break-word;
 	font-weight: 700;
 	font-size: 0.95rem;
@@ -231,7 +232,7 @@
 .meit-anfrage__tile-desc {
 	align-self: start;
 	color: var(--slate);
-	font-size: 0.8rem;
+	font-size: 0.84rem;
 	line-height: 1.35;
 }
 /* Haken oben rechts */
@@ -563,7 +564,7 @@
 .meit-anfrage__fineprint {
 	margin: 0.9rem 0 0;
 	color: var(--slate) !important;
-	font-size: 0.8rem;
+	font-size: 0.86rem;
 }
 .meit-anfrage__fineprint a {
 	color: inherit !important;

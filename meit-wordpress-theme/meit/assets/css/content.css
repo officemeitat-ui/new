@@ -51,6 +51,7 @@
 }
 .eyebrow::before {
 	content: "";
+	flex: none; /* Strich bleibt sichtbar, auch wenn der Text umbricht */
 	width: 1.6em;
 	height: 2px;
 	border-radius: 2px;
@@ -60,11 +61,29 @@
 .has-text-align-center .eyebrow {
 	justify-content: center;
 }
+@media (max-width: 600px) {
+	/* lange Dachzeilen am Handy: etwas enger gesetzt, sauber umbrechend statt über den Rand */
+	.eyebrow {
+		align-items: baseline;
+		letter-spacing: 0.1em;
+		overflow-wrap: anywhere;
+	}
+	.eyebrow::before {
+		align-self: center;
+	}
+}
+
 
 .lead {
 	font-size: clamp(1.1rem, 1.6vw, 1.3rem) !important;
 	line-height: 1.6;
 	color: var(--slate);
+}
+
+/* Zweiter Sektionskopf im selben Abschnitt (z. B. Hersteller nach der Einzugsgebiet-Karte):
+   so viel Luft wie zwischen zwei Abschnitten, statt direkt anzukleben */
+.is-layout-constrained > :is(.alignwide, .alignfull, [class*="wp-block-meit-"]) + .meit-head {
+	margin-top: clamp(3.5rem, 7vw, 6rem) !important;
 }
 
 /* Sektionskopf: bündig mit breiten Rastern, danach etwas mehr Luft */
@@ -173,6 +192,11 @@
 .entry-content :where(.is-style-card, .is-style-card-glass, .meit-compare) :where(h3, h4, p, li, td) {
 	hyphens: auto;
 	-webkit-hyphens: auto;
+	/* nur lange Wörter trennen (ab 14 Zeichen, je Teil mind. 6) – keine „einh-ält“, „Bet-rieb“ */
+	hyphenate-limit-chars: 14 6 6;
+	-webkit-hyphenate-limit-before: 6;
+	-webkit-hyphenate-limit-after: 6;
+	text-wrap: pretty;
 }
 
 /* ---------- Karten ---------- */
@@ -401,6 +425,12 @@
 
 .meit-stats {
 	text-align: left;
+}
+/* Drei Kennzahlen nebeneinander statt 2 + 1 (auch in der schmaleren Artikelspalte) */
+@media (min-width: 700px) {
+	.entry-content .meit-stats.is-layout-grid:has(> :nth-child(3):last-child) {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	}
 }
 .meit-stat {
 	padding: 1.4rem 0 0 !important;
@@ -714,57 +744,78 @@ ul.meit-timeline::before {
 	color: var(--ink);
 }
 @media (max-width: 640px) {
-	/* Am Handy: jede Zeile als Karte, Spaltenköpfe als kleine Beschriftung (main.js setzt data-label) */
-	.meit-compare--plain {
+	/* Am Handy: jede Zeile als Karte, Spaltenköpfe als kleine Beschriftung (main.js setzt data-label).
+	   Gilt für alle Vergleichstabellen – breite Tabellen würden sonst rechts abgeschnitten. */
+	.meit-compare {
 		overflow: visible;
 		border: 0;
 		border-radius: 0;
 		background: none;
 	}
-	.meit-compare--plain table {
+	.meit-compare table {
 		min-width: 0;
 		font-size: 0.95rem;
 	}
-	.meit-compare--plain thead {
+	.meit-compare thead {
 		display: none;
 	}
-	.meit-compare--plain tbody,
-	.meit-compare--plain tr,
-	.meit-compare--plain td {
+	.meit-compare tbody,
+	.meit-compare tr,
+	.meit-compare td {
 		display: block;
 	}
-	.meit-compare--plain tr {
+	.meit-compare tr {
 		margin-bottom: 0.75rem;
 		padding: 0.35rem 0;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
 		background: #fff;
 	}
-	.meit-compare--plain td {
+	.meit-compare td {
 		padding: 0.4rem 1rem;
 		border-bottom: 0 !important;
 	}
-	.meit-compare--plain td:first-child {
+	.meit-compare td:first-child {
 		padding-top: 0.75rem;
 		font-family: var(--font-display);
 		font-size: 1.08rem;
 		hyphens: manual;
 	}
-	.meit-compare--plain td[data-label]:not(:first-child)::before {
+	.meit-compare td[data-label]:not(:first-child)::before {
 		content: attr(data-label);
 		display: block;
 		margin-bottom: 0.1rem;
-		font-size: 0.72rem;
+		font-size: 0.76rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;
 		color: var(--cyan-dark);
 	}
-	.meit-compare--plain td:last-child {
+	.meit-compare td:last-child {
 		padding-bottom: 0.85rem;
+		background: transparent;
 	}
-	.meit-compare--plain figcaption {
+	.meit-compare figcaption {
 		padding: 0.25rem 0 0;
+	}
+	/* Häkchen-Tabellen: Spaltenname links, Wert rechts – kompakt statt endlos untereinander */
+	.meit-compare--matrix td[data-label]:not(:first-child) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		margin: 0 1rem;
+		padding: 0.45rem 0;
+		border-top: 1px dashed var(--line) !important;
+	}
+	.meit-compare--matrix td[data-label]:not(:first-child)::before {
+		margin: 0;
+	}
+	.meit-compare--matrix td:first-child {
+		padding-bottom: 0.6rem;
+	}
+	.meit-compare--matrix td:last-child {
+		padding-bottom: 0.55rem;
 	}
 }
 
@@ -897,6 +948,21 @@ ul.meit-timeline::before {
 .meit-split {
 	align-items: center !important;
 	gap: clamp(2rem, 5vw, 5rem) !important;
+}
+/* Text links, nur ein Knopf rechts: als ruhige Hinweis-Karte statt verlorenem Knopf am Rand */
+.meit-split:has(> .wp-block-column > .wp-block-buttons:only-child) {
+	padding: clamp(1.5rem, 4vw, 2.75rem) !important;
+	border: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.28);
+	border-radius: var(--radius);
+	background: linear-gradient(135deg, rgba(var(--tq-rgb, 0, 188, 212), 0.08), rgba(var(--tq-rgb, 0, 188, 212), 0.02));
+}
+.meit-split > .wp-block-column:has(> .wp-block-buttons:only-child) .wp-block-buttons {
+	justify-content: flex-end;
+}
+@media (max-width: 781px) {
+	.meit-split > .wp-block-column:has(> .wp-block-buttons:only-child) .wp-block-buttons {
+		justify-content: flex-start;
+	}
 }
 
 /* Hinweisbox */
@@ -1146,6 +1212,20 @@ ul.meit-timeline::before {
 .meit-icon-users { --icon: url("../icons/users.svg"); }
 .meit-icon-wifi { --icon: url("../icons/wifi.svg"); }
 .meit-icon-zap { --icon: url("../icons/zap.svg"); }
+/* in 2.25.3 ergänzt: diese Symbole wurden verwendet, hatten aber keine Klasse (leere Kachel) */
+.meit-icon-calendar-check { --icon: url("../icons/calendar-check.svg"); }
+.meit-icon-mail-check { --icon: url("../icons/mail-check.svg"); }
+.meit-icon-rotate { --icon: url("../icons/rotate.svg"); }
+.meit-icon-unplug { --icon: url("../icons/unplug.svg"); }
+.meit-icon-web-check { --icon: url("../icons/web-check.svg"); }
+.meit-icon-archive { --icon: url("../icons/archive.svg"); }
+.meit-icon-copy { --icon: url("../icons/copy.svg"); }
+.meit-icon-flame { --icon: url("../icons/flame.svg"); }
+.meit-icon-hard-drive { --icon: url("../icons/hard-drive.svg"); }
+.meit-icon-monitor { --icon: url("../icons/monitor.svg"); }
+.meit-icon-paperclip { --icon: url("../icons/paperclip.svg"); }
+.meit-icon-phone-callback { --icon: url("../icons/phone-callback.svg"); }
+.meit-icon-send { --icon: url("../icons/send.svg"); }
 
 /* ---------- Bilder im Inhalt ---------- */
 
@@ -1199,6 +1279,37 @@ ul.meit-timeline::before {
 	color: var(--cyan-dark);
 }
 
+/* „Kurz gesagt“ so breit wie gut lesbar (rund 75 Zeichen je Zeile), links an der Inhaltskante –
+   statt eines breiten Kastens mit leerem rechten Drittel. */
+.entry-content .is-layout-constrained > .meit-answer.alignwide {
+	max-width: min(var(--wp--style--global--wide-size, 1240px), 60rem);
+	margin-left: max(0px, calc((100% - var(--wp--style--global--wide-size, 1240px)) / 2)) !important;
+	margin-right: auto !important;
+}
+
+/* Schmale Inhalte (FAQ, Absätze, Hinweise) in Abschnitten mit breiter Überschrift beginnen
+   an derselben linken Kante wie die Überschrift, statt mittig darunter zu stehen. */
+.entry-content .is-layout-constrained:has(> .meit-head.alignwide) > :where(p, .meit-faq, .meit-note, .wp-block-list, .wp-block-details, .meit-check-tool):not(.alignwide):not(.alignfull):not(.aligncenter):not(.has-text-align-center) {
+	margin-left: max(0px, calc((100% - var(--wp--style--global--wide-size, 1240px)) / 2)) !important;
+	margin-right: auto !important;
+}
+
+/* Raster mit 5 oder 7 Karten: letzte Reihe mittig statt Lücke rechts (3 Spalten am Desktop) */
+@media (min-width: 1100px) {
+	.entry-content .is-layout-grid:is(:has(> :nth-child(5):last-child), :has(> :nth-child(7):last-child)) {
+		grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:is(:has(> :nth-child(5):last-child), :has(> :nth-child(7):last-child)) > * {
+		grid-column: span 2;
+	}
+	.entry-content .is-layout-grid:has(> :nth-child(5):last-child) > :nth-child(4) {
+		grid-column: 2 / span 2;
+	}
+	.entry-content .is-layout-grid:has(> :nth-child(7):last-child) > :nth-child(7) {
+		grid-column: 3 / span 2;
+	}
+}
+
 /* ---------- Tipp von Michael ---------- */
 
 .meit-tip {
@@ -1232,6 +1343,35 @@ ul.meit-timeline::before {
 }
 .meit-tip__body > * + * {
 	margin-top: 0.4rem !important;
+}
+/* angenehme Zeilenlänge (max. rund 75 Zeichen), auch im breiten Kasten */
+.meit-tip__body > p {
+	max-width: 70ch;
+}
+/* großes, zartes Anführungszeichen füllt die rechte Seite des breiten Kastens */
+.meit-tip {
+	position: relative;
+	overflow: hidden;
+}
+.meit-tip::after {
+	content: "\201C";
+	position: absolute;
+	top: 0.05em;
+	right: clamp(1.2rem, 4vw, 3rem);
+	font-family: var(--font-display);
+	font-size: clamp(7rem, 11vw, 10rem);
+	font-weight: 700;
+	line-height: 0.85;
+	color: rgba(var(--tq-rgb, 0, 188, 212), 0.16);
+	pointer-events: none;
+}
+.is-style-section-dark .meit-tip::after {
+	color: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 900px) {
+	.meit-tip::after {
+		display: none;
+	}
 }
 .meit-tip__label {
 	font-family: var(--font-display);
@@ -1369,7 +1509,10 @@ ol.meit-sources a {
 	word-break: break-word;
 }
 .meit-cite {
-	font-size: 0.8rem;
+	max-width: 72ch;
+	margin-left: 0 !important;
+	margin-right: auto !important;
+	font-size: 0.86rem;
 	/* dunkel genug auch auf hellgrauen Sektionen (#f3f7fa): Kontrast ≥ 4,5:1 */
 	color: #5f6b7e;
 }
@@ -1433,17 +1576,20 @@ dl.meit-legal-data dt {
 	}
 }
 
-/* Bild neben Text: nicht höher als nötig */
+/* Bild neben Text: im eigenen Seitenverhältnis (sonst fällt bei Breitbildfotos der Rand mit dem
+   Logo weg), nur sehr hohe Bilder werden begrenzt */
 .meit-split .meit-photo img {
-	aspect-ratio: 4 / 3;
+	width: 100%;
+	max-height: 28rem;
 	object-fit: cover;
 }
 .meit-split .wp-block-column > .meit-photo + .is-style-card {
 	margin-top: 1.25rem !important;
 }
 
+/* Nach „Kurz gesagt“ deutlich Luft, damit der Kasten nicht am nächsten Inhalt klebt */
 .meit-answer + * {
-	margin-top: clamp(2rem, 4vw, 3rem) !important;
+	margin-top: clamp(2.5rem, 6vw, 4.5rem) !important;
 }
 .meit-person {
 	grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
@@ -1517,7 +1663,7 @@ dl.meit-legal-data dt {
 .meit-map__note {
 	max-width: 34rem;
 	margin: 0;
-	font-size: 0.8rem;
+	font-size: 0.86rem;
 	color: #5d6a7e;
 }
 
@@ -1870,9 +2016,22 @@ dl.meit-legal-data dt {
 	background: var(--ink);
 	color: #fff;
 }
+/* Noch keine Antwort gewählt: deutlich als „noch nicht aktiv“ erkennbar, aber gut lesbar */
 .meit-check-tool__next:disabled {
-	opacity: 0.35;
+	background: #dfe6ee;
+	color: #56657a;
 	cursor: not-allowed;
+}
+@media (max-width: 600px) {
+	/* Antworten am Handy untereinander in voller Breite – gleich groß statt 2 + 1 */
+	.meit-check-q__answers {
+		grid-template-columns: minmax(0, 1fr);
+		margin-left: 0;
+	}
+	.meit-check-q__hint,
+	.meit-check-tool__nav {
+		margin-left: 0;
+	}
 }
 .meit-check-tool__restart {
 	background: none;
@@ -1886,7 +2045,7 @@ dl.meit-legal-data dt {
 	align-items: center;
 	margin: 1.4rem 0 0;
 	color: var(--slate);
-	font-size: 0.8rem;
+	font-size: 0.86rem;
 }
 .meit-check-tool__note .meit-svg {
 	flex: none;
@@ -2205,7 +2364,7 @@ dl.meit-legal-data dt {
 	margin: auto 0 0 !important;
 	padding-top: 1rem;
 	color: rgba(195, 205, 219, 0.7);
-	font-size: 0.82rem;
+	font-size: 0.86rem;
 	line-height: 1.5;
 }
 /* Animation beim Hineinscrollen (nur mit Effekten) */
@@ -2264,7 +2423,7 @@ dl.meit-legal-data dt {
 		stroke-width: 6px;
 	}
 	.meit-area__km {
-		font-size: 19px;
+		font-size: 21px;
 		stroke-width: 6px;
 	}
 	.meit-area__ring-label,
@@ -2502,7 +2661,7 @@ ul.is-style-todo > li::before {
 .meit-ausfall__hint {
 	margin: 0.3rem 0 0;
 	color: var(--slate);
-	font-size: 0.82rem;
+	font-size: 0.86rem;
 	line-height: 1.5;
 }
 .meit-ausfall input[type="range"] {
@@ -2675,7 +2834,7 @@ ul.is-style-todo > li::before {
 .meit-ausfall .meit-ausfall__note {
 	margin: 0 0 1.3rem;
 	color: #a9b7c8;
-	font-size: 0.82rem;
+	font-size: 0.86rem;
 	line-height: 1.55;
 }
 .meit-ausfall__cta {

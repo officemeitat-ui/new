@@ -388,7 +388,7 @@ function meit_sz_art_netz() {
 	// Schritt 4: Überwachung.
 	$o .= meit_sz_g(
 		's4 sz-pop',
-		'<g transform="translate(290 100)"><rect class="sz-card" width="118" height="68" rx="12"/><rect class="sz-tile" x="8" y="8" width="28" height="28" rx="8"/>' . meit_sz_ico( 'pulse', 13, 13, 18 ) . meit_sz_t( 44, 27, 'Monitoring' ) . '<polyline class="sz-spark" points="10,54 26,54 32,46 40,58 48,50 58,52 66,44 76,54 86,50 96,52 108,48"/></g>'
+		'<g transform="translate(288 100)"><rect class="sz-card" width="122" height="68" rx="12"/><rect class="sz-tile" x="8" y="8" width="28" height="28" rx="8"/>' . meit_sz_ico( 'pulse', 13, 13, 18 ) . meit_sz_t( 44, 27, 'Monitoring' ) . '<polyline class="sz-spark" points="10,54 26,54 32,46 40,58 48,50 58,52 66,44 76,54 86,50 96,52 108,48"/></g>'
 	);
 	foreach ( array( array( 268, 16 ), array( 268, 114 ), array( 124, 218 ), array( 264, 218 ), array( 404, 218 ) ) as $i => $p ) {
 		$o .= meit_sz_g( 's4 sz-pop', meit_sz_ok( $p[0], $p[1] ), '--sd:' . ( 0.2 + $i * 0.08 ) . 's' );
@@ -422,7 +422,7 @@ function meit_sz_art_virt() {
 	// Schritt 3: Sicherung jeder VM.
 	$o .= meit_sz_g( 's3', meit_sz_wire( 'M264 224H300' ) . meit_sz_pkt( 264, 224, 36, 0, 0, '', 1.6 ) . meit_sz_pkt( 264, 224, 36, 0, 0.8, '', 1.6 ) );
 	$o .= meit_sz_g( 's3 sz-pop', meit_sz_box( 300, 172, 106, 94, 'backup', 'Sicherung', 'jede VM' ), '--sd:.15s' );
-	$o .= meit_sz_g( 's3 sz-pop', meit_sz_pill( 353, 276, 'in Minuten zurück', 'sz-pill--ok', 'refresh' ), '--sd:.4s' );
+	$o .= meit_sz_g( 's3 sz-pop', meit_sz_pill( 342, 276, 'in Minuten zurück', 'sz-pill--ok', 'refresh' ), '--sd:.4s' );
 
 	// Schritt 4: alles an einem Ort im Blick.
 	$o .= meit_sz_g( 's4 sz-pop', meit_sz_node( 100, 40, 220, 54, 'eye', 'Alles an einem Ort', 'überwacht und gepflegt' ) );
@@ -480,8 +480,8 @@ function meit_sz_art_firewall() {
 	$o .= meit_sz_g( 's2 sz-pop', meit_sz_pill( 14, 196, 'Viren & Spam raus', 'sz-pill--bad', 'shield-alert', true ), '--sd:.3s' );
 
 	// Schritt 3: VPN aus dem Homeoffice.
-	$o .= meit_sz_g( 's3', '<path class="sz-tunnel" d="M134 264H170"/>' . meit_sz_wire( 'M134 264H170' ) );
-	$o .= meit_sz_g( 's3 sz-pop h3', meit_sz_node( 14, 240, 120, 48, 'home', 'Homeoffice' ), '--sd:.1s' );
+	$o .= meit_sz_g( 's3', '<path class="sz-tunnel" d="M138 264H170"/>' . meit_sz_wire( 'M138 264H170' ) );
+	$o .= meit_sz_g( 's3 sz-pop h3', meit_sz_node( 14, 240, 124, 48, 'home', 'Homeoffice' ), '--sd:.1s' );
 	$o .= meit_sz_g( 's3 sz-pop', '<circle class="sz-lock" cx="152" cy="264" r="11"/>' . meit_sz_ico( 'lock', 146, 258, 12 ), '--sd:.4s' );
 	$o .= meit_sz_g( 's3 sz-pop', meit_sz_pill( 74, 296, 'VPN verschlüsselt', 'sz-pill--acc' ), '--sd:.5s' );
 
@@ -637,13 +637,13 @@ function meit_sz_art_risiko() {
 	$o = '';
 	foreach ( $areas as $i => $a ) {
 		$y  = 24 + $i * 56;
-		$o .= meit_sz_g( 'h1', meit_sz_node( 14, $y, 168, 46, $a[0], $a[1] ) );
-		$o .= meit_sz_g( 's2 sz-pop', '<circle class="sz-dot sz-dot--' . $a[2] . '" cx="168" cy="' . ( $y + 23 ) . '" r="6"/>', '--sd:' . ( 0.15 + $i * 0.15 ) . 's' );
+		$o .= meit_sz_g( 'h1', meit_sz_node( 14, $y, 176, 46, $a[0], $a[1] ) );
+		$o .= meit_sz_g( 's2 sz-pop', '<circle class="sz-dot sz-dot--' . $a[2] . '" cx="176" cy="' . ( $y + 23 ) . '" r="6"/>', '--sd:' . ( 0.15 + $i * 0.15 ) . 's' );
 	}
 	// Schritt 1: Prüf-Lupe wandert über die Bereiche.
-	$o .= meit_sz_g( 'o1', '<g class="sz-scan"><rect class="sz-scanline" x="10" y="20" width="176" height="54" rx="14"/></g>' );
+	$o .= meit_sz_g( 'o1', '<g class="sz-scan"><rect class="sz-scanline" x="10" y="20" width="184" height="54" rx="14"/></g>' );
 	$o .= meit_sz_g( 's2 sz-pop', meit_sz_pill( 14, 252, 'Beispiel', 'sz-pill--muted', '', true ), '--sd:.8s' );
-	$o .= meit_sz_g( 's2 sz-pop', '<circle class="sz-dot sz-dot--ok" cx="20" cy="292" r="4"/>' . meit_sz_t( 28, 296, 'passt', 'sz-sub' ) . '<circle class="sz-dot sz-dot--warn" cx="66" cy="292" r="4"/>' . meit_sz_t( 74, 296, 'prüfen', 'sz-sub' ) . '<circle class="sz-dot sz-dot--bad" cx="130" cy="292" r="4"/>' . meit_sz_t( 138, 296, 'dringend', 'sz-sub' ), '--sd:.9s' );
+	$o .= meit_sz_g( 's2 sz-pop', '<circle class="sz-dot sz-dot--ok" cx="20" cy="292" r="4"/>' . meit_sz_t( 28, 296, 'passt', 'sz-sub' ) . '<circle class="sz-dot sz-dot--warn" cx="72" cy="292" r="4"/>' . meit_sz_t( 80, 296, 'prüfen', 'sz-sub' ) . '<circle class="sz-dot sz-dot--bad" cx="136" cy="292" r="4"/>' . meit_sz_t( 144, 296, 'dringend', 'sz-sub' ), '--sd:.9s' );
 
 	// Schritt 3: Reihenfolge.
 	$pr = '<g transform="translate(204 24)"><rect class="sz-card" width="202" height="152" rx="14"/>' . meit_sz_t( 16, 28, 'Reihenfolge' ) . '</g>';
@@ -729,7 +729,7 @@ function meit_sz_art_wlan() {
 	$o .= meit_sz_g( 's2', meit_sz_ring( 286, 158, 20, 0 ) . meit_sz_ring( 286, 252, 20, 0.6 ) . meit_sz_ring( 116, 252, 20, 1.2 ) );
 	$o .= meit_sz_g( 's2 sz-pop', meit_sz_t( 314, 162, 'Mesh', 'sz-sub' ), '--sd:.4s' );
 	// Schritt 3: Geräte.
-	$devs = array( array( 80, 140, 'printer', 'Drucker' ), array( 140, 140, 'home', 'Smart Home' ), array( 318, 232, 'monitor', 'TV' ), array( 158, 232, 'hard-drive', 'NAS' ) );
+	$devs = array( array( 70, 140, 'printer', 'Drucker' ), array( 146, 140, 'home', 'Smart Home' ), array( 318, 232, 'monitor', 'TV' ), array( 158, 232, 'hard-drive', 'NAS' ) );
 	foreach ( $devs as $i => $d ) {
 		$o .= meit_sz_g( 's3 sz-pop', meit_sz_chip( $d[0], $d[1], $d[2], 34 ) . meit_sz_t( $d[0] + 17, $d[1] + 50, $d[3], 'sz-sub', 'middle' ), '--sd:' . ( $i * 0.12 ) . 's' );
 	}
@@ -799,17 +799,17 @@ function meit_sz_art_cyber() {
 	$o .= meit_sz_g( 'o1', '<g class="sz-scan"><rect class="sz-scanline" x="20" y="70" width="188" height="36" rx="10"/></g>' );
 	$qs = array( 'Zwei-Faktor aktiv?', 'Backup offline?', 'EDR auf allen Geräten?', 'Notfallplan?' );
 	foreach ( $qs as $i => $q ) {
-		$o .= meit_sz_g( 'o1 sz-pop', meit_sz_pill( 317, 52 + $i * 54, $q, 'sz-pill--a' ), '--sd:' . ( 0.2 + $i * 0.2 ) . 's' );
+		$o .= meit_sz_g( 'o1 sz-pop', meit_sz_pill( 316, 52 + $i * 54, $q, 'sz-pill--a' ), '--sd:' . ( 0.2 + $i * 0.2 ) . 's' );
 	}
 
 	// Schritt 2: offene Punkte – ab Schritt 3 erledigt.
-	$c1  = '<g transform="translate(228 14)"><rect class="sz-card" width="178" height="74" rx="14"/>';
+	$c1  = '<g transform="translate(224 14)"><rect class="sz-card" width="184" height="74" rx="14"/>';
 	$c1 .= '<g class="u3"><rect class="sz-tile sz-tile--bad" x="10" y="23" width="28" height="28" rx="8"/>' . meit_sz_ico( 'alert', 15, 28, 18, 'sz-ico--bad' ) . meit_sz_t( 46, 35, '3 Punkte offen' ) . meit_sz_t( 46, 50, 'vor dem Antrag klären', 'sz-sub' ) . '</g>';
 	$c1 .= '<g class="s3 sz-pop">' . meit_sz_ok( 24, 37, 14 ) . meit_sz_t( 46, 35, 'Alles erfüllt' ) . meit_sz_t( 46, 50, 'mit „Ja“ beantwortbar', 'sz-sub' ) . '</g></g>';
 	$o  .= meit_sz_g( 's2 sz-pop h2', $c1, '--sd:.7s' );
 
 	// Schritt 3: ME-IT richtet ein.
-	$c2   = '<g transform="translate(228 100)"><rect class="sz-card" width="178" height="108" rx="14"/><rect class="sz-tile" x="10" y="10" width="28" height="28" rx="8"/>' . meit_sz_ico( 'tool', 15, 15, 18 ) . meit_sz_t( 46, 29, 'ME-IT richtet ein' );
+	$c2   = '<g transform="translate(224 100)"><rect class="sz-card" width="184" height="108" rx="14"/><rect class="sz-tile" x="10" y="10" width="28" height="28" rx="8"/>' . meit_sz_ico( 'tool', 15, 15, 18 ) . meit_sz_t( 46, 29, 'ME-IT richtet ein' );
 	$fix  = array( 'Updates', 'EDR', 'Notfallplan' );
 	foreach ( $fix as $i => $f ) {
 		$y   = 60 + $i * 17;
@@ -817,12 +817,12 @@ function meit_sz_art_cyber() {
 	}
 	$c2 .= '</g>';
 	$o  .= meit_sz_g( 's3 sz-pop h3', $c2 );
-	$o  .= meit_sz_g( 's3', meit_sz_wire( 'M317 88V100' ) );
+	$o  .= meit_sz_g( 's3', meit_sz_wire( 'M316 88V100' ) );
 
 	// Schritt 4: ehrlich beantwortet und belegbar.
-	$c3  = '<g transform="translate(228 220)"><rect class="sz-card" width="178" height="80" rx="14"/><rect class="sz-tile" x="10" y="26" width="28" height="28" rx="8"/>' . meit_sz_ico( 'shield', 15, 31, 18 ) . meit_sz_t( 46, 37, 'Wahrheitsgemäß' ) . meit_sz_t( 46, 52, 'und belegbar', 'sz-sub' ) . '</g>';
+	$c3  = '<g transform="translate(224 220)"><rect class="sz-card" width="184" height="80" rx="14"/><rect class="sz-tile" x="10" y="26" width="28" height="28" rx="8"/>' . meit_sz_ico( 'shield', 15, 31, 18 ) . meit_sz_t( 46, 37, 'Wahrheitsgemäß' ) . meit_sz_t( 46, 52, 'und belegbar', 'sz-sub' ) . '</g>';
 	$o  .= meit_sz_g( 's4 sz-pop h4', $c3 );
-	$o  .= meit_sz_g( 's4', meit_sz_wire( 'M317 208V220' ) . meit_sz_ring( 384, 240, 10, 0.4, 'sz-ring--ok', 1.8 ) );
+	$o  .= meit_sz_g( 's4', meit_sz_wire( 'M316 208V220' ) . meit_sz_ring( 384, 240, 10, 0.4, 'sz-ring--ok', 1.8 ) );
 	return $o;
 }
 

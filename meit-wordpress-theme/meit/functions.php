@@ -40,7 +40,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.25.2' );
+define( 'MEIT_VERSION', '2.25.3' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -50,6 +50,7 @@ require MEIT_DIR . '/inc/icons.php';
 require MEIT_DIR . '/inc/media.php';
 require MEIT_DIR . '/inc/menu.php';
 require MEIT_DIR . '/inc/template-tags.php';
+require MEIT_DIR . '/inc/typo.php';
 require MEIT_DIR . '/inc/meta-boxes.php';
 require MEIT_DIR . '/inc/seo.php';
 require MEIT_DIR . '/inc/shortcodes.php';

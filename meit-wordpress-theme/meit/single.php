@@ -34,7 +34,16 @@ get_header();
 			<div class="article__layout">
 				<aside class="article__aside">
 					<?php if ( count( $meit_toc ) >= 3 ) : ?>
-						<details class="article__toc" data-toc>
+						<?php
+						// Sind Überschriften selbst nummeriert („1. Zwei-Faktor …“), keine zweite Zählung davor.
+						$meit_toc_numbered = (bool) array_filter(
+							$meit_toc,
+							function ( $meit_item ) {
+								return (bool) preg_match( '/^\d+[.)]\s/u', $meit_item[1] );
+							}
+						);
+						?>
+						<details class="article__toc<?php echo $meit_toc_numbered ? ' article__toc--plain' : ''; ?>" data-toc>
 							<summary><?php esc_html_e( 'Inhalt', 'meit' ); ?><?php echo meit_icon( 'chevron-down' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></summary>
 							<nav aria-label="<?php esc_attr_e( 'Inhalt dieses Artikels', 'meit' ); ?>">
 								<ol>

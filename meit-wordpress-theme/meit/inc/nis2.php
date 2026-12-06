@@ -349,7 +349,7 @@ function meit_render_nis2_check( $a ) {
 				<div class="meit-nis2__search">
 					<?php echo meit_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<label class="screen-reader-text" for="<?php echo esc_attr( $uid ); ?>-find"><?php esc_html_e( 'Branche suchen', 'meit' ); ?></label>
-					<input id="<?php echo esc_attr( $uid ); ?>-find" type="search" autocomplete="off" placeholder="<?php esc_attr_e( 'Branche suchen, z. B. Spital, Maschinenbau, Cloud', 'meit' ); ?>" data-nis2-find>
+					<input id="<?php echo esc_attr( $uid ); ?>-find" type="search" autocomplete="off" placeholder="<?php esc_attr_e( 'Branche suchen, z. B. Spital', 'meit' ); ?>" data-nis2-find>
 				</div>
 				<p class="meit-nis2__nomatch" data-nis2-nomatch hidden></p>
 				<?php foreach ( meit_nis2_sectors() as $group ) : ?>
