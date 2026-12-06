@@ -356,6 +356,9 @@ function meit_import_posts( $overwrite, $publish, $home ) {
 		}
 		$cat_id  = ( $cat && ! is_wp_error( $cat ) ) ? (int) ( is_array( $cat ) ? $cat['term_id'] : $cat ) : 0;
 		$content = str_replace( '{{home}}', $home, $def['content'] );
+		// {{post:slug}} vorläufig als Sprungmarke speichern: Ohne das Recht „unfiltered_html“
+		// (WP-CLI ohne --user, Multisite) hielte der HTML-Filter „post:“ für ein Protokoll und striche es.
+		$content = preg_replace( '/\{\{post:([a-z0-9-]+)\}\}/', '#meit-post--$1', $content );
 
 		if ( $existing && ! $overwrite ) {
 			$log[]        = sprintf( '• Ratgeber %s: vorhanden (ID %d) – nicht verändert.', $slug, $existing->ID );
@@ -418,11 +421,11 @@ function meit_import_posts( $overwrite, $publish, $home ) {
 	};
 	foreach ( $ids as $id ) {
 		$content = (string) get_post_field( 'post_content', $id, 'raw' );
-		if ( false === strpos( $content, '{{post:' ) ) {
+		if ( false === strpos( $content, '#meit-post--' ) ) {
 			continue;
 		}
 		$content = preg_replace_callback(
-			'/\{\{post:([a-z0-9-]+)\}\}/',
+			'/#meit-post--([a-z0-9-]+)/',
 			function ( $m ) use ( $ids, $link ) {
 				return isset( $ids[ $m[1] ] ) ? $link( $ids[ $m[1] ] ) : home_url( '/' );
 			},
