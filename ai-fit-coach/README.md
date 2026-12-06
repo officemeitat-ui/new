@@ -35,6 +35,9 @@ Voraussetzung: Node.js 20.19 oder neuer. Bei SDK-Konflikten: `npx expo install -
 - **Erinnerungen:** lokale Mitteilung an den gewählten Trainingstagen zur eingestellten Uhrzeit (nur in der App am Handy, nicht im Browser; auf einem echten Gerät noch nicht getestet).
 - **Sicherung:** Profil, Plan, Einheiten, Gewichte und Notizen als Text oder Datei exportieren und wieder einspielen.
 - **Ernährung (Tab „Essen“):** Kalorien- und Makroziel aus Größe, Gewicht, Alter, Alltag und Ziel (Mifflin-St Jeor, Defizit bzw. Überschuss nach Ziel). Drei Beispieltage mit vier alltagstauglichen Mahlzeiten, Mengen auf das Kalorienziel skaliert, auch vegetarisch. Schutzregeln: nie unter dem Grundumsatz, kein Defizit bei Untergewicht, keine Kalorienziele unter 18, Eiweiß bei hohem Gewicht nach Bezugsgewicht. Richtwerte nach gängigen Empfehlungen, keine Pläne namentlicher Experten und kein Ersatz für Ernährungsberatung.
+- **Aufteilung wählbar:** Automatisch, Ganzkörper, Ober-/Unterkörper oder Push/Pull/Beine, unabhängig von der Zahl der Trainingstage, mit Empfehlung.
+- **Eigenes Essen:** Kalorien und Eiweiß von der Packung zum Tag dazuzählen. Die Beispieltage halten das Eiweiß nah am Ziel, auch bei sehr hohem oder niedrigem Kalorienbedarf.
+- **Körpermaße:** Taille, Brust, Oberarm und Oberschenkel mit Veränderung seit dem Start.
 - **Mahlzeiten abhaken und Einkaufsliste:** Gegessene Mahlzeiten des Beispieltags abhaken und Kalorien und Eiweiß des Tages sehen. Einkaufsliste für 3 oder 6 Tage mit zusammengezählten Mengen.
 - **Aufwärmsätze und Scheibenrechner:** Vor dem ersten Satz einer Grundübung drei Aufwärmsätze (50, 70, 85 %), bei Langhantel-Übungen die Scheiben je Seite.
 - **Wochenrückblick:** Einheiten, Sätze und bewegtes Gewicht gegen die Vorwoche, neue Bestwerte, Hinweis auf eine leichtere Woche nach sechs Wochen am Stück.

@@ -4,15 +4,17 @@ import { Ionicons } from '@expo/vector-icons';
 import { RULES, dayPlan, energy, shoppingList } from '../engine/nutrition';
 import type { Profile } from '../engine/types';
 import { colors as c } from '../theme';
-import { Button, Card, Chip, Eyebrow, H, Meter, Sheet, Tile, s } from '../ui';
+import { Button, Card, Chip, Eyebrow, H, Meter, Sheet, Stepper, Tile, s } from '../ui';
 
-type MealLog = { date: string; day: number; ids: string[] } | null;
+type MealLog = { date: string; day: number; ids: string[]; extra?: { kcal: number; protein: number }[] } | null;
 const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 
 export function Nutrition({ profile, edit, setVegetarian, mealLog, setMealLog }: { profile: Profile; edit: () => void; setVegetarian: (v: boolean) => void; mealLog: MealLog; setMealLog: (l: MealLog) => void }) {
   const today = mealLog && mealLog.date === todayKey() ? mealLog : null;
   const [day, setDay] = useState(today?.day ?? 0);
   const [listDays, setListDays] = useState<number | null>(null);
+  const [ownKcal, setOwnKcal] = useState(300);
+  const [ownProtein, setOwnProtein] = useState(20);
   const e = useMemo(() => energy(profile), [profile]);
   const plan = useMemo(() => (e ? dayPlan(e.target, day, !!profile.vegetarian) : null), [e, day, profile.vegetarian]);
   if (!e || !plan) {
@@ -44,8 +46,9 @@ export function Nutrition({ profile, edit, setVegetarian, mealLog, setMealLog }:
     </Card>
     {(() => {
       const eaten = today ? dayPlan(e.target, today.day, !!profile.vegetarian).meals.filter((m) => today.ids.includes(m.id)) : [];
-      const kcal = eaten.reduce((n, m) => n + m.kcal, 0);
-      const protein = eaten.reduce((n, m) => n + m.protein, 0);
+      const extra = today?.extra ?? [];
+      const kcal = eaten.reduce((n, m) => n + m.kcal, 0) + extra.reduce((n, x) => n + x.kcal, 0);
+      const protein = eaten.reduce((n, m) => n + m.protein, 0) + extra.reduce((n, x) => n + x.protein, 0);
       return (
         <Card>
           <View style={s.rowBetween}><H>Heute gegessen</H><Text style={s.small}>{eaten.length} von 4 Mahlzeiten</Text></View>
@@ -53,7 +56,20 @@ export function Nutrition({ profile, edit, setVegetarian, mealLog, setMealLog }:
           <Meter value={kcal} max={e.target} />
           <View style={s.rowBetween}><Text style={s.muted}>Eiweiß</Text><Text style={s.text}>{protein} von {e.protein} g</Text></View>
           <Meter value={protein} max={e.protein} />
-          <Text style={s.small}>Hake unten ab, was du gegessen hast. Zählt die Mahlzeiten des Beispieltags, nichts anderes.</Text>
+          <Text style={s.small}>Hake unten ab, was du vom Beispieltag gegessen hast. Anderes Essen trägst du hier mit den Werten von der Packung ein.</Text>
+          <View style={s.divider} />
+          <Text style={s.strong}>Eigenes Essen</Text>
+          <View style={s.rowBetween}>
+            <View style={{ alignItems: 'center', gap: 2 }}><Stepper label="Kalorien" value={ownKcal} step={50} min={0} max={3000} onChange={(v) => setOwnKcal(Math.round(v))} /><Text style={s.tiny}>kcal</Text></View>
+            <View style={{ alignItems: 'center', gap: 2 }}><Stepper label="Eiweiß in Gramm" value={ownProtein} step={5} min={0} max={200} onChange={(v) => setOwnProtein(Math.round(v))} /><Text style={s.tiny}>g Eiweiß</Text></View>
+            <Button small variant="secondary" icon="add" title="Dazu" disabled={!ownKcal && !ownProtein} onPress={() => setMealLog({ date: todayKey(), day: today?.day ?? day, ids: today?.ids ?? [], extra: [...extra, { kcal: ownKcal, protein: ownProtein }] })} />
+          </View>
+          {extra.map((x, i) => (
+            <View key={i} style={s.rowBetween}>
+              <Text style={s.text}>{x.kcal} kcal · {x.protein} g Eiweiß</Text>
+              <Pressable accessibilityRole="button" accessibilityLabel="Eintrag entfernen" hitSlop={10} onPress={() => setMealLog({ ...(today as NonNullable<MealLog>), extra: extra.filter((_, j) => j !== i) })}><Ionicons name="close-circle" size={22} color={c.muted} /></Pressable>
+            </View>
+          ))}
         </Card>
       );
     })()}
@@ -71,7 +87,7 @@ export function Nutrition({ profile, edit, setVegetarian, mealLog, setMealLog }:
             const on = !!today && today.day === day && today.ids.includes(m.id);
             return (
               <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={`${m.name} gegessen`} hitSlop={8}
-                onPress={() => { const ids = today && today.day === day ? today.ids : []; setMealLog({ date: todayKey(), day, ids: on ? ids.filter((x) => x !== m.id) : [...ids, m.id] }); }}
+                onPress={() => { const ids = today && today.day === day ? today.ids : []; setMealLog({ date: todayKey(), day, ids: on ? ids.filter((x) => x !== m.id) : [...ids, m.id], extra: today?.extra ?? [] }); }}
                 style={{ width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? c.lime : c.surface2, borderWidth: 1, borderColor: on ? c.lime : c.limeLine }}>
                 <Ionicons name="checkmark" size={22} color={on ? c.background : c.lime} />
               </Pressable>

@@ -65,7 +65,12 @@ export type Profile = {
   /** Alltag neben dem Training. */
   activity?: 'sitting' | 'mixed' | 'active';
   vegetarian?: boolean;
+  /** Gewünschte Aufteilung; auto = passend zu den Trainingstagen. */
+  split?: SplitChoice;
 };
+
+export type SplitChoice = 'auto' | 'fullbody' | 'upperlower' | 'ppl';
+export type Measure = { date: string; waist?: number; chest?: number; arm?: number; thigh?: number };
 
 export type Walk = { date: string; minutes: number; kmh?: number };
 

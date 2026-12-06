@@ -50,11 +50,13 @@ const FOOD: Record<string, { name: string; kcal: number; p: number; piece?: { g:
   apple: { name: 'Apfel', kcal: 52, p: 0.3, piece: { g: 150, one: 'Stück', many: 'Stück' } }, turkey: { name: 'Putenaufschnitt', kcal: 105, p: 21 }, gouda: { name: 'Käse', kcal: 350, p: 25 },
 };
 
+const PROTEIN = new Set<string>(['quark', 'skyr', 'cottage', 'egg', 'chicken', 'beef', 'salmon', 'tofu', 'tuna', 'turkey', 'lentils', 'feta', 'gouda', 'chickpeas']);
+
 type Recipe = { name: string; veg: boolean; how: string; items: [keyof typeof FOOD, number][] };
 const MEALS: { id: string; name: string; share: number; options: Recipe[] }[] = [
   { id: 'breakfast', name: 'Frühstück', share: 0.25, options: [
     { name: 'Haferflocken mit Quark und Beeren', veg: true, how: 'Alles in eine Schüssel, mit etwas Wasser oder Milch verrühren. Geht auch am Vorabend.', items: [['oats', 60], ['quark', 200], ['berries', 100], ['nuts', 15]] },
-    { name: 'Brot mit Ei und Hüttenkäse', veg: true, how: 'Eier kochen oder braten, Brot mit Hüttenkäse bestreichen, Gemüse dazu.', items: [['bread', 100], ['egg', 120], ['cottage', 100], ['veg', 100]] },
+    { name: 'Brot mit Ei und Hüttenkäse', veg: true, how: 'Eier kochen oder braten, Brot mit Hüttenkäse bestreichen, Gemüse dazu.', items: [['bread', 100], ['egg', 120], ['cottage', 200], ['veg', 100]] },
     { name: 'Skyr mit Banane und Haferflocken', veg: true, how: 'Banane schneiden, mit Skyr und Haferflocken mischen, Nüsse darüber.', items: [['skyr', 250], ['banana', 120], ['oats', 40], ['nuts', 15]] },
   ] },
   { id: 'lunch', name: 'Mittagessen', share: 0.3, options: [
@@ -64,13 +66,13 @@ const MEALS: { id: string; name: string; share: number; options: Recipe[] }[] = 
   ] },
   { id: 'dinner', name: 'Abendessen', share: 0.3, options: [
     { name: 'Lachs mit Kartoffeln und Gemüse', veg: false, how: 'Alles auf ein Blech, 20 Minuten bei 200 °C in den Ofen.', items: [['salmon', 130], ['potato', 250], ['veg', 200], ['oil', 5]] },
-    { name: 'Tofu-Gemüse-Pfanne mit Reis', veg: true, how: 'Tofu würfeln und knusprig braten, Gemüse dazu, mit Sojasauce würzen.', items: [['tofu', 200], ['veg', 250], ['rice', 60], ['oil', 10]] },
+    { name: 'Tofu-Gemüse-Pfanne mit Reis', veg: true, how: 'Tofu würfeln und knusprig braten, Gemüse dazu, mit Sojasauce würzen.', items: [['tofu', 250], ['veg', 250], ['rice', 60], ['oil', 5]] },
     { name: 'Wraps mit Thunfisch', veg: false, how: 'Thunfisch mit Joghurt verrühren, mit Gemüse in die Wraps rollen.', items: [['wrap', 120], ['tuna', 120], ['veg', 150], ['yogurt', 50]] },
     { name: 'Wraps mit Kichererbsen und Feta', veg: true, how: 'Kichererbsen abspülen, mit Feta und Gemüse in die Wraps rollen.', items: [['wrap', 120], ['chickpeas', 150], ['feta', 40], ['veg', 150]] },
   ] },
   { id: 'snack', name: 'Zwischenmahlzeit', share: 0.15, options: [
     { name: 'Quark mit Apfel', veg: true, how: 'Apfel schneiden, unter den Quark heben, Zimt nach Geschmack.', items: [['quark', 250], ['apple', 150]] },
-    { name: 'Joghurt mit Nüssen und Beeren', veg: true, how: 'Alles in ein Glas, passt auch ins Büro.', items: [['yogurt', 200], ['nuts', 25], ['berries', 80]] },
+    { name: 'Skyr mit Nüssen und Beeren', veg: true, how: 'Alles in ein Glas, passt auch ins Büro.', items: [['skyr', 250], ['nuts', 20], ['berries', 80]] },
     { name: 'Brot mit Putenaufschnitt', veg: false, how: 'Belegen, Gemüse dazu.', items: [['bread', 50], ['turkey', 60], ['veg', 80]] },
     { name: 'Brot mit Käse', veg: true, how: 'Belegen, Gemüse dazu.', items: [['bread', 50], ['gouda', 30], ['veg', 80]] },
   ] },
@@ -87,9 +89,16 @@ export function dayPlan(target: number, day = 0, vegetarian = false): DayPlan {
   const meals = MEALS.map((m) => {
     const options = m.options.filter((o) => !vegetarian || o.veg);
     const recipe = options[day % options.length];
-    const factor = Math.max(0.5, Math.min(2.2, (target * m.share) / kcalOf(recipe.items)));
+    const want = target * m.share;
+    const all = Math.max(0.5, Math.min(2.2, want / kcalOf(recipe.items)));
+    // Eiweißquellen bleiben nah an der Grundmenge: Bei wenig Kalorien schrumpfen zuerst Beilagen, bei viel Kalorien wachsen Beilagen, Brot und Obst.
+    const pf = Math.max(Math.min(1, all * 1.2), Math.min(all, 1.25));
+    const rich = recipe.items.filter(([k]) => PROTEIN.has(k));
+    const rest = recipe.items.filter(([k]) => !PROTEIN.has(k));
+    const of = rest.length ? Math.max(0.4, Math.min(3.2, (want - kcalOf(rich) * pf) / kcalOf(rest))) : all;
     const items = recipe.items.map(([k, g]) => {
       const f = FOOD[k];
+      const factor = PROTEIN.has(k) ? pf : of;
       if (f.piece) {
         const n = Math.max(1, Math.round((g * factor) / f.piece.g));
         return { name: f.name, grams: n * f.piece.g, text: `${n} ${n === 1 ? f.piece.one : f.piece.many}`, k };

@@ -10,7 +10,7 @@ import { defaultTrainDays, doneWeekdays, weekMinutes, weekReview, weekdayIndex }
 import { activeWeeks, logsFor, muscleSets, records, sessionSets, sessionVolume, sessionsThisWeek, suggest, weeklyCounts } from '../engine/progression';
 import { walkKcal } from '../engine/nutrition';
 import { startWeight } from '../engine/startweights';
-import type { Plan, PlanDay, Profile, Session, Walk, WeightEntry } from '../engine/types';
+import type { Plan, PlanDay, Profile, Session, Walk, WeightEntry, Measure } from '../engine/types';
 import { remindersSupported } from '../services/reminders';
 import type { Reminder } from '../state';
 import { askCoach, supabase } from '../services/supabase';
@@ -329,6 +329,29 @@ export function Coach({ profile, plan, history, messages, setMessages }: Shared 
   </>;
 }
 
+const MEASURES = [['waist', 'Taille'], ['chest', 'Brust'], ['arm', 'Oberarm'], ['thigh', 'Oberschenkel']] as const;
+
+function MeasureCard({ measures, addMeasure }: { measures: Measure[]; addMeasure: (m: Omit<Measure, 'date'>) => void }) {
+  const last = measures[measures.length - 1];
+  const first = measures[0];
+  const [open, setOpen] = useState(false);
+  const [v, setV] = useState({ waist: last?.waist ?? 90, chest: last?.chest ?? 100, arm: last?.arm ?? 35, thigh: last?.thigh ?? 58 });
+  return (
+    <Card>
+      <View style={s.rowBetween}><H>Körpermaße</H><Sparkline values={measures.filter((m) => m.waist).slice(-12).map((m) => m.waist as number)} /></View>
+      {last ? MEASURES.filter(([k]) => last[k]).map(([k, label]) => {
+        const d = first && first[k] ? Math.round(((last[k] as number) - (first[k] as number)) * 10) / 10 : 0;
+        return <View key={k} style={s.rowBetween}><Text style={s.muted}>{label}</Text><Text style={s.text}>{fmt(last[k] as number)} cm{measures.length > 1 && d !== 0 ? ` (${d > 0 ? '+' : ''}${fmt(d)} seit Start)` : ''}</Text></View>;
+      }) : <Text style={s.muted}>Die Waage zeigt nicht alles: Wer Muskeln aufbaut und Fett verliert, sieht es oft zuerst am Maßband.</Text>}
+      {open ? <>
+        {MEASURES.map(([k, label]) => <View key={k} style={s.rowBetween}><Text style={s.strong}>{label}</Text><View style={s.row}><Stepper label={`${label} in cm`} value={v[k]} step={0.5} min={15} max={200} onChange={(n) => setV({ ...v, [k]: n })} /><Text style={[s.small, { width: 22 }]}>cm</Text></View></View>)}
+        <Button small icon="checkmark" title="Maße speichern" onPress={() => { addMeasure(v); setOpen(false); }} />
+        <Text style={s.small}>Immer an derselben Stelle und zur gleichen Tageszeit messen: Taille auf Nabelhöhe, Arm und Oberschenkel an der dicksten Stelle, locker.</Text>
+      </> : <Button small variant="secondary" icon="add" title="Maße eintragen" onPress={() => setOpen(true)} />}
+    </Card>
+  );
+}
+
 function WeightCard({ profile, weights, addWeight }: { profile: Profile; weights: WeightEntry[]; addWeight: (kg: number) => void }) {
   const current = weights.length ? weights[weights.length - 1].kg : profile.weightKg ?? null;
   const [value, setValue] = useState(current ?? 75);
@@ -353,7 +376,7 @@ function WeightCard({ profile, weights, addWeight }: { profile: Profile; weights
   );
 }
 
-export function Progress({ profile, history, removeSession, weights, addWeight }: Shared & { removeSession: (id: string) => void; weights: WeightEntry[]; addWeight: (kg: number) => void }) {
+export function Progress({ profile, history, removeSession, weights, addWeight, measures, addMeasure }: Shared & { removeSession: (id: string) => void; weights: WeightEntry[]; addWeight: (kg: number) => void; measures: Measure[]; addMeasure: (m: Omit<Measure, 'date'>) => void }) {
   const confirm = useConfirm();
   const [openId, setOpenId] = useState<string | null>(null);
   const recs = useMemo(() => records(history), [history]);
@@ -367,6 +390,7 @@ export function Progress({ profile, history, removeSession, weights, addWeight }
       <Text style={s.hero}>Dein Fortschritt</Text>
       <Card><View style={{ alignItems: 'center' }}><Bolt size={120} /></View><Text style={[s.strong, { textAlign: 'center' }]}>Noch keine Einheit gespeichert</Text><Text style={[s.muted, { textAlign: 'center' }]}>Nach deinem ersten Workout siehst du hier Wochenverlauf, Bestwerte und wie viel du bewegt hast.</Text></Card>
       <WeightCard profile={profile} weights={weights} addWeight={addWeight} />
+      <MeasureCard measures={measures} addMeasure={addMeasure} />
     </>;
   }
   return <>
@@ -431,6 +455,7 @@ export function Progress({ profile, history, removeSession, weights, addWeight }
       </Card>
     ) : null}
     <WeightCard profile={profile} weights={weights} addWeight={addWeight} />
+    <MeasureCard measures={measures} addMeasure={addMeasure} />
     <H>Trainingstagebuch</H>
     {history.slice(0, 30).map((sn) => (
       <Card key={sn.id}>

@@ -165,7 +165,13 @@ type Draft = { tpl: Template; items: (PlanItem & { prio: number })[]; missing: P
 function draft(profile: Profile): { split: string; drafts: Draft[] } {
   const days = Math.min(6, Math.max(2, Math.round(profile.daysPerWeek)));
   // Sanfter Modus: immer Ganzkörper, damit jede Einheit rund ist und ein verpasster Tag nichts aus dem Gleichgewicht bringt.
-  const split = profile.gentle && days > 3 ? { name: `Ganzkörper ${days}×`, days: Array.from({ length: days }, (_, i) => ['gkA', 'gkB', 'gkC'][i % 3]) } : SPLITS[days];
+  const cycle = (keys: string[]) => Array.from({ length: days }, (_, i) => keys[i % keys.length]);
+  const choice = profile.gentle ? 'fullbody' : profile.split ?? 'auto';
+  const split = choice === 'fullbody' ? { name: `Ganzkörper ${days}×`, days: cycle(['gkA', 'gkB', 'gkC']) }
+    : choice === 'upperlower' ? { name: 'Oberkörper / Unterkörper', days: cycle(['okA', 'ukA', 'okB', 'ukB']) }
+    // Push/Pull/Beine braucht mindestens drei Tage, sonst fehlen die Beine.
+    : choice === 'ppl' && days >= 3 ? { name: 'Push / Pull / Beine', days: cycle(['pushA', 'pullA', 'legsA', 'pushB', 'pullB', 'legsB']) }
+    : SPLITS[days];
   const used = new Map<string, number>();
   const focus = focusMuscles(profile);
   const drafts = split.days.map((key) => {
@@ -238,7 +244,7 @@ export function generatePlan(profile: Profile, now = new Date()): Plan {
       if (c) items.push({ exerciseId: c.ex.id, slot: 'conditioning', ...prescribe(profile, c.ex, false) });
     }
     return { id: d.tpl.id, name: d.tpl.name, focus: d.tpl.focus, items, minutes: dayMinutes(items) };
-  }).map((d, i, all) => (all.findIndex((o) => o.id === d.id) === i ? d : { ...d, id: `${d.id}-${i}`, name: `${d.name} (${Math.floor(i / 3) + 1})` }));
+  }).map((d, i, all) => { const nth = all.slice(0, i).filter((o) => o.id === d.id).length; return nth === 0 ? d : { ...d, id: `${d.id}-${i}`, name: `${d.name} (${nth + 1})` }; });
   const gaps = new Set<Pattern>();
   drafts.forEach((d) => [...d.missing, ...d.replaced].forEach((p) => gaps.add(p)));
   const notes: string[] = [];
@@ -340,3 +346,6 @@ export function removeExercise(plan: Plan, dayId: string, index: number): Plan {
     }),
   };
 }
+
+/** Empfohlene Aufteilung für die Zahl der Trainingstage. */
+export const recommendedSplit = (days: number): 'fullbody' | 'upperlower' | 'ppl' => (days <= 3 ? 'fullbody' : days === 4 ? 'upperlower' : 'ppl');

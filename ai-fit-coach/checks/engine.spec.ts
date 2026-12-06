@@ -289,3 +289,33 @@ test('Einkaufsliste, Aufwärmsätze, Scheibenrechner, Wochenrückblick', async (
   assert.equal(r.volume, 24 * 16 + 22 * 8);
   assert.deepEqual(r.records, ['db_bench']);
 });
+
+test('Aufteilung wählbar: Ganzkörper, Ober/Unter, Push/Pull/Beine für jede Tageszahl gültig', async () => {
+  const { recommendedSplit } = await import('../src/engine/plan');
+  for (const split of ['fullbody', 'upperlower', 'ppl'] as const) for (const daysPerWeek of [2, 3, 4, 5, 6]) for (const preset of PRESETS) {
+    const plan = generatePlan({ ...base, split, daysPerWeek, equipment: preset.items });
+    assert.equal(plan.days.length, daysPerWeek);
+    assert.equal(new Set(plan.days.map((d) => d.id)).size, daysPerWeek, `${split}/${daysPerWeek}`);
+    assert.equal(new Set(plan.days.map((d) => d.name)).size, daysPerWeek, `${split}/${daysPerWeek}: Namen`);
+    for (const d of plan.days) assert.ok(d.items.length >= 3);
+  }
+  assert.match(generatePlan({ ...base, split: 'fullbody', daysPerWeek: 5, equipment: gym }).split, /Ganzkörper 5×/);
+  assert.match(generatePlan({ ...base, split: 'upperlower', daysPerWeek: 3, equipment: gym }).split, /Oberkörper/);
+  assert.match(generatePlan({ ...base, split: 'ppl', daysPerWeek: 6, equipment: gym }).split, /Push/);
+  // Zwei Tage reichen nicht für Push/Pull/Beine: Standard für zwei Tage.
+  assert.match(generatePlan({ ...base, split: 'ppl', daysPerWeek: 2, equipment: gym }).split, /Ganzkörper/);
+  assert.match(generatePlan({ ...base, split: 'ppl', gentle: true, goal: 'Fettabbau', daysPerWeek: 4, equipment: gym }).split, /Ganzkörper/);
+  assert.deepEqual([2, 3, 4, 5, 6].map(recommendedSplit), ['fullbody', 'fullbody', 'upperlower', 'ppl', 'ppl']);
+});
+
+test('Mahlzeiten: bei hohem Bedarf wächst das Eiweiß nicht mit, die Kalorien stimmen trotzdem', async () => {
+  const { dayPlan } = await import('../src/engine/nutrition');
+  for (const veg of [false, true]) for (const d of [0, 1, 2]) {
+    const low = dayPlan(1600, d, veg);
+    const high = dayPlan(3200, d, veg);
+    assert.ok(Math.abs(high.kcal - 3200) / 3200 < 0.08, `${veg}/${d}: ${high.kcal}`);
+    assert.ok(Math.abs(low.kcal - 1600) / 1600 < 0.08, `${veg}/${d}: ${low.kcal}`);
+    assert.ok(low.protein >= 95, `${veg}/${d}: nur ${low.protein} g bei 1600 kcal`);
+    assert.ok(high.protein <= 225, `${veg}/${d}: ${high.protein}`);
+  }
+});

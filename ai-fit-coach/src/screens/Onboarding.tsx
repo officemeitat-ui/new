@@ -3,10 +3,10 @@ import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { BodyMap } from '../BodyMap';
 import { EQUIPMENT, EQUIPMENT_GROUPS, MACHINES, equipmentName } from '../engine/equipment';
 import { exercise } from '../engine/exercises';
-import { generatePlan, upgrades } from '../engine/plan';
+import { generatePlan, recommendedSplit, upgrades } from '../engine/plan';
 import { defaultTrainDays } from '../engine/progression';
 import { benchEstimate, oneRmFrom } from '../engine/startweights';
-import type { BenchmarkLift, Challenge, EquipmentId, FocusArea, Goal, Level, Limitation, Profile } from '../engine/types';
+import type { BenchmarkLift, Challenge, EquipmentId, FocusArea, Goal, Level, Limitation, Profile, SplitChoice } from '../engine/types';
 import { colors as c } from '../theme';
 import { Bolt, Button, Card, Chip, Eyebrow, H, IconName, Meter, Option, Stepper, fmt, s } from '../ui';
 
@@ -60,6 +60,7 @@ export function Onboarding({ initial, draftName, onDone, onCancel }: { initial?:
   const [heightCm, setHeight] = useState(initial?.heightCm ?? 175);
   const [weightKg, setWeight] = useState(initial?.weightKg ?? 75);
   const [age, setAge] = useState(initial?.age ?? 30);
+  const [split, setSplit] = useState<SplitChoice>(initial?.split ?? 'auto');
   const [activity, setActivity] = useState<'sitting' | 'mixed' | 'active'>(initial?.activity ?? 'sitting');
   const [useBody, setUseBody] = useState(initial ? !!initial.weightKg : true);
   const [targetKg, setTarget] = useState<number | null>(initial?.targetKg ?? null);
@@ -78,10 +79,10 @@ export function Onboarding({ initial, draftName, onDone, onCancel }: { initial?:
 
   const oneRm = oneRmFrom(liftKg, liftReps);
   const profile: Profile = useMemo(() => ({
-    name: name.trim(), goal, level, daysPerWeek, minutes, equipment, limitations, focus, sex, challenge, gentle, trainDays, activity, vegetarian: initial?.vegetarian, age: useBody ? age : null,
+    name: name.trim(), goal, level, daysPerWeek, minutes, equipment, limitations, focus, sex, challenge, gentle, trainDays, activity, split, vegetarian: initial?.vegetarian, age: useBody ? age : null,
     heightCm: useBody ? heightCm : null, weightKg: useBody ? weightKg : null, targetKg: useBody ? targetKg : null,
     benchmark: useLift && oneRm > 0 ? { lift, oneRm } : null,
-  }), [age, activity, initial?.vegetarian, trainDays, gentle, name, goal, level, daysPerWeek, minutes, equipment, limitations, focus, sex, challenge, useBody, heightCm, weightKg, targetKg, useLift, lift, oneRm]);
+  }), [split, age, activity, initial?.vegetarian, trainDays, gentle, name, goal, level, daysPerWeek, minutes, equipment, limitations, focus, sex, challenge, useBody, heightCm, weightKg, targetKg, useLift, lift, oneRm]);
   const plan = useMemo(() => generatePlan(profile), [profile]);
   const up = useMemo(() => upgrades(profile), [profile]);
   const toggle = <T,>(list: T[], item: T) => (list.includes(item) ? list.filter((x) => x !== item) : [...list, item]);
@@ -228,7 +229,15 @@ export function Onboarding({ initial, draftName, onDone, onCancel }: { initial?:
             })}
           </View>
           <Text style={s.small}>Tippe die Tage an, die bei dir passen (2 bis 6). Zwischen zwei Einheiten ist ein freier Tag ideal.</Text>
-          <Text style={s.small}>Ergibt: {plan.split}</Text>
+          {gentle ? <Text style={s.small}>Ergibt: {plan.split}</Text> : <>
+            <H>Aufteilung</H>
+            <View style={s.wrap}>
+              {([['auto', 'Automatisch'], ['fullbody', 'Ganzkörper'], ['upperlower', 'Ober-/Unterkörper'], ['ppl', 'Push/Pull/Beine']] as const).map(([id, label]) => (
+                <Chip key={id} text={label} active={split === id} onPress={() => { if (id !== 'ppl' || daysPerWeek >= 3) setSplit(id); }} />
+              ))}
+            </View>
+            <Text style={s.small}>Ergibt: {plan.split}. Empfohlen bei {daysPerWeek} Tagen: {{ fullbody: 'Ganzkörper', upperlower: 'Ober-/Unterkörper', ppl: 'Push/Pull/Beine' }[recommendedSplit(daysPerWeek)]}.{split === 'ppl' && daysPerWeek < 3 ? ' Push/Pull/Beine braucht mindestens 3 Tage.' : ''}</Text>
+          </>}
           <H>Zeit pro Einheit</H>
           <View style={s.wrap}>{[20, 30, 45, 60, 75, 90].map((m) => <Chip key={m} text={`${m} Min.`} active={minutes === m} onPress={() => setMinutes(m)} />)}</View>
           <H>Dein Alltag</H>
