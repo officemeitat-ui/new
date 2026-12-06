@@ -212,14 +212,19 @@ body .entry-content .meit-l3d {
 	min-height: 100vh;
 	min-height: 100svh;
 }
+/* Schlusskarte hoch genug: Das Logo setzt sich fertig zusammen, steht einen Moment und zerstiebt dann */
 .fx .meit-l3d__card--end {
 	display: flex;
-	min-height: 80vh;
-	min-height: 80svh;
+	min-height: 140vh;
+	min-height: 140svh;
 	align-items: flex-end;
 	justify-content: center;
-	padding-bottom: 9vh;
+	padding-bottom: 6vh;
 	text-align: center;
+}
+.fx .meit-l3d__text--end {
+	position: sticky;
+	bottom: 6vh;
 }
 .fx .meit-l3d__card--intro .meit-l3d__text {
 	margin: 0;
@@ -269,8 +274,8 @@ body .entry-content .meit-l3d {
 		padding-bottom: 6svh;
 	}
 	.fx .meit-l3d__card--end {
-		min-height: 70vh;
-		min-height: 70svh;
+		min-height: 140vh;
+		min-height: 140svh;
 	}
 	.fx .meit-l3d__text,
 	.fx .meit-l3d__card--shield .meit-l3d__text,

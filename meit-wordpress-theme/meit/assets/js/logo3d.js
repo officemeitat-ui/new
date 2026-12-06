@@ -179,11 +179,15 @@
 			col[k * 3 + 2] = d[idx * 4 + 2] / 255;
 		}
 		// Ohne Slogan-Zeile sitzt das Logo im Bild zu hoch: auf die Mitte der Punkte setzen.
-		var minY = 9;
-		var maxY = -9;
-		for (k = 0; k < n; k++) { minY = Math.min(minY, pos[k * 3 + 1]); maxY = Math.max(maxY, pos[k * 3 + 1]); }
+		// Auf die Mitte der Punkte setzen (das Bild hat ungleiche Ränder).
+		var minX = 9, maxX = -9, minY = 9, maxY = -9;
+		for (k = 0; k < n; k++) {
+			minX = Math.min(minX, pos[k * 3]); maxX = Math.max(maxX, pos[k * 3]);
+			minY = Math.min(minY, pos[k * 3 + 1]); maxY = Math.max(maxY, pos[k * 3 + 1]);
+		}
+		var dx = (minX + maxX) / 2;
 		var dy = (minY + maxY) / 2;
-		for (k = 0; k < n; k++) { pos[k * 3 + 1] -= dy; }
+		for (k = 0; k < n; k++) { pos[k * 3] -= dx; pos[k * 3 + 1] -= dy; }
 		return { pos: pos, col: col };
 	}
 
@@ -193,7 +197,7 @@
 		'precision highp float;',
 		'attribute vec3 aT0; attribute vec3 aT1; attribute vec3 aT2; attribute vec3 aT3; attribute vec3 aT4;',
 		'attribute vec4 aRand; attribute vec3 aCol;',
-		'uniform float uFrom, uTo, uF, uTime, uSpin, uScale, uSize, uDist;',
+		'uniform float uFrom, uTo, uF, uTime, uSpin, uScale, uSize, uDist, uExit;',
 		'uniform vec2 uRot, uUnit, uOffset, uMouse, uRes;',
 		'uniform vec3 uTq1, uTq2;',
 		'varying vec3 vCol; varying float vAlpha;',
@@ -210,6 +214,10 @@
 		'  vec3 dir = normalize(aRand.xyz * 2.0 - 1.0 + 0.0001);',
 		'  p += dir * sin(f * 3.14159) * 0.36;',
 		'  p += 0.014 * vec3(sin(uTime * 1.1 + aRand.y * 40.0), cos(uTime * 0.9 + aRand.z * 40.0), sin(uTime * 0.7 + aRand.x * 40.0));',
+		// Ausgang: Das Logo zerstiebt nach außen und zum Betrachter hin.
+		'  float ex = uExit * uExit * (3.0 - 2.0 * uExit);',
+		'  p += dir * ex * (0.5 + aRand.y * 1.1);',
+		'  p.z += ex * aRand.w * 1.4;',
 		'  p = rotX(rotY(p, uRot.x), uRot.y) * uScale;',
 		'  float persp = uDist / (uDist - p.z);',
 		'  vec2 ndc = p.xy * persp * uUnit + uOffset;',
@@ -222,7 +230,7 @@
 		'  gl_PointSize = uSize * persp * (0.65 + aRand.z * 0.7);',
 		'  vCol = mix(tint(uFrom), tint(uTo), f);',
 		'  float cl = (1.0 - eq(uFrom, 0.0) * (1.0 - f)) * (1.0 - eq(uTo, 0.0) * f);',
-		'  vAlpha = (0.55 + 0.45 * cl) * clamp(0.75 + p.z * 0.35, 0.35, 1.0);',
+		'  vAlpha = (0.55 + 0.45 * cl) * clamp(0.75 + p.z * 0.35, 0.35, 1.0) * (1.0 - smoothstep(0.15, 0.95, uExit));',
 		'}'
 	].join('\n');
 
@@ -327,7 +335,7 @@
 		attr('aCol', logo.col, 3);
 
 		var U = {};
-		['uFrom', 'uTo', 'uF', 'uTime', 'uSpin', 'uScale', 'uSize', 'uDist', 'uRot', 'uUnit', 'uOffset', 'uMouse', 'uRes', 'uTq1', 'uTq2', 'uGlow'].forEach(function (n) {
+		['uFrom', 'uTo', 'uF', 'uExit', 'uTime', 'uSpin', 'uScale', 'uSize', 'uDist', 'uRot', 'uUnit', 'uOffset', 'uMouse', 'uRes', 'uTq1', 'uTq2', 'uGlow'].forEach(function (n) {
 			U[n] = gl.getUniformLocation(prog, n);
 		});
 
@@ -367,10 +375,16 @@
 		/* Fortschritt aus den Textkarten: Karte k in der Bildschirmmitte = Form k+1. */
 		var target = 0;
 		var shown = 0;
+		var exitTarget = 0;
+		var exitShown = 0;
 		function measure() {
-			var vc = window.innerHeight / 2;
-			var centers = cards.map(function (c) { var r = c.getBoundingClientRect(); return r.top + r.height / 2; });
-			var last = centers.length - 1;
+			var vh = window.innerHeight;
+			var vc = vh / 2;
+			var last = cards.length - 1;
+			// Das Schluss-Logo steht fertig, sobald die letzte Karte oben angekommen ist – die Bühne steht dann noch.
+			var centers = cards.map(function (c, i) { var r = c.getBoundingClientRect(); return i === last ? r.top + vh * 0.35 : r.top + r.height / 2; });
+			// Ausgang: Erst wenn der Abschnitt nach oben wegscrollt, zerstiebt das Logo (vorher steht es ruhig).
+			exitTarget = clamp((vh - scene.getBoundingClientRect().bottom) / (vh * 0.6), 0, 1);
 			if (vc <= centers[0]) {
 				target = 1 - clamp((centers[0] - vc) / (window.innerHeight * 0.95), 0, 1);
 				return;
@@ -402,15 +416,16 @@
 			last = now;
 			var t = (now - t0) / 1000;
 			shown += (target - shown) * Math.min(1, dt * 5);
+			exitShown += (exitTarget - exitShown) * Math.min(1, dt * 6);
 			var s = clamp(shown, 0, SEQ.length - 1);
 			var k = Math.min(Math.floor(s), SEQ.length - 2);
 			var f = s - k;
 
 			// Desktop: Form rechts neben dem Text, zum Schluss groß in der Mitte. Handy: oben.
 			var fin = smooth(4, 5, s);
-			var px = Math.min(wide ? Math.min(W * 0.21, H * 0.36) : Math.min(W * 0.42, H * 0.22), 420) * (1 + fin * (wide ? 0.25 : 0));
+			var px = Math.min(wide ? Math.min(W * 0.21, H * 0.36) : Math.min(W * 0.4, H * 0.22), 420) * (1 + fin * (wide ? 0.25 : 0));
 			gl.uniform2f(U.uUnit, 2 * px / W, 2 * px / H);
-			gl.uniform2f(U.uOffset, wide ? 0.44 * (1 - fin) : 0, wide ? 0 : 0.42 - fin * 0.3);
+			gl.uniform2f(U.uOffset, wide ? 0.44 * (1 - fin) : 0, wide ? 0 : 0.42 * (1 - fin));
 			gl.uniform1f(U.uScale, 1);
 
 			// Globus dreht sich, solange er zu sehen ist.
@@ -427,6 +442,7 @@
 			gl.uniform1f(U.uFrom, SEQ[k]);
 			gl.uniform1f(U.uTo, SEQ[k + 1]);
 			gl.uniform1f(U.uF, f);
+			gl.uniform1f(U.uExit, exitShown);
 			gl.uniform1f(U.uTime, t);
 			gl.uniform1f(U.uSpin, spin);
 
