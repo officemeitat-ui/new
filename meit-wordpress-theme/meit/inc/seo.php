@@ -274,8 +274,10 @@ function meit_schema_graph() {
 
 	$areas = array_map(
 		function ( $name ) {
+			// Gaue, Bezirke und Länder („Tennengau“, „Flachgau“, „Bezirk Hallein“) sind keine Städte.
+			$region = preg_match( '/gau$|land|bezirk|region|kammergut/iu', $name );
 			return array(
-				'@type' => 'City',
+				'@type' => $region ? 'AdministrativeArea' : 'City',
 				'name'  => $name,
 			);
 		},
