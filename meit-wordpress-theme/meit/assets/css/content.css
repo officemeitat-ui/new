@@ -701,6 +701,72 @@ ul.meit-timeline::before {
 	font-size: 0.85rem;
 	color: var(--slate);
 }
+/* Schlichte Tabelle (z. B. in Ratgeber-Artikeln): keine hervorgehobene letzte Spalte */
+.meit-compare--plain table {
+	min-width: 560px;
+}
+.meit-compare--plain th:last-child,
+.meit-compare--plain td:last-child {
+	background: transparent;
+}
+.meit-compare--plain thead th:last-child {
+	background: var(--mist);
+	color: var(--ink);
+}
+@media (max-width: 640px) {
+	/* Am Handy: jede Zeile als Karte, Spaltenköpfe als kleine Beschriftung (main.js setzt data-label) */
+	.meit-compare--plain {
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.meit-compare--plain table {
+		min-width: 0;
+		font-size: 0.95rem;
+	}
+	.meit-compare--plain thead {
+		display: none;
+	}
+	.meit-compare--plain tbody,
+	.meit-compare--plain tr,
+	.meit-compare--plain td {
+		display: block;
+	}
+	.meit-compare--plain tr {
+		margin-bottom: 0.75rem;
+		padding: 0.35rem 0;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: #fff;
+	}
+	.meit-compare--plain td {
+		padding: 0.4rem 1rem;
+		border-bottom: 0 !important;
+	}
+	.meit-compare--plain td:first-child {
+		padding-top: 0.75rem;
+		font-family: var(--font-display);
+		font-size: 1.08rem;
+		hyphens: manual;
+	}
+	.meit-compare--plain td[data-label]:not(:first-child)::before {
+		content: attr(data-label);
+		display: block;
+		margin-bottom: 0.1rem;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--cyan-dark);
+	}
+	.meit-compare--plain td:last-child {
+		padding-bottom: 0.85rem;
+	}
+	.meit-compare--plain figcaption {
+		padding: 0.25rem 0 0;
+	}
+}
 
 /* ---------- Pakete ---------- */
 

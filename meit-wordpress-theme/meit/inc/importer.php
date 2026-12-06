@@ -560,6 +560,7 @@ function meit_render_import_page() {
 				'media'         => ! empty( $_POST['meit_media'] ),
 				'posts'         => ! empty( $_POST['meit_posts'] ),
 				'publish_posts' => ! empty( $_POST['meit_publish_posts'] ),
+				'overwrite_posts' => ! empty( $_POST['meit_overwrite_posts'] ),
 				'impressum'     => ! empty( $_POST['meit_impressum'] ),
 				'glossary'      => ! empty( $_POST['meit_glossary'] ),
 			)
@@ -617,8 +618,9 @@ function meit_render_import_page() {
 			<p><label><input type="checkbox" name="meit_legal" value="1" checked> <?php esc_html_e( 'Impressum, Datenschutz, Cookie-Richtlinie und AGB auf die Vorlage „Rechtstext“ stellen (Inhalt bleibt unverändert)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_front" value="1" checked> <?php esc_html_e( 'Startseite als statische Seite festlegen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen', 'meit' ); ?></label></p>
-			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365) als Entwurf anlegen – bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365 absichern & sichern, Zwei-Faktor-Anmeldung, IT-Betreuer finden) als Entwurf anlegen – vorhandene Artikel bleiben unverändert; bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
 			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_publish_posts" value="1"> <?php esc_html_e( 'Ratgeber-Artikel sofort veröffentlichen statt als Entwurf', 'meit' ); ?></label></p>
+			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_overwrite_posts" value="1"> <?php esc_html_e( 'Vorhandene Ratgeber-Artikel mit dem neuen Text überschreiben (alter Stand bleibt als Revision; nur wenn Sie die Artikel nicht selbst geändert haben)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_glossary" value="1" checked> <?php esc_html_e( 'IT-Lexikon: 48 fertige Begriffe anlegen (Phishing, EDR, NIS2, DMARC, HTTPS, ESU, CVE, 3-2-1-Regel, Air Gap …) – vorhandene Begriffe bleiben unverändert', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_impressum" value="1"> <?php esc_html_e( 'Impressum durch den neuen Entwurf nach österreichischem Recht ersetzen (alter Stand bleibt als Revision; vorher Firmendaten im Customizer prüfen)', 'meit' ); ?></label></p>
 			<?php submit_button( __( 'Inhalte einrichten', 'meit' ) ); ?>

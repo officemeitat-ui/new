@@ -29,6 +29,314 @@ function meit_content_posts() {
 	};
 	$posts = array();
 
+	$sources = function ( $items ) {
+		$li = array();
+		foreach ( $items as $s ) {
+			$li[] = $s[0] . ': <a href="' . esc_attr( $s[1] ) . '" target="_blank" rel="noopener">' . esc_html( preg_replace( '#^https?://(www\.)?#', '', $s[1] ) ) . '</a>';
+		}
+		return meit_b_join(
+			meit_b_h( 'Quellen' ),
+			meit_b_list( $li, 'meit-sources', true ),
+			meit_b_p( 'Stand: Dezember 2026.', 'meit-cite' )
+		);
+	};
+
+	/* ------------------------------------------------------------------ IT-Betreuer finden */
+
+	$posts['it-betreuer-finden'] = array(
+		'title'    => 'IT-Betreuer finden: 12 Fragen, bevor Sie einen Wartungsvertrag unterschreiben',
+		'category' => array( 'IT-Betreuung', 'it-betreuung' ),
+		'image'    => 'server-techniker',
+		'excerpt'  => 'Einen guten IT-Betreuer merkt man oft erst im Ernstfall. Mit diesen zwölf Fragen finden Sie vorher heraus, ob Angebot und Partner zu Ihrem Betrieb passen – von Reaktionszeit und Backup-Tests bis zur Kündigung.',
+		'meta'     => array(
+			'_meit_seo_title' => 'IT-Betreuer finden: 12 Fragen vor dem Wartungsvertrag | ME-IT',
+			'_meit_meta_desc' => 'Worauf kleine Betriebe bei der Wahl eines IT-Dienstleisters achten sollten: Leistungsumfang, Reaktionszeit, Dokumentation, Backup-Tests, Datenschutz und Kündigung – 12 Fragen als Checkliste.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Ein guter IT-Betreuer sagt Ihnen schriftlich, <strong>was der Vertrag enthält und was extra kostet, wie schnell er reagiert und wer einspringt, wenn Ihr Ansprechpartner fehlt</strong>. Dokumentation und Zugangsdaten gehören Ihnen, Backups werden regelmäßig probeweise zurückgespielt, und wer per Fernwartung auf Ihre Daten zugreift, braucht einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.' ),
+			meit_b_p( 'Die meisten Betriebe suchen sich einen IT-Betreuer nicht in Ruhe aus, sondern dann, wenn es brennt: Der Server steht, der bisherige Techniker hört auf, oder die Versicherung will plötzlich wissen, wie die Datensicherung aussieht. Dabei lässt sich schon im ersten Gespräch gut erkennen, ob ein Angebot trägt. Diese zwölf Fragen helfen dabei – egal, ob Sie am Ende bei uns landen oder woanders.' ),
+			meit_b_h( 'Leistung und Erreichbarkeit' ),
+			meit_b_h( '1. Was genau ist im monatlichen Betrag enthalten?', 3 ),
+			meit_b_p( 'Lassen Sie sich die Leistungen als Liste geben: Überwachung, Updates, Datensicherung, Virenschutz, Support, Einsätze vor Ort. Genauso wichtig ist die Gegenliste: Was wird extra verrechnet – Projekte, neue Geräte, Arbeiten außerhalb der Bürozeiten? „Wir kümmern uns um alles“ ohne Liste ist kein Leistungsumfang, sondern ein späterer Streitpunkt.' ),
+			meit_b_h( '2. Wie schnell reagieren Sie – und steht das im Vertrag?', 3 ),
+			meit_b_p( 'Die Reaktionszeit sagt, wie schnell sich jemand um eine gemeldete Störung kümmert. Gute Verträge unterscheiden nach Dringlichkeit: Ein stehender Server ist etwas anderes als ein Drucker, der nur noch schwarz-weiß druckt. Fragen Sie auch, was außerhalb der Bürozeiten gilt und wie Sie dann jemanden erreichen.' ),
+			meit_b_h( '3. Wer ist mein Ansprechpartner – und wer vertritt ihn?', 3 ),
+			meit_b_p( 'Ein persönlicher Ansprechpartner ist ein großer Vorteil: Er kennt Ihren Betrieb und muss nicht jedes Mal von vorn anfangen. Fragen Sie aber auch, wer übernimmt, wenn er auf Urlaub oder krank ist – und ob diese Person auf dieselbe Dokumentation zugreifen kann.' ),
+			meit_b_h( '4. Kommen Sie auch vorbei?', 3 ),
+			meit_b_p( 'Vieles geht per Fernwartung, manches nicht: ein defekter Switch, ein neuer Arbeitsplatz, ein Server, der nicht mehr hochfährt. Ein Betreuer aus der Region ist dann schneller vor Ort und kennt oft auch das Umfeld – vom Internetanbieter bis zum Elektriker, der die Netzwerkdosen gesetzt hat.' ),
+			meit_b_h( 'Sicherheit und Datensicherung' ),
+			meit_b_h( '5. Wie werden meine Backups geprüft?', 3 ),
+			meit_b_p( 'Die wichtigste Frage von allen. „Das Backup läuft“ heißt nur, dass eine Sicherung erstellt wird. Fragen Sie, wie oft eine Wiederherstellung probeweise durchgespielt wird, ob es eine Kopie außer Haus gibt, die ein Erpressungstrojaner nicht erreicht, und wie lange es nach einem Totalausfall dauert, bis wieder gearbeitet werden kann. Wo Sie heute stehen, zeigt der <a href="' . $home . '/backup-check/">Backup-Check</a> in wenigen Minuten.' ),
+			meit_b_h( '6. Wie kommen Sie auf meine Systeme?', 3 ),
+			meit_b_p( 'Fernwartung sollte nur mit Zwei-Faktor-Anmeldung möglich sein, und jeder Zugriff gehört protokolliert. Auf Arbeitsplätze sollte ein Techniker nur zugreifen, wenn Sie das freigeben. Ein gemeinsames Kennwort, das alle Techniker kennen, ist ein Warnsignal.' ),
+			meit_b_h( '7. Wie halten Sie meine Systeme aktuell?', 3 ),
+			meit_b_p( 'Sicherheitsupdates für Windows, Server, Firewall und Programme sollten regelmäßig und geplant eingespielt werden – am besten außerhalb Ihrer Arbeitszeiten. Fragen Sie auch, wie Sie erfahren, wenn ein Gerät oder Programm keine Updates mehr bekommt. Ob das bei Ihnen schon der Fall ist, zeigt der <a href="' . $home . '/support-ende-check/">Support-Ende-Check</a>.' ),
+			meit_b_h( '8. Was passiert im Notfall?', 3 ),
+			meit_b_p( 'Gibt es einen Notfallplan? Wer ruft wen an, was wird zuerst getan, und hilft der Betreuer auch am Abend oder am Wochenende? Ein guter Betreuer schreibt das gemeinsam mit Ihnen auf, bevor es gebraucht wird. Einen Startpunkt bietet unsere <a href="' . $home . '/it-notfall/">Checkliste für den IT-Notfall</a>.' ),
+			meit_b_h( 'Dokumentation, Datenschutz und Vertrag' ),
+			meit_b_h( '9. Wem gehören Dokumentation und Zugangsdaten?', 3 ),
+			meit_b_p( 'Ihnen. Netzwerkplan, Geräteliste, Lizenzen und Administrator-Zugänge müssen jederzeit für Sie greifbar sein – zum Beispiel in einem versiegelten Notfallkuvert oder in einem gemeinsamen Passwort-Tresor. Wenn nur der Techniker weiß, wie Ihre IT funktioniert, sind Sie von ihm abhängig.' ),
+			meit_b_h( '10. Laufen Lizenzen und Konten auf meinen Betrieb?', 3 ),
+			meit_b_p( 'Microsoft 365, Domain, Firewall-Lizenzen und Hersteller-Portale sollten auf Ihren Betrieb registriert sein. Der Betreuer bekommt eigene, persönliche Zugänge – aber nicht das einzige Hauptkonto.' ),
+			meit_b_h( '11. Gibt es einen Auftragsverarbeitungsvertrag?', 3 ),
+			meit_b_p( 'Sobald ein IT-Dienstleister auf Systeme mit personenbezogenen Daten zugreift – vor Ort oder per Fernwartung –, verarbeitet er Daten in Ihrem Auftrag. Dafür schreibt Art. 28 DSGVO einen Vertrag vor; die Wirtschaftskammer stellt dazu Muster bereit. Ein seriöser Betreuer spricht das von sich aus an.' ),
+			meit_b_h( '12. Wie komme ich wieder raus?', 3 ),
+			meit_b_p( 'Klingt unromantisch, ist aber ein gutes Zeichen, wenn es geregelt ist: Kündigungsfrist, Übergabe von Dokumentation und Zugängen, Unterstützung beim Wechsel. Lange Bindungen ohne Grund oder unklare Übergaberegeln sind ein Warnsignal.' ),
+			meit_b_tip( 'Bitten Sie im Erstgespräch darum, dass Ihnen jemand nach der Bestandsaufnahme Ihre eigene IT in drei Sätzen erklärt. Wer das verständlich kann, hat sie verstanden – und wird Ihnen auch später erklären können, warum er etwas empfiehlt.' ),
+			meit_b_h( 'Warnsignale auf einen Blick' ),
+			meit_b_list(
+				array(
+					'Kein schriftlicher Leistungsumfang, nur „wir machen das schon“',
+					'Zugangsdaten gibt es nur beim Techniker',
+					'„Das Backup läuft“ – aber zurückgespielt wurde noch nie etwas',
+					'Fernwartung mit gemeinsamem Kennwort und ohne Protokoll',
+					'Kein Auftragsverarbeitungsvertrag',
+					'Sie verstehen die Antworten nicht – und niemand bemüht sich, sie zu erklären',
+				)
+			),
+			meit_b_h( 'Was Sie selbst beitragen können' ),
+			meit_b_p( 'Auch der beste Betreuer braucht Mithilfe: Störungen früh melden, statt sie wochenlang zu umgehen. Neue Mitarbeiterinnen und Mitarbeiter rechtzeitig ankündigen. Private Geräte nicht ungefragt ins Firmennetz hängen. Neu starten, wenn nach Updates darum gebeten wird. Und einmal im Jahr gemeinsam draufschauen, ob die IT noch zum Betrieb passt.' ),
+			meit_b_h( 'Zum Abhaken vor der Unterschrift' ),
+			$todo(
+				array(
+					'Leistungen und Extras liegen als Liste vor',
+					'Reaktionszeiten nach Dringlichkeit stehen im Vertrag',
+					'Ansprechpartner und Vertretung sind namentlich bekannt',
+					'Backups werden regelmäßig probeweise zurückgespielt',
+					'Fernwartung nur mit Zwei-Faktor-Anmeldung, Freigabe und Protokoll',
+					'Updates sind geplant, Geräte ohne Updates werden gemeldet',
+					'Notfallplan ist besprochen',
+					'Dokumentation und Zugänge sind für uns greifbar',
+					'Lizenzen und Konten laufen auf unseren Betrieb',
+					'Auftragsverarbeitungsvertrag nach Art. 28 DSGVO ist unterschrieben',
+					'Kündigung und Übergabe sind geregelt',
+				)
+			),
+			meit_b_h( 'Häufige Fragen zur IT-Betreuung' ),
+			meit_b_faq(
+				array(
+					array( 'Was kostet eine IT-Betreuung für einen kleinen Betrieb?', 'Das hängt von der Zahl der Arbeitsplätze und Server ab, von den Anforderungen an Sicherheit und Erreichbarkeit und davon, wie viel vor Ort passieren muss. Ein seriöses Angebot entsteht nach einer kurzen Bestandsaufnahme – mit klar beschriebenen Leistungen statt einer Pauschale ins Blaue.' ),
+					array( 'Lohnt sich ein Wartungsvertrag schon für wenige Arbeitsplätze?', 'Oft ja, weil Updates, Überwachung und geprüfte Backups gerade in kleinen Betrieben sonst niemand im Blick hat. Wer nur selten Hilfe braucht, kann auch mit Einsätzen nach Aufwand gut fahren. Wichtig ist, dass sich jemand verlässlich um die Grundlagen kümmert.' ),
+					array( 'Können wir den IT-Betreuer wechseln, ohne dass etwas verloren geht?', 'Ja, wenn Dokumentation und Zugänge sauber übergeben werden. Fehlt beides, nimmt der neue Betreuer zuerst auf, was da ist. Wir übernehmen bestehende IT regelmäßig und sagen ehrlich, was bleiben kann und was ersetzt gehört.' ),
+					array( 'Muss der IT-Betreuer aus der Region sein?', 'Nicht zwingend, vieles läuft per Fernwartung. Wenn aber Hardware ausfällt oder ein neuer Arbeitsplatz eingerichtet wird, ist jemand in der Nähe deutlich schneller da – und kennt die Betriebe und Anbieter vor Ort.' ),
+				)
+			),
+			meit_b_p( 'ME-IT betreut Betriebe, Ordinationen und Privatkunden in Hallein, im Tennengau und in der Stadt Salzburg – mit einem persönlichen Ansprechpartner, festen Leistungen, planbaren Kosten und Wartung außerhalb Ihrer Kernzeiten. Stellen Sie uns die zwölf Fragen ruhig alle: am besten in einem unverbindlichen Erstgespräch.' ),
+			meit_b_buttons(
+				array(
+					array( 'Erstgespräch vereinbaren', $home . '/contact/' ),
+					array( 'Unsere Dienstleistungen', $home . '/services/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'WKO: EU-Datenschutz-Grundverordnung – FAQ für IT-Dienstleister', 'https://www.wko.at/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/eu-datenschutz-grundverordnung-faq-fuer-it-dienstleister' ),
+					array( 'WKO: Pflichten des Auftragsverarbeiters', 'https://www.wko.at/datenschutz/eu-dsgvo-pflichten-auftragsverarbeiter' ),
+					array( 'Datenschutz-Grundverordnung (EU) 2016/679, Art. 28', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj' ),
+				)
+			)
+		),
+	);
+
+	/* ------------------------------------------------------------------ Microsoft-365-Backup */
+
+	$posts['microsoft-365-backup'] = array(
+		'title'    => 'Microsoft 365 sichern: Warum Papierkorb und Cloud kein Backup sind',
+		'category' => array( 'Datensicherung', 'datensicherung' ),
+		'image'    => 'cloud-backup-veeam',
+		'excerpt'  => 'Mails und Dateien liegen bei Microsoft in der Cloud – sind sie damit gesichert? Nur zum Teil. Was Microsoft abdeckt, welche Fristen gelten und was ein gutes Microsoft-365-Backup können muss.',
+		'meta'     => array(
+			'_meit_seo_title' => 'Microsoft 365 Backup: Ist die Cloud schon gesichert? | ME-IT',
+			'_meit_meta_desc' => 'Microsoft hält Microsoft 365 am Laufen, schützt Ihre Daten aber nur kurz gegen Löschen, Erpressungstrojaner oder Fehler. Fristen, Lücken und was ein gutes Microsoft-365-Backup können muss.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Microsoft sorgt dafür, dass Microsoft 365 läuft und Ihre Daten bei einem Defekt im Rechenzentrum nicht verloren gehen. <strong>Gegen versehentliches Löschen, Erpressungstrojaner, gelöschte Benutzerkonten oder Fehler, die erst spät auffallen, schützt das aber nur für begrenzte Zeit:</strong> Endgültig gelöschte Mails lassen sich standardmäßig 14 Tage zurückholen, Dateien aus OneDrive und SharePoint 93 Tage. Wer länger zurück muss oder auf Nummer sicher gehen will, braucht eine eigene Sicherung außerhalb von Microsoft 365.' ),
+			meit_b_p( '„Das liegt doch eh in der Cloud“ – diesen Satz hören wir oft. Er stimmt zur Hälfte. Microsoft betreibt seine Rechenzentren mit großem Aufwand, und ein Festplattendefekt bei Microsoft kostet Sie keine einzige Mail. Aber Microsoft kann nicht unterscheiden, ob eine Änderung gewollt war oder nicht. Wenn jemand einen Ordner löscht oder ein Erpressungstrojaner Dateien verschlüsselt, macht die Cloud genau das, wofür sie gebaut ist: Sie übernimmt die Änderung – überall.' ),
+			meit_b_h( 'Was Microsoft absichert – und was nicht' ),
+			meit_b_p( 'Abgedeckt sind technische Ausfälle auf Microsofts Seite: Ihre Daten liegen dort mehrfach gespeichert, Hardwaredefekte bemerken Sie im Normalfall gar nicht. Nicht abgedeckt sind Änderungen, die aus Ihrem eigenen Konto kommen. Typische Fälle aus dem Alltag:' ),
+			meit_b_list(
+				array(
+					'Ein Ordner wird versehentlich gelöscht – auffallen tut es erst Monate später, beim Jahresabschluss.',
+					'Ein Erpressungstrojaner verschlüsselt Dateien am PC, und OneDrive synchronisiert die verschlüsselten Versionen brav in die Cloud.',
+					'Angreifer übernehmen ein Konto und löschen Mails, um ihre Spuren zu verwischen.',
+					'Eine ausgeschiedene Mitarbeiterin wird gelöscht – und mit ihrem Konto nach Ablauf der Frist auch Postfach und Dateien.',
+					'Ein Synchronisations- oder Migrationswerkzeug überschreibt Daten im großen Stil.',
+				)
+			),
+			meit_b_p( 'Dass eine zusätzliche Sicherung sinnvoll ist, sieht übrigens auch Microsoft so: Seit Juli 2024 gibt es mit „Microsoft 365 Backup“ ein eigenes, kostenpflichtiges Zusatzprodukt.' ),
+			meit_b_h( 'Die Fristen im Überblick' ),
+			meit_b_table(
+				array( 'Was', 'Wie lange zurückholbar', 'Gut zu wissen' ),
+				array(
+					array( 'Endgültig gelöschte E-Mails (Exchange Online)', '14 Tage', 'Gemeint ist: auch aus „Gelöschte Elemente“ entfernt. Der Administrator kann die Frist auf höchstens 30 Tage verlängern.' ),
+					array( 'Gelöschte Dateien in OneDrive und SharePoint', '93 Tage', 'Die Frist gilt für beide Papierkorb-Stufen zusammen, nicht für jede einzeln.' ),
+					array( 'Ganzes OneDrive auf einen früheren Stand', '30 Tage', 'Praktisch nach einem Erpressungstrojaner – sofern der Schaden rechtzeitig bemerkt wird.' ),
+					array( 'Gelöschte Benutzerkonten', '30 Tage', 'Innerhalb dieser Zeit lässt sich das Konto samt Postfach und OneDrive wiederherstellen. Danach wird es aufwendig oder unmöglich.' ),
+				),
+				'Standardwerte von Microsoft, Stand Dezember 2026. Aufbewahrungsrichtlinien in Microsoft Purview können Daten länger halten – sie sind aber für Aufbewahrungspflichten gedacht, nicht für ein schnelles Zurückholen.',
+				'meit-compare meit-compare--plain',
+				''
+			),
+			meit_b_tip( 'Fragen Sie sich einmal ganz konkret: Wie lange würde es dauern, bis Ihnen auffällt, dass ein wichtiger Ordner fehlt? Wenn die ehrliche Antwort „vielleicht erst beim Jahresabschluss“ lautet, reichen die Fristen von Microsoft nicht.' ),
+			meit_b_h( 'Was ein gutes Microsoft-365-Backup können sollte' ),
+			meit_b_list(
+				array(
+					'<strong>Getrennt von Microsoft 365 gespeichert</strong> – in einem anderen System mit eigenen Zugangsdaten. Wer Ihr Microsoft-Konto übernimmt, darf nicht auch an die Sicherung kommen.',
+					'<strong>Alles Wichtige erfasst:</strong> Postfächer mit Kalendern und Kontakten, OneDrive, SharePoint und die Dateiablagen der Teams.',
+					'<strong>Automatisch und mehrmals täglich</strong> – ohne dass jemand daran denken muss.',
+					'<strong>Lange genug aufbewahrt:</strong> so weit zurück, wie Sie im schlimmsten Fall müssen. Oft ist das ein Jahr oder mehr.',
+					'<strong>Gezielt wiederherstellbar:</strong> eine einzelne Mail, ein Ordner oder ein ganzes Postfach, ohne alles andere zu überschreiben.',
+					'<strong>Unveränderbar:</strong> Sicherungen lassen sich während der Aufbewahrungszeit nicht löschen oder verändern – auch nicht mit Administratorrechten.',
+					'<strong>Datenschutz geklärt:</strong> Speicherort in der EU und ein Auftragsverarbeitungsvertrag mit dem Anbieter.',
+					'<strong>Geprüft:</strong> Regelmäßig wird probehalber etwas zurückgeholt. Eine Sicherung, die nie zurückgespielt wurde, ist eine Hoffnung, kein Backup.',
+				)
+			),
+			meit_b_p( 'Wie die Sicherung von Microsoft 365 zur übrigen Datensicherung passt, zeigt der Artikel <a href="{{post:backup-3-2-1-regel}}">Backup nach der 3-2-1-Regel</a>: Die Cloud-Sicherung ist dort die Kopie „außer Haus“.' ),
+			meit_b_h( 'Reicht Microsofts eigenes Backup?' ),
+			meit_b_p( 'Microsoft 365 Backup sichert Exchange, OneDrive und SharePoint innerhalb der Microsoft-Cloud und stellt sehr schnell wieder her. Es ist eine gute Ergänzung, liegt aber in derselben Umgebung und wird über dieselben Microsoft-Konten verwaltet. Für eine echte zweite Kopie im Sinn der 3-2-1-Regel empfehlen wir deshalb eine Sicherung bei einem zweiten, unabhängigen Anbieter.' ),
+			meit_b_h( 'Zum Abhaken' ),
+			$todo(
+				array(
+					'Wir wissen, wie lange wir gelöschte Mails und Dateien zurückholen können',
+					'Postfächer, OneDrive, SharePoint und Teams-Ablagen werden zusätzlich gesichert',
+					'Die Sicherung liegt außerhalb von Microsoft 365, mit eigenen Zugangsdaten',
+					'Die Aufbewahrungsdauer passt zu unseren Abläufen (z. B. ein Jahr)',
+					'Daten ausgeschiedener Mitarbeiter werden vor dem Löschen gesichert oder übergeben',
+					'Eine Wiederherstellung wurde in den letzten drei Monaten getestet',
+				)
+			),
+			meit_b_h( 'Häufige Fragen zur Sicherung von Microsoft 365' ),
+			meit_b_faq(
+				array(
+					array( 'Reicht es nicht, dass OneDrive alles mit dem PC synchronisiert?', 'Nein. Synchronisieren ist kein Sichern: Was am PC gelöscht oder verschlüsselt wird, wird auch in der Cloud gelöscht oder verschlüsselt – und umgekehrt. Ein Backup hält dagegen ältere Stände fest, die von solchen Änderungen unberührt bleiben.' ),
+					array( 'Wir haben Aufbewahrungsrichtlinien – brauchen wir trotzdem ein Backup?', 'Aufbewahrungsrichtlinien sorgen dafür, dass Daten nicht endgültig verschwinden, und helfen bei gesetzlichen Aufbewahrungspflichten. Ein gelöschtes Postfach oder einen ganzen Ordner schnell zurückzuholen, ist damit aber umständlich, und alles liegt im selben System. Ein Backup ergänzt sie.' ),
+					array( 'Was passiert mit den Daten ausgeschiedener Mitarbeiter?', 'Wird das Konto gelöscht, sind Postfach und Dateien nach Ablauf der Fristen weg. Sichern Sie die Daten deshalb vorher, wandeln Sie das Postfach zum Beispiel in ein freigegebenes Postfach um und legen Sie fest, wer die Dateien übernimmt.' ),
+					array( 'Wie wird ein Microsoft-365-Backup abgerechnet?', 'Meist pro Benutzer und Monat, abhängig von Anbieter und Aufbewahrungsdauer. Wir machen Ihnen nach einem kurzen Gespräch ein Angebot, das zu Ihrer Benutzeranzahl passt.' ),
+				)
+			),
+			meit_b_p( 'Wie gut Ihre Datensicherung insgesamt aufgestellt ist, zeigt der kostenlose <a href="' . $home . '/backup-check/">Backup-Check</a> – mit Wiederherstellungszeit für typische Ausfälle. Und wenn Sie Ihr Microsoft 365 zusätzlich sichern möchten, richten wir das für Sie ein und prüfen es regelmäßig.' ),
+			meit_b_buttons(
+				array(
+					array( 'Microsoft-365-Sicherung anfragen', $home . '/contact/' ),
+					array( 'Cloud Backup & Disaster Recovery', $home . '/cloud-backup-disaster-recovery/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'Microsoft Learn: Recoverable Items folder in Exchange Online', 'https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder' ),
+					array( 'Microsoft Learn: SharePoint data deletion in Microsoft 365', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+					array( 'Microsoft Support: Restore your OneDrive', 'https://support.microsoft.com/onedrive/restore-your-onedrive' ),
+					array( 'Microsoft Learn: Restore a user in Microsoft 365', 'https://learn.microsoft.com/microsoft-365/admin/add-users/restore-user' ),
+					array( 'Microsoft Learn: Overview of Microsoft 365 Backup', 'https://learn.microsoft.com/microsoft-365/backup/backup-overview' ),
+				)
+			)
+		),
+	);
+
+	/* ------------------------------------------------------------------ Zwei-Faktor-Anmeldung */
+
+	$posts['zwei-faktor-anmeldung'] = array(
+		'title'    => 'Zwei-Faktor-Anmeldung: Welche Methode wirklich schützt – und wie Sie sie im Betrieb einführen',
+		'category' => array( 'IT-Sicherheit', 'it-sicherheit' ),
+		'image'    => 'ratgeber-2fa',
+		'excerpt'  => 'Ein gestohlenes Passwort reicht Angreifern meist schon. Welche zweite Anmeldemethode am besten schützt, welche Konten zuerst drankommen und wie die Umstellung im Team ohne Ärger gelingt.',
+		'meta'     => array(
+			'_meit_seo_title' => 'Zwei-Faktor-Anmeldung (2FA): Methoden im Vergleich | ME-IT',
+			'_meit_meta_desc' => 'SMS, App, Passkey oder Sicherheitsschlüssel? Welche Zwei-Faktor-Methode wirklich schützt, welche Konten zuerst drankommen und wie Betriebe 2FA ohne Ärger einführen.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Die Zwei-Faktor-Anmeldung (2FA oder MFA) verlangt neben dem Passwort einen zweiten Nachweis, meist eine Bestätigung am Handy. Am sichersten sind <strong>Passkeys und Sicherheitsschlüssel</strong>, weil sie auf gefälschten Seiten gar nicht funktionieren. Sehr gut ist eine <strong>Authenticator-App mit Zahlenabgleich</strong>. SMS ist die schwächste Variante – aber immer noch viel besser als gar kein zweiter Faktor. Beginnen Sie mit E-Mail, Microsoft 365, Administrator-Konten, Fernzugang und Passwort-Manager.' ),
+			meit_b_p( 'Passwörter werden gestohlen: durch Phishing, durch Datenlecks bei Online-Diensten oder weil dasselbe Passwort an mehreren Stellen verwendet wird. Die Zwei-Faktor-Anmeldung sorgt dafür, dass ein gestohlenes Passwort allein nicht mehr reicht. Sie ist die Schutzmaßnahme mit dem besten Verhältnis von Aufwand zu Wirkung – wenn man die passende Methode wählt und an den Fall denkt, dass das Handy einmal weg ist.' ),
+			meit_b_h( 'Wie viel bringt der zweite Faktor?' ),
+			meit_b_p( 'Sehr viel. Microsoft hat 2023 Anmeldungen von Geschäftskunden ausgewertet: Bei Konten mit mehrstufiger Anmeldung sank das Risiko einer Übernahme um gut 99 Prozent gegenüber Konten, die nur mit Passwort geschützt waren. Selbst bei Konten, deren Passwort bereits in einem Datenleck aufgetaucht war, lag der Rückgang noch bei rund 98,6 Prozent.' ),
+			meit_b_p( 'Zweiter Faktor ist aber nicht gleich zweiter Faktor. Angreifer haben sich angepasst – und genau hier trennen sich gute und weniger gute Methoden.' ),
+			meit_b_h( 'Die Methoden im Vergleich' ),
+			meit_b_table(
+				array( 'Methode', 'So funktioniert es', 'Schutz vor Phishing' ),
+				array(
+					array( 'Code per SMS', 'Der Dienst schickt einen Code aufs Handy, den Sie eintippen.', 'Gering: Der Code lässt sich auf einer gefälschten Seite abgreifen, die Nummer kann über eine erschlichene Ersatz-SIM gekapert werden.' ),
+					array( 'Code aus einer App', 'Eine Authenticator-App erzeugt alle 30 Sekunden einen neuen sechsstelligen Code – auch ohne Netz.', 'Mittel: besser als SMS, der Code kann auf einer gefälschten Seite aber ebenfalls abgegriffen werden.' ),
+					array( 'Bestätigung in der App mit Zahlenabgleich', 'Sie bestätigen die Anmeldung am Handy und tippen dabei eine Zahl vom Anmeldebildschirm ein.', 'Gut: verhindert versehentliches Bestätigen, schützt aber nicht vollständig vor Echtzeit-Phishing.' ),
+					array( 'Passkey', 'Anmeldung mit Fingerabdruck, Gesicht oder PIN am eigenen Gerät – ganz ohne Passwort.', 'Sehr hoch: funktioniert nur auf der echten Seite.' ),
+					array( 'Sicherheitsschlüssel (FIDO2)', 'Ein kleiner Schlüssel für USB oder NFC; Sie stecken ihn an oder halten ihn ans Handy und tippen darauf.', 'Sehr hoch: funktioniert nur auf der echten Seite. Ideal für Administratoren und Geschäftsführung.' ),
+				),
+				'',
+				'meit-compare meit-compare--plain',
+				''
+			),
+			meit_b_h( 'Warum SMS die schwächste Variante ist', 3 ),
+			meit_b_p( 'Ein SMS-Code ist besser als nichts, hat aber zwei Schwächen. Wer auf einer gefälschten Anmeldeseite landet, tippt den Code dort genauso ein wie das Passwort – und die Angreifer verwenden ihn sofort selbst. Außerdem versuchen Betrüger immer wieder, sich beim Mobilfunkanbieter eine Ersatz-SIM für eine fremde Nummer zu erschleichen („SIM-Swapping“). Nutzen Sie SMS deshalb nur dort, wo ein Dienst nichts anderes anbietet.' ),
+			meit_b_h( 'Wenn das Handy ständig fragt: Bestätigungs-Bombardement', 3 ),
+			meit_b_p( 'Kennen Angreifer das Passwort, lösen sie manchmal Dutzende Anmeldungen hintereinander aus – in der Hoffnung, dass jemand genervt oder aus Versehen auf „Genehmigen“ tippt. Fachleute nennen das MFA-Fatigue. Dagegen hilft der Zahlenabgleich: Die App fragt nach einer Zahl, die nur auf dem echten Anmeldebildschirm steht. Im Microsoft Authenticator ist dieser Abgleich seit Mai 2023 für alle Push-Bestätigungen Pflicht.' ),
+			meit_b_note( '<strong>Für Ihr Team:</strong> Eine Anmeldeanfrage, die man nicht selbst ausgelöst hat, wird abgelehnt – und sofort gemeldet. Sie bedeutet, dass jemand anderer das Passwort kennt.' ),
+			meit_b_h( 'Warum Passkeys und Sicherheitsschlüssel Phishing ins Leere laufen lassen', 3 ),
+			meit_b_p( 'Bei Passkeys und FIDO2-Schlüsseln gibt es nichts abzutippen. Das Gerät meldet sich mit einem kryptografischen Schlüssel an, der fest an die Adresse des echten Dienstes gebunden ist. Auf einer gefälschten Seite funktioniert er schlicht nicht. Damit gehören sie zu den wenigen Methoden, die auch gegen modernes Echtzeit-Phishing schützen, bei dem eine Fälschung jeden eingegebenen Code sofort an den echten Dienst weiterreicht.' ),
+			meit_b_p( 'Passkeys werden inzwischen von vielen großen Diensten unterstützt, darunter Microsoft, Google und Apple. Ob ein Dienst sie anbietet, sehen Sie in den Sicherheitseinstellungen Ihres Kontos.' ),
+			meit_b_h( 'Welche Konten zuerst?' ),
+			meit_b_p( 'Nicht alles auf einmal, aber in der richtigen Reihenfolge. Diese Konten sollten als Erstes einen zweiten Faktor bekommen:' ),
+			meit_b_list(
+				array(
+					'<strong>E-Mail-Postfächer:</strong> Wer Ihr Postfach hat, kann über „Passwort vergessen“ fast jedes andere Konto übernehmen.',
+					'<strong>Microsoft 365 bzw. Google Workspace – für wirklich alle Benutzer</strong>, auch für Aushilfen und Sammelkonten, mit denen man sich anmelden kann.',
+					'<strong>Administrator-Konten</strong> für Microsoft 365, Firewall, Server, Domain und Website – hier möglichst mit Passkey oder Sicherheitsschlüssel.',
+					'<strong>Fernzugänge:</strong> VPN, Remotedesktop und Fernwartungs-Werkzeuge.',
+					'<strong>Passwort-Manager:</strong> Er bewacht alle anderen Zugänge.',
+					'<strong>Online-Banking und Zahlungsdienste</strong> – hier ist eine starke Anmeldung wegen der EU-Zahlungsdiensterichtlinie (PSD2) meist ohnehin vorgeschrieben.',
+					'<strong>Cloud-Buchhaltung, Lohnverrechnung, Branchensoftware</strong>, Domain-Verwaltung und die Social-Media-Konten des Betriebs.',
+				),
+				'',
+				true
+			),
+			meit_b_tip( 'E-Mail-Postfach und Passwort-Manager sind die Generalschlüssel zu allem anderen. Wenn Sie heute nur zwei Konten absichern, dann diese beiden – am besten gleich mit einem Passkey.' ),
+			meit_b_h( 'So führen Sie die Zwei-Faktor-Anmeldung im Betrieb ein' ),
+			meit_b_list(
+				array(
+					'<strong>Ankündigen statt überrumpeln:</strong> Sagen Sie dem Team rechtzeitig, was kommt, warum, und dass die Einrichtung pro Person nur wenige Minuten dauert.',
+					'<strong>Gemeinsam einrichten:</strong> am besten in einer kurzen Runde, in der jemand hilft. So steht niemand allein vor einem QR-Code, der nicht funktioniert.',
+					'<strong>Immer zwei Wege hinterlegen:</strong> etwa App und Sicherheitsschlüssel oder App und Wiederherstellungscodes. Ein verlorenes Handy darf niemanden aussperren.',
+					'<strong>Wiederherstellungscodes sicher verwahren:</strong> ausgedruckt im Tresor oder im Passwort-Manager – nicht als Foto am Handy.',
+					'<strong>Einen Ablauf für „Handy weg“ festlegen:</strong> Wen ruft man an, wie wird geprüft, dass wirklich die richtige Person anruft, und wie schnell ist sie wieder arbeitsfähig?',
+					'<strong>Ausnahmen aufschreiben:</strong> Konten, die (noch) keinen zweiten Faktor können, kommen auf eine Liste – mit Grund und einem Datum, bis wann sie umgestellt sind.',
+					'<strong>Beim Austritt aufräumen:</strong> hinterlegte Geräte und Methoden ausgeschiedener Mitarbeiter entfernen.',
+				)
+			),
+			meit_b_h( 'Und wenn jemand kein Firmenhandy hat?', 3 ),
+			meit_b_p( 'Eine häufige und berechtigte Frage. Die Authenticator-App allein gibt dem Betrieb keinen Zugriff auf das Handy oder auf private Daten – sie erzeugt nur Codes und Bestätigungen. Wer die App trotzdem nicht am privaten Handy haben möchte, bekommt einen Sicherheitsschlüssel für den Schlüsselbund. Das ist oft sogar die bequemere Lösung.' ),
+			meit_b_h( 'Häufige Fragen zur Zwei-Faktor-Anmeldung' ),
+			meit_b_faq(
+				array(
+					array( 'Was ist der Unterschied zwischen 2FA und MFA?', '2FA steht für zwei Faktoren, MFA (Multi-Faktor-Authentifizierung) für mindestens zwei. Im Alltag ist dasselbe gemeint: Neben dem Passwort braucht es einen zweiten Nachweis – etwas, das Sie besitzen (Handy, Schlüssel), oder etwas, das Sie sind (Fingerabdruck, Gesicht).' ),
+					array( 'Muss ich mich dann jedes Mal doppelt anmelden?', 'Nein. Auf vertrauten Geräten fragen die meisten Dienste nur gelegentlich nach dem zweiten Faktor, etwa bei einem neuen Gerät oder nach längerer Zeit. Mit Passkeys ist die Anmeldung sogar schneller als mit einem Passwort.' ),
+					array( 'Was passiert, wenn mein Handy verloren geht?', 'Dann melden Sie sich mit dem zweiten hinterlegten Weg an – einem Sicherheitsschlüssel oder einem Wiederherstellungscode – und entfernen das verlorene Gerät aus dem Konto. In Microsoft 365 kann das auch der Administrator erledigen. Genau deshalb gehören immer zwei Wege hinterlegt.' ),
+					array( 'Ist ein Passkey am Handy nicht unsicher?', 'Der Passkey lässt sich nur mit Ihrer Displaysperre, Ihrem Fingerabdruck oder Ihrem Gesicht verwenden. Wird er über Apple, Google oder einen Passwort-Manager auf andere Geräte übertragen, geschieht das verschlüsselt. Wichtig ist deshalb vor allem eine sichere Displaysperre.' ),
+					array( 'Brauchen wir für Microsoft 365 zusätzliche Lizenzen?', 'Nicht unbedingt. Schon die kostenlosen Sicherheitsstandards von Microsoft verlangen, dass alle Benutzer einen zweiten Faktor einrichten. Für feinere Regeln, etwa Anmeldungen nur von betreuten Geräten, braucht es Microsoft Entra ID P1, das zum Beispiel in Business Premium enthalten ist. Mehr dazu im Artikel <a href="{{post:microsoft-365-absichern}}">Microsoft 365 absichern</a>.' ),
+				)
+			),
+			meit_b_p( 'Wie stark sind Ihre Passwörter überhaupt? Der kostenlose <a href="' . $home . '/passwort-check/">Passwort-Check</a> zeigt es in Sekunden – direkt im Browser, ohne dass etwas übertragen wird. Und wenn Sie die Zwei-Faktor-Anmeldung in Ihrem Betrieb einführen möchten, richten wir sie mit Ihrem Team ein, inklusive Ersatzwegen und Ablauf für den Notfall.' ),
+			meit_b_buttons(
+				array(
+					array( 'Einführung anfragen', $home . '/contact/' ),
+					array( 'Zum Passwort-Check', $home . '/passwort-check/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'Microsoft Research (2023): How effective is multifactor authentication at deterring cyberattacks?', 'https://arxiv.org/abs/2305.00945' ),
+					array( 'Microsoft Learn: Number matching in MFA push notifications', 'https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-number-match' ),
+					array( 'CISA: Implementing Number Matching in MFA Applications', 'https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf' ),
+					array( 'FIDO Alliance: Passkeys', 'https://fidoalliance.org/passkeys/' ),
+				)
+			)
+		),
+	);
+
+
 	/* ------------------------------------------------------------------ Phishing */
 
 	$posts['phishing-erkennen'] = array(
@@ -234,7 +542,7 @@ function meit_content_posts() {
 			meit_b_p( 'Ein übernommenes Microsoft-365-Konto ist für Angreifer Gold wert: Sie lesen Mails mit, verschicken im Namen des Betriebs gefälschte Rechnungen an Kunden und greifen auf Dateien in OneDrive und SharePoint zu. Meistens gelingt das nicht durch raffinierte Technik, sondern weil ein Passwort ohne zweiten Faktor genügt. Die folgenden acht Punkte sind in vielen Betrieben schnell erledigt – und schließen die häufigsten Lücken.' ),
 			meit_b_note( 'Die Menüs im Microsoft-365-Admin-Center ändern sich regelmäßig. Wir beschreiben deshalb, <strong>was</strong> eingestellt sein sollte – nicht jeden einzelnen Klick.' ),
 			meit_b_h( '1. Zwei-Faktor-Anmeldung für alle' ),
-			meit_b_p( 'Die mehrstufige Authentifizierung (MFA) ist die wirksamste einzelne Maßnahme: Selbst wenn ein Passwort per Phishing gestohlen wird, fehlt den Angreifern der zweite Faktor – meist eine Bestätigung in der Microsoft-Authenticator-App. Wichtig ist das „für alle“: Ein einziges Konto ohne MFA, etwa ein altes Sammelpostfach oder der Zugang einer Aushilfe, reicht als Einfallstor.' ),
+			meit_b_p( 'Die mehrstufige Authentifizierung (MFA) ist die wirksamste einzelne Maßnahme: Selbst wenn ein Passwort per Phishing gestohlen wird, fehlt den Angreifern der zweite Faktor – meist eine Bestätigung in der Microsoft-Authenticator-App. Wichtig ist das „für alle“: Ein einziges Konto ohne MFA, etwa ein altes Sammelpostfach oder der Zugang einer Aushilfe, reicht als Einfallstor. Welche zweite Methode am besten schützt, vergleicht der Artikel <a href="{{post:zwei-faktor-anmeldung}}">Zwei-Faktor-Anmeldung</a>.' ),
 			meit_b_h( '2. Sicherheitsstandards oder bedingter Zugriff' ),
 			meit_b_p( 'Microsoft bietet zwei Wege, MFA und weitere Grundregeln durchzusetzen. Die <strong>Sicherheitsstandards</strong> (Security Defaults) sind kostenlos und in neueren Umgebungen meist schon aktiv: Sie verlangen MFA, blockieren veraltete Anmeldeverfahren und schützen Administrator-Konten besonders.' ),
 			meit_b_p( 'Wer mehr Feinsteuerung braucht – etwa Anmeldungen nur aus bestimmten Ländern oder nur von betreuten Geräten zulassen –, verwendet den <strong>bedingten Zugriff</strong> (Conditional Access). Dafür ist Microsoft Entra ID P1 nötig, das zum Beispiel in Microsoft 365 Business Premium enthalten ist. Beides gleichzeitig geht nicht: Wer bedingten Zugriff nutzt, schaltet die Sicherheitsstandards ab und muss deren Schutz mit eigenen Regeln vollständig abbilden.' ),
@@ -247,7 +555,7 @@ function meit_content_posts() {
 			meit_b_h( '6. Apps von Drittanbietern kontrollieren' ),
 			meit_b_p( 'Eine weniger bekannte Masche: Statt nach dem Passwort zu fragen, bitten Angreifer darum, einer harmlos klingenden App Zugriff auf Postfach oder Dateien zu geben. Wer auf „Akzeptieren“ klickt, erteilt einen Zugriff, der auch nach einer Passwortänderung bestehen bleibt. Schränken Sie deshalb ein, welche Apps Benutzer selbst zulassen dürfen – zum Beispiel nur Apps verifizierter Herausgeber mit geringen Berechtigungen –, und lassen Sie alles andere von der IT freigeben.' ),
 			meit_b_h( '7. Microsoft-365-Daten zusätzlich sichern' ),
-			meit_b_p( 'Microsoft hält den Dienst am Laufen, eine Datensicherung im klassischen Sinn ist aber nicht enthalten: Gelöschte Dateien und Mails lassen sich nur innerhalb bestimmter Fristen zurückholen. Gegen versehentliches Löschen, einen übernommenen Account oder einen Erpressungstrojaner, der synchronisierte Dateien verschlüsselt, hilft eine eigene Sicherung von Exchange, OneDrive, SharePoint und Teams mit eigener Aufbewahrungsdauer. Mehr dazu im Artikel <a href="{{post:backup-3-2-1-regel}}">Backup nach der 3-2-1-Regel</a>.' ),
+			meit_b_p( 'Microsoft hält den Dienst am Laufen, eine Datensicherung im klassischen Sinn ist aber nicht enthalten: Gelöschte Dateien und Mails lassen sich nur innerhalb bestimmter Fristen zurückholen. Gegen versehentliches Löschen, einen übernommenen Account oder einen Erpressungstrojaner, der synchronisierte Dateien verschlüsselt, hilft eine eigene Sicherung von Exchange, OneDrive, SharePoint und Teams mit eigener Aufbewahrungsdauer. Welche Fristen genau gelten und was eine gute Sicherung können muss, steht im Artikel <a href="{{post:microsoft-365-backup}}">Microsoft 365 sichern</a>.' ),
 			meit_b_h( '8. Regelmäßig nachsehen' ),
 			meit_b_p( 'Im Microsoft-Defender-Portal zeigt die <strong>Sicherheitsbewertung</strong> (Microsoft Secure Score), welche empfohlenen Einstellungen noch fehlen – sortiert nach Wirkung. Ein Blick einmal im Monat lohnt sich. Ebenso auf die Anmeldeprotokolle: Anmeldungen aus ungewöhnlichen Ländern oder viele fehlgeschlagene Versuche sind Warnzeichen. Mit Business Premium kommen Microsoft Defender for Business für die Geräte und Defender for Office 365 (Plan 1) für E-Mails dazu, der verdächtige Links und Anhänge prüft.' ),
 			meit_b_tip( 'Wenn Sie nur eine Sache aus diesem Artikel umsetzen, dann die Zwei-Faktor-Anmeldung für wirklich alle Konten. Sie bringt den größten Gewinn an Sicherheit und ist in kleinen Betrieben meist an einem Nachmittag erledigt – inklusive kurzer Einschulung des Teams.' ),

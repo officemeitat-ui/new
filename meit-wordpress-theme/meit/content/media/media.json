@@ -318,5 +318,13 @@
   "symbolbild": true,
   "width": 861,
   "height": 657
+ },
+ "ratgeber-2fa": {
+  "alt": "Zwei-Faktor-Anmeldung mit Zahlenabgleich: Die Anmeldeseite zeigt die Zahl 42, das Handy fragt in der Authenticator-App nach genau dieser Zahl; daneben Passkey und FIDO2-Sicherheitsschlüssel (Grafik)",
+  "file": "zwei-faktor-anmeldung-zahlenabgleich.webp",
+  "height": 1000,
+  "symbolbild": false,
+  "title": "Zwei-Faktor-Anmeldung mit Zahlenabgleich",
+  "width": 1600
  }
 }

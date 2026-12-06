@@ -680,36 +680,46 @@ body.meit-light.has-footer-reveal .cta-band {
 	box-shadow: 0 40px 80px -40px rgba(0, 98, 110, 0.35);
 }
 
-/* Stapel-Karten: jede dritte Karte türkis */
+/* Stapel-Karten: jede dritte Karte zart türkis (seit 2.24.1 statt kräftigem Türkis) */
 .meit-light .meit-stack-card:nth-child(3n) {
-	background: var(--tq);
-	color: var(--on-tq-soft);
+	background: var(--calm-bg);
+	border-color: rgba(0, 151, 167, 0.35);
+	color: var(--calm-text);
 }
-.meit-light .meit-stack-card:nth-child(3n) :where(h2, h3, h4, strong),
+.meit-light .meit-stack-card:nth-child(3n) :where(h2, h3, h4, strong) {
+	color: var(--ink);
+}
 .meit-light .meit-stack-card:nth-child(3n) .meit-stack-card__num {
-	color: var(--on-tq);
+	color: var(--tq-deep);
 }
 
-/* Kontaktkarte */
+/* Kontaktkarte: zart türkis mit dunkler Schrift */
 .meit-light .meit-contact-card {
-	background: linear-gradient(140deg, #00c6d8 0%, var(--tq) 60%, #00acc1 100%);
-	color: var(--on-tq-soft);
+	background: var(--calm-bg);
+	border: 1px solid rgba(0, 188, 212, 0.3);
+	color: var(--calm-text);
 }
 .meit-light .meit-contact-card h3 {
-	color: var(--on-tq);
+	color: var(--ink);
 }
 .meit-light .meit-contact-card .meit-svg {
-	color: var(--on-tq);
+	color: var(--tq-deep);
 }
 .meit-light .meit-contact-card a {
-	color: var(--on-tq) !important;
+	color: var(--ink) !important;
 }
 .meit-light .meit-contact-card a:hover {
-	color: #fff !important;
+	color: var(--tq-deep) !important;
 }
-.meit-light .meit-contact-card .btn--outline {
-	--btn-fg: var(--on-tq);
-	border-color: rgba(10, 18, 32, 0.35);
+.meit-light .meit-contact-card .btn--outline,
+.meit-light .meit-contact-card .btn--ghost {
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.3);
+	--btn-bg: rgba(255, 255, 255, 0.55);
+}
+.meit-light .meit-contact-card .btn--ghost:hover {
+	border-color: var(--ink);
+	--btn-bg: #fff;
 }
 
 /* ---------- Cursor-Begleiter: türkiser Ring statt Invertieren ---------- */
@@ -878,39 +888,43 @@ body.meit-light.has-footer-reveal .cta-band {
 	color: var(--slate);
 }
 
-/* Pakete: empfohlenes Paket in ME-IT-Türkis */
+/* Pakete: empfohlenes Paket mit türkisem Rahmen und zartem Verlauf */
 .meit-light .meit-pricing > .is-featured {
-	border-color: transparent;
-	background: linear-gradient(150deg, #00c9d9 0%, var(--tq) 55%, #00acc1 100%);
-	box-shadow: 0 30px 80px -34px rgba(0, 131, 143, 0.75);
-	color: var(--on-tq-soft);
+	border: 2px solid var(--tq-mid);
+	background: linear-gradient(170deg, #ffffff 0%, #effbfd 55%, #dcf4f7 100%);
+	box-shadow: 0 30px 70px -36px rgba(0, 131, 143, 0.55);
+	color: var(--calm-text);
 }
 .meit-light .meit-pricing > .is-featured :where(h3, h4, strong),
 .meit-light .meit-pricing > .is-featured .price-note {
-	color: var(--on-tq);
+	color: var(--ink);
 }
 .meit-light .meit-pricing > .is-featured .badge {
 	background: var(--ink);
 	color: #fff;
 }
 .meit-light .meit-pricing > .is-featured .meit-checklist li::before {
-	background: var(--ink);
+	background: var(--tq-deep);
 }
 .meit-light .meit-pricing > .is-featured a:not(.wp-block-button__link) {
-	color: var(--on-tq);
+	color: var(--tq-deep);
 }
 .meit-light .meit-pricing > .is-featured .wp-block-button:not(.is-style-outline) > .wp-block-button__link {
 	background: var(--ink);
 	color: #fff;
 }
 .meit-light .meit-pricing > .is-featured .wp-block-button.is-style-outline > .wp-block-button__link {
-	border-color: rgba(10, 18, 32, 0.35);
-	color: var(--on-tq);
+	border-color: rgba(10, 18, 32, 0.3);
+	color: var(--ink);
 }
 
 /* Vergleichstabelle: Spaltenkopf in dunklem Türkis */
 .meit-light .meit-compare thead th:last-child {
 	background: var(--tq-deep);
+}
+.meit-light .meit-compare--plain thead th:last-child {
+	background: var(--mist);
+	color: var(--ink);
 }
 
 /* ==========================================================================

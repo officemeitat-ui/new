@@ -20,6 +20,18 @@
 		if (doc.readyState === 'complete') { on(); } else { window.addEventListener('load', on); }
 	}());
 
+	/* ---------- Schlichte Tabellen: am Handy als Karten ---------- */
+	// Jede Zelle bekommt ihren Spaltenkopf als Beschriftung (content.css: .meit-compare--plain).
+	// Nur im Browser – der gespeicherte Block bleibt unverändert und im Editor gültig.
+	$$('.meit-compare--plain table').forEach(function (t) {
+		var heads = $$('thead th', t).map(function (th) { return th.textContent.trim(); });
+		$$('tbody tr', t).forEach(function (tr) {
+			Array.prototype.forEach.call(tr.children, function (td, i) {
+				if (heads[i]) { td.setAttribute('data-label', heads[i]); }
+			});
+		});
+	});
+
 	/* ---------- Später nachladen: Suche, Chat, Erklär-Kästchen ---------- */
 	// Diese Skripte braucht das erste Bild nicht (siehe meit_script_late() in inc/setup.php).
 	// Sie laden nach dem Seitenaufbau in einer Ruhephase – oder sofort, wenn jemand die Seite bedient.
