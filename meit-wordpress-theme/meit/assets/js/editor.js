@@ -551,12 +551,14 @@
 		});
 
 	dynamicBlock('meit/werkzeuge', 'Werkzeug-Vitrine (alle Selbsttests)', 'screenoptions',
-		'Alle kostenlosen Selbsttests als Kachel-Raster mit kleinen Live-Vorschauen: Sicherheits-Check, E-Mail-, Website-, NIS2-, Backup-, Passwort- und Support-Ende-Check, Phishing-Test, Ausfallkosten-Rechner, Lexikon und Sicherheitsprofil. Adressen kommen automatisch aus den Seiten.',
+		'Alle kostenlosen Selbsttests als Kachel-Raster mit kleinen Live-Vorschauen: Sicherheits-Check, E-Mail-, Website-, NIS2-, Backup-, Passwort- und Support-Ende-Check, Phishing-Test, Ausfallkosten-Rechner, Lexikon, Sicherheitsprofil und IT-Notfall. Mit „Nur diese Werkzeuge“ und Anordnung „Reihe“ auch als kurze, passende Auswahl auf einer Leistungsseite. Adressen kommen automatisch aus den Seiten.',
 		{
 			eyebrow: { type: 'string', default: 'Kostenlos · ohne Anmeldung' },
 			title: { type: 'string', default: 'Wo steht Ihre IT? Finden Sie es selbst heraus.' },
 			intro: { type: 'string', default: 'Jedes Werkzeug gibt sofort eine Antwort: vom Sicherheits-Check in zwei Minuten bis zum Phishing-Test fürs ganze Team. Fast alle werten nur in Ihrem Browser aus.' },
-			button: { type: 'string', default: 'Alle Werkzeuge ansehen' }
+			button: { type: 'string', default: 'Alle Werkzeuge ansehen' },
+			tools: { type: 'string', default: '' },
+			layout: { type: 'string', default: '' }
 		},
 		function (props) {
 			var a = props.attributes;
@@ -566,7 +568,68 @@
 				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
 				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
 				el(c.TextControl, { label: 'Knopf unter dem Raster (leer = kein Knopf)', value: a.button, onChange: set('button') }),
+				el(c.TextControl, {
+					label: 'Nur diese Werkzeuge (leer = alle)',
+					help: 'Kürzel mit Komma, in gewünschter Reihenfolge: check (Sicherheits-Check), mail, web, phish, nis2, backup, pass (Passwort), eol (Support-Ende), cost (Ausfallkosten), lex (Lexikon), profil, notfall (IT-Notfall). Beispiel: backup,cost,check',
+					value: a.tools,
+					onChange: set('tools')
+				}),
+				el(c.SelectControl, {
+					label: 'Anordnung',
+					value: a.layout,
+					options: [
+						{ label: 'Vitrine (große und breite Kacheln)', value: '' },
+						{ label: 'Reihe (gleich große Kacheln, z. B. 3 passende Tests)', value: 'row' }
+					],
+					onChange: set('layout')
+				}),
 				el('p', { className: 'components-base-control__help' }, 'Fehlt eine Werkzeug-Seite, fällt ihre Kachel automatisch weg. Die Vorschauen bewegen sich nur auf der Website und nur, solange das Raster im Bild ist.')
+			);
+		});
+
+	dynamicBlock('meit/szene', 'Szene (animierte Grafik in Schritten)', 'video-alt3',
+		'Zeigt Schritt für Schritt, wie eine Leistung abläuft – z. B. wie ein Netzwerk entsteht oder wie aus drei Servern einer wird. Spielt sich von selbst ab, solange sie im Bild ist.',
+		{
+			scene: { type: 'string', default: 'netz' },
+			eyebrow: { type: 'string', default: '' },
+			title: { type: 'string', default: '' },
+			steps: { type: 'string', default: '' }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.SelectControl, {
+					label: 'Szene',
+					value: a.scene,
+					options: [
+						{ label: 'Netzwerk & WLAN', value: 'netz' },
+						{ label: 'Virtualisierung', value: 'virt' },
+						{ label: 'Windows Server & Microsoft 365', value: 'm365' },
+						{ label: 'Firewall & IT-Security', value: 'firewall' },
+						{ label: 'Cloud Backup & Disaster Recovery', value: 'backup' },
+						{ label: 'VoIP & Video', value: 'voip' },
+						{ label: 'Drucker & Plotter', value: 'drucker' },
+						{ label: 'Hardware-Verkauf', value: 'hardware' },
+						{ label: 'IT-Risikoanalyse', value: 'risiko' },
+						{ label: 'Neugründer & Start-ups', value: 'gruender' },
+						{ label: 'PC- & Laptop-Service', value: 'pc' },
+						{ label: 'WLAN & Heimnetzwerk', value: 'wlan' },
+						{ label: 'Backup privat', value: 'backup-privat' },
+						{ label: 'Videoüberwachung', value: 'video' }
+					],
+					onChange: set('scene')
+				}),
+				el(c.TextControl, { label: 'Dachzeile (leer = Standard der Szene)', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift (leer = Standard der Szene)', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, {
+					label: 'Eigene Schritt-Texte (optional)',
+					help: 'Eine Zeile je Schritt, Titel und Text mit | getrennt, z. B. „Planen | Wir nehmen auf, was am Netz hängt.“ Leere Zeilen oder fehlende Teile behalten den Standardtext. Die Anzahl der Schritte gibt die Grafik vor.',
+					value: a.steps,
+					rows: 6,
+					onChange: set('steps')
+				}),
+				el('p', { className: 'components-base-control__help' }, 'Im Editor steht die Grafik im fertigen Zustand. Auf der Website spielt sie sich Schritt für Schritt ab (mit Anhalten-Knopf); bei „Bewegung reduzieren“ bleibt sie still.')
 			);
 		});
 

@@ -29,6 +29,7 @@
  * - inc/profil.php       Sicherheitsprofil: Ergebnisse aller Selbsttests zusammen, nur im Browser (Block)
  * - inc/story.php        Scroll-Story: stehende Grafik, Schritte ziehen vorbei (Block)
  * - inc/werkzeuge.php    Werkzeug-Vitrine: alle Selbsttests als Kacheln mit Live-Vorschau (Block)
+ * - inc/szene.php        Szene: animierte Grafik je Leistung, Schritt für Schritt (Block)
  * - inc/anfrage.php      Anfrage-Assistent: Kontaktformular in drei Schritten (Block, ohne Plugin)
  * - inc/cloudflare.php   Spam-Schutz mit Cloudflare Turnstile, echte Besucher-IP hinter Cloudflare
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
@@ -38,7 +39,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.21.0' );
+define( 'MEIT_VERSION', '2.22.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -72,6 +73,7 @@ require MEIT_DIR . '/inc/backup.php';
 require MEIT_DIR . '/inc/profil.php';
 require MEIT_DIR . '/inc/story.php';
 require MEIT_DIR . '/inc/werkzeuge.php';
+require MEIT_DIR . '/inc/szene.php';
 require MEIT_DIR . '/inc/cloudflare.php';
 require MEIT_DIR . '/inc/anfrage.php';
 

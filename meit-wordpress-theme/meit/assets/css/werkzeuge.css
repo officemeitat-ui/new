@@ -1068,3 +1068,146 @@
 @media (max-width: 639px) {
 	.meit-tools { contain-intrinsic-size: auto 2250px; }
 }
+
+/* ======================================================================
+   Variante „Reihe“ (Leistungsseiten): 1–3 gleich große Kacheln
+   ====================================================================== */
+.meit-tools--row {
+	contain-intrinsic-size: auto 560px;
+}
+.meit-tools--row .meit-tools__grid {
+	grid-auto-rows: auto;
+}
+.meit-tools--n1 .meit-tools__grid {
+	grid-template-columns: minmax(0, 1fr);
+	max-width: 30rem;
+}
+.meit-tools--n2 .meit-tools__grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.meit-tools--n3 .meit-tools__grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.meit-tools--row .meit-tools__text {
+	font-size: 0.95rem;
+}
+@media (max-width: 1023px) {
+	.meit-tools--row {
+		contain-intrinsic-size: auto 900px;
+	}
+	.meit-tools--n3 .meit-tools__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.meit-tools--n3 .meit-tools__tile:nth-child(3) {
+		grid-column: span 2;
+	}
+}
+@media (max-width: 639px) {
+	.meit-tools--row {
+		contain-intrinsic-size: auto 620px;
+	}
+	.meit-tools--row .meit-tools__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.meit-tools--n3 .meit-tools__tile:nth-child(3) {
+		grid-column: auto;
+	}
+}
+
+/* ======================================================================
+   Ganze Zeile (IT-Notfall auf der Werkzeug-Seite)
+   ====================================================================== */
+.meit-tools__tile.is-full {
+	grid-column: 1 / -1;
+}
+@media (min-width: 1024px) {
+	.meit-tools__tile.is-full {
+		flex-direction: row;
+		align-items: stretch;
+	}
+	.meit-tools__tile.is-full .meit-tools__demo {
+		width: 34%;
+		height: auto;
+	}
+	.meit-tools__tile.is-full .meit-tools__body {
+		flex: 1;
+		justify-content: center;
+		padding: 1rem 3.25rem 1rem 1.5rem;
+	}
+	.meit-tools__tile.is-full .meit-tools__text {
+		max-width: 60ch;
+	}
+	.meit-tools__tile.is-full .meit-tools__go {
+		top: auto;
+		bottom: 1.25rem;
+	}
+}
+@media (max-width: 1023px) and (min-width: 640px) {
+	.meit-tools__tile.is-full .meit-tools__demo {
+		height: 9rem;
+	}
+}
+
+/* IT-Notfall: Warnfarbe statt Türkis */
+.meit-tools__tile--notfall .meit-tools__meta {
+	color: #b3261e;
+}
+.meit-tools__tile--notfall .meit-tools__meta::before {
+	background: var(--t-bad);
+	box-shadow: 0 0 0 3px rgba(224, 72, 78, 0.18);
+}
+.meit-tools__tile--notfall .meit-tools__demo {
+	background:
+		radial-gradient(120% 90% at 80% 0%, rgba(224, 72, 78, 0.12), transparent 60%),
+		linear-gradient(180deg, #fff7f7, #fdeced);
+}
+.meit-tools__tile--notfall .meit-tools__demo::after {
+	background-image: radial-gradient(rgba(179, 38, 30, 0.12) 1px, transparent 1.3px);
+}
+.meit-tools__tile--notfall:hover,
+.meit-tools__tile--notfall:focus-within {
+	border-color: rgba(224, 72, 78, 0.4);
+}
+.td--notfall {
+	display: grid;
+	justify-items: start;
+	gap: 0.55rem;
+}
+.td--notfall .td-rows {
+	gap: 0.4rem;
+}
+.td--notfall .td-rows li {
+	font-size: 0.86rem;
+	padding-block: 0.36rem;
+}
+.td-alarm {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.3rem 0.75rem 0.3rem 0.45rem;
+	border-radius: 999px;
+	background: #c9353b; /* etwas dunkler als --t-bad: weiße Schrift gut lesbar */
+	color: #fff;
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+.td-alarm svg {
+	width: 1rem;
+	height: 1rem;
+}
+.fx .meit-tools.is-live .td-alarm {
+	animation-name: td-alarm;
+	animation-timing-function: ease-out;
+	animation-delay: var(--off);
+}
+@keyframes td-alarm {
+	0%, 30%, 60%, 100% { box-shadow: 0 0 0 0 rgba(224, 72, 78, 0.5); }
+	15%, 45% { box-shadow: 0 0 0 9px rgba(224, 72, 78, 0); }
+}
+@media (max-width: 639px) {
+	.meit-tools__tile--notfall .td-alarm {
+		display: none;
+	}
+}

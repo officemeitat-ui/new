@@ -77,6 +77,75 @@ function meit_c_tools_section( $slugs ) {
 }
 
 /**
+ * Je Leistungsseite: passende Szene (animierte Grafik) und passende Selbsttests (Reihe der Werkzeug-Vitrine).
+ *
+ * @param string $slug Seiten-Slug.
+ * @return array { scene, tools, tools_title }
+ */
+function meit_c_page_more( $slug ) {
+	$map = array(
+		'netzwerk-wlan-loesungen'                 => array( 'netz', 'check,eol,cost', 'Wie gut ist Ihre IT rund ums Netz aufgestellt?' ),
+		'windows-server-office-365'               => array( 'm365', 'mail,eol,pass', 'Server, E-Mail und Konten selbst prüfen' ),
+		'virtualisierung'                         => array( 'virt', 'eol,backup,cost', 'Wie lange laufen Ihre Server noch?' ),
+		'securepoint-firewall-it-security'        => array( 'firewall', 'check,web,phish', 'Wie gut ist Ihr Betrieb geschützt?' ),
+		'cloud-backup-disaster-recovery'          => array( 'backup', 'backup,cost,check', 'Hält Ihre Sicherung, was sie verspricht?' ),
+		'voip-video-kommunikation'                => array( 'voip', 'check,cost', 'Ihre IT im Schnell-Check' ),
+		'drucker-plotter-service-hallein-salzburg' => array( 'drucker', 'check,eol', 'Ihre IT im Schnell-Check' ),
+		'hardware-verkauf'                        => array( 'hardware', 'eol,cost,check', 'Ist Ihre Technik noch aktuell?' ),
+		'it-risikoanalyse-fuer-unternehmen'       => array( 'risiko', 'check,cost,nis2', 'Vorab selbst einschätzen' ),
+		'neugruender'                             => array( 'gruender', 'check,mail,pass', 'Von Anfang an sicher starten' ),
+		'pc-laptop-service'                       => array( 'pc', 'eol,pass,backup', 'Gerät, Passwörter und Sicherung im Check' ),
+		'wlan-heimnetzwerke'                      => array( 'wlan', 'pass,phish', 'Sicher zuhause: zwei schnelle Tests' ),
+		'backup-datensicherheit'                  => array( 'backup-privat', 'backup,pass', 'Wie sicher sind Ihre Daten?' ),
+		'videoueberwachung-zuhause'               => array( 'video', 'pass,phish', 'Sicher zuhause: zwei schnelle Tests' ),
+	);
+	if ( ! isset( $map[ $slug ] ) ) {
+		return array();
+	}
+	return array(
+		'scene'       => $map[ $slug ][0],
+		'tools'       => $map[ $slug ][1],
+		'tools_title' => $map[ $slug ][2],
+	);
+}
+
+/**
+ * Sektion mit der passenden Szene.
+ */
+function meit_c_scene_section( $scene ) {
+	return meit_b_section(
+		meit_b_dynamic(
+			'meit/szene',
+			array(
+				'align' => 'wide',
+				'scene' => $scene,
+			)
+		)
+	);
+}
+
+/**
+ * Sektion „Selbst testen“: passende Werkzeuge als Reihe mit Live-Vorschau.
+ */
+function meit_c_tools_row( $tools, $title, $variant = '' ) {
+	return meit_b_section(
+		meit_b_dynamic(
+			'meit/werkzeuge',
+			array(
+				'align'   => 'wide',
+				'eyebrow' => 'Selbst testen',
+				'title'   => $title,
+				'intro'   => 'Kostenlos, ohne Anmeldung und in wenigen Minuten. Fast alle Werkzeuge werten nur in Ihrem Browser aus.',
+				'button'  => 'Alle Werkzeuge ansehen',
+				'tools'   => $tools,
+				'layout'  => 'row',
+			)
+		),
+		$variant
+	);
+}
+
+/**
  * Standard-Leistungsseite: Einleitung + Leistungsliste, Vorteile, optional Ablauf/FAQ, Querverweise.
  *
  * @param array $p intro_eyebrow, intro_title, intro (Absätze), list_title, list, benefits_title, benefits (Karten), extra (Blöcke), faq, related.
@@ -121,6 +190,12 @@ function meit_c_service_page( $p ) {
 		)
 	);
 
+	// Szene: Schritt für Schritt, wie die Leistung abläuft.
+	$more = meit_c_page_more( isset( $p['slug'] ) ? $p['slug'] : '' );
+	if ( ! empty( $more['scene'] ) ) {
+		$parts[] = meit_c_scene_section( $more['scene'] );
+	}
+
 	$cards = array();
 	foreach ( $p['benefits'] as $b ) {
 		$cards[] = meit_b_card( $b[0], $b[1], $b[2] );
@@ -136,6 +211,11 @@ function meit_c_service_page( $p ) {
 
 	if ( ! empty( $p['extra'] ) ) {
 		$parts[] = $p['extra'];
+	}
+
+	// Passende Selbsttests (interne Verlinkung zu den Werkzeugen).
+	if ( ! empty( $more['tools'] ) ) {
+		$parts[] = meit_c_tools_row( $more['tools'], $more['tools_title'] );
 	}
 
 	if ( ! empty( $p['faq'] ) ) {
@@ -263,7 +343,8 @@ function meit_content_pages() {
 						)
 					),
 				)
-			)
+			),
+			meit_c_tools_row( 'check,cost,nis2', 'Wo steht Ihre IT? Finden Sie es selbst heraus.', 'mist' )
 		),
 	);
 
@@ -442,6 +523,7 @@ function meit_content_pages() {
 					),
 				)
 			),
+			meit_c_tools_row( 'check,backup,phish', 'Wie sicher ist Ihre Ordination?' ),
 			meit_b_section(
 				array(
 					meit_b_head( 'Häufige Fragen', 'Was Ordinationen wissen wollen', '', 'center' ),
@@ -1050,7 +1132,8 @@ function meit_content_pages() {
 						'15rem'
 					),
 				)
-			)
+			),
+			meit_c_tools_row( 'pass,phish,backup', 'Sicher zuhause: drei schnelle Tests', 'mist' )
 		),
 	);
 

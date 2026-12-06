@@ -1,0 +1,766 @@
+/*!
+ * ME-IT Theme – Szene (Block meit/szene)
+ * Animierte Grafik je Leistung mit 3–4 Schritten.
+ * - Ohne JavaScript / ohne Effekte: Grafik im Endzustand (data-step = letzter Schritt), alle Schritte als Liste.
+ * - Mit Effekten (.fx): szene.js setzt data-step 1 … n, die Stufen-Klassen blenden Teile ein und aus,
+ *   Leitungen zeichnen sich, Datenpakete laufen. Schleifen laufen nur, solange die Szene im Bild ist (is-live).
+ */
+
+.sz {
+	--sz-ink: var(--ink, #0a1220);
+	--sz-text: var(--slate, #46536a);
+	--sz-acc: var(--cyan, #00bcd4);
+	--sz-acc-dark: var(--cyan-dark, #007a87);
+	--sz-line: #b6e3eb;
+	--sz-tile: #e2f6f9;
+	--sz-ok: #11a36a;
+	--sz-ok-text: #0a7d50;
+	--sz-warn: #e0a106;
+	--sz-bad: #e0484e;
+	--sz-bad-text: #b3262c;
+	--sz-dur: 5.6s;
+	position: relative;
+}
+
+/* ---------- Raster: Bühne links, Kopf und Schritte rechts (Handy: Kopf, Bühne, Schritte) ---------- */
+
+.sz {
+	display: grid;
+	grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+	grid-template-areas:
+		"stage head"
+		"stage steps";
+	grid-template-rows: auto 1fr;
+	column-gap: clamp(2rem, 5vw, 5rem);
+	align-items: start;
+}
+.sz__head {
+	grid-area: head;
+	align-self: end;
+}
+.sz__stage {
+	grid-area: stage;
+	align-self: center;
+}
+.sz__steps {
+	grid-area: steps;
+}
+@media (max-width: 900px) {
+	.sz {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas:
+			"head"
+			"stage"
+			"steps";
+		grid-template-rows: auto;
+	}
+	.sz__stage {
+		margin-top: 1.25rem;
+	}
+}
+
+.sz__title {
+	margin: 0.35em 0 0;
+	font-size: clamp(1.75rem, 3.6vw, 2.7rem);
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+/* ---------- Bühne ---------- */
+
+.sz__stage {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	padding: clamp(10px, 2vw, 24px);
+	border: 1px solid rgba(0, 122, 135, 0.13);
+	border-radius: 28px;
+	background:
+		radial-gradient(110% 80% at 100% 0%, rgba(0, 188, 212, 0.13), transparent 58%),
+		radial-gradient(90% 70% at 0% 100%, rgba(3, 205, 212, 0.09), transparent 60%),
+		linear-gradient(165deg, #f8fdfe, #e8f7fa);
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 40px 80px -52px rgba(0, 80, 100, 0.5);
+}
+.sz__stage::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image: radial-gradient(rgba(0, 122, 135, 0.16) 1px, transparent 1.3px);
+	background-size: 18px 18px;
+	-webkit-mask-image: radial-gradient(80% 80% at 50% 45%, #000 30%, transparent 100%);
+	mask-image: radial-gradient(80% 80% at 50% 45%, #000 30%, transparent 100%);
+}
+.sz__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+
+/* ---------- Schritte ---------- */
+
+.sz__steps {
+	display: grid;
+	gap: 0.35rem;
+	margin: clamp(1.25rem, 2.5vw, 2rem) 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: sz;
+}
+.sz__step {
+	position: relative;
+	margin: 0;
+	padding: 0.85rem 1rem 0.9rem 1.45rem;
+	border-radius: 16px;
+	counter-increment: sz;
+	transition: background-color 0.35s ease, box-shadow 0.35s ease;
+}
+.sz__name {
+	display: flex;
+	align-items: baseline;
+	gap: 0.7em;
+	margin: 0;
+	font-size: clamp(1.05rem, 1.35vw, 1.18rem);
+	line-height: 1.3;
+	letter-spacing: -0.01em;
+}
+.sz__name::before {
+	content: counter(sz, decimal-leading-zero);
+	flex: none;
+	font-size: 0.75rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	color: var(--sz-acc-dark);
+}
+.sz__text {
+	margin: 0.3rem 0 0 calc(0.75rem * 1.6 + 0.7em);
+	font-size: 0.98rem;
+	line-height: 1.55;
+	color: var(--sz-text);
+}
+.sz__bar {
+	position: absolute;
+	left: 0.35rem;
+	top: 1rem;
+	bottom: 1rem;
+	width: 2px;
+	overflow: hidden;
+	border-radius: 2px;
+	background: rgba(0, 122, 135, 0.14);
+}
+.sz__bar i {
+	display: block;
+	height: 100%;
+	background: var(--sz-acc);
+	transform: scaleY(0);
+	transform-origin: top;
+}
+
+/* Abspielen (nur mit Effekten, gesetzt von szene.js) */
+.sz.is-js .sz__step.is-on {
+	background: #fff;
+	box-shadow: 0 1px 0 rgba(10, 18, 32, 0.04), 0 18px 40px -26px rgba(0, 80, 100, 0.45);
+}
+.sz.is-js .sz__step:not(.is-on) .sz__name {
+	color: var(--sz-text);
+}
+.sz.is-js .sz__step.is-on .sz__bar i {
+	animation: sz-bar var(--sz-dur) linear forwards;
+}
+.sz.is-hold .sz__step.is-on .sz__bar i {
+	animation-play-state: paused;
+}
+@keyframes sz-bar {
+	to { transform: scaleY(1); }
+}
+.sz__btn {
+	margin: 0;
+	/* die ganze Karte ist klickbar (::after); das Polster hält auch den Knopf selbst über 24 px */
+	padding: 2px 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+.sz__btn::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 16px;
+}
+.sz__btn:focus-visible {
+	outline: none;
+}
+.sz__btn:focus-visible::after {
+	outline: 2px solid var(--sz-acc-dark);
+	outline-offset: 2px;
+}
+.sz.is-js .sz__step:not(.is-on):hover {
+	background: rgba(255, 255, 255, 0.6);
+}
+
+/* Anhalten-Knopf */
+.sz__pause {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid rgba(0, 122, 135, 0.18);
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.92);
+	color: var(--sz-acc-dark);
+	cursor: pointer;
+	box-shadow: 0 6px 16px -10px rgba(0, 80, 100, 0.6);
+	transition: transform 0.2s ease, background-color 0.2s ease;
+}
+.sz__pause:hover {
+	transform: scale(1.06);
+	background: #fff;
+}
+.sz__pause:focus-visible {
+	outline: 2px solid var(--sz-acc-dark);
+	outline-offset: 2px;
+}
+.sz__pause span {
+	width: 10px;
+	height: 12px;
+	border-left: 3px solid currentColor;
+	border-right: 3px solid currentColor;
+}
+.sz__pause[aria-pressed="true"] span {
+	width: 0;
+	height: 0;
+	margin-left: 3px;
+	border-style: solid;
+	border-width: 6px 0 6px 10px;
+	border-color: transparent transparent transparent currentColor;
+}
+
+/* ---------- Stufen ---------- */
+
+.sz[data-step="1"] :is(.s2, .s3, .s4, .s5),
+.sz[data-step="2"] :is(.s3, .s4, .s5),
+.sz[data-step="3"] :is(.s4, .s5),
+.sz[data-step="4"] .s5,
+.sz:not([data-step="1"]) .o1,
+.sz:not([data-step="2"]) .o2,
+.sz:not([data-step="3"]) .o3,
+.sz:not([data-step="4"]) .o4,
+.sz:not([data-step="5"]) .o5,
+.sz:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .u2,
+.sz:is([data-step="3"], [data-step="4"], [data-step="5"]) .u3,
+.sz:is([data-step="4"], [data-step="5"]) .u4,
+.sz[data-step="5"] .u5 {
+	opacity: 0;
+	--h: 1;
+}
+
+/* Bewegung ab Schritt 2/3/4 */
+.sz :is(.m2, .m3, .m4) {
+	transform-box: fill-box;
+	transform-origin: 0 0;
+}
+.sz:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .m2,
+.sz:is([data-step="3"], [data-step="4"], [data-step="5"]) .m3,
+.sz:is([data-step="4"], [data-step="5"]) .m4 {
+	transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--ts, 1));
+}
+
+/* Erscheinen */
+.sz .sz-pop {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: translateY(calc(var(--h, 0) * 10px)) scale(calc(1 - var(--h, 0) * 0.08));
+}
+.sz .sz-drop {
+	transform-box: fill-box;
+	transform-origin: center;
+	transform: translateY(calc(var(--h, 0) * -34px));
+}
+.sz .sz-paper {
+	transform-box: fill-box;
+	transform-origin: 50% 0;
+	transform: scaleY(calc(1 - var(--h, 0)));
+}
+
+/* Hervorheben */
+.sz[data-step="1"] .h1 .sz-card,
+.sz[data-step="2"] .h2 .sz-card,
+.sz[data-step="3"] .h3 .sz-card,
+.sz[data-step="4"] .h4 .sz-card,
+.sz[data-step="5"] .h5 .sz-card {
+	stroke: var(--sz-acc);
+	stroke-width: 2;
+}
+.sz[data-step="1"] .h1 .sz-tile,
+.sz[data-step="2"] .h2 .sz-tile,
+.sz[data-step="3"] .h3 .sz-tile,
+.sz[data-step="4"] .h4 .sz-tile,
+.sz[data-step="5"] .h5 .sz-tile {
+	fill: var(--sz-acc-dark);
+}
+.sz[data-step="1"] .h1 .sz-tile + .sz-ico,
+.sz[data-step="2"] .h2 .sz-tile + .sz-ico,
+.sz[data-step="3"] .h3 .sz-tile + .sz-ico,
+.sz[data-step="4"] .h4 .sz-tile + .sz-ico,
+.sz[data-step="5"] .h5 .sz-tile + .sz-ico {
+	color: #fff;
+}
+/* Ohne Abspielen (Endzustand) keine Hervorhebung: alles gleichwertig */
+.sz:not(.is-js) :is(.h1, .h2, .h3, .h4, .h5) .sz-card {
+	stroke: rgba(10, 18, 32, 0.08);
+	stroke-width: 1;
+}
+.sz:not(.is-js) :is(.h1, .h2, .h3, .h4, .h5) .sz-tile {
+	fill: var(--sz-tile);
+}
+.sz:not(.is-js) :is(.h1, .h2, .h3, .h4, .h5) .sz-tile + .sz-ico {
+	color: var(--sz-acc-dark);
+}
+
+/* Übergänge nur mit Effekten */
+.fx .sz svg :is(g, path, rect, circle, text, polyline) {
+	transition:
+		opacity 0.5s ease var(--sd, 0s),
+		transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) var(--sd, 0s),
+		stroke-dashoffset 1.1s cubic-bezier(0.4, 0, 0.2, 1) var(--sd, 0s),
+		fill 0.35s ease,
+		stroke 0.35s ease;
+}
+.fx .sz.sz-instant svg *,
+.fx .sz.sz-instant svg {
+	transition: none !important;
+}
+
+/* ---------- Grafik-Bausteine ---------- */
+
+.sz svg text {
+	font-family: var(--font-display, "Space Grotesk", system-ui, sans-serif);
+}
+.sz-card {
+	fill: #fff;
+	stroke: rgba(10, 18, 32, 0.08);
+	stroke-width: 1;
+	filter: url(#meit-sz-sh);
+}
+.sz-tile {
+	fill: var(--sz-tile);
+}
+.sz-ico {
+	color: var(--sz-acc-dark);
+	overflow: visible;
+}
+.sz-ico--muted {
+	color: #8aa3ab;
+}
+.sz-ico--bad {
+	color: var(--sz-bad);
+}
+.sz-ico--inv {
+	color: #fff;
+}
+.sz-label {
+	font-size: 13px;
+	font-weight: 600;
+	fill: var(--sz-ink);
+}
+.sz-sub {
+	font-size: 11px;
+	font-weight: 500;
+	fill: var(--sz-text);
+}
+.sz-sub--ink {
+	font-size: 12px;
+	font-weight: 600;
+	fill: var(--sz-ink);
+}
+.sz-sub--bad {
+	font-weight: 600;
+	fill: var(--sz-bad-text);
+}
+
+/* Leitungen */
+.sz-wire {
+	fill: none;
+	stroke: var(--sz-line);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	stroke-dasharray: 1;
+	stroke-dashoffset: var(--h, 0);
+}
+.sz-wire--ok {
+	stroke: #9fdcc0;
+}
+.sz-flow {
+	fill: none;
+	stroke: var(--sz-acc);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-dasharray: 2 10;
+	opacity: 0;
+}
+.sz-flow.sz-wire--ok {
+	stroke: var(--sz-ok);
+}
+.sz-flow--on {
+	opacity: 0.85;
+	stroke-dasharray: 3 7;
+}
+.fx .sz.is-live .sz-flow {
+	opacity: 0.85;
+	animation: sz-flow 1.1s linear infinite;
+}
+@keyframes sz-flow {
+	to { stroke-dashoffset: -12; }
+}
+
+/* Datenpakete */
+.sz-pkt {
+	fill: var(--sz-acc);
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.sz-pkt--bad { fill: var(--sz-bad); }
+.sz-pkt--ok { fill: var(--sz-ok); }
+.sz-pkt--photo { fill: var(--sz-acc-dark); }
+.fx .sz.is-live .sz-pkt {
+	animation: sz-pkt var(--t, 2.4s) cubic-bezier(0.45, 0, 0.55, 1) var(--d, 0s) infinite both;
+}
+.fx .sz.is-live .sz-pkt--stop {
+	animation-name: sz-pkt-stop;
+}
+@keyframes sz-pkt {
+	0% { transform: translate(0, 0); opacity: 0; }
+	12% { opacity: 1; }
+	86% { opacity: 1; }
+	100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+@keyframes sz-pkt-stop {
+	0% { transform: translate(0, 0) scale(1); opacity: 0; }
+	12% { opacity: 1; }
+	70% { transform: translate(var(--dx), var(--dy)) scale(1); opacity: 1; }
+	84%, 100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+/* Wellen */
+.sz-ring {
+	fill: none;
+	stroke: var(--sz-acc);
+	stroke-width: 1.5;
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.sz-ring--bad {
+	stroke: var(--sz-bad);
+}
+.fx .sz.is-live .sz-ring {
+	animation: sz-ring 1.8s ease-out var(--d, 0s) infinite;
+}
+@keyframes sz-ring {
+	0% { transform: scale(0.8); opacity: 0.8; }
+	100% { transform: scale(var(--rs, 2.1)); opacity: 0; }
+}
+
+/* Plan (gestrichelt) */
+.sz-ghost {
+	fill: rgba(255, 255, 255, 0.45);
+	stroke: var(--sz-acc);
+	stroke-width: 1.5;
+	stroke-dasharray: 6 5;
+	stroke-opacity: 0.7;
+}
+.sz-ghost-line {
+	fill: none;
+	stroke: var(--sz-acc);
+	stroke-width: 1.5;
+	stroke-dasharray: 4 5;
+	stroke-opacity: 0.55;
+}
+.fx .sz.is-live :is(.sz-ghost, .sz-ghost-line) {
+	animation: sz-crawl 1.6s linear infinite;
+}
+@keyframes sz-crawl {
+	to { stroke-dashoffset: -22; }
+}
+.sz-ghost-t {
+	font-size: 12px;
+	font-weight: 600;
+	fill: var(--sz-acc-dark);
+	opacity: 0.75;
+}
+.sz-ruler {
+	fill: none;
+	stroke: var(--sz-acc);
+	stroke-width: 1.5;
+	stroke-linecap: round;
+}
+
+/* Pillen */
+.sz-pill rect {
+	fill: #fff;
+	stroke: rgba(10, 18, 32, 0.1);
+}
+.sz-pill-t {
+	font-size: 11px;
+	font-weight: 600;
+	fill: var(--sz-ink);
+}
+.sz-pill .sz-ico {
+	color: var(--sz-acc-dark);
+}
+.sz-pill--acc rect { fill: var(--sz-acc-dark); stroke: none; }
+.sz-pill--acc .sz-pill-t,
+.sz-pill--acc .sz-ico { fill: #fff; color: #fff; }
+.sz-pill--ok rect { fill: #e5f6ee; stroke: rgba(17, 163, 106, 0.3); }
+.sz-pill--ok .sz-pill-t { fill: var(--sz-ok-text); }
+.sz-pill--ok .sz-ico { color: var(--sz-ok-text); }
+.sz-pill--bad rect { fill: #fdeced; stroke: rgba(224, 72, 78, 0.3); }
+.sz-pill--bad .sz-pill-t { fill: var(--sz-bad-text); }
+.sz-pill--bad .sz-ico { color: var(--sz-bad-text); }
+.sz-pill--muted rect { fill: rgba(255, 255, 255, 0.75); stroke: rgba(10, 18, 32, 0.12); stroke-dasharray: 3 3; }
+.sz-pill--muted .sz-pill-t { fill: var(--sz-text); }
+.sz-pill--a rect { fill: #e3f7fa; stroke: rgba(0, 188, 212, 0.45); }
+.sz-pill--a .sz-pill-t { fill: var(--sz-acc-dark); }
+.sz-pill--b rect { fill: #fdf4de; stroke: rgba(224, 161, 6, 0.45); }
+.sz-pill--b .sz-pill-t { fill: #8a6100; }
+.sz-pill--c rect { fill: #e5f6ee; stroke: rgba(17, 163, 106, 0.4); }
+.sz-pill--c .sz-pill-t { fill: var(--sz-ok-text); }
+
+/* Häkchen, Sperre, Schloss */
+.sz-okb circle { fill: var(--sz-ok); stroke: #fff; stroke-width: 2; }
+.sz-okb path { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sz-okbig { fill: var(--sz-ok); }
+.sz-okbig-tick { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.sz-block circle { fill: #fdeced; stroke: var(--sz-bad); stroke-width: 1.5; }
+.sz-block path { stroke: var(--sz-bad); stroke-width: 2; stroke-linecap: round; }
+.sz-lock { fill: #fff; stroke: var(--sz-acc); stroke-width: 1.5; }
+
+/* Zonen (Netzwerk) */
+.sz-zone {
+	fill: rgba(0, 188, 212, 0.05);
+	stroke-width: 1.5;
+	stroke-dasharray: 5 4;
+}
+.sz-zone--a { stroke: var(--sz-acc); }
+.sz-zone--b { stroke: var(--sz-warn); fill: rgba(224, 161, 6, 0.05); }
+.sz-zone--c { stroke: var(--sz-ok); fill: rgba(17, 163, 106, 0.05); }
+
+/* Verlaufslinie (Monitoring) */
+.sz-spark {
+	fill: none;
+	stroke: var(--sz-acc);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.fx .sz.is-live .sz-spark {
+	stroke-dasharray: 140;
+	animation: sz-spark 2.6s ease-in-out infinite;
+}
+@keyframes sz-spark {
+	0% { stroke-dashoffset: 140; }
+	55%, 80% { stroke-dashoffset: 0; }
+	100% { stroke-dashoffset: -140; }
+}
+
+/* Geräte, Host, Kabel */
+.sz-dev { stroke: #c9e4ea; stroke-width: 1.5; }
+.sz-screen { fill: #eaf8fb; }
+.sz-old { opacity: 0.7; }
+.sz-host {
+	fill: rgba(255, 255, 255, 0.72);
+	stroke: var(--sz-acc);
+	stroke-width: 1.5;
+	stroke-dasharray: 6 4;
+}
+.sz-cable { fill: none; stroke: #c4d6db; stroke-width: 2; }
+.sz-plug { fill: #fff; stroke: #c4d6db; stroke-width: 1.5; }
+.sz-fw { stroke: var(--sz-acc); stroke-width: 1.5; }
+.sz-tunnel {
+	fill: none;
+	stroke: rgba(0, 188, 212, 0.18);
+	stroke-width: 14;
+	stroke-linecap: round;
+}
+
+/* Video-Kacheln (VoIP) */
+.sz-cam { fill: #e2f6f9; }
+.sz-cam-head { fill: var(--sz-acc-dark); opacity: 0.55; }
+.sz-cam-body { fill: var(--sz-acc-dark); opacity: 0.35; }
+
+/* Plotter */
+.sz-leg { fill: none; stroke: #b9cfd5; stroke-width: 3; stroke-linecap: round; }
+.sz-roll { fill: #d6eff3; stroke: #b9dde4; }
+.sz-panel { fill: var(--sz-acc-dark); opacity: 0.8; }
+.sz-led { fill: var(--sz-ok); }
+.sz-slot { stroke: #cfe1e6; stroke-width: 2; stroke-linecap: round; }
+.sz-paper-bg { fill: #fff; stroke: #d6e6ea; }
+.sz-plan {
+	fill: none;
+	stroke: #5f7f88;
+	stroke-width: 1.5;
+	stroke-dasharray: 1;
+	stroke-dashoffset: var(--h, 0);
+}
+.sz-plan--acc { stroke: var(--sz-acc); stroke-width: 2; }
+.sz-carriage { fill: var(--sz-acc-dark); }
+.fx .sz.is-live .sz-carriage {
+	transform-box: fill-box;
+	animation: sz-carriage 1.4s ease-in-out infinite alternate;
+}
+@keyframes sz-carriage {
+	to { transform: translateX(154px); }
+}
+.sz-svc { fill: var(--sz-acc-dark); }
+
+/* Ampel, Balken, Reihenfolge (Risikoanalyse) */
+.sz-dot--ok { fill: var(--sz-ok); }
+.sz-dot--warn { fill: var(--sz-warn); }
+.sz-dot--bad { fill: var(--sz-bad); }
+.sz-track { fill: rgba(10, 18, 32, 0.07); }
+.sz-fill--ok { fill: var(--sz-ok); }
+.sz-fill--warn { fill: var(--sz-warn); }
+.sz-fill--bad { fill: var(--sz-bad); }
+.sz-fill--grow {
+	fill: var(--sz-acc);
+	transform-box: fill-box;
+	transform-origin: 0 50%;
+}
+.fx .sz.is-live .sz-fill--grow {
+	animation: sz-grow var(--sz-dur) ease-out both;
+}
+@keyframes sz-grow {
+	from { transform: scaleX(0.05); }
+	70%, to { transform: scaleX(1); }
+}
+.sz-num { fill: var(--sz-acc-dark); }
+.sz-num-t { font-size: 11px; font-weight: 700; fill: #fff; }
+.sz-skel { fill: rgba(10, 18, 32, 0.08); }
+.sz-scanline {
+	fill: rgba(0, 188, 212, 0.08);
+	stroke: var(--sz-acc);
+	stroke-width: 2;
+}
+.fx .sz.is-live .sz-scan {
+	animation: sz-scan 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+}
+@keyframes sz-scan {
+	to { transform: translateY(168px); }
+}
+
+/* Gründer */
+.sz-ground { fill: none; stroke: #bfdde3; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 6; }
+.sz-rocket { fill: var(--sz-acc-dark); }
+.fx .sz.is-live .sz-float {
+	animation: sz-float 2.4s ease-in-out infinite alternate;
+}
+@keyframes sz-float {
+	to { transform: translateY(-8px); }
+}
+
+/* PC */
+.sz-lens { fill: rgba(0, 188, 212, 0.12); stroke: var(--sz-acc-dark); stroke-width: 2.5; }
+.sz-lens-h { stroke: var(--sz-acc-dark); stroke-width: 4; stroke-linecap: round; }
+.fx .sz.is-live .sz-scan2 {
+	animation: sz-scan2 3.2s ease-in-out infinite;
+}
+@keyframes sz-scan2 {
+	0%, 100% { transform: translate(0, 0); }
+	33% { transform: translate(86px, 10px); }
+	66% { transform: translate(34px, 36px); }
+}
+.sz-gauge { fill: none; stroke: rgba(10, 18, 32, 0.08); stroke-width: 8; stroke-linecap: round; }
+.sz-gauge--on {
+	stroke: var(--sz-acc);
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0.15;
+}
+.sz-needle {
+	stroke: var(--sz-ink);
+	stroke-width: 3;
+	stroke-linecap: round;
+	transform-box: view-box;
+	transform-origin: 210px 120px;
+}
+.fx .sz.is-live .sz-needle {
+	animation: sz-needle var(--sz-dur) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sz-needle {
+	from { transform: rotate(-110deg); }
+	45%, to { transform: rotate(0deg); }
+}
+.fx .sz.is-live .sz-gauge--on {
+	animation: sz-gauge var(--sz-dur) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes sz-gauge {
+	from { stroke-dashoffset: 1; }
+	45%, to { stroke-dashoffset: 0.15; }
+}
+
+/* Haus (WLAN, Video) */
+.sz-house {
+	fill: none;
+	stroke: #9fcfd8;
+	stroke-width: 2.5;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.sz-house--body { fill: rgba(255, 255, 255, 0.7); }
+.sz-house-line { fill: none; stroke: #cde6eb; stroke-width: 2; }
+.sz-cover { fill: rgba(0, 188, 212, 0.12); stroke: rgba(0, 188, 212, 0.35); stroke-dasharray: 4 4; }
+.sz-hole { fill: rgba(224, 72, 78, 0.08); stroke: var(--sz-bad); stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sz-window { fill: #e2f6f9; stroke: #b6dde4; }
+.sz-door { fill: #d4ecf1; stroke: #b6dde4; }
+.sz-street { fill: rgba(10, 18, 32, 0.05); stroke: rgba(10, 18, 32, 0.12); stroke-dasharray: 4 3; }
+.sz-fence { stroke: #9fb8be; stroke-width: 2; stroke-dasharray: 3 4; }
+.sz-cone { fill: rgba(0, 188, 212, 0.16); stroke: rgba(0, 188, 212, 0.5); stroke-width: 1; }
+.fx .sz.is-live .sz-cone {
+	animation: sz-cone 2.4s ease-in-out infinite alternate;
+}
+@keyframes sz-cone {
+	from { fill: rgba(0, 188, 212, 0.1); }
+	to { fill: rgba(0, 188, 212, 0.24); }
+}
+.sz-cam-mount { fill: #fff; stroke: var(--sz-acc); stroke-width: 1.5; }
+.sz-mini { fill: none; stroke: var(--sz-acc-dark); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.sz-mini-door { fill: var(--sz-acc-dark); opacity: 0.6; }
+.sz-live rect { fill: #fff; }
+.sz-live circle { fill: var(--sz-bad); }
+.sz-live text { font-size: 8px; font-weight: 700; fill: var(--sz-bad-text); letter-spacing: 0.06em; }
+.sz-rec { fill: var(--sz-bad); }
+.fx .sz.is-live :is(.sz-live circle, .sz-rec) {
+	animation: sz-blink 1.2s steps(2, jump-none) infinite;
+}
+@keyframes sz-blink {
+	50% { opacity: 0.25; }
+}
+
+/* Foto-Kacheln (Backup privat) */
+.sz-photo { fill: #d7f1f6; }
+.sz-photo-m { fill: var(--sz-acc); opacity: 0.55; }
+.sz-photo-s { fill: #f5c451; }
+
+/* Schleifen anhalten, solange die Szene nicht im Bild ist */
+.sz:not(.is-live) svg * {
+	animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.sz svg * {
+		animation: none !important;
+		transition: none !important;
+	}
+}

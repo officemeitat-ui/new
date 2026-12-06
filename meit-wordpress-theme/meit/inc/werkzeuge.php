@@ -13,7 +13,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Die Werkzeuge in Lese-Reihenfolge. „size“: big (2×2), wide (2×1) oder leer (1×1).
+ * Die Werkzeuge in Lese-Reihenfolge. „size“: big (2×2), wide (2×1), full (ganze Zeile) oder leer (1×1).
+ * „opt“: erscheint nur, wenn der Block sie ausdrücklich nennt (Attribut „tools“).
  * Texte halten sich an das, was die Werkzeuge wirklich tun (siehe Seite „IT-Sicherheit selbst testen“).
  *
  * @return array
@@ -104,6 +105,15 @@ function meit_tools_list() {
 				'text'   => 'Auf Wunsch sammeln Sie alle Ergebnisse an einem Ort, mit Gesamtbild und nächsten Schritten. Gespeichert nur in Ihrem Browser.',
 				'meta'   => 'alles auf einen Blick',
 			),
+			array(
+				'key'  => 'notfall',
+				'slug' => 'it-notfall',
+				'name' => 'IT-Notfall',
+				'text' => 'Hackerangriff, verschlüsselte Daten oder ein Klick auf einen Phishing-Link? Sofortmaßnahmen zum Abhaken und direkte Hilfe.',
+				'meta' => 'im Ernstfall',
+				'size' => 'full',
+				'opt'  => true, // Nur, wenn ausdrücklich gewählt (Attribut „tools“).
+			),
 		)
 	);
 }
@@ -139,6 +149,8 @@ function meit_tools_demo( $key ) {
 			return '<div class="td td--cost"><span class="td-slider"><i class="td-slider__fill"></i><i class="td-slider__knob"></i></span><span class="td-cols"><i style="--r:0"></i><i style="--r:1"></i><i style="--r:2"></i><i style="--r:3"></i><i style="--r:4"></i><i style="--r:5"></i></span></div>';
 		case 'lex':
 			return '<div class="td td--lex"><span class="td-words"><b>Phishing</b><b>Backup</b><b>Zero-Day</b><b>Firewall</b></span></div>';
+		case 'notfall':
+			return '<div class="td td--notfall"><span class="td-alarm">' . meit_icon( 'alert' ) . 'Notfall</span><ul class="td-rows"><li style="--r:0">' . $tick . 'Vom Netz trennen</li><li style="--r:1">' . $tick . 'Nichts löschen</li><li style="--r:2">' . $tick . 'Hilfe holen</li></ul></div>';
 		case 'profil':
 			return '<div class="td td--profil"><span style="--r:0"><i></i></span><span style="--r:1"><i></i></span><span style="--r:2"><i></i></span><span style="--r:3"><i></i></span></div>';
 	}
@@ -148,12 +160,14 @@ function meit_tools_demo( $key ) {
 add_action(
 	'init',
 	function () {
-		wp_register_style( 'meit-werkzeuge', MEIT_URI . '/assets/css/werkzeuge.css', array( 'meit-main' ), meit_asset_version( 'assets/css/werkzeuge.css' ) );
+		// meit-main gibt es nur auf der Website; im Editor kommen die Grundstile über add_editor_style.
+		wp_register_style( 'meit-werkzeuge', MEIT_URI . '/assets/css/werkzeuge.css', is_admin() ? array() : array( 'meit-main' ), meit_asset_version( 'assets/css/werkzeuge.css' ) );
 
 		register_block_type(
 			'meit/werkzeuge',
 			array(
 				'editor_script'   => 'meit-editor',
+				'editor_style'    => 'meit-werkzeuge',
 				'attributes'      => array(
 					'eyebrow' => array(
 						'type'    => 'string',
@@ -170,6 +184,16 @@ add_action(
 					'button'  => array(
 						'type'    => 'string',
 						'default' => 'Alle Werkzeuge ansehen',
+					),
+					// Auswahl und Reihenfolge, z. B. „backup,cost,check“. Leer = alle (ohne Notfall).
+					'tools'   => array(
+						'type'    => 'string',
+						'default' => '',
+					),
+					// „“ = Vitrine mit großen und breiten Kacheln, „row“ = schlichte Reihe gleich großer Kacheln.
+					'layout'  => array(
+						'type'    => 'string',
+						'default' => '',
 					),
 				),
 				'supports'        => array(
@@ -210,17 +234,48 @@ function meit_render_werkzeuge( $a ) {
 			'title'   => '',
 			'intro'   => '',
 			'button'  => '',
+			'tools'   => '',
+			'layout'  => '',
 		)
 	);
+	$row = 'row' === $a['layout'];
+
+	// Auswahl: genannte Schlüssel in genau dieser Reihenfolge, sonst alle außer den optionalen.
+	$all  = meit_tools_list();
+	$pick = array_filter( array_map( 'sanitize_key', explode( ',', (string) $a['tools'] ) ) );
+	if ( $pick ) {
+		$by_key = array();
+		foreach ( $all as $t ) {
+			$by_key[ $t['key'] ] = $t;
+		}
+		$list = array();
+		foreach ( $pick as $k ) {
+			if ( isset( $by_key[ $k ] ) ) {
+				$list[] = $by_key[ $k ];
+			}
+		}
+	} else {
+		$list = array_values(
+			array_filter(
+				$all,
+				function ( $t ) {
+					return empty( $t['opt'] );
+				}
+			)
+		);
+	}
 
 	$tiles = array();
-	foreach ( meit_tools_list() as $t ) {
+	foreach ( $list as $t ) {
 		$page = meit_page_by_slug( $t['slug'] );
 		if ( ! $page ) {
 			continue;
 		}
 		$t['url'] = get_permalink( $page ) . ( empty( $t['anchor'] ) ? '' : '#' . $t['anchor'] );
-		$tiles[]  = $t;
+		if ( $row ) {
+			$t['size'] = '';
+		}
+		$tiles[] = $t;
 	}
 	if ( ! $tiles ) {
 		return '';
@@ -230,7 +285,10 @@ function meit_render_werkzeuge( $a ) {
 	}
 
 	$overview = meit_page_by_slug( 'it-sicherheit-testen' );
-	$wrapper  = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => 'meit-tools' ) ) : 'class="meit-tools"';
+	$class    = 'meit-tools' . ( $row ? ' meit-tools--row meit-tools--n' . min( 3, count( $tiles ) ) : '' );
+	$wrapper  = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => $class ) ) : 'class="' . esc_attr( $class ) . '"';
+	// Auf der Übersichtsseite selbst braucht es keinen Knopf „Alle Werkzeuge“.
+	$on_overview = $overview && is_singular() && (int) get_queried_object_id() === (int) $overview->ID;
 
 	ob_start();
 	?>
@@ -261,7 +319,7 @@ function meit_render_werkzeuge( $a ) {
 				</li>
 			<?php endforeach; ?>
 		</ul>
-		<?php if ( $a['button'] && $overview ) : ?>
+		<?php if ( $a['button'] && $overview && ! $on_overview ) : ?>
 			<p class="meit-tools__more"><a class="btn btn--primary" href="<?php echo esc_url( get_permalink( $overview ) ); ?>"><?php echo esc_html( $a['button'] ); ?></a></p>
 		<?php endif; ?>
 	</div>

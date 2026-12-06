@@ -24,24 +24,18 @@ return array(
 		meit_b_section(
 			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Backup-Check</strong> nach der 3-2-1-1-0-Regel, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und auf unserem Server wird nichts gespeichert. Wer möchte, sammelt die Ergebnisse im <strong>Sicherheitsprofil</strong> – mit Gesamtbild und den nächsten Schritten, gespeichert nur im eigenen Browser.' )
 		),
+		// Alle Werkzeuge als Vitrine mit Live-Vorschauen (Block meit/werkzeuge), dazu der IT-Notfall als ganze Zeile.
 		meit_b_section(
-			array(
-				meit_b_head( 'Selbst testen', 'Elf Werkzeuge, ein Ziel: weniger Risiko' ),
-				meit_b_grid(
-					array(
-						meit_b_card( 'target', 'IT-Sicherheits-Check', array( 'Zehn Fragen zu Backup, Updates, Firewall und Zwei-Faktor-Anmeldung. Ergebnis von 0 bis 100 und die drei wichtigsten nächsten Schritte.', '<strong>Dauer:</strong> rund 2 Minuten' ), 'Check starten', meit_c_url( 'it-sicherheitscheck' ) ),
-						meit_b_card( 'file-check', 'NIS2-Check', array( 'Fällt Ihr Betrieb unter das NISG 2026? Branche und Größe angeben – Einstufung, Fristen und Pflichten sehen.', '<strong>Dauer:</strong> rund 2 Minuten' ), 'Jetzt prüfen', meit_c_url( 'nis2-check' ) ),
-						meit_b_card( 'mail-check', 'E-Mail-Check', array( 'Kann man Ihre Absenderadresse fälschen? Domain eingeben – SPF, DKIM und DMARC werden geprüft, mit Lösungsvorschlag.', '<strong>Ergebnis:</strong> in Sekunden' ), 'Domain prüfen', meit_c_url( 'e-mail-check' ) ),
-						meit_b_card( 'web-check', 'Website-Check', array( 'Wie sicher ist Ihre Website eingerichtet? Adresse eingeben – Zertifikat, HTTPS, HSTS und Schutz-Header werden geprüft.', '<strong>Ergebnis:</strong> in Sekunden' ), 'Website prüfen', meit_c_url( 'website-check' ) ),
-						meit_b_card( 'calendar-check', 'Support-Ende-Check', array( 'Bekommen Windows, Server und Office noch Sicherheitsupdates? Software anhaken – Termine, Zeitstrahl und nächster Schritt.', '<strong>Dauer:</strong> 1 Minute' ), 'Jetzt prüfen', meit_c_url( 'support-ende-check' ) ),
-						meit_b_card( 'backup', 'Backup-Check', array( 'Übersteht Ihre Datensicherung Trojaner, Brand und Defekt? Speicherorte anhaken – Ergebnis nach 3-2-1-1-0 und Dauer der Wiederherstellung.', '<strong>Dauer:</strong> rund 2 Minuten' ), 'Backup prüfen', meit_c_url( 'backup-check' ) ),
-						meit_b_card( 'hook', 'Phishing-Test', array( 'Neun typische Mails und SMS: echt oder Falle? Danach sehen Sie die Warnzeichen direkt in der Nachricht markiert.', '<strong>Dauer:</strong> rund 3 Minuten' ), 'Test starten', meit_c_url( 'phishing-test' ) ),
-						meit_b_card( 'key', 'Passwort-Check', array( 'Wie lange bräuchte ein Angreifer für Ihr Passwort? Mit konkreten Tipps und einem Generator für sichere Passphrasen.', '<strong>Ergebnis:</strong> sofort' ), 'Passwort testen', meit_c_url( 'passwort-check' ) ),
-						meit_b_card( 'calculator', 'Ausfallkosten-Rechner', array( 'Was kostet eine Stunde Stillstand in Ihrem Betrieb? Mitarbeitende, Dauer und Stundensatz einstellen – das Ergebnis rechnet live mit.', '<strong>Dauer:</strong> 1 Minute' ), 'Jetzt rechnen', '#ausfallrechner' ),
-						meit_b_card( 'book', 'IT-Lexikon', array( 'Fachbegriffe von 3-2-1-Regel bis Zero-Day, kurz und verständlich erklärt – mit Links zu den passenden Themen.', '<strong>Zum Nachschlagen</strong>' ), 'Begriffe nachschlagen', meit_c_url( 'it-lexikon' ) ),
-						meit_b_card( 'alert', 'IT-Notfall', array( 'Hackerangriff, verschlüsselte Daten, Phishing-Klick oder Datenverlust: Sofortmaßnahmen zum Abhaken – und direkte Hilfe.', '<strong>Im Ernstfall:</strong> sofort' ), 'Erste Hilfe', meit_c_url( 'it-notfall' ) ),
-					)
-				),
+			meit_b_dynamic(
+				'meit/werkzeuge',
+				array(
+					'align'   => 'wide',
+					'eyebrow' => 'Selbst testen',
+					'title'   => 'Alle Werkzeuge, ein Ziel: weniger Risiko',
+					'intro'   => 'Klicken Sie auf ein Werkzeug, um es zu starten. Fast alle werten nur in Ihrem Browser aus, auf unserem Server wird nichts gespeichert.',
+					'button'  => '',
+					'tools'   => 'check,mail,web,phish,nis2,backup,pass,eol,cost,lex,profil,notfall',
+				)
 			),
 			'',
 			'',
