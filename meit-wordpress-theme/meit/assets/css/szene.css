@@ -661,6 +661,12 @@
 	to { transform: translateY(168px); }
 }
 
+/* Cyberversicherung: Fragebogen */
+.sz-cbox { fill: #fff; stroke: rgba(10, 18, 32, 0.2); stroke-width: 1.5; }
+.sz-rule { fill: none; stroke: rgba(10, 18, 32, 0.07); stroke-width: 1; }
+.sz-tile--bad { fill: #fdeced; }
+.sz-ring--ok { stroke: var(--sz-ok); }
+
 /* Gründer */
 .sz-ground { fill: none; stroke: #bfdde3; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 6; }
 .sz-rocket { fill: var(--sz-acc-dark); }

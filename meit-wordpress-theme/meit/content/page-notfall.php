@@ -142,7 +142,7 @@ return array(
 						meit_b_card( 'phone', 'ME-IT', array( 'Ihr erster Anruf: Wir sagen Ihnen, was sofort zu tun ist, und kümmern uns um Eindämmung, Bereinigung und Wiederherstellung.' ), meit_opt( 'phone' ), meit_phone_href() ),
 						meit_b_card( 'shield-alert', 'Polizei', array( 'Cyberangriffe und Betrug sind Straftaten. Eine Anzeige nimmt jede Polizeidienststelle auf. Bei akuter Gefahr: Notruf 133.' ) ),
 						meit_b_card( 'file-check', 'Datenschutzbehörde', array( 'Sind personenbezogene Daten betroffen, muss die Verletzung in der Regel binnen 72 Stunden gemeldet werden (Art. 33 DSGVO).' ), 'dsb.gv.at', 'https://www.dsb.gv.at/' ),
-						meit_b_card( 'key', 'Bank und Versicherung', array( 'Bei verdächtigen Zahlungen sofort die Bank anrufen. Haben Sie eine Cyber-Versicherung, melden Sie den Vorfall dort früh – oft gibt es Fristen.' ) ),
+						meit_b_card( 'key', 'Bank und Versicherung', array( 'Bei verdächtigen Zahlungen sofort die Bank anrufen. Haben Sie eine Cyberversicherung, melden Sie den Vorfall dort früh – oft gibt es Fristen.' ) ),
 					),
 					'15rem'
 				),

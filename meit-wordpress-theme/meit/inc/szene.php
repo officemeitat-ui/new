@@ -307,6 +307,18 @@ function meit_szenen() {
 				),
 				'art'     => 'meit_sz_art_backup_privat',
 			),
+			'cyber'        => array(
+				'name'    => 'Cyberversicherung',
+				'eyebrow' => 'So bereiten wir Sie vor',
+				'title'   => 'Vom Fragebogen zum ehrlichen „Ja“',
+				'steps'   => array(
+					array( 'Fragebogen', 'Vor dem Abschluss fragt der Versicherer nach Ihren Schutzmaßnahmen: Zwei-Faktor-Anmeldung, Backup, Updates, Virenschutz, Notfallplan.' ),
+					array( 'Lücken erkennen', 'Wir gehen die Fragen gemeinsam durch und sehen, wo die ehrliche Antwort heute „Nein“ oder „Weiß nicht“ wäre.' ),
+					array( 'Lücken schließen', 'Was fehlt, richten wir ein: zum Beispiel EDR auf allen Geräten, zentrale Updates oder einen kurzen Notfallplan.' ),
+					array( 'Wahrheitsgemäß antworten', 'Sie beantworten den Fragebogen ehrlich und können belegen, was eingerichtet ist. Den Vertrag schließen Sie direkt mit dem Versicherer.' ),
+				),
+				'art'     => 'meit_sz_art_cyber',
+			),
 			'video'        => array(
 				'name'    => 'Videoüberwachung',
 				'eyebrow' => 'So entsteht Ihre Videoüberwachung',
@@ -754,6 +766,63 @@ function meit_sz_art_backup_privat() {
 	$o .= meit_sz_g( 's4', meit_sz_pkt( 240, 240, 0, -56, 0, 'sz-pkt--ok', 1.6 ) . meit_sz_pkt( 240, 240, 0, -56, 0.8, 'sz-pkt--ok', 1.6 ) );
 	$o .= meit_sz_g( 's4 sz-pop', meit_sz_ok( 200, 64, 10 ), '--sd:.3s' );
 	$o .= meit_sz_g( 's4 sz-pop', meit_sz_pill( 114, 214, 'Datei wieder da', 'sz-pill--ok', 'check' ), '--sd:.45s' );
+	return $o;
+}
+
+/* ---------- Cyberversicherung ---------- */
+
+function meit_sz_art_cyber() {
+	// Links: der Fragebogen des Versicherers (Beispiel).
+	$o  = '<g class="h1"><g transform="translate(14 14)"><rect class="sz-card" width="200" height="286" rx="14"/><rect class="sz-tile" x="10" y="10" width="28" height="28" rx="8"/>' . meit_sz_ico( 'file-check', 15, 15, 18 ) . meit_sz_t( 46, 24, 'Fragebogen' ) . meit_sz_t( 46, 38, 'Versicherer · Beispiel', 'sz-sub' ) . '</g></g>';
+	$rows = array(
+		array( 'Zwei-Faktor', 'ok' ),
+		array( 'Backup offline', 'ok' ),
+		array( 'Updates', 'warn' ),
+		array( 'EDR', 'bad' ),
+		array( 'Notfallplan', 'bad' ),
+	);
+	foreach ( $rows as $i => $r ) {
+		$y  = 88 + $i * 42;
+		$o .= '<rect class="sz-cbox" x="28" y="' . ( $y - 7 ) . '" width="14" height="14" rx="4"/>' . meit_sz_t( 52, $y + 4, $r[0], 'sz-sub sz-sub--ink' );
+		if ( $i < 4 ) {
+			$o .= '<path class="sz-rule" d="M28 ' . ( $y + 21 ) . 'H200"/>';
+		}
+		// Schritt 2: Ampel je Frage; Schritt 3: offene Punkte werden grün.
+		$o .= meit_sz_g( 's2 sz-pop', '<circle class="sz-dot sz-dot--' . $r[1] . '" cx="194" cy="' . $y . '" r="6"/>', '--sd:' . ( 0.15 + $i * 0.12 ) . 's' );
+		if ( 'ok' === $r[1] ) {
+			$o .= meit_sz_g( 's2 sz-pop', meit_sz_ok( 35, $y, 8 ), '--sd:' . ( 0.15 + $i * 0.12 ) . 's' );
+		} else {
+			$o .= meit_sz_g( 's3 sz-pop', '<circle class="sz-dot sz-dot--ok" cx="194" cy="' . $y . '" r="6"/>' . meit_sz_ok( 35, $y, 8 ), '--sd:' . ( 0.5 + ( $i - 2 ) * 0.25 ) . 's' );
+		}
+	}
+	// Schritt 1: Blick wandert über die Fragen, rechts typische Fragen.
+	$o .= meit_sz_g( 'o1', '<g class="sz-scan"><rect class="sz-scanline" x="20" y="70" width="188" height="36" rx="10"/></g>' );
+	$qs = array( 'Zwei-Faktor aktiv?', 'Backup offline?', 'EDR auf allen Geräten?', 'Notfallplan?' );
+	foreach ( $qs as $i => $q ) {
+		$o .= meit_sz_g( 'o1 sz-pop', meit_sz_pill( 317, 52 + $i * 54, $q, 'sz-pill--a' ), '--sd:' . ( 0.2 + $i * 0.2 ) . 's' );
+	}
+
+	// Schritt 2: offene Punkte – ab Schritt 3 erledigt.
+	$c1  = '<g transform="translate(228 14)"><rect class="sz-card" width="178" height="74" rx="14"/>';
+	$c1 .= '<g class="u3"><rect class="sz-tile sz-tile--bad" x="10" y="23" width="28" height="28" rx="8"/>' . meit_sz_ico( 'alert', 15, 28, 18, 'sz-ico--bad' ) . meit_sz_t( 46, 35, '3 Punkte offen' ) . meit_sz_t( 46, 50, 'vor dem Antrag klären', 'sz-sub' ) . '</g>';
+	$c1 .= '<g class="s3 sz-pop">' . meit_sz_ok( 24, 37, 14 ) . meit_sz_t( 46, 35, 'Alles erfüllt' ) . meit_sz_t( 46, 50, 'mit „Ja“ beantwortbar', 'sz-sub' ) . '</g></g>';
+	$o  .= meit_sz_g( 's2 sz-pop h2', $c1, '--sd:.7s' );
+
+	// Schritt 3: ME-IT richtet ein.
+	$c2   = '<g transform="translate(228 100)"><rect class="sz-card" width="178" height="108" rx="14"/><rect class="sz-tile" x="10" y="10" width="28" height="28" rx="8"/>' . meit_sz_ico( 'tool', 15, 15, 18 ) . meit_sz_t( 46, 29, 'ME-IT richtet ein' );
+	$fix  = array( 'Updates', 'EDR', 'Notfallplan' );
+	foreach ( $fix as $i => $f ) {
+		$y   = 60 + $i * 17;
+		$c2 .= meit_sz_t( 14, $y + 4, $f, 'sz-sub sz-sub--ink' ) . '<rect class="sz-track" x="86" y="' . ( $y - 3 ) . '" width="78" height="7" rx="3.5"/><rect class="sz-fill sz-fill--grow" x="86" y="' . ( $y - 3 ) . '" width="78" height="7" rx="3.5" style="animation-delay:' . ( 0.2 + $i * 0.3 ) . 's"/>';
+	}
+	$c2 .= '</g>';
+	$o  .= meit_sz_g( 's3 sz-pop h3', $c2 );
+	$o  .= meit_sz_g( 's3', meit_sz_wire( 'M317 88V100' ) );
+
+	// Schritt 4: ehrlich beantwortet und belegbar.
+	$c3  = '<g transform="translate(228 220)"><rect class="sz-card" width="178" height="80" rx="14"/><rect class="sz-tile" x="10" y="26" width="28" height="28" rx="8"/>' . meit_sz_ico( 'shield', 15, 31, 18 ) . meit_sz_t( 46, 37, 'Wahrheitsgemäß' ) . meit_sz_t( 46, 52, 'und belegbar', 'sz-sub' ) . '</g>';
+	$o  .= meit_sz_g( 's4 sz-pop h4', $c3 );
+	$o  .= meit_sz_g( 's4', meit_sz_wire( 'M317 208V220' ) . meit_sz_ring( 384, 240, 10, 0.4, 'sz-ring--ok', 1.8 ) );
 	return $o;
 }
 

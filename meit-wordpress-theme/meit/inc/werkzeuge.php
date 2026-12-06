@@ -82,6 +82,14 @@ function meit_tools_list() {
 				'meta' => '1 Minute',
 			),
 			array(
+				'key'  => 'cyber',
+				'slug' => 'cyberversicherung',
+				'name' => 'Cyberversicherungs-Check',
+				'text' => 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie vor dem Antrag klären sollten – auf Wunsch als Checkliste zum Ausdrucken.',
+				'meta' => 'rund 3 Minuten',
+				'size' => 'big',
+			),
+			array(
 				'key'    => 'cost',
 				'slug'   => 'it-sicherheit-testen',
 				'anchor' => 'ausfallrechner',
@@ -147,6 +155,13 @@ function meit_tools_demo( $key ) {
 			return '<div class="td td--eol"><span class="td-line"><i class="td-line__end"></i><i class="td-line__dot"></i></span><span class="td-ticks"><i></i><i></i><i></i><i></i><i></i></span></div>';
 		case 'cost':
 			return '<div class="td td--cost"><span class="td-slider"><i class="td-slider__fill"></i><i class="td-slider__knob"></i></span><span class="td-cols"><i style="--r:0"></i><i style="--r:1"></i><i style="--r:2"></i><i style="--r:3"></i><i style="--r:4"></i><i style="--r:5"></i></span></div>';
+		case 'cyber':
+			$qs = array( array( 'Zwei-Faktor', 'ok', 'Ja' ), array( 'Backup offline', 'ok', 'Ja' ), array( 'Updates', 'warn', 'Teilweise' ), array( 'EDR', 'bad', 'Nein' ) );
+			$o  = '<div class="td td--cyber"><div class="td-sheet"><span class="td-sheet__head">' . meit_icon( 'file-check' ) . 'Fragebogen</span><ul class="td-qs">';
+			foreach ( $qs as $i => $q ) {
+				$o .= '<li style="--r:' . $i . '"><span>' . $q[0] . '</span><b class="is-' . $q[1] . '">' . $q[2] . '</b></li>';
+			}
+			return $o . '</ul></div></div>';
 		case 'lex':
 			return '<div class="td td--lex"><span class="td-words"><b>Phishing</b><b>Backup</b><b>Zero-Day</b><b>Firewall</b></span></div>';
 		case 'notfall':

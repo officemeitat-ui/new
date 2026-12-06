@@ -619,8 +619,9 @@ function meit_b_ticker( $text, $variant = '' ) {
  * @param string $html    Text (em = Akzentfarbe).
  * @param string $note    Kleiner Text darunter (optional).
  * @param string $buttons Buttons (meit_b_buttons, optional).
+ * @param string $anchor  Sprungmarke (optional).
  */
-function meit_b_statement( $eyebrow, $html, $note = '', $buttons = '' ) {
+function meit_b_statement( $eyebrow, $html, $note = '', $buttons = '', $anchor = '' ) {
 	return meit_b_group(
 		array(
 			meit_b_group(
@@ -640,8 +641,9 @@ function meit_b_statement( $eyebrow, $html, $note = '', $buttons = '' ) {
 			),
 		),
 		array(
-			'align' => 'full',
-			'class' => 'is-style-switch-dark is-style-statement',
+			'align'  => 'full',
+			'class'  => 'is-style-switch-dark is-style-statement',
+			'anchor' => $anchor,
 		)
 	);
 }

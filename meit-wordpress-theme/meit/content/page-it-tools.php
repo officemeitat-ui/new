@@ -9,12 +9,12 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'title'   => 'IT-Sicherheit selbst testen',
-	'excerpt' => 'Kostenlose Online-Tools von ME-IT: IT-Sicherheits-Check, NIS2-Check, E-Mail-Check, Website-Check, Support-Ende-Check, Backup-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner und IT-Lexikon – ohne Anmeldung. Auf Wunsch alle Ergebnisse im Sicherheitsprofil, nur in Ihrem Browser.',
+	'excerpt' => 'Kostenlose Online-Tools von ME-IT: IT-Sicherheits-Check, NIS2-Check, E-Mail-Check, Website-Check, Support-Ende-Check, Backup-Check, Cyberversicherungs-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner und IT-Lexikon – ohne Anmeldung. Auf Wunsch alle Ergebnisse im Sicherheitsprofil, nur in Ihrem Browser.',
 	'meta'    => array(
 		'_meit_hero_style' => 'security',
 		'_meit_kicker'     => 'Kostenlos · ohne Anmeldung',
 		'_meit_hero_title' => 'IT-Sicherheit selbst testen. <em>Kostenlos und in Minuten.</em>',
-		'_meit_hero_lead'  => 'Wo steht Ihr Betrieb bei der IT-Sicherheit? Betrifft Sie NIS2? Kann man Ihren E-Mail-Absender fälschen? Ist Ihre Website sicher eingerichtet? Bekommt Ihre Software noch Updates? Übersteht Ihr Backup den Ernstfall? Erkennen Sie Phishing? Wie stark sind Ihre Passwörter – und was würde ein Ausfall kosten? Hier finden Sie die Antworten, ohne Anmeldung.',
+		'_meit_hero_lead'  => 'Wo steht Ihr Betrieb bei der IT-Sicherheit? Betrifft Sie NIS2? Kann man Ihren E-Mail-Absender fälschen? Ist Ihre Website sicher eingerichtet? Bekommt Ihre Software noch Updates? Übersteht Ihr Backup den Ernstfall? Sind Sie bereit für den Fragebogen der Cyberversicherung? Erkennen Sie Phishing? Wie stark sind Ihre Passwörter – und was würde ein Ausfall kosten? Hier finden Sie die Antworten, ohne Anmeldung.',
 		'_meit_cta1_text'  => 'Zu den Tools',
 		'_meit_cta1_url'   => '#tools',
 		'_meit_seo_title'  => 'Kostenlose IT-Sicherheits-Tools & Selbsttests | ME-IT Hallein',
@@ -22,7 +22,7 @@ return array(
 	),
 	'content' => meit_b_join(
 		meit_b_section(
-			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Backup-Check</strong> nach der 3-2-1-1-0-Regel, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und auf unserem Server wird nichts gespeichert. Wer möchte, sammelt die Ergebnisse im <strong>Sicherheitsprofil</strong> – mit Gesamtbild und den nächsten Schritten, gespeichert nur im eigenen Browser.' )
+			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Backup-Check</strong> nach der 3-2-1-1-0-Regel, den <strong>Cyberversicherungs-Check</strong> zur Vorbereitung auf den Fragebogen der Versicherung, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und auf unserem Server wird nichts gespeichert. Wer möchte, sammelt die Ergebnisse im <strong>Sicherheitsprofil</strong> – mit Gesamtbild und den nächsten Schritten, gespeichert nur im eigenen Browser.' )
 		),
 		// Alle Werkzeuge als Vitrine mit Live-Vorschauen (Block meit/werkzeuge), dazu der IT-Notfall als ganze Zeile.
 		meit_b_section(
@@ -34,7 +34,7 @@ return array(
 					'title'   => 'Alle Werkzeuge, ein Ziel: weniger Risiko',
 					'intro'   => 'Klicken Sie auf ein Werkzeug, um es zu starten. Fast alle werten nur in Ihrem Browser aus, auf unserem Server wird nichts gespeichert.',
 					'button'  => '',
-					'tools'   => 'check,mail,web,phish,nis2,backup,pass,eol,cost,lex,profil,notfall',
+					'tools'   => 'check,mail,web,phish,nis2,backup,pass,eol,cyber,cost,lex,profil,notfall',
 				)
 			),
 			'',

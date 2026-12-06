@@ -1211,3 +1211,91 @@
 		display: none;
 	}
 }
+
+/* ======================================================================
+   Cyberversicherungs-Check: Fragebogen, die Antworten erscheinen nacheinander
+   ====================================================================== */
+.td-sheet {
+	width: 15.5rem;
+	padding: 0.85rem 0.9rem 0.95rem;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 16px 34px -20px rgba(0, 98, 110, 0.6);
+	transform-origin: center;
+}
+.td-sheet__head {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-bottom: 0.6rem;
+	color: var(--t-acc-dark);
+	font-size: 0.74rem;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+.td-sheet__head svg {
+	width: 1rem;
+	height: 1rem;
+}
+.td-qs {
+	display: grid;
+	gap: 0.4rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.td-qs li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.38rem 0.4rem 0.38rem 0.65rem;
+	border-radius: 10px;
+	background: #f1f8fa;
+	font-size: 0.86rem;
+	font-weight: 600;
+}
+.td-qs b {
+	padding: 0.12rem 0.55rem;
+	border-radius: 999px;
+	font-size: 0.74rem;
+	font-weight: 700;
+}
+.td-qs .is-ok { background: #e1f4eb; color: #0a6e47; }
+.td-qs .is-warn { background: #fcefcf; color: #7a5400; }
+.td-qs .is-bad { background: #fde3e4; color: #a3232a; }
+/* Ohne große Kachel ist die Fläche niedriger: Blatt verkleinern (nicht .td, das zoomt beim Überfahren).
+   Werte so gewählt, dass das Blatt bei jeder Breite ganz in die Vorschau passt. */
+.meit-tools__tile:not(.is-big) .td-sheet {
+	scale: 0.5;
+}
+@media (max-width: 1023px) {
+	.meit-tools__tile.is-big .td-sheet {
+		scale: 0.84;
+	}
+}
+@media (max-width: 639px) {
+	.meit-tools__tile.is-big .td-sheet {
+		scale: 0.9;
+	}
+	.meit-tools__tile:not(.is-big) .td--cyber {
+		scale: 1;
+	}
+	.meit-tools__tile:not(.is-big) .td-sheet {
+		scale: 0.46;
+	}
+}
+.fx .meit-tools.is-live .td-qs li {
+	animation-name: td-pop;
+	animation-delay: calc(var(--off) + 0.3s + var(--r, 0) * 0.34s);
+}
+.fx .meit-tools.is-live .td-qs b {
+	animation-name: td-cyb-ans;
+	animation-delay: calc(var(--off) + 0.6s + var(--r, 0) * 0.34s);
+}
+@keyframes td-cyb-ans {
+	0%, 8% { opacity: 0; scale: 0.4; }
+	16%, 88% { opacity: 1; scale: 1; }
+	96%, 100% { opacity: 0; scale: 0.9; }
+}

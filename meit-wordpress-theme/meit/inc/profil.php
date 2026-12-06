@@ -70,6 +70,13 @@ function meit_profil_tools() {
 				'desc'  => 'Fällt Ihr Betrieb unter das NISG 2026?',
 				'time'  => 'rund 2 Minuten',
 			),
+			'cyber'            => array(
+				'title' => 'Cyberversicherungs-Check',
+				'slug'  => 'cyberversicherung',
+				'icon'  => 'umbrella',
+				'desc'  => 'Bereit für den Fragebogen der Versicherung?',
+				'time'  => 'rund 3 Minuten',
+			),
 		)
 	);
 }
@@ -227,7 +234,7 @@ add_action(
 		if ( ! meit_profil_url() ) {
 			return;
 		}
-		foreach ( array( 'meit-check', 'meit-phishing', 'meit-nis2', 'meit-mailcheck', 'meit-lifecycle', 'meit-backup' ) as $h ) {
+		foreach ( array( 'meit-check', 'meit-phishing', 'meit-nis2', 'meit-mailcheck', 'meit-lifecycle', 'meit-backup', 'meit-cyber' ) as $h ) {
 			if ( wp_script_is( $h, 'enqueued' ) ) {
 				meit_profil_enqueue();
 				return;

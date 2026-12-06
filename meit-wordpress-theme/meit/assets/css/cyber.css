@@ -1,0 +1,614 @@
+/*!
+ * ME-IT Theme – Cyberversicherungs-Check (Block meit/cyber-check)
+ * Links der Fragebogen (vier Bereiche), rechts die Auswertung, die beim Ausfüllen mitläuft
+ * (am Computer mitscrollend, am Handy unter dem Fragebogen, oben eine schmale Fortschrittsleiste).
+ * Ohne JavaScript: die Fragen als Checkliste.
+ */
+
+.meit-cyb {
+	--cy-ink: var(--ink, #0a1220);
+	--cy-text: var(--slate, #46536a);
+	--cy-acc: var(--cyan, #00bcd4);
+	--cy-acc-dark: var(--cyan-dark, #007a87);
+	--cy-line: rgba(10, 18, 32, 0.1);
+	--cy-yes: #0f9a63;
+	--cy-yes-bg: rgba(16, 185, 129, 0.11);
+	--cy-part: #b77900;
+	--cy-part-bg: rgba(245, 158, 11, 0.13);
+	--cy-no: #c9353b;
+	--cy-no-bg: rgba(229, 72, 77, 0.1);
+	--cy-unk: #4d5b73;
+	--cy-unk-bg: rgba(77, 91, 115, 0.1);
+	color: var(--cy-ink);
+}
+
+/* ---------- Kopf ---------- */
+
+.meit-cyb__head {
+	max-width: 46rem;
+	margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+.meit-cyb__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0 0 0.5rem;
+	color: var(--cy-acc-dark);
+	font-family: var(--font-display, inherit);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.meit-cyb__eyebrow .meit-svg {
+	width: 1.15rem;
+	height: 1.15rem;
+}
+.meit-cyb__title {
+	margin: 0 0 0.75rem;
+}
+.meit-cyb__intro {
+	margin: 0;
+	color: var(--cy-text);
+	font-size: 1.08rem;
+}
+
+/* ---------- Raster ---------- */
+
+.meit-cyb__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(18rem, 23rem);
+	gap: clamp(1.5rem, 3.5vw, 3rem);
+	align-items: start;
+}
+@media (max-width: 900px) {
+	.meit-cyb__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Fragebogen ---------- */
+
+.meit-cyb__form {
+	position: relative;
+	margin: 0;
+	padding: clamp(1.1rem, 3vw, 2.25rem);
+	border: 1px solid var(--cy-line);
+	border-radius: 26px;
+	background: #fff;
+	box-shadow: 0 24px 60px -32px rgba(10, 18, 32, 0.3);
+}
+.meit-cyb__group + .meit-cyb__group {
+	margin-top: 1.75rem;
+	padding-top: 1.5rem;
+	border-top: 1.5px dashed rgba(0, 122, 135, 0.22);
+}
+.meit-cyb__gtitle {
+	display: flex;
+	align-items: center;
+	gap: 0.7rem;
+	margin: 0 0 0.9rem;
+	font-size: 1.2rem;
+	line-height: 1.25;
+}
+.meit-cyb__gicon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.3rem;
+	height: 2.3rem;
+	border-radius: 12px;
+	background: #e2f6f9;
+	color: var(--cy-acc-dark);
+}
+.meit-cyb__gicon .meit-svg {
+	width: 1.2rem;
+	height: 1.2rem;
+}
+
+.meit-cyb__q {
+	min-width: 0;
+	margin: 0;
+	padding: 0.95rem 0 1.05rem;
+	border: 0;
+}
+.meit-cyb__q + .meit-cyb__q {
+	border-top: 1px solid var(--cy-line);
+}
+.meit-cyb__legend {
+	/* float: Die Frage sitzt nicht mehr im Rahmen des fieldset – sonst läuft die Trennlinie mitten durch */
+	float: left;
+	display: flex;
+	gap: 0.8rem;
+	width: 100%;
+	padding: 0;
+	font-weight: 600;
+	line-height: 1.45;
+}
+.meit-cyb__num {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	margin-top: -0.2rem;
+	border: 1.5px solid rgba(0, 122, 135, 0.3);
+	border-radius: 50%;
+	color: var(--cy-acc-dark);
+	font-family: var(--font-display, inherit);
+	font-size: 0.78rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.35s var(--ease-expo, ease);
+}
+.meit-cyb__q[data-a="2"] .meit-cyb__num { border-color: var(--cy-yes); background: var(--cy-yes); color: #fff; }
+.meit-cyb__q[data-a="1"] .meit-cyb__num { border-color: var(--cy-part); background: var(--cy-part); color: #fff; }
+.meit-cyb__q[data-a="0"] .meit-cyb__num { border-color: var(--cy-no); background: var(--cy-no); color: #fff; }
+.meit-cyb__q[data-a="u"] .meit-cyb__num { border-color: var(--cy-unk); background: var(--cy-unk); color: #fff; }
+.fx .meit-cyb__q.is-answered .meit-cyb__num {
+	animation: meit-cyb-pop 0.45s var(--ease-expo, ease);
+}
+@keyframes meit-cyb-pop {
+	40% { transform: scale(1.22); }
+}
+.meit-cyb__core {
+	display: inline-block;
+	margin-left: 0.25rem;
+	padding: 0.05rem 0.5rem;
+	border-radius: 999px;
+	background: rgba(0, 188, 212, 0.13);
+	color: var(--cy-acc-dark);
+	font-size: 0.72rem;
+	font-style: normal;
+	font-weight: 650;
+	letter-spacing: 0.02em;
+	vertical-align: 0.12em;
+	white-space: nowrap;
+}
+.meit-cyb__why {
+	clear: both;
+	margin: 0.35rem 0 0.75rem 2.8rem;
+	padding-top: 0.35rem;
+	color: var(--cy-text);
+	font-size: 0.93rem;
+	line-height: 1.55;
+}
+.meit-cyb__ans {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.5rem;
+	margin-left: 2.8rem;
+}
+@media (max-width: 560px) {
+	.meit-cyb__why,
+	.meit-cyb__ans {
+		margin-left: 0;
+	}
+	.meit-cyb__ans {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.meit-cyb__a {
+	position: relative;
+	cursor: pointer;
+}
+.meit-cyb__a input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.meit-cyb__a span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 2.75rem;
+	padding: 0.45rem 0.6rem;
+	border: 1.5px solid rgba(10, 18, 32, 0.14);
+	border-radius: 12px;
+	background: #fff;
+	color: var(--cy-ink);
+	font-size: 0.93rem;
+	font-weight: 600;
+	text-align: center;
+	transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.meit-cyb__a:hover span {
+	border-color: var(--cy-acc);
+	transform: translateY(-1px);
+}
+.meit-cyb__a input:focus-visible + span {
+	outline: 2px solid var(--cy-acc-dark);
+	outline-offset: 2px;
+}
+.meit-cyb__a--2 input:checked + span { border-color: var(--cy-yes); background: var(--cy-yes-bg); box-shadow: inset 0 0 0 1px var(--cy-yes); color: #075c3b; }
+.meit-cyb__a--1 input:checked + span { border-color: var(--cy-part); background: var(--cy-part-bg); box-shadow: inset 0 0 0 1px var(--cy-part); color: #7a5100; }
+.meit-cyb__a--0 input:checked + span { border-color: var(--cy-no); background: var(--cy-no-bg); box-shadow: inset 0 0 0 1px var(--cy-no); color: #93222a; }
+.meit-cyb__a--u input:checked + span { border-color: var(--cy-unk); background: var(--cy-unk-bg); box-shadow: inset 0 0 0 1px var(--cy-unk); color: #2d384b; }
+
+/* Schmale Fortschrittsleiste oben im Fragebogen (nur Handy, nur mit JavaScript) */
+.meit-cyb__mini {
+	display: none;
+}
+@media (max-width: 900px) {
+	.meit-cyb.is-js .meit-cyb__mini {
+		position: sticky;
+		top: calc(var(--header-space, 80px) + 0.25rem);
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin: -0.25rem 0 1rem;
+		padding: 0.55rem 0.8rem;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 0 6px 22px -10px rgba(10, 18, 32, 0.35);
+		font-size: 0.85rem;
+		font-weight: 650;
+		backdrop-filter: blur(8px);
+	}
+}
+.meit-cyb__mini-bar {
+	flex: 1;
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: rgba(0, 122, 135, 0.14);
+}
+.meit-cyb__mini-bar i {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cy-acc), var(--cy-acc-dark));
+	transition: width 0.4s var(--ease-expo, ease);
+}
+.meit-cyb__mini a {
+	color: var(--cy-acc-dark);
+	font-weight: 650;
+}
+
+/* ---------- Auswertung ---------- */
+
+.meit-cyb__panel {
+	display: grid;
+	gap: 1rem;
+	outline: none;
+}
+@media (min-width: 901px) {
+	.meit-cyb__panel {
+		position: sticky;
+		top: calc(var(--header-space, 92px) + 1rem);
+	}
+}
+.meit-cyb__card {
+	padding: 1.4rem 1.4rem 1.25rem;
+	border: 1px solid var(--cy-line);
+	border-radius: 24px;
+	background: #fff;
+	box-shadow: 0 24px 60px -32px rgba(10, 18, 32, 0.3);
+}
+.meit-cyb__plabel {
+	margin: 0 0 0.7rem;
+	color: var(--cy-acc-dark);
+	font-family: var(--font-display, inherit);
+	font-size: 0.75rem;
+	font-weight: 650;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.meit-cyb__dots {
+	display: flex;
+	gap: 4px;
+	margin: 0 0 0.65rem;
+	padding: 0;
+	list-style: none;
+}
+.meit-cyb__dots li {
+	flex: 1;
+	height: 10px;
+	border-radius: 4px;
+	background: rgba(10, 18, 32, 0.08);
+	transition: background-color 0.35s ease, transform 0.35s var(--ease-expo, ease);
+}
+.meit-cyb__dots .is-yes { background: var(--cy-yes); }
+.meit-cyb__dots .is-part { background: #e0a106; }
+.meit-cyb__dots .is-no { background: #e0484e; }
+.meit-cyb__dots .is-unk { background: #8a96aa; }
+.fx .meit-cyb__dots li[class] {
+	animation: meit-cyb-dot 0.5s var(--ease-expo, ease);
+}
+@keyframes meit-cyb-dot {
+	40% { transform: scaleY(1.6); }
+}
+.meit-cyb__count {
+	margin: 0;
+	color: var(--cy-text);
+	font-size: 0.85rem;
+	font-variant-numeric: tabular-nums;
+}
+.meit-cyb__status {
+	margin-top: 0.9rem;
+}
+.meit-cyb__level {
+	margin: 0;
+	font-family: var(--font-display, inherit);
+	font-size: 1.35rem;
+	font-weight: 700;
+	line-height: 1.25;
+}
+.meit-cyb[data-level="good"] .meit-cyb__level { color: var(--cy-yes); }
+.meit-cyb[data-level="mid"] .meit-cyb__level { color: #8f5f00; }
+.meit-cyb[data-level="bad"] .meit-cyb__level { color: var(--cy-no); }
+.meit-cyb__text {
+	margin: 0.35rem 0 0;
+	color: var(--cy-text);
+	font-size: 0.93rem;
+	line-height: 1.55;
+}
+.meit-cyb.is-js .meit-cyb__nojs,
+.meit-cyb:not(.is-js) .meit-cyb__js {
+	display: none;
+}
+
+.meit-cyb__gaps ol {
+	display: grid;
+	gap: 0.55rem;
+	max-height: min(23rem, 44vh);
+	margin: 0.85rem 0 0;
+	padding: 0 0.2rem 0 0;
+	overflow-y: auto;
+	list-style: none;
+	overscroll-behavior: contain;
+}
+@media (max-width: 900px) {
+	.meit-cyb__gaps ol {
+		max-height: none;
+		overflow: visible;
+	}
+}
+.meit-cyb__gaps li {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.6rem;
+	align-items: start;
+	padding: 0.65rem 0.7rem;
+	border-radius: 14px;
+	background: #f4f8fa;
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+.fx .meit-cyb__gaps li {
+	animation: meit-cyb-in 0.4s var(--ease-expo, ease) both;
+}
+@keyframes meit-cyb-in {
+	from { opacity: 0; transform: translateY(6px); }
+}
+.meit-cyb__gstate {
+	padding: 0.12rem 0.5rem;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.meit-cyb__gaps .is-no .meit-cyb__gstate { background: var(--cy-no-bg); color: #93222a; }
+.meit-cyb__gaps .is-unk .meit-cyb__gstate { background: var(--cy-unk-bg); color: #2d384b; }
+.meit-cyb__gaps .is-part .meit-cyb__gstate { background: var(--cy-part-bg); color: #7a5100; }
+.meit-cyb__gbody {
+	display: grid;
+	gap: 0.15rem;
+	min-width: 0;
+}
+.meit-cyb__gbody .meit-cyb__core {
+	justify-self: start;
+	margin: 0.1rem 0 0.1rem;
+}
+.meit-cyb__grec {
+	color: var(--cy-text);
+}
+.meit-cyb__gbody a {
+	justify-self: start;
+	color: var(--cy-acc-dark);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.meit-cyb__actions {
+	display: grid;
+	gap: 0.55rem;
+	margin-top: 1.1rem;
+}
+.meit-cyb__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 2.9rem;
+	padding: 0.6rem 1.1rem;
+	border: 1.5px solid rgba(0, 122, 135, 0.35);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--cy-ink);
+	font: inherit;
+	font-size: 0.95rem;
+	font-weight: 650;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.meit-cyb__btn:hover {
+	border-color: var(--cy-acc-dark);
+	transform: translateY(-1px);
+}
+.meit-cyb__btn .meit-svg {
+	width: 1.1rem;
+	height: 1.1rem;
+}
+.meit-cyb__btn--main {
+	border-color: var(--cy-acc);
+	background: var(--cy-acc);
+	color: var(--cy-ink);
+}
+.meit-cyb__btn--main:hover {
+	background: #19cde0;
+}
+.meit-cyb:not(.is-js) [data-cyb-print] {
+	display: none;
+}
+.meit-cyb__reset {
+	justify-self: center;
+	min-height: 2.75rem;
+	padding: 0.4rem 0.8rem;
+	border: 0;
+	background: none;
+	color: var(--cy-text);
+	font: inherit;
+	font-size: 0.85rem;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	cursor: pointer;
+}
+.meit-cyb__reset[hidden] {
+	display: none;
+}
+.meit-cyb__pf:empty {
+	display: none;
+}
+.meit-cyb__pf {
+	margin-top: 0.9rem;
+}
+
+.meit-cyb__partner {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.35rem 0.85rem;
+	align-items: start;
+	padding: 1.15rem 1.2rem;
+	border: 1px solid rgba(0, 188, 212, 0.3);
+	border-radius: 20px;
+	background:
+		radial-gradient(120% 120% at 100% 0%, rgba(0, 188, 212, 0.16), transparent 60%),
+		#f2fbfc;
+}
+.meit-cyb__partner-icon {
+	display: grid;
+	grid-row: span 2;
+	place-items: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	border-radius: 14px;
+	background: var(--cy-acc-dark);
+	color: #fff;
+}
+.meit-cyb__partner-icon .meit-svg {
+	width: 1.35rem;
+	height: 1.35rem;
+}
+.meit-cyb__partner p {
+	margin: 0;
+	font-size: 0.93rem;
+	line-height: 1.5;
+}
+.meit-cyb__partner a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	min-height: 2.75rem;
+	color: var(--cy-acc-dark);
+	font-weight: 700;
+}
+.meit-cyb__partner a .meit-svg {
+	width: 1rem;
+	height: 1rem;
+	transition: transform 0.25s var(--ease-expo, ease);
+}
+.meit-cyb__partner a:hover .meit-svg {
+	transform: translateX(3px);
+}
+
+.meit-cyb__note {
+	display: flex;
+	gap: 0.6rem;
+	max-width: 52rem;
+	margin: 1.5rem 0 0;
+	color: var(--cy-text);
+	font-size: 0.85rem;
+	line-height: 1.55;
+}
+.meit-cyb__note .meit-svg {
+	flex: none;
+	width: 1.05rem;
+	height: 1.05rem;
+	margin-top: 0.15rem;
+	color: var(--cy-acc-dark);
+}
+.meit-cyb__date {
+	margin: 0.5rem 0 0;
+	font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.meit-cyb *,
+	.meit-cyb *::before {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* ---------- Drucken: nur der Check, als Checkliste ---------- */
+
+@media print {
+	.meit-cyb-printing body *:not(:has(.meit-cyb.is-printing)):not(.meit-cyb.is-printing):not(.meit-cyb.is-printing *) {
+		display: none !important;
+	}
+	.meit-cyb-printing body,
+	.meit-cyb-printing body *:has(.meit-cyb.is-printing) {
+		margin: 0 !important;
+		padding: 0 !important;
+		border: 0 !important;
+		background: #fff !important;
+		box-shadow: none !important;
+		transform: none !important;
+		min-height: 0 !important;
+	}
+	.meit-cyb.is-printing,
+	.meit-cyb.is-printing * {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		animation: none !important;
+		transition: none !important;
+	}
+	.meit-cyb.is-printing .meit-cyb__grid {
+		display: block;
+	}
+	.meit-cyb.is-printing .meit-cyb__form,
+	.meit-cyb.is-printing .meit-cyb__card {
+		padding: 0;
+		border: 0;
+		background: #fff;
+		box-shadow: none;
+	}
+	.meit-cyb.is-printing .meit-cyb__panel {
+		position: static;
+		margin-top: 1.5rem;
+	}
+	.meit-cyb.is-printing .meit-cyb__mini,
+	.meit-cyb.is-printing .meit-cyb__actions,
+	.meit-cyb.is-printing .meit-cyb__pf,
+	.meit-cyb.is-printing .meit-cyb__partner a,
+	.meit-cyb.is-printing .meit-cyb__intro {
+		display: none !important;
+	}
+	.meit-cyb.is-printing .meit-cyb__q,
+	.meit-cyb.is-printing .meit-cyb__gaps li {
+		break-inside: avoid;
+	}
+	.meit-cyb.is-printing .meit-cyb__gaps ol {
+		max-height: none;
+		overflow: visible;
+	}
+	.meit-cyb.is-printing .meit-cyb__a span {
+		min-height: 0;
+		padding: 0.25rem 0.4rem;
+	}
+}

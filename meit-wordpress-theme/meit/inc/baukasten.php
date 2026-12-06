@@ -174,6 +174,11 @@ function meit_render_baukasten() {
 		'meit/lifecycle'         => __( 'Support-Ende-Check (Windows, Server, Office)', 'meit' ),
 		'meit/warnungen'         => __( 'Aktuelle Sicherheitswarnungen (CERT.at)', 'meit' ),
 		'meit/backup'            => __( 'Backup-Check (3-2-1-1-0)', 'meit' ),
+		'meit/cyber-check'       => __( 'Cyberversicherungs-Check', 'meit' ),
+		'meit/sicherheitsprofil' => __( 'Sicherheitsprofil (alle Tests)', 'meit' ),
+		'meit/werkzeuge'         => __( 'Werkzeug-Vitrine mit Live-Vorschau', 'meit' ),
+		'meit/szene'             => __( 'Szene (animierte Grafik je Leistung)', 'meit' ),
+		'meit/scroll-story'      => __( 'Scroll-Story', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();
 	$blocks   = array();

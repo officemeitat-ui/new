@@ -985,6 +985,7 @@ ul.meit-timeline::before {
 .meit-icon-target { --icon: url("../icons/target.svg"); }
 .meit-icon-tool { --icon: url("../icons/tool.svg"); }
 .meit-icon-user { --icon: url("../icons/user.svg"); }
+.meit-icon-umbrella { --icon: url("../icons/umbrella.svg"); }
 .meit-icon-users { --icon: url("../icons/users.svg"); }
 .meit-icon-wifi { --icon: url("../icons/wifi.svg"); }
 .meit-icon-zap { --icon: url("../icons/zap.svg"); }

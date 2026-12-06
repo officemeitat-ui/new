@@ -92,7 +92,7 @@ function meit_c_page_more( $slug ) {
 		'voip-video-kommunikation'                => array( 'voip', 'check,cost', 'Ihre IT im Schnell-Check' ),
 		'drucker-plotter-service-hallein-salzburg' => array( 'drucker', 'check,eol', 'Ihre IT im Schnell-Check' ),
 		'hardware-verkauf'                        => array( 'hardware', 'eol,cost,check', 'Ist Ihre Technik noch aktuell?' ),
-		'it-risikoanalyse-fuer-unternehmen'       => array( 'risiko', 'check,cost,nis2', 'Vorab selbst einschätzen' ),
+		'it-risikoanalyse-fuer-unternehmen'       => array( 'risiko', 'check,cyber,nis2', 'Vorab selbst einschätzen' ),
 		'neugruender'                             => array( 'gruender', 'check,mail,pass', 'Von Anfang an sicher starten' ),
 		'pc-laptop-service'                       => array( 'pc', 'eol,pass,backup', 'Gerät, Passwörter und Sicherung im Check' ),
 		'wlan-heimnetzwerke'                      => array( 'wlan', 'pass,phish', 'Sicher zuhause: zwei schnelle Tests' ),
@@ -1064,7 +1064,7 @@ function meit_content_pages() {
 					array( 'Was ist der Unterschied zum Online-Sicherheits-Check?', 'Der Online-Check stellt zehn allgemeine Fragen und gibt eine erste Einschätzung – ohne dass jemand Ihre Systeme sieht. Bei der IT-Risikoanalyse schauen wir uns Ihre tatsächlichen Konten, Geräte, Sicherungen und Einstellungen gemeinsam an.' ),
 					array( 'Muss ich dafür Passwörter herausgeben?', 'Nein. Wir sehen uns die Systeme gemeinsam mit Ihnen an – vor Ort oder per Fernwartung, die Sie selbst freigeben. Passwörter schicken Sie uns dafür nicht per E-Mail.' ),
 					array( 'Was kostet die IT-Risikoanalyse?', 'Das hängt von der Größe Ihrer IT ab. Nach dem kurzen Erstgespräch nennen wir Ihnen den Aufwand vorab, damit Sie wissen, woran Sie sind.' ),
-					array( 'Für wen ist die Analyse sinnvoll?', 'Für kleine und mittlere Unternehmen, Ordinationen und Kanzleien, die wissen wollen, wo sie stehen – etwa vor einer Cyber-Versicherung, nach einem Personalwechsel in der IT oder wenn schon länger niemand genau hingesehen hat.' ),
+					array( 'Für wen ist die Analyse sinnvoll?', 'Für kleine und mittlere Unternehmen, Ordinationen und Kanzleien, die wissen wollen, wo sie stehen – etwa vor einer <a href="' . esc_attr( meit_c_url( 'cyberversicherung' ) ) . '">Cyberversicherung</a>, nach einem Personalwechsel in der IT oder wenn schon länger niemand genau hingesehen hat.' ),
 				),
 				'related'        => array( 'it-sicherheitscheck', 'edr-mdr-soc', 'cloud-backup-disaster-recovery' ),
 			)
@@ -1375,6 +1375,10 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Backup-Check (neu in 2.17) */
 
 	$pages['backup-check'] = require __DIR__ . '/page-backup-check.php';
+
+	/* ------------------------------------------------------------------ Cyberversicherung (neu in 2.23) */
+
+	$pages['cyberversicherung'] = require __DIR__ . '/page-cyberversicherung.php';
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

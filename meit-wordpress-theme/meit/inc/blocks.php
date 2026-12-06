@@ -338,6 +338,10 @@ add_action(
 				__( 'Backup-Check (3-2-1-1-0, Wiederherstellungszeit)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/backup', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'cyber-check'      => array(
+				__( 'Cyberversicherungs-Check (Fragebogen-Vorbereitung)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/cyber-check', array( 'align' => 'wide' ) ), 'mist' ),
+			),
 			'warnungen'        => array(
 				__( 'Aktuelle Sicherheitswarnungen (CERT.at, live)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/warnungen', array( 'align' => 'wide' ) ), 'mist' ),

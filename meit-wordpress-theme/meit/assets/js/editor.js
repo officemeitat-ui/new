@@ -491,6 +491,30 @@
 			);
 		});
 
+	dynamicBlock('meit/cyber-check', 'Cyberversicherungs-Check', 'clipboard',
+		'Zwölf typische Fragen aus dem Risiko-Fragebogen der Versicherer (Zwei-Faktor, Backup, Updates, EDR, Notfallplan …). Die Auswertung läuft beim Ausfüllen mit und zeigt die offenen Punkte vor dem Antrag – mit Drucken als Checkliste.',
+		{
+			title: { type: 'string', default: 'Bereit für den Fragebogen der Versicherung?' },
+			intro: { type: 'string', default: 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit – und zeigt, was Sie vor dem Antrag klären sollten.' },
+			partner: { type: 'boolean', default: true },
+			level: { type: 'number', default: 2 }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Kasten „Wir kennen eine gute Cyberversicherung“', help: 'Nennt auf Nachfrage nur einen Kontakt – ME-IT vermittelt keine Versicherungen.', checked: !!a.partner, onChange: set('partner') }),
+				el('p', { className: 'components-base-control__help' }, 'Der Check läuft im Browser der Besucher – es wird nichts übertragen oder gespeichert. Die Fragen sind in inc/cyber.php hinterlegt (Filter meit_cyber_groups).')
+			);
+		});
+
 	dynamicBlock('meit/sicherheitsprofil', 'Sicherheitsprofil (alle Tests)', 'shield',
 		'Zeigt die Ergebnisse aller Selbsttests zusammen: Stand je Test, Gesamtbild, nächste Schritte, Drucken und „Mit ME-IT besprechen“. Gemerkt wird nur auf Wunsch der Besucher und nur in deren Browser.',
 		{
@@ -570,7 +594,7 @@
 				el(c.TextControl, { label: 'Knopf unter dem Raster (leer = kein Knopf)', value: a.button, onChange: set('button') }),
 				el(c.TextControl, {
 					label: 'Nur diese Werkzeuge (leer = alle)',
-					help: 'Kürzel mit Komma, in gewünschter Reihenfolge: check (Sicherheits-Check), mail, web, phish, nis2, backup, pass (Passwort), eol (Support-Ende), cost (Ausfallkosten), lex (Lexikon), profil, notfall (IT-Notfall). Beispiel: backup,cost,check',
+					help: 'Kürzel mit Komma, in gewünschter Reihenfolge: check (Sicherheits-Check), mail, web, phish, nis2, backup, pass (Passwort), eol (Support-Ende), cyber (Cyberversicherung), cost (Ausfallkosten), lex (Lexikon), profil, notfall (IT-Notfall). Beispiel: backup,cost,check',
 					value: a.tools,
 					onChange: set('tools')
 				}),
@@ -616,7 +640,8 @@
 						{ label: 'PC- & Laptop-Service', value: 'pc' },
 						{ label: 'WLAN & Heimnetzwerk', value: 'wlan' },
 						{ label: 'Backup privat', value: 'backup-privat' },
-						{ label: 'Videoüberwachung', value: 'video' }
+						{ label: 'Videoüberwachung', value: 'video' },
+						{ label: 'Cyberversicherung', value: 'cyber' }
 					],
 					onChange: set('scene')
 				}),

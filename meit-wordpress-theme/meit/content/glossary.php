@@ -79,6 +79,13 @@ function meit_content_glossary() {
 			'text'  => "In den Wert fließt unter anderem ein, ob die Lücke aus der Ferne und ohne Anmeldung ausgenutzt werden kann und was ein Angreifer danach anrichten kann. Die Stufen: 0,1 bis 3,9 niedrig, 4,0 bis 6,9 mittel, 7,0 bis 8,9 hoch, 9,0 bis 10,0 kritisch.\n\nDer CVSS-Wert sagt nichts darüber, ob Ihr Betrieb betroffen ist, und auch nicht, ob die Lücke schon ausgenutzt wird. Eine Lücke mit 7,5, die Angreifer bereits nutzen, ist oft dringender als eine mit 9,8, für die es noch keinen Angriff gibt.",
 			'link'  => 'sicherheitswarnungen',
 		),
+		'cyberversicherung'            => array(
+			'title' => 'Cyberversicherung',
+			'also'  => 'Cyber-Versicherung, Cyberpolizze, Cyber-Polizze',
+			'short' => 'Eine Versicherung für Schäden durch Cyberangriffe: je nach Vertrag etwa IT-Forensik, Datenwiederherstellung, Betriebsunterbrechung und Ansprüche Dritter.',
+			'text'  => "Vor dem Abschluss fragt der Versicherer in einem Fragebogen nach den Schutzmaßnahmen im Betrieb – typisch sind Zwei-Faktor-Anmeldung, Backups mit einer Kopie offline oder mit Löschschutz, Updates, Virenschutz oder EDR und ein Notfallplan. Diese Fragen müssen wahrheitsgemäß beantwortet werden: Wird ein erheblicher Umstand verschwiegen oder falsch angegeben, kann der Versicherer vom Vertrag zurücktreten (§§ 16 und 17 VersVG).\n\nEine Cyberversicherung ersetzt keine IT-Sicherheit. Sie zahlt nach einem Schaden, verhindern muss ihn die IT.",
+			'link'  => 'cyberversicherung',
+		),
 		'disaster-recovery'            => array(
 			'title' => 'Disaster Recovery',
 			'also'  => 'Notfallwiederherstellung',
