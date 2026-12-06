@@ -546,6 +546,29 @@
 	-webkit-text-stroke-color: var(--on-tq);
 }
 
+/* Statement auf Türkis lesbarer: Zusatztext dunkles Petrol statt Grau, noch nicht gefüllte Wörter
+   gut erkennbar, und der weiße Leuchtstift erscheint erst, wenn seine Wörter gefüllt sind */
+.meit-light .is-style-switch-dark .lead,
+.meit-light .is-style-switch-dark .meit-statement-note {
+	color: var(--on-tq-soft);
+}
+.meit-light .is-style-switch-dark .is-filling .fw {
+	opacity: 0.32;
+}
+.meit-light .is-style-switch-dark .is-filling .fw.on {
+	opacity: 1;
+}
+.meit-light .is-style-switch-dark .is-filling em,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .is-filling em {
+	background-repeat: no-repeat;
+	background-size: 100% 100%;
+	transition: background-size 0.5s ease;
+}
+.meit-light .is-style-switch-dark .is-filling em:has(.fw:not(.on)),
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .is-filling em:has(.fw:not(.on)) {
+	background-size: 0 100%;
+}
+
 /* Laufschrift-Band */
 .meit-light .meit-ticker-band--dark {
 	border-color: rgba(10, 18, 32, 0.06);

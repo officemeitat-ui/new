@@ -101,16 +101,61 @@ return array(
 				),
 			)
 		),
-		meit_b_statement(
-			'Fragen Sie nach',
-			'Wir kennen eine <em>gute Cyberversicherung</em>.',
-			'Auf Wunsch nennen wir Ihnen den Kontakt. Angebot, Beratung und Vertrag laufen direkt über die Versicherung – ME-IT vermittelt keine Versicherungen, berät nicht zu Tarifen und gibt Ihre Daten nicht ohne Ihren Auftrag weiter. Was wir beitragen: eine IT, mit der Sie den Fragebogen ehrlich beantworten können.',
-			meit_b_buttons(
-				array(
-					array( 'Kontakt erfragen', meit_c_url( 'contact' ) . '?thema=security' ),
-					array( '+43 6245 21911', 'tel:+43624521911', 'outline' ),
-				)
+		// Kontakt auf Nachfrage (Tippgeber): ruhige, gut lesbare Box statt Scroll-Effekt – hier zählt jedes Wort.
+		meit_b_section(
+			array(
+				meit_b_group(
+					array(
+						meit_b_columns(
+							array(
+								array(
+									array(
+										meit_b_p( 'Fragen Sie nach', 'eyebrow' ),
+										meit_b_h( 'Wir kennen eine <em>gute Cyberversicherung</em>.', 2, 'meit-ask__title' ),
+										meit_b_p( 'Sie möchten Ihren Betrieb gegen Cyberschäden absichern? Auf Wunsch nennen wir Ihnen den Kontakt zu einer Cyberversicherung, die wir für gut halten.', 'meit-ask__lead' ),
+										meit_b_buttons(
+											array(
+												array( 'Kontakt erfragen', meit_c_url( 'contact' ) . '?thema=security' ),
+												array( '+43 6245 21911', 'tel:+43624521911', 'outline' ),
+											),
+											'',
+											''
+										),
+									),
+									'55%',
+								),
+								array(
+									array(
+										meit_b_p( 'So läuft es ab', 'meit-ask__label' ),
+										meit_b_list(
+											array(
+												'<strong>Sie fragen bei uns nach</strong> – über die Anfrage oder am Telefon.',
+												'<strong>Wir nennen Ihnen den Kontakt.</strong> Von Ihnen geben wir dabei nichts weiter.',
+												'<strong>Angebot, Beratung und Vertrag</strong> laufen direkt über die Versicherung.',
+												'<strong>Wir machen Ihre IT bereit</strong>, damit Sie den Fragebogen ehrlich beantworten können.',
+											),
+											'meit-ask__steps',
+											true
+										),
+									),
+									'45%',
+								),
+							),
+							'meit-ask__cols',
+							'',
+							'center'
+						),
+						meit_b_p( 'ME-IT ist IT-Dienstleister, kein Versicherungsvermittler: Wir vermitteln keine Versicherungen, beraten nicht zu Tarifen und geben Ihre Daten nicht ohne Ihren Auftrag weiter.', 'meit-ask__note' ),
+					),
+					array(
+						'align'  => 'wide',
+						'layout' => 'flow',
+						'class'  => 'meit-ask meit-icon-umbrella',
+					)
+				),
 			),
+			'mist',
+			'',
 			'kontakt-versicherung'
 		),
 		meit_b_section(
