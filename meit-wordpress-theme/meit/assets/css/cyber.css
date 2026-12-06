@@ -157,7 +157,7 @@
 	margin-left: 0.25rem;
 	padding: 0.05rem 0.5rem;
 	border-radius: 999px;
-	background: rgba(0, 188, 212, 0.13);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.13);
 	color: var(--cy-acc-dark);
 	font-size: 0.72rem;
 	font-style: normal;
@@ -503,10 +503,10 @@
 	gap: 0.35rem 0.85rem;
 	align-items: start;
 	padding: 1.15rem 1.2rem;
-	border: 1px solid rgba(0, 188, 212, 0.3);
+	border: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.3);
 	border-radius: 20px;
 	background:
-		radial-gradient(120% 120% at 100% 0%, rgba(0, 188, 212, 0.16), transparent 60%),
+		radial-gradient(120% 120% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 60%),
 		#f2fbfc;
 }
 .meit-cyb__partner-icon {

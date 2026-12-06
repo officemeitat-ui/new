@@ -81,7 +81,7 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 .meit-lex .meit-lex__search input[type="search"]:focus {
 	border-color: var(--cyan-dark);
 	outline: none;
-	box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.22);
+	box-shadow: 0 0 0 3px rgba(var(--tq-rgb, 0, 188, 212), 0.22);
 }
 
 .meit-lex__az {
@@ -114,7 +114,7 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 
 .meit-lex__az a:hover,
 .meit-lex__az a:focus-visible {
-	background: rgba(0, 188, 212, 0.14);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.14);
 	color: var(--cyan-dark);
 }
 
@@ -214,7 +214,7 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 	inset: 0 -1rem;
 	z-index: -1;
 	border-radius: 16px;
-	background: rgba(0, 188, 212, 0.1);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
 	opacity: 0;
 	pointer-events: none;
 }
@@ -394,7 +394,7 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 
 .entry-content .meit-term:hover,
 .entry-content .meit-term.is-open {
-	background: rgba(0, 188, 212, 0.13);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.13);
 	text-decoration-style: solid;
 }
 
@@ -413,7 +413,7 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 	margin: 0;
 	padding: 1rem 2.4rem 1.05rem 1.15rem;
 	overflow: visible;
-	border: 1px solid rgba(0, 206, 212, 0.35);
+	border: 1px solid rgba(var(--tq-rgb, 0, 206, 212), 0.35);
 	border-radius: 16px;
 	background: #0a1220;
 	box-shadow: 0 26px 60px -22px rgba(10, 18, 32, 0.6);
@@ -449,8 +449,8 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 	left: var(--arrow, 50%);
 	width: 12px;
 	height: 12px;
-	border-top: 1px solid rgba(0, 206, 212, 0.35);
-	border-left: 1px solid rgba(0, 206, 212, 0.35);
+	border-top: 1px solid rgba(var(--tq-rgb, 0, 206, 212), 0.35);
+	border-left: 1px solid rgba(var(--tq-rgb, 0, 206, 212), 0.35);
 	background: #0a1220;
 	transform: translateX(-50%) rotate(45deg);
 }

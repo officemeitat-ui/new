@@ -1,6 +1,6 @@
 /* ME-IT Baukasten – Bearbeiten-Knopf auf der Website (nur für eingeloggte Redakteure) */
 .is-meit-fe-hover {
-	outline: 2px dashed rgba(0, 188, 212, 0.75) !important;
+	outline: 2px dashed rgba(var(--tq-rgb, 0, 188, 212), 0.75) !important;
 	outline-offset: -2px;
 }
 

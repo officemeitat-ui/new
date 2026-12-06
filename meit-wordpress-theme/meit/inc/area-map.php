@@ -141,7 +141,7 @@ function meit_render_einzugsgebiet( $atts ) {
 	$svg = '<svg class="meit-area__svg" viewBox="0 0 ' . $w . ' ' . $h . '" role="img" aria-labelledby="' . esc_attr( $uid ) . '" focusable="false">'
 		. '<title id="' . esc_attr( $uid ) . '">' . esc_html__( 'Karte: Einzugsgebiet von ME-IT rund um Hallein, vom Tennengau bis zur Stadt Salzburg', 'meit' ) . '</title>'
 		. '<defs><pattern id="meit-area-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" class="meit-area__grid" /></pattern>'
-		. '<radialGradient id="meit-area-glow"><stop offset="0" stop-color="#00bcd4" stop-opacity=".28"/><stop offset="1" stop-color="#00bcd4" stop-opacity="0"/></radialGradient></defs>'
+		. '<radialGradient id="meit-area-glow"><stop offset="0" style="stop-color:var(--cyan,#00bcd4);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--cyan,#00bcd4)" stop-opacity="0"/></radialGradient></defs>'
 		. '<rect width="100%" height="100%" fill="url(#meit-area-grid)" />'
 		. '<circle cx="' . $c[0] . '" cy="' . $c[1] . '" r="' . round( 12 * $km_px ) . '" fill="url(#meit-area-glow)" />'
 		. $rings

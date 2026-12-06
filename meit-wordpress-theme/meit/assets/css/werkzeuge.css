@@ -102,12 +102,12 @@
 	transition: opacity 0.4s;
 }
 .meit-tools__tile::before {
-	background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 188, 212, 0.1), transparent 45%);
+	background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--tq-rgb, 0, 188, 212), 0.1), transparent 45%);
 }
 .meit-tools__tile::after {
 	z-index: 2;
 	padding: 1px;
-	background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 188, 212, 0.9), rgba(0, 188, 212, 0.15) 45%, transparent 60%);
+	background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--tq-rgb, 0, 188, 212), 0.9), rgba(var(--tq-rgb, 0, 188, 212), 0.15) 45%, transparent 60%);
 	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
 	-webkit-mask-composite: xor;
 	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -127,7 +127,7 @@
 	overflow: hidden;
 	border-radius: 16px;
 	background:
-		radial-gradient(120% 90% at 80% 0%, rgba(0, 206, 212, 0.14), transparent 60%),
+		radial-gradient(120% 90% at 80% 0%, rgba(var(--tq-rgb, 0, 206, 212), 0.14), transparent 60%),
 		linear-gradient(180deg, var(--t-tint), var(--t-tint-2));
 	color: var(--t-acc-dark);
 }
@@ -170,7 +170,7 @@
 	height: 6px;
 	border-radius: 50%;
 	background: var(--t-acc);
-	box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.18);
+	box-shadow: 0 0 0 3px rgba(var(--tq-rgb, 0, 188, 212), 0.18);
 }
 .meit-tools__name {
 	margin: 0;
@@ -398,7 +398,7 @@
 	stroke-linecap: round;
 	stroke-dasharray: 100;
 	stroke-dashoffset: 26;
-	filter: drop-shadow(0 4px 10px rgba(0, 188, 212, 0.45));
+	filter: drop-shadow(0 4px 10px rgba(var(--tq-rgb, 0, 188, 212), 0.45));
 }
 .td-gauge__label {
 	grid-row: 1;

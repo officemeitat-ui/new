@@ -79,7 +79,7 @@
 	height: 2.5rem;
 	border-radius: 50%;
 	background: linear-gradient(135deg, var(--cyan), #7c5cff);
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.16);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.16);
 }
 .meit-assistant__avatar .meit-svg {
 	width: 1.25rem;
@@ -315,7 +315,7 @@
 }
 .meit-chip:hover {
 	border-color: var(--cyan-dark);
-	background: rgba(0, 188, 212, 0.08);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.08);
 }
 
 /* Eingabe */

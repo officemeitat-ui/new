@@ -77,7 +77,7 @@
 	border: 1px solid rgba(0, 122, 135, 0.13);
 	border-radius: 28px;
 	background:
-		radial-gradient(110% 80% at 100% 0%, rgba(0, 188, 212, 0.13), transparent 58%),
+		radial-gradient(110% 80% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.13), transparent 58%),
 		radial-gradient(90% 70% at 0% 100%, rgba(3, 205, 212, 0.09), transparent 60%),
 		linear-gradient(165deg, #f8fdfe, #e8f7fa);
 	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 40px 80px -52px rgba(0, 80, 100, 0.5);
@@ -532,7 +532,7 @@
 .sz-pill--bad .sz-ico { color: var(--sz-bad-text); }
 .sz-pill--muted rect { fill: rgba(255, 255, 255, 0.75); stroke: rgba(10, 18, 32, 0.12); stroke-dasharray: 3 3; }
 .sz-pill--muted .sz-pill-t { fill: var(--sz-text); }
-.sz-pill--a rect { fill: #e3f7fa; stroke: rgba(0, 188, 212, 0.45); }
+.sz-pill--a rect { fill: #e3f7fa; stroke: rgba(var(--tq-rgb, 0, 188, 212), 0.45); }
 .sz-pill--a .sz-pill-t { fill: var(--sz-acc-dark); }
 .sz-pill--b rect { fill: #fdf4de; stroke: rgba(224, 161, 6, 0.45); }
 .sz-pill--b .sz-pill-t { fill: #8a6100; }
@@ -550,7 +550,7 @@
 
 /* Zonen (Netzwerk) */
 .sz-zone {
-	fill: rgba(0, 188, 212, 0.05);
+	fill: rgba(var(--tq-rgb, 0, 188, 212), 0.05);
 	stroke-width: 1.5;
 	stroke-dasharray: 5 4;
 }
@@ -591,7 +591,7 @@
 .sz-fw { stroke: var(--sz-acc); stroke-width: 1.5; }
 .sz-tunnel {
 	fill: none;
-	stroke: rgba(0, 188, 212, 0.18);
+	stroke: rgba(var(--tq-rgb, 0, 188, 212), 0.18);
 	stroke-width: 14;
 	stroke-linecap: round;
 }
@@ -650,7 +650,7 @@
 .sz-num-t { font-size: 11px; font-weight: 700; fill: #fff; }
 .sz-skel { fill: rgba(10, 18, 32, 0.08); }
 .sz-scanline {
-	fill: rgba(0, 188, 212, 0.08);
+	fill: rgba(var(--tq-rgb, 0, 188, 212), 0.08);
 	stroke: var(--sz-acc);
 	stroke-width: 2;
 }
@@ -678,7 +678,7 @@
 }
 
 /* PC */
-.sz-lens { fill: rgba(0, 188, 212, 0.12); stroke: var(--sz-acc-dark); stroke-width: 2.5; }
+.sz-lens { fill: rgba(var(--tq-rgb, 0, 188, 212), 0.12); stroke: var(--sz-acc-dark); stroke-width: 2.5; }
 .sz-lens-h { stroke: var(--sz-acc-dark); stroke-width: 4; stroke-linecap: round; }
 .fx .sz.is-live .sz-scan2 {
 	animation: sz-scan2 3.2s ease-in-out infinite;
@@ -726,19 +726,19 @@
 }
 .sz-house--body { fill: rgba(255, 255, 255, 0.7); }
 .sz-house-line { fill: none; stroke: #cde6eb; stroke-width: 2; }
-.sz-cover { fill: rgba(0, 188, 212, 0.12); stroke: rgba(0, 188, 212, 0.35); stroke-dasharray: 4 4; }
+.sz-cover { fill: rgba(var(--tq-rgb, 0, 188, 212), 0.12); stroke: rgba(var(--tq-rgb, 0, 188, 212), 0.35); stroke-dasharray: 4 4; }
 .sz-hole { fill: rgba(224, 72, 78, 0.08); stroke: var(--sz-bad); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .sz-window { fill: #e2f6f9; stroke: #b6dde4; }
 .sz-door { fill: #d4ecf1; stroke: #b6dde4; }
 .sz-street { fill: rgba(10, 18, 32, 0.05); stroke: rgba(10, 18, 32, 0.12); stroke-dasharray: 4 3; }
 .sz-fence { stroke: #9fb8be; stroke-width: 2; stroke-dasharray: 3 4; }
-.sz-cone { fill: rgba(0, 188, 212, 0.16); stroke: rgba(0, 188, 212, 0.5); stroke-width: 1; }
+.sz-cone { fill: rgba(var(--tq-rgb, 0, 188, 212), 0.16); stroke: rgba(var(--tq-rgb, 0, 188, 212), 0.5); stroke-width: 1; }
 .fx .sz.is-live .sz-cone {
 	animation: sz-cone 2.4s ease-in-out infinite alternate;
 }
 @keyframes sz-cone {
-	from { fill: rgba(0, 188, 212, 0.1); }
-	to { fill: rgba(0, 188, 212, 0.24); }
+	from { fill: rgba(var(--tq-rgb, 0, 188, 212), 0.1); }
+	to { fill: rgba(var(--tq-rgb, 0, 188, 212), 0.24); }
 }
 .sz-cam-mount { fill: #fff; stroke: var(--sz-acc); stroke-width: 1.5; }
 .sz-mini { fill: none; stroke: var(--sz-acc-dark); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }

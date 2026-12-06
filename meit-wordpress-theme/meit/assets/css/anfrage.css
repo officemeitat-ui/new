@@ -6,7 +6,7 @@
 
 .meit-anfrage {
 	--af-line: rgba(10, 18, 32, 0.12);
-	--af-tint: rgba(0, 188, 212, 0.08);
+	--af-tint: rgba(var(--tq-rgb, 0, 188, 212), 0.08);
 	--af-accent: var(--cyan, #00bcd4);
 	--af-accent-text: #00727d;
 	--af-bad: #c62a2f;
@@ -192,7 +192,7 @@
 	transition: border-color 0.2s, background-color 0.2s, box-shadow 0.25s, transform 0.3s var(--ease-expo);
 }
 .meit-anfrage__tile:hover {
-	border-color: rgba(0, 188, 212, 0.55);
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.55);
 	box-shadow: 0 14px 28px -22px rgba(10, 18, 32, 0.45);
 	transform: translateY(-1px);
 }
@@ -324,7 +324,7 @@
 	font-size: 0.8rem;
 }
 .meit-anfrage__pill:hover {
-	border-color: rgba(0, 188, 212, 0.55);
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.55);
 }
 .meit-anfrage__pill:has(input:checked) {
 	border-color: var(--af-accent);
@@ -457,7 +457,7 @@
 .meit-anfrage__field textarea:focus {
 	border-color: var(--af-accent);
 	outline: none;
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.18);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.18);
 }
 .meit-anfrage__field [aria-invalid="true"] {
 	border-color: var(--af-bad);

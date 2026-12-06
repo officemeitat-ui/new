@@ -910,7 +910,7 @@ html.js .meit-pw__nojs {
 .meit-pw .meit-pw__field input:focus {
 	outline: none;
 	border-color: var(--cyan);
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.18);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.18);
 }
 .meit-pw[data-level="0"] .meit-pw__field input,
 .meit-pw[data-level="1"] .meit-pw__field input {
@@ -1135,7 +1135,7 @@ html.js .meit-pw__nojs {
 	padding: clamp(1.3rem, 3vw, 2rem);
 	border-radius: 18px;
 	background:
-		radial-gradient(circle at 100% 0, rgba(0, 206, 212, 0.22), transparent 55%),
+		radial-gradient(circle at 100% 0, rgba(var(--tq-rgb, 0, 206, 212), 0.22), transparent 55%),
 		radial-gradient(circle at 0 100%, rgba(124, 92, 255, 0.16), transparent 50%),
 		var(--ink);
 	color: #fff;
@@ -1254,10 +1254,10 @@ html.js .meit-pw__nojs {
 	box-shadow: none;
 }
 .meit-pw input[type="range"]:focus-visible::-webkit-slider-thumb {
-	box-shadow: 0 0 0 4px rgba(0, 206, 212, 0.45);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 206, 212), 0.45);
 }
 .meit-pw input[type="range"]:focus-visible::-moz-range-thumb {
-	box-shadow: 0 0 0 4px rgba(0, 206, 212, 0.45);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 206, 212), 0.45);
 }
 .meit-pw__seps {
 	display: flex;
@@ -1484,7 +1484,7 @@ html.js .meit-pw__nojs {
 	--warn: #d97706;
 	--violet: #7c5cff;
 	--tone: var(--cyan-dark);
-	--tone-soft: rgba(0, 188, 212, 0.1);
+	--tone-soft: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
 }
 .meit-nis2[data-result="essential"] {
 	--tone: var(--bad);
@@ -1646,7 +1646,7 @@ html.js .meit-nis2__nojs {
 	border-color: var(--cyan);
 	background: #fff;
 	outline: none;
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.15);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.15);
 }
 .meit-nis2__nomatch {
 	margin: -0.4rem 0 1.2rem;
@@ -1716,7 +1716,7 @@ html.js .meit-nis2__nojs {
 	transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 .meit-nis2__opt:hover {
-	border-color: rgba(0, 188, 212, 0.55);
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.55);
 	box-shadow: 0 14px 28px -22px rgba(10, 18, 32, 0.45);
 	transform: translateY(-1px);
 }
@@ -1730,7 +1730,7 @@ html.js .meit-nis2__nojs {
 }
 .meit-nis2__opt:has(input:checked) {
 	border-color: var(--cyan);
-	background: rgba(0, 188, 212, 0.07);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.07);
 }
 .meit-nis2__opt:has(input:checked)::after {
 	border-color: var(--cyan);
@@ -2397,7 +2397,7 @@ html.js .meit-nis2__nojs {
 .meit-mc .meit-mc__field input:focus {
 	outline: none;
 	border-color: var(--cyan);
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.18);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.18);
 }
 .meit-mc .meit-mc__field input[aria-invalid="true"] {
 	border-color: var(--bad);
@@ -2454,7 +2454,7 @@ html.js .meit-nis2__nojs {
 .meit-mc .meit-mc__sel:focus {
 	outline: none;
 	border-color: var(--cyan);
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.18);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.18);
 }
 .meit-mc__privacy {
 	display: flex;
@@ -2541,7 +2541,7 @@ html.js .meit-nis2__nojs {
 	opacity: 0.35;
 }
 .meit-mc__progress li.is-active {
-	background: rgba(0, 188, 212, 0.14);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.14);
 	color: var(--cyan-dark);
 }
 .meit-mc__progress li.is-active::before {
@@ -2789,7 +2789,7 @@ html.js .meit-nis2__nojs {
 }
 .meit-mc__item[data-status="info"] {
 	--c: var(--cyan-dark);
-	--c-soft: rgba(0, 188, 212, 0.1);
+	--c-soft: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
 }
 .meit-mc__item-head {
 	display: flex;
@@ -3004,8 +3004,8 @@ html.js .meit-nis2__nojs {
 	margin-top: 1.6rem;
 	padding: 1.3rem 1.5rem;
 	border-radius: 18px;
-	background: linear-gradient(120deg, rgba(0, 188, 212, 0.12), rgba(0, 188, 212, 0.04));
-	box-shadow: inset 0 0 0 1px rgba(0, 188, 212, 0.25);
+	background: linear-gradient(120deg, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(var(--tq-rgb, 0, 188, 212), 0.04));
+	box-shadow: inset 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.25);
 }
 .meit-mc__cta > div {
 	flex: 1 1 22rem;
@@ -3248,7 +3248,7 @@ html.js .meit-nis2__nojs {
 	color: #fff;
 }
 .meit-lc__opt input:focus-visible + .meit-lc__opt-box {
-	box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.4);
+	box-shadow: 0 0 0 3px rgba(var(--tq-rgb, 0, 188, 212), 0.4);
 }
 .meit-lc__opt[data-st] {
 	--c: var(--good);
@@ -3710,8 +3710,8 @@ html.js .meit-nis2__nojs {
 	margin-top: 1.6rem;
 	padding: 1.3rem 1.5rem;
 	border-radius: 18px;
-	background: linear-gradient(120deg, rgba(0, 188, 212, 0.12), rgba(0, 188, 212, 0.04));
-	box-shadow: inset 0 0 0 1px rgba(0, 188, 212, 0.25);
+	background: linear-gradient(120deg, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(var(--tq-rgb, 0, 188, 212), 0.04));
+	box-shadow: inset 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.25);
 }
 .meit-lc__cta > div {
 	flex: 1 1 22rem;
@@ -4087,7 +4087,7 @@ html.js .meit-nis2__nojs {
 	display: none;
 	align-items: center;
 	gap: 0.35rem;
-	background: rgba(0, 188, 212, 0.13);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.13);
 	color: var(--cyan-dark);
 }
 .meit-cw__item.is-new .meit-cw__new {
@@ -4259,8 +4259,8 @@ html.js .meit-nis2__nojs {
 	margin-top: 1.6rem;
 	padding: 1.3rem 1.5rem;
 	border-radius: 18px;
-	background: linear-gradient(120deg, rgba(0, 188, 212, 0.12), rgba(0, 188, 212, 0.04));
-	box-shadow: inset 0 0 0 1px rgba(0, 188, 212, 0.25);
+	background: linear-gradient(120deg, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(var(--tq-rgb, 0, 188, 212), 0.04));
+	box-shadow: inset 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.25);
 }
 .meit-cw__cta > div {
 	flex: 1 1 22rem;
@@ -4534,7 +4534,7 @@ html.js .meit-nis2__nojs {
 }
 .meit-bk__tile:has(input:checked) {
 	border-color: var(--cyan-dark);
-	background: rgba(0, 188, 212, 0.06);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.06);
 	box-shadow: 0 10px 24px -18px rgba(0, 122, 135, 0.7);
 }
 .meit-bk__tile input:checked ~ .meit-bk__tile-icon {
@@ -4697,10 +4697,10 @@ html.js .meit-nis2__nojs {
 	outline: none;
 }
 .meit-bk input[type="range"]:focus-visible::-webkit-slider-thumb {
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.35);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.35);
 }
 .meit-bk input[type="range"]:focus-visible::-moz-range-thumb {
-	box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.35);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.35);
 }
 
 /* Ergebnis auf einen Blick (am Computer mitlaufend) */
@@ -4811,7 +4811,7 @@ html.js .meit-nis2__nojs {
 	content: "✕";
 }
 .meit-bk__rule .is-open {
-	color: #7a8699;
+	color: #637083; /* noch offen: gedämpft, aber lesbar (5 : 1 auf Weiß) */
 }
 .fx .meit-bk__rule .is-flip {
 	animation: meit-bk-flip 0.55s var(--ease-expo);
@@ -5168,8 +5168,8 @@ html.js .meit-nis2__nojs {
 	margin-top: 1.6rem;
 	padding: 1.3rem 1.5rem;
 	border-radius: 18px;
-	background: linear-gradient(120deg, rgba(0, 188, 212, 0.12), rgba(0, 188, 212, 0.04));
-	box-shadow: inset 0 0 0 1px rgba(0, 188, 212, 0.25);
+	background: linear-gradient(120deg, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(var(--tq-rgb, 0, 188, 212), 0.04));
+	box-shadow: inset 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.25);
 }
 .meit-bk__cta > div {
 	flex: 1 1 22rem;

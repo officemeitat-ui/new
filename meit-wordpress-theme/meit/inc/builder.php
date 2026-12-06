@@ -182,7 +182,7 @@ function meit_brand_css() {
 	$dark   = sanitize_hex_color( (string) get_theme_mod( 'meit_color_dark', '' ) );
 	$css    = '';
 	if ( $accent && '#00bcd4' !== strtolower( $accent ) ) {
-		$css .= '--cyan:' . $accent . ';--cyan-2:' . $accent . ';--wp--preset--color--cyan:' . $accent . ';';
+		$css .= '--cyan:' . $accent . ';--cyan-2:' . $accent . ';--brand-accent:' . $accent . ';--wp--preset--color--cyan:' . $accent . ';';
 	}
 	if ( $dark && '#0a1220' !== strtolower( $dark ) ) {
 		$css .= '--ink:' . $dark . ';--wp--preset--color--ink:' . $dark . ';';

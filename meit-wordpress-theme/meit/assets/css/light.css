@@ -15,12 +15,31 @@
 	--tq: var(--cyan, #00bcd4);
 	--tq-deep: #00727d;
 	--tq-mid: #0097a7;
-	--tint: #e6f7fa;
-	--tint-soft: #f2fbfc;
+	--tint: #ebf5f7;
+	--tint-soft: #f5fafb;
+	/* Sanftes Türkis (2.25.1): für Flächen, Knöpfe, Leuchtstift und Schimmer – leicht entsättigt,
+	   damit nichts grell wirkt. Das Logo bleibt im Original-Türkis. */
+	--tq-rgb: 98, 194, 211;
 	--on-tq: #0a1220;
 	--on-tq-soft: #072f35;
 	--line-tq: rgba(0, 131, 143, 0.16);
 	--panel-shadow: 0 30px 70px -30px rgba(0, 98, 110, 0.35), 0 2px 6px rgba(10, 18, 32, 0.05);
+}
+
+/* Markenfarbe im hellen Stil sanfter: zu gut zwei Dritteln die Markenfarbe (Customizer oder #00bcd4),
+   der Rest ein kühles Grau – Knöpfe, Chat-Knopf, Fortschrittsbalken und Symbole leuchten nicht mehr grell. */
+@supports (color: color-mix(in oklab, red, blue)) {
+	.meit-light {
+		--cyan: color-mix(in oklab, var(--brand-accent, #00bcd4) 68%, #b9cdd0);
+		--cyan-2: var(--cyan);
+		--wp--preset--color--cyan: var(--cyan);
+	}
+}
+.meit-light .btn:hover {
+	box-shadow: 0 14px 32px -16px rgba(var(--tq-rgb), 0.75);
+}
+.meit-light .wp-block-button__link:hover {
+	box-shadow: 0 12px 28px -14px rgba(var(--tq-rgb), 0.6);
 }
 
 /* ==========================================================================
@@ -29,7 +48,7 @@
 
 .meit-light .hero:not(.hero--light) {
 	background:
-		radial-gradient(60% 70% at 85% 10%, rgba(0, 188, 212, 0.16), transparent 70%),
+		radial-gradient(60% 70% at 85% 10%, rgba(var(--tq-rgb, 0, 188, 212), 0.12), transparent 70%),
 		linear-gradient(180deg, var(--tint-soft) 0%, var(--tint) 100%);
 	color: var(--slate);
 	/* Farben für das Netzwerk im Seitenkopf (motion.js liest sie aus) */
@@ -99,15 +118,15 @@
 }
 .meit-light .hero__ring,
 .meit-light .hero--home .hero__ring {
-	color: rgba(0, 188, 212, 0.12);
+	color: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
 }
 .meit-light .hero__ring-svg {
 	filter: none;
 }
 .meit-light .hero__glow {
 	background:
-		radial-gradient(40% 50% at 75% 35%, rgba(0, 188, 212, 0.18), transparent 70%),
-		radial-gradient(30% 40% at 15% 85%, rgba(0, 206, 212, 0.1), transparent 70%);
+		radial-gradient(40% 50% at 75% 35%, rgba(var(--tq-rgb, 0, 188, 212), 0.14), transparent 70%),
+		radial-gradient(30% 40% at 15% 85%, rgba(var(--tq-rgb, 0, 206, 212), 0.1), transparent 70%);
 }
 .meit-light .net-lines path {
 	stroke: rgba(0, 151, 167, 0.32);
@@ -146,7 +165,7 @@
 .meit-light .hero__icon-tile {
 	border-color: rgba(0, 151, 167, 0.22);
 	background: linear-gradient(145deg, #fff, var(--tint));
-	box-shadow: var(--panel-shadow), 0 0 90px -20px rgba(0, 188, 212, 0.45);
+	box-shadow: var(--panel-shadow), 0 0 90px -20px rgba(var(--tq-rgb, 0, 188, 212), 0.45);
 	color: var(--tq-deep);
 }
 .meit-light .hero__icon-tile .meit-svg {
@@ -240,7 +259,7 @@
 	color: #8a4b05;
 }
 .meit-light .soc-feed .info {
-	background: rgba(0, 188, 212, 0.12);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
 	color: #006a74;
 }
 .meit-light .status-panel__graph .line {
@@ -258,7 +277,7 @@
 
 /* Radar und SOC-Protokoll (EDR, MDR & SOC und Sicherheits-Seiten) */
 .meit-light .radar {
-	background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(0, 188, 212, 0.08) 70%);
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(var(--tq-rgb, 0, 188, 212), 0.08) 70%);
 	box-shadow: 0 0 0 1px rgba(0, 151, 167, 0.2), 0 30px 90px -30px rgba(0, 151, 167, 0.45);
 }
 .meit-light .radar__rings {
@@ -311,11 +330,11 @@
 	background: var(--tint-soft);
 }
 .meit-light .site-nav .sub-menu .menu-icon {
-	background: rgba(0, 188, 212, 0.12);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
 	color: var(--tq-deep);
 }
 .meit-light .site-nav .sub-menu .menu-link:hover .menu-icon {
-	background: rgba(0, 188, 212, 0.2);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.2);
 }
 .meit-light .menu-desc {
 	color: var(--slate);
@@ -356,7 +375,7 @@
 .meit-light .is-style-section-dark {
 	--line: var(--line-tq);
 	background:
-		radial-gradient(60% 80% at 85% 0%, rgba(0, 188, 212, 0.14), transparent 60%),
+		radial-gradient(60% 80% at 85% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.14), transparent 60%),
 		radial-gradient(50% 60% at 0% 100%, rgba(255, 255, 255, 0.7), transparent 60%),
 		var(--tint);
 	color: var(--slate);
@@ -409,8 +428,8 @@
 }
 .meit-light .is-style-section-dark .is-style-card:hover,
 .meit-light .is-style-card-glass:hover {
-	border-color: rgba(0, 188, 212, 0.55);
-	box-shadow: 0 0 0 1px rgba(0, 188, 212, 0.2), 0 30px 60px -30px rgba(0, 151, 167, 0.45);
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.55);
+	box-shadow: 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.2), 0 30px 60px -30px rgba(0, 151, 167, 0.45);
 }
 .meit-light .is-style-section-dark .meit-stat__num,
 .meit-light .is-style-section-dark .meit-stat .count-up {
@@ -504,12 +523,12 @@
 .meit-light {
 	/* Fläche für Statements, Zoom-Satz, Laufschrift-Band und Abschluss */
 	--calm-bg:
-		radial-gradient(55% 75% at 92% 0%, rgba(0, 188, 212, 0.16), transparent 70%),
-		radial-gradient(45% 60% at 0% 100%, rgba(0, 188, 212, 0.1), transparent 70%),
-		linear-gradient(165deg, #f4fcfd 0%, #e2f6f9 55%, #cfeff4 100%);
+		radial-gradient(55% 75% at 92% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.12), transparent 70%),
+		radial-gradient(45% 60% at 0% 100%, rgba(var(--tq-rgb, 0, 188, 212), 0.07), transparent 70%),
+		linear-gradient(165deg, #f7fbfc 0%, #edf6f8 55%, #e1f0f3 100%);
 	--calm-text: #2b3a4a;
 	/* Leuchtstift: türkiser Strich unter der dunklen Schrift */
-	--calm-mark: linear-gradient(transparent 62%, rgba(0, 188, 212, 0.3) 62%, rgba(0, 188, 212, 0.3) 92%, transparent 92%);
+	--calm-mark: linear-gradient(transparent 62%, rgba(var(--tq-rgb, 0, 188, 212), 0.34) 62%, rgba(var(--tq-rgb, 0, 188, 212), 0.34) 92%, transparent 92%);
 }
 
 /* Farbwechsel-Sektion / Statement: wird beim Hineinscrollen hell-türkis statt dunkel */
@@ -696,7 +715,7 @@ body.meit-light.has-footer-reveal .cta-band {
 /* Kontaktkarte: zart türkis mit dunkler Schrift */
 .meit-light .meit-contact-card {
 	background: var(--calm-bg);
-	border: 1px solid rgba(0, 188, 212, 0.3);
+	border: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.3);
 	color: var(--calm-text);
 }
 .meit-light .meit-contact-card h3 {
@@ -732,7 +751,7 @@ body.meit-light.has-footer-reveal .cta-band {
 }
 .meit-light .meit-cursor.is-link .meit-cursor__ring {
 	border-color: var(--tq);
-	background: rgba(0, 188, 212, 0.16);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.16);
 }
 
 /* Buttons auf Türkis: dunkel statt türkis auf türkis */
@@ -764,7 +783,7 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .meit-ausfall__result {
 	border: 1px solid var(--line-tq);
 	background:
-		radial-gradient(120% 90% at 85% 0%, rgba(0, 188, 212, 0.18), transparent 60%),
+		radial-gradient(120% 90% at 85% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.18), transparent 60%),
 		linear-gradient(170deg, #fff 0%, var(--tint-soft) 100%);
 	box-shadow: var(--panel-shadow);
 	color: var(--slate);
@@ -806,7 +825,7 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .meit-area {
 	border: 1px solid var(--line-tq);
 	background:
-		radial-gradient(70% 80% at 30% 40%, rgba(0, 188, 212, 0.14), transparent 70%),
+		radial-gradient(70% 80% at 30% 40%, rgba(var(--tq-rgb, 0, 188, 212), 0.14), transparent 70%),
 		linear-gradient(170deg, #fff 0%, var(--tint-soft) 100%);
 	box-shadow: var(--panel-shadow);
 	color: var(--slate);
@@ -869,7 +888,7 @@ body.meit-light.has-footer-reveal .cta-band {
 	color: var(--tq-deep);
 }
 .meit-light .meit-area__list li.is-active {
-	background: rgba(0, 188, 212, 0.12);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
 }
 
 /* Ratgeber: Hilfe-Kasten in der Seitenleiste */
@@ -890,8 +909,8 @@ body.meit-light.has-footer-reveal .cta-band {
 
 /* Pakete: empfohlenes Paket mit türkisem Rahmen und zartem Verlauf */
 .meit-light .meit-pricing > .is-featured {
-	border: 2px solid var(--tq-mid);
-	background: linear-gradient(170deg, #ffffff 0%, #effbfd 55%, #dcf4f7 100%);
+	border: 2px solid rgba(var(--tq-rgb), 0.9);
+	background: linear-gradient(170deg, #ffffff 0%, #f4fafb 55%, #e6f2f4 100%);
 	box-shadow: 0 30px 70px -36px rgba(0, 131, 143, 0.55);
 	color: var(--calm-text);
 }
@@ -1038,7 +1057,7 @@ body.meit-light.has-footer-reveal .cta-band {
 	color: #8a4b05;
 }
 .meit-light .status-panel .info {
-	background: rgba(0, 188, 212, 0.12);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
 	color: #006a74;
 }
 .meit-light .hv-badge {

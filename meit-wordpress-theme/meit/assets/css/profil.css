@@ -12,7 +12,7 @@
 	--pf-bad: #c22d33;
 	--pf-bad-soft: rgba(229, 72, 77, 0.11);
 	--pf-info: var(--cyan-dark);
-	--pf-info-soft: rgba(0, 188, 212, 0.1);
+	--pf-info-soft: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
 }
 
 /* ---------- Hinweis im Ergebnis eines Tests ---------- */
