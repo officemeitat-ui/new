@@ -326,3 +326,45 @@ add_filter(
 	10,
 	3
 );
+
+/**
+ * Hinweis im Admin, solange Plugins der bisherigen Website aktiv sind, die das Theme ersetzt.
+ * Wichtig vor allem bei Chaty: sonst erscheinen zwei schwebende Kontakt-Knöpfe.
+ * Erscheint nur auf Dashboard, Plugins, Design und „ME-IT Inhalte“.
+ */
+function meit_legacy_plugin_notice() {
+	if ( ! current_user_can( 'activate_plugins' ) ) {
+		return;
+	}
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( $screen && ! in_array( $screen->id, array( 'dashboard', 'plugins', 'themes', 'appearance_page_meit-import' ), true ) ) {
+		return;
+	}
+	$replaced = array(
+		'chaty/'                       => __( 'Chaty – der Kontakt-Knopf ist jetzt im Theme, sonst erscheinen zwei Knöpfe', 'meit' ),
+		'colibri-page-builder'         => __( 'Colibri Page Builder – die Seiten bestehen jetzt aus Blöcken des Theme-Baukastens', 'meit' ),
+		'contact-form-7/'              => __( 'Contact Form 7 – das Kontaktformular (Anfrage-Assistent) ist jetzt im Theme', 'meit' ),
+	);
+	if ( 'cf7' === meit_opt( 'form_engine' ) ) {
+		unset( $replaced['contact-form-7/'] ); // bewusst als Kontaktformular gewählt
+	}
+	$found = array();
+	foreach ( (array) get_option( 'active_plugins', array() ) as $plugin ) {
+		foreach ( $replaced as $prefix => $label ) {
+			if ( 0 === strpos( (string) $plugin, $prefix ) ) {
+				$found[ $prefix ] = $label;
+			}
+		}
+	}
+	if ( ! $found ) {
+		return;
+	}
+	echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'ME-IT Theme:', 'meit' ) . '</strong> '
+		. esc_html__( 'Diese Plugins der bisherigen Website werden nicht mehr gebraucht und können unter „Plugins“ deaktiviert werden:', 'meit' )
+		. '</p><ul style="list-style:disc;margin-left:1.5em">';
+	foreach ( $found as $label ) {
+		echo '<li>' . esc_html( $label ) . '</li>';
+	}
+	echo '</ul><p>' . esc_html__( 'Real Cookie Banner, All in One SEO und das Barrierefreiheits-Plugin können aktiv bleiben – sie arbeiten mit dem Theme zusammen.', 'meit' ) . '</p></div>';
+}
+add_action( 'admin_notices', 'meit_legacy_plugin_notice' );
