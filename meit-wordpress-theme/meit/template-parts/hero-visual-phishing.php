@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 			<span class="hv-mail__avatar">M3</span>
 			<span class="hv-mail__who">
 				<strong><?php esc_html_e( 'Microsoft 365 Admin', 'meit' ); ?></strong>
-				<span>&lt;no-reply@<mark class="hv-flag">m365-mailbox-service.com</mark>&gt;</span>
+				<span>&lt;no-reply@<mark class="hv-flag">m365-speicher-warnung.com</mark>&gt;</span>
 			</span>
 		</div>
 		<p class="hv-mail__subject"><?php esc_html_e( 'Ihr Postfach ist zu 98 % voll', 'meit' ); ?></p>
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 		<span class="hv-mail__line hv-mail__line--short"></span>
 		<div class="hv-mail__cta">
 			<span class="hv-mail__btn"><?php esc_html_e( 'Speicher jetzt erweitern', 'meit' ); ?></span>
-			<span class="hv-mail__url"><?php echo meit_icon( 'alert' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>login.m365-mailbox-service.com</span>
+			<span class="hv-mail__url"><?php echo meit_icon( 'alert' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>login.m365-speicher-warnung.com</span>
 		</div>
 		<div class="hv-mail__choice">
 			<span><?php esc_html_e( 'Echt', 'meit' ); ?></span>
