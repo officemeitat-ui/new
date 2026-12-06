@@ -71,6 +71,7 @@
 
 .meit-cyb__form {
 	position: relative;
+	container: cyb-form / inline-size;
 	margin: 0;
 	padding: clamp(1.1rem, 3vw, 2.25rem);
 	border: 1px solid var(--cy-line);
@@ -188,6 +189,18 @@
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
+/* Nach der Breite des Fragebogens statt des Fensters – greift auch im Editor und neben schmalen Spalten */
+@container cyb-form (max-width: 34rem) {
+	.meit-cyb__ans {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@container cyb-form (max-width: 27rem) {
+	.meit-cyb__why,
+	.meit-cyb__ans {
+		margin-left: 0;
+	}
+}
 .meit-cyb__a {
 	position: relative;
 	cursor: pointer;
@@ -263,6 +276,12 @@
 	transition: width 0.4s var(--ease-expo, ease);
 }
 .meit-cyb__mini a {
+	/* Tippziel mind. 32 px hoch, ohne die Leiste dicker zu machen */
+	display: inline-flex;
+	align-items: center;
+	min-height: 2rem;
+	margin: -0.35rem -0.4rem -0.35rem 0;
+	padding: 0 0.4rem;
 	color: var(--cy-acc-dark);
 	font-weight: 650;
 }

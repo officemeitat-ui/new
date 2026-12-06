@@ -1213,7 +1213,8 @@ ol.meit-sources a {
 }
 .meit-cite {
 	font-size: 0.8rem;
-	color: #6b778a;
+	/* dunkel genug auch auf hellgrauen Sektionen (#f3f7fa): Kontrast ≥ 4,5:1 */
+	color: #5f6b7e;
 }
 .is-style-section-dark .meit-cite {
 	color: #93a1b5;
