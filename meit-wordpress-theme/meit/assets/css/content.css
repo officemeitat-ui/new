@@ -1516,6 +1516,10 @@ ol.meit-sources a {
 	/* dunkel genug auch auf hellgrauen Sektionen (#f3f7fa): Kontrast ≥ 4,5:1 */
 	color: #5f6b7e;
 }
+/* WordPress setzt in Gruppen mit Inhaltsbreite eine stärkere max-width – Quellenzeile trotzdem kurz halten */
+body .entry-content .meit-cite {
+	max-width: 64ch;
+}
 .is-style-section-dark .meit-cite {
 	color: #93a1b5;
 }
