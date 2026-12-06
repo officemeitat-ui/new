@@ -3279,7 +3279,7 @@ html:not(.js) .article__progress,
 .fx .meit-zoom-statement.is-enhanced {
 	display: block;
 	min-height: 0;
-	height: 230vh;
+	height: 190vh;
 	padding: 0 !important;
 	overflow: visible;
 }
@@ -3327,15 +3327,15 @@ html:not(.js) .article__progress,
 	mask-image: radial-gradient(circle, #000 0%, transparent 65%);
 	-webkit-mask-image: radial-gradient(circle, #000 0%, transparent 65%);
 }
+/* Seit 2.24: Der Satz zoomt nur noch sanft heran und ist jederzeit scharf und voll lesbar
+   (vorher blass und unscharf, bis man weit gescrollt hatte). */
 .fx .meit-zoom-statement h2 {
-	transform: scale(calc(0.55 + var(--p, 0) * 0.6));
-	opacity: calc(0.25 + var(--p, 0) * 1.6);
-	filter: blur(calc((1 - min(1, var(--p, 0) * 2.2)) * 6px));
+	transform: scale(calc(0.84 + var(--p, 0) * 0.24));
 	will-change: transform;
 }
 .fx .meit-zoom-statement .zoom-stage > :not(h2) {
-	opacity: calc((var(--p, 0) - 0.45) * 3);
-	transform: translateY(calc((1 - var(--p, 0)) * 40px));
+	opacity: calc(0.4 + var(--p, 0) * 4);
+	transform: translateY(calc((1 - min(1, var(--p, 0) * 4)) * 20px));
 }
 
 /* Bild zoomt beim Scrollen */

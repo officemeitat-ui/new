@@ -286,29 +286,27 @@
 		}
 	});
 
-	/* ------------------------------------------------------------------ Statements füllen sich */
+	/* ------------------------------------------------------------------ Statements blenden ein */
+	// Seit 2.24 einmalig und kurz: Beim Hineinscrollen erscheinen die Wörter nacheinander (gut 1 s),
+	// danach steht der Satz voll lesbar da. Vorher war er über zwei Bildschirmhöhen an den Scroll
+	// gekoppelt und lange blass – schlecht lesbar.
 
 	$$('.meit-fill, .is-style-statement-text, [data-reveal="fill"]').forEach(function (el) { whenNear(el.closest('.is-style-statement') || el, function () {
 		var words = splitWords(el, 'fw');
 		el.setAttribute('data-reveal', 'none');
+		words.forEach(function (w, i) { w.style.setProperty('--fi', Math.min(i, 36)); });
 		el.classList.add('is-filling');
-		var pin = el.closest('.is-style-statement');
-		var on = 0;
-		scrollHandlers.push(function () {
-			var p;
-			if (pin) {
-				var r = pin.getBoundingClientRect();
-				var range = Math.max(1, r.height - vh);
-				p = clamp(-r.top / range / 0.82, 0, 1);
-			} else {
-				var b = el.getBoundingClientRect();
-				p = clamp((vh * 0.85 - b.top) / (vh * 0.55 + b.height * 0.5), 0, 1);
-			}
-			var n = Math.round(p * words.length);
-			if (n === on) { return; }
-			for (var i = Math.min(n, on); i < Math.max(n, on); i++) { words[i].classList.toggle('on', i < n); }
-			on = n;
-		});
+		var show = function () {
+			el.classList.add('is-filled');
+			words.forEach(function (w) { w.classList.add('on'); });
+		};
+		if (!('IntersectionObserver' in window)) { show(); return; }
+		var fio = new IntersectionObserver(function (entries) {
+			entries.forEach(function (e) {
+				if (e.isIntersecting) { show(); fio.disconnect(); }
+			});
+		}, { rootMargin: '0px 0px -18% 0px', threshold: 0 });
+		fio.observe(el);
 	}); });
 
 	/* ------------------------------------------------------------------ Farbwechsel-Sektionen */

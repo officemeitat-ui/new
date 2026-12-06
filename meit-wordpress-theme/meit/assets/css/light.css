@@ -496,127 +496,147 @@
 }
 
 /* ==========================================================================
-   Große Momente in ME-IT-Türkis (dunkle Schrift)
+   Große Momente in ME-IT-Türkis – seit 2.24 ruhig und gut lesbar:
+   helles Türkis als Fläche, dunkle Schrift, Türkis nur noch als Akzent
+   (Leuchtstift, Ringe, Knöpfe). Vorher: kräftiges #00bcd4 als Vollfläche.
    ========================================================================== */
 
-/* Farbwechsel-Sektion: wird beim Hineinscrollen türkis statt dunkel */
+.meit-light {
+	/* Fläche für Statements, Zoom-Satz, Laufschrift-Band und Abschluss */
+	--calm-bg:
+		radial-gradient(55% 75% at 92% 0%, rgba(0, 188, 212, 0.16), transparent 70%),
+		radial-gradient(45% 60% at 0% 100%, rgba(0, 188, 212, 0.1), transparent 70%),
+		linear-gradient(165deg, #f4fcfd 0%, #e2f6f9 55%, #cfeff4 100%);
+	--calm-text: #2b3a4a;
+	/* Leuchtstift: türkiser Strich unter der dunklen Schrift */
+	--calm-mark: linear-gradient(transparent 62%, rgba(0, 188, 212, 0.3) 62%, rgba(0, 188, 212, 0.3) 92%, transparent 92%);
+}
+
+/* Farbwechsel-Sektion / Statement: wird beim Hineinscrollen hell-türkis statt dunkel */
 .meit-light .is-style-switch-dark,
 .meit-light.fx .is-style-switch-dark.has-tone.is-dark,
 .fx .meit-light .is-style-switch-dark.has-tone.is-dark {
-	background: linear-gradient(135deg, #00c9d9 0%, var(--tq) 55%, #00acc1 100%);
-	color: var(--on-tq-soft);
+	background: var(--calm-bg);
+	color: var(--calm-text);
+}
+.meit-light .is-style-switch-dark::after {
+	display: none;
 }
 .meit-light .is-style-switch-dark :where(h1, h2, h3, h4, strong, b),
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark :where(h1, h2, h3, h4, strong, b) {
+	color: var(--ink);
+}
 .meit-light .is-style-switch-dark .eyebrow,
 .fx .meit-light .is-style-switch-dark.has-tone.is-dark .eyebrow {
-	color: var(--on-tq);
+	color: var(--tq-deep);
 }
-/* Strich vor der Kleinüberschrift: auf Türkis in Schriftfarbe statt unsichtbar türkis */
 .meit-light .is-style-switch-dark .eyebrow::before {
 	background: currentColor;
 	opacity: 0.55;
 }
+.meit-light .is-style-switch-dark .is-style-statement-text,
+.meit-light .is-style-switch-dark .meit-fill {
+	color: var(--ink);
+}
+.meit-light .is-style-switch-dark .lead,
+.meit-light .is-style-switch-dark .meit-statement-note {
+	color: var(--calm-text);
+}
 .meit-light .is-style-switch-dark .is-style-statement-text em,
 .meit-light .is-style-switch-dark .meit-fill em,
-.meit-light.fx .is-style-switch-dark.has-tone.is-dark .is-style-statement-text em,
-.meit-light.fx .is-style-switch-dark.has-tone.is-dark .meit-fill em,
 .fx .meit-light .is-style-switch-dark.has-tone.is-dark .is-style-statement-text em,
 .fx .meit-light .is-style-switch-dark.has-tone.is-dark .meit-fill em,
 .meit-light .meit-zoom-statement h2 em,
 .meit-light .cta-band__title em {
-	/* Markierung wie mit dem Leuchtstift: dunkle Schrift auf weißem Strich */
-	background: linear-gradient(transparent 58%, rgba(255, 255, 255, 0.7) 58%, rgba(255, 255, 255, 0.7) 92%, transparent 92%);
+	background: none;
+	background-image: var(--calm-mark);
+	background-repeat: no-repeat;
+	background-size: var(--mark-size, 100%) 100%;
 	-webkit-background-clip: border-box;
 	background-clip: border-box;
-	color: var(--on-tq);
+	transition: background-size 0.7s var(--ease, ease) 0.5s;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	color: var(--tq-deep);
 	-webkit-text-fill-color: currentColor;
 }
 .meit-light .is-style-switch-dark .wp-block-button.is-style-outline > .wp-block-button__link,
-.meit-light.fx .is-style-switch-dark.has-tone.is-dark .wp-block-button.is-style-outline > .wp-block-button__link,
 .fx .meit-light .is-style-switch-dark.has-tone.is-dark .wp-block-button.is-style-outline > .wp-block-button__link {
-	border-color: rgba(10, 18, 32, 0.35);
-	color: var(--on-tq);
+	border-color: rgba(10, 18, 32, 0.3);
+	color: var(--ink);
+}
+
+/* Laufschrift: alle Wörter voll statt dünner Kontur – die war auf Türkis kaum zu lesen */
+.meit-light .meit-ticker__item:nth-child(4n + 3),
+.meit-light .is-style-section-dark .meit-ticker__item:nth-child(4n + 3),
+.meit-light .is-style-switch-dark .meit-ticker__item:nth-child(4n + 3),
+.meit-light .meit-ticker-band--dark .meit-ticker__item:nth-child(4n + 3) {
+	color: var(--tq-deep);
+	-webkit-text-stroke: 0;
 }
 .meit-light .is-style-switch-dark .is-style-ticker,
 .meit-light .meit-ticker-band--dark .is-style-ticker {
-	color: var(--on-tq);
+	color: var(--ink);
 }
-.meit-light .is-style-switch-dark .meit-ticker__item:nth-child(4n + 3),
-.meit-light .meit-ticker-band--dark .meit-ticker__item:nth-child(4n + 3) {
-	-webkit-text-stroke-color: var(--on-tq);
-}
-
-/* Statement auf Türkis lesbarer: Zusatztext dunkles Petrol statt Grau, noch nicht gefüllte Wörter
-   gut erkennbar, und der weiße Leuchtstift erscheint erst, wenn seine Wörter gefüllt sind */
-.meit-light .is-style-switch-dark .lead,
-.meit-light .is-style-switch-dark .meit-statement-note {
-	color: var(--on-tq-soft);
-}
-.meit-light .is-style-switch-dark .is-filling .fw {
-	opacity: 0.32;
-}
-.meit-light .is-style-switch-dark .is-filling .fw.on {
-	opacity: 1;
-}
-.meit-light .is-style-switch-dark .is-filling em,
-.fx .meit-light .is-style-switch-dark.has-tone.is-dark .is-filling em {
-	background-repeat: no-repeat;
-	background-size: 100% 100%;
-	transition: background-size 0.5s ease;
-}
-.meit-light .is-style-switch-dark .is-filling em:has(.fw:not(.on)),
-.fx .meit-light .is-style-switch-dark.has-tone.is-dark .is-filling em:has(.fw:not(.on)) {
-	background-size: 0 100%;
-}
-
-/* Laufschrift-Band */
 .meit-light .meit-ticker-band--dark {
-	border-color: rgba(10, 18, 32, 0.06);
-	background: var(--tq);
+	border-color: rgba(0, 131, 143, 0.14);
+	background: var(--calm-bg);
 }
 
 /* Zoom-Statement („Angriffe passieren nachts …“) */
 .meit-light .meit-zoom-statement {
-	background: var(--tq);
-	color: var(--on-tq);
+	background: var(--calm-bg);
+	color: var(--ink);
 }
-.meit-light .meit-zoom-statement :where(h2, h3, p) {
-	color: var(--on-tq);
+.meit-light .meit-zoom-statement :where(h2, h3) {
+	color: var(--ink);
 }
 .meit-light .meit-zoom-statement p {
-	color: var(--on-tq-soft);
+	color: var(--calm-text);
 }
 .meit-light.fx .meit-zoom-statement .zoom-stage::before,
 .fx .meit-light .meit-zoom-statement .zoom-stage::before {
-	background: radial-gradient(circle, #c9f6fa 0%, #6fe0ea 30%, #1fc6d8 55%, var(--tq) 72%);
+	/* Heller Kreis, der sich öffnet – Akzent, kein Hintergrund für Schrift */
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(214, 245, 249, 0.9) 32%, rgba(178, 233, 241, 0.55) 52%, transparent 70%);
+}
+.meit-light.fx .meit-zoom-statement .zoom-stage::after,
+.fx .meit-light .meit-zoom-statement .zoom-stage::after {
+	background-image:
+		linear-gradient(rgba(0, 131, 143, 0.07) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 131, 143, 0.07) 1px, transparent 1px);
 }
 .meit-light .meit-zoom-statement a:not(.wp-block-button__link) {
-	color: var(--on-tq);
+	color: var(--tq-deep);
 }
 .meit-light :has(+ .meit-zoom-statement) > .meit-shape--bottom,
 .meit-light .meit-zoom-statement + * > .meit-shape--top {
-	color: var(--tq);
+	color: #e2f6f9;
 }
 
 /* Großer Abschluss „Reden wir über Ihre IT.“ */
 .meit-light .cta-band {
-	background: linear-gradient(140deg, #00cbdb 0%, var(--tq) 50%, #00acc1 100%);
-	color: var(--on-tq-soft);
+	background: var(--calm-bg);
+	color: var(--calm-text);
+}
+.meit-light .cta-band::after {
+	display: none;
 }
 .meit-light .cta-band__glow {
 	background:
-		radial-gradient(45% 60% at 85% 10%, rgba(255, 255, 255, 0.35), transparent 70%),
-		radial-gradient(40% 50% at 0% 100%, rgba(255, 255, 255, 0.18), transparent 70%);
+		radial-gradient(45% 60% at 85% 10%, rgba(255, 255, 255, 0.7), transparent 70%),
+		radial-gradient(40% 50% at 0% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
 }
 .meit-light .cta-band__ring {
-	color: rgba(255, 255, 255, 0.28);
+	color: rgba(0, 151, 167, 0.18);
 }
-.meit-light .cta-band .eyebrow,
+.meit-light .cta-band .eyebrow {
+	color: var(--tq-deep);
+}
 .meit-light .cta-band__title {
-	color: var(--on-tq);
+	color: var(--ink);
 }
 .meit-light .cta-band p {
-	color: var(--on-tq-soft);
+	color: var(--calm-text);
 }
 .meit-light .cta-band__circle {
 	background: var(--ink);
@@ -624,7 +644,7 @@
 	box-shadow: 0 30px 70px -30px rgba(10, 18, 32, 0.55);
 }
 .meit-light .cta-band__circle:hover {
-	background: #fff;
+	background: var(--tq);
 	color: var(--ink);
 }
 .meit-light .cta-band .btn:not(.btn--ghost):not(.btn--ghost-dark) {
@@ -636,28 +656,28 @@
 }
 .meit-light .cta-band .btn--ghost,
 .meit-light .cta-band .btn--ghost-dark {
-	--btn-fg: var(--on-tq);
-	border-color: rgba(10, 18, 32, 0.35);
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.3);
 }
 .meit-light .cta-band .btn--ghost:hover,
 .meit-light .cta-band .btn--ghost-dark:hover {
-	border-color: var(--on-tq);
+	border-color: var(--ink);
 }
 .meit-light .cta-band__facts {
-	border-color: rgba(10, 18, 32, 0.15);
+	border-color: rgba(0, 131, 143, 0.18);
 }
 .meit-light .cta-band__facts li > span {
-	color: var(--on-tq-soft);
+	color: var(--tq-deep);
 }
 .meit-light .cta-band__facts a,
 .meit-light .cta-band__facts p {
-	color: var(--on-tq);
+	color: var(--ink);
 }
 .meit-light .cta-band__facts a:hover {
-	color: #fff;
+	color: var(--tq-deep);
 }
 body.meit-light.has-footer-reveal .cta-band {
-	box-shadow: 0 40px 80px -40px rgba(0, 98, 110, 0.55);
+	box-shadow: 0 40px 80px -40px rgba(0, 98, 110, 0.35);
 }
 
 /* Stapel-Karten: jede dritte Karte türkis */

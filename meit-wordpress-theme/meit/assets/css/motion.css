@@ -98,33 +98,17 @@ html.fx [data-reveal="mask"].is-visible img {
 .is-style-switch-dark .is-style-statement-text em {
 	color: var(--cyan-2);
 }
+/* Einblenden: Wort für Wort, einmalig beim Hineinscrollen (siehe motion.js) */
 .is-filling .fw {
-	opacity: 0.16;
-	transition: opacity 0.35s ease;
+	opacity: 0.18;
+	transition: opacity 0.45s ease calc(var(--fi, 0) * 28ms);
 }
 .is-filling .fw.on {
 	opacity: 1;
 }
-/* Gepinnt: die Sektion ist hoch, der Inhalt bleibt in der Mitte stehen */
-.fx .is-style-statement {
-	min-height: 200vh;
-	padding-top: 0 !important;
-	padding-bottom: 0 !important;
-}
-.fx .is-style-statement > * {
-	position: sticky;
-	top: 0;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	min-height: 100vh;
-	min-height: 100svh;
-	margin-top: 0 !important;
-	margin-bottom: 0 !important;
-}
-.fx .is-style-statement > .meit-shape {
-	position: absolute;
-	min-height: 0;
+/* Leuchtstift unter hervorgehobenen Wörtern zieht erst nach dem Einblenden durch */
+.is-filling:not(.is-filled) {
+	--mark-size: 0%;
 }
 
 /* ---------- Farbwechsel-Sektion (hell → dunkel beim Hineinscrollen) ---------- */
@@ -982,9 +966,6 @@ body.has-footer-reveal .site-footer {
 	.meit-biglist__preview,
 	.hero__canvas {
 		display: none !important;
-	}
-	.fx .is-style-statement {
-		min-height: 0;
 	}
 }
 
