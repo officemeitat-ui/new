@@ -18,7 +18,7 @@ return array(
 		'_meit_cta1_text'  => 'Zu den Tools',
 		'_meit_cta1_url'   => '#tools',
 		'_meit_seo_title'  => 'Kostenlose IT-Sicherheits-Tools & Selbsttests | ME-IT Hallein',
-		'_meit_meta_desc'  => 'IT-Sicherheit selbst testen: Sicherheits-Check, NIS2-Check, E-Mail- und Website-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner. Kostenlos, ohne Anmeldung.',
+		'_meit_meta_desc'  => 'IT-Sicherheit selbst testen: Sicherheits-Check, NIS2-Check, E-Mail- und Website-Check, Phishing-Test, Passwort-Check und mehr. Kostenlos, ohne Anmeldung.',
 	),
 	'content' => meit_b_join(
 		meit_b_section(

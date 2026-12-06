@@ -17,7 +17,7 @@ return array(
 		'_meit_cta1_text'  => 'Beratung vereinbaren',
 		'_meit_cta1_url'   => meit_c_url( 'contact' ),
 		'_meit_seo_title'  => 'IT-Betreuung Salzburg, Hallein & Tennengau | ME-IT',
-		'_meit_meta_desc'  => 'IT-Dienstleister aus Hallein: laufende IT-Betreuung, IT-Sicherheit mit EDR/MDR, Backup, Microsoft 365, Server und Netzwerk für Betriebe in Salzburg und im Tennengau.',
+		'_meit_meta_desc'  => 'IT-Dienstleister aus Hallein: IT-Betreuung, IT-Sicherheit mit EDR/MDR, Backup, Microsoft 365, Server und Netzwerk für Betriebe in Salzburg und im Tennengau.',
 	),
 	'content' => meit_b_join(
 		// Laufschrift direkt unter dem Seitenkopf.

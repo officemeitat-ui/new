@@ -40,7 +40,7 @@ return array(
 		'_meit_cta2_text'  => 'Versicherungs-Kontakt erfragen',
 		'_meit_cta2_url'   => '#kontakt-versicherung',
 		'_meit_seo_title'  => 'Cyberversicherung: Fragebogen-Check kostenlos | ME-IT',
-		'_meit_meta_desc'  => 'Was fragt die Versicherung vor einer Cyberversicherung? Kostenloser Check mit 12 typischen Fragen, Auswertung und Hilfe beim Schließen der Lücken – ME-IT, Hallein.',
+		'_meit_meta_desc'  => 'Was fragt die Versicherung vor einer Cyberversicherung? Kostenloser Check mit 12 typischen Fragen, Auswertung und Hilfe bei den Lücken – ME-IT, Hallein.',
 	),
 	'content' => meit_b_join(
 		meit_b_section(

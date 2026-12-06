@@ -1,0 +1,70 @@
+<?php
+/**
+ * Inhalts-Aktualisierungen nach einem Theme-Update.
+ *
+ * Ändert ausschließlich Werte, die noch wortgleich dem früheren Theme-Text entsprechen.
+ * Selbst bearbeitete Texte bleiben unangetastet. Läuft einmal pro Stand im Admin-Bereich.
+ *
+ * @package meit
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Meta-Beschreibungen, die bis 2.26.2 länger als 160 Zeichen waren (Google kürzt sie sonst).
+ * Alt => neu.
+ *
+ * @return array<string,string>
+ */
+function meit_update_meta_desc_map() {
+	return array(
+		'Bis wann gibt es Updates für Windows 10, Windows Server 2016, Office 2019 oder Exchange? Kostenloser Support-Ende-Check mit allen Terminen – von ME-IT aus Hallein.'
+			=> 'Bis wann gibt es Updates für Windows 10, Windows Server 2016, Office 2019 oder Exchange? Kostenloser Support-Ende-Check mit allen Terminen – ME-IT, Hallein.',
+		'IT-Sicherheit selbst testen: Sicherheits-Check, NIS2-Check, E-Mail- und Website-Check, Phishing-Test, Passwort-Check, Ausfallkosten-Rechner. Kostenlos, ohne Anmeldung.'
+			=> 'IT-Sicherheit selbst testen: Sicherheits-Check, NIS2-Check, E-Mail- und Website-Check, Phishing-Test, Passwort-Check und mehr. Kostenlos, ohne Anmeldung.',
+		'IT-Dienstleister aus Hallein: laufende IT-Betreuung, IT-Sicherheit mit EDR/MDR, Backup, Microsoft 365, Server und Netzwerk für Betriebe in Salzburg und im Tennengau.'
+			=> 'IT-Dienstleister aus Hallein: IT-Betreuung, IT-Sicherheit mit EDR/MDR, Backup, Microsoft 365, Server und Netzwerk für Betriebe in Salzburg und im Tennengau.',
+		'IT-Notfall im Betrieb? Sofortmaßnahmen bei Hackerangriff, Erpressungstrojaner, Phishing oder Serverausfall – als Checkliste. ME-IT hilft in Hallein, Salzburg und im Tennengau.'
+			=> 'IT-Notfall im Betrieb? Sofortmaßnahmen bei Hackerangriff, Erpressungstrojaner, Phishing oder Serverausfall als Checkliste – Hilfe von ME-IT aus Hallein.',
+		'Praxistipps von ME-IT aus Hallein: Phishing erkennen, Backup nach der 3-2-1-Regel, Microsoft 365 absichern und mehr – für Betriebe, Ordinationen und Privatkunden.'
+			=> 'IT-Ratgeber von ME-IT: Phishing erkennen, Backup nach der 3-2-1-Regel, Microsoft 365 absichern und mehr – für Betriebe, Ordinationen und Privatkunden.',
+		'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT aus Hallein erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.'
+			=> 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
+		'Was fragt die Versicherung vor einer Cyberversicherung? Kostenloser Check mit 12 typischen Fragen, Auswertung und Hilfe beim Schließen der Lücken – ME-IT, Hallein.'
+			=> 'Was fragt die Versicherung vor einer Cyberversicherung? Kostenloser Check mit 12 typischen Fragen, Auswertung und Hilfe bei den Lücken – ME-IT, Hallein.',
+		'Worauf kleine Betriebe bei der Wahl eines IT-Dienstleisters achten sollten: Leistungsumfang, Reaktionszeit, Dokumentation, Backup-Tests, Datenschutz und Kündigung – 12 Fragen als Checkliste.'
+			=> 'IT-Betreuer finden: 12 Fragen zu Leistungen, Reaktionszeit, Dokumentation, Backup-Tests und Datenschutz, bevor Sie einen Wartungsvertrag unterschreiben.',
+		'Microsoft hält Microsoft 365 am Laufen, schützt Ihre Daten aber nur kurz gegen Löschen, Erpressungstrojaner oder Fehler. Fristen, Lücken und was ein gutes Microsoft-365-Backup können muss.'
+			=> 'Microsoft hält Microsoft 365 am Laufen, schützt Ihre Daten aber nur begrenzt. Fristen, Lücken und was ein gutes Microsoft-365-Backup können muss.',
+		'SMS, App, Passkey oder Sicherheitsschlüssel? Welche Zwei-Faktor-Methode wirklich schützt, welche Konten zuerst drankommen und wie Betriebe 2FA ohne Ärger einführen.'
+			=> 'SMS, App, Passkey oder Sicherheitsschlüssel? Welche Zwei-Faktor-Methode wirklich schützt, welche Konten zuerst drankommen und wie Betriebe 2FA einführen.',
+		'Woran Sie Phishing-Mails, -SMS und -Anrufe erkennen und was Sie sofort tun, wenn Sie schon geklickt oder Ihr Passwort eingegeben haben. Praxistipps von ME-IT aus Hallein.'
+			=> 'Woran Sie Phishing-Mails, -SMS und -Anrufe erkennen und was Sie sofort tun, wenn Sie schon geklickt oder Ihr Passwort eingegeben haben – mit Checkliste.',
+		'3-2-1-Regel einfach erklärt: wie kleine Betriebe und Ordinationen Daten richtig sichern, warum Wiederherstellungstests wichtig sind und was bei Microsoft 365 gilt. Mit Checkliste.'
+			=> '3-2-1-Regel einfach erklärt: wie Betriebe und Ordinationen Daten richtig sichern, warum Wiederherstellungstests zählen und was bei Microsoft 365 gilt.',
+		'Microsoft 365 sicher einrichten: MFA, Sicherheitsstandards, getrennte Admin-Konten, Weiterleitungen, Freigaben und Backup – die wichtigsten Einstellungen für kleine Betriebe, verständlich erklärt.'
+			=> 'Microsoft 365 sicher einrichten: MFA, Sicherheitsstandards, getrennte Admin-Konten, Weiterleitungen, Freigaben und Backup – verständlich für kleine Betriebe.',
+	);
+}
+
+/**
+ * Führt ausstehende Aktualisierungen einmal aus.
+ */
+function meit_run_content_updates() {
+	$stand = '2.26.3';
+	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
+		return;
+	}
+	global $wpdb;
+	foreach ( meit_update_meta_desc_map() as $old => $new ) {
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", '_meit_meta_desc', $old ) );
+		foreach ( $ids as $id ) {
+			// Nur wenn der gespeicherte Wert wirklich noch der alte Theme-Text ist.
+			if ( get_post_meta( (int) $id, '_meit_meta_desc', true ) === $old ) {
+				update_post_meta( (int) $id, '_meit_meta_desc', $new, $old );
+			}
+		}
+	}
+	update_option( 'meit_content_updates', $stand, false );
+}
+add_action( 'admin_init', 'meit_run_content_updates' );

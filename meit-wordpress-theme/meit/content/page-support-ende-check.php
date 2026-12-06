@@ -24,7 +24,7 @@ return array(
 		'_meit_cta1_text'  => 'Jetzt prüfen',
 		'_meit_cta1_url'   => '#check',
 		'_meit_seo_title'  => 'Support-Ende: Windows 10, Server 2016 & Office prüfen | ME-IT',
-		'_meit_meta_desc'  => 'Bis wann gibt es Updates für Windows 10, Windows Server 2016, Office 2019 oder Exchange? Kostenloser Support-Ende-Check mit allen Terminen – von ME-IT aus Hallein.',
+		'_meit_meta_desc'  => 'Bis wann gibt es Updates für Windows 10, Windows Server 2016, Office 2019 oder Exchange? Kostenloser Support-Ende-Check mit allen Terminen – ME-IT, Hallein.',
 	),
 	'content' => meit_b_join(
 		meit_b_section(

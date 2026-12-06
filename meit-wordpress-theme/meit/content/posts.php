@@ -41,6 +41,105 @@ function meit_content_posts() {
 		);
 	};
 
+	/* ------------------------------------------------------------------ IT-Offboarding */
+
+	$posts['it-offboarding-checkliste'] = array(
+		'title'    => 'Mitarbeiter verlässt den Betrieb: Die IT-Checkliste fürs Offboarding',
+		'category' => array( 'IT-Sicherheit', 'it-sicherheit' ),
+		'image'    => 'ratgeber-offboarding',
+		'excerpt'  => 'Wenn jemand den Betrieb verlässt, bleiben oft Zugänge offen – zum Postfach, zur Cloud, zum Fernzugang. Mit dieser Checkliste denken Sie an alles: von der Übergabe über Microsoft 365 bis zu den Passwörtern, die mehrere kannten.',
+		'meta'     => array(
+			'_meit_seo_title' => 'IT-Offboarding: Checkliste, wenn Mitarbeiter gehen | ME-IT',
+			'_meit_meta_desc' => 'Mitarbeiter verlässt den Betrieb? Die IT-Checkliste fürs Offboarding: Zugänge sperren, Postfach übernehmen, Geräte zurückholen, Passwörter ändern.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Wenn ein Mitarbeiter den Betrieb verlässt, sollten <strong>spätestens am letzten Arbeitstag alle Zugänge gesperrt, gemeinsam genutzte Passwörter geändert und alle Geräte zurückgegeben</strong> werden. Das Postfach wird nicht gelöscht, sondern geregelt übergeben. Am sichersten gelingt das mit einer festen Checkliste – denn ein vergessenes Konto bleibt oft lange unbemerkt offen.' ),
+			meit_b_p( 'Meistens geht es dabei gar nicht um Misstrauen. Das Problem sind Zugänge, an die niemand mehr denkt: das alte Microsoft-365-Konto, die Fernwartung, die noch auf dem privaten Laptop eingerichtet ist, das Lieferantenportal mit dem Passwort, das drei Kollegen kennen. Ein Konto, das niemand mehr benutzt, kontrolliert auch niemand. Meldet sich dort ein Fremder an – etwa mit einem Passwort aus einem Datenleck –, fällt das lange nicht auf.' ),
+			meit_b_note( 'Die Checkliste ist für kleine und mittlere Betriebe gedacht und gilt für jeden Austritt – ob Pension, Kündigung oder Ende eines Praktikums. Die Menüs in Microsoft 365 ändern sich regelmäßig; wir beschreiben deshalb, <strong>was</strong> zu tun ist, nicht jeden einzelnen Klick.' ),
+			meit_b_h( 'Vor dem letzten Tag: Übergabe und Bestandsaufnahme' ),
+			meit_b_p( 'Je früher Sie anfangen, desto ruhiger wird der letzte Tag. Klären Sie zuerst, <strong>was übergeben werden muss</strong>: laufende Aufträge, wichtige Mails und Dateien, Ansprechpartner bei Kunden und Lieferanten. Dateien, die nur auf dem eigenen Laptop, auf dem Desktop oder im persönlichen OneDrive liegen, gehören rechtzeitig in eine gemeinsame Ablage – danach sucht sie sonst niemand mehr.' ),
+			meit_b_p( 'Dann folgt die <strong>Liste aller Zugänge</strong>. Hier zeigt sich, ob beim Eintritt mitgeschrieben wurde. Denken Sie nicht nur an Windows und Microsoft 365, sondern auch an:' ),
+			meit_b_list(
+				array(
+					'Fernzugang (VPN) und Fernwartungsprogramme',
+					'Branchensoftware wie Praxis-, Warenwirtschafts- oder Buchhaltungsprogramm',
+					'Berechtigungen im Online-Banking',
+					'Portale von Herstellern, Lieferanten, Behörden und Versicherungen',
+					'Website, Domain, Social-Media-Konten und Google-Unternehmensprofil',
+					'Telefonanlage, Kopierer-PIN, Alarmanlage und Zutrittssystem',
+				)
+			),
+			meit_b_p( 'Wichtig ist auch die Frage, <strong>welche Zugänge nur diese Person kannte</strong> – etwa das Administratorkonto eines Programms oder den Zugang zum Webhosting. Diese Zugangsdaten werden vor dem Austritt übergeben und danach geändert.' ),
+			meit_b_h( 'Am letzten Arbeitstag: Zugänge sperren' ),
+			meit_b_p( 'Sperren heißt zunächst nicht löschen. Das Benutzerkonto wird für die Anmeldung gesperrt und das Passwort zurückgesetzt. Ebenso wichtig: <strong>alle laufenden Sitzungen beenden</strong>. Sonst bleiben Outlook und Teams auf dem Handy unter Umständen noch eine Zeit lang angemeldet, obwohl das Passwort längst geändert ist. Hinterlegte Methoden für die Zwei-Faktor-Anmeldung – etwa die Authenticator-App auf dem privaten Handy – werden entfernt.' ),
+			meit_b_p( 'Danach kommen die Zugänge außerhalb von Microsoft 365 an die Reihe, Punkt für Punkt nach der Liste: VPN, Branchensoftware, Portale, Online-Banking. Schlüssel, Zutrittskarten und Codes für Alarmanlage oder Tresor gehören ebenfalls dazu.' ),
+			meit_b_p( 'Der am häufigsten vergessene Punkt sind <strong>Passwörter, die mehrere kannten</strong>: das Sammelpostfach, das Lieferantenportal, das WLAN für Mitarbeiter, der Admin-Zugang zur Firewall. Alles, was die ausscheidende Person kannte, wird geändert. Mit einem Passwort-Manager, in dem jedes Team nur seine eigenen Tresore sieht, geht das schneller – und Sie wissen genau, wer welches Passwort kannte. Wie gute Passwörter aussehen, zeigt unser <a href="' . $home . '/passwort-check/">Passwort-Check</a>.' ),
+			meit_b_tip( 'Endet das Arbeitsverhältnis im Unfrieden, sperren Sie die Zugänge zeitgleich mit dem Gespräch – nicht Tage vorher, aber auch nicht erst danach. Stimmen Sie den Zeitpunkt vorher mit Ihrer IT ab; wir erledigen das gerne zum vereinbarten Termin.' ),
+			meit_b_h( 'Microsoft 365: Postfach und Dateien übernehmen' ),
+			meit_b_p( 'Mails an die alte Adresse kommen oft noch lange nach dem Austritt – von Kunden, Lieferanten oder Behörden. Das Postfach sollte deshalb nicht einfach verschwinden. Bewährt hat sich, es in ein <strong>freigegebenes Postfach</strong> umzuwandeln: Die Nachfolge oder die Chefin sieht alle bisherigen und neuen Mails, ohne sich mit dem Konto der ausgeschiedenen Person anmelden zu müssen.' ),
+			meit_b_p( 'Ein freigegebenes Postfach braucht bis 50 GB keine eigene Lizenz. Wichtig ist die Reihenfolge: erst umwandeln, solange die Lizenz noch zugewiesen ist, dann die Lizenz entfernen – sie ist dann frei für den nächsten Mitarbeiter. Hat das Postfach ein Online-Archiv oder unterliegt es einer Aufbewahrungspflicht, gelten andere Regeln; das sollte vorher geprüft werden.' ),
+			meit_b_p( 'Das Benutzerkonto selbst bleibt dabei bestehen: Microsoft weist ausdrücklich darauf hin, dass es für eine Weiterleitung oder ein freigegebenes Postfach gebraucht wird. Eine <strong>automatische Antwort</strong> informiert Absender für eine Übergangszeit, dass die Person nicht mehr im Betrieb ist, und nennt den neuen Ansprechpartner.' ),
+			meit_b_p( 'Die Dateien im persönlichen <strong>OneDrive</strong> sehen Sie vor dem Löschen des Kontos durch und verschieben Wichtiges in die Team-Ablage. Ein gelöschtes Konto lässt sich in Microsoft 365 nur 30 Tage lang samt Daten wiederherstellen – danach ist es endgültig weg. Eine eigene <a href="{{post:microsoft-365-backup}}">Sicherung von Microsoft 365</a> schützt auch vor diesem Fall.' ),
+			meit_b_p( 'Hat Ihr Betrieb die private Nutzung des dienstlichen Postfachs erlaubt, kann der Zugriff auf alte Mails rechtlich heikel sein. Klären Sie am besten noch vor dem Austritt gemeinsam, welche Mails privat sind und gelöscht oder mitgenommen werden – im Zweifel mit rechtlicher Beratung.' ),
+			meit_b_h( 'Geräte zurück – und sauber vorbereiten' ),
+			meit_b_p( 'Laptop, Firmenhandy, Tablet, Sicherheitsschlüssel, USB-Sticks: Was beim Eintritt ausgegeben wurde, kommt gegen Liste zurück. Bevor ein Gerät an jemand anderen geht, werden die Daten gesichert und das Gerät neu aufgesetzt.' ),
+			meit_b_p( 'Zwei Stolperfallen kommen dabei immer wieder vor. Bei <strong>Firmenhandys ohne zentrale Geräteverwaltung</strong> muss die Anmeldung mit Apple-ID bzw. Google-Konto entfernt werden, solange die Person noch da ist – sonst bleibt das Gerät nach dem Zurücksetzen durch die Aktivierungssperre blockiert. Bei <strong>verschlüsselten Laptops</strong> (BitLocker) sollte der Wiederherstellungsschlüssel im Betrieb hinterlegt sein, damit niemand vor einem gesperrten Gerät steht.' ),
+			meit_b_p( 'Wurden <strong>private Geräte</strong> dienstlich genutzt – etwa das eigene Handy für Mails und Teams –, müssen die Firmendaten dort entfernt werden: Konto aus Outlook, Teams und OneDrive abmelden, heruntergeladene Firmendateien löschen. Mit einer Geräteverwaltung wie Microsoft Intune lassen sich die Firmendaten gezielt löschen, ohne private Fotos und Kontakte anzutasten.' ),
+			meit_b_h( 'Danach: aufräumen und abschließen' ),
+			meit_b_p( 'Nach der Übergangszeit werden Weiterleitung und automatische Antwort beendet und Konten, die niemand mehr braucht, gelöscht – unter Beachtung der Aufbewahrungsfristen. Prüfen Sie auch, welche Dateien die Person mit Externen geteilt hat: Freigabe-Links aus OneDrive und SharePoint können sonst gültig bleiben. Und schauen Sie, ob die Nachfolge alle Rechte hat, die sie braucht.' ),
+			meit_b_p( 'Halten Sie zum Schluss in wenigen Zeilen fest, wer was wann gesperrt, geändert und zurückgenommen hat. Das dauert ein paar Minuten und hilft, falls später Fragen auftauchen – und beim nächsten Austritt haben Sie eine fertige Vorlage.' ),
+			meit_b_tip( 'Der beste Zeitpunkt fürs Offboarding ist der erste Arbeitstag. Wer beim Eintritt notiert, welche Zugänge, Geräte und Schlüssel jemand bekommt, hat beim Austritt die Liste schon fertig – und ist dann schnell durch.' ),
+			meit_b_h( 'Checkliste zum Abhaken' ),
+			$todo(
+				array(
+					'Übergabe geklärt: Aufträge, wichtige Mails, Dateien und Ansprechpartner',
+					'Dateien aus persönlichen Ablagen in gemeinsame Ordner verschoben',
+					'Liste aller Zugänge erstellt – auch Portale, Banking, Website und Telefonanlage',
+					'Zugangsdaten übergeben, die nur diese Person kannte',
+					'Benutzerkonto gesperrt, Passwort zurückgesetzt, alle Sitzungen beendet',
+					'Methoden für die Zwei-Faktor-Anmeldung entfernt',
+					'VPN, Fernwartung und Branchensoftware gesperrt',
+					'Gemeinsam genutzte Passwörter geändert',
+					'Schlüssel, Zutrittskarten und Alarmcodes zurück bzw. geändert',
+					'Postfach in ein freigegebenes Postfach umgewandelt, automatische Antwort eingerichtet',
+					'Lizenz entfernt und für die Nachfolge frei',
+					'Geräte zurück, Aktivierungssperre entfernt, BitLocker-Schlüssel vorhanden',
+					'Firmendaten auf privaten Geräten entfernt',
+					'Externe Freigaben geprüft, Kunden und Lieferanten informiert',
+					'Nach der Übergangszeit: Weiterleitung beendet, Konto gelöscht, Ablauf festgehalten',
+				)
+			),
+			meit_b_h( 'Häufige Fragen zum Offboarding' ),
+			meit_b_faq(
+				array(
+					array( 'Sollen wir das Konto sofort löschen?', 'Nein. Sperren Sie es sofort, löschen Sie es aber erst, wenn Postfach und Dateien übernommen sind und die Übergangszeit vorbei ist. Für eine Weiterleitung oder ein freigegebenes Postfach muss das Konto ohnehin bestehen bleiben. Ein versehentlich gelöschtes Konto lässt sich in Microsoft 365 30 Tage lang wiederherstellen, danach nicht mehr.' ),
+					array( 'Wie lange sollen Mails an die alte Adresse ankommen?', 'Eine feste Regel gibt es nicht. Sinnvoll ist eine Übergangszeit, in der eine automatische Antwort auf den neuen Ansprechpartner verweist und die Nachfolge das Postfach liest. Informieren Sie wichtige Kunden und Lieferanten zusätzlich direkt – dann kommen die meisten Mails gleich an der richtigen Stelle an.' ),
+					array( 'Ein Mitarbeiter geht im Streit. Was ist anders?', 'Vor allem der Zeitpunkt: Die Zugänge werden zeitgleich mit dem Gespräch gesperrt, damit in der Zwischenzeit nichts gelöscht oder kopiert werden kann. Danach gilt dieselbe Checkliste.' ),
+					array( 'Wer sollte sich darum kümmern?', 'Am besten eine feste Person im Betrieb, die die Checkliste führt – zusammen mit der IT. Chef oder Personalverantwortliche wissen, wann jemand geht; die IT kennt die Zugänge. Entscheidend ist, dass die Information rechtzeitig bei der IT ankommt.' ),
+					array( 'Kann ME-IT das für uns erledigen?', 'Ja. Wir sperren die Zugänge zum vereinbarten Zeitpunkt, wandeln das Postfach um, übernehmen die Dateien, bereiten die Geräte für die Nachfolge vor und halten alles schriftlich fest.' ),
+				)
+			),
+			meit_b_p( 'Steht bei Ihnen ein Austritt an – oder möchten Sie gleich eine Vorlage für Ein- und Austritte, die zu Ihrem Betrieb passt? Wir kümmern uns darum, für Betriebe in Hallein, Salzburg und im Tennengau.' ),
+			meit_b_buttons(
+				array(
+					array( 'Offboarding anfragen', $home . '/contact/' ),
+					array( 'IT-Betreuung von ME-IT', $home . '/services/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'Microsoft Learn: Remove a former employee from Microsoft 365', 'https://learn.microsoft.com/microsoft-365/admin/add-users/remove-former-employee' ),
+					array( 'Microsoft Learn: Convert a user mailbox to a shared mailbox', 'https://learn.microsoft.com/microsoft-365/admin/email/convert-user-mailbox-to-shared-mailbox' ),
+					array( 'Microsoft Learn: Restore a user in the Microsoft 365 admin center', 'https://learn.microsoft.com/microsoft-365/admin/add-users/restore-user' ),
+					array( 'BSI: IT-Grundschutz-Kompendium, Baustein ORP.2 Personal', 'https://www.bsi.bund.de/SharedDocs/Downloads/DE/BSI/Grundschutz/IT-GS-Kompendium_Einzel_PDFs_2022/02_ORP_Organisation_und_Personal/ORP_2_Personal_Editon_2022.pdf' ),
+					array( 'LSI Bayern: Checkliste Personalwechsel', 'https://www.cert.bayern.de/mam/aktuelles/lsi-info_m01_checkliste-personalwechsel_v1-1_210331.pdf' ),
+				)
+			)
+		),
+	);
+
 	/* ------------------------------------------------------------------ IT-Betreuer finden */
 
 	$posts['it-betreuer-finden'] = array(
@@ -50,7 +149,7 @@ function meit_content_posts() {
 		'excerpt'  => 'Einen guten IT-Betreuer merkt man oft erst im Ernstfall. Mit diesen zwölf Fragen finden Sie vorher heraus, ob Angebot und Partner zu Ihrem Betrieb passen – von Reaktionszeit und Backup-Tests bis zur Kündigung.',
 		'meta'     => array(
 			'_meit_seo_title' => 'IT-Betreuer finden: 12 Fragen vor dem Wartungsvertrag | ME-IT',
-			'_meit_meta_desc' => 'Worauf kleine Betriebe bei der Wahl eines IT-Dienstleisters achten sollten: Leistungsumfang, Reaktionszeit, Dokumentation, Backup-Tests, Datenschutz und Kündigung – 12 Fragen als Checkliste.',
+			'_meit_meta_desc' => 'IT-Betreuer finden: 12 Fragen zu Leistungen, Reaktionszeit, Dokumentation, Backup-Tests und Datenschutz, bevor Sie einen Wartungsvertrag unterschreiben.',
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Ein guter IT-Betreuer sagt Ihnen schriftlich, <strong>was der Vertrag enthält und was extra kostet, wie schnell er reagiert und wer einspringt, wenn Ihr Ansprechpartner fehlt</strong>. Dokumentation und Zugangsdaten gehören Ihnen, Backups werden regelmäßig probeweise zurückgespielt, und wer per Fernwartung auf Ihre Daten zugreift, braucht einen Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.' ),
@@ -149,7 +248,7 @@ function meit_content_posts() {
 		'excerpt'  => 'Mails und Dateien liegen bei Microsoft in der Cloud – sind sie damit gesichert? Nur zum Teil. Was Microsoft abdeckt, welche Fristen gelten und was ein gutes Microsoft-365-Backup können muss.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Microsoft 365 Backup: Ist die Cloud schon gesichert? | ME-IT',
-			'_meit_meta_desc' => 'Microsoft hält Microsoft 365 am Laufen, schützt Ihre Daten aber nur kurz gegen Löschen, Erpressungstrojaner oder Fehler. Fristen, Lücken und was ein gutes Microsoft-365-Backup können muss.',
+			'_meit_meta_desc' => 'Microsoft hält Microsoft 365 am Laufen, schützt Ihre Daten aber nur begrenzt. Fristen, Lücken und was ein gutes Microsoft-365-Backup können muss.',
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Microsoft sorgt dafür, dass Microsoft 365 läuft und Ihre Daten bei einem Defekt im Rechenzentrum nicht verloren gehen. <strong>Gegen versehentliches Löschen, Erpressungstrojaner, gelöschte Benutzerkonten oder Fehler, die erst spät auffallen, schützt das aber nur für begrenzte Zeit:</strong> Endgültig gelöschte Mails lassen sich standardmäßig 14 Tage zurückholen, Dateien aus OneDrive und SharePoint 93 Tage. Wer länger zurück muss oder auf Nummer sicher gehen will, braucht eine eigene Sicherung außerhalb von Microsoft 365.' ),
@@ -246,7 +345,7 @@ function meit_content_posts() {
 		'excerpt'  => 'Ein gestohlenes Passwort reicht Angreifern meist schon. Welche zweite Anmeldemethode am besten schützt, welche Konten zuerst drankommen und wie die Umstellung im Team ohne Ärger gelingt.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Zwei-Faktor-Anmeldung (2FA): Methoden im Vergleich | ME-IT',
-			'_meit_meta_desc' => 'SMS, App, Passkey oder Sicherheitsschlüssel? Welche Zwei-Faktor-Methode wirklich schützt, welche Konten zuerst drankommen und wie Betriebe 2FA ohne Ärger einführen.',
+			'_meit_meta_desc' => 'SMS, App, Passkey oder Sicherheitsschlüssel? Welche Zwei-Faktor-Methode wirklich schützt, welche Konten zuerst drankommen und wie Betriebe 2FA einführen.',
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Die Zwei-Faktor-Anmeldung (2FA oder MFA) verlangt neben dem Passwort einen zweiten Nachweis, meist eine Bestätigung am Handy. Am sichersten sind <strong>Passkeys und Sicherheitsschlüssel</strong>, weil sie auf gefälschten Seiten gar nicht funktionieren. Sehr gut ist eine <strong>Authenticator-App mit Zahlenabgleich</strong>. SMS ist die schwächste Variante – aber immer noch viel besser als gar kein zweiter Faktor. Beginnen Sie mit E-Mail, Microsoft 365, Administrator-Konten, Fernzugang und Passwort-Manager.' ),
@@ -346,7 +445,7 @@ function meit_content_posts() {
 		'excerpt'  => 'Gefälschte E-Mails sehen heute oft täuschend echt aus. Woran Sie Phishing trotzdem erkennen, welche Maschen gerade im Umlauf sind und was Sie tun, wenn der Link schon geklickt ist.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Phishing erkennen: 8 Warnzeichen & Sofortmaßnahmen | ME-IT',
-			'_meit_meta_desc' => 'Woran Sie Phishing-Mails, -SMS und -Anrufe erkennen und was Sie sofort tun, wenn Sie schon geklickt oder Ihr Passwort eingegeben haben. Praxistipps von ME-IT aus Hallein.',
+			'_meit_meta_desc' => 'Woran Sie Phishing-Mails, -SMS und -Anrufe erkennen und was Sie sofort tun, wenn Sie schon geklickt oder Ihr Passwort eingegeben haben – mit Checkliste.',
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Phishing erkennen Sie vor allem an <strong>Zeitdruck, ungewöhnlichen Bitten und Absendern oder Links, die nicht zur angeblichen Firma passen</strong>. Rechtschreibfehler sind kein verlässliches Zeichen mehr. Haben Sie schon geklickt: nichts mehr eingeben, das Passwort von einem anderen Gerät aus ändern, Bank bzw. IT informieren – und nach einem geöffneten Anhang das Gerät vom Netz trennen.' ),
@@ -434,7 +533,7 @@ function meit_content_posts() {
 		'excerpt'  => 'Drei Kopien, zwei Speichermedien, eine außer Haus: Was hinter der 3-2-1-Regel steckt, warum ein NAS allein nicht reicht und wie Sie mit einer Checkliste prüfen, ob Ihre Sicherung im Ernstfall wirklich hilft.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Backup nach der 3-2-1-Regel für kleine Betriebe | ME-IT',
-			'_meit_meta_desc' => '3-2-1-Regel einfach erklärt: wie kleine Betriebe und Ordinationen Daten richtig sichern, warum Wiederherstellungstests wichtig sind und was bei Microsoft 365 gilt. Mit Checkliste.',
+			'_meit_meta_desc' => '3-2-1-Regel einfach erklärt: wie Betriebe und Ordinationen Daten richtig sichern, warum Wiederherstellungstests zählen und was bei Microsoft 365 gilt.',
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Die 3-2-1-Regel bedeutet: <strong>drei Kopien Ihrer Daten, auf zwei unterschiedlichen Speichermedien, davon eine außer Haus</strong>. Damit Erpressungstrojaner nicht auch die Sicherung verschlüsseln, sollte zusätzlich eine Kopie offline oder unveränderbar gespeichert sein – und die Wiederherstellung muss regelmäßig getestet werden.' ),
@@ -535,7 +634,7 @@ function meit_content_posts() {
 		'excerpt'  => 'Microsoft 365 ist sicher – wenn es richtig eingestellt ist. Diese acht Punkte schließen die häufigsten Lücken in kleinen Betrieben: von der Zwei-Faktor-Anmeldung über Admin-Konten bis zur eigenen Datensicherung.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Microsoft 365 absichern: 8 Einstellungen für Betriebe | ME-IT',
-			'_meit_meta_desc' => 'Microsoft 365 sicher einrichten: MFA, Sicherheitsstandards, getrennte Admin-Konten, Weiterleitungen, Freigaben und Backup – die wichtigsten Einstellungen für kleine Betriebe, verständlich erklärt.',
+			'_meit_meta_desc' => 'Microsoft 365 sicher einrichten: MFA, Sicherheitsstandards, getrennte Admin-Konten, Weiterleitungen, Freigaben und Backup – verständlich für kleine Betriebe.',
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Die wichtigsten Schutzmaßnahmen für Microsoft 365 sind: <strong>Zwei-Faktor-Anmeldung für alle Konten, eigene Administrator-Konten, keine automatischen Weiterleitungen nach außen und eine eigene Datensicherung</strong>. Ohne Business-Premium-Lizenz erledigen die kostenlosen Sicherheitsstandards von Microsoft schon einen großen Teil davon.' ),

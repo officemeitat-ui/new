@@ -334,5 +334,13 @@
   "symbolbild": false,
   "title": "Zwei-Faktor-Anmeldung mit Zahlenabgleich",
   "width": 1600
+ },
+ "ratgeber-offboarding": {
+  "file": "it-offboarding-zugaenge-sperren.webp",
+  "alt": "Laptop mit Schild-Symbol und Vorhängeschloss auf einem hellen Schreibtisch, links Serverschränke (Symbolbild)",
+  "title": "IT-Offboarding: Zugänge sperren",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 899
  }
 }

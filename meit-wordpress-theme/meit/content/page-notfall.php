@@ -25,7 +25,7 @@ return array(
 		'_meit_cta1_text'  => 'Sofortmaßnahmen',
 		'_meit_cta1_url'   => '#sofort',
 		'_meit_seo_title'  => 'IT-Notfall in Hallein & Salzburg: Sofortmaßnahmen | ME-IT',
-		'_meit_meta_desc'  => 'IT-Notfall im Betrieb? Sofortmaßnahmen bei Hackerangriff, Erpressungstrojaner, Phishing oder Serverausfall – als Checkliste. ME-IT hilft in Hallein, Salzburg und im Tennengau.',
+		'_meit_meta_desc'  => 'IT-Notfall im Betrieb? Sofortmaßnahmen bei Hackerangriff, Erpressungstrojaner, Phishing oder Serverausfall als Checkliste – Hilfe von ME-IT aus Hallein.',
 		'_meit_service_name' => 'IT-Notfallhilfe',
 	),
 	'content' => meit_b_join(

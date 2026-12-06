@@ -41,7 +41,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.26.2' );
+define( 'MEIT_VERSION', '2.26.3' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -54,6 +54,7 @@ require MEIT_DIR . '/inc/template-tags.php';
 require MEIT_DIR . '/inc/typo.php';
 require MEIT_DIR . '/inc/meta-boxes.php';
 require MEIT_DIR . '/inc/seo.php';
+require MEIT_DIR . '/inc/updates.php';
 require MEIT_DIR . '/inc/shortcodes.php';
 require MEIT_DIR . '/inc/blocks.php';
 require MEIT_DIR . '/inc/builder.php';

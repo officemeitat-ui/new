@@ -68,10 +68,30 @@ function meit_meta_description() {
 		$desc = get_bloginfo( 'description' );
 	}
 	$desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( $desc ) ) );
-	if ( function_exists( 'mb_strlen' ) && mb_strlen( $desc ) > 165 ) {
-		$desc = rtrim( mb_substr( $desc, 0, 160 ), " ,.;:-–" ) . ' …';
+	return meit_shorten_description( $desc );
+}
+
+/**
+ * Kürzt eine Beschreibung lesbar auf höchstens $max Zeichen – nie mitten im Wort.
+ *
+ * Bevorzugt ein Satzende (dann ohne Auslassungszeichen), sonst die letzte Wortgrenze.
+ * Google zeigt in den Suchergebnissen etwa 155–160 Zeichen.
+ *
+ * @param string $text Text ohne HTML.
+ * @param int    $max  Höchstlänge.
+ * @return string
+ */
+function meit_shorten_description( $text, $max = 158 ) {
+	if ( ! function_exists( 'mb_strlen' ) || mb_strlen( $text ) <= $max ) {
+		return $text;
 	}
-	return $desc;
+	// Ein Zeichen mehr, damit erkennbar ist, ob der Schnitt genau auf eine Wortgrenze fällt.
+	$cut = mb_substr( $text, 0, $max + 1 );
+	if ( preg_match( '/^(.{100,}\p{Ll}{2}[.!?])\s/us', $cut, $m ) ) {
+		return $m[1];
+	}
+	$cut = preg_replace( '/\s+\S*$/u', '', $cut );
+	return rtrim( $cut, " ,.;:-–—/(" ) . ' …';
 }
 
 /**

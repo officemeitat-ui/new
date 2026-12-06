@@ -1320,7 +1320,7 @@ function meit_content_pages() {
 			'_meit_kicker'     => 'IT-Ratgeber',
 			'_meit_hero_title' => 'IT-Wissen aus der Praxis – <em>verständlich erklärt.</em>',
 			'_meit_seo_title'  => 'IT-Ratgeber: Tipps zu Sicherheit, Backup & Microsoft 365 | ME-IT',
-			'_meit_meta_desc'  => 'Praxistipps von ME-IT aus Hallein: Phishing erkennen, Backup nach der 3-2-1-Regel, Microsoft 365 absichern und mehr – für Betriebe, Ordinationen und Privatkunden.',
+			'_meit_meta_desc'  => 'IT-Ratgeber von ME-IT: Phishing erkennen, Backup nach der 3-2-1-Regel, Microsoft 365 absichern und mehr – für Betriebe, Ordinationen und Privatkunden.',
 		),
 		'content' => meit_b_dynamic( 'meit/ratgeber', array( 'count' => 12 ) ),
 	);
@@ -1338,7 +1338,7 @@ function meit_content_pages() {
 			'_meit_cta1_text'  => 'Frage stellen',
 			'_meit_cta1_url'   => meit_c_url( 'contact' ),
 			'_meit_seo_title'  => 'IT-Lexikon: Sicherheit, Backup & Netzwerk erklärt | ME-IT',
-			'_meit_meta_desc'  => 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT aus Hallein erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
+			'_meit_meta_desc'  => 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
 		),
 		'content' => meit_b_section(
 			array(
