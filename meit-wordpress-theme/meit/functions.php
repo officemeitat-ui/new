@@ -41,7 +41,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.26.3' );
+define( 'MEIT_VERSION', '2.26.4' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 

@@ -368,3 +368,44 @@ function meit_legacy_plugin_notice() {
 	echo '</ul><p>' . esc_html__( 'Real Cookie Banner, All in One SEO und das Barrierefreiheits-Plugin können aktiv bleiben – sie arbeiten mit dem Theme zusammen.', 'meit' ) . '</p></div>';
 }
 add_action( 'admin_notices', 'meit_legacy_plugin_notice' );
+
+/**
+ * Anmeldeseite (wp-login.php): Original-Logo von ME-IT statt des WordPress-Logos,
+ * der Klick darauf führt zur eigenen Startseite.
+ */
+function meit_login_logo() {
+	printf(
+		'<style>#login h1 a,.login h1 a{background-image:url(%s);background-size:contain;background-position:center;background-repeat:no-repeat;width:240px;height:176px;margin-bottom:12px}</style>',
+		esc_url( meit_logo_url() )
+	);
+}
+add_action( 'login_enqueue_scripts', 'meit_login_logo' );
+add_filter(
+	'login_headerurl',
+	function () {
+		return home_url( '/' );
+	}
+);
+add_filter(
+	'login_headertext',
+	function () {
+		return get_bloginfo( 'name' );
+	}
+);
+
+/**
+ * Browser-Symbol, solange in WordPress kein eigenes Website-Icon gesetzt ist:
+ * das Original-Logo auf weißem Quadrat. Ein Website-Icon (Customizer → Website-Informationen) hat Vorrang.
+ */
+function meit_fallback_site_icon() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	$base = MEIT_URI . '/assets/img/icon';
+	printf( '<link rel="icon" href="%s" sizes="32x32">' . "\n", esc_url( $base . '-32.png' ) );
+	printf( '<link rel="icon" href="%s" sizes="192x192">' . "\n", esc_url( $base . '-192.png' ) );
+	printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $base . '-180.png' ) );
+}
+add_action( 'wp_head', 'meit_fallback_site_icon', 99 );
+add_action( 'login_head', 'meit_fallback_site_icon' );
+add_action( 'admin_head', 'meit_fallback_site_icon' );

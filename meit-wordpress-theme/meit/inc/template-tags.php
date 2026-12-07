@@ -45,6 +45,40 @@ function meit_logo_img( $context = 'header', $alt = '' ) {
 }
 
 /**
+ * Original-Logo als kleines Bild in Grafiken (Status-Karte, Radar) – dort, wo das Zeichen für ME-IT steht.
+ * Ein im Customizer gesetztes Logo hat Vorrang, sonst die unveränderte Originaldatei.
+ *
+ * @param string $class Klasse.
+ * @return string
+ */
+function meit_logo_badge( $class ) {
+	$id = (int) get_theme_mod( 'custom_logo' );
+	if ( $id ) {
+		$img = wp_get_attachment_image(
+			$id,
+			'medium',
+			false,
+			array(
+				'class'    => $class,
+				'alt'      => '',
+				'sizes'    => '120px',
+				'decoding' => 'async',
+				'loading'  => false,
+			)
+		);
+		if ( $img ) {
+			return $img;
+		}
+	}
+	$base = MEIT_URI . '/assets/img/me-it-logo';
+	return sprintf(
+		'<img class="%1$s" src="%2$s-400.png" srcset="%2$s-400.png 400w, %2$s-800.png 800w" sizes="120px" width="400" height="293" alt="" decoding="async">',
+		esc_attr( $class ),
+		esc_url( $base )
+	);
+}
+
+/**
  * Bildmarke: der Power-Ring aus dem ME-IT-Logo, exakt nach dem Original vermessen
  * (Ring mit waagrecht abgeschnittener Öffnung rechts, Ein-Schalter oben).
  * Zentriert, damit sich der Ring als Gestaltungselement sauber drehen kann.

@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
 		</ol>
 		<div class="hv-progress" style="--p:66%"><span></span></div>
 		<p class="hv-progress__label"><?php esc_html_e( '2 von 3 erledigt', 'meit' ); ?></p>
-		<div class="status-panel__foot"><?php echo meit_logo_mark( 'status-panel__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Hilfe aus Hallein', 'meit' ); ?></span></div>
+		<div class="status-panel__foot"><?php echo meit_logo_badge( 'status-panel__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Hilfe aus Hallein', 'meit' ); ?></span></div>
 	</div>
 	<div class="float-chip float-chip--a hv-chip--call"><?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( meit_opt( 'phone' ) ); ?></div>
 	<div class="float-chip float-chip--b hv-chip--info"><?php echo meit_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Datenschutz-Meldung: 72 h', 'meit' ); ?></div>

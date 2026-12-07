@@ -79,7 +79,7 @@ defined( 'ABSPATH' ) || exit;
 					<path class="area" d="M0 45 C30 40 45 20 70 28 S120 50 150 30 S210 8 240 22 S285 30 300 18 V60 H0Z" />
 					<path class="line" d="M0 45 C30 40 45 20 70 28 S120 50 150 30 S210 8 240 22 S285 30 300 18" />
 				</svg>
-				<div class="status-panel__foot"><?php echo meit_logo_mark( 'status-panel__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Betreut aus Hallein', 'meit' ); ?></span></div>
+				<div class="status-panel__foot"><?php echo meit_logo_badge( 'status-panel__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Betreut aus Hallein', 'meit' ); ?></span></div>
 			</div>
 			<div class="float-chip float-chip--a"><?php echo meit_icon( 'check-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Wiederherstellung getestet', 'meit' ); ?></div>
 			<div class="float-chip float-chip--b"><?php echo meit_icon( 'zap' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Bedrohung isoliert', 'meit' ); ?></div>

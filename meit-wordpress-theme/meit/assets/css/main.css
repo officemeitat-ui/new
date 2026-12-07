@@ -1256,10 +1256,14 @@ meit-nw {
 	font-size: 0.8rem;
 	color: #8d9bb0;
 }
+/* Original-Logo in der Status-Karte: auf weißem Grund, damit „-IT“ (grau) lesbar bleibt */
 .status-panel__mark {
-	width: 1.1rem;
-	height: 1.1rem;
-	color: var(--cyan-2);
+	display: block;
+	width: 3.6rem;
+	height: auto;
+	padding: 0.2rem 0.3rem;
+	border-radius: 0.4rem;
+	background: #fff;
 }
 .float-chip {
 	position: absolute;
@@ -1391,15 +1395,16 @@ meit-nw {
 	width: 22%;
 	aspect-ratio: 1;
 	border-radius: 50%;
-	background: var(--ink);
+	background: #fff;
 	border: 1px solid rgba(3, 205, 212, 0.45);
 	transform: translate(-50%, -50%);
 	box-shadow: 0 0 40px rgba(var(--tq-rgb, 0, 188, 212), 0.5);
 }
+/* Original-Logo in der Radar-Mitte */
 .radar__mark {
-	width: 55%;
-	height: 55%;
-	color: var(--cyan-2);
+	display: block;
+	width: 76%;
+	height: auto;
 }
 .soc-feed {
 	position: relative;

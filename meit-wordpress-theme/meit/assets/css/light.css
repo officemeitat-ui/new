@@ -246,9 +246,12 @@
 	background: var(--tint-soft);
 	color: var(--ink);
 }
-.meit-light .status-panel__rows .meit-svg,
-.meit-light .status-panel__mark {
+.meit-light .status-panel__rows .meit-svg {
 	color: var(--tq-deep);
+}
+.meit-light .status-panel__mark {
+	padding: 0;
+	background: none;
 }
 .meit-light .status-panel .ok,
 .meit-light .soc-feed .ok,
@@ -292,9 +295,6 @@
 	border-color: rgba(0, 151, 167, 0.35);
 	background: #fff;
 	box-shadow: 0 10px 40px -10px rgba(0, 151, 167, 0.5);
-}
-.meit-light .radar__mark {
-	color: var(--tq-deep);
 }
 .meit-light .soc-feed {
 	border-color: rgba(10, 18, 32, 0.07);

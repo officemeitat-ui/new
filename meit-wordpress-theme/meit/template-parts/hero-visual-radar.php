@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 		<span class="radar__blip" style="--x:68%;--y:26%;--t:1.6s"></span>
 		<span class="radar__blip" style="--x:62%;--y:70%;--t:3.1s"></span>
 		<span class="radar__blip" style="--x:22%;--y:66%;--t:4.4s"></span>
-		<span class="radar__core"><?php echo meit_logo_mark( 'radar__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+		<span class="radar__core"><?php echo meit_logo_badge( 'radar__mark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 	</div>
 	<div class="soc-feed">
 		<div class="soc-feed__head"><span class="pulse-dot"></span><?php esc_html_e( 'SOC · Ereignisprotokoll', 'meit' ); ?></div>
