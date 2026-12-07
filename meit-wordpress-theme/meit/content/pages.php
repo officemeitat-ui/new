@@ -284,6 +284,24 @@ function meit_content_pages() {
 					),
 				)
 			),
+			// Warum betreute IT (bis 2.26.4 auf der Startseite).
+			meit_b_section(
+				array(
+					meit_b_head(
+						'Warum betreute IT',
+						'IT-Probleme kosten mehr, als man denkt',
+						'Ein Server, der nicht startet. Ein Backup, das seit Wochen nicht mehr läuft. Ein Klick auf die falsche Mail. Die meisten dieser Probleme kündigen sich an – wenn jemand hinschaut.'
+					),
+					meit_b_stack(
+						array(
+							array( '01', 'Ungeplante Ausfälle', 'Jede Stunde Stillstand trifft Umsatz, Termine und Nerven. Oft hätte eine volle Festplatte oder ein überfälliges Update vorher gewarnt – wenn jemand die Warnung gesehen hätte.' ),
+							array( '02', 'Sicherheitslücken', 'Veraltete Systeme und Passwörter ohne zweiten Faktor sind das häufigste Einfallstor für Erpressungs-Software und Datendiebstahl. Das Schließen kostet einen Bruchteil dessen, was ein Vorfall kostet.' ),
+							array( '03', 'Unbemerkte Backup-Fehler', 'Eine Sicherung, die niemand kontrolliert, fällt erst auf, wenn man sie braucht. Dann ist es zu spät. Wir prüfen Backups, indem wir tatsächlich etwas zurückspielen.' ),
+						)
+					),
+				),
+				'mist'
+			),
 			meit_b_section(
 				array(
 					meit_b_columns(

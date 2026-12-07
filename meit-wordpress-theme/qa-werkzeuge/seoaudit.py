@@ -18,6 +18,7 @@ class P(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.title = ''
         self.in_title = False
+        self.title_done = False  # nur der erste <title> (im <head>), nicht <title> in SVG-Grafiken
         self.meta = {}
         self.heads = []
         self.cur_h = None
@@ -37,7 +38,7 @@ class P(HTMLParser):
             self.ids.add(a['id'])
         if tag == 'html':
             self.lang = a.get('lang')
-        if tag == 'title':
+        if tag == 'title' and not self.title_done:
             self.in_title = True
         if tag == 'meta' and (a.get('name') or a.get('property')):
             self.meta[a.get('name') or a.get('property')] = a.get('content', '')
@@ -54,8 +55,9 @@ class P(HTMLParser):
             self.ld_buf = ''
 
     def handle_endtag(self, tag):
-        if tag == 'title':
+        if tag == 'title' and self.in_title:
             self.in_title = False
+            self.title_done = True
         if self.cur_h and tag == 'h%d' % self.cur_h[0]:
             self.heads.append((self.cur_h[0], re.sub(r'\s+', ' ', self.cur_h[1]).strip()))
             self.cur_h = None

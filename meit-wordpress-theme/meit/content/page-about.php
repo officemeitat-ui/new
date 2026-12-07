@@ -66,9 +66,11 @@ return array(
 		),
 		meit_b_ticker( 'Persönlich · Vorausschauend · Ehrlich · Aus Hallein · Für den Tennengau', 'dark' ),
 		meit_b_zoom( 'Wir kümmern uns um Ihre IT. <em>Sie sich um Ihr Geschäft.</em>' ),
+		// Wofür ME-IT steht: das Logo als 3D-Partikelwolke, passend zu „sicher | innovativ | persönlich“ (bis 2.26.4 auf der Startseite).
+		meit_b_dynamic( 'meit/logo-szene', array( 'align' => 'full' ) ),
 		meit_b_section(
 			array(
-				meit_b_head( 'Unsere Werte', 'Wofür ME-IT steht' ),
+				meit_b_head( 'Unsere Werte', 'Worauf Sie sich verlassen können' ),
 				meit_b_grid(
 					array(
 						meit_b_card( 'user', 'Persönliche Betreuung', 'Direkter Kontakt und Lösungen, die zu Ihrem Betrieb passen – nicht zu einem Prospekt.' ),
@@ -86,6 +88,8 @@ return array(
 			array(
 				meit_b_head( 'Wo wir arbeiten', 'Aus Hallein für den Tennengau und die Stadt Salzburg', 'Kurze Wege, wenn es vor Ort sein muss – und sichere Fernwartung für alles andere.', 'center' ),
 				meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ),
+				meit_b_head( 'Technik, mit der wir arbeiten', 'Bewährte Hersteller statt Experimente', '', 'center' ),
+				meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Securepoint', 'ESET', 'Hornetsecurity', 'Veeam', 'Entra ID', 'Microsoft Teams', 'HP DesignJet' ), 'meit-marquee' ),
 			),
 			'mist'
 		)

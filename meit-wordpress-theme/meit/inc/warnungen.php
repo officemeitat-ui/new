@@ -427,9 +427,83 @@ function meit_cw_refresh() {
 		'items' => array_slice( $items, 0, 60 ),
 	);
 	update_option( 'meit_cw_cache', $cache, false );
+
+	// Neue Meldungen: Seiten mit dem Block aus dem Seiten-Cache nehmen, damit niemand eine alte Liste sieht.
+	$old_links = wp_list_pluck( isset( $old['items'] ) ? array_slice( (array) $old['items'], 0, 20 ) : array(), 'link' );
+	$new_links = wp_list_pluck( array_slice( $cache['items'], 0, 20 ), 'link' );
+	if ( $old_links !== $new_links ) {
+		meit_cw_purge_pages();
+	}
 	return $cache;
 }
 add_action( 'meit_cw_refresh', 'meit_cw_refresh' );
+
+/**
+ * Seiten mit dem Warnungs-Block aus gängigen Seiten-Caches löschen
+ * (W3 Total Cache, WP Rocket, WP Super Cache, LiteSpeed Cache, SiteGround Optimizer).
+ * Andere Caches können über die Aktion `meit_cw_purged` (Liste der Seiten-IDs) angebunden werden.
+ */
+function meit_cw_purge_pages() {
+	global $wpdb;
+	$ids = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('page','post') AND post_content LIKE %s",
+			'%' . $wpdb->esc_like( '<!-- wp:meit/warnungen' ) . '%'
+		)
+	);
+	$ids   = array_map( 'intval', (array) apply_filters( 'meit_cw_purge_ids', $ids ) );
+	$front = (int) get_option( 'page_on_front' );
+	foreach ( $ids as $id ) {
+		$url = get_permalink( $id );
+		if ( function_exists( 'w3tc_flush_post' ) ) {
+			w3tc_flush_post( $id );
+			if ( $id === $front && function_exists( 'w3tc_flush_url' ) ) {
+				w3tc_flush_url( home_url( '/' ) );
+			}
+		}
+		if ( function_exists( 'rocket_clean_post' ) ) {
+			rocket_clean_post( $id );
+		}
+		if ( function_exists( 'wpsc_delete_post_cache' ) ) {
+			wpsc_delete_post_cache( $id );
+		}
+		if ( $url && function_exists( 'sg_cachepress_purge_cache' ) ) {
+			sg_cachepress_purge_cache( $url );
+		}
+		do_action( 'litespeed_purge_post', $id );
+	}
+	do_action( 'meit_cw_purged', $ids );
+}
+
+/*
+ * Fester Abruf etwa einmal pro Stunde – unabhängig davon, ob gerade jemand die Seite besucht
+ * (mit Seiten-Cache läuft bei Besuchen oft gar kein PHP). Geplant wird erst, wenn der Block
+ * einmal angezeigt wurde. Tipp: Ein echter Cronjob beim Hoster (wp-cron.php alle 15 Minuten) macht ihn pünktlich.
+ */
+add_action(
+	'init',
+	function () {
+		if ( false !== get_option( 'meit_cw_cache', false ) && ! wp_next_scheduled( 'meit_cw_cron' ) ) {
+			wp_schedule_event( time() + 5 * MINUTE_IN_SECONDS, 'hourly', 'meit_cw_cron' );
+		}
+	}
+);
+add_action(
+	'meit_cw_cron',
+	function () {
+		$cache = get_option( 'meit_cw_cache', array() );
+		// Wurde gerade erst (durch einen Seitenaufruf) abgerufen, nicht doppelt abrufen.
+		if ( ! is_array( $cache ) || empty( $cache['time'] ) || time() - (int) $cache['time'] > 50 * MINUTE_IN_SECONDS ) {
+			meit_cw_refresh();
+		}
+	}
+);
+add_action(
+	'switch_theme',
+	function () {
+		wp_clear_scheduled_hook( 'meit_cw_cron' );
+	}
+);
 
 /**
  * Zwischenspeicher lesen. Ist er älter als eine Stunde, wird im Hintergrund neu abgerufen;

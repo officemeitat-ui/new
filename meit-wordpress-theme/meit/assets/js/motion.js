@@ -403,6 +403,8 @@
 		var sticky;
 		var track;
 		var dist = 0;
+		// Vertikaler Scrollweg je Pixel seitlicher Bewegung: unter 1 = Karten laufen etwas schneller, die Seite wird kürzer.
+		var SPEED = 0.7;
 		var pin = function () {
 			// Wischleiste vom Handy (main.js) erst auflösen.
 			if (el._meitUnrow) { el._meitUnrow(); }
@@ -430,7 +432,7 @@
 			if (!want && pinned) { unpin(); }
 			if (!pinned) { return; }
 			dist = Math.max(0, track.scrollWidth - sticky.clientWidth);
-			el.style.height = (vh + dist) + 'px';
+			el.style.height = (vh + dist * SPEED) + 'px';
 		};
 		var init = function () {
 			measure();
@@ -451,7 +453,7 @@
 		scrollHandlers.push(function () {
 			if (!pinned) { return; }
 			var r = el.getBoundingClientRect();
-			var p = dist ? clamp(-r.top / dist, 0, 1) : 0;
+			var p = dist ? clamp(-r.top / (dist * SPEED), 0, 1) : 0;
 			track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
 			el.style.setProperty('--hp', p.toFixed(3));
 		});
@@ -462,7 +464,7 @@
 			if (!panel) { return; }
 			var top = el.getBoundingClientRect().top + window.scrollY;
 			var x = clamp(panel.offsetLeft - 60, 0, dist);
-			window.scrollTo(0, top + x);
+			window.scrollTo(0, top + x * SPEED);
 		});
 	});
 

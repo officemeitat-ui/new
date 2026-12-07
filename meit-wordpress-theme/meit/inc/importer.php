@@ -527,6 +527,26 @@ function meit_import_menus() {
 	return $log;
 }
 
+/**
+ * Stand einer vorhandenen Seite gegenüber dem Inhalt dieser Theme-Version.
+ *
+ * @param WP_Post $page    Vorhandene Seite.
+ * @param string  $content Neuer Inhalt (mit eingesetzter Adresse).
+ * @return string 'current' (entspricht dieser Version), 'theme' (Theme-Inhalt, aber anderer Stand) oder 'old' (kein Theme-Inhalt).
+ */
+function meit_import_page_state( $page, $content ) {
+	$norm = function ( $s ) {
+		return trim( preg_replace( '/\s+/', ' ', (string) $s ) );
+	};
+	if ( $norm( $page->post_content ) === $norm( $content ) ) {
+		return 'current';
+	}
+	if ( false !== strpos( $page->post_content, 'is-style-section' ) || false !== strpos( $page->post_content, '<!-- wp:meit/' ) ) {
+		return 'theme';
+	}
+	return 'old';
+}
+
 /* ---------- Admin-Seite ---------- */
 
 add_action(
@@ -569,7 +589,30 @@ function meit_render_import_page() {
 			)
 		);
 	}
-	$defs = meit_import_definitions();
+	$defs   = meit_import_definitions();
+	$home   = untrailingslashit( home_url() );
+	$states = array();
+	foreach ( $defs as $key => $def ) {
+		$page = meit_import_find_page( $key );
+		if ( $page ) {
+			$states[ $key ] = array(
+				'page'  => $page,
+				'state' => meit_import_page_state( $page, str_replace( '{{home}}', $home, $def['content'] ) ),
+			);
+		}
+	}
+	$outdated = array_filter(
+		$states,
+		function ( $s ) {
+			return 'current' !== $s['state'];
+		}
+	);
+	$skipped  = array_filter(
+		$log,
+		function ( $line ) {
+			return false !== strpos( $line, 'Inhalt nicht verändert' );
+		}
+	);
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'ME-IT Inhalte einrichten', 'meit' ); ?></h1>
@@ -584,19 +627,41 @@ function meit_render_import_page() {
 			</ul></div>
 		<?php endif; ?>
 
+		<?php if ( $skipped ) : ?>
+			<div class="notice notice-warning"><p><strong><?php esc_html_e( 'Achtung: Bei vorhandenen Seiten wurde der Inhalt nicht ersetzt – dort steht noch der alte Text.', 'meit' ); ?></strong><br>
+			<?php esc_html_e( 'Damit diese Seiten das neue Design bekommen: unten nur diese Seiten anhaken, „Vorhandene Seiten mit dem neuen Inhalt überschreiben“ wählen und noch einmal „Inhalte einrichten“ klicken. Der alte Inhalt bleibt als Revision erhalten.', 'meit' ); ?></p></div>
+		<?php elseif ( $outdated && ! $log ) : ?>
+			<div class="notice notice-info"><p>
+				<?php
+				printf(
+					/* translators: %d: Anzahl Seiten */
+					esc_html( _n( '%d vorhandene Seite hat nicht den Inhalt dieser Theme-Version (siehe Spalte „Status“).', '%d vorhandene Seiten haben nicht den Inhalt dieser Theme-Version (siehe Spalte „Status“).', count( $outdated ), 'meit' ) ),
+					count( $outdated )
+				);
+				?>
+				<?php esc_html_e( 'Neuer Inhalt kommt nur mit dem Häkchen „Vorhandene Seiten mit dem neuen Inhalt überschreiben“. Tipp: Mit „nur nicht aktuelle“ werden genau diese Seiten ausgewählt. Seiten, die Sie selbst bearbeitet haben, besser abwählen.', 'meit' ); ?>
+			</p></div>
+		<?php endif; ?>
+
 		<form method="post">
 			<?php wp_nonce_field( 'meit_import', 'meit_import_nonce' ); ?>
 			<h2><?php esc_html_e( 'Seiten', 'meit' ); ?></h2>
+			<p class="meit-import-select"><?php esc_html_e( 'Auswählen:', 'meit' ); ?>
+				<a href="#" data-sel="all"><?php esc_html_e( 'alle', 'meit' ); ?></a> ·
+				<a href="#" data-sel="outdated"><?php esc_html_e( 'nur nicht aktuelle', 'meit' ); ?></a> ·
+				<a href="#" data-sel="none"><?php esc_html_e( 'keine', 'meit' ); ?></a>
+			</p>
 			<table class="widefat striped" style="max-width:900px">
 				<thead><tr><th style="width:2rem"></th><th><?php esc_html_e( 'Seite', 'meit' ); ?></th><th><?php esc_html_e( 'Adresse', 'meit' ); ?></th><th><?php esc_html_e( 'Status', 'meit' ); ?></th></tr></thead>
 				<tbody>
 				<?php
 				foreach ( $defs as $key => $def ) :
-					$page  = meit_import_find_page( $key );
+					$page  = isset( $states[ $key ] ) ? $states[ $key ]['page'] : null;
+					$state = isset( $states[ $key ] ) ? $states[ $key ]['state'] : 'missing';
 					$value = '__front' === $key ? 'front' : $key;
 					?>
 					<tr>
-						<td><input type="checkbox" name="meit_pages[]" value="<?php echo esc_attr( $value ); ?>" checked></td>
+						<td><input type="checkbox" name="meit_pages[]" value="<?php echo esc_attr( $value ); ?>" data-state="<?php echo esc_attr( $state ); ?>" checked></td>
 						<td><strong><?php echo esc_html( $def['title'] ); ?></strong><?php echo 'edr-mdr-soc' === $key ? ' <span style="color:#007a87;font-weight:600">(neu)</span>' : ''; ?></td>
 						<td><code><?php echo esc_html( '__front' === $key ? '/' : '/' . $key . '/' ); ?></code></td>
 						<td>
@@ -605,7 +670,14 @@ function meit_render_import_page() {
 								/* translators: %d: ID */
 								printf( esc_html__( 'vorhanden (ID %d)', 'meit' ), (int) $page->ID );
 								?>
-								– <a href="<?php echo esc_url( get_permalink( $page ) ); ?>" target="_blank"><?php esc_html_e( 'ansehen', 'meit' ); ?></a>
+								– <a href="<?php echo esc_url( get_permalink( $page ) ); ?>" target="_blank"><?php esc_html_e( 'ansehen', 'meit' ); ?></a><br>
+								<?php if ( 'current' === $state ) : ?>
+									<span style="color:#008a20">✓ <?php esc_html_e( 'aktuell', 'meit' ); ?></span>
+								<?php elseif ( 'theme' === $state ) : ?>
+									<span style="color:#996800">● <?php esc_html_e( 'älterer Stand oder selbst bearbeitet', 'meit' ); ?></span>
+								<?php else : ?>
+									<span style="color:#d63638;font-weight:600">● <?php esc_html_e( 'alter Inhalt – nur mit „überschreiben“ ersetzt', 'meit' ); ?></span>
+								<?php endif; ?>
 							<?php else : ?>
 								<em><?php esc_html_e( 'fehlt – wird angelegt', 'meit' ); ?></em>
 							<?php endif; ?>
@@ -629,6 +701,20 @@ function meit_render_import_page() {
 			<?php submit_button( __( 'Inhalte einrichten', 'meit' ) ); ?>
 		</form>
 	</div>
+	<script>
+	( function () {
+		document.querySelectorAll( '.meit-import-select a' ).forEach( function ( a ) {
+			a.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				var sel = a.getAttribute( 'data-sel' );
+				document.querySelectorAll( 'input[name="meit_pages[]"]' ).forEach( function ( box ) {
+					var st = box.getAttribute( 'data-state' );
+					box.checked = 'all' === sel || ( 'outdated' === sel && 'current' !== st );
+				} );
+			} );
+		} );
+	} )();
+	</script>
 	<?php
 }
 
