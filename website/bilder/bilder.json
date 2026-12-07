@@ -1,0 +1,152 @@
+{
+  "start": {
+    "breiten": [
+      640,
+      1024,
+      1600
+    ],
+    "verhaeltnis": [
+      2560,
+      1600
+    ]
+  },
+  "unterhaltsreinigung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "glasreinigung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "hausbetreuung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "gruenflaechen": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2025,
+      1350
+    ]
+  },
+  "sonderreinigung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "fenster": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2500,
+      1667
+    ]
+  },
+  "matten": {
+    "breiten": [
+      480,
+      800
+    ],
+    "verhaeltnis": [
+      1023,
+      682
+    ]
+  },
+  "team": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "raphael-wodnar": {
+    "breiten": [
+      240,
+      480
+    ],
+    "verhaeltnis": [
+      683,
+      854
+    ]
+  },
+  "eva-sturm": {
+    "breiten": [
+      240,
+      480
+    ],
+    "verhaeltnis": [
+      939,
+      1174
+    ]
+  },
+  "meisterbetrieb": {
+    "breiten": [
+      120,
+      240
+    ],
+    "verhaeltnis": [
+      813,
+      813
+    ]
+  },
+  "logo": {
+    "breiten": [
+      150,
+      300
+    ],
+    "verhaeltnis": [
+      631,
+      336
+    ],
+    "nurWebp": true
+  },
+  "logo-ganz": {
+    "breiten": [
+      220,
+      440
+    ],
+    "verhaeltnis": [
+      631,
+      395
+    ],
+    "nurWebp": true
+  }
+}

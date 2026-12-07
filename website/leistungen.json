@@ -1,0 +1,50 @@
+[
+  {
+    "pfad": "/leistungen/unterhaltsreinigung/",
+    "titel": "Unterhaltsreinigung",
+    "kurz": "Regelmäßige Reinigung von Büros, Geschäftslokalen, Ordinationen, Gastronomie und öffentlichen Einrichtungen – abgestimmt auf Ihre Zeiten.",
+    "bild": "unterhaltsreinigung",
+    "bildText": "Reinigungskraft wischt den Boden eines modernen Büros, daneben ein Reinigungswagen",
+    "symbol": "gebaeude"
+  },
+  {
+    "pfad": "/leistungen/hausbetreuung/",
+    "titel": "Hausbetreuung",
+    "kurz": "Stiegenhaus, Garage, Grünflächen, Winterdienst und Kleinreparaturen aus einer Hand – mit fester Ansprechperson und 24/7-Notrufnummer.",
+    "bild": "hausbetreuung",
+    "bildText": "Zwei Reinigungskräfte bei der Arbeit im Eingangsbereich eines Gebäudes",
+    "symbol": "haus"
+  },
+  {
+    "pfad": "/leistungen/glas-und-fassadenreinigung/",
+    "titel": "Glas- und Fassadenreinigung",
+    "kurz": "Fenster, Glasfassaden, Fixverglasungen und Photovoltaikanlagen – auch an schwer zugänglichen Stellen mit Hebebühne.",
+    "bild": "glasreinigung",
+    "bildText": "Gesicherter Fassadenreiniger mit Helm reinigt eine Glasfassade",
+    "symbol": "fenster"
+  },
+  {
+    "pfad": "/leistungen/sonderreinigung/",
+    "titel": "Sonder- und Grundreinigung",
+    "kurz": "Bauendreinigung, Industriereinigung, Bodengrundreinigung, Tiefgaragen und Veranstaltungen – gründlich und termingerecht.",
+    "bild": "sonderreinigung",
+    "bildText": "Reinigungskraft in Schutzkleidung reinigt eine Produktionshalle",
+    "symbol": "funke"
+  },
+  {
+    "pfad": "/leistungen/winterdienst/",
+    "titel": "Winterdienst",
+    "kurz": "Schneeräumung und Streuung für Wege, Eingänge und Parkplätze – rechtzeitig, bevor die ersten Menschen unterwegs sind.",
+    "bild": "",
+    "bildText": "",
+    "symbol": "schnee"
+  },
+  {
+    "pfad": "/leistungen/schmutzmatten/",
+    "titel": "Schmutzmatten und Trittschutz",
+    "kurz": "Mietmatten mit regelmäßigem Tausch oder Kaufmatten, auf Wunsch mit Ihrem Logo – für saubere Eingänge.",
+    "bild": "matten",
+    "bildText": "Person betritt ein Gebäude über eine Schmutzfangmatte",
+    "symbol": "matte"
+  }
+]

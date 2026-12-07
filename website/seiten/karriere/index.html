@@ -1,0 +1,46 @@
+<!--seite {
+  "titel": "Karriere",
+  "vollerTitel": "Jobs in der Gebäudereinigung in Hallein und Salzburg | Cleanos GmbH",
+  "beschreibung": "Arbeiten bei Cleanos: Reinigung, Hausbetreuung und mehr in Hallein, Salzburg und Umgebung. Einschulung in der eigenen Akademie, feste Objekte, Dienstplan aufs Handy. Jetzt in 2 Minuten bewerben.",
+  "nav": "karriere",
+  "pfad": [],
+  "prioritaet": "0.8"
+} -->
+<section class="seitenkopf">
+  <div class="huelle">
+    {{baustein:pfad}}
+    <h1>Arbeiten bei Cleanos</h1>
+    <p class="lead">Werden Sie Teil eines Teams aus vielen Nationen, das jeden Tag für saubere Gebäude in {{firma.einsatzgebiet}} sorgt. Bewerben geht in zwei Minuten – ohne Lebenslauf.</p>
+  </div>
+</section>
+<section class="abschnitt">
+  <div class="huelle">
+    <div class="kopfzeile"><h2>Was Sie bei uns erwartet</h2></div>
+    <div class="raster drei">
+      <div class="kachel"><h3>{{symbol:euro}}Fair bezahlt</h3><p class="leise">Anstellung nach dem Kollektivvertrag für Denkmal-, Fassaden- und Gebäudereinigung.</p></div>
+      <div class="kachel"><h3>{{symbol:stern}}Gute Einschulung</h3><p class="leise">Sie lernen alle Abläufe in unserer Mitarbeiterakademie, mit Sicherheitsvideo in mehreren Sprachen.</p></div>
+      <div class="kachel"><h3>{{symbol:haus}}Feste Objekte</h3><p class="leise">Sie arbeiten in Ihren Objekten und kennen Ihre Kundschaft – kein ständiges Hin und Her.</p></div>
+      <div class="kachel"><h3>{{symbol:handy}}Dienstplan aufs Handy</h3><p class="leise">Ihren Wochenplan bekommen Sie rechtzeitig per E-Mail oder WhatsApp, Änderungen sehen Sie sofort.</p></div>
+      <div class="kachel"><h3>{{symbol:uhr}}Zeiten, die passen</h3><p class="leise">Geringfügig, Teilzeit oder Vollzeit – früh, tagsüber, abends oder am Wochenende.</p></div>
+      <div class="kachel"><h3>{{symbol:team}}Ansprechperson im Büro</h3><p class="leise">Bei Fragen zu Plan, Urlaub oder Arbeit hilft Ihnen unser Büro persönlich weiter.</p></div>
+    </div>
+    <div class="abstand-oben">{{baustein:stellen}}</div>
+  </div>
+</section>
+<section class="abschnitt grau" id="bewerbung">
+  <div class="huelle">
+    <div class="kontakt-raster">
+      <div class="kasten">
+        <h2>Jetzt bewerben</h2>
+        <p class="leise">Ein paar Angaben genügen. Wir melden uns telefonisch bei Ihnen.</p>
+        {{> formular-bewerbung}}
+      </div>
+      <div class="kontakt-daten">
+        <h2>Lieber anrufen?</h2>
+        <a href="tel:{{firma.telefonLink}}">{{symbol:telefon}}<span>{{firma.telefon}}</span></a>
+        <a href="mailto:{{firma.email}}">{{symbol:mail}}<span>{{firma.email}}</span></a>
+        <p>{{symbol:ort}}<span>{{firma.name}}<br>{{baustein:adresseZeile}}</span></p>
+      </div>
+    </div>
+  </div>
+</section>

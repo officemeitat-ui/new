@@ -1,0 +1,71 @@
+{
+  "_hinweis": "Firmendaten der Website www.cleanos.at. Übernommen von der bisherigen Seite (Stand 7.12.2026). Werte in ⟨spitzen Klammern⟩ sind noch offen: Der Bau warnt, `npm run website -- --streng` und das Hochladen brechen ab, solange einer davon auf einer Seite steht.",
+  "domain": "https://www.cleanos.at",
+  "name": "Cleanos GmbH",
+  "kurzname": "Cleanos",
+  "slogan": "Gebäudereinigung & Facility Service",
+  "meisterbetrieb": true,
+  "gegruendet": 2021,
+  "gruender": "Raphael Wodnar",
+  "mitarbeitende": 35,
+  "einsatzgebiet": "Hallein, Salzburg und Umgebung",
+  "adresse": {
+    "strasse": "Wiestal Landesstraße 45",
+    "plz": "5400",
+    "ort": "Hallein",
+    "land": "Österreich",
+    "karte": "https://maps.app.goo.gl/qMXD8v3PMCTFeLW58"
+  },
+  "telefon": "+43 6245 21 901",
+  "email": "office@cleanos.at",
+  "oeffnungszeiten": "",
+  "recht": {
+    "geschaeftsfuehrung": "Raphael Wodnar",
+    "uid": "ATU81157427",
+    "firmenbuchnummer": "⟨FN 000000x⟩",
+    "firmenbuchgericht": "Landesgericht Salzburg",
+    "gewerbe": "Denkmal-, Fassaden- und Gebäudereiniger (Meisterbetrieb)",
+    "kammer": "Wirtschaftskammer Salzburg, Landesinnung der Denkmal-, Fassaden- und Gebäudereiniger",
+    "behoerde": "Bezirkshauptmannschaft Hallein",
+    "hosting": "World4You Internet Services GmbH, Linz, Österreich"
+  },
+  "team": [
+    { "name": "Raphael Wodnar", "rolle": "Geschäftsführer", "email": "office@cleanos.at", "bild": "raphael-wodnar" },
+    { "name": "Carina Auer-Janschitz", "rolle": "Objektmanagement", "email": "objektmanagement@cleanos.at", "bild": "" },
+    { "name": "Eva Sturm", "rolle": "Verwaltung", "email": "verwaltung@cleanos.at", "bild": "eva-sturm" }
+  ],
+  "partner": {
+    "matten": { "name": "Flooros", "url": "https://www.flooros.at" }
+  },
+  "formular": {
+    "_hinweis": "Empfänger der Formulare. absender muss eine Adresse der eigenen Domain sein, sonst landen die Mails beim Webspace-Anbieter im Spam oder werden gar nicht verschickt.",
+    "angebot": ["office@cleanos.at"],
+    "bewerbung": ["office@cleanos.at"],
+    "absender": "office@cleanos.at",
+    "proStundeJeAdresse": 5
+  },
+  "stellen": [],
+  "_stellen_beispiel": {
+    "_hinweis": "Stelleninserate müssen in Österreich das KV-Mindestentgelt nennen und ob überzahlt wird (§ 9 Abs. 2 GlBG). Der Bau prüft, dass gehalt gesetzt ist.",
+    "titel": "Reinigungskraft (m/w/d) in Teilzeit",
+    "ort": "Hallein",
+    "umfang": "20 Stunden pro Woche, Montag bis Freitag ab 17 Uhr",
+    "text": "Unterhaltsreinigung in Büros in Hallein. Feste Objekte, Einschulung in unserer Mitarbeiterakademie.",
+    "gehalt": "Für diese Stelle gilt ein kollektivvertragliches Mindestentgelt von € ⟨…⟩ brutto pro Monat auf Vollzeitbasis (40 Stunden). Bereitschaft zur Überzahlung je nach Qualifikation und Erfahrung."
+  },
+  "weiterleitungen": {
+    "_hinweis": "Adressen der bisherigen WordPress-Seite → neue Adresse (301). Google und Links von außen landen so auf der richtigen Seite.",
+    "/unterhaltsreinigung1/": "/leistungen/unterhaltsreinigung/",
+    "/unterhaltsreinigung/": "/leistungen/unterhaltsreinigung/",
+    "/facility-service/": "/leistungen/",
+    "/hausbetreuung/": "/leistungen/hausbetreuung/",
+    "/schmutzmatten/": "/leistungen/schmutzmatten/",
+    "/team/": "/unternehmen/#team",
+    "/Kontakt/": "/kontakt/",
+    "/datenschutz/": "/datenschutzerklaerung/",
+    "/category/allgemein/": "/",
+    "/feed/": "/",
+    "/sitemap.rss": "/sitemap.xml",
+    "/wp-sitemap.xml": "/sitemap.xml"
+  }
+}

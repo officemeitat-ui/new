@@ -1,0 +1,42 @@
+<!--seite {
+  "titel": "Impressum",
+  "beschreibung": "Impressum und Offenlegung der Cleanos GmbH, Hallein, gemäß § 5 ECG, § 14 UGB und § 25 MedienG.",
+  "pfad": [],
+  "prioritaet": "0.3"
+} -->
+<section class="seitenkopf">
+  <div class="huelle">
+    {{baustein:pfad}}
+    <h1>Impressum</h1>
+    <p class="lead">Informationen und Offenlegung gemäß § 5 E-Commerce-Gesetz, § 14 Unternehmensgesetzbuch und § 25 Mediengesetz.</p>
+  </div>
+</section>
+<section class="abschnitt">
+  <div class="huelle text">
+    <h2>Medieninhaber und Betreiber</h2>
+    <p><strong>{{firma.name}}</strong><br>{{firma.adresse.strasse}}<br>{{firma.adresse.plz}} {{firma.adresse.ort}}<br>{{firma.adresse.land}}</p>
+    <p>Telefon: <a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a><br>E-Mail: <a href="mailto:{{firma.email}}">{{firma.email}}</a></p>
+
+    <h2>Unternehmensdaten</h2>
+    <p>Unternehmensgegenstand: {{firma.slogan}}<br>
+    Geschäftsführung: {{firma.recht.geschaeftsfuehrung}}<br>
+    UID-Nummer: {{firma.recht.uid}}<br>
+    Firmenbuchnummer: {{firma.recht.firmenbuchnummer}}<br>
+    Firmenbuchgericht: {{firma.recht.firmenbuchgericht}}</p>
+
+    <h2>Gewerbe und Aufsicht</h2>
+    <p>Gewerbe: {{firma.recht.gewerbe}}<br>
+    Kammer: {{firma.recht.kammer}}<br>
+    Gewerbebehörde: {{firma.recht.behoerde}}<br>
+    Berufsrecht: Gewerbeordnung 1994 (GewO), abrufbar im Rechtsinformationssystem des Bundes unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></p>
+
+    <h2>Grundlegende Richtung (Blattlinie)</h2>
+    <p>Information über die Leistungen der {{firma.name}} in der Gebäudereinigung und im Facility Service.</p>
+
+    <h2>Haftung für Inhalte und Links</h2>
+    <p>Wir erstellen die Inhalte dieser Website mit Sorgfalt, übernehmen aber keine Gewähr für Vollständigkeit und Aktualität. Für Inhalte verlinkter fremder Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+
+    <h2>Bildnachweis</h2>
+    <p>{{firma.name}}; Stockfotos über iStock und Canva.</p>
+  </div>
+</section>

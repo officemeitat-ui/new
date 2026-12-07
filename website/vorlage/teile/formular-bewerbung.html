@@ -1,0 +1,36 @@
+<form class="formular" action="/anfrage.php" method="post" accept-charset="UTF-8">
+  <input type="hidden" name="art" value="bewerbung">
+  <div class="honig" aria-hidden="true"><label for="b-website">Bitte leer lassen</label><input id="b-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="feld"><label for="b-name">Name</label><input id="b-name" name="name" type="text" autocomplete="name" required maxlength="100"></div>
+  <div class="feld"><label for="b-telefon">Telefon</label><input id="b-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required maxlength="40"></div>
+  <div class="feld"><label for="b-email">E-Mail <span class="opt">(optional)</span></label><input id="b-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+  <div class="feld"><label for="b-wohnort">Wohnort <span class="opt">(optional)</span></label><input id="b-wohnort" name="wohnort" type="text" autocomplete="address-level2" maxlength="100"></div>
+  <div class="feld"><label for="b-umfang">Gewünschtes Ausmaß <span class="opt">(optional)</span></label>
+    <select id="b-umfang" name="umfang">
+      <option value="">Bitte wählen</option>
+      <option>Geringfügig</option>
+      <option>Teilzeit</option>
+      <option>Vollzeit</option>
+      <option>Noch offen</option>
+    </select></div>
+  <div class="feld"><label for="b-ab">Verfügbar ab <span class="opt">(optional)</span></label><input id="b-ab" name="ab" type="text" maxlength="40" placeholder="z. B. sofort oder 1. März"></div>
+  <fieldset class="feld ganz">
+    <legend>Wann können Sie arbeiten? <span class="opt">(optional)</span></legend>
+    <div class="wahl">
+      <label><input type="checkbox" name="zeiten[]" value="Früh">Früh</label>
+      <label><input type="checkbox" name="zeiten[]" value="Tagsüber">Tagsüber</label>
+      <label><input type="checkbox" name="zeiten[]" value="Abends">Abends</label>
+      <label><input type="checkbox" name="zeiten[]" value="Wochenende">Wochenende</label>
+    </div>
+  </fieldset>
+  <div class="feld"><label for="b-fuehrerschein">Führerschein B <span class="opt">(optional)</span></label>
+    <select id="b-fuehrerschein" name="fuehrerschein">
+      <option value="">Bitte wählen</option>
+      <option>Ja</option>
+      <option>Nein</option>
+    </select></div>
+  <div class="feld"><label for="b-sprachen">Sprachen <span class="opt">(optional)</span></label><input id="b-sprachen" name="sprachen" type="text" maxlength="120" placeholder="z. B. Deutsch, Kroatisch"></div>
+  <div class="feld ganz"><label for="b-nachricht">Kurz zu Ihnen <span class="opt">(optional)</span></label><textarea id="b-nachricht" name="nachricht" rows="4" maxlength="4000" placeholder="Erfahrung, Wunschgebiet, Fragen …"></textarea></div>
+  <p class="klein ganz">Kein Lebenslauf nötig – wir rufen Sie an. Ihre Angaben verwenden wir nur für Ihre Bewerbung. Mehr dazu in der <a href="/datenschutzerklaerung/#formular">Datenschutzerklärung</a>.</p>
+  <div class="ganz"><button class="knopf" type="submit">Bewerbung senden{{symbol:pfeil}}</button></div>
+</form>

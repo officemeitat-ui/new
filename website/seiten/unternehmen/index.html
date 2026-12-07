@@ -1,0 +1,54 @@
+<!--seite {
+  "titel": "Unternehmen",
+  "vollerTitel": "Über uns: Cleanos GmbH, Meisterbetrieb aus Hallein | Cleanos GmbH",
+  "beschreibung": "Die Cleanos GmbH wurde 2021 von Raphael Wodnar gegründet: Meisterbetrieb für Gebäudereinigung in Hallein mit 35 Mitarbeitenden, eigener Mitarbeiterakademie und persönlichen Ansprechpersonen.",
+  "nav": "unternehmen",
+  "pfad": [],
+  "prioritaet": "0.7"
+} -->
+<section class="seitenkopf">
+  <div class="huelle">
+    {{baustein:pfad}}
+    <h1>{{firma.name}} – Ihr Mehrwert</h1>
+    <p class="lead">Ihr zuverlässiger Partner für professionelle Gebäudereinigung in {{firma.einsatzgebiet}}: dynamisch, modern und mit einem Team, das Verantwortung übernimmt.</p>
+  </div>
+</section>
+<section class="abschnitt">
+  <div class="huelle">
+    <div class="zwei">
+      <div>
+        <h2>Seit {{firma.gegruendet}} für unsere Kunden da</h2>
+        <p>{{firma.gruender}} hat die {{firma.name}} {{firma.gegruendet}} gegründet. Seitdem hat sich Cleanos als moderner Dienstleister in der Reinigungsbranche etabliert – heute als österreichischer Meisterbetrieb mit {{firma.mitarbeitende}} engagierten Mitarbeiterinnen und Mitarbeitern.</p>
+        <p>Unser Team kommt aus vielen Nationen. Diese Vielfalt ist unsere Stärke: Unterschiedliche Erfahrungen bereichern die Arbeit und bringen gute Lösungen für jede Reinigungsaufgabe. Wir legen großen Wert auf ein respektvolles Miteinander, laufende Weiterbildung und Professionalität.</p>
+      </div>
+      <bild name="team" alt="Reinigungsteam der Cleanos GmbH mit Arbeitsmaterial" groessen="(min-width: 860px) 45vw, 100vw">
+    </div>
+    <div class="abstand-oben">{{baustein:zahlen}}</div>
+  </div>
+</section>
+<section class="abschnitt grau">
+  <div class="huelle">
+    <div class="kopfzeile">
+      <span class="ueber">Mitarbeiterakademie und Sicherheit</span>
+      <h2>Qualifikation auf hohem Niveau</h2>
+      <p class="leise">Wir investieren gezielt in die Ausbildung und Sicherheit unseres Teams.</p>
+    </div>
+    <div class="raster drei">
+      <div class="kachel"><h3>{{symbol:stern}}Eigene Akademie</h3><p class="leise">In unserer Mitarbeiterakademie vermitteln wir alle wichtigen Arbeitsabläufe sowie umfassenden Gesundheits- und Arbeitsschutz.</p></div>
+      <div class="kachel"><h3>{{symbol:kalender}}Strukturierter Einstieg</h3><p class="leise">Neue Kolleginnen und Kollegen durchlaufen ein geplantes Onboarding, bevor sie selbstständig im Objekt arbeiten.</p></div>
+      <div class="kachel"><h3>{{symbol:sprache}}Sicherheit in vielen Sprachen</h3><p class="leise">Ein digitales Sicherheitsvideo in mehreren Sprachen sorgt dafür, dass alle die wichtigsten Regeln verstehen und anwenden.</p></div>
+    </div>
+  </div>
+</section>
+<section class="abschnitt" id="team">
+  <div class="huelle">
+    <div class="kopfzeile">
+      <span class="ueber">Team</span>
+      <h2>Ihre Ansprechpersonen</h2>
+      <p class="leise">Wir sind persönlich für Sie da – rufen Sie an oder schreiben Sie uns.</p>
+    </div>
+    {{baustein:team}}
+  </div>
+</section>
+{{> warum}}
+{{> aufruf}}

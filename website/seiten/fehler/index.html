@@ -1,0 +1,28 @@
+<!--seite {
+  "titel": "Nachricht nicht gesendet",
+  "beschreibung": "Das Formular konnte nicht gesendet werden.",
+  "nav": "kontakt",
+  "noindex": true
+} -->
+<section class="seitenkopf">
+  <div class="huelle text">
+    <h1>Das hat leider nicht geklappt</h1>
+    <p class="lead">Ihre Nachricht konnte nicht gesendet werden. Mit „Zurück“ im Browser kommen Sie wieder zu Ihren Eingaben.</p>
+  </div>
+</section>
+<section class="abschnitt">
+  <div class="huelle text">
+    <h2>Mögliche Gründe</h2>
+    <ul>
+      <li>Ein Pflichtfeld ist leer, oder die E-Mail-Adresse bzw. Telefonnummer ist nicht vollständig.</li>
+      <li>Für eine Anfrage brauchen wir eine E-Mail-Adresse oder eine Telefonnummer.</li>
+      <li>Es wurden kurz hintereinander sehr viele Nachrichten geschickt. Bitte versuchen Sie es in einer Stunde noch einmal.</li>
+      <li>Eine kurze technische Störung.</li>
+    </ul>
+    <p>Am schnellsten erreichen Sie uns direkt:</p>
+    <div class="knoepfe">
+      <a class="knopf" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
+      <a class="knopf zweit" href="mailto:{{firma.email}}">{{symbol:mail}}{{firma.email}}</a>
+    </div>
+  </div>
+</section>

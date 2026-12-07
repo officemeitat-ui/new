@@ -1,8 +1,10 @@
 node_modules
 dist/
+dist-website/
 .DS_Store
 *.log
 hochladen.json
+hochladen-website.json
 
 # lokale Prüfungen und Auslieferungspakete (nicht ins Repository)
 .pruefung/

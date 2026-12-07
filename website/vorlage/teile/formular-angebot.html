@@ -1,0 +1,41 @@
+<form class="formular" action="/anfrage.php" method="post" accept-charset="UTF-8">
+  <input type="hidden" name="art" value="angebot">
+  <div class="honig" aria-hidden="true"><label for="a-website">Bitte leer lassen</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="feld"><label for="a-name">Name</label><input id="a-name" name="name" type="text" autocomplete="name" required maxlength="100"></div>
+  <div class="feld"><label for="a-firma">Firma / Hausverwaltung <span class="opt">(optional)</span></label><input id="a-firma" name="firma" type="text" autocomplete="organization" maxlength="120"></div>
+  <div class="feld"><label for="a-email">E-Mail</label><input id="a-email" name="email" type="email" autocomplete="email" maxlength="160"></div>
+  <div class="feld"><label for="a-telefon">Telefon</label><input id="a-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></div>
+  <p class="klein ganz">Bitte E-Mail oder Telefon angeben, damit wir Sie erreichen.</p>
+  <fieldset class="feld ganz">
+    <legend>Was dürfen wir für Sie tun? <span class="opt">(optional)</span></legend>
+    {{baustein:leistungAuswahl}}
+  </fieldset>
+  <div class="feld"><label for="a-objekt">Objekt <span class="opt">(optional)</span></label>
+    <select id="a-objekt" name="objektart">
+      <option value="">Bitte wählen</option>
+      <option>Büro oder Geschäftslokal</option>
+      <option>Wohnhaus / Stiegenhaus</option>
+      <option>Ordination, Praxis oder Pflege</option>
+      <option>Gastronomie</option>
+      <option>Industrie oder Halle</option>
+      <option>Öffentliche Einrichtung</option>
+      <option>Privat</option>
+      <option>Sonstiges</option>
+    </select></div>
+  <div class="feld"><label for="a-ort">Ort des Objekts <span class="opt">(optional)</span></label><input id="a-ort" name="ort" type="text" maxlength="100" placeholder="z. B. 5400 Hallein"></div>
+  <div class="feld"><label for="a-flaeche">Fläche ca. <span class="opt">(optional)</span></label><input id="a-flaeche" name="flaeche" type="text" maxlength="40" placeholder="z. B. 350 m²"></div>
+  <div class="feld"><label for="a-haeufigkeit">Wie oft? <span class="opt">(optional)</span></label>
+    <select id="a-haeufigkeit" name="haeufigkeit">
+      <option value="">Bitte wählen</option>
+      <option>Täglich</option>
+      <option>Mehrmals pro Woche</option>
+      <option>Wöchentlich</option>
+      <option>14-tägig</option>
+      <option>Monatlich</option>
+      <option>Einmalig</option>
+      <option>Noch offen</option>
+    </select></div>
+  <div class="feld ganz"><label for="a-nachricht">Ihre Nachricht <span class="opt">(optional)</span></label><textarea id="a-nachricht" name="nachricht" rows="5" maxlength="4000"></textarea></div>
+  <p class="klein ganz">Wir verwenden Ihre Angaben nur, um Ihre Anfrage zu beantworten. Mehr dazu in der <a href="/datenschutzerklaerung/#formular">Datenschutzerklärung</a>.</p>
+  <div class="ganz"><button class="knopf" type="submit">Anfrage senden{{symbol:pfeil}}</button></div>
+</form>

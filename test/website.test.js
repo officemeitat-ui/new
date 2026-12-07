@@ -1,0 +1,253 @@
+// Website www.cleanos.at (website/, scripts/website.js): Bau, Seiten, Links, Sicherheit, Formular.
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, relative, sep } from 'node:path'
+import { after, before, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+import { adresseVon, baue, dateiVon, einstellungenPhp, htaccessFuer, leseSeite, QUELLE } from '../scripts/website.js'
+import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
+import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
+
+const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
+let ziel
+let ergebnis
+const alle = (dir, basis = dir) =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? alle(join(dir, e.name), basis) : [relative(basis, join(dir, e.name)).split(sep).join('/')]))
+const html = (url) => readFileSync(join(ziel, dateiVon(url)), 'utf8')
+
+before(async () => {
+  ziel = mkdtempSync(join(tmpdir(), 'website-'))
+  ergebnis = await baue({ ziel, leise: true, datum: '2026-12-07' })
+})
+after(() => rmSync(ziel, { recursive: true, force: true }))
+
+test('Website: Adressen aus Dateinamen', () => {
+  assert.equal(adresseVon('index.html'), '/')
+  assert.equal(adresseVon('kontakt/index.html'), '/kontakt/')
+  assert.equal(adresseVon('leistungen/winterdienst.html'), '/leistungen/winterdienst/')
+  assert.equal(adresseVon('404.html'), '/404.html')
+  assert.equal(dateiVon('/leistungen/winterdienst/'), 'leistungen/winterdienst/index.html')
+  assert.throws(() => leseSeite('<h1>x</h1>', 'x.html'), /seite/)
+  assert.throws(() => leseSeite('<!--seite {"titel":"x"} -->', 'x.html'), /beschreibung/)
+})
+
+test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
+  const urls = ergebnis.seiten.map((s) => s.url)
+  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html'])
+    assert.ok(urls.includes(u), `fehlt: ${u}`)
+  const text = urls.map(html).join(' ')
+  // Inhalte der bisherigen WordPress-Seite dürfen nicht verloren gehen
+  for (const w of ['Stiegenhausreinigung', 'Aufzugswart', '24/7', 'HVLP', 'Bauendreinigung', 'Industriereinigung', 'Kristallisation', 'Tiefgarage', 'Photovoltaik', 'HACCP', 'Mietmatten', 'flooros.at', 'Mitarbeiterakademie', 'Raphael Wodnar', 'Carina Auer-Janschitz', 'Eva Sturm', 'Wiestal Landesstraße 45', 'ATU81157427'])
+    assert.ok(text.includes(w), `Inhalt fehlt: ${w}`)
+})
+
+test('Website: jede Seite mit Titel, Beschreibung, einer h1, Sprache und passender robots-Angabe', () => {
+  for (const { url } of ergebnis.seiten) {
+    const h = html(url)
+    assert.match(h, /^<!doctype html>\n<html lang="de-AT">/, url)
+    assert.match(h, /<title>[^<]{10,}<\/title>/, url)
+    assert.match(h, /<meta name="description" content="[^"]{30,}">/, url)
+    assert.equal(h.match(/<h1[ >]/g)?.length, 1, `${url}: genau eine h1`)
+    const noindex = /noindex/.test(h.match(/<meta name="robots" content="([^"]+)"/)[1])
+    assert.equal(noindex, ['/danke/', '/karriere/danke/', '/fehler/', '/404.html'].includes(url), `${url}: robots`)
+    assert.equal(h.includes('rel="canonical"'), !noindex, `${url}: canonical`)
+    const titel = h.match(/<title>([^<]+)</)[1]
+    assert.ok(titel.length <= 90, `${url}: Titel zu lang (${titel.length})`)
+  }
+})
+
+test('Website: keine fremden Quellen, kein Skript, kein style-Attribut, Bilder mit Maßen und alt', () => {
+  for (const { url } of ergebnis.seiten) {
+    const h = html(url)
+    assert.doesNotMatch(h, /<script(?![^>]*application\/ld\+json)/, `${url}: Skript`)
+    assert.doesNotMatch(h, /\sstyle="/, `${url}: style-Attribut (CSP)`)
+    assert.doesNotMatch(h, /\s(src|srcset)="(https?:)?\/\//, `${url}: fremde Quelle`)
+    assert.doesNotMatch(h, /<link[^>]+href="https?:\/\/(?!www\.cleanos\.at)/, `${url}: fremdes Stylesheet/Font`)
+    assert.doesNotMatch(h.replace(/<style>[\s\S]*?<\/style>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), /\{\{|\}\}|<bild\s/, `${url}: Platzhalter nicht ersetzt`)
+    for (const img of h.match(/<img [^>]+>/g) || []) {
+      assert.match(img, / width="\d+" height="\d+"/, `${url}: ${img}`)
+      assert.match(img, / alt="/, `${url}: ${img}`)
+    }
+  }
+})
+
+test('Website: alle internen Links und Bilder zeigen auf vorhandene Dateien', () => {
+  const vorhanden = new Set(alle(ziel))
+  for (const { url } of ergebnis.seiten) {
+    const h = html(url)
+    for (const [, ziel2] of h.matchAll(/\s(?:href|src)="(\/[^"#?]*)/g)) {
+      const datei = ziel2.endsWith('/') ? `${ziel2.slice(1)}index.html` : ziel2.slice(1)
+      assert.ok(vorhanden.has(datei) || ziel2 === '/anfrage.php', `${url}: Link ins Leere ${ziel2}`)
+    }
+    for (const [, set] of h.matchAll(/srcset="([^"]+)"/g))
+      for (const teil of set.split(',')) assert.ok(vorhanden.has(teil.trim().split(' ')[0].slice(1)), `${url}: ${teil}`)
+    for (const [, pfad, id] of h.matchAll(/href="(\/[^"#]*)#([a-z-]+)"/g))
+      assert.match(readFileSync(join(ziel, dateiVon(pfad)), 'utf8'), new RegExp(`id="${id}"`), `${url}: Sprungmarke ${pfad}#${id} fehlt`)
+  }
+})
+
+test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {
+  assert.ok(ergebnis.cssBytes < 20000, `CSS ${ergebnis.cssBytes} B`)
+  for (const s of ergebnis.seiten) assert.ok(s.gzip < 15000, `${s.url}: ${s.gzip} B komprimiert`)
+  // Bild im sichtbaren Bereich: sofort und mit Vorrang, die übrigen erst beim Scrollen
+  const start = html('/')
+  assert.match(start, /<img [^>]*start-1024[^>]*fetchpriority="high"/)
+  assert.ok((start.match(/loading="lazy"/g) || []).length >= 6)
+  for (const d of alle(join(ziel, 'bilder'))) assert.ok(statSync(join(ziel, 'bilder', d)).size < 150000, `Bild zu groß: ${d}`)
+})
+
+test('Website: CSP erlaubt genau das eingebettete Stylesheet (Hash stimmt)', () => {
+  const ht = readFileSync(join(ziel, '.htaccess'), 'utf8')
+  const css = html('/').match(/<style>([\s\S]*?)<\/style>/)[1]
+  const hash = `sha256-${createHash('sha256').update(css).digest('base64')}`
+  assert.ok(ht.includes(`style-src '${hash}'`), 'Hash in .htaccess passt nicht zum CSS')
+  assert.match(ht, /default-src 'none'/)
+  assert.match(ht, /form-action 'self'/)
+  // Alle Seiten haben dasselbe CSS (ein Hash für alle)
+  for (const { url } of ergebnis.seiten) assert.equal(html(url).match(/<style>([\s\S]*?)<\/style>/)[1], css, url)
+})
+
+test('Website: .htaccess leitet alte WordPress-Adressen weiter, nur für die eigene Domain', () => {
+  const ht = readFileSync(join(ziel, '.htaccess'), 'utf8')
+  assert.match(ht, /RewriteRule \^unterhaltsreinigung1\/\?\$ \/leistungen\/unterhaltsreinigung\/ \[R=301,L,NE\]/)
+  assert.match(ht, /RewriteRule \^team\/\?\$ \/unternehmen\/#team \[R=301,L,NE\]/)
+  assert.match(ht, /RewriteRule \^schmutzmatten\/\?\$ \/leistungen\/schmutzmatten\/ /)
+  assert.match(ht, /RewriteCond %\{HTTP_HOST\} \^cleanos\\\.at\$ \[NC\]\n {2}RewriteRule \^ https:\/\/www\.cleanos\.at%\{REQUEST_URI\}/)
+  // Sprungmarke: genau so viele Regeln überspringen, wie danach nur für die Domain gelten
+  const [, n] = ht.match(/\[S=(\d+)\]/)
+  const danach = ht.slice(ht.indexOf('[S=')).split('</IfModule>')[0]
+  assert.equal((danach.match(/^\s*RewriteRule /gm) || []).length, Number(n))
+  // Kein X-Frame-Options und keine Sperre von .json: würde die App in einem Unterordner stören
+  assert.doesNotMatch(ht, /X-Frame-Options|\.json/)
+  assert.throws(() => htaccessFuer({ cssHash: 'sha256-x', weiterleitungen: { 'alt seite': '/' }, domain: 'https://www.cleanos.at' }), /Pfade/)
+})
+
+test('Website: sitemap.xml und robots.txt nur mit öffentlichen Seiten', () => {
+  const sm = readFileSync(join(ziel, 'sitemap.xml'), 'utf8')
+  assert.match(sm, /<loc>https:\/\/www\.cleanos\.at\/<\/loc><lastmod>2026-12-07<\/lastmod>/)
+  assert.match(sm, /leistungen\/winterdienst\//)
+  assert.doesNotMatch(sm, /danke|fehler|404/)
+  assert.match(readFileSync(join(ziel, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.cleanos\.at\/sitemap\.xml/)
+})
+
+test('Website: strukturierte Daten ohne offene Angaben', () => {
+  const ld = JSON.parse(html('/').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])
+  assert.equal(ld['@type'], 'LocalBusiness')
+  assert.equal(ld.address.postalCode, '5400')
+  assert.equal(ld.vatID, 'ATU81157427')
+  assert.doesNotMatch(JSON.stringify(ld), /⟨/)
+  const bc = [...html('/leistungen/winterdienst/').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+  assert.deepEqual(bc.find((j) => j['@type'] === 'BreadcrumbList').itemListElement.map((i) => i.name), ['Start', 'Leistungen', 'Winterdienst'])
+})
+
+test('Website: offene Angaben (⟨…⟩) werden gemeldet, streng bricht ab', async () => {
+  // In firma.json ist die Firmenbuchnummer noch offen: steht auf dem Impressum
+  const offen = ergebnis.offen.map((o) => o.text)
+  if (offen.length) {
+    assert.ok(ergebnis.offen.every((o) => o.seiten.length > 0))
+    const z2 = mkdtempSync(join(tmpdir(), 'website-'))
+    try {
+      await assert.rejects(baue({ ziel: z2, leise: true, streng: true }), /offene Angabe/)
+    } finally {
+      rmSync(z2, { recursive: true, force: true })
+    }
+  }
+})
+
+test('Website: Formular-Einstellungen aus firma.json, Adressen geprüft', () => {
+  const php = einstellungenPhp({ name: 'Cleanos GmbH', kurzname: 'Cleanos', email: 'office@cleanos.at', formular: { angebot: ['office@cleanos.at'], bewerbung: 'verwaltung@cleanos.at' } })
+  assert.match(php, /^<\?php\n/)
+  assert.match(php, /verwaltung@cleanos\.at/)
+  assert.throws(() => einstellungenPhp({ name: 'x', email: 'office@cleanos.at', formular: { angebot: ['kein-mail'] } }), /keine E-Mail/)
+  assert.ok(existsSync(join(ziel, 'privat', '.htaccess')))
+  assert.match(readFileSync(join(ziel, 'privat', '.htaccess'), 'utf8'), /Require all denied/)
+})
+
+test('Website hochladen: Reihenfolge, eigener Ordner, App und WordPress erkannt', () => {
+  const r = reihenfolge(['index.html', '.htaccess', 'kontakt/index.html', 'bilder/a.1234abcd.webp', 'anfrage.php', 'privat/einstellungen.php', 'favicon.ico', 'sitemap.xml'])
+  assert.equal(r[0], 'bilder/a.1234abcd.webp')
+  assert.deepEqual(r.slice(-3), ['kontakt/index.html', '.htaccess', 'index.html'])
+  assert.ok(r.indexOf('anfrage.php') < r.indexOf('kontakt/index.html'))
+  assert.throws(() => websiteZugang({ app: { host: 'ftp.x.at', benutzer: 'u', ordner: '/app' }, env: {} }), /Zielordner/)
+  assert.throws(() => websiteZugang({ website: { host: 'ftp.x.at', benutzer: 'u', ordner: '/app/' }, app: { host: 'ftp.x.at', ordner: '/app' }, env: {} }), /Ordner der App/)
+  const z = websiteZugang({ website: { ordner: '/website' }, app: { host: 'ftp.x.at', benutzer: 'u', ordner: '/app' }, env: {} })
+  assert.deepEqual([z.host, z.benutzer, z.ordner, z.sicher], ['ftp.x.at', 'u', '/website', true])
+  assert.deepEqual(zielPruefen(['wp-config.php', '.htaccess', 'index.php']), { app: false, wordpress: true, htaccess: true })
+  assert.equal(zielPruefen(['.htaccess', 'index.html'], `# ${APP_MARKE}`).app, true)
+})
+
+// ---------- Formular (PHP), nur wenn PHP installiert ist ----------
+
+const php = spawnSync('php', ['-v'], { encoding: 'utf8' })
+const mitPhp = php.status === 0
+const anfrage = join(QUELLE, 'php', 'anfrage.php')
+function phpLauf(code, eingabe) {
+  const r = spawnSync('php', ['-d', 'display_errors=stderr', '-r', `define('CLEANOS_TEST', 1); require ${JSON.stringify(anfrage)}; $in = json_decode(stream_get_contents(STDIN), true); ${code}`], { input: JSON.stringify(eingabe), encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stderr)
+  assert.equal(r.stderr, '', r.stderr)
+  return JSON.parse(r.stdout)
+}
+
+test('Formular (PHP): Syntax', { skip: !mitPhp && 'PHP nicht installiert' }, () => {
+  const r = spawnSync('php', ['-l', anfrage], { encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stdout + r.stderr)
+})
+
+test('Formular (PHP): Pflichtfelder, Kontaktweg, Spam', { skip: !mitPhp && 'PHP nicht installiert' }, () => {
+  const p = (post) => phpLauf('echo json_encode(cleanos_pruefen($in));', post)
+  const gut = p({ art: 'angebot', name: 'Maria Huber', telefon: '0664 123 45 67', 'leistungen[]': [], leistungen: ['Winterdienst', 'Hausbetreuung'], nachricht: 'Zeile 1\r\nZeile 2' })
+  assert.deepEqual(gut.fehler, [])
+  assert.equal(gut.spam, false)
+  assert.equal(gut.daten['Gewünschte Leistungen'], 'Winterdienst, Hausbetreuung')
+  assert.equal(gut.daten.Nachricht, 'Zeile 1\nZeile 2')
+  assert.deepEqual(p({ art: 'angebot', name: 'Maria' }).fehler, ['kontakt'])
+  assert.deepEqual(p({ art: 'angebot', name: '', email: 'kaputt' }).fehler.sort(), ['email', 'kontakt', 'name'])
+  assert.deepEqual(p({ art: 'bewerbung', name: 'Ana', email: 'ana@example.at' }).fehler, ['telefon'])
+  assert.deepEqual(p({ art: 'irgendwas', name: 'x' }).fehler, ['art'])
+  assert.equal(p({ art: 'angebot', name: 'Bot', email: 'b@example.at', website: 'http://spam' }).spam, true)
+  assert.equal(p({ art: 'angebot', name: 'Bot', email: 'b@example.at', nachricht: 'http://a http://b www.c http://d' }).spam, true)
+  // Felder als Liste statt Text (manipuliert) werden leer, nicht zum Fehler
+  assert.deepEqual(p({ art: 'angebot', name: ['x'], email: 'a@example.at' }).fehler, ['name'])
+})
+
+test('Formular (PHP): Mail ohne Kopfzeilen-Einschleusung, Antwort an die anfragende Person', { skip: !mitPhp && 'PHP nicht installiert' }, () => {
+  const cfg = { angebot: ['office@cleanos.at'], bewerbung: ['verwaltung@cleanos.at'], absender: 'office@cleanos.at', absenderName: 'Cleanos Website' }
+  const cfgPhp = `json_decode('${JSON.stringify(cfg)}', true)`
+  const m = phpLauf(`echo json_encode(cleanos_mail(cleanos_pruefen($in), ${cfgPhp}, 'www.cleanos.at', '07.12.2026 um 10:00 Uhr'));`, {
+    art: 'angebot',
+    name: 'Eve\r\nBcc: opfer@example.com',
+    email: 'eve@example.at\r\nBcc: opfer@example.com',
+    telefon: '0662 123456',
+  })
+  // Die manipulierte E-Mail-Adresse ist ungültig, der Name ohne Zeilenumbruch
+  assert.doesNotMatch(m.kopf, /\r\nBcc:/i)
+  assert.doesNotMatch(m.kopf, /Reply-To/)
+  const m2 = phpLauf(`echo json_encode(cleanos_mail(cleanos_pruefen($in), ${cfgPhp}, 'www.cleanos.at', '07.12.2026 um 10:00 Uhr'));`, {
+    art: 'bewerbung',
+    name: 'Ana Popescu',
+    telefon: '0660 0001101',
+    email: 'ana@example.at',
+    zeiten: ['Früh', 'Abends'],
+  })
+  assert.equal(m2.an, 'verwaltung@cleanos.at')
+  assert.match(m2.betreff, /^=\?UTF-8\?B\?/)
+  assert.equal(Buffer.from(m2.betreff.slice(10, -2), 'base64').toString('utf8'), 'Bewerbung über die Website: Ana Popescu')
+  assert.match(m2.kopf, /Reply-To: Ana Popescu <ana@example\.at>/)
+  assert.match(m2.kopf, /From: Cleanos Website <office@cleanos\.at>/)
+  assert.match(m2.text, /Mögliche Arbeitszeiten: +Früh, Abends/)
+})
+
+test('Formular (PHP): höchstens N Anfragen je Stunde und Adresse', { skip: !mitPhp && 'PHP nicht installiert' }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'zaehler-'))
+  try {
+    const r = phpLauf(`$o=[]; foreach ([1000,1001,1002,1003] as $t) { $o[] = cleanos_darf($in['dir'], '203.0.113.5', 3, $t); } $o[] = cleanos_darf($in['dir'], '203.0.113.6', 3, 1003); $o[] = cleanos_darf($in['dir'], '203.0.113.5', 3, 1000 + 3601); echo json_encode($o);`, { dir })
+    assert.deepEqual(r, [true, true, true, false, true, true])
+    // gespeichert wird nur ein Hash, nie die IP-Adresse
+    for (const f of readdirSync(dir)) assert.doesNotMatch(readFileSync(join(dir, f), 'utf8') + f, /203\.0\.113/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})

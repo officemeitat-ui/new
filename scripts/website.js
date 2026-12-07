@@ -1,0 +1,549 @@
+// Baut die Website www.cleanos.at aus website/ nach dist-website/ (statisch, ohne WordPress).
+//
+//   npm run website                 bauen, offene Angaben (⟨…⟩) werden gemeldet
+//   npm run website -- --streng     bricht ab, solange eine Seite noch ⟨…⟩ enthält
+//   npm run website:vorschau        bauen und unter http://localhost:8090 ansehen
+//
+// Was beim Bau passiert (alles ohne zusätzliche Pakete außer esbuild zum Minimieren des CSS):
+// - Seiten aus website/seiten/ in die Vorlage website/vorlage/seite.html setzen,
+//   Platzhalter {{firma.…}}, {{seite.…}}, {{symbol:…}}, {{baustein:…}}, {{> teil}} und <bild …> ersetzen.
+// - CSS minimieren und in jede Seite einbetten (keine zusätzliche Anfrage); sein Hash kommt in die
+//   Content-Security-Policy, so ist kein anderes Stylesheet und kein Skript erlaubt.
+// - Bilder mit Inhalts-Hash im Namen kopieren (ein Jahr cachebar), AVIF mit WebP als Rückfall.
+// - .htaccess (HTTPS, Weiterleitungen der alten WordPress-Adressen, Cache, Kompression, Sicherheit),
+//   sitemap.xml, robots.txt und das Formular (anfrage.php mit privat/einstellungen.php).
+import { createHash } from 'node:crypto'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { dirname, extname, join, relative, resolve, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
+import { symbol } from '../website/vorlage/symbole.js'
+
+const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
+export const QUELLE = join(root, 'website')
+export const ZIEL = join(root, 'dist-website')
+export const MARKE = 'Website www.cleanos.at (statisch)'
+const PLATZHALTER = /⟨[^⟩]*⟩/g
+const IST_PLATZHALTER = /⟨[^⟩]*⟩/
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const wert = (obj, pfad) => pfad.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj)
+const hash8 = (buf) => createHash('sha256').update(buf).digest('hex').slice(0, 8)
+
+// ---------- Quellen lesen ----------
+
+function dateienIn(dir, basis = dir) {
+  if (!existsSync(dir)) return []
+  const out = []
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name)
+    if (e.isDirectory()) out.push(...dateienIn(p, basis))
+    else if (e.isFile()) out.push(relative(basis, p).split(sep).join('/'))
+  }
+  return out.sort()
+}
+
+/** Adresse einer Seite aus ihrem Dateinamen: index.html → /, a/index.html → /a/, a/b.html → /a/b/, 404.html → /404.html */
+export function adresseVon(datei) {
+  if (datei === '404.html') return '/404.html'
+  if (datei === 'index.html') return '/'
+  if (datei.endsWith('/index.html')) return `/${datei.slice(0, -'index.html'.length)}`
+  return `/${datei.slice(0, -'.html'.length)}/`
+}
+/** Datei im Bau zu einer Adresse */
+export const dateiVon = (url) => (url.endsWith('/') ? `${url.slice(1)}index.html` : url.slice(1))
+
+/** Kopf einer Seitendatei: <!--seite { … } --> */
+export function leseSeite(text, datei = '') {
+  const m = text.match(/^\s*<!--seite\s+([\s\S]*?)-->\s*/)
+  if (!m) throw new Error(`${datei}: Am Anfang fehlt <!--seite { "titel": …, "beschreibung": … } -->`)
+  let meta
+  try {
+    meta = JSON.parse(m[1])
+  } catch (err) {
+    throw new Error(`${datei}: Kopf ist kein gültiges JSON (${err.message})`)
+  }
+  for (const k of ['titel', 'beschreibung']) if (!meta[k]) throw new Error(`${datei}: Im Kopf fehlt „${k}“`)
+  return { meta, html: text.slice(m[0].length) }
+}
+
+export function ladeQuellen(quelle = QUELLE) {
+  const json = (p) => JSON.parse(readFileSync(join(quelle, p), 'utf8'))
+  const firma = json('firma.json')
+  firma.telefonLink = String(firma.telefon || '').replace(/[^\d+]/g, '')
+  const teile = Object.fromEntries(dateienIn(join(quelle, 'vorlage', 'teile')).map((d) => [d.replace(/\.html$/, ''), readFileSync(join(quelle, 'vorlage', 'teile', d), 'utf8')]))
+  const seiten = dateienIn(join(quelle, 'seiten'))
+    .filter((d) => d.endsWith('.html'))
+    .map((d) => ({ datei: d, url: adresseVon(d), ...leseSeite(readFileSync(join(quelle, 'seiten', d), 'utf8'), d) }))
+  return {
+    quelle,
+    firma,
+    leistungen: json('leistungen.json'),
+    bilder: json('bilder/bilder.json'),
+    css: readFileSync(join(quelle, 'vorlage', 'stil.css'), 'utf8'),
+    vorlage: readFileSync(join(quelle, 'vorlage', 'seite.html'), 'utf8'),
+    teile,
+    seiten,
+  }
+}
+
+// ---------- Bausteine ----------
+
+/** Bilder mit Hash im Namen: { 'start-640.avif': 'bilder/start-640.1a2b3c4d.avif', … } */
+export function bilderPlan(quelle) {
+  const dir = join(quelle, 'bilder')
+  const fest = new Set(['bilder.json', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png'])
+  const plan = {}
+  for (const d of dateienIn(dir)) {
+    if (fest.has(d)) continue
+    const ext = extname(d)
+    plan[d] = `bilder/${d.slice(0, -ext.length)}.${hash8(readFileSync(join(dir, d)))}${ext}`
+  }
+  return plan
+}
+
+function bildPfad(ctx, datei) {
+  const p = ctx.plan[datei]
+  if (!p) throw new Error(`Bild ${datei} fehlt in website/bilder/ (website/werkzeug/bilder.py laufen lassen)`)
+  return `/${p}`
+}
+
+/** <bild name="start" alt="…" groessen="(min-width: 900px) 50vw, 100vw" sofort> → <picture> mit AVIF und WebP */
+export function bildHtml(ctx, attr) {
+  const info = ctx.bilder[attr.name]
+  if (!info) throw new Error(`<bild name="${attr.name}">: unbekanntes Bild (website/bilder/bilder.json)`)
+  if (attr.alt == null) throw new Error(`<bild name="${attr.name}">: alt fehlt (leer lassen nur bei reiner Zierde: alt="")`)
+  const [vb, vh] = info.verhaeltnis
+  const breiten = info.breiten
+  const mitte = breiten[Math.min(1, breiten.length - 1)]
+  const hoehe = Math.round((vh * mitte) / vb)
+  const sizes = attr.groessen || '100vw'
+  const set = (ext) => breiten.map((b) => `${bildPfad(ctx, `${attr.name}-${b}.${ext}`)} ${b}w`).join(', ')
+  const laden = 'sofort' in attr ? ' fetchpriority="high"' : ' loading="lazy"'
+  const klasse = attr.klasse ? ` class="${esc(attr.klasse)}"` : ''
+  const img = `<img src="${bildPfad(ctx, `${attr.name}-${mitte}.webp`)}" srcset="${set('webp')}" sizes="${esc(sizes)}" width="${mitte}" height="${hoehe}" alt="${esc(attr.alt)}"${laden} decoding="async"${klasse}>`
+  if (info.nurWebp) return img
+  return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${esc(sizes)}">${img}</picture>`
+}
+
+function attribute(text) {
+  const attr = {}
+  for (const m of text.matchAll(/([a-z-]+)(?:="([^"]*)")?/g)) attr[m[1]] = m[2] ?? ''
+  return attr
+}
+
+function minimiereHtml(html) {
+  return html
+    .replace(/<!--(?!\[)[\s\S]*?-->/g, '')
+    .replace(/\n\s+/g, '\n')
+    .replace(/\n{2,}/g, '\n')
+    .trim()
+}
+
+function minimiereCssEinfach(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>])\s*/g, '$1')
+    .replace(/:\s+/g, ':')
+    .replace(/;}/g, '}')
+    .trim()
+}
+
+async function minimiereCss(css) {
+  try {
+    const { transform } = await import('esbuild')
+    const r = await transform(css, { loader: 'css', minify: true, target: ['chrome100', 'safari15', 'firefox100'] })
+    return r.code.trim()
+  } catch {
+    return minimiereCssEinfach(css)
+  }
+}
+
+const jahr = () => new Date().getFullYear()
+
+function bausteine(ctx, seite) {
+  const { firma, leistungen } = ctx
+  const aktiv = (key) => (seite.meta.nav === key ? ' aria-current="page"' : '')
+  const karte = (l) => {
+    const bild = l.bild
+      ? bildHtml(ctx, { name: l.bild, alt: '', groessen: '(min-width: 1150px) 360px, (min-width: 700px) 45vw, 100vw' })
+      : `<div class="bildersatz">${symbol(l.symbol)}</div>`
+    return `<article class="karte">${bild}<div class="inhalt"><h3>${esc(l.titel)}</h3><p>${esc(l.kurz)}</p><a class="mehr" href="${l.pfad}">Mehr erfahren<span class="unsichtbar"> über ${esc(l.titel)}</span>${symbol('pfeil')}</a></div></article>`
+  }
+  const breadcrumb = () => {
+    if (!seite.meta.pfad) return []
+    return [['Start', '/'], ...seite.meta.pfad, [seite.meta.titel, seite.url]]
+  }
+  const jsonld = []
+  if (seite.meta.firmendaten) {
+    const a = firma.adresse
+    const daten = {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      '@id': `${firma.domain}/#firma`,
+      name: firma.name,
+      description: `${firma.slogan} in ${firma.einsatzgebiet}`,
+      url: `${firma.domain}/`,
+      logo: `${firma.domain}${bildPfad(ctx, 'logo-ganz-440.png')}`,
+      image: `${firma.domain}${bildPfad(ctx, 'teilen.jpg')}`,
+      telephone: firma.telefon,
+      email: firma.email,
+      address: { '@type': 'PostalAddress', streetAddress: a.strasse, postalCode: a.plz, addressLocality: a.ort, addressCountry: 'AT' },
+      areaServed: firma.einsatzgebiet,
+      foundingDate: String(firma.gegruendet || ''),
+      founder: firma.gruender ? { '@type': 'Person', name: firma.gruender } : undefined,
+      vatID: firma.recht?.uid,
+      hasMap: a.karte,
+      makesOffer: leistungen.map((l) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: l.titel, url: `${firma.domain}${l.pfad}` } })),
+    }
+    // leere und noch offene Angaben (⟨…⟩) nicht an Suchmaschinen geben
+    jsonld.push(JSON.parse(JSON.stringify(daten, (k, v) => (typeof v === 'string' && (v === '' || IST_PLATZHALTER.test(v)) ? undefined : v))))
+  }
+  const pfad = breadcrumb()
+  if (pfad.length) {
+    jsonld.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: pfad.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${firma.domain}${url}` })),
+    })
+  }
+  const nav = [
+    ['leistungen', '/leistungen/', 'Leistungen'],
+    ['unternehmen', '/unternehmen/', 'Unternehmen'],
+    ['karriere', '/karriere/', 'Karriere'],
+    ['kontakt', '/kontakt/', 'Kontakt'],
+  ]
+  const zahl = (dd, dt) => `<div><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>`
+  return {
+    css: () => ctx.cssMin,
+    kanonisch: () => (seite.meta.noindex ? '' : `<link rel="canonical" href="${esc(seite.voll)}">`),
+    jsonld: () => jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n'),
+    leisteOrt: () => esc([firma.meisterbetrieb ? 'Meisterbetrieb' : '', firma.einsatzgebiet].filter(Boolean).join(' · ')),
+    logoKopf: () => {
+      const [b, h] = ctx.bilder.logo.verhaeltnis
+      return `<img src="${bildPfad(ctx, 'logo-150.webp')}" srcset="${bildPfad(ctx, 'logo-150.webp')} 1x, ${bildPfad(ctx, 'logo-300.webp')} 2x" width="112" height="${Math.round((112 * h) / b)}" alt="${esc(firma.kurzname)}" fetchpriority="high">`
+    },
+    logoFuss: () => {
+      const [b, h] = ctx.bilder['logo-ganz'].verhaeltnis
+      return `<img src="${bildPfad(ctx, 'logo-ganz-220.webp')}" srcset="${bildPfad(ctx, 'logo-ganz-220.webp')} 1x, ${bildPfad(ctx, 'logo-ganz-440.webp')} 2x" width="170" height="${Math.round((170 * h) / b)}" alt="${esc(firma.kurzname)} – ${esc(firma.slogan)}" loading="lazy">`
+    },
+    navigation: () =>
+      `<nav class="nav" aria-label="Hauptmenü">${nav.map(([k, href, text]) => `<a href="${href}"${aktiv(k)}>${text}</a>`).join('')}<a class="knopf" href="/kontakt/#anfrage">Angebot anfordern</a></nav>`,
+    menueSymbole: () => `<span class="s-auf">${symbol('menue')}</span><span class="s-zu">${symbol('schliessen')}</span>`,
+    menue: () =>
+      `<nav aria-label="Menü">${nav
+        .map(([k, href, text]) => `<a href="${href}"${aktiv(k)}>${text}</a>${k === 'leistungen' ? leistungen.map((l) => `<a class="unter" href="${l.pfad}"${seite.url === l.pfad ? ' aria-current="page"' : ''}>${esc(l.titel)}</a>`).join('') : ''}`)
+        .join('')}<a class="knopf" href="/kontakt/#anfrage">Angebot anfordern</a></nav>`,
+    fussLeistungen: () => `<ul>${leistungen.map((l) => `<li><a href="${l.pfad}">${esc(l.titel)}</a></li>`).join('')}</ul>`,
+    jahr: () => String(jahr()),
+    meisterText: () => (firma.meisterbetrieb ? ' · Meisterbetrieb' : ''),
+    leistungenKarten: () => `<div class="raster">${leistungen.map(karte).join('')}</div>`,
+    weitereLeistungen: () => `<div class="raster drei">${leistungen.filter((l) => l.pfad !== seite.url).slice(0, 3).map(karte).join('')}</div>`,
+    pfad: () =>
+      pfad.length
+        ? `<nav class="pfad" aria-label="Sie sind hier"><ol>${pfad.map(([name, url], i) => (i === pfad.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${url}">${esc(name)}</a></li>`)).join('')}</ol></nav>`
+        : '',
+    zahlen: () =>
+      `<dl class="zahlen">${[
+        firma.gegruendet ? zahl(`seit ${firma.gegruendet}`, 'für unsere Kunden im Einsatz') : '',
+        firma.mitarbeitende ? zahl(String(firma.mitarbeitende), 'Mitarbeiterinnen und Mitarbeiter') : '',
+        firma.meisterbetrieb ? zahl('Meisterbetrieb', 'Gebäudereinigung mit Meisterprüfung') : '',
+        zahl('24/7', 'Notrufnummer für betreute Häuser'),
+      ].join('')}</dl>`,
+    team: () =>
+      `<div class="team">${firma.team
+        .map((p) => {
+          const bild = p.bild
+            ? bildHtml(ctx, { name: p.bild, alt: `Porträt ${p.name}`, groessen: '(min-width: 760px) 240px, 50vw' })
+            : `<div class="initialen" aria-hidden="true">${esc(
+                p.name
+                  .split(/[\s-]+/)
+                  .map((w) => w[0])
+                  .slice(0, 2)
+                  .join(''),
+              )}</div>`
+          return `<article class="person">${bild}<div><h3>${esc(p.name)}</h3><p>${esc(p.rolle)}</p><a href="mailto:${esc(p.email)}">${esc(p.email)}</a><a href="tel:${firma.telefonLink}">${esc(firma.telefon)}</a></div></article>`
+        })
+        .join('')}</div>`,
+    stellen: () => {
+      const stellen = firma.stellen || []
+      if (!stellen.length) return ''
+      for (const s of stellen) if (!s.gehalt) throw new Error(`Stelle „${s.titel}“: gehalt fehlt (KV-Mindestentgelt und Überzahlungsbereitschaft, § 9 Abs. 2 GlBG)`)
+      return `<h2>Offene Stellen</h2><div class="raster">${stellen
+        .map((s) => `<article class="kachel"><h3>${symbol('team')}${esc(s.titel)}</h3><p class="leise">${esc([s.ort, s.umfang].filter(Boolean).join(' · '))}</p><p>${esc(s.text)}</p><p class="klein leise">${esc(s.gehalt)}</p></article>`)
+        .join('')}</div>`
+    },
+    leistungAuswahl: () => `<div class="wahl">${leistungen.map((l) => `<label><input type="checkbox" name="leistungen[]" value="${esc(l.titel)}">${esc(l.titel)}</label>`).join('')}</div>`,
+    adresseZeile: () => esc(`${firma.adresse.strasse}, ${firma.adresse.plz} ${firma.adresse.ort}`),
+    oeffnungszeiten: () => (firma.oeffnungszeiten ? `<p>${symbol('uhr')}<span>${esc(firma.oeffnungszeiten)}</span></p>` : ''),
+    flooros: () => (firma.partner?.matten ? `<a href="${esc(firma.partner.matten.url)}" rel="noopener">${esc(firma.partner.matten.url.replace(/^https?:\/\//, ''))}</a>` : ''),
+  }
+}
+
+// ---------- Seite zusammensetzen ----------
+
+function teileEinsetzen(html, teile, tiefe = 0) {
+  if (tiefe > 5) throw new Error('Teile verschachteln sich zu tief (Schleife?)')
+  return html.replace(/\{\{>\s*([a-z0-9-]+)\s*\}\}/g, (_, name) => {
+    if (!(name in teile)) throw new Error(`Teil „${name}“ fehlt (website/vorlage/teile/${name}.html)`)
+    return teileEinsetzen(teile[name], teile, tiefe + 1)
+  })
+}
+
+export function rendereSeite(ctx, seite) {
+  const { firma } = ctx
+  const voll = `${firma.domain}${seite.url === '/404.html' ? '/' : seite.url}`
+  const s = {
+    ...seite,
+    voll,
+    meta: seite.meta,
+  }
+  const seiteDaten = {
+    ...seite.meta,
+    url: voll,
+    vollerTitel: seite.meta.vollerTitel || `${seite.meta.titel} | ${firma.name}`,
+    robots: seite.meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
+    teilenBild: `${firma.domain}${bildPfad(ctx, 'teilen.jpg')}`,
+  }
+  const b = bausteine(ctx, s)
+  let html = teileEinsetzen(ctx.vorlage.replace('{{inhalt}}', () => seite.html), ctx.teile)
+  html = html.replace(/<bild\s([^>]*)>/g, (_, a) => bildHtml(ctx, attribute(a)))
+  html = html.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (_, ausdruck) => {
+    if (ausdruck.startsWith('symbol:')) return symbol(ausdruck.slice(7))
+    if (ausdruck.startsWith('baustein:')) {
+      const f = b[ausdruck.slice(9)]
+      if (!f) throw new Error(`${seite.datei}: Baustein „${ausdruck.slice(9)}“ gibt es nicht`)
+      return f()
+    }
+    const [bereich, ...rest] = ausdruck.split('.')
+    const quelle = bereich === 'firma' ? firma : bereich === 'seite' ? seiteDaten : null
+    if (!quelle) throw new Error(`${seite.datei}: unbekannter Platzhalter {{${ausdruck}}}`)
+    const v = wert(quelle, rest.join('.'))
+    if (v == null || typeof v === 'object') throw new Error(`${seite.datei}: {{${ausdruck}}} ist leer oder kein Text`)
+    return esc(v)
+  })
+  return minimiereHtml(html)
+}
+
+// ---------- Webspace-Dateien ----------
+
+/** Pfad einer Weiterleitung als RewriteRule-Muster (ohne führenden Schrägstrich, Schrägstrich am Ende optional) */
+const muster = (von) => `^${von.replace(/^\//, '').replace(/\/$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`
+
+export function htaccessFuer({ cssHash, weiterleitungen, domain }) {
+  const host = new URL(domain).host
+  const ohneWww = host.replace(/^www\./, '')
+  const hostMuster = `^(www\\.)?${ohneWww.replace(/\./g, '\\.')}$`
+  const regeln = Object.entries(weiterleitungen || {})
+    .filter(([von]) => !von.startsWith('_'))
+    .map(([von, nach]) => {
+      if (!von.startsWith('/') || !nach.startsWith('/') || /[\s"]/.test(von + nach)) throw new Error(`Weiterleitung ${von} → ${nach}: Pfade müssen mit / beginnen, ohne Leerzeichen`)
+      return `  RewriteRule ${muster(von)} ${nach} [R=301,L,NE]`
+    })
+  const nurHier = [
+    ...regeln,
+    '  # alte WordPress-Links wie /?page_id=123 oder /?p=45 auf die Startseite',
+    '  RewriteCond %{QUERY_STRING} (^|&)(page_id|p|cat|s)= [NC]',
+    '  RewriteRule ^$ / [R=301,L,QSD]',
+    '  # WordPress gibt es hier nicht mehr: Anfragen an seine Dateien kurz mit „410 Gone“ beantworten',
+    '  RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json|wp-login\\.php|xmlrpc\\.php)(/|$) - [G,L]',
+  ]
+  // Anzahl der Regeln (nicht Bedingungen), die nur für die eigene Domain gelten: werden sonst übersprungen
+  const anzahl = nurHier.filter((z) => z.trim().startsWith('RewriteRule')).length
+  const csp = [
+    "default-src 'none'",
+    `style-src '${cssHash}'`,
+    "img-src 'self'",
+    "form-action 'self'",
+    "base-uri 'none'",
+    "frame-ancestors 'none'",
+  ].join('; ')
+  return `# Erzeugt von npm run website (scripts/website.js). Nicht von Hand ändern.
+# ${MARKE}
+# Gehört in den Ordner der Website, am besten ein eigener Ordner (nicht der Ordner über der App):
+# Regeln dieser Datei gelten in Apache auch für alle Unterordner.
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddType image/avif .avif
+AddType image/webp .webp
+AddCharset utf-8 .html .xml .txt
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # immer verschlüsselt
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+  # ${ohneWww} → ${host}
+  RewriteCond %{HTTP_HOST} ^${ohneWww.replace(/\./g, '\\.')}$ [NC]
+  RewriteRule ^ https://${host}%{REQUEST_URI} [R=301,L,NE]
+  # Die folgenden ${anzahl} Regeln nur unter ${host} (nicht in einer Vorschau-Subdomain oder in Unterordnern anderer Domains)
+  RewriteCond %{HTTP_HOST} !${hostMuster} [NC]
+  RewriteRule ^ - [S=${anzahl}]
+${nurHier.join('\n')}
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Nur das eingebettete Stylesheet (Hash) und eigene Bilder; keine Skripte, keine fremden Quellen
+  Header always set Content-Security-Policy "${csp}"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Seiten immer frisch (mit ETag nur ein kurzer Abgleich), Bilder mit Hash im Namen ein Jahr
+  <FilesMatch "\\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\\.[0-9a-f]{8}\\.(avif|webp|png|jpg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
+
+# komprimiert ausliefern (HTML und Text; Bilder sind schon komprimiert)
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml application/xml image/x-icon
+</IfModule>
+<IfModule !mod_brotli.c>
+  <IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+      AddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml image/x-icon
+    </IfModule>
+  </IfModule>
+</IfModule>
+`
+}
+
+export const HTACCESS_PRIVAT = `# Einstellungen des Formulars und Zähler gegen Spam: nie direkt abrufbar
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order deny,allow
+  Deny from all
+</IfModule>
+`
+
+/** PHP-Einstellungen des Formulars aus firma.json */
+export function einstellungenPhp(firma) {
+  const f = firma.formular || {}
+  const liste = (a) => (Array.isArray(a) ? a : [a]).filter(Boolean)
+  const daten = {
+    angebot: liste(f.angebot),
+    bewerbung: liste(f.bewerbung),
+    absender: f.absender || firma.email,
+    absenderName: `${firma.kurzname || firma.name} Website`,
+    firma: firma.name,
+    proStundeJeAdresse: Number(f.proStundeJeAdresse) || 5,
+    danke: { angebot: '/danke/', bewerbung: '/karriere/danke/' },
+    fehler: '/fehler/',
+  }
+  for (const a of [...daten.angebot, ...daten.bewerbung, daten.absender]) if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(a)) throw new Error(`firma.json → formular: „${a}“ ist keine E-Mail-Adresse`)
+  // var_export-ähnlich, aber aus JSON: in PHP sicher als Literal lesbar
+  return `<?php\n// Erzeugt von npm run website aus website/firma.json. Nicht von Hand ändern.\nreturn json_decode(${phpString(JSON.stringify(daten))}, true);\n`
+}
+const phpString = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
+
+function sitemapFuer(firma, seiten, datum) {
+  const urls = seiten
+    .filter((s) => !s.meta.noindex && s.url !== '/404.html')
+    .map((s) => `<url><loc>${esc(firma.domain + s.url)}</loc><lastmod>${datum}</lastmod><priority>${s.url === '/' ? '1.0' : s.meta.prioritaet || '0.7'}</priority></url>`)
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+}
+
+// ---------- Bau ----------
+
+export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise = false, datum = new Date().toISOString().slice(0, 10) } = {}) {
+  const q = ladeQuellen(quelle)
+  const plan = bilderPlan(quelle)
+  const cssMin = await minimiereCss(q.css)
+  const cssHash = `sha256-${createHash('sha256').update(cssMin).digest('base64')}`
+  const ctx = { ...q, plan, cssMin }
+
+  rmSync(ziel, { recursive: true, force: true })
+  mkdirSync(ziel, { recursive: true })
+  const schreibe = (pfad, inhalt) => {
+    const p = join(ziel, ...pfad.split('/'))
+    mkdirSync(dirname(p), { recursive: true })
+    writeFileSync(p, inhalt)
+  }
+
+  const offen = new Map()
+  const seiten = []
+  for (const seite of q.seiten) {
+    const html = rendereSeite(ctx, seite)
+    const datei = dateiVon(seite.url)
+    schreibe(datei, html)
+    seiten.push({ url: seite.url, datei, bytes: Buffer.byteLength(html), gzip: gzipSync(html).length })
+    for (const m of html.matchAll(PLATZHALTER)) offen.set(m[0], [...(offen.get(m[0]) || []), seite.url])
+  }
+
+  mkdirSync(join(ziel, 'bilder'), { recursive: true })
+  for (const [von, nach] of Object.entries(plan)) copyFileSync(join(quelle, 'bilder', von), join(ziel, ...nach.split('/')))
+  for (const d of ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png']) copyFileSync(join(quelle, 'bilder', d), join(ziel, d))
+
+  schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain }))
+  schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum))
+  schreibe('robots.txt', `User-agent: *\nAllow: /\nDisallow: /anfrage.php\nDisallow: /privat/\n\nSitemap: ${q.firma.domain}/sitemap.xml\n`)
+  schreibe('anfrage.php', readFileSync(join(quelle, 'php', 'anfrage.php')))
+  schreibe('privat/einstellungen.php', einstellungenPhp(q.firma))
+  schreibe('privat/.htaccess', HTACCESS_PRIVAT)
+
+  const ergebnis = { ziel, seiten, offen: [...offen].map(([text, urls]) => ({ text, seiten: [...new Set(urls)] })), cssHash, cssBytes: Buffer.byteLength(cssMin) }
+  if (!leise) {
+    const kb = (n) => `${(n / 1024).toFixed(1)} KB`
+    console.log(`Website gebaut: ${seiten.length} Seiten nach ${relative(root, ziel) || ziel}/ (CSS ${kb(ergebnis.cssBytes)} eingebettet)`)
+    for (const s of seiten) console.log(`  ${s.url.padEnd(42)} ${kb(s.bytes).padStart(9)}  gzip ${kb(s.gzip).padStart(8)}`)
+    if (ergebnis.offen.length) {
+      console.log('\nNoch offen (in website/firma.json eintragen):')
+      for (const o of ergebnis.offen) console.log(`  ${o.text}  auf ${o.seiten.join(', ')}`)
+    }
+  }
+  if (streng && ergebnis.offen.length) throw new Error(`Noch ${ergebnis.offen.length} offene Angabe(n) ⟨…⟩ auf den Seiten – vor dem Hochladen in website/firma.json eintragen.`)
+  return ergebnis
+}
+
+// ---------- Vorschau ----------
+
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon' }
+
+export function vorschauServer(ziel = ZIEL) {
+  return createServer((req, res) => {
+    let pfad
+    try {
+      pfad = decodeURIComponent(new URL(req.url, 'http://x').pathname)
+    } catch {
+      return res.writeHead(400).end()
+    }
+    if (req.method === 'POST') return res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' }).end('Vorschau ohne PHP: Das Formular schickt erst am Webspace (anfrage.php).')
+    if (pfad.split('/').some((t) => t === '..' || t.startsWith('.')) || pfad.startsWith('/privat')) return res.writeHead(403).end()
+    let datei = resolve(ziel, `.${pfad.endsWith('/') ? `${pfad}index.html` : pfad}`)
+    if (!datei.startsWith(resolve(ziel))) return res.writeHead(403).end()
+    if (!existsSync(datei) && existsSync(join(datei, 'index.html'))) return res.writeHead(301, { location: `${pfad}/` }).end()
+    let status = 200
+    if (!existsSync(datei)) {
+      status = 404
+      datei = join(ziel, '404.html')
+    }
+    res.writeHead(status, { 'content-type': TYPEN[extname(datei)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(datei))
+  })
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2)
+  baue({ streng: args.includes('--streng') })
+    .then(() => {
+      if (!args.includes('--vorschau')) return
+      const port = Number(process.env.PORT) || 8090
+      vorschauServer().listen(port, () => console.log(`\nVorschau: http://localhost:${port}`))
+    })
+    .catch((err) => {
+      console.error(`\nWebsite nicht gebaut: ${err.message}`)
+      process.exitCode = 1
+    })
+}

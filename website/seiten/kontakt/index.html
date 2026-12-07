@@ -1,0 +1,41 @@
+<!--seite {
+  "titel": "Kontakt",
+  "vollerTitel": "Kontakt und Angebot anfordern | Cleanos GmbH, Hallein",
+  "beschreibung": "Cleanos GmbH, Wiestal Landesstraße 45, 5400 Hallein. Telefon +43 6245 21 901, office@cleanos.at. Fordern Sie ein unverbindliches Angebot für Ihre Gebäudereinigung an.",
+  "nav": "kontakt",
+  "pfad": [],
+  "prioritaet": "0.9",
+  "firmendaten": true
+} -->
+<section class="seitenkopf">
+  <div class="huelle">
+    {{baustein:pfad}}
+    <h1>Kontaktieren Sie uns!</h1>
+    <p class="lead">Ob Frage, Besichtigungstermin oder Angebot: Wir melden uns so rasch wie möglich bei Ihnen.</p>
+  </div>
+</section>
+<section class="abschnitt" id="anfrage">
+  <div class="huelle">
+    <div class="kontakt-raster">
+      <div class="kasten">
+        <h2>Angebot anfordern</h2>
+        <p class="leise">Unverbindlich und kostenlos. Je mehr wir über Ihr Objekt wissen, desto genauer wird das Angebot – aber Name und Rückrufnummer genügen.</p>
+        {{> formular-angebot}}
+      </div>
+      <div class="kontakt-daten">
+        <h2>{{firma.name}}</h2>
+        <a href="tel:{{firma.telefonLink}}">{{symbol:telefon}}<span>{{firma.telefon}}</span></a>
+        <a href="mailto:{{firma.email}}">{{symbol:mail}}<span>{{firma.email}}</span></a>
+        <a href="{{firma.adresse.karte}}" rel="noopener">{{symbol:ort}}<span>{{firma.adresse.strasse}}<br>{{firma.adresse.plz}} {{firma.adresse.ort}}<br><span class="leise">In Google Maps öffnen</span></span></a>
+        {{baustein:oeffnungszeiten}}
+        <p class="leise">Wir sind in {{firma.einsatzgebiet}} für Sie im Einsatz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="abschnitt grau">
+  <div class="huelle">
+    <div class="kopfzeile"><h2>Ihre Ansprechpersonen</h2></div>
+    {{baustein:team}}
+  </div>
+</section>

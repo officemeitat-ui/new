@@ -12,7 +12,10 @@
     "test": "node --test",
     "theme": "node scripts/theme-from-site.js",
     "anleitung": "node scripts/anleitung.js",
-    "pruefung": "node pruefung/alle.mjs"
+    "pruefung": "node pruefung/alle.mjs",
+    "website": "node scripts/website.js",
+    "website:vorschau": "node scripts/website.js --vorschau",
+    "website:hochladen": "node scripts/website-hochladen.js"
   },
   "engines": {
     "node": ">=20"
