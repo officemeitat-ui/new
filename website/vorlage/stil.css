@@ -251,6 +251,7 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 760px) {
   .schnell { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.97); border-top: 1px solid var(--linie); box-shadow: 0 -6px 20px rgb(19 35 47 / 0.08); }
   .schnell .knopf { min-height: 2.9rem; padding: 0.5rem; }
+  body:has(.menue[open]) .schnell { display: none; }
   .fuss { padding-bottom: calc(1.5rem + 4.5rem + env(safe-area-inset-bottom)); }
   .fuss ul { gap: 0.6rem; }
 }
