@@ -297,6 +297,19 @@ body .entry-content .meit-l3d {
 	}
 }
 
+/* Handy: Karten folgen dichter aufeinander – die Szene braucht rund 3 statt 4,5 Bildschirme */
+@media (max-width: 560px) {
+	.fx .meit-l3d__card,
+	.fx .meit-l3d__card--intro {
+		min-height: 74vh;
+		min-height: 74svh;
+	}
+	.fx .meit-l3d__card--end {
+		min-height: 112vh;
+		min-height: 112svh;
+	}
+}
+
 /* Blendet sich die Kopfzeile beim Scrollen nicht aus, liegt sie über der Bühne: Inhalt etwas tiefer */
 @media (min-width: 901px) {
 	.fx .meit-l3d__card--intro {

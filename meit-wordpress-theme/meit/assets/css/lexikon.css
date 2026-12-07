@@ -344,6 +344,13 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 		display: none;
 	}
 
+	/* Buchstaben als Tippflächen mit 40 px (Leiste ist wischbar, braucht also keine Zeile mehr) */
+	.meit-lex__az a,
+	.meit-lex__az span {
+		min-width: 2.5rem;
+		height: 2.5rem;
+	}
+
 	.meit-lex__az span {
 		display: none;
 	}

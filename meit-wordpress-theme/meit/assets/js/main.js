@@ -758,6 +758,30 @@
 		});
 	}());
 
+	/* ---------- Fußbereich am Handy: Linklisten zum Aufklappen ---------- */
+	// footer.php liefert die Listen offen (<details open>) – ohne JavaScript und am großen Bildschirm bleibt
+	// alles sichtbar. Am Handy klappen sie zu, damit Kontakt und Rechtliches nicht drei Bildschirme tiefer liegen.
+
+	(function () {
+		var folds = $$('.site-footer__fold');
+		if (!folds.length || !window.matchMedia) { return; }
+		var mq = window.matchMedia('(max-width: 560px)');
+		var apply = function () {
+			folds.forEach(function (d) {
+				d.open = !mq.matches;
+				// Am großen Bildschirm ist die Überschrift kein Bedienelement.
+				var sum = $('summary', d);
+				if (sum) { sum.tabIndex = mq.matches ? 0 : -1; }
+			});
+		};
+		folds.forEach(function (d) {
+			var sum = $('summary', d);
+			if (sum) { sum.addEventListener('click', function (e) { if (!mq.matches) { e.preventDefault(); } }); }
+		});
+		apply();
+		if (mq.addEventListener) { mq.addEventListener('change', apply); } else if (mq.addListener) { mq.addListener(apply); }
+	}());
+
 	if (!FX) {
 		// Ohne Effekte: SVG-Animationen anhalten, Rest bleibt statisch.
 		$$('svg').forEach(function (s) { if (s.pauseAnimations) { s.pauseAnimations(); } });

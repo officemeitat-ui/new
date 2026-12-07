@@ -138,7 +138,8 @@ function meit_article_toc( &$html ) {
  * Artikelkarte ausgeben.
  *
  * @param WP_Post $post    Beitrag.
- * @param array   $o       featured (bool), level (int), reveal (string), eager (bool).
+ * @param array   $o       featured (bool), level (int), reveal (string), eager (bool),
+ *                         compact (bool: Hinweis-Liste – am Handy nur ein kleines Vorschaubild, main.css).
  */
 function meit_post_card( $post, $o = array() ) {
 	$o     = wp_parse_args(
@@ -148,6 +149,7 @@ function meit_post_card( $post, $o = array() ) {
 			'level'    => 2,
 			'reveal'   => 'zoom',
 			'eager'    => false,
+			'compact'  => false,
 		)
 	);
 	$cat   = meit_post_category( $post );
@@ -165,7 +167,7 @@ function meit_post_card( $post, $o = array() ) {
 					array(
 						'alt'     => '',
 						'loading' => $o['eager'] ? 'eager' : 'lazy',
-						'sizes'   => $o['featured'] ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 33vw, 100vw',
+						'sizes'   => $o['featured'] ? '(min-width: 900px) 60vw, 100vw' : ( $o['compact'] ? '(min-width: 900px) 33vw, (max-width: 560px) 112px, 100vw' : '(min-width: 900px) 33vw, 100vw' ),
 					)
 				);
 				?>
@@ -305,8 +307,9 @@ function meit_render_ratgeber( $a ) {
 		meit_post_card(
 			$post,
 			array(
-				'level'  => $a['title'] ? 3 : 2,
-				'reveal' => 'zoom',
+				'level'   => $a['title'] ? 3 : 2,
+				'reveal'  => 'zoom',
+				'compact' => true,
 			)
 		);
 	}

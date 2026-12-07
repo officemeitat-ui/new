@@ -107,7 +107,13 @@ get_header();
 				<div class="post-grid">
 					<?php
 					foreach ( $meit_related as $meit_post ) {
-						meit_post_card( $meit_post, array( 'level' => 3 ) );
+						meit_post_card(
+							$meit_post,
+							array(
+								'level'   => 3,
+								'compact' => true,
+							)
+						);
 					}
 					?>
 				</div>

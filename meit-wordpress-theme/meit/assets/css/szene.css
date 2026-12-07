@@ -223,6 +223,13 @@
 	box-shadow: 0 6px 16px -10px rgba(0, 80, 100, 0.6);
 	transition: transform 0.2s ease, background-color 0.2s ease;
 }
+/* Unsichtbar vergrößerte Tippfläche (mind. 44 px), ohne den kleinen Knopf größer zu zeichnen */
+.sz__pause::before {
+	content: "";
+	position: absolute;
+	inset: -7px;
+	border-radius: 50%;
+}
 .sz__pause:hover {
 	transform: scale(1.06);
 	background: #fff;

@@ -35,15 +35,19 @@ if ( meit_show_cta_band() ) {
 			<?php endif; ?>
 		</div>
 
-		<div class="site-footer__col">
-			<h2 class="site-footer__title"><?php esc_html_e( 'Leistungen', 'meit' ); ?></h2>
-			<?php meit_footer_menu( 'footer' ); ?>
-		</div>
-
-		<div class="site-footer__col">
-			<h2 class="site-footer__title"><?php esc_html_e( 'Selbst testen & Wissen', 'meit' ); ?></h2>
-			<?php meit_footer_menu( 'footer_tools' ); ?>
-		</div>
+		<?php
+		// Linklisten: am Handy zum Aufklappen (main.js schließt sie dort), sonst und ohne JavaScript offen.
+		$folds = array(
+			'footer'       => __( 'Leistungen', 'meit' ),
+			'footer_tools' => __( 'Selbst testen & Wissen', 'meit' ),
+		);
+		foreach ( $folds as $location => $title ) :
+			?>
+			<details class="site-footer__col site-footer__fold" open>
+				<summary class="site-footer__sum"><h2 class="site-footer__title"><?php echo esc_html( $title ); ?></h2><span class="site-footer__chev" aria-hidden="true"></span></summary>
+				<?php meit_footer_menu( $location ); ?>
+			</details>
+		<?php endforeach; ?>
 
 		<div class="site-footer__col">
 			<h2 class="site-footer__title"><?php esc_html_e( 'Kontakt', 'meit' ); ?></h2>

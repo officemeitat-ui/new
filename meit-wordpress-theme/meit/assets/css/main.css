@@ -778,14 +778,15 @@ body.admin-bar .site-header {
 	}
 	.site-nav__contact {
 		display: grid;
-		gap: 0.8rem;
+		gap: 0.2rem;
 		margin-top: 2rem;
-		padding-top: 1.5rem;
+		padding-top: 1.1rem;
 		border-top: 1px solid rgba(255, 255, 255, 0.08);
 	}
 	.site-nav__contact a {
 		display: inline-flex;
 		align-items: center;
+		min-height: 2.5rem;
 		gap: 0.7rem;
 		color: #fff;
 		text-decoration: none;
@@ -2262,6 +2263,33 @@ meit-nw {
 		margin-top: -2rem;
 	}
 }
+@media (max-width: 560px) {
+	/* Handy: Seitenkopf so hoch wie sein Inhalt, weniger Leerraum über und unter dem Text */
+	.hero {
+		min-height: 0;
+		padding-top: calc(var(--header-space) + 1.75rem);
+		padding-bottom: 2.5rem;
+	}
+	.hero__lead {
+		margin-top: 1.1rem;
+	}
+	.hero__trust {
+		margin-top: 1.6rem;
+	}
+	/* Beispiel-Grafiken der Werkzeug-Seiten und der Kontaktseite sind reine Zierde (aria-hidden) und
+	   wiederholen, was gleich darunter folgt – am Handy entfallen sie, der Test beginnt einen Bildschirm früher. */
+	.hero--security .hv,
+	.hero .hv--kontakt {
+		display: none;
+	}
+	/* EDR-Radar kleiner, Ereignisprotokoll rückt näher heran */
+	.hero .radar {
+		width: min(72%, 270px);
+	}
+	.soc-feed {
+		margin-top: -1.5rem;
+	}
+}
 
 /* ---------- Großer Abschluss: „Reden wir über Ihre IT.“ ---------- */
 
@@ -2406,6 +2434,25 @@ meit-nw {
 	}
 	.cta-band__facts {
 		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 560px) {
+	/* Handy: Anruf- und Anfrage-Knopf genügen – der runde Anruf-Knopf und die Kontaktdaten stehen
+	   gleich darunter im Fußbereich noch einmal; hier wären sie doppelt. */
+	.cta-band {
+		padding-top: 4rem;
+		padding-bottom: 3rem;
+	}
+	.cta-band__title {
+		margin-bottom: 1.5rem;
+	}
+	.cta-band__grid {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
+	.cta-band__circle,
+	.cta-band__facts {
+		display: none;
 	}
 }
 
@@ -2588,9 +2635,136 @@ meit-nw {
 		grid-column: 1 / -1;
 	}
 }
+/* Linklisten (footer.php: <details>) – am großen Bildschirm einfach Überschrift + Liste */
+.site-footer__sum {
+	display: block;
+	list-style: none;
+	cursor: default;
+}
+.site-footer__sum::-webkit-details-marker {
+	display: none;
+}
+.site-footer__sum:focus-visible {
+	outline: 2px solid var(--cyan);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+.site-footer__chev {
+	display: none;
+}
 @media (max-width: 560px) {
+	/* Handy: kompakter Fußbereich – Linklisten zum Aufklappen, Kontakt immer sichtbar */
 	.site-footer__inner {
 		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding-top: 2.5rem;
+		padding-bottom: 1.5rem;
+	}
+	.site-footer .site-logo__img {
+		width: 150px;
+	}
+	.site-footer__brand {
+		padding-bottom: 1.5rem;
+	}
+	.site-footer__brand .site-logo {
+		margin-bottom: 0.8rem;
+	}
+	.site-footer__social {
+		margin-top: 0.9rem;
+	}
+	.site-footer__social a {
+		width: 2.75rem;
+		height: 2.75rem;
+	}
+	.site-footer__fold {
+		border-top: 1px solid rgba(10, 18, 32, 0.1);
+	}
+	.site-footer__fold:last-of-type {
+		border-bottom: 1px solid rgba(10, 18, 32, 0.1);
+	}
+	.site-footer__sum {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 3.25rem;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	.site-footer__sum .site-footer__title {
+		margin: 0;
+	}
+	.site-footer__chev {
+		position: relative;
+		display: block;
+		flex: none;
+		width: 1.75rem;
+		height: 1.75rem;
+		border-radius: 50%;
+		background: rgba(0, 122, 135, 0.08);
+	}
+	.site-footer__chev::before,
+	.site-footer__chev::after {
+		content: "";
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 0.7rem;
+		height: 2px;
+		margin: -1px 0 0 -0.35rem;
+		border-radius: 2px;
+		background: var(--cyan-dark);
+		transition: transform 0.25s ease;
+	}
+	.site-footer__chev::after {
+		transform: rotate(90deg);
+	}
+	.site-footer__fold[open] .site-footer__chev::after {
+		transform: rotate(0deg);
+	}
+	.site-footer__fold .footer-menu {
+		gap: 0;
+		padding-bottom: 0.75rem;
+	}
+	/* Einträge als volle Tippflächen (mind. 40 px hoch) */
+	.site-footer__fold .footer-menu a {
+		display: flex;
+		align-items: center;
+		min-height: 2.5rem;
+	}
+	.site-footer__inner > .site-footer__col:last-child {
+		padding-top: 1.75rem;
+	}
+	.site-footer__address {
+		line-height: 1.7;
+	}
+	.site-footer__address a,
+	.site-footer__maps {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+	}
+	.site-footer__maps {
+		margin-top: 0.25rem;
+	}
+	/* Unterste Zeile: Platz für den runden Kontakt-Knopf rechts unten, Links als Tippflächen */
+	.site-footer__bottom {
+		gap: 0.75rem;
+		padding-bottom: 6rem;
+	}
+	.site-footer__bottom .footer-menu {
+		gap: 0 1.25rem;
+	}
+	.site-footer__bottom .footer-menu a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 2.5rem;
+	}
+	.site-footer__legal {
+		gap: 0.25rem 1.6rem;
+	}
+	.fx-switch {
+		min-height: 2.75rem;
 	}
 }
 
@@ -2801,6 +2975,58 @@ meit-nw {
 	.post-card--featured .post-card__media {
 		min-height: 0;
 		aspect-ratio: 16 / 9;
+	}
+}
+@media (max-width: 560px) {
+	/* Handy: Artikel-Hinweise (Startseite, Leistungsseiten, „Das könnte Sie auch interessieren“) als kompakte
+	   Liste mit kleinem Vorschaubild – drei Artikel auf einen Blick statt drei bildschirmhoher Karten.
+	   Die Ratgeber-Übersicht selbst behält die großen Karten. */
+	.meit-ratgeber .post-grid,
+	.post-related .post-grid {
+		gap: 0.75rem;
+	}
+	.meit-ratgeber .post-card,
+	.post-related .post-card {
+		display: grid;
+		grid-template-columns: 6.25rem minmax(0, 1fr);
+		border-radius: 16px;
+	}
+	.meit-ratgeber .post-card:hover,
+	.post-related .post-card:hover {
+		transform: none;
+	}
+	.meit-ratgeber .post-card__media,
+	.post-related .post-card__media {
+		aspect-ratio: auto;
+		min-height: 100%;
+	}
+	.meit-ratgeber .post-card__body,
+	.post-related .post-card__body {
+		gap: 0.3rem;
+		padding: 0.85rem 1rem 0.95rem;
+	}
+	.meit-ratgeber .post-card__title,
+	.post-related .post-card__title {
+		font-size: 1.02rem;
+		line-height: 1.3;
+	}
+	.meit-ratgeber .post-card__excerpt,
+	.meit-ratgeber .post-card__more,
+	.post-related .post-card__excerpt,
+	.post-related .post-card__more {
+		display: none;
+	}
+	/* „Alle Artikel“: Unterstreichung bleibt, die Tippfläche reicht unsichtbar darüber hinaus */
+	.meit-ratgeber__all {
+		position: relative;
+	}
+	.meit-ratgeber__all::before {
+		content: "";
+		position: absolute;
+		inset: -0.6rem -0.4rem;
+	}
+	.meit-ratgeber {
+		margin-block: 3rem !important;
 	}
 }
 .post-list__empty {
@@ -3078,6 +3304,17 @@ html:not(.js) .article__progress,
 }
 .article__toc a.is-active::before {
 	color: var(--cyan);
+}
+@media (max-width: 560px) {
+	/* Handy: Inhaltsverzeichnis-Einträge als 40-px-Tippflächen */
+	.article__toc a {
+		align-items: center;
+		min-height: 2.5rem;
+		padding: 0.3rem 0;
+	}
+	.article__toc a::before {
+		padding-top: 0;
+	}
 }
 /* Überschriften bringen ihre Nummer selbst mit („1. …“): keine zweite Zählung */
 .article__toc--plain a {
@@ -3447,6 +3684,12 @@ html:not(.js) .article__progress,
 	transform: scale(calc(1 + var(--p, 0) * 2));
 	mask-image: radial-gradient(circle, #000 0%, transparent 65%);
 	-webkit-mask-image: radial-gradient(circle, #000 0%, transparent 65%);
+}
+@media (max-width: 560px) {
+	/* Handy: kürzere Scroll-Strecke (1,5 statt 1,9 Bildschirme) – der Effekt bleibt, das Daumen-Scrollen nicht */
+	.fx .meit-zoom-statement.is-enhanced {
+		height: 150vh;
+	}
 }
 /* Seit 2.24: Der Satz zoomt nur noch sanft heran und ist jederzeit scharf und voll lesbar
    (vorher blass und unscharf, bis man weit gescrollt hatte). */

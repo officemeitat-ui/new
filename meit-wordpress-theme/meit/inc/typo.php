@@ -45,8 +45,11 @@ function meit_typo_text( $t ) {
 		// Währung vor Betrag, „Mio. €“.
 		'/(€|EUR|&euro;)[ ]+(?=\d)/u'                                                  => '$1' . $nb,
 		'/(Mio\.|Mrd\.|Tsd\.)[ ]+(?=€|&euro;|Euro|EUR)/u'                              => '$1' . $nb,
-		// Zahl + folgendes Wort, Einheit oder Zeichen („12 Fragen“, „5400 Hallein“, „30 %“).
-		'/(?<![\p{L}\d.,:\/–-])(\d[\d.,:]*)[ ]+(?=[\p{L}€%‰]|&euro;|&#8364;)/u'         => '$1' . $nb,
+		// Zahl + folgendes Wort, Einheit oder Zeichen („12 Fragen“, „5400 Hallein“, „30 %“, „1. Oktober“).
+		// Die Zahl endet auf einer Ziffer oder dem Ordnungspunkt – nach Komma oder Doppelpunkt („Windows 10,
+		// Server 2016, Office 2019: Wählen …“) darf die Zeile weiter umbrechen, sonst wird die Aufzählung zu
+		// einem einzigen, am Handy überstehenden Block.
+		'/(?<![\p{L}\d.,:\/–-])(\d(?:[\d.,:]*\d)?\.?)[ ]+(?=[\p{L}€%‰]|&euro;|&#8364;)/u' => '$1' . $nb,
 		// Bereiche aus Zahlen oder Wochentagen nicht am Strich trennen („7:30–13:30“, „0–9“, „Mo–Fr“).
 		'/(\d)(–|&#8211;|&ndash;)(?=\d)/u'                                             => '$1' . $wj . '$2' . $wj,
 		'/(?<![\p{L}])(Mo|Di|Mi|Do|Fr|Sa|So)(–|&#8211;|&ndash;)(?=(Mo|Di|Mi|Do|Fr|Sa|So)(?![\p{L}]))/u' => '$1' . $wj . '$2' . $wj,

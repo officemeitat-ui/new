@@ -83,7 +83,7 @@
 /* Zweiter Sektionskopf im selben Abschnitt (z. B. Hersteller nach der Einzugsgebiet-Karte):
    so viel Luft wie zwischen zwei Abschnitten, statt direkt anzukleben */
 .is-layout-constrained > :is(.alignwide, .alignfull, [class*="wp-block-meit-"]) + .meit-head {
-	margin-top: clamp(3.5rem, 7vw, 6rem) !important;
+	margin-top: clamp(2.75rem, 7vw, 6rem) !important;
 }
 
 /* Sektionskopf: bündig mit breiten Rastern, danach etwas mehr Luft */
@@ -130,8 +130,9 @@
 .is-style-section-mist,
 .is-style-section-dark {
 	position: relative;
-	padding-top: clamp(4rem, 9vw, 7.5rem) !important;
-	padding-bottom: clamp(4rem, 9vw, 7.5rem) !important;
+	/* Am Handy 3 rem (statt 4) – spart bei langen Seiten mehr als einen Bildschirm, wirkt aber noch luftig */
+	padding-top: clamp(3rem, 9vw, 7.5rem) !important;
+	padding-bottom: clamp(3rem, 9vw, 7.5rem) !important;
 	margin-top: 0 !important;
 	margin-bottom: 0 !important;
 }
@@ -456,6 +457,32 @@
 .meit-stat p:last-child {
 	margin-top: 0.6rem !important;
 	font-size: 0.95rem;
+}
+@media (max-width: 560px) {
+	/* Handy: Kennzahlen zu zweit nebeneinander statt jede einzeln über die ganze Breite */
+	.entry-content .meit-stats.is-layout-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 1.5rem 1rem !important;
+	}
+	.meit-stat {
+		padding-top: 1rem !important;
+		/* Trennen nur bei langen Wörtern („Datenschutz-verletzungen“), nicht bei „Unter-nehmen“ */
+		hyphens: auto;
+		-webkit-hyphens: auto;
+		hyphenate-limit-chars: 13 5 5;
+		-webkit-hyphenate-limit-before: 5;
+		-webkit-hyphenate-limit-after: 5;
+	}
+	.meit-stat__num,
+	.meit-stat .count-up {
+		font-size: clamp(1.7rem, 8.4vw, 2.1rem) !important;
+		hyphens: manual;
+		-webkit-hyphens: manual;
+	}
+	.meit-stat p:last-child {
+		font-size: 0.88rem;
+		line-height: 1.5;
+	}
 }
 
 /* ---------- Ablauf / Schritte ---------- */
@@ -798,24 +825,34 @@ ul.meit-timeline::before {
 	.meit-compare figcaption {
 		padding: 0.25rem 0 0;
 	}
-	/* Häkchen-Tabellen: Spaltenname links, Wert rechts – kompakt statt endlos untereinander */
+	/* Häkchen-Tabellen: Zeilentitel über die ganze Breite, darunter die Werte zu zweit nebeneinander
+	   (Spaltenname links, Wert rechts) – halb so lang wie alle Werte untereinander */
+	.meit-compare--matrix tr {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 1.25rem;
+		padding: 0.35rem 1rem 0.55rem;
+	}
+	.meit-compare--matrix td:first-child {
+		grid-column: 1 / -1;
+		padding: 0.5rem 0 0.55rem;
+	}
 	.meit-compare--matrix td[data-label]:not(:first-child) {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1rem;
-		margin: 0 1rem;
+		gap: 0.1rem 0.5rem;
+		min-width: 0;
 		padding: 0.45rem 0;
 		border-top: 1px dashed var(--line) !important;
 	}
 	.meit-compare--matrix td[data-label]:not(:first-child)::before {
 		margin: 0;
-	}
-	.meit-compare--matrix td:first-child {
-		padding-bottom: 0.6rem;
+		letter-spacing: 0.04em;
 	}
 	.meit-compare--matrix td:last-child {
-		padding-bottom: 0.55rem;
+		padding-bottom: 0.45rem;
 	}
 }
 
@@ -1661,6 +1698,7 @@ dl.meit-legal-data dt {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45rem;
+	min-height: 2.5rem;
 	font-size: 0.88rem;
 	cursor: pointer;
 }

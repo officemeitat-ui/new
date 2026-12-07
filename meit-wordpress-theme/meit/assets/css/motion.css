@@ -118,8 +118,8 @@ html.fx [data-reveal="mask"].is-visible img {
 	isolation: isolate;
 	background: var(--ink);
 	color: #c3cddb;
-	padding-top: clamp(4rem, 9vw, 7.5rem) !important;
-	padding-bottom: clamp(4rem, 9vw, 7.5rem) !important;
+	padding-top: clamp(3rem, 9vw, 7.5rem) !important;
+	padding-bottom: clamp(3rem, 9vw, 7.5rem) !important;
 	margin-top: 0 !important;
 	margin-bottom: 0 !important;
 }

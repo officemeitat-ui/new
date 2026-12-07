@@ -125,6 +125,16 @@
 :where(html[data-scheme="dark"]) .fx-switch:hover {
 	color: #5fe4f2;
 }
+@media (max-width: 560px) {
+:where(html[data-scheme="dark"]) .site-footer__fold {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+}
+@media (max-width: 560px) {
+:where(html[data-scheme="dark"]) .site-footer__fold:last-of-type {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+}
 :where(html[data-scheme="dark"]) .post-topics a {
 	color: #dde1e8;
 }

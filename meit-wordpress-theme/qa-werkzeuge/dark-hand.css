@@ -109,6 +109,15 @@
 		color: #7d8aa0;
 	}
 
+	/* Fußbereich am Handy: Plus-Zeichen der aufklappbaren Linklisten gut sichtbar */
+	html[data-scheme="dark"] .site-footer__chev {
+		background: rgba(95, 228, 242, 0.14);
+	}
+	html[data-scheme="dark"] .site-footer__chev::before,
+	html[data-scheme="dark"] .site-footer__chev::after {
+		background: #5fe4f2;
+	}
+
 	/* Markierter Text */
 	html[data-scheme="dark"] ::selection {
 		background: rgba(0, 188, 212, 0.4);
