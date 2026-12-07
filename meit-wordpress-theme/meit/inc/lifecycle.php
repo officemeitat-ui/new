@@ -614,17 +614,18 @@ function meit_render_lifecycle( $a ) {
 				</span>
 			</summary>
 			<div class="meit-lc__table-wrap">
-				<table class="meit-lc__table">
-					<thead>
-						<tr>
-							<th scope="col"><?php esc_html_e( 'Produkt', 'meit' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Sicherheitsupdates bis', 'meit' ); ?></th>
-							<th scope="col"><?php esc_html_e( 'Status', 'meit' ); ?></th>
+				<?php /* Rollen: Am Handy werden die Zeilen zu Karten (display: grid), die Rollen erhalten die Tabellen-Bedeutung für Screenreader. */ ?>
+				<table class="meit-lc__table" role="table">
+					<thead role="rowgroup">
+						<tr role="row">
+							<th scope="col" role="columnheader"><?php esc_html_e( 'Produkt', 'meit' ); ?></th>
+							<th scope="col" role="columnheader"><?php esc_html_e( 'Sicherheitsupdates bis', 'meit' ); ?></th>
+							<th scope="col" role="columnheader"><?php esc_html_e( 'Status', 'meit' ); ?></th>
 						</tr>
 					</thead>
 					<?php foreach ( $data['groups'] as $gkey => $g ) : ?>
-						<tbody>
-							<tr class="meit-lc__table-group"><th scope="rowgroup" colspan="3"><?php echo esc_html( $g[0] ); ?></th></tr>
+						<tbody role="rowgroup">
+							<tr class="meit-lc__table-group" role="row"><th scope="rowgroup" colspan="3" role="rowheader"><?php echo esc_html( $g[0] ); ?></th></tr>
 							<?php
 							foreach ( $data['items'] as $it ) :
 								if ( $it['group'] !== $gkey ) {
@@ -632,9 +633,9 @@ function meit_render_lifecycle( $a ) {
 								}
 								$st = meit_lifecycle_status( $it, $today );
 								?>
-								<tr data-lc-row="<?php echo esc_attr( $it['id'] ); ?>">
-									<th scope="row"><?php echo esc_html( $it['name'] ); ?><?php if ( ! empty( $it['sub'] ) ) : ?> <small><?php echo esc_html( $it['sub'] ); ?></small><?php endif; ?></th>
-									<td>
+								<tr data-lc-row="<?php echo esc_attr( $it['id'] ); ?>" role="row">
+									<th scope="row" role="rowheader"><?php echo esc_html( $it['name'] ); ?><?php if ( ! empty( $it['sub'] ) ) : ?> <small><?php echo esc_html( $it['sub'] ); ?></small><?php endif; ?></th>
+									<td role="cell" data-label="<?php esc_attr_e( 'Updates bis', 'meit' ); ?>">
 										<?php if ( ! empty( $it['rolling'] ) ) : ?>
 											<?php esc_html_e( 'laufend', 'meit' ); ?>
 										<?php else : ?>
@@ -649,7 +650,7 @@ function meit_render_lifecycle( $a ) {
 											<?php endif; ?>
 										<?php endif; ?>
 									</td>
-									<td><span class="meit-lc__badge is-<?php echo esc_attr( $st ); ?>" data-lc-badge><?php echo meit_icon( $icons[ $st ] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $labels[ $st ] ); ?></span></span></td>
+									<td role="cell"><span class="meit-lc__badge is-<?php echo esc_attr( $st ); ?>" data-lc-badge><?php echo meit_icon( $icons[ $st ] ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( $labels[ $st ] ); ?></span></span></td>
 								</tr>
 							<?php endforeach; ?>
 						</tbody>

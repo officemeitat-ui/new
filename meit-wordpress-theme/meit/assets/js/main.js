@@ -239,6 +239,12 @@
 				qcBtn.focus();
 			}
 		});
+		/* Beim Tippen in ein Feld (Handy-Tastatur offen) tritt der Knopf zur Seite, statt Feld oder Absenden-Knopf zu verdecken. */
+		var typing = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, select';
+		doc.addEventListener('focusin', function (e) {
+			if (e.target.matches && e.target.matches(typing) && !qc.contains(e.target)) { qc.classList.add('is-typing'); }
+		});
+		doc.addEventListener('focusout', function () { qc.classList.remove('is-typing'); });
 	}
 
 	/* ---------- Google-Karte mit 2-Klick-Lösung ---------- */

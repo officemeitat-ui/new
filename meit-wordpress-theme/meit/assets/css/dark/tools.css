@@ -402,7 +402,7 @@
 :where(html[data-scheme="dark"]) .meit-mc__more summary {
 	color: #5fe4f2;
 }
-:where(html[data-scheme="dark"]) .meit-mc .meit-mc__sel {
+:where(html[data-scheme="dark"]) .meit-mc input.meit-mc__sel {
 	border: 1.5px solid rgba(255, 255, 255, 0.192);
 	background: #161e2a;
 	color: #dde1e8;
@@ -667,6 +667,16 @@
 :where(html[data-scheme="dark"]) .meit-lc__source {
 	color: #a2acbe;
 }
+@media (max-width: 560px) {
+:where(html[data-scheme="dark"]) .meit-lc__table td[data-label] {
+	color: #a2acbe;
+}
+}
+@media (max-width: 560px) {
+:where(html[data-scheme="dark"]) .meit-lc__table td[data-label] time {
+	color: #dde1e8;
+}
+}
 @media (max-width: 640px) {
 :where(html[data-scheme="dark"]) .meit-lc__tl-name {
 	background: #1b2934;
@@ -908,5 +918,10 @@
 }
 :where(html[data-scheme="dark"]) .meit-bk__source {
 	color: #a2acbe;
+}
+@media (max-width: 560px) {
+:where(html[data-scheme="dark"]) .meit-bk__table td::before {
+	color: #a2acbe;
+}
 }
 }

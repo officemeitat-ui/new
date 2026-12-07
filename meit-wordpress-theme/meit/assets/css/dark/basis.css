@@ -16,6 +16,10 @@
 		background-color: #0a1220;
 		color: #aab6c7;
 	}
+	/* Trennlinien-Farbe der Bausteine (content.css :root) – sonst dunkel auf dunkel und unsichtbar */
+	html[data-scheme="dark"] {
+		--line: rgba(255, 255, 255, 0.09);
+	}
 
 	/* Grundstile aus theme.json (Überschriften, Links, Knöpfe) – bewusst schwach gewichtet,
 	   damit eigene Farben einzelner Bausteine Vorrang behalten. */

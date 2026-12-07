@@ -584,22 +584,23 @@ function meit_render_backup( $a ) {
 		<details class="meit-bk__all">
 			<summary><?php esc_html_e( 'Tabelle: Wie lange dauert das Zurückholen?', 'meit' ); ?> <span><?php esc_html_e( '100 GB bis 5 TB, über Internet, Netzwerk und USB', 'meit' ); ?></span></summary>
 			<div class="meit-bk__table-wrap">
-				<table class="meit-bk__table">
+				<table class="meit-bk__table" role="table">
 					<caption><?php esc_html_e( 'Reine Übertragungszeit für eine komplette Wiederherstellung, Leitung voll ausgelastet', 'meit' ); ?></caption>
-					<thead>
-						<tr>
-							<th scope="col"><?php esc_html_e( 'Datenmenge', 'meit' ); ?></th>
+					<?php /* Rollen: Am Handy wird die Tabelle zu Karten (display: block), die Rollen erhalten die Tabellen-Bedeutung für Screenreader. */ ?>
+					<thead role="rowgroup">
+						<tr role="row">
+							<th scope="col" role="columnheader"><?php esc_html_e( 'Datenmenge', 'meit' ); ?></th>
 							<?php foreach ( $t_cols as $c ) : ?>
-								<th scope="col"><?php echo esc_html( $c[0] ); ?></th>
+								<th scope="col" role="columnheader"><?php echo esc_html( $c[0] ); ?></th>
 							<?php endforeach; ?>
 						</tr>
 					</thead>
-					<tbody>
+					<tbody role="rowgroup">
 						<?php foreach ( $t_sizes as $gb ) : ?>
-							<tr>
-								<th scope="row"><?php echo esc_html( meit_backup_size_label( $gb ) ); ?></th>
+							<tr role="row">
+								<th scope="row" role="rowheader"><?php echo esc_html( meit_backup_size_label( $gb ) ); ?></th>
 								<?php foreach ( $t_cols as $c ) : ?>
-									<td><?php echo esc_html( meit_backup_duration( meit_backup_seconds( $gb, $c[1] ) ) ); ?></td>
+									<td role="cell" data-label="<?php echo esc_attr( $c[0] ); ?>"><?php echo esc_html( meit_backup_duration( meit_backup_seconds( $gb, $c[1] ) ) ); ?></td>
 								<?php endforeach; ?>
 							</tr>
 						<?php endforeach; ?>

@@ -1259,6 +1259,22 @@ html.js .meit-pw__nojs {
 .meit-pw input[type="range"]:focus-visible::-moz-range-thumb {
 	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 206, 212), 0.45);
 }
+@media (pointer: coarse) {
+	/* Touchscreen: größerer Griff und 40 px hohe Tippfläche, damit sich der Regler mit dem Daumen gut fassen lässt */
+	.meit-pw input[type="range"] {
+		height: 40px;
+		margin-top: 0.05rem;
+	}
+	.meit-pw input[type="range"]::-webkit-slider-thumb {
+		width: 30px;
+		height: 30px;
+		margin-top: -12px;
+	}
+	.meit-pw input[type="range"]::-moz-range-thumb {
+		width: 26px;
+		height: 26px;
+	}
+}
 .meit-pw__seps {
 	display: flex;
 	flex-wrap: wrap;
@@ -1640,7 +1656,7 @@ html.js .meit-nis2__nojs {
 	background: var(--mist);
 	color: var(--ink);
 	font: inherit;
-	font-size: 0.98rem;
+	font-size: 1rem; /* ab 16 px zoomt das iPhone beim Antippen nicht hinein */
 	transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 .meit-nis2 .meit-nis2__search input:focus {
@@ -2449,7 +2465,7 @@ html.js .meit-nis2__nojs {
 .meit-mc__more[open] summary::before {
 	transform: rotate(45deg);
 }
-.meit-mc .meit-mc__sel {
+.meit-mc input.meit-mc__sel {
 	width: min(100%, 20rem);
 	height: 2.9rem;
 	margin: 0;
@@ -2460,7 +2476,7 @@ html.js .meit-nis2__nojs {
 	color: var(--ink);
 	font: 500 1rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
-.meit-mc .meit-mc__sel:focus {
+.meit-mc input.meit-mc__sel:focus {
 	outline: none;
 	border-color: var(--cyan);
 	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.18);
@@ -3832,6 +3848,65 @@ html.js .meit-nis2__nojs {
 	font-size: 0.84rem;
 	line-height: 1.5;
 }
+@media (max-width: 560px) {
+	/* Handy: jede Zeile als Karte – Produkt, darunter Datum und Status, nichts zum Wischen */
+	.meit-lc__table-wrap {
+		overflow: visible;
+	}
+	.meit-lc__table,
+	.meit-lc__table tbody {
+		display: block;
+	}
+	.meit-lc__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.meit-lc__table tr {
+		display: grid;
+		gap: 0.2rem;
+		padding: 0.7rem 1rem 0.8rem;
+		border-top: 1px solid var(--line);
+	}
+	.meit-lc__table-wrap .meit-lc__table th,
+	.meit-lc__table-wrap .meit-lc__table td {
+		display: block;
+		padding: 0;
+		border: 0;
+	}
+	.meit-lc__table tbody th {
+		font-size: 0.95rem;
+	}
+	.meit-lc__table tbody th small {
+		display: inline;
+		margin-left: 0.3rem;
+	}
+	.meit-lc__table td[data-label] {
+		color: var(--slate);
+		font-size: 0.86rem;
+	}
+	.meit-lc__table td[data-label]:has(time)::before {
+		content: attr(data-label) " ";
+		content: attr(data-label) " " / "";
+	}
+	.meit-lc__table td[data-label] time {
+		color: var(--ink);
+		font-weight: 600;
+	}
+	.meit-lc__table td:last-child {
+		margin-top: 0.2rem;
+	}
+	.meit-lc__table .meit-lc__table-group {
+		display: block;
+		padding: 0;
+	}
+	.meit-lc__table .meit-lc__table-group th {
+		padding: 0.5rem 1rem;
+	}
+}
 
 @media (max-width: 860px) {
 	.meit-lc__verdict {
@@ -4723,6 +4798,22 @@ html.js .meit-nis2__nojs {
 .meit-bk input[type="range"]:focus-visible::-moz-range-thumb {
 	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.35);
 }
+@media (pointer: coarse) {
+	/* Touchscreen: größerer Griff und 40 px hohe Tippfläche, damit sich der Regler mit dem Daumen gut fassen lässt */
+	.meit-bk input[type="range"] {
+		height: 40px;
+		margin-top: 0.05rem;
+	}
+	.meit-bk input[type="range"]::-webkit-slider-thumb {
+		width: 30px;
+		height: 30px;
+		margin-top: -12px;
+	}
+	.meit-bk input[type="range"]::-moz-range-thumb {
+		width: 26px;
+		height: 26px;
+	}
+}
 
 /* Ergebnis auf einen Blick (am Computer mitlaufend) */
 .meit-bk__side {
@@ -5292,6 +5383,58 @@ html.js .meit-nis2__nojs {
 	color: var(--slate);
 	font-size: 0.84rem;
 	line-height: 1.5;
+}
+@media (max-width: 560px) {
+	/* Handy: je Datenmenge eine Karte mit allen Leitungen untereinander statt sechs Spalten zum Wischen */
+	.meit-bk__table-wrap {
+		overflow: visible;
+	}
+	.meit-bk__table,
+	.meit-bk__table caption,
+	.meit-bk__table tbody,
+	.meit-bk__table tr,
+	.meit-bk__table th,
+	.meit-bk__table td {
+		display: block;
+	}
+	.meit-bk__table caption {
+		padding: 0.8rem 1rem 0.6rem;
+		line-height: 1.45;
+	}
+	.meit-bk__table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	.meit-bk__table tbody tr {
+		padding: 0.15rem 1rem 0.6rem;
+		border-top: 1px solid var(--line);
+	}
+	.meit-bk__table tbody th {
+		padding: 0.6rem 0 0.3rem;
+		border: 0;
+		font-size: 1rem;
+	}
+	.meit-bk__table td {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		padding: 0.32rem 0;
+		border-top: 1px dashed var(--line);
+		text-align: right;
+	}
+	.meit-bk__table td::before {
+		content: attr(data-label);
+		content: attr(data-label) / "";
+		color: var(--slate);
+		font-size: 0.8rem;
+		text-align: left;
+		white-space: normal;
+	}
 }
 
 @media (max-width: 980px) {

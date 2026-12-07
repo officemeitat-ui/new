@@ -321,6 +321,9 @@
 	}
 	.meit-tools__tile:not(.is-big) .meit-tools__name {
 		font-size: 1.04rem;
+		/* Sehr schmale Handys: „Cyberversicherungs-Check“ passt sonst nicht neben die Vorschau */
+		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 	/* Ganze Kachel ist klickbar – am Handy braucht der Text den Platz mehr als der Pfeil */
 	.meit-tools__tile:not(.is-big) .meit-tools__go {

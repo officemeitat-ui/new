@@ -2768,6 +2768,22 @@ ul.is-style-todo > li::before {
 .meit-ausfall input[type="range"]:focus-visible::-moz-range-thumb {
 	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.35);
 }
+@media (pointer: coarse) {
+	/* Touchscreen: größerer Griff und 40 px hohe Tippfläche, damit sich der Regler mit dem Daumen gut fassen lässt */
+	.meit-ausfall input[type="range"] {
+		height: 40px;
+		margin-top: 0.05rem;
+	}
+	.meit-ausfall input[type="range"]::-webkit-slider-thumb {
+		width: 30px;
+		height: 30px;
+		margin-top: -12px;
+	}
+	.meit-ausfall input[type="range"]::-moz-range-thumb {
+		width: 26px;
+		height: 26px;
+	}
+}
 .meit-ausfall__impact legend {
 	margin-bottom: 0.6rem;
 }

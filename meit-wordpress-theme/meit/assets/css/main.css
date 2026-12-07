@@ -3990,6 +3990,16 @@ html:not(.js) .quick-contact__list li:not(:first-child) {
 body.nav-open .quick-contact {
 	display: none;
 }
+@media (pointer: coarse) {
+	.quick-contact {
+		transition: transform 0.25s ease, opacity 0.2s ease;
+	}
+	.quick-contact.is-typing:not(.is-open) {
+		opacity: 0;
+		transform: translateY(1.5rem);
+		pointer-events: none;
+	}
+}
 @keyframes meit-qc-ping {
 	0%, 70% { box-shadow: 0 14px 34px -10px rgba(var(--tq-rgb, 0, 188, 212), 0.75), 0 0 0 0 rgba(var(--tq-rgb, 0, 188, 212), 0.5); }
 	100% { box-shadow: 0 14px 34px -10px rgba(var(--tq-rgb, 0, 188, 212), 0.75), 0 0 0 18px rgba(var(--tq-rgb, 0, 188, 212), 0); }
