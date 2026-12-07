@@ -1,0 +1,270 @@
+/*! ME-IT – Dunkle Ansicht für main.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter main.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) ::selection {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .btn--ghost:hover {
+	border-color: #263140;
+}
+:where(html[data-scheme="dark"]) .hero--light .btn--ghost,
+:where(html[data-scheme="dark"]) .cta-band .btn--ghost-dark {
+	--btn-fg: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .site-header {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .site-header__bar {
+	border: 1px solid rgba(255, 255, 255, 0.072);
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .site-header__phone {
+	border: 1px solid rgba(255, 255, 255, 0.168);
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .site-header__phone:hover {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .site-header__phone .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .nav-toggle {
+	border: 1px solid rgba(255, 255, 255, 0.168);
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .nav-toggle[aria-expanded="true"] {
+	border-color: #3e495b;
+}
+@media (min-width: 1100px) {
+:where(html[data-scheme="dark"]) .site-nav .menu > li > .menu-link {
+	color: rgba(221, 225, 232, 0.8);
+}
+}
+@media (min-width: 1100px) {
+:where(html[data-scheme="dark"]) .site-nav .menu > li > .menu-link:hover,
+:where(html[data-scheme="dark"]) .site-nav .menu > li:focus-within > .menu-link,
+:where(html[data-scheme="dark"]) .site-nav .menu > li > .menu-link[aria-current="page"] {
+	color: #dde1e8;
+	background: rgba(255, 255, 255, 0.055);
+}
+}
+@media (min-width: 1100px) {
+:where(html[data-scheme="dark"]) .site-nav .menu > .menu-highlight > .menu-link {
+	color: #5fe4f2;
+}
+}
+@media (min-width: 1100px) {
+:where(html[data-scheme="dark"]) .submenu-toggle {
+	color: rgba(221, 225, 232, 0.6);
+}
+}
+:where(html[data-scheme="dark"]) .hero--light {
+	background: #161e2a linear-gradient(180deg, #1b2934, #161e2a);
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .hero--light .hero__kicker {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .hero--light .hero__title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .hero--light .breadcrumbs a {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .radar {
+	background: radial-gradient(circle, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(255, 255, 255, 0.22) 70%);
+}
+:where(html[data-scheme="dark"]) .radar__core {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .hv-bk__rule li::after {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .cta-band__circle:hover {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .site-footer {
+	background: radial-gradient(60% 80% at 100% 0%, rgba(var(--tq-rgb, 0, 206, 212), 0.07), transparent 60%),
+		#1d2930;
+	color: #a2acbd;
+}
+:where(html[data-scheme="dark"]) .site-footer__title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .site-footer a {
+	color: #c3cad5;
+}
+:where(html[data-scheme="dark"]) .site-footer a:hover {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .site-footer__address strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .site-footer__maps .meit-svg,
+:where(html[data-scheme="dark"]) .site-footer__area .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .site-footer__social a {
+	border: 1px solid rgba(255, 255, 255, 0.144);
+}
+:where(html[data-scheme="dark"]) .site-footer__bottom {
+	border-top: 1px solid rgba(255, 255, 255, 0.096);
+}
+:where(html[data-scheme="dark"]) .fx-switch {
+	color: #c3cad5;
+}
+:where(html[data-scheme="dark"]) .fx-switch__track {
+	background: rgba(255, 255, 255, 0.198);
+}
+:where(html[data-scheme="dark"]) .fx-switch__thumb {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .fx-switch:hover {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .post-topics a {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .post-topics a span {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .post-topics a[aria-current] {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .post-card {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .post-card__media {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .post-card__meta {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .post-card__cat {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .post-card__link {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .post-card__excerpt {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .post-card__more {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .post-list__empty {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .post-list__empty strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .nav-links .page-numbers {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .nav-links .page-numbers.current {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-ratgeber__title em {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-ratgeber__all {
+	color: #dde1e8 !important;
+}
+:where(html[data-scheme="dark"]) .meit-ratgeber__empty {
+	border: 1px dashed rgba(255, 255, 255, 0.22);
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .article__toc {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .article__toc a {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .article__toc a::before {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .article__toc a:hover,
+:where(html[data-scheme="dark"]) .article__toc a.is-active {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .article-author {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .article-author p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .article-author .article-author__label {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .article-author .article-author__name {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .article-author__name a:hover {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .article-author .article-author__meta {
+	color: #95a0b4;
+}
+@media (min-width: 1100px) {
+:where(html[data-scheme="dark"]) .article__toc summary {
+	color: #a2acbe;
+}
+}
+:where(html[data-scheme="dark"]) .search-form input {
+	border: 1px solid rgba(255, 255, 255, 0.216);
+}
+:where(html[data-scheme="dark"]) .entry-updated {
+	color: #929cad;
+}
+:where(html[data-scheme="dark"]) .author-box {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-face {
+	background: #2a3742;
+}
+:where(html[data-scheme="dark"]) .author-box strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .author-box a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .quick-contact__item {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .quick-contact__item:hover {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .quick-contact__label small {
+	color: #a2acbe;
+}
+html:where([data-scheme="dark"]).intro .meit-intro {
+	background: radial-gradient(45% 55% at 50% 48%, rgba(var(--tq-rgb, 0, 206, 212), 0.12), transparent 70%),
+		#161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-intro__bar {
+	background: rgba(255, 255, 255, 0.088);
+}
+:where(html[data-scheme="dark"]) .meit-open--small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .e404__code::after {
+	color: #f25f86;
+}
+:where(html[data-scheme="dark"]).js .site-header__search {
+	border: 1px solid rgba(255, 255, 255, 0.168);
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .site-header__kbd {
+	background: rgba(255, 255, 255, 0.066);
+	color: rgba(221, 225, 232, 0.6);
+}
+:where(html[data-scheme="dark"]).js .site-header__scheme:not([hidden]) {
+	border: 1px solid rgba(255, 255, 255, 0.168);
+	color: #dde1e8;
+}
+}

@@ -1,0 +1,77 @@
+/*! ME-IT – Dunkle Ansicht für chat.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter chat.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-assistant {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__body {
+	background: linear-gradient(180deg, #1b2934, #161e2a 40%);
+}
+:where(html[data-scheme="dark"]) .meit-assistant__hello {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__consent {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__consent a,
+:where(html[data-scheme="dark"]) .meit-assistant__foot a,
+:where(html[data-scheme="dark"]) .meit-assistant__link,
+:where(html[data-scheme="dark"]) .meit-check a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-msg {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-msg a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-chip {
+	background: #161e2a;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__composer {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__composer textarea {
+	border: 1px solid rgba(255, 255, 255, 0.192);
+	background: #1b2934;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__composer textarea:focus {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__foot {
+	background: #161e2a;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__lead {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-field input,
+:where(html[data-scheme="dark"]) .meit-field textarea,
+:where(html[data-scheme="dark"]) .meit-field select {
+	border: 1px solid rgba(255, 255, 255, 0.216);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-field__error {
+	color: #eb6f66;
+}
+:where(html[data-scheme="dark"]) .meit-check {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check input {
+	accent-color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__fineprint {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__status {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-assistant__callback.is-done .meit-assistant__status {
+	color: #dde1e8;
+}
+}

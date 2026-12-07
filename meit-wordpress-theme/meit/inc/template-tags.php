@@ -34,14 +34,25 @@ function meit_logo( $context = 'header' ) {
  * @return string
  */
 function meit_logo_img( $context = 'header', $alt = '' ) {
-	$base = MEIT_URI . '/assets/img/me-it-logo';
-	return sprintf(
+	$base  = MEIT_URI . '/assets/img/me-it-logo';
+	$sizes = 'intro' === $context ? '260px' : ( 'footer' === $context ? '180px' : '100px' );
+	$html  = sprintf(
 		'<img class="site-logo__img" src="%1$s-400.png" srcset="%1$s-400.png 400w, %1$s-800.png 800w" sizes="%2$s" width="400" height="293" alt="%3$s"%4$s>',
 		esc_url( $base ),
-		'intro' === $context ? '260px' : ( 'footer' === $context ? '180px' : '100px' ),
+		$sizes,
 		esc_attr( $alt ),
 		'footer' === $context ? ' loading="lazy" decoding="async"' : ' decoding="async"'
 	);
+	// Dunkle Ansicht: dasselbe Logo als Negativ („-IT“ und Slogan hell statt grau). Wird nur geladen, wenn sichtbar.
+	if ( function_exists( 'meit_scheme_mode' ) && 'off' !== meit_scheme_mode() ) {
+		$html .= sprintf(
+			'<img class="site-logo__img site-logo__img--dark" src="%1$s-dunkel-400.png" srcset="%1$s-dunkel-400.png 400w, %1$s-dunkel-800.png 800w" sizes="%2$s" width="400" height="293" alt="%3$s" loading="lazy" decoding="async">',
+			esc_url( $base ),
+			$sizes,
+			esc_attr( $alt )
+		);
+	}
+	return $html;
 }
 
 /**

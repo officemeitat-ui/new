@@ -151,7 +151,7 @@ function meit_render_meta_box( $post ) {
 		echo '</p>';
 	}
 	echo '</div>';
-	echo '<p class="description">' . esc_html__( 'Tipp: Ist ein SEO-Plugin aktiv (z. B. All in One SEO), pflegen Sie Titel und Beschreibung dort – das Theme gibt dann keine eigenen Meta-Tags aus.', 'meit' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Mit All in One SEO: Diese Texte werden an AIOSEO übergeben, solange dort für die Seite kein eigener Titel bzw. keine eigene Beschreibung eingetragen ist. Ein eigener Text in AIOSEO hat immer Vorrang. Andere SEO-Plugins (Yoast, Rank Math) bitte direkt dort pflegen.', 'meit' ) . '</p>';
 }
 
 add_action(

@@ -54,9 +54,11 @@ function meit_defaults() {
 		'turnstile_site' => '',
 		'turnstile_secret' => '',
 		'seo_fallback'   => true,
+		'aioseo_bridge'  => true,
 		'schema'         => true,
 		'cta_band'       => true,
 		'color_style'    => 'light',
+		'color_switch'   => 'switch',
 		'effects'        => true,
 		'smooth_scroll'  => true,
 		'cursor'         => true,
@@ -88,6 +90,16 @@ function meit_opt( $key ) {
  */
 function meit_is_light() {
 	return (bool) apply_filters( 'meit_light_style', 'dark' !== meit_opt( 'color_style' ) );
+}
+
+/**
+ * Hell/Dunkel-Schalter für Besucher: 'off', 'switch' oder 'auto' (folgt ohne eigene Wahl dem Gerät).
+ *
+ * @return string
+ */
+function meit_scheme_mode() {
+	$mode = (string) apply_filters( 'meit_color_switch', meit_opt( 'color_switch' ) );
+	return in_array( $mode, array( 'off', 'switch', 'auto' ), true ) ? $mode : 'switch';
 }
 
 /**
@@ -225,6 +237,7 @@ add_action(
 
 		$toggles = array(
 			'seo_fallback' => __( 'Meta-Beschreibung, Open Graph und Canonical ausgeben, wenn kein SEO-Plugin (AIOSEO, Yoast, Rank Math, SEOPress) aktiv ist', 'meit' ),
+			'aioseo_bridge' => __( 'All in One SEO: SEO-Titel und Beschreibung aus „ME-IT: Seitenkopf & SEO“ verwenden, wenn in AIOSEO für die Seite nichts Eigenes eingetragen ist', 'meit' ),
 			'schema'       => __( 'Strukturierte Daten ausgeben (LocalBusiness, Service, FAQ, Brotkrumen)', 'meit' ),
 			'cta_band'     => __( 'Kontaktband über der Fußzeile auf allen Seiten', 'meit' ),
 			'effects'      => __( 'Zoom- und Scroll-Effekte (bei „Bewegung reduzieren“ im System immer aus)', 'meit' ),
@@ -291,12 +304,36 @@ add_action(
 			'meit_color_style',
 			array(
 				'label'       => __( 'Farbstil', 'meit' ),
-				'description' => __( 'Hell: Weiß und Türkis wie die bisherige meit.at, große Momente in ME-IT-Türkis. Dunkel: Seitenköpfe und Sektionen in Nachtblau (Cyber-Look).', 'meit' ),
+				'description' => __( 'Hell: Weiß und Türkis wie die bisherige meit.at, große Momente in ME-IT-Türkis. Dunkel: Nachtblau – mit dem Hell/Dunkel-Schalter die ganze Website, ohne Schalter Seitenköpfe und Sektionen (Cyber-Look). Gilt für Besucher ohne eigene Wahl.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
 					'light' => __( 'Hell (empfohlen)', 'meit' ),
 					'dark'  => __( 'Dunkel', 'meit' ),
+				),
+			)
+		);
+
+		$wp_customize->add_setting(
+			'meit_color_switch',
+			array(
+				'default'           => $defaults['color_switch'],
+				'sanitize_callback' => static function ( $value ) {
+					return in_array( $value, array( 'off', 'switch', 'auto' ), true ) ? $value : 'switch';
+				},
+			)
+		);
+		$wp_customize->add_control(
+			'meit_color_switch',
+			array(
+				'label'       => __( 'Hell/Dunkel für Besucher', 'meit' ),
+				'description' => __( 'Schalter mit Sonne/Mond im Seitenkopf und „Dunkle Ansicht“ in der Fußzeile. Die Wahl merkt sich der Browser. Ohne Wahl gilt der Farbstil oben – oder, mit „automatisch“, die Einstellung am Handy bzw. PC.', 'meit' ),
+				'section'     => 'meit_features',
+				'type'        => 'radio',
+				'choices'     => array(
+					'switch' => __( 'Schalter anzeigen (empfohlen)', 'meit' ),
+					'auto'   => __( 'Schalter anzeigen und automatisch der Geräte-Einstellung folgen', 'meit' ),
+					'off'    => __( 'Kein Schalter', 'meit' ),
 				),
 			)
 		);

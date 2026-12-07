@@ -1,0 +1,332 @@
+/*! ME-IT – Dunkle Ansicht für content.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter content.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+html[data-scheme="dark"] {
+	--shadow-soft: 0 10px 40px -12px rgba(255, 255, 255, 0.198);
+}
+:where(html[data-scheme="dark"]) .eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .lead {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .is-style-section-mist {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .is-style-card,
+:where(html[data-scheme="dark"]) .is-style-card-glass {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .is-style-card .card-link a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-ask {
+	background: radial-gradient(120% 140% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 55%),
+		linear-gradient(160deg, #161e2a 0%, #173438 100%);
+	color: #bec5d1;
+}
+:where(html[data-scheme="dark"]) .meit-ask__title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-ask__lead {
+	color: #bec5d1;
+}
+:where(html[data-scheme="dark"]) .meit-ask__label {
+	color: #c1d2d4;
+}
+:where(html[data-scheme="dark"]) .meit-ask__steps li {
+	background: #161e2a;
+	color: #bec5d1;
+}
+:where(html[data-scheme="dark"]) .meit-ask__steps strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-ask__note {
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	color: #a2acbd;
+}
+:where(html[data-scheme="dark"]) .meit-stat__num,
+:where(html[data-scheme="dark"]) .meit-stat .count-up {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-steps__line i {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) ul.meit-marquee li {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-timeline li strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-compare {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-compare thead th {
+	color: #dde1e8;
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-compare td:first-child {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-compare figcaption {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-compare--plain thead th:last-child {
+	background: #1b2934;
+	color: #dde1e8;
+}
+@media (max-width: 640px) {
+:where(html[data-scheme="dark"]) .meit-compare tr {
+	background: #161e2a;
+}
+}
+@media (max-width: 640px) {
+:where(html[data-scheme="dark"]) .meit-compare td[data-label]:not(:first-child)::before {
+	color: #5fe4f2;
+}
+}
+:where(html[data-scheme="dark"]) .meit-pricing > .is-style-card .price-note {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-faq .wp-block-details {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-faq summary {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .wpcf7 label,
+:where(html[data-scheme="dark"]) .meit-form label {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .entry-content input[type="text"],
+:where(html[data-scheme="dark"]) .entry-content input[type="email"],
+:where(html[data-scheme="dark"]) .entry-content input[type="tel"],
+:where(html[data-scheme="dark"]) .entry-content input[type="url"],
+:where(html[data-scheme="dark"]) .entry-content input[type="search"],
+:where(html[data-scheme="dark"]) .entry-content select,
+:where(html[data-scheme="dark"]) .entry-content textarea {
+	border: 1px solid rgba(255, 255, 255, 0.216);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .wpcf7-not-valid-tip {
+	color: #eb6f66;
+}
+:where(html[data-scheme="dark"]) .entry-content .wp-block-image figcaption {
+	color: #929baa;
+}
+:where(html[data-scheme="dark"]) .entry-content .meit-diagram img {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-answer p:not(.meit-answer__label) {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-answer__label {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-tip {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-tip__label {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-tip__sign {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-person__name {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-person__role {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-person__quote {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) ol.meit-sources {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cite {
+	color: #929cad;
+}
+:where(html[data-scheme="dark"]) sup.meit-ref a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .btn.btn--outline {
+	--btn-fg: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .btn.btn--outline:hover {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) dl.meit-legal-data dt {
+	background: #1b2934;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-map__frame {
+	background: radial-gradient(circle at 50% 45%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 45%),
+		linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 40px 40px,
+		linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 40px 40px,
+		#1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-map__address {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-map__note {
+	color: #929dae;
+}
+:where(html[data-scheme="dark"]) .meit-tabs__list {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-tabs__tab {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-tabs__tab:hover {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .wp-block-quote.is-style-testimonial {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .wp-block-quote.is-style-testimonial cite {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .is-style-section {
+	--section-bg: #161e2a;
+}
+:where(html[data-scheme="dark"]) .is-style-section-mist {
+	--section-bg: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__intro {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__bar {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__count {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check-q__hint {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check-a span {
+	border: 1.5px solid rgba(255, 255, 255, 0.168);
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__back {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__next:disabled {
+	background: #2a3542;
+	color: #95a2b4;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__restart {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check-tool__note {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check-result--bad {
+	--level: #e9676b;
+}
+:where(html[data-scheme="dark"]) .meit-check-result__num small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-check-result__level {
+	background: color-mix(in srgb, var(--level) 14%, #161e2a);
+	color: color-mix(in srgb, var(--level) 70%, #ededed);
+}
+:where(html[data-scheme="dark"]) .meit-check-result__recs li {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-check-result__recs a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-area__river {
+	stroke: rgba(95, 151, 242, 0.55);
+}
+:where(html[data-scheme="dark"]) .meit-area__label {
+	stroke: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-area__km {
+	stroke: #dde1e8;
+}
+:where(html[data-scheme="dark"]) ul.is-style-todo > li {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) ul.is-style-todo > li::before {
+	border: 2px solid rgba(255, 255, 255, 0.22);
+	background: #161e2a center / 0.85rem no-repeat;
+}
+:where(html[data-scheme="dark"]) .meit-todo > li.is-checked {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-todo-bar {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-todo-bar__track {
+	background: rgba(255, 255, 255, 0.088);
+}
+:where(html[data-scheme="dark"]) .meit-todo-bar.is-done {
+	color: #60f1c0;
+}
+:where(html[data-scheme="dark"]) .meit-todo-bar__reset {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__lead {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__form {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__row label,
+:where(html[data-scheme="dark"]) .meit-ausfall__impact legend {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__row output {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__hint {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall input[type="range"]::-webkit-slider-runnable-track {
+	background: linear-gradient(90deg, var(--cyan) 0, var(--cyan-2) var(--fill), rgba(255, 255, 255, 0.11) var(--fill));
+}
+:where(html[data-scheme="dark"]) .meit-ausfall input[type="range"]::-webkit-slider-thumb {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall input[type="range"]::-moz-range-track {
+	background: rgba(255, 255, 255, 0.11);
+}
+:where(html[data-scheme="dark"]) .meit-ausfall input[type="range"]::-moz-range-thumb {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__chip span {
+	border: 1.5px solid rgba(255, 255, 255, 0.168);
+	background: #161e2a;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__chip small {
+	color: #929cad;
+}
+:where(html[data-scheme="dark"]) .meit-ausfall__chip input:checked + span {
+	color: #dde1e8;
+}
+}

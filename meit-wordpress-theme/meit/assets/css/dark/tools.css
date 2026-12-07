@@ -1,0 +1,912 @@
+/*! ME-IT – Dunkle Ansicht für tools.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter tools.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-phish,
+:where(html[data-scheme="dark"]) .meit-pw,
+:where(html[data-scheme="dark"]) .meit-nis2,
+:where(html[data-scheme="dark"]) .meit-mc,
+:where(html[data-scheme="dark"]) .meit-lc,
+:where(html[data-scheme="dark"]) .meit-cw,
+:where(html[data-scheme="dark"]) .meit-bk {
+	--bad: #e9676b;
+	--good: #61f0bf;
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-phish__eyebrow,
+:where(html[data-scheme="dark"]) .meit-pw__eyebrow,
+:where(html[data-scheme="dark"]) .meit-nis2__eyebrow,
+:where(html[data-scheme="dark"]) .meit-mc__eyebrow,
+:where(html[data-scheme="dark"]) .meit-lc__eyebrow,
+:where(html[data-scheme="dark"]) .meit-cw__eyebrow,
+:where(html[data-scheme="dark"]) .meit-bk__eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-phish__intro,
+:where(html[data-scheme="dark"]) .meit-pw__intro,
+:where(html[data-scheme="dark"]) .meit-nis2__intro,
+:where(html[data-scheme="dark"]) .meit-mc__intro,
+:where(html[data-scheme="dark"]) .meit-lc__intro,
+:where(html[data-scheme="dark"]) .meit-cw__intro,
+:where(html[data-scheme="dark"]) .meit-bk__intro {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__note,
+:where(html[data-scheme="dark"]) .meit-pw__note,
+:where(html[data-scheme="dark"]) .meit-nis2__note,
+:where(html[data-scheme="dark"]) .meit-mc__note,
+:where(html[data-scheme="dark"]) .meit-lc__note,
+:where(html[data-scheme="dark"]) .meit-cw__note,
+:where(html[data-scheme="dark"]) .meit-bk__note {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-btn-line {
+	--btn-fg: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-btn-line:hover {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-phish__count {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__bar {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-phish__msg--mail {
+	border: 1px solid rgba(255, 255, 255, 0.144);
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-phish__mail-head {
+	background: #19242f;
+}
+:where(html[data-scheme="dark"]) .meit-phish__avatar {
+	background: #273240;
+	color: #b4bdcb;
+}
+:where(html[data-scheme="dark"]) .meit-phish__addr {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__time {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__url::after {
+	border-top-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-phish__att {
+	border: 1px solid rgba(255, 255, 255, 0.144);
+	background: #19242f;
+}
+:where(html[data-scheme="dark"]) .meit-phish__att .meit-svg {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__att small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__msg--sms {
+	border: 1px solid rgba(255, 255, 255, 0.144);
+	background: #222c36;
+}
+:where(html[data-scheme="dark"]) .meit-phish__sms-head {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.096);
+}
+:where(html[data-scheme="dark"]) .meit-phish__sms-head .meit-phish__avatar {
+	background: #374453;
+}
+:where(html[data-scheme="dark"]) .meit-phish__bubble {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-phish__item:has(.meit-phish__solution[open]) .meit-phish__url {
+	background: #1d2935;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-phish__item:has(.meit-phish__solution[open]) .meit-phish__url-label {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__question {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__choice {
+	border: 1.5px solid rgba(255, 255, 255, 0.168);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-phish__choice--legit .meit-svg {
+	color: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-phish__hint {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__hint .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-phish__solution > summary {
+	border: 1.5px solid rgba(255, 255, 255, 0.192);
+}
+:where(html[data-scheme="dark"]) .meit-phish__solution-inner {
+	background: #321515;
+}
+:where(html[data-scheme="dark"]) [data-answer="legit"] .meit-phish__solution-inner {
+	background: #18362b;
+}
+:where(html[data-scheme="dark"]) .is-right .meit-phish__feedback {
+	color: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-phish__verdict--legit .meit-svg {
+	color: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .is-good .meit-phish__ring {
+	stroke: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-phish__result-kicker {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-phish__result-lead {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-phish__rules {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-phish__rules li::marker {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-phish__restart {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw__nojs {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw .meit-pw__field input {
+	border: 1.5px solid rgba(255, 255, 255, 0.192);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pw .meit-pw__field input::placeholder {
+	color: #919bab;
+}
+:where(html[data-scheme="dark"]) .meit-pw__eye {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw__eye:hover {
+	background: #1b2934;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pw__eye[aria-pressed="true"] {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pw__privacy {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw__privacy .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pw__meter span {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-pw__level {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw[data-level="2"] .meit-pw__level {
+	color: #f29e5f;
+}
+:where(html[data-scheme="dark"]) .meit-pw[data-level="3"] .meit-pw__level,
+:where(html[data-scheme="dark"]) .meit-pw[data-level="4"] .meit-pw__level {
+	color: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-pw__time {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw__time strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pw__facts li {
+	border: 1px solid rgba(255, 255, 255, 0.144);
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw__facts li::before {
+	background: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-pw__facts li.is-on {
+	color: #62efc0;
+}
+:where(html[data-scheme="dark"]) .meit-pw__assume {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw input[type="range"]::-webkit-slider-thumb {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-pw input[type="range"]::-moz-range-thumb {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-pw__seps label:hover span {
+	border-color: rgba(38, 49, 64, 0.6);
+}
+:where(html[data-scheme="dark"]) .meit-pw__btn:hover {
+	border-color: #263140;
+}
+:where(html[data-scheme="dark"]) .meit-pw__rules li {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-pw__rules span {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pw__rules a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-nis2 {
+	--warn: #f2ae5f;
+	--violet: #8368f3;
+	--tone: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-nis2[data-result="supply"] {
+	--tone: #8368f3;
+}
+:where(html[data-scheme="dark"]) .meit-nis2[data-result="none"] {
+	--tone: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__nojs {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__phases li {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__phases span {
+	border: 1.5px solid rgba(255, 255, 255, 0.192);
+}
+:where(html[data-scheme="dark"]) .meit-nis2__phases li.is-active {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__phases li.is-active span {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__hint {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__search .meit-svg {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2 .meit-nis2__search input {
+	border: 1.5px solid rgba(255, 255, 255, 0.168);
+	background: #1b2934;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-nis2 .meit-nis2__search input:focus {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__nomatch {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__group-title {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__opt {
+	border: 1.5px solid rgba(255, 255, 255, 0.12);
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__opt::after {
+	border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-nis2__opt-desc {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__back {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__back:hover {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__reason {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__notes li {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__timeline li::before {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__timeline p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__timeline .meit-nis2__when {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__badge {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .is-late .meit-nis2__badge {
+	color: #eb6f66;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__measures li {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__measures a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__measures a:hover {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__facts p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__facts strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__restart {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__restart:hover {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__rules {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__table thead th {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__table tbody th {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__table tbody td {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__table td::before {
+	background: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-nis2__table td.is-ess {
+	color: #eb6f66;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__table td.is-imp {
+	color: #f2b05f;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__table td.is-no {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-nis2__sizes dd {
+	color: #a2acbe;
+}
+@media (max-width: 600px) {
+:where(html[data-scheme="dark"]) .meit-nis2__table tr {
+	background: #161e2a;
+}
+}
+@media (max-width: 600px) {
+:where(html[data-scheme="dark"]) .meit-nis2__table td::after {
+	color: #a2acbe;
+}
+}
+:where(html[data-scheme="dark"]) .meit-mc {
+	--warn: #f29e5f;
+}
+:where(html[data-scheme="dark"]) .meit-mc__label--small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__at {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc .meit-mc__field input {
+	border: 1.5px solid rgba(255, 255, 255, 0.192);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-mc .meit-mc__field input::placeholder {
+	color: #919bab;
+}
+:where(html[data-scheme="dark"]) .meit-mc__more summary {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc .meit-mc__sel {
+	border: 1.5px solid rgba(255, 255, 255, 0.192);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-mc__privacy {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__privacy .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc__scan {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-mc__progress li {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__progress li.is-active {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc__progress li.is-done {
+	color: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-mc__explain > div {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-mc__explain p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__explain .meit-mc__explain-name {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-mc__error,
+:where(html[data-scheme="dark"]) .meit-mc__warning {
+	color: #de7277;
+}
+:where(html[data-scheme="dark"]) .meit-mc__warning {
+	color: #f29c5f;
+}
+:where(html[data-scheme="dark"]) .meit-mc__result {
+	--tone: #a2acbe;
+	--tone-soft: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-mc__result[data-grade="good"] {
+	--tone: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-mc__for {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__for strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-mc__lights li {
+	--c: #a2acbe;
+	--c-soft: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-mc [data-status="good"] {
+	--c: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-mc__lights li[data-status="unknown"],
+:where(html[data-scheme="dark"]) .meit-mc__lights li[data-status="na"],
+:where(html[data-scheme="dark"]) .meit-mc__lights li[data-status="info"] {
+	--c: #929baa;
+}
+:where(html[data-scheme="dark"]) .meit-mc__item {
+	--c: #929baa;
+	--c-soft: #1b2934;
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-mc__item[data-status="good"] {
+	--c: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-mc__item[data-status="info"] {
+	--c: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc__item-title span {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__item[data-status="warn"] .meit-mc__badge {
+	color: #f29c5f;
+}
+:where(html[data-scheme="dark"]) .meit-mc__item[data-status="bad"] .meit-mc__badge {
+	color: #e36e73;
+}
+:where(html[data-scheme="dark"]) .meit-mc__notes li {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__notes li::before {
+	background: #4a5465;
+}
+:where(html[data-scheme="dark"]) .meit-mc__notes li[data-type="bad"],
+:where(html[data-scheme="dark"]) .meit-mc__notes li[data-type="warn"] {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-mc__fix {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-mc__fix .meit-mc__fix-title {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc__rec dt {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__rec code,
+:where(html[data-scheme="dark"]) .meit-mc__raw code {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-mc__copy {
+	background: #161e2a;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc__fix .meit-mc__fix-hint {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__raw summary {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-mc__raw .meit-mc__raw-name {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__cta p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__cta .meit-mc__cta-title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-mc__fix .meit-mc__snippet-label {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-mc__snippet-body code {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lc {
+	--warn: #f29e5f;
+}
+:where(html[data-scheme="dark"]) .meit-lc__group {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-lc__group legend .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lc__opt {
+	border: 1.5px solid rgba(255, 255, 255, 0.156);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lc__opt-box {
+	border: 1.5px solid rgba(255, 255, 255, 0.22);
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-lc__opt-name small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__opt[data-st] {
+	--c: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tip {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tip .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tip strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lc kbd {
+	border: 1px solid rgba(255, 255, 255, 0.216);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lc__out {
+	--tone: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-lc__verdict-text .meit-lc__verdict-kicker {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__counts li {
+	--c: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tl {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tl-axis {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tl-lines i {
+	background: rgba(255, 255, 255, 0.088);
+}
+:where(html[data-scheme="dark"]) .meit-lc__tl-row {
+	--c: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tl-track {
+	background: rgba(255, 255, 255, 0.077);
+}
+:where(html[data-scheme="dark"]) .meit-lc__tl-live {
+	color: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-lc__tl-dot {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-lc__card {
+	--c: #61f0bf;
+	--c-text: #5ff2c1;
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-lc__card.is-esu,
+:where(html[data-scheme="dark"]) .meit-lc__card.is-soon,
+:where(html[data-scheme="dark"]) .meit-lc__badge.is-esu,
+:where(html[data-scheme="dark"]) .meit-lc__badge.is-soon {
+	--c-text: #f2ac5f;
+}
+:where(html[data-scheme="dark"]) .meit-lc__card.is-bad,
+:where(html[data-scheme="dark"]) .meit-lc__badge.is-bad {
+	--c-text: #e17075;
+}
+:where(html[data-scheme="dark"]) .meit-lc__card-name small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__badge {
+	--c: #61f0bf;
+	--c-text: #5ff2c1;
+}
+:where(html[data-scheme="dark"]) .meit-lc__card .meit-lc__card-note {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__card .meit-lc__card-next {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-lc__card-link {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lc__clear {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__clear:hover {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lc__cta p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__cta .meit-lc__cta-title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lc__all {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-lc__all summary span {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__table thead th {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__table small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lc__table .meit-lc__table-group th {
+	background: #1b2934;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lc__source {
+	color: #a2acbe;
+}
+@media (max-width: 640px) {
+:where(html[data-scheme="dark"]) .meit-lc__tl-name {
+	background: #1b2934;
+}
+}
+:where(html[data-scheme="dark"]) .meit-cw {
+	--warn: #f29e5f;
+	--info: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__stats li {
+	--c: #dde1e8;
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__chip {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-cw__chip span {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__chip[aria-pressed="true"] {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item {
+	--c: #5fe4f2;
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item:hover,
+:where(html[data-scheme="dark"]) .meit-cw__item:focus-within {
+	border-color: rgba(255, 255, 255, 0.216);
+}
+:where(html[data-scheme="dark"]) .meit-cw__meta {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__meta time {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-cw__type,
+:where(html[data-scheme="dark"]) .meit-cw__new {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-cw__new {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item-title a {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item-title a:hover,
+:where(html[data-scheme="dark"]) .meit-cw__item-title a:focus-visible {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag {
+	--c-soft: #1b2934;
+	--c-text: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-bad {
+	--c-text: #e17075;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-crit {
+	--c-text: #f2ac5f;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-high {
+	--c-text: #f2ac5f;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-ok {
+	--c-text: #5ff2c1;
+}
+:where(html[data-scheme="dark"]) .meit-cw__teaser {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__cves {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__empty {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__all {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__cta p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__fallback {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-cw__fallback > .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__fallback p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__versions {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk {
+	--warn: #f29e5f;
+	--bad: #db7679;
+}
+:where(html[data-scheme="dark"]) .meit-bk__hint,
+:where(html[data-scheme="dark"]) .meit-bk__sub {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__tile {
+	border: 1.5px solid rgba(255, 255, 255, 0.144);
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk__tile-icon {
+	background: #1b2934;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-bk__tile-text small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__tag {
+	color: #f2ac5f;
+}
+:where(html[data-scheme="dark"]) .meit-bk__tile-check {
+	border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-bk__chip span {
+	border: 1.5px solid rgba(255, 255, 255, 0.168);
+	background: #161e2a;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__range output {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-bk input[type="range"]::-webkit-slider-runnable-track {
+	background: linear-gradient(90deg, var(--cyan) 0, var(--cyan-2) var(--fill), rgba(255, 255, 255, 0.11) var(--fill));
+}
+:where(html[data-scheme="dark"]) .meit-bk input[type="range"]::-webkit-slider-thumb {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk input[type="range"]::-moz-range-track {
+	background: rgba(255, 255, 255, 0.11);
+}
+:where(html[data-scheme="dark"]) .meit-bk input[type="range"]::-moz-range-thumb {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk__side-in {
+	--tone: #a2acbe;
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-bk__side-in.is-ok {
+	--tone: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-bk__side-kicker {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rule li {
+	--c: #a2acbe;
+	--c-soft: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rule .is-ok {
+	--c: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rule .is-open {
+	color: #919cac;
+}
+:where(html[data-scheme="dark"]) .meit-bk__side-in.is-none .meit-bk__side-title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-bk__side-text {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__facts div {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk__facts dt {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__jump {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-bk__sc {
+	--c: #61f0bf;
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk__sc p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__sc .meit-bk__sc-from {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-bk__sc-from small,
+:where(html[data-scheme="dark"]) .meit-bk__bar-time small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__bars {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-bk__bar-track {
+	background: rgba(255, 255, 255, 0.088);
+}
+:where(html[data-scheme="dark"]) .meit-bk__bars-note {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rec {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rec.is-done .meit-bk__rec-icon {
+	color: #61f0bf;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rec p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rec .meit-bk__rec-title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-bk__rec-link {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-bk__clear {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__clear:hover {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-bk__cta p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__cta .meit-bk__cta-title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-bk__all {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-bk__all summary span {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__table caption {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__table thead th {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-bk__source {
+	color: #a2acbe;
+}
+}

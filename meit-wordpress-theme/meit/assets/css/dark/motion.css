@@ -1,0 +1,74 @@
+/*! ME-IT – Dunkle Ansicht für motion.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter motion.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .is-style-statement-text em,
+:where(html[data-scheme="dark"]) .meit-fill em {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]).fx .is-style-switch-dark.has-tone {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]).fx .is-style-switch-dark.has-tone .eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .is-style-ticker,
+:where(html[data-scheme="dark"]) .meit-ticker {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-ticker__item:nth-child(4n + 3) {
+	-webkit-text-stroke-color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-hs__bar {
+	background: rgba(255, 255, 255, 0.11);
+}
+:where(html[data-scheme="dark"]) .meit-hs__btn {
+	border: 1px solid rgba(255, 255, 255, 0.192);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .is-pinned::after {
+	background: linear-gradient(90deg, var(--cyan) calc(var(--hp, 0) * 100%), rgba(255, 255, 255, 0.11) 0);
+}
+:where(html[data-scheme="dark"]) .meit-spot::before {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.088) 15%, rgba(10, 18, 32, 0.55) 45%, rgba(10, 18, 32, 0.94) 80%);
+}
+:where(html[data-scheme="dark"]) .is-pinned::after {
+	background: linear-gradient(90deg, var(--cyan) calc(var(--hp, 0) * 100%), rgba(255, 255, 255, 0.11) 0);
+}
+:where(html[data-scheme="dark"]) .meit-spot::before {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 20%, rgba(10, 18, 32, 0.92) 78%);
+}
+:where(html[data-scheme="dark"]) .meit-stack-card {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-stack-card:nth-child(3n + 2) {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-stack-card__num {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-biglist__row {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-biglist__num {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-biglist__row:hover .meit-biglist__title {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-biglist__desc {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) body.has-footer-reveal .site-main {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-ticker-band {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]).fx .is-style-switch-dark.has-tone:not(.is-dark) .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+}

@@ -51,8 +51,12 @@ add_filter( 'pre_wp_mail', function ( $null, $atts ) {
 | `lighthouse.sh` | Lighthouse Mobil: Performance, Barrierefreiheit, Best Practices, SEO, LCP, CLS, TBT | `./lighthouse.sh pfade.txt lh-ergebnis` |
 | `export_static.py` | Statische HTML-Vorschau der ganzen Seite (zum Verschicken als ZIP, öffnet ohne Server) | `python3 -I export_static.py pfade.txt vorschau/` |
 | `filetest-page.js` | Prüft eine exportierte Seite offline: JS-Fehler, kaputte Bilder, fehlende Link-Ziele | `node filetest-page.js /abs/pfad/index.html bild.png` |
+| `dark_css.py` + `dark-hand.css` | **Erzeugt** die dunkle Ansicht: rechnet in allen Stildateien Hintergründe, Schrift, Rahmen und Variablen auf Dunkel um und schreibt je Datei eine Ergänzung nach `meit/assets/css/dark/` (Regeln mit `:where(html[data-scheme="dark"])`, also ohne zusätzliches Gewicht, nur am Bildschirm). Hand-Regeln aus `dark-hand.css` landen in `dark/basis.css`. Nach jeder CSS-Änderung neu laufen lassen | `pip install tinycss2 && python3 dark_css.py` |
 | `router-gzip.php` | Router für `php -S`: gzip und Cache-Header wie bei einem echten Hosting (sonst sind Lighthouse-Werte zu schlecht) | siehe oben |
 | `import-lokal.php` | Ruft den Theme-Importer ohne Browser auf – **ohne angemeldeten Benutzer**, also mit dem Inhaltsfilter (kses), der bei manchen Hostings auch für Admins gilt | `WPROOT=/pfad/wp php import-lokal.php` |
+
+`audit.js` und `pageshots.js` prüfen mit `SCHEME=dark` (bzw. `SCHEME=light`) die gewählte Ansicht des Hell/Dunkel-Schalters,
+z. B. `SCHEME=dark node audit.js pfade.txt dunkel.json both`.
 
 `pfade.txt` enthält einen Pfad pro Zeile (`/`, `/leistungen/`, `/kontakt/` …).
 Die aktuelle Liste aller Seiten bekommt man z. B. aus der Sitemap: `curl -s $BASE/wp-sitemap-pages-1.xml`.

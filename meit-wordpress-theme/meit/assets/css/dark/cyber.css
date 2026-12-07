@@ -1,0 +1,114 @@
+/*! ME-IT – Dunkle Ansicht für cyber.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter cyber.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-cyb {
+	--cy-ink: #dde1e8;
+	--cy-text: #a2acbe;
+	--cy-acc-dark: #5fe4f2;
+	--cy-line: rgba(255, 255, 255, 0.12);
+	--cy-yes: #61f0b7;
+	--cy-no: #db767a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__form {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__gicon {
+	background: #1c3e43;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__num {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__core {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__a span {
+	border: 1.5px solid rgba(255, 255, 255, 0.168);
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__a--2 input:checked + span {
+	color: #c4d6cf;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__a--1 input:checked + span {
+	color: #f2c05f;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__a--0 input:checked + span {
+	color: #de727a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__a--u input:checked + span {
+	color: #bbc2d0;
+}
+@media (max-width: 900px) {
+:where(html[data-scheme="dark"]) .meit-cyb.is-js .meit-cyb__mini {
+	background: rgba(22, 30, 42, 0.94);
+}
+}
+:where(html[data-scheme="dark"]) .meit-cyb__mini a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__card {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__plabel {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__dots li {
+	background: rgba(255, 255, 255, 0.088);
+}
+:where(html[data-scheme="dark"]) .meit-cyb__dots .is-unk {
+	background: #556175;
+}
+:where(html[data-scheme="dark"]) .meit-cyb[data-level="good"] .meit-cyb__level {
+	color: #61f0b7;
+}
+:where(html[data-scheme="dark"]) .meit-cyb[data-level="mid"] .meit-cyb__level {
+	color: #f2c15f;
+}
+:where(html[data-scheme="dark"]) .meit-cyb[data-level="bad"] .meit-cyb__level {
+	color: #db767a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__gaps li {
+	background: #1c2b32;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__gaps .is-no .meit-cyb__gstate {
+	color: #de727a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__gaps .is-unk .meit-cyb__gstate {
+	color: #bbc2d0;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__gaps .is-part .meit-cyb__gstate {
+	color: #f2c05f;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__gbody a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__btn {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__partner {
+	background: radial-gradient(120% 120% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 60%),
+		#173437;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__partner a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cyb__note .meit-svg {
+	color: #5fe4f2;
+}
+@media print {
+:where(html[data-scheme="dark"]) .meit-cyb-printing body,
+:where(html[data-scheme="dark"]) .meit-cyb-printing body *:has(.meit-cyb.is-printing) {
+	background: #161e2a !important;
+}
+}
+@media print {
+:where(html[data-scheme="dark"]) .meit-cyb.is-printing .meit-cyb__form,
+:where(html[data-scheme="dark"]) .meit-cyb.is-printing .meit-cyb__card {
+	background: #161e2a;
+}
+}
+}

@@ -1,0 +1,28 @@
+/*! ME-IT – Dunkle Ansicht für logo3d.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter logo3d.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d {
+	--l3d-text-bg: rgba(22, 30, 42, 0.88);
+	background: radial-gradient(50% 45% at 72% 48%, rgba(var(--tq-rgb, 0, 188, 212), 0.13), transparent 72%),
+		linear-gradient(180deg, #1a2e32 0%, #161e2a 18%, #161e2a 82%, #1a2e32 100%);
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d__card--shield .meit-l3d__text,
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d__card--globe .meit-l3d__text,
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d__card--person .meit-l3d__text {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d__title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d__num {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d__step {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-light .meit-l3d__outro {
+	color: #dde1e8;
+}
+}

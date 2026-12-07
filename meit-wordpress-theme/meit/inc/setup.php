@@ -69,7 +69,8 @@ add_action(
 		wp_enqueue_style( 'meit-content', MEIT_URI . '/assets/css/content.css', array(), meit_asset_version( 'assets/css/content.css' ) );
 		wp_enqueue_style( 'meit-main', MEIT_URI . '/assets/css/main.css', array( 'meit-content' ), meit_asset_version( 'assets/css/main.css' ) );
 		wp_enqueue_style( 'meit-motion', MEIT_URI . '/assets/css/motion.css', array( 'meit-main' ), meit_asset_version( 'assets/css/motion.css' ) );
-		if ( meit_is_light() ) {
+		// Heller Stil, oder Besucher dürfen umschalten (dann braucht es beide Stile).
+		if ( meit_is_light() || 'off' !== meit_scheme_mode() ) {
 			wp_enqueue_style( 'meit-light', MEIT_URI . '/assets/css/light.css', array( 'meit-main' ), meit_asset_version( 'assets/css/light.css' ) );
 		}
 
@@ -131,6 +132,13 @@ add_action(
 		$intro = ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) ? 'true' : 'false';
 		// Intro nur beim ersten Seitenaufruf einer Sitzung (sessionStorage) und nur mit Effekten.
 		echo "<script>(function(e){e.classList.add('js');var o=0;try{o=localStorage.getItem('meitFx')==='off'}catch(x){}if(o){e.classList.add('fx-off')}if(" . $fx . "&&!o&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');if(" . $intro . "){try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');e.classList.add('intro')}}catch(x){}}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		// Hell/Dunkel nach Wahl des Besuchers (localStorage meitScheme) bzw. – mit „automatisch“ – nach der
+		// Geräte-Einstellung. Hier nur merken; die Klasse am <body> setzt das Skript direkt nach <body> (kein Aufblitzen).
+		if ( 'off' !== meit_scheme_mode() ) {
+			$auto = 'auto' === meit_scheme_mode() ? 'true' : 'false';
+			$base = meit_is_light() ? 'null' : "'dark'"; // Farbstil „Dunkel“: ohne eigene Wahl gleich die echte dunkle Ansicht.
+			echo "<script>(function(h){var s=null;try{s=localStorage.getItem('meitScheme')}catch(x){}if(s!=='dark'&&s!=='light'){s=" . $base . ";if(" . $auto . "&&window.matchMedia){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}}if(s){h.setAttribute('data-scheme',s)}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		}
 		// Weicher Seitenwechsel (View Transitions zwischen Seiten): Die neue Seite öffnet sich kreisförmig
 		// vom Klickpunkt aus, der Seitenkopf bleibt stehen. Nur mit Effekten und ohne „Bewegung reduzieren“;
 		// Browser ohne Unterstützung wechseln die Seite wie gewohnt. Den alten Zustand bereitet main.js vor.
@@ -210,6 +218,61 @@ add_filter(
 		}
 		return $config;
 	}
+);
+
+/**
+ * Dunkle Ansicht: Hinter jedes Stylesheet des Themes kommt direkt seine dunkle Ergänzung
+ * (assets/css/dark/<datei>.css, erzeugt mit qa-werkzeuge/dark_css.py). So bleibt die Rangfolge
+ * der Regeln wie im Original. Die Regeln greifen nur mit <html data-scheme="dark">.
+ */
+add_filter(
+	'style_loader_tag',
+	function ( $tag, $handle ) {
+		$map = array(
+			'meit-content'   => array( 'content' ),
+			'meit-main'      => array( 'main', 'basis' ), // Grundregeln (Seitengrund …) sofort, nicht verzögert.
+			'meit-motion'    => array( 'motion' ),
+			'meit-tools'     => array( 'tools' ),
+			'meit-werkzeuge' => array( 'werkzeuge' ),
+			'meit-szene'     => array( 'szene' ),
+			'meit-story'     => array( 'story' ),
+			'meit-cyber'     => array( 'cyber' ),
+			'meit-lexikon'   => array( 'lexikon' ),
+			'meit-profil'    => array( 'profil' ),
+			'meit-anfrage'   => array( 'anfrage' ),
+			'meit-chat'      => array( 'chat' ),
+			'meit-logo3d'    => array( 'logo3d' ),
+		);
+		if ( is_admin() || ! isset( $map[ $handle ] ) || 'off' === meit_scheme_mode() ) {
+			return $tag;
+		}
+		foreach ( $map[ $handle ] as $name ) {
+			$rel = 'assets/css/dark/' . $name . '.css';
+			if ( ! is_readable( MEIT_DIR . '/' . $rel ) ) {
+				continue;
+			}
+			$tag .= sprintf(
+				"<link rel='stylesheet' id='meit-dark-%1\$s-css' href='%2\$s' media='all' />\n",
+				esc_attr( $name ),
+				esc_url( add_query_arg( 'ver', meit_asset_version( $rel ), MEIT_URI . '/' . $rel ) )
+			);
+		}
+		return $tag;
+	},
+	10,
+	2
+);
+
+// Direkt nach <body>: gewählten Farbstil anwenden, bevor etwas gezeichnet wird.
+add_action(
+	'wp_body_open',
+	function () {
+		if ( 'off' === meit_scheme_mode() ) {
+			return;
+		}
+		echo "<script>(function(h,b){var s=h.getAttribute('data-scheme');if(!s){return}b.classList.toggle('meit-light',s==='light');var m=document.querySelector('meta[name=\"theme-color\"]');if(m){m.setAttribute('content',s==='dark'?'#0a1220':'#ffffff')}})(document.documentElement,document.body);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	},
+	1
 );
 
 /**

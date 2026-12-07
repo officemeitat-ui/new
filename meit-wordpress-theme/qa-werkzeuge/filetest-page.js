@@ -12,7 +12,7 @@ const fs = require('fs'); const path = require('path');
   for (let y = 0; y < H; y += 600) { await p.evaluate(v => scrollTo(0, v), y); await p.waitForTimeout(80); }
   await p.waitForTimeout(600);
   const r = await p.evaluate(() => ({
-    badImg: [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => i.getAttribute('src').slice(0, 80)),
+    badImg: [...document.images].filter(i => i.complete && i.naturalWidth === 0).map(i => (i.getAttribute('src') || i.currentSrc || i.outerHTML).slice(0, 120)),
     links: [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => !/^(https?:|mailto:|tel:|#|javascript:|data:)/.test(h)),
   }));
   const dir = path.dirname(f);

@@ -124,7 +124,16 @@ def fonts_css(html):
     open(os.path.join(out, FONT_CSS), 'w', encoding='utf-8').write(css)
 
 
+NOINDEX = '<meta name="robots" content="noindex, nofollow">'
+CANON_RE = re.compile(r'<link[^>]+rel=["\']canonical["\'][^>]*>\s*', re.I)
+ROBOTS_RE = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*>\s*', re.I)
+
+
 def rewrite_html(html, from_file):
+    # Vorschau nie in Google: noindex, kein Canonical auf die Testadresse.
+    html = CANON_RE.sub('', html)
+    html = ROBOTS_RE.sub('', html)
+    html = html.replace('<head>', '<head>' + NOINDEX, 1) if '<head>' in html else re.sub(r'(<head[^>]*>)', r'\1' + NOINDEX, html, count=1)
     fonts_css(html)
     html = FONT_STYLE_RE.sub(lambda m: '<link rel="stylesheet" href="' + rel(from_file, FONT_CSS) + '">', html)
     html = PRELOAD_FONT_RE.sub('', html)

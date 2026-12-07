@@ -1,6 +1,6 @@
 // Prüflauf über alle Seiten: Kontrast (Schrift vs. nächste Hintergrundfarbe), nie eingeblendete
 // Inhalte, horizontaler Überlauf, zu kleine Tippflächen (Handy).
-// node audit.js urls.txt out.json [mobile|desktop|both]
+// [SCHEME=dark] node audit.js urls.txt out.json [mobile|desktop|both]
 const fs = require('fs');
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:8890';
@@ -15,6 +15,8 @@ const VPS = { mobile: { width: 390, height: 844, isMobile: true, hasTouch: true 
     const vp = VPS[name];
     const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.isMobile, hasTouch: !!vp.hasTouch, deviceScaleFactor: 1 });
     await ctx.addInitScript(() => { try { sessionStorage.setItem('meitIntro', '1'); } catch (e) {} });
+    // SCHEME=dark|light: Farbstil wie nach Klick auf den Hell/Dunkel-Schalter
+    if (process.env.SCHEME) { await ctx.addInitScript((s) => { try { localStorage.setItem('meitScheme', s); } catch (e) {} }, process.env.SCHEME); }
     for (const u of urls) {
       const p = await ctx.newPage();
       const errs = [];

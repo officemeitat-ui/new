@@ -1,0 +1,160 @@
+/*! ME-IT – Dunkle Ansicht für profil.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter profil.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-pf,
+:where(html[data-scheme="dark"]) .meit-pf-offer {
+	--pf-good: #60f1c0;
+	--pf-mid: #f29f5f;
+	--pf-bad: #de7277;
+	--pf-info: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer__icon {
+	background: #161e2a;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer__text {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer__text strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer__btn {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer.is-saved .meit-pf-offer__icon {
+	color: #60f1c0;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer.is-saved .meit-pf-offer__text {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf-offer__link {
+	color: #60f1c0;
+}
+:where(html[data-scheme="dark"]) .meit-pf {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf__eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pf__intro {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__print-date {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__summary {
+	--tone: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pf__summary[data-state="bad"] {
+	--tone: #de7277;
+}
+:where(html[data-scheme="dark"]) .meit-pf__summary[data-state="mid"] {
+	--tone: #f29f5f;
+}
+:where(html[data-scheme="dark"]) .meit-pf__summary[data-state="good"],
+:where(html[data-scheme="dark"]) .meit-pf__summary[data-state="partial"] {
+	--tone: #60f1c0;
+}
+:where(html[data-scheme="dark"]) .meit-pf__ring-track {
+	stroke: rgba(221, 225, 232, 0.08);
+}
+:where(html[data-scheme="dark"]) .meit-pf__ring-num strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf__ring-num small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__verdict p:last-child {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool {
+	--tone: rgba(221, 225, 232, 0.25);
+	--tone-soft: #1f2930;
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool[data-level="good"] {
+	--tone: #60f1c0;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool[data-level="mid"] {
+	--tone: #f29f5f;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool[data-level="bad"] {
+	--tone: #de7277;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool[data-level="info"] {
+	--tone: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool-icon {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool[data-level="open"] .meit-pf__tool-icon {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool-state {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool[data-level="open"] .meit-pf__chip {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool-title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool.is-old .meit-pf__tool-state {
+	color: #f29f5f;
+}
+:where(html[data-scheme="dark"]) .meit-pf__tool-link {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pf__todo-list li {
+	--tone: #5fe4f2;
+	background: #1e2a2e;
+}
+:where(html[data-scheme="dark"]) .meit-pf__todo-list li[data-level="bad"] {
+	--tone: #de7277;
+}
+:where(html[data-scheme="dark"]) .meit-pf__todo-list li[data-level="mid"] {
+	--tone: #f29f5f;
+}
+:where(html[data-scheme="dark"]) .meit-pf__todo-list li[data-level="good"] {
+	--tone: #60f1c0;
+}
+:where(html[data-scheme="dark"]) .meit-pf__todo-list li.is-none {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__todo-list a,
+:where(html[data-scheme="dark"]) .meit-pf__todo-list small {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-pf .meit-btn-line {
+	--btn-fg: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-pf .meit-btn-line:hover {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-pf__clear {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-pf__clear:hover,
+:where(html[data-scheme="dark"]) .meit-pf__clear.is-armed {
+	color: #de7277;
+}
+:where(html[data-scheme="dark"]) .meit-pf__status {
+	color: #60f1c0;
+}
+:where(html[data-scheme="dark"]) .meit-pf__note {
+	color: #a2acbe;
+}
+@media print {
+:where(html[data-scheme="dark"]) .meit-pf-printing body,
+:where(html[data-scheme="dark"]) .meit-pf-printing body *:has(.meit-pf) {
+	background: #161e2a !important;
+}
+}
+}

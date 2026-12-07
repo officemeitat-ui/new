@@ -1,0 +1,62 @@
+/*! ME-IT – Dunkle Ansicht für lexikon.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter lexikon.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-lex__bar {
+	background: rgba(22, 30, 42, 0.88);
+}
+:where(html[data-scheme="dark"]) .meit-lex__search .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lex .meit-lex__search input[type="search"] {
+	border: 1px solid rgba(255, 255, 255, 0.168);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lex .meit-lex__search input[type="search"]::placeholder {
+	color: #939baa;
+}
+:where(html[data-scheme="dark"]) .meit-lex__az a {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lex__az a:hover,
+:where(html[data-scheme="dark"]) .meit-lex__az a:focus-visible {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lex__status {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lex__none {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-lex__none a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lex .meit-lex__letter {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lex__term + .meit-lex__term {
+	border-top: 1px dashed rgba(255, 255, 255, 0.12);
+}
+:where(html[data-scheme="dark"]) .meit-lex__anchor::after {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lex__term.is-title-hit .meit-lex__anchor {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lex .meit-lex__also {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lex .meit-lex__short {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-lex__text p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-lex__more a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-lex__edit a {
+	color: #a2acbe;
+}
+}

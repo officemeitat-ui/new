@@ -1,0 +1,121 @@
+/*! ME-IT – Dunkle Ansicht für anfrage.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter anfrage.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-anfrage {
+	--af-line: rgba(255, 255, 255, 0.144);
+	--af-accent-text: #5fe5f2;
+	--af-bad: #e17074;
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__title {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__intro {
+	color: #a2acbe !important;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__steps li {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__steps li span {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__steps li.is-current {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__steps li.is-done span {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__bar {
+	background: rgba(255, 255, 255, 0.077);
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__legend {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__hint {
+	color: #a2acbe !important;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__hint [data-af-auto] {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__tile {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__tile-icon {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__tile-desc {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__tile::after {
+	border: 1.5px solid rgba(255, 255, 255, 0.22);
+	background: #161e2a no-repeat center / 0.7rem;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__opt {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__pill {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__pill small {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__urgent-links a {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__urgent-note {
+	color: #a2acbe !important;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__field input,
+:where(html[data-scheme="dark"]) .meit-anfrage__field textarea {
+	border: 1.5px solid rgba(255, 255, 255, 0.192);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__field input::placeholder,
+:where(html[data-scheme="dark"]) .meit-anfrage__field textarea::placeholder {
+	color: #939ca9;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__field input:hover,
+:where(html[data-scheme="dark"]) .meit-anfrage__field textarea:hover {
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__consent input {
+	accent-color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__consent a {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__err {
+	color: #e17074 !important;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__alert {
+	color: #dde1e8 !important;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__alert a {
+	color: #e17074;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__nav .btn--ghost {
+	--btn-fg: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__nav .btn--ghost:hover {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__fineprint {
+	color: #a2acbe !important;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__done-text {
+	color: #a2acbe !important;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__summary {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__summary li span {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-anfrage__done-call a {
+	color: #5fe5f2;
+}
+}

@@ -57,6 +57,13 @@ defined( 'ABSPATH' ) || exit;
 			<kbd class="site-header__kbd" aria-hidden="true"><span data-kbd-mod>Strg</span>&nbsp;K</kbd>
 		</button>
 
+		<?php if ( 'off' !== meit_scheme_mode() ) : ?>
+			<button class="site-header__scheme" type="button" data-scheme-toggle<?php echo 'auto' === meit_scheme_mode() ? ' data-scheme-auto' : ''; ?> aria-pressed="false" aria-label="<?php esc_attr_e( 'Dunkle Ansicht', 'meit' ); ?>" title="<?php esc_attr_e( 'Hell/Dunkel umschalten', 'meit' ); ?>" hidden>
+				<?php echo meit_icon( 'moon', 'site-header__moon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo meit_icon( 'sun', 'site-header__sun' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+			</button>
+		<?php endif; ?>
+
 		<a class="site-header__phone" href="<?php echo esc_url( meit_phone_href() ); ?>" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Telefonnummer */ __( 'Anrufen: %s', 'meit' ), meit_opt( 'phone' ) ) ); ?>">
 			<?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<span><?php echo esc_html( meit_opt( 'phone' ) ); ?></span>

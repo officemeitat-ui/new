@@ -34,6 +34,8 @@ body {
 .site-nav,
 .site-header__search,
 .site-header__phone,
+.site-header__scheme,
+[data-scheme-switch],
 .nav-toggle,
 .quick-contact,
 .meit-assistant,

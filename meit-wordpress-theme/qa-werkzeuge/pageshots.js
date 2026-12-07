@@ -7,6 +7,8 @@ const [url, outDir, mode] = process.argv.slice(2);
   const vp = mode === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 };
   const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: mode === 'mobile', hasTouch: mode === 'mobile' });
   await ctx.addInitScript(() => { try { localStorage.setItem('meit-intro-seen', '1'); sessionStorage.setItem('meitIntro', '1'); } catch (e) {} });
+  // SCHEME=dark|light: Farbstil wie nach Klick auf den Hell/Dunkel-Schalter
+  if (process.env.SCHEME) { await ctx.addInitScript((s) => { try { localStorage.setItem('meitScheme', s); } catch (e) {} }, process.env.SCHEME); }
   const p = await ctx.newPage();
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));

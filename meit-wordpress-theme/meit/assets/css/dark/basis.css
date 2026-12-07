@@ -1,0 +1,118 @@
+/*! ME-IT – Dunkle Ansicht: Grundregeln (aus qa-werkzeuge/dark-hand.css). Wird nach main.css geladen. */
+/* Hand-Regeln der dunklen Ansicht (dark_css.py schreibt sie nach assets/css/dark/basis.css). */
+
+/* Das helle Logo bleibt die Regel – auch im Ausdruck. */
+.site-logo__img--dark {
+	display: none;
+}
+
+/* Alles Weitere nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+
+	html[data-scheme="dark"] {
+		color-scheme: dark;
+	}
+	html[data-scheme="dark"] body {
+		background-color: #0a1220;
+		color: #aab6c7;
+	}
+
+	/* Grundstile aus theme.json (Überschriften, Links, Knöpfe) – bewusst schwach gewichtet,
+	   damit eigene Farben einzelner Bausteine Vorrang behalten. */
+	:where(html[data-scheme="dark"]) body :where(h1, h2, h3, h4, h5, h6) {
+		color: #eef3f8;
+	}
+	:where(html[data-scheme="dark"]) body a:where(:not(.wp-element-button)) {
+		color: var(--cyan);
+	}
+	:where(html[data-scheme="dark"]) body a:where(:not(.wp-element-button)):hover {
+		color: #fff;
+	}
+	html[data-scheme="dark"] .wp-element-button:hover,
+	html[data-scheme="dark"] .wp-block-button__link:hover {
+		background-color: #fff;
+		color: #0a1220;
+	}
+
+	/* Farb-Klassen aus dem Editor (falls im Baukasten Farben gewählt werden) */
+	html[data-scheme="dark"] .has-white-background-color {
+		background-color: #142032 !important;
+	}
+	html[data-scheme="dark"] .has-mist-background-color {
+		background-color: #0f1929 !important;
+	}
+	html[data-scheme="dark"] .has-ink-color,
+	html[data-scheme="dark"] .has-navy-color {
+		color: #eef3f8 !important;
+	}
+	html[data-scheme="dark"] .has-slate-color,
+	html[data-scheme="dark"] .has-grey-color {
+		color: #aab6c7 !important;
+	}
+	html[data-scheme="dark"] .has-cyan-dark-color {
+		color: var(--cyan) !important;
+	}
+	html[data-scheme="dark"] .has-white-background-color:not(.has-text-color) {
+		color: #aab6c7;
+	}
+
+	/* Wellen/Schrägen zwischen Sektionen: Farbe der Nachbar-Sektion in der dunklen Ansicht */
+	html[data-scheme="dark"] .meit-shape,
+	html[data-scheme="dark"] :has(+ .is-style-section) > .meit-shape--bottom,
+	html[data-scheme="dark"] .is-style-section + * > .meit-shape--top {
+		color: #0a1220;
+	}
+	html[data-scheme="dark"] :has(+ .is-style-section-mist) > .meit-shape--bottom,
+	html[data-scheme="dark"] .is-style-section-mist + * > .meit-shape--top {
+		color: #1b2934;
+	}
+	html[data-scheme="dark"] :has(+ .is-style-section-dark) > .meit-shape--bottom,
+	html[data-scheme="dark"] :has(+ .meit-zoom-statement) > .meit-shape--bottom,
+	html[data-scheme="dark"] .is-style-section-dark + * > .meit-shape--top,
+	html[data-scheme="dark"] .meit-zoom-statement + * > .meit-shape--top,
+	html[data-scheme="dark"] .entry-content > .has-meit-shape:first-child > .meit-shape--top {
+		color: var(--ink);
+	}
+
+	/* Logo: in der dunklen Ansicht das Negativ („-IT“ und Slogan hell) */
+	html[data-scheme="dark"] .site-logo__img:not(.site-logo__img--dark) {
+		display: none;
+	}
+	html[data-scheme="dark"] .site-logo__img--dark {
+		display: block;
+	}
+
+	/* Kundenlogos (Grau auf Weiß gedacht): Helligkeit umkehren statt Silhouette – Schrift in Logos bleibt lesbar.
+	   Beim Darüberfahren mit Farbe (hue-rotate hält die Farbtöne ungefähr). */
+	html[data-scheme="dark"] .meit-logos .wp-block-image img {
+		filter: grayscale(1) invert(1) brightness(1.1);
+		opacity: 0.72;
+	}
+	html[data-scheme="dark"] .meit-logos .wp-block-image img:hover {
+		filter: invert(1) hue-rotate(180deg) brightness(1.1);
+		opacity: 1;
+	}
+
+	/* Seitengrund: Hauptbereich wie der Seitenhintergrund (beim Fußzeilen-Aufdecken braucht er eine eigene Fläche) */
+	html[data-scheme="dark"] body.has-footer-reveal .site-main {
+		background-color: #0a1220;
+	}
+
+	/* Formularfelder: dunkle Felder, helle Schrift */
+	html[data-scheme="dark"] :where(input, select, textarea) {
+		color: #eef3f8;
+	}
+	/* Felder ohne eigene Farbe: nicht das Browser-Grau, sondern Nachtblau (ohne Gewicht, eigene Regeln gewinnen) */
+	:where(html[data-scheme="dark"]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="button"]), select, textarea) {
+		background-color: #0f1929;
+	}
+	html[data-scheme="dark"] ::placeholder {
+		color: #7d8aa0;
+	}
+
+	/* Markierter Text */
+	html[data-scheme="dark"] ::selection {
+		background: rgba(0, 188, 212, 0.4);
+		color: #fff;
+	}
+}

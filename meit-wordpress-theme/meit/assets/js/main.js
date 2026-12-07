@@ -666,6 +666,79 @@
 		});
 	}());
 
+	/* ---------- Hell/Dunkel (Sonne/Mond im Kopf, Schalter im Fußbereich) ---------- */
+
+	(function () {
+		var toggles = $$('[data-scheme-toggle]');
+		var sw = $('[data-scheme-switch]');
+		if (!toggles.length && !sw) { return; }
+		var body = document.body;
+		var html = document.documentElement;
+		var auto = !!$('[data-scheme-auto]');
+		var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+		var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+		function isDark() { return html.getAttribute('data-scheme') === 'dark'; }
+
+		function sync() {
+			var dark = isDark();
+			toggles.forEach(function (b) {
+				b.hidden = false;
+				b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+				b.setAttribute('aria-label', 'Dunkle Ansicht');
+				b.setAttribute('title', dark ? 'Zur hellen Ansicht wechseln' : 'Zur dunklen Ansicht wechseln');
+			});
+			if (sw) {
+				sw.hidden = false;
+				sw.setAttribute('aria-checked', dark ? 'true' : 'false');
+			}
+			var meta = $('meta[name="theme-color"]');
+			if (meta) { meta.setAttribute('content', dark ? '#0a1220' : '#ffffff'); }
+		}
+
+		function apply(dark) {
+			body.classList.toggle('meit-light', !dark);
+			html.setAttribute('data-scheme', dark ? 'dark' : 'light');
+			sync();
+			document.dispatchEvent(new CustomEvent('meit:scheme', { detail: { dark: dark } }));
+		}
+
+		function choose(dark, from) {
+			try { localStorage.setItem('meitScheme', dark ? 'dark' : 'light'); } catch (e) { /* gilt dann nur für diesen Aufruf */ }
+			if (!FX || reduced || !document.startViewTransition) { apply(dark); return; }
+			// Die neue Ansicht öffnet sich kreisförmig vom Schalter aus (wie beim Seitenwechsel).
+			if (from) {
+				var r = from.getBoundingClientRect();
+				html.style.setProperty('--vt-x', ((r.left + r.width / 2) / window.innerWidth * 100).toFixed(1) + '%');
+				html.style.setProperty('--vt-y', ((r.top + r.height / 2) / window.innerHeight * 100).toFixed(1) + '%');
+			}
+			html.classList.add('vt-scheme');
+			var t = document.startViewTransition(function () { apply(dark); });
+			t.finished.finally(function () {
+				html.classList.remove('vt-scheme');
+				html.style.removeProperty('--vt-x');
+				html.style.removeProperty('--vt-y');
+			});
+		}
+
+		toggles.forEach(function (b) {
+			b.addEventListener('click', function () { choose(!isDark(), b); });
+		});
+		if (sw) {
+			sw.addEventListener('click', function () { choose(!isDark(), sw); });
+		}
+		// „Nach Gerät“: folgt der Geräte-Einstellung, solange der Besucher nichts selbst gewählt hat.
+		if (auto && mq) {
+			var follow = function (e) {
+				var stored = null;
+				try { stored = localStorage.getItem('meitScheme'); } catch (x) { /* egal */ }
+				if (stored !== 'dark' && stored !== 'light') { apply(e.matches); }
+			};
+			if (mq.addEventListener) { mq.addEventListener('change', follow); } else if (mq.addListener) { mq.addListener(follow); }
+		}
+		sync();
+	}());
+
 	/* ---------- Schalter „Animationen“ im Fußbereich ---------- */
 
 	(function () {

@@ -4371,6 +4371,70 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 	}
 }
 
+/* Hell/Dunkel-Schalter im Seitenkopf (Mond = dunkel einschalten, Sonne = hell einschalten) */
+.site-header__scheme {
+	display: none;
+}
+.js .site-header__scheme:not([hidden]) {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	border: 1px solid rgba(10, 18, 32, 0.14);
+	border-radius: 999px;
+	background: transparent;
+	color: var(--ink);
+	cursor: pointer;
+	transition: border-color 0.25s, background-color 0.25s;
+}
+.js .site-header__scheme:hover {
+	border-color: var(--cyan);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
+}
+.js .site-header__scheme:focus-visible {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
+.site-header__scheme .meit-svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	transition: transform 0.5s var(--ease-expo);
+}
+.site-header__scheme:hover .meit-svg {
+	transform: rotate(-20deg);
+}
+.site-header__sun,
+.site-header__scheme[aria-pressed="true"] .site-header__moon {
+	display: none;
+}
+.site-header__scheme[aria-pressed="true"] .site-header__sun {
+	display: block;
+}
+@media (max-width: 1099.98px) {
+	.js .site-header__scheme:not([hidden]) {
+		width: 46px;
+		height: 46px;
+	}
+	.js .site-header__scheme + .site-header__phone {
+		margin-left: 0;
+	}
+}
+@media (max-width: 420px) {
+	/* Vier runde Knöpfe + Logo: etwas enger, damit nichts gestaucht wird. */
+	.site-header__bar {
+		gap: 0.7rem;
+	}
+}
+html.vt-scheme::view-transition-old(root) {
+	animation: none;
+}
+html.vt-scheme::view-transition-new(root) {
+	animation: meit-vt-new 0.7s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
 .meit-search {
 	width: min(680px, calc(100vw - 2rem));
 	max-width: none;

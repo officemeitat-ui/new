@@ -1,0 +1,148 @@
+/*! ME-IT – Dunkle Ansicht für szene.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter szene.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .sz {
+	--sz-ink: #dde1e8;
+	--sz-text: #a2acbe;
+	--sz-acc-dark: #5fe4f2;
+	--sz-ok: #62efb8;
+	--sz-ok-text: #5ff2b8;
+	--sz-bad: #e66b70;
+	--sz-bad-text: #e17075;
+}
+:where(html[data-scheme="dark"]) .sz__stage {
+	background: radial-gradient(110% 80% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.13), transparent 58%),
+		radial-gradient(90% 70% at 0% 100%, rgba(3, 205, 212, 0.09), transparent 60%),
+		linear-gradient(165deg, #152d32, #1a393f);
+}
+:where(html[data-scheme="dark"]) .sz__name::before {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz.is-js .sz__step.is-on {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .sz.is-js .sz__step:not(.is-on):hover {
+	background: rgba(22, 30, 42, 0.6);
+}
+:where(html[data-scheme="dark"]) .sz__pause {
+	background: rgba(22, 30, 42, 0.92);
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz__pause:hover {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .sz[data-step="1"] .h1 .sz-tile,
+:where(html[data-scheme="dark"]) .sz[data-step="2"] .h2 .sz-tile,
+:where(html[data-scheme="dark"]) .sz[data-step="3"] .h3 .sz-tile,
+:where(html[data-scheme="dark"]) .sz[data-step="4"] .h4 .sz-tile,
+:where(html[data-scheme="dark"]) .sz[data-step="5"] .h5 .sz-tile {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz:not(.is-js) :is(.h1, .h2, .h3, .h4, .h5) .sz-card {
+	stroke: rgba(221, 225, 232, 0.08);
+}
+:where(html[data-scheme="dark"]) .sz:not(.is-js) :is(.h1, .h2, .h3, .h4, .h5) .sz-tile + .sz-ico {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-card {
+	stroke: rgba(221, 225, 232, 0.08);
+}
+:where(html[data-scheme="dark"]) .sz-ico {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-pkt--photo {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-ghost-t {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-pill rect {
+	stroke: rgba(221, 225, 232, 0.1);
+}
+:where(html[data-scheme="dark"]) .sz-pill .sz-ico {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-pill--acc rect {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-pill--ok rect {
+	stroke: rgba(98, 239, 184, 0.3);
+}
+:where(html[data-scheme="dark"]) .sz-pill--bad rect {
+	stroke: rgba(230, 107, 112, 0.3);
+}
+:where(html[data-scheme="dark"]) .sz-pill--muted rect {
+	stroke: rgba(221, 225, 232, 0.12);
+}
+:where(html[data-scheme="dark"]) .sz-pill--a .sz-pill-t {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-pill--b .sz-pill-t {
+	fill: #f2c65f;
+}
+:where(html[data-scheme="dark"]) .sz-pill--c rect {
+	stroke: rgba(98, 239, 184, 0.4);
+}
+:where(html[data-scheme="dark"]) .sz-zone--c {
+	fill: rgba(98, 239, 184, 0.05);
+}
+:where(html[data-scheme="dark"]) .sz-cam-head {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-cam-body {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-panel {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-plan {
+	stroke: #8da8af;
+}
+:where(html[data-scheme="dark"]) .sz-carriage {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-svc {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-track {
+	fill: rgba(221, 225, 232, 0.07);
+}
+:where(html[data-scheme="dark"]) .sz-num {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-skel {
+	fill: rgba(221, 225, 232, 0.08);
+}
+:where(html[data-scheme="dark"]) .sz-cbox {
+	stroke: rgba(221, 225, 232, 0.2);
+}
+:where(html[data-scheme="dark"]) .sz-rule {
+	stroke: rgba(221, 225, 232, 0.07);
+}
+:where(html[data-scheme="dark"]) .sz-rocket {
+	fill: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-lens {
+	stroke: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-lens-h {
+	stroke: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-gauge {
+	stroke: rgba(221, 225, 232, 0.08);
+}
+:where(html[data-scheme="dark"]) .sz-hole {
+	fill: rgba(230, 107, 112, 0.08);
+}
+:where(html[data-scheme="dark"]) .sz-street {
+	fill: rgba(221, 225, 232, 0.05);
+	stroke: rgba(221, 225, 232, 0.12);
+}
+:where(html[data-scheme="dark"]) .sz-mini {
+	stroke: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .sz-mini-door {
+	fill: #5fe4f2;
+}
+}
