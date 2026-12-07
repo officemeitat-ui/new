@@ -62,6 +62,8 @@ Neu in 2.26.4: **das Original-Logo überall** – auch in den Grafiken, auf der 
 
 - **Ordner:** [`meit/`](meit/) – das Theme selbst
 - **Zum Hochladen:** `meit.zip` (wird mit `./build-zip.sh` aus dem Ordner erzeugt)
+- **Prüf-Werkzeuge:** [`qa-werkzeuge/`](qa-werkzeuge/) (Kontrast, SEO, Bilder, Lighthouse, Vorschau-Export)
+- **Leitfaden für neue Projekte:** [`LEITFADEN-NEUE-WEBSITE.md`](LEITFADEN-NEUE-WEBSITE.md) – Regeln, Aufbau, Prüfablauf und Lehren aus diesem Projekt
 
 ## Was drin ist
 
