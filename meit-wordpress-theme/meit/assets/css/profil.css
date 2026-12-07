@@ -18,6 +18,11 @@
 /* ---------- Hinweis im Ergebnis eines Tests ---------- */
 
 .meit-pf-offer {
+	/* Steht das Ergebnis eines Tests im Raster (z. B. Punkte-Ring | Text), geht der Hinweis über die
+	   ganze Breite – sonst landet er in der schmalen ersten Spalte und drückt den Text zusammen. */
+	grid-column: 1 / -1;
+	flex-basis: 100%;
+	min-width: 0;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
