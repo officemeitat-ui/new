@@ -41,6 +41,153 @@ function meit_content_posts() {
 		);
 	};
 
+	/* ------------------------------------------------------------------ Windows Server 2016: Support-Ende */
+
+	$posts['windows-server-2016-support-ende'] = array(
+		'title'    => 'Windows Server 2016: Support-Ende am 12. Jänner 2027 – was Betriebe jetzt tun sollten',
+		'category' => array( 'IT-Betreuung', 'it-betreuung' ),
+		'image'    => 'ratgeber-windows-server-2016',
+		'excerpt'  => 'Am 12. Jänner 2027 liefert Microsoft das letzte reguläre Sicherheitsupdate für Windows Server 2016. Welche Server betroffen sind, welche Wege es gibt – Upgrade, neuer Server, Cloud oder Zusatz-Updates – und wie Sie den Umstieg ohne Hektik planen.',
+		'meta'     => array(
+			'_meit_seo_title' => 'Windows Server 2016: Support-Ende am 12.1.2027 | ME-IT',
+			'_meit_meta_desc' => 'Am 12. Jänner 2027 endet der Support für Windows Server 2016. Ihre Möglichkeiten: Upgrade auf 2025, neuer Server, Cloud oder Zusatz-Updates (ESU).',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Stichtag ist der <strong>12. Jänner 2027</strong>: An diesem Tag liefert Microsoft das letzte reguläre Sicherheitsupdate für Windows Server 2016. Danach gibt es Updates nur noch über das kostenpflichtige Zusatzprogramm ESU – für höchstens drei Jahre. Betriebe haben vier Möglichkeiten: <strong>auf Windows Server 2025 aktualisieren</strong>, <strong>auf einen neuen Server umziehen</strong>, <strong>Dienste in die Cloud verlagern</strong> oder mit <strong>ESU</strong> Zeit gewinnen.' ),
+			meit_b_p( 'Ein Server mit Windows Server 2016 läuft nach dem Stichtag weiter wie bisher. Genau das macht die Sache tückisch: Niemand merkt, dass Sicherheitslücken ab dann offen bleiben. Und anders als ein einzelner PC ist der Server das Herz des Betriebs – dort liegen die Dateien, die Datenbank der Branchensoftware und die Anmeldungen aller Mitarbeiterinnen und Mitarbeiter.' ),
+			meit_b_h( 'Was endet am 12. Jänner 2027?' ),
+			meit_b_p( 'Windows Server 2016 ist im Oktober 2016 erschienen. Neue Funktionen gibt es schon seit Jänner 2022 nicht mehr, seither kamen nur noch Sicherheitsupdates. Microsoft hält fest: Der erweiterte Support für Windows Server 2016 endet gemäß der Lifecycle-Richtlinie am 12. Jänner 2027. Der Tag ist ein Dienstag – der monatliche Update-Tag von Microsoft.' ),
+			meit_b_list(
+				array(
+					'<strong>Keine Sicherheitsupdates mehr:</strong> Neu entdeckte Lücken bleiben offen – außer der Server ist für die Zusatz-Updates (ESU) angemeldet.',
+					'<strong>Keine Fehlerbehebungen</strong> mehr.',
+					'<strong>Kein technischer Support</strong> von Microsoft, wenn etwas nicht funktioniert.',
+				)
+			),
+			meit_b_p( 'Fragen Sie auch bei den Herstellern Ihrer Branchensoftware, Ihres Virenschutzes und Ihres Backup-Programms nach, wie lange diese Windows Server 2016 noch unterstützen.' ),
+			meit_b_p( 'Für Betriebe kommt etwas dazu: Wer personenbezogene Daten verarbeitet, muss sie nach der DSGVO mit geeigneten technischen Maßnahmen schützen. Ein Server ohne Sicherheitsupdates passt dazu schlecht. Auch Cyberversicherer fragen typischerweise, ob noch Systeme ohne Hersteller-Support im Einsatz sind – mehr dazu in unserem <a href="' . $home . '/cyberversicherung/">Cyberversicherungs-Check</a>.' ),
+			meit_b_h( 'Welche Server sind betroffen?' ),
+			meit_b_p( 'Das Support-Ende gilt für alle Ausgaben von Windows Server 2016 – Standard, Datacenter und Essentials, die Ausgabe für kleine Betriebe. Es betrifft auch virtuelle Server: Auf einem Gerät laufen oft mehrere Windows-Server nebeneinander, und jeder hat seine eigene Version.' ),
+			meit_b_h( 'So finden Sie die Version heraus', 3 ),
+			meit_b_list(
+				array(
+					'Am Server anmelden und die Windows-Taste zusammen mit R drücken.',
+					'<strong>winver</strong> eintippen und mit der Eingabetaste bestätigen.',
+					'Im Fenster steht die Version. Bei Windows Server 2016 lautet sie „Version 1607“ mit der Buildnummer 14393.',
+				),
+				'',
+				true
+			),
+			meit_b_p( 'Schauen Sie bei der Gelegenheit auch, was sonst noch auf dem Server läuft. Für einige Programme aus derselben Zeit ist der Support schon vorbei: für SQL Server 2016 sowie SharePoint Server 2016 und 2019 seit 14. Juli 2026, für Exchange Server 2016 und 2019 seit 14. Oktober 2025. Welche Fristen für Ihre Produkte gelten, zeigt unser <a href="' . $home . '/support-ende-check/">Support-Ende-Check</a>.' ),
+			meit_b_h( 'Möglichkeit 1: Auf Windows Server 2025 aktualisieren' ),
+			meit_b_p( 'Beim sogenannten In-Place-Upgrade wird das neue Betriebssystem über das alte installiert. Rollen, Einstellungen und Daten bleiben dabei erhalten. Laut Microsoft lassen sich seit Windows Server 2025 bis zu vier Versionen auf einmal überspringen – der direkte Weg von 2016 auf 2025 ist also möglich, sofern der Server nicht Teil eines Clusters ist.' ),
+			meit_b_p( 'Das klingt einfach, hat aber Grenzen:' ),
+			meit_b_list(
+				array(
+					'<strong>Es braucht eine neue Lizenz.</strong> Anders als beim Umstieg von Windows 10 auf Windows 11 ist ein Server-Upgrade nicht kostenlos: Laut Microsoft erfordert jedes Upgrade von Windows Server eine eigene Lizenz.',
+					'<strong>Nicht für den Domänencontroller.</strong> Für Server, die die Anmeldungen im Betrieb verwalten (Active Directory), rät Microsoft vom In-Place-Upgrade ab. Empfohlen wird, einen neuen Server frisch zu installieren, ihm die Aufgabe zu übertragen und den alten danach außer Dienst zu stellen.',
+					'<strong>Die Hardware wird nicht jünger.</strong> Ein Server, der seit 2016 oder 2017 läuft, hat seine besten Jahre hinter sich. Ein neues Betriebssystem ändert daran nichts.',
+					'<strong>Die Programme müssen mitspielen.</strong> Ob Ihre Branchensoftware unter Windows Server 2025 läuft, sagt Ihnen der Hersteller.',
+				)
+			),
+			meit_b_tip( 'Vor jedem Upgrade: ein vollständiges Backup anlegen und die Wiederherstellung einmal wirklich ausprobieren. Geht beim Upgrade etwas schief, ist das Ihr Weg zurück.' ),
+			meit_b_h( 'Möglichkeit 2: Neuer Server und Umzug' ),
+			meit_b_p( 'Kommt ohnehin neue Hardware ins Haus, ist laut Microsoft die Migration der bessere Weg: Der neue Server wird sauber aufgesetzt, dann ziehen die Aufgaben Schritt für Schritt um – Anmeldung, Dateien, Drucker, Branchensoftware. Der alte Server läuft so lange weiter, bis alles getestet ist.' ),
+			meit_b_p( 'Der Vorteil: Es gibt jederzeit einen Weg zurück, und Altlasten aus vielen Jahren bleiben auf dem alten Gerät. Oft lohnt es sich, bei der Gelegenheit zu <a href="' . $home . '/virtualisierung/">virtualisieren</a> – dann laufen mehrere Server getrennt voneinander auf einem Gerät und lassen sich als Ganzes sichern und wiederherstellen. Bei der Auswahl des Geräts beraten wir Sie gern, mehr dazu unter <a href="' . $home . '/hardware-verkauf/">Hardware-Verkauf</a>.' ),
+			meit_b_h( 'Möglichkeit 3: Weniger eigener Server' ),
+			meit_b_p( 'Nicht alles muss im eigenen Serverschrank laufen. Microsoft selbst nennt neben dem Upgrade auf Windows Server 2025 den Umzug in seine Cloud Azure als Alternative. Für kleine Betriebe ist oft ein anderer Schritt naheliegender: E-Mail und Kalender in Exchange Online, Dateien in SharePoint und OneDrive – beides ist Teil von <a href="' . $home . '/windows-server-office-365/">Microsoft 365</a>.' ),
+			meit_b_p( 'Ganz ohne Server geht es trotzdem oft nicht, etwa wenn die Branchensoftware einen braucht. Dann wird der Server aber kleiner und einfacher. Wichtig: Auch Daten in der Cloud brauchen ein eigenes Backup. Warum, lesen Sie im Artikel <a href="{{post:microsoft-365-backup}}">Microsoft 365 sichern</a>.' ),
+			meit_b_h( 'Möglichkeit 4: Mit Zusatz-Updates (ESU) Zeit gewinnen' ),
+			meit_b_p( 'ESU steht für „Extended Security Updates“, auf Deutsch erweiterte Sicherheitsupdates. Microsoft hat das Programm für Windows Server 2016 am 25. Februar 2026 angekündigt. Es beginnt am 12. Jänner 2027 und läuft höchstens drei Jahre, also bis Jänner 2030.' ),
+			meit_b_list(
+				array(
+					'Der Server wird dafür über <strong>Azure Arc</strong> mit Microsofts Cloud verbunden. Die Sicherheitsupdates werden über das Azure-Portal bereitgestellt.',
+					'Abgerechnet wird laufend über ein Azure-Abo. Daneben gibt es laut Microsoft eine jährliche Abrechnung über Volumenlizenzverträge.',
+					'Als Zielgruppe nennt Microsoft berechtigte Kunden mit <strong>Software Assurance</strong>. Ob Ihre Lizenz dafür infrage kommt, muss vorab geklärt werden – bei Servern, deren Lizenz zusammen mit dem Gerät gekauft wurde, ist das nicht selbstverständlich.',
+					'Es kommen nur Sicherheitsupdates, keine neuen Funktionen.',
+				)
+			),
+			meit_b_p( 'Preise nennen wir hier bewusst keine: Sie hängen vom Lizenzvertrag und vom Server ab. Verbindlich ist, was Microsoft oder Ihr Lizenzpartner anbietet.' ),
+			meit_b_note( 'ESU ist eine Überbrückung, keine Lösung. Die Zusatz-Updates kosten laufend Geld, die Hardware wird dabei älter, und spätestens 2030 stehen Sie vor derselben Entscheidung. Sinnvoll ist ESU, wenn der Umstieg nicht rechtzeitig machbar ist – etwa weil die Branchensoftware noch nicht für den neuen Server freigegeben ist.' ),
+			meit_b_h( 'Lizenzen: Woran viele nicht denken' ),
+			meit_b_p( 'Ein neuer Windows Server braucht nicht nur eine neue Serverlizenz. Die Ausgaben Standard und Datacenter werden nach Prozessorkernen lizenziert – mindestens 16 Kernlizenzen pro physischem Server. Dazu kommen die Zugriffslizenzen, kurz CALs, für jede Person oder jedes Gerät, das auf den Server zugreift.' ),
+			meit_b_p( 'Der Haken: CALs gelten laut Microsoft für dieselbe oder eine ältere Version der Serversoftware. Mit CALs für Windows Server 2016 dürfen Sie also nicht auf einen Windows Server 2025 zugreifen – sie müssen mit erneuert werden. Dasselbe gilt für die Lizenzen für den Remotedesktop (RDS-CALs).' ),
+			meit_b_p( 'Rechnen Sie diese Posten von Anfang an mit ein, dann gibt es beim Angebot keine Überraschung.' ),
+			meit_b_h( 'Wie lange hält der Nachfolger?' ),
+			meit_b_table(
+				array( 'Version', 'Sicherheitsupdates bis' ),
+				array(
+					array( 'Windows Server 2016', '12. Jänner 2027' ),
+					array( 'Windows Server 2019', '9. Jänner 2029' ),
+					array( 'Windows Server 2022', '14. Oktober 2031' ),
+					array( 'Windows Server 2025', '14. November 2034' ),
+				),
+				'Ende des erweiterten Supports laut Microsoft, Stand Dezember 2026.',
+				'meit-compare meit-compare--plain',
+				''
+			),
+			meit_b_p( 'Wer jetzt umsteigt, sollte gleich auf Windows Server 2025 gehen. Bei Windows Server 2019 stünde schon im Jänner 2029 das nächste Support-Ende an.' ),
+			meit_b_h( 'So planen Sie den Umstieg' ),
+			$todo(
+				array(
+					'Alle Server auflisten – auch die virtuellen – und mit winver die Version prüfen',
+					'Aufschreiben, was jeder Server macht: Anmeldung, Dateien, Branchensoftware, Datenbank, Drucker, Fernzugriff',
+					'Beim Hersteller der Branchensoftware nachfragen, welche Windows-Server-Version unterstützt wird',
+					'Alter und Zustand der Hardware prüfen: Upgrade oder neuer Server?',
+					'Lizenzen klären: Serverlizenz, Zugriffslizenzen (CALs), Remotedesktop',
+					'Entscheiden, was in die Cloud wandern kann',
+					'Backup prüfen und eine Wiederherstellung testen, bevor etwas umgestellt wird',
+					'Die Umstellung in eine ruhige Zeit legen – abends oder am Wochenende – und danach alles durchtesten',
+					'Den alten Server erst abschalten, wenn alles läuft, und die Datenträger sicher löschen',
+				)
+			),
+			meit_b_h( 'Wenn es sich nicht rechtzeitig ausgeht' ),
+			meit_b_p( 'Am Stichtag schaltet sich nichts ab. Das Risiko wächst aber mit jeder Lücke, die danach bekannt wird und offen bleibt. Ist der Umstieg erst später möglich, senken diese Maßnahmen das Risiko – ersetzen können sie die Updates nicht:' ),
+			meit_b_list(
+				array(
+					'Den Server für die Zusatz-Updates (ESU) anmelden, wenn die Lizenz das erlaubt.',
+					'Zugriffe aus dem Internet schließen: Den Remotedesktop (RDP) nie direkt ins Internet freigeben, Fernzugriff nur über ein VPN – mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Sicherheit</a>.',
+					'Den Server im Netzwerk abschotten: Erreichbar soll nur sein, was wirklich gebraucht wird.',
+					'Backups täglich prüfen und eine Kopie so aufbewahren, dass ein Angreifer sie nicht löschen kann. Wie gut Ihre Sicherung aufgestellt ist, zeigt der <a href="' . $home . '/backup-check/">Backup-Check</a>.',
+					'Den Server überwachen lassen, damit Auffälligkeiten rasch bemerkt werden – etwa mit <a href="' . $home . '/edr-mdr-soc/">EDR und einem Sicherheitsteam im Hintergrund</a>.',
+				)
+			),
+			meit_b_h( 'Häufige Fragen zum Support-Ende von Windows Server 2016' ),
+			meit_b_faq(
+				array(
+					array( 'Läuft mein Server nach dem 12. Jänner 2027 noch?', 'Ja, technisch ändert sich nichts. Der Server bekommt aber keine Sicherheitsupdates mehr und wird mit jeder neu entdeckten Lücke angreifbarer. Weil auf dem Server die wichtigsten Daten des Betriebs liegen, sollte das kein Dauerzustand sein.' ),
+					array( 'Kann ich direkt von Windows Server 2016 auf 2025 aktualisieren?', 'Laut Microsoft ja: Seit Windows Server 2025 lassen sich bis zu vier Versionen auf einmal überspringen, sofern der Server nicht Teil eines Clusters ist. Für Domänencontroller empfiehlt Microsoft aber eine frische Installation auf einem neuen Server. Und jedes Upgrade braucht eine eigene Lizenz.' ),
+					array( 'Was kosten die Zusatz-Updates (ESU)?', 'Das hängt vom Lizenzvertrag und vom Server ab, deshalb nennen wir hier keine Zahlen. Fest steht: ESU wird laufend über Azure abgerechnet und ist als Überbrückung für höchstens drei Jahre gedacht. Ob Ihr Betrieb die Voraussetzungen erfüllt, klären wir mit dem Lizenzpartner.' ),
+					array( 'Gilt das auch für Windows Server 2016 Essentials?', 'Ja. Das Support-Ende am 12. Jänner 2027 gilt für alle Ausgaben, auch für Essentials. Ob für Essentials Zusatz-Updates möglich sind, muss im Einzelfall geklärt werden.' ),
+					array( 'Brauche ich für den neuen Server neue Zugriffslizenzen (CALs)?', 'Ja. CALs gelten laut Microsoft nur für dieselbe oder eine ältere Version der Serversoftware. Für den Zugriff auf Windows Server 2025 brauchen Sie also passende CALs für 2025.' ),
+					array( 'Was ist mit Windows Server 2019?', 'Dessen Support läuft noch bis 9. Jänner 2029. Neue Funktionen gibt es seit Jänner 2024 nicht mehr, Sicherheitsupdates schon. Eile ist nicht nötig – planen Sie den Umstieg am besten zusammen mit der nächsten Hardware-Erneuerung ein.' ),
+					array( 'Kann ME-IT den Umstieg übernehmen?', 'Ja. Wir machen die Bestandsaufnahme, klären Lizenzen und Hardware, stellen in einer Randzeit um und betreuen den neuen Server danach weiter – für Betriebe und Ordinationen in Hallein, Salzburg und im Tennengau.' ),
+				)
+			),
+			meit_b_p( 'Sie wissen nicht genau, welche Server bei Ihnen laufen und wie alt sie sind? Wir machen die Bestandsaufnahme und sagen Ihnen, welcher Weg für Ihren Betrieb passt – Upgrade, neuer Server oder Cloud.' ),
+			meit_b_buttons(
+				array(
+					array( 'Server-Umstieg anfragen', $home . '/contact/' ),
+					array( 'Zum Support-Ende-Check', $home . '/support-ende-check/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'Microsoft Windows Server Blog vom 25. Februar 2026: Planning ahead for Windows Server 2016 end of support', 'https://www.microsoft.com/en-us/windows-server/blog/2026/02/25/planning-ahead-for-windows-server-2016-end-of-support/' ),
+					array( 'Microsoft: Extended Security Updates for SQL Server and Windows Server', 'https://www.microsoft.com/en-us/windows-server/extended-security-updates' ),
+					array( 'Microsoft Learn: Windows Server 2016 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/windows-server-2016' ),
+					array( 'Microsoft Learn: Product Lifecycle FAQ – Extended Security Updates', 'https://learn.microsoft.com/lifecycle/faq/extended-security-updates' ),
+					array( 'Microsoft Learn: Plan your Windows Server upgrade path', 'https://learn.microsoft.com/windows-server/get-started/install-upgrade-migrate' ),
+					array( 'Microsoft Learn: Windows Server release information', 'https://learn.microsoft.com/windows/release-health/windows-server-release-info' ),
+					array( 'Microsoft Licensing: Windows Server 2025 Licensing Guidance', 'https://www.microsoft.com/licensing/guidance/Windows-Server-2025' ),
+					array( 'Microsoft Licensing: Windows Server', 'https://www.microsoft.com/en-us/licensing/product-licensing/windows-server' ),
+				)
+			)
+		),
+	);
+
 	/* ------------------------------------------------------------------ CEO-Fraud und Rechnungsbetrug */
 
 	$posts['ceo-fraud-rechnungsbetrug'] = array(

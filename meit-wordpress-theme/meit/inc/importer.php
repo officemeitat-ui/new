@@ -298,6 +298,10 @@ function meit_import_glossary( $overwrite = false ) {
 				'_meit_term_link' => $link,
 			),
 		);
+		// Sehr häufige Wörter („Cloud“) stehen im Lexikon, bekommen im Fließtext aber kein Erklär-Kästchen.
+		if ( isset( $def['tip'] ) && false === $def['tip'] ) {
+			$data['meta_input']['_meit_term_notip'] = '1';
+		}
 		if ( $existing ) {
 			$data['ID'] = $existing->ID;
 			$id         = wp_update_post( $data, true );
@@ -586,6 +590,7 @@ function meit_render_import_page() {
 				'overwrite_posts' => ! empty( $_POST['meit_overwrite_posts'] ),
 				'impressum'     => ! empty( $_POST['meit_impressum'] ),
 				'glossary'      => ! empty( $_POST['meit_glossary'] ),
+				'overwrite_glossary' => ! empty( $_POST['meit_overwrite_glossary'] ),
 			)
 		);
 	}
@@ -693,10 +698,15 @@ function meit_render_import_page() {
 			<p><label><input type="checkbox" name="meit_legal" value="1" checked> <?php esc_html_e( 'Impressum, Datenschutz, Cookie-Richtlinie und AGB auf die Vorlage „Rechtstext“ stellen (Inhalt bleibt unverändert)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_front" value="1" checked> <?php esc_html_e( 'Startseite als statische Seite festlegen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen – liefert das Theme ein Bild in höherer Auflösung, wird die ältere Fassung in der Mediathek ersetzt (gleicher Dateiname)', 'meit' ); ?></label></p>
-			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365 absichern & sichern, Zwei-Faktor-Anmeldung, IT-Betreuer finden, IT-Offboarding, Windows 10 nach dem Support-Ende, CEO-Fraud & Rechnungsbetrug) als Entwurf anlegen – vorhandene Artikel bleiben unverändert; bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365 absichern & sichern, Zwei-Faktor-Anmeldung, IT-Betreuer finden, IT-Offboarding, Windows 10 nach dem Support-Ende, CEO-Fraud & Rechnungsbetrug, Windows Server 2016: Support-Ende) als Entwurf anlegen – vorhandene Artikel bleiben unverändert; bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
 			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_publish_posts" value="1"> <?php esc_html_e( 'Ratgeber-Artikel sofort veröffentlichen statt als Entwurf', 'meit' ); ?></label></p>
 			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_overwrite_posts" value="1"> <?php esc_html_e( 'Vorhandene Ratgeber-Artikel mit dem neuen Text überschreiben (alter Stand bleibt als Revision; nur wenn Sie die Artikel nicht selbst geändert haben)', 'meit' ); ?></label></p>
-			<p><label><input type="checkbox" name="meit_glossary" value="1" checked> <?php esc_html_e( 'IT-Lexikon: 48 fertige Begriffe anlegen (Phishing, EDR, NIS2, DMARC, HTTPS, ESU, CVE, 3-2-1-Regel, Air Gap …) – vorhandene Begriffe bleiben unverändert', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_glossary" value="1" checked> <?php
+			require_once MEIT_DIR . '/content/glossary.php';
+			/* translators: %d: Anzahl der Begriffe */
+			echo esc_html( sprintf( __( 'IT-Lexikon: %d fertige Begriffe anlegen (Phishing, EDR, NIS2, DMARC, Passkey, ESU, CAL, 3-2-1-Regel, Air Gap …) – vorhandene Begriffe bleiben unverändert, neue kommen dazu', 'meit' ), count( meit_content_glossary() ) ) );
+			?></label></p>
+			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_overwrite_glossary" value="1"> <?php esc_html_e( 'Vorhandene Begriffe mit dem neuen Text überschreiben (nur wenn Sie die Begriffe nicht selbst geändert haben; Begriffe im Papierkorb bleiben dort)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_impressum" value="1"> <?php esc_html_e( 'Impressum durch den neuen Entwurf nach österreichischem Recht ersetzen (alter Stand bleibt als Revision; vorher Firmendaten im Customizer prüfen)', 'meit' ); ?></label></p>
 			<?php submit_button( __( 'Inhalte einrichten', 'meit' ) ); ?>
 		</form>

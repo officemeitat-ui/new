@@ -233,6 +233,61 @@
 :where(html[data-scheme="dark"]) .search-form input {
 	border: 1px solid rgba(255, 255, 255, 0.216);
 }
+:where(html[data-scheme="dark"]) .hero--search .search-count {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .search-term {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .search-term__kicker {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .search-term__text {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .search-term__links a {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .search-hit {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .search-hit__icon,
+:where(html[data-scheme="dark"]) .search-hit__thumb {
+	background: #1b2934;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .search-hit__kind {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .search-hit__title a {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .search-hit__text {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .search-hit__arrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .search-empty__lead {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .search-empty__links a {
+	background: #161e2a;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .search-empty__links strong {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .search-empty__ask {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .search-empty .btn--ghost {
+	--btn-fg: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .search-empty .btn--ghost:hover {
+	border-color: #3e495b;
+}
 :where(html[data-scheme="dark"]) .entry-updated {
 	color: #929cad;
 }

@@ -646,21 +646,59 @@ function meit_split_words( $html ) {
 	$tokens = preg_split( '/(<[^>]+>)/', (string) $html, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY );
 	$out    = '';
 	$i      = 0;
+	$nb     = "\xC2\xA0";
+	$len    = function ( $text ) {
+		$text = wp_strip_all_tags( $text );
+		return function_exists( 'mb_strlen' ) ? mb_strlen( $text ) : strlen( $text );
+	};
+	$word   = function ( $part ) use ( &$i, $len ) {
+		// Sehr lange Wörter („Unternehmenssicherheit“) markieren: Der Titel wird dann etwas kleiner
+		// gesetzt, damit das Wort ganz bleibt, statt mitten drin getrennt zu werden.
+		$html = '<span class="w' . ( $len( $part ) >= 18 ? ' w--long' : '' ) . '"><span class="wi" style="--i:' . $i . '">' . $part . '</span></span>';
+		++$i;
+		return $html;
+	};
 	foreach ( $tokens as $token ) {
 		if ( '<' === $token[0] ) {
 			$out .= $token;
 			continue;
 		}
-		foreach ( preg_split( '/(\s+)/u', $token, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY ) as $part ) {
-			if ( preg_match( '/^\s+$/u', $part ) ) {
+		// Feinsatz: Was im Fließtext zusammenbleibt („12. Jänner 2027“, „Microsoft 365“, „8 Fragen“), soll
+		// auch im zerlegten Titel nicht auseinandergerissen werden. meit_typo_text() setzt dafür geschützte
+		// Leerzeichen – zwischen einzelnen Wort-Kästchen wirken die aber nicht. Deshalb kommen solche Wörter
+		// in eine gemeinsame Gruppe (.wg), die nicht umbricht.
+		$text = $token;
+		if ( function_exists( 'meit_typo_text' ) ) {
+			$bound = preg_replace( '~</?meit-nw>|\xE2\x81\xA0~', '', meit_typo_text( $token ) );
+			if ( is_string( $bound ) && '' !== $bound ) {
+				$text = $bound;
+			}
+		}
+		foreach ( preg_split( '/([ \t\r\n]+)/', $text, -1, PREG_SPLIT_DELIM_CAPTURE | PREG_SPLIT_NO_EMPTY ) as $chunk ) {
+			if ( '' === trim( $chunk, " \t\r\n" ) ) {
 				$out .= ' ';
 				continue;
 			}
-			// Sehr lange Wörter („Unternehmenssicherheit“) markieren: Der Titel wird dann etwas kleiner
-			// gesetzt, damit das Wort ganz bleibt, statt mitten drin getrennt zu werden.
-			$long = function_exists( 'mb_strlen' ) ? mb_strlen( wp_strip_all_tags( $part ) ) : strlen( $part );
-			$out .= '<span class="w' . ( $long >= 18 ? ' w--long' : '' ) . '"><span class="wi" style="--i:' . $i . '">' . $part . '</span></span>';
-			++$i;
+			$words = array_values( array_filter( explode( $nb, $chunk ), 'strlen' ) );
+			if ( ! $words ) {
+				$out .= ' ';
+				continue;
+			}
+			// Gruppen nicht zu lang werden lassen (schmale Handys): höchstens rund 18 Zeichen am Stück.
+			$groups = array();
+			$run    = array();
+			foreach ( $words as $w ) {
+				if ( $run && $len( implode( ' ', $run ) . ' ' . $w ) > 18 ) {
+					$groups[] = $run;
+					$run      = array();
+				}
+				$run[] = $w;
+			}
+			$groups[] = $run;
+			foreach ( $groups as $g => $group ) {
+				$spans = implode( ' ', array_map( $word, $group ) );
+				$out  .= ( $g ? ' ' : '' ) . ( count( $group ) > 1 ? '<span class="wg">' . $spans . '</span>' : $spans );
+			}
 		}
 	}
 	return $out;

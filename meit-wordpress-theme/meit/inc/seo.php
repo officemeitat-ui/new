@@ -140,6 +140,21 @@ add_filter(
 	20
 );
 
+// Suche und 404: deutscher Titel, auch wenn WordPress selbst in einer anderen Sprache läuft.
+add_filter(
+	'document_title_parts',
+	function ( $parts ) {
+		if ( is_search() ) {
+			$query = trim( (string) get_search_query( false ) );
+			/* translators: %s: Suchbegriff */
+			$parts['title'] = '' !== $query ? sprintf( __( 'Suche: „%s“', 'meit' ), $query ) : __( 'Suche', 'meit' );
+		} elseif ( is_404() ) {
+			$parts['title'] = __( 'Seite nicht gefunden', 'meit' );
+		}
+		return $parts;
+	}
+);
+
 add_filter(
 	'document_title_separator',
 	function () {

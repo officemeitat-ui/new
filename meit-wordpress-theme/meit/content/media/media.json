@@ -334,7 +334,8 @@
   "symbolbild": false,
   "title": "Zwei-Faktor-Anmeldung mit Zahlenabgleich",
   "width": 1600,
-  "grafik": true
+  "grafik": true,
+  "karte": [48, 22.3, 52]
  },
  "ratgeber-offboarding": {
   "file": "it-offboarding-zugaenge-sperren.webp",
@@ -351,7 +352,8 @@
   "symbolbild": false,
   "width": 1600,
   "height": 1000,
-  "grafik": true
+  "grafik": true,
+  "karte": [41.5, 17, 58.5]
  },
  "ratgeber-ceo-fraud": {
   "file": "ceo-fraud-rechnungsbetrug-rueckruf.webp",
@@ -360,6 +362,17 @@
   "symbolbild": false,
   "width": 1600,
   "height": 1000,
-  "grafik": true
+  "grafik": true,
+  "karte": [41.2, 15.7, 58]
+ },
+ "ratgeber-windows-server-2016": {
+  "file": "windows-server-2016-support-ende-optionen.webp",
+  "alt": "Windows Server 2016: Zeitleiste von Oktober 2016 über das Support-Ende am 12. Jänner 2027 bis zum Ende der Zusatz-Updates im Jänner 2030, daneben die vier Möglichkeiten Upgrade, neuer Server, Cloud und ESU (Grafik)",
+  "title": "Windows Server 2016: Support-Ende und Möglichkeiten",
+  "symbolbild": false,
+  "width": 1600,
+  "height": 1000,
+  "grafik": true,
+  "karte": [41.5, 16.7, 58.5]
  }
 }

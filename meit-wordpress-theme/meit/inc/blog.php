@@ -158,21 +158,18 @@ function meit_post_card( $post, $o = array() ) {
 	$class = 'post-card' . ( $o['featured'] ? ' post-card--featured' : '' );
 	?>
 	<article class="<?php echo esc_attr( $class ); ?>"<?php echo $o['reveal'] ? ' data-reveal="' . esc_attr( $o['reveal'] ) . '"' : ''; ?>>
-		<?php if ( has_post_thumbnail( $post ) ) : ?>
-			<div class="post-card__media" aria-hidden="true">
-				<?php
-				echo get_the_post_thumbnail(
-					$post,
-					$o['featured'] ? 'meit-hero' : 'meit-card',
-					array(
-						'alt'     => '',
-						'loading' => $o['eager'] ? 'eager' : 'lazy',
-						'sizes'   => $o['featured'] ? '(min-width: 900px) 60vw, 100vw' : ( $o['compact'] ? '(min-width: 900px) 33vw, (max-width: 560px) 112px, 100vw' : '(min-width: 900px) 33vw, 100vw' ),
-					)
-				);
-				?>
-			</div>
-		<?php endif; ?>
+		<?php
+		echo meit_post_thumb( // phpcs:ignore WordPress.Security.EscapeOutput
+			$post,
+			'post-card__media',
+			array(
+				'size'       => $o['featured'] ? 'meit-hero' : 'meit-card',
+				'sizes'      => $o['featured'] ? '(min-width: 900px) 60vw, 100vw' : ( $o['compact'] ? '(min-width: 900px) 33vw, (max-width: 560px) 112px, 100vw' : '(min-width: 900px) 33vw, 100vw' ),
+				'sizes_zoom' => $o['featured'] ? '(min-width: 900px) 100vw, 180vw' : ( $o['compact'] ? '(min-width: 900px) 60vw, (max-width: 560px) 420px, 180vw' : '(min-width: 900px) 60vw, 180vw' ),
+				'loading'    => $o['eager'] ? 'eager' : 'lazy',
+			)
+		);
+		?>
 		<div class="post-card__body">
 			<p class="post-card__meta">
 				<?php if ( $cat ) : ?>
@@ -254,6 +251,84 @@ function meit_related_posts( $post, $count = 3 ) {
 		);
 	}
 	return $posts;
+}
+
+/* ---------- Leistungsseiten: passende Ratgeber-Artikel ---------- */
+
+/**
+ * Welche Ratgeber-Artikel zu welcher Seite passen: Seiten-Slug => Artikel-Slugs, der wichtigste zuerst.
+ *
+ * Die Zuordnung steckt im Theme und nicht im Seiteninhalt – so erscheinen die Hinweise ohne neuen
+ * Import, und ein neuer Artikel taucht von selbst auf, sobald er veröffentlicht ist.
+ * Anpassen über den Filter „meit_page_guides_map“.
+ *
+ * @return array
+ */
+function meit_page_guides_map() {
+	$map = array(
+		'services'                          => array( 'it-betreuer-finden', 'windows-server-2016-support-ende', 'it-offboarding-checkliste' ),
+		'windows-server-office-365'         => array( 'windows-server-2016-support-ende', 'microsoft-365-absichern', 'microsoft-365-backup' ),
+		'securepoint-firewall-it-security'  => array( 'phishing-erkennen', 'zwei-faktor-anmeldung', 'ceo-fraud-rechnungsbetrug' ),
+		'edr-mdr-soc'                       => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'zwei-faktor-anmeldung' ),
+		'cloud-backup-disaster-recovery'    => array( 'backup-3-2-1-regel', 'microsoft-365-backup', 'windows-server-2016-support-ende' ),
+		'virtualisierung'                   => array( 'windows-server-2016-support-ende', 'backup-3-2-1-regel', 'it-betreuer-finden' ),
+		'hardware-verkauf'                  => array( 'windows-10-support-ende', 'windows-server-2016-support-ende' ),
+		'it-fuer-ordinationen'              => array( 'backup-3-2-1-regel', 'phishing-erkennen', 'it-betreuer-finden' ),
+		'neugruender'                       => array( 'it-betreuer-finden', 'microsoft-365-absichern', 'zwei-faktor-anmeldung' ),
+		'it-risikoanalyse-fuer-unternehmen' => array( 'backup-3-2-1-regel', 'microsoft-365-absichern', 'it-offboarding-checkliste' ),
+		'it-betreuung-tennengau'            => array( 'it-betreuer-finden', 'windows-server-2016-support-ende', 'windows-10-support-ende' ),
+		'cyberversicherung'                 => array( 'zwei-faktor-anmeldung', 'backup-3-2-1-regel', 'ceo-fraud-rechnungsbetrug' ),
+		'it-notfall'                        => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'backup-3-2-1-regel' ),
+		'privatkunden'                      => array( 'windows-10-support-ende', 'phishing-erkennen', 'zwei-faktor-anmeldung' ),
+		'pc-laptop-service'                 => array( 'windows-10-support-ende', 'phishing-erkennen' ),
+		'backup-datensicherheit'            => array( 'backup-3-2-1-regel', 'windows-10-support-ende' ),
+		// Selbsttests: der Artikel zum Thema als nächster Schritt.
+		'it-sicherheitscheck'               => array( 'zwei-faktor-anmeldung', 'backup-3-2-1-regel', 'phishing-erkennen' ),
+		'support-ende-check'                => array( 'windows-server-2016-support-ende', 'windows-10-support-ende' ),
+		'phishing-test'                     => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'zwei-faktor-anmeldung' ),
+		'passwort-check'                    => array( 'zwei-faktor-anmeldung', 'phishing-erkennen', 'it-offboarding-checkliste' ),
+		'e-mail-check'                      => array( 'ceo-fraud-rechnungsbetrug', 'phishing-erkennen', 'microsoft-365-absichern' ),
+		'backup-check'                      => array( 'backup-3-2-1-regel', 'microsoft-365-backup' ),
+		'nis2-check'                        => array( 'zwei-faktor-anmeldung', 'backup-3-2-1-regel', 'it-offboarding-checkliste' ),
+	);
+	return (array) apply_filters( 'meit_page_guides_map', $map );
+}
+
+/**
+ * Passende, veröffentlichte Ratgeber-Artikel zu einer Seite.
+ *
+ * Leer, wenn es für die Seite keine Zuordnung gibt, die Hinweise dort ausgeblendet sind
+ * (Seitenfeld „Ratgeber-Hinweise ausblenden“) oder die Seite selbst schon Artikel zeigt.
+ *
+ * @param WP_Post|int|null $post  Seite.
+ * @param int              $count Höchstzahl.
+ * @return WP_Post[]
+ */
+function meit_page_guides( $post = null, $count = 3 ) {
+	$post = get_post( $post );
+	if ( ! $post instanceof WP_Post || 'page' !== $post->post_type ) {
+		return array();
+	}
+	if ( get_post_meta( $post->ID, '_meit_hide_guides', true ) || has_block( 'meit/ratgeber', $post ) ) {
+		return array();
+	}
+	$map   = meit_page_guides_map();
+	$slugs = isset( $map[ $post->post_name ] ) ? array_values( array_filter( array_map( 'sanitize_title', (array) $map[ $post->post_name ] ) ) ) : array();
+	$posts = array();
+	if ( $slugs ) {
+		$posts = get_posts(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'post_name__in'       => $slugs,
+				'orderby'             => 'post_name__in',
+				'posts_per_page'      => count( $slugs ),
+				'ignore_sticky_posts' => true,
+			)
+		);
+	}
+	$posts = array_slice( $posts, 0, max( 1, (int) $count ) );
+	return (array) apply_filters( 'meit_page_guides', $posts, $post );
 }
 
 /* ---------- Block „Ratgeber-Artikel“ ---------- */

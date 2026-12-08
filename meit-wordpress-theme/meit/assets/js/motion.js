@@ -111,23 +111,47 @@
 		var walk = function (node) {
 			Array.prototype.slice.call(node.childNodes).forEach(function (n) {
 				if (n.nodeType === 3) {
-					var parts = n.textContent.split(/(\s+)/);
+					// Nur an normalen Leerzeichen teilen. Geschützte Leerzeichen (Feinsatz: „12. Jänner 2027“,
+					// „Microsoft 365“) halten Wörter zusammen – zwischen einzelnen Wort-Kästchen wirken sie aber
+					// nicht, deshalb kommen solche Wörter in eine gemeinsame Gruppe (.wg), die nicht umbricht.
+					var parts = n.textContent.split(/([ \t\n\r\f]+)/);
 					var frag = doc.createDocumentFragment();
-					parts.forEach(function (p) {
-						if (!p) { return; }
-						if (/^\s+$/.test(p)) { frag.appendChild(doc.createTextNode(p)); return; }
+					var add = function (host, text) {
 						var wi = doc.createElement('span');
 						wi.className = inner;
-						wi.textContent = p;
+						wi.textContent = text;
 						if (inner === 'wi') {
 							var w = doc.createElement('span');
 							w.className = 'w';
 							w.appendChild(wi);
-							frag.appendChild(w);
+							host.appendChild(w);
 						} else {
-							frag.appendChild(wi);
+							host.appendChild(wi);
 						}
 						words.push(wi);
+					};
+					parts.forEach(function (p) {
+						if (!p) { return; }
+						if (/^[ \t\n\r\f]+$/.test(p)) { frag.appendChild(doc.createTextNode(p)); return; }
+						var bits = p.split(/(\u00a0+)/).filter(Boolean);
+						var count = bits.filter(function (b) { return b.charAt(0) !== '\u00a0'; }).length;
+						var group = count > 1 && p.length <= 18;
+						var host = frag;
+						var seen = 0;
+						bits.forEach(function (b) {
+							if (b.charAt(0) === '\u00a0') {
+								// Am Rand (neben einem Nachbar-Element) bleibt das geschützte Leerzeichen, wie es ist.
+								(group && seen && seen < count ? host : frag).appendChild(doc.createTextNode(group && seen && seen < count ? ' ' : b));
+								return;
+							}
+							if (group && !seen) {
+								host = doc.createElement('span');
+								host.className = 'wg';
+								frag.appendChild(host);
+							}
+							add(host, b);
+							seen++;
+						});
 					});
 					n.parentNode.replaceChild(frag, n);
 				} else if (n.nodeType === 1 && !/^(BR|SVG|IMG|SCRIPT|STYLE|SUP)$/i.test(n.tagName) && !n.classList.contains('w')) {

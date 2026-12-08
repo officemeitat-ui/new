@@ -35,7 +35,7 @@ add_action(
 					'edit_item'          => __( 'Begriff bearbeiten', 'meit' ),
 					'new_item'           => __( 'Neuer Begriff', 'meit' ),
 					'search_items'       => __( 'Begriffe durchsuchen', 'meit' ),
-					'not_found'          => __( 'Noch keine Begriffe. Unter Design → ME-IT Inhalte lassen sich rund 35 fertige Begriffe einspielen.', 'meit' ),
+					'not_found'          => __( 'Noch keine Begriffe. Unter Design → ME-IT Inhalte lassen sich die fertigen Begriffe einspielen.', 'meit' ),
 					'not_found_in_trash' => __( 'Keine Begriffe im Papierkorb.', 'meit' ),
 					'item_published'     => __( 'Begriff veröffentlicht.', 'meit' ),
 					'item_updated'       => __( 'Begriff aktualisiert.', 'meit' ),

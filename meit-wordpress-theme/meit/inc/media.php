@@ -72,6 +72,85 @@ function meit_media_is_graphic( $attachment_id ) {
 }
 
 /**
+ * Ausschnitt eines Schaubilds für kleine Vorschaubilder (Artikelkarten, Suchtreffer).
+ *
+ * Schaubilder sind für den Artikelkopf gezeichnet: der Inhalt steht rechts, links bleibt Platz für
+ * die Überschrift. In einer Karte wäre er winzig – dort wird deshalb auf den Inhalt herangezoomt.
+ * media.json: "karte": [links %, oben %, Breite %]; der Ausschnitt hat immer das Seitenverhältnis 3:2.
+ * Eigene Bilder lassen sich über den Filter meit_media_card_crop genauso einstellen.
+ *
+ * @param int $attachment_id Anhang-ID.
+ * @return array|null x, y, w (Anteile 0–1) und ar (Breite : Höhe des Bilds) oder null.
+ */
+function meit_media_card_crop( $attachment_id ) {
+	$attachment_id = (int) $attachment_id;
+	$key           = $attachment_id ? (string) get_post_meta( $attachment_id, '_meit_media_key', true ) : '';
+	$manifest      = meit_media_manifest();
+	$crop          = '' !== $key && isset( $manifest[ $key ]['karte'] ) ? $manifest[ $key ]['karte'] : null;
+	$crop          = apply_filters( 'meit_media_card_crop', $crop, $attachment_id );
+	$meta          = $attachment_id ? wp_get_attachment_metadata( $attachment_id ) : array();
+	if ( ! is_array( $crop ) || 3 !== count( $crop ) || empty( $meta['width'] ) || empty( $meta['height'] ) ) {
+		return null;
+	}
+	list( $x, $y, $w ) = array_map( 'floatval', array_values( $crop ) );
+	$ar                = (float) $meta['width'] / (float) $meta['height'];
+	$h                 = $w * $ar * 2 / 3;
+	if ( $w < 10 || $x < 0 || $y < 0 || $x + $w > 100.01 || $y + $h > 100.01 ) {
+		return null;
+	}
+	return array(
+		'x'  => round( $x / 100, 4 ),
+		'y'  => round( $y / 100, 4 ),
+		'w'  => round( $w / 100, 4 ),
+		'ar' => round( $ar, 4 ),
+	);
+}
+
+/**
+ * Vorschaubild eines Artikels für Karten und Listen – Schaubilder herangezoomt (siehe meit_media_card_crop).
+ *
+ * @param WP_Post|int $post  Artikel.
+ * @param string      $class Klasse der Hülle.
+ * @param array       $o     size (Bildgröße), sizes, sizes_zoom (sizes-Angabe für den Ausschnitt), loading, tag.
+ * @return string HTML oder ''.
+ */
+function meit_post_thumb( $post, $class, $o = array() ) {
+	$o  = wp_parse_args(
+		$o,
+		array(
+			'size'       => 'meit-card',
+			'sizes'      => '(min-width: 900px) 33vw, 100vw',
+			'sizes_zoom' => '(min-width: 900px) 60vw, 180vw',
+			'loading'    => 'lazy',
+			'tag'        => 'div',
+		)
+	);
+	$id = (int) get_post_thumbnail_id( $post );
+	if ( ! $id ) {
+		return '';
+	}
+	$crop  = meit_media_card_crop( $id );
+	$style = '';
+	if ( $crop ) {
+		$class .= ' is-zoom';
+		$style  = sprintf( ' style="--zx:%s;--zy:%s;--zw:%s;--zar:%s"', $crop['x'], $crop['y'], $crop['w'], $crop['ar'] );
+	}
+	$img = wp_get_attachment_image(
+		$id,
+		// Der Ausschnitt braucht das ganze Bild im ursprünglichen Seitenverhältnis (nicht den Karten-Zuschnitt).
+		$crop ? 'large' : $o['size'],
+		false,
+		array(
+			'alt'     => '',
+			'loading' => $o['loading'],
+			'sizes'   => $crop ? $o['sizes_zoom'] : $o['sizes'],
+		)
+	);
+	$tag = 'span' === $o['tag'] ? 'span' : 'div';
+	return $img ? sprintf( '<%1$s class="%2$s"%3$s aria-hidden="true">%4$s</%1$s>', $tag, esc_attr( $class ), $style, $img ) : '';
+}
+
+/**
  * URL eines Theme-Bilds (aus der Mediathek, sonst direkt aus dem Theme).
  *
  * @param string $key  Schlüssel.

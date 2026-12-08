@@ -82,6 +82,10 @@ function meit_meta_fields() {
 			'label' => __( 'Kontaktband über der Fußzeile auf dieser Seite ausblenden', 'meit' ),
 			'type'  => 'checkbox',
 		),
+		'_meit_hide_guides'  => array(
+			'label' => __( 'Ratgeber-Hinweise („Passend dazu im Ratgeber“) auf dieser Seite ausblenden', 'meit' ),
+			'type'  => 'checkbox',
+		),
 	);
 }
 

@@ -9,7 +9,8 @@
  * Felder: title (Begriff), also (andere Schreibweisen, mit Komma getrennt – auch für das
  * Erkennen im Text), short („Kurz erklärt“, ein bis zwei Sätze), text (ausführlicher,
  * Absätze mit Leerzeile), link (Slug der passenden Seite oder „post:slug“ für einen
- * Ratgeber-Artikel).
+ * Ratgeber-Artikel), tip (optional; false = Begriff steht im Lexikon, wird im Fließtext aber
+ * nicht mit einem Erklär-Kästchen markiert – für sehr häufige Wörter wie „Cloud“).
  *
  * @package meit
  */
@@ -51,6 +52,20 @@ function meit_content_glossary() {
 			'text'  => "Der Name kommt von der „Luftlücke“ zwischen Sicherung und Netzwerk. Erpressungstrojaner suchen gezielt nach erreichbaren Sicherungen auf NAS, Servern und angesteckten Festplatten. Eine Kopie, die nach der Sicherung getrennt wird, übersteht so einen Angriff.\n\nDer Nachteil: Jemand muss die Festplatte zuverlässig wechseln und abstecken. Eine Alternative ohne Handarbeit ist ein unveränderbares Backup (Immutable Backup), das sich für eine festgelegte Zeit nicht löschen lässt. Beides ist die zweite „1“ in der 3-2-1-1-0-Regel.",
 			'link'  => 'backup-check',
 		),
+		'authenticator-app'            => array(
+			'title' => 'Authenticator-App',
+			'also'  => 'Authenticator, Microsoft Authenticator',
+			'short' => 'Eine App am Handy, die bei der Anmeldung den zweiten Faktor liefert – als Code, der sich laufend ändert, oder als Bestätigung direkt in der App.',
+			'text'  => 'Bekannte Apps sind Microsoft Authenticator und Google Authenticator. Sicherer als die bloße Bestätigung per Fingertipp ist der Zahlenabgleich: Die App fragt nach einer Zahl, die nur auf dem echten Anmeldebildschirm steht. So lässt sich eine fremde Anmeldung nicht versehentlich freigeben.',
+			'link'  => 'post:zwei-faktor-anmeldung',
+		),
+		'azure'                        => array(
+			'title' => 'Microsoft Azure',
+			'also'  => 'Azure, Azure Arc',
+			'short' => 'Die Cloud-Plattform von Microsoft: Server, Speicher und Dienste, die in Microsofts Rechenzentren laufen und nach Verbrauch abgerechnet werden.',
+			'text'  => 'In Azure lassen sich zum Beispiel virtuelle Server, Datenbanken oder Backups betreiben, ohne eigene Hardware anzuschaffen. Mit Azure Arc lassen sich auch Server im eigenen Haus an Azure anbinden und von dort verwalten. Über diesen Weg liefert Microsoft etwa die Zusatz-Updates (ESU) für Windows Server 2016.',
+			'link'  => 'post:windows-server-2016-support-ende',
+		),
 		'backup'                       => array(
 			'title' => 'Backup',
 			'also'  => 'Backups, Datensicherung, Datensicherungen',
@@ -58,12 +73,27 @@ function meit_content_glossary() {
 			'text'  => "Entscheidend ist nicht, dass ein Backup läuft, sondern dass die Wiederherstellung funktioniert. Deshalb gehören eine Überwachung der Sicherungen und regelmäßige Rücksicherungstests dazu.\n\nEin Backup, das im selben Netzwerk ständig erreichbar ist, kann bei einem Angriff mitverschlüsselt werden. Darum sollte mindestens eine Kopie getrennt aufbewahrt werden – siehe 3-2-1-Regel.",
 			'link'  => 'cloud-backup-disaster-recovery',
 		),
+		'cal'                          => array(
+			'title' => 'CAL',
+			'also'  => 'CALs, Client Access License, Zugriffslizenz, Zugriffslizenzen',
+			'short' => 'Eine Zugriffslizenz für Windows Server: Jede Person oder jedes Gerät, das auf den Server zugreift, braucht zusätzlich zur Serverlizenz eine CAL.',
+			'text'  => "CALs gibt es pro Benutzer (User CAL) oder pro Gerät (Device CAL). Welche Variante günstiger ist, hängt davon ab, ob sich mehrere Personen ein Gerät teilen oder eine Person mehrere Geräte nutzt.\n\nWichtig beim Umstieg: Eine CAL gilt laut Microsoft für dieselbe oder eine ältere Version der Serversoftware. Wer auf eine neuere Windows-Server-Version wechselt, braucht also auch neue CALs. Für den Remotedesktop gibt es eigene Lizenzen (RDS-CALs).",
+			'link'  => 'post:windows-server-2016-support-ende',
+		),
 		'ceo-fraud'                    => array(
 			'title' => 'CEO-Fraud',
-			'also'  => 'Chef-Betrug, Fake President',
+			'also'  => 'Chef-Betrug, Fake President, Business E-Mail Compromise, BEC, Rechnungsbetrug',
 			'short' => 'Betrüger geben sich als Geschäftsführung oder Lieferant aus und fordern eine dringende Überweisung oder geänderte Bankdaten.',
 			'text'  => 'Die Nachrichten sind oft gut vorbereitet: richtige Namen, passender Ton, ein glaubwürdiger Anlass wie ein vertrauliches Geschäft oder eine neue Bankverbindung. Technisch lässt sich das kaum zuverlässig abfangen. Wirksam ist eine klare Regel im Betrieb: Zahlungen und geänderte Kontodaten werden immer über einen zweiten, bekannten Weg bestätigt – zum Beispiel per Rückruf unter der gewohnten Nummer.',
-			'link'  => 'post:phishing-erkennen',
+			'link'  => 'post:ceo-fraud-rechnungsbetrug',
+		),
+		'cloud'                        => array(
+			'title' => 'Cloud',
+			'also'  => 'Cloud-Dienst, Cloud-Dienste, Cloud-Lösung, Cloud-Lösungen',
+			'short' => 'IT-Leistungen, die nicht auf dem eigenen Server laufen, sondern im Rechenzentrum eines Anbieters – erreichbar über das Internet.',
+			'text'  => "E-Mail, Dateiablage, Backup oder ganze Server lassen sich als Cloud-Dienst mieten, statt sie selbst zu betreiben. Der Anbieter kümmert sich um Hardware, Strom und die Updates der Plattform. Für die eigenen Daten bleibt der Betrieb trotzdem verantwortlich: Zugänge müssen abgesichert, Berechtigungen gepflegt und die Daten gesichert werden.\n\nOb Cloud, eigener Server oder eine Mischung besser passt, hängt von der Branchensoftware, der Internetleitung und den Anforderungen an den Datenschutz ab.",
+			'link'  => 'windows-server-office-365',
+			'tip'   => false,
 		),
 		'cve'                          => array(
 			'title' => 'CVE',
@@ -107,6 +137,20 @@ function meit_content_glossary() {
 			'text'  => "DMARC verbindet SPF und DKIM mit der Absenderadresse, die man im Mailprogramm sieht – erst damit fallen gefälschte Absender zuverlässig auf. Die Regel steht unter „_dmarc.firma.at“ und kennt drei Stufen: „p=none“ (nur beobachten), „p=quarantine“ (Spam-Ordner) und „p=reject“ (ablehnen).\n\nÜber die Angabe „rua“ bekommen Domain-Inhaber regelmäßig Berichte, welche Server in ihrem Namen senden. Google und Microsoft verlangen von Großversendern mindestens DMARC mit „p=none“. Im Mai 2026 wurde der Standard als RFC 9989 neu gefasst.",
 			'link'  => 'e-mail-check',
 		),
+		'dns'                          => array(
+			'title' => 'DNS',
+			'also'  => 'Domain Name System, DNS-Eintrag, DNS-Einträge',
+			'short' => 'Das Adressbuch des Internets: Es übersetzt Namen wie meit.at in die Zahlenadressen (IP-Adressen), unter denen Server erreichbar sind.',
+			'text'  => 'Im DNS steht auch, welcher Server E-Mails für eine Domain annimmt und wer in ihrem Namen senden darf – die Einträge für SPF, DKIM und DMARC liegen dort. Fehler im DNS wirken deshalb weit: Die Website ist nicht erreichbar, oder E-Mails kommen nicht an.',
+			'link'  => 'e-mail-check',
+		),
+		'domaenencontroller'           => array(
+			'title' => 'Domänencontroller',
+			'also'  => 'Domain Controller, Domaincontroller, Domänen-Controller',
+			'short' => 'Der Server, der im Firmennetzwerk die Anmeldungen prüft und Benutzer, Computer und Berechtigungen verwaltet.',
+			'text'  => "Auf dem Domänencontroller läuft das Active Directory. Meldet sich jemand am PC an, prüft der Domänencontroller Benutzername und Passwort und legt fest, auf welche Ordner und Drucker die Person zugreifen darf. Er gehört deshalb besonders gut gesichert und aktuell gehalten.\n\nBeim Wechsel auf eine neue Windows-Server-Version rät Microsoft davon ab, den Domänencontroller an Ort und Stelle zu aktualisieren. Empfohlen wird, einen neuen Server frisch zu installieren und ihm die Aufgabe zu übertragen.",
+			'link'  => 'windows-server-office-365',
+		),
 		'dsgvo'                        => array(
 			'title' => 'DSGVO',
 			'also'  => 'Datenschutz-Grundverordnung',
@@ -120,6 +164,13 @@ function meit_content_glossary() {
 			'short' => 'Schutzsoftware für Computer und Server, die verdächtiges Verhalten erkennt, aufzeichnet und Angriffe stoppen kann – auch solche, die ein klassischer Virenschutz nicht kennt.',
 			'text'  => 'Ein herkömmlicher Virenschutz vergleicht Dateien vor allem mit bekannten Mustern. EDR beobachtet zusätzlich, was auf dem Gerät passiert: Startet ein Programm plötzlich Hunderte Verschlüsselungen, meldet sich jemand nachts mit ungewöhnlichen Rechten an oder werden Schutzfunktionen abgeschaltet, schlägt EDR Alarm und kann das Gerät vom Netzwerk isolieren. Die Aufzeichnungen helfen danach, den Ablauf eines Angriffs nachzuvollziehen.',
 			'link'  => 'edr-mdr-soc',
+		),
+		'empfaengerueberpruefung'      => array(
+			'title' => 'Empfängerüberprüfung',
+			'also'  => 'Verification of Payee, IBAN-Namensabgleich',
+			'short' => 'Vor einer SEPA-Überweisung vergleicht die Bank den eingegebenen Empfängernamen mit dem tatsächlichen Kontoinhaber und zeigt das Ergebnis an.',
+			'text'  => "Die Prüfung gilt seit 9. Oktober 2025 für Überweisungen in Euro. Es gibt vier Ergebnisse: Der Name stimmt überein, er stimmt nahezu überein, er stimmt nicht überein – oder die Prüfung war nicht möglich. Das hilft gegen gefälschte Rechnungen mit ausgetauschter Kontonummer.\n\nDie Überweisung lässt sich aber auch bei einer Warnung durchführen. Bei einer geänderten Bankverbindung bleibt deshalb der Rückruf beim Geschäftspartner wichtig – unter einer Nummer, die Sie schon kennen.",
+			'link'  => 'post:ceo-fraud-rechnungsbetrug',
 		),
 		'end-of-life'                  => array(
 			'title' => 'Support-Ende',
@@ -146,8 +197,15 @@ function meit_content_glossary() {
 			'title' => 'ESU',
 			'also'  => 'Extended Security Updates, erweiterte Sicherheitsupdates',
 			'short' => 'Bezahlte Sicherheitsupdates, die Microsoft nach dem Support-Ende für einige Produkte noch eine begrenzte Zeit anbietet – als Überbrückung bis zum Umstieg.',
-			'text'  => "ESU gibt es nur für ausgewählte Produkte und nur für begrenzte Zeit, etwa für Windows 10 (für Firmen jahresweise bis Oktober 2028) sowie für Windows Server 2016 und SQL Server 2016 (jeweils bis zu drei Jahre). Geliefert werden nur Updates für kritische und wichtige Sicherheitslücken – keine neuen Funktionen und keine sonstigen Fehlerbehebungen.\n\nFirmen zahlen pro Gerät beziehungsweise Server und Jahr; bei Windows 10 verdoppelt sich der Preis mit jedem Jahr. ESU ist deshalb eine Brücke, um den Umstieg in Ruhe zu planen – keine Dauerlösung.",
+			'text'  => "ESU gibt es nur für ausgewählte Produkte und nur für begrenzte Zeit, etwa für Windows 10 (für Firmen jahresweise bis Oktober 2028) sowie für Windows Server 2016 und SQL Server 2016 (jeweils bis zu drei Jahre). Geliefert werden nur Updates für kritische und wichtige Sicherheitslücken – keine neuen Funktionen und keine sonstigen Fehlerbehebungen.\n\nFür Firmen sind die Zusatz-Updates kostenpflichtig: bei Windows 10 pro Gerät und Jahr, wobei sich der Preis mit jedem Jahr verdoppelt; bei Windows Server 2016 wird laufend über Azure abgerechnet. ESU ist deshalb eine Brücke, um den Umstieg in Ruhe zu planen – keine Dauerlösung.",
 			'link'  => 'support-ende-check',
+		),
+		'exchange-online'              => array(
+			'title' => 'Exchange Online',
+			'also'  => '',
+			'short' => 'Der E-Mail-Dienst in Microsoft 365: Postfächer, Kalender und Kontakte laufen in Microsofts Cloud statt auf einem eigenen Mailserver.',
+			'text'  => 'Der Betrieb eines eigenen Exchange-Servers entfällt damit – samt Updates und Absicherung nach außen. Die Postfächer gleichen sich mit Outlook am PC und am Handy ab. Abgesichert werden muss trotzdem: mit Zwei-Faktor-Anmeldung, klaren Regeln für Weiterleitungen und einem eigenen Backup.',
+			'link'  => 'windows-server-office-365',
 		),
 		'fernwartung'                  => array(
 			'title' => 'Fernwartung',
@@ -191,6 +249,13 @@ function meit_content_glossary() {
 			'text'  => 'Erpressungstrojaner versuchen gezielt, zuerst die Backups zu löschen oder mitzuverschlüsseln. Bei unveränderlichen Sicherungen verhindert der Speicher selbst jede Änderung, bis die eingestellte Aufbewahrungsfrist abgelaufen ist. So bleibt auch nach einem erfolgreichen Angriff ein sauberer Stand für die Wiederherstellung.',
 			'link'  => 'cloud-backup-disaster-recovery',
 		),
+		'in-place-upgrade'             => array(
+			'title' => 'In-Place-Upgrade',
+			'also'  => 'In-Place-Upgrades, Inplace-Upgrade',
+			'short' => 'Ein neues Betriebssystem wird über das bestehende installiert. Programme, Einstellungen und Daten bleiben dabei erhalten.',
+			'text'  => "Das spart die Neuinstallation, übernimmt aber auch alles, was sich über die Jahre angesammelt hat. Bei Windows-PCs ist das der übliche Weg von Windows 10 auf Windows 11. Bei Windows Server lassen sich laut Microsoft seit Version 2025 bis zu vier Versionen auf einmal überspringen. Für Domänencontroller und bei neuer Hardware empfiehlt Microsoft dagegen die frische Installation mit anschließendem Umzug.\n\nVor jedem In-Place-Upgrade gehört ein vollständiges, getestetes Backup angelegt.",
+			'link'  => 'post:windows-server-2016-support-ende',
+		),
 		'malware'                      => array(
 			'title' => 'Malware',
 			'also'  => 'Schadsoftware, Schadprogramm, Schadprogramme',
@@ -226,6 +291,13 @@ function meit_content_glossary() {
 			'text'  => "Je nach Lizenz sind Word, Excel und Outlook als Programme dabei, dazu Postfächer (Exchange Online), Dateiablage und Videokonferenzen. Wichtig ist die Einrichtung: Zwei-Faktor-Anmeldung, durchdachte Freigaben und klare Zuständigkeiten.\n\nMicrosoft betreibt die Dienste, eine Datensicherung im eigentlichen Sinn ist aber nur eingeschränkt enthalten: Gelöschte Inhalte sind nach Ablauf der Aufbewahrungsfristen endgültig weg. Ein eigenes Backup der Postfächer und Dateien ist deshalb sinnvoll.",
 			'link'  => 'post:microsoft-365-absichern',
 		),
+		'monitoring'                   => array(
+			'title' => 'Monitoring',
+			'also'  => 'IT-Monitoring',
+			'short' => 'Die laufende, automatische Überwachung von Servern, PCs, Backups und Netzwerk – damit Probleme auffallen, bevor sie zum Ausfall führen.',
+			'text'  => 'Überwacht werden zum Beispiel der freie Speicherplatz, der Zustand der Festplatten, fehlgeschlagene Backups, ausstehende Updates oder die Erreichbarkeit von Geräten. Wird ein Grenzwert überschritten, geht eine Meldung an die IT-Betreuung. So lässt sich vieles beheben, bevor im Betrieb jemand etwas merkt.',
+			'link'  => 'services',
+		),
 		'nas'                          => array(
 			'title' => 'NAS',
 			'also'  => 'Netzwerkspeicher',
@@ -239,6 +311,41 @@ function meit_content_glossary() {
 			'short' => 'EU-Richtlinie für mehr Cybersicherheit (EU 2022/2555). In Österreich gilt dafür das NISG 2026 – vor allem für mittlere und große Unternehmen in bestimmten Sektoren.',
 			'text'  => "Betroffene Einrichtungen müssen die Risiken ihrer IT bewerten, angemessene Schutzmaßnahmen umsetzen, erhebliche Sicherheitsvorfälle fristgerecht melden, und die Geschäftsleitung trägt dafür Verantwortung. Ob ein Betrieb betroffen ist, hängt von Branche und Größe ab.\n\nAuch kleinere Firmen spüren NIS2 oft indirekt: als Zulieferer oder Dienstleister, von denen betroffene Kunden Nachweise zur IT-Sicherheit verlangen.",
 			'link'  => 'nis2-check',
+		),
+		'notfallplan'                  => array(
+			'title' => 'IT-Notfallplan',
+			'also'  => 'Notfallplan, Notfallhandbuch',
+			'short' => 'Ein kurzes Dokument, das festlegt, was bei einem IT-Ausfall oder Angriff zu tun ist: wer entscheidet, wer angerufen wird und was zuerst wieder laufen muss.',
+			'text'  => 'Dazu gehören die wichtigsten Telefonnummern, eine Liste der Systeme in der Reihenfolge ihrer Wichtigkeit und die Schritte zur Wiederherstellung. Der Plan muss auch dann greifbar sein, wenn die IT steht – also ausgedruckt und nicht nur am Server gespeichert.',
+			'link'  => 'it-notfall',
+		),
+		'offboarding'                  => array(
+			'title' => 'Offboarding',
+			'also'  => 'IT-Offboarding',
+			'short' => 'Der geordnete Ablauf, wenn jemand den Betrieb verlässt: Zugänge sperren, Geräte zurücknehmen, Daten und Postfach übergeben.',
+			'text'  => 'Ohne festen Ablauf bleiben leicht Konten aktiv – das E-Mail-Postfach, der Fernzugang oder ein Login bei einem Online-Dienst. Solche vergessenen Zugänge sind ein Sicherheitsrisiko. Eine Checkliste stellt sicher, dass am letzten Arbeitstag nichts übersehen wird.',
+			'link'  => 'post:it-offboarding-checkliste',
+		),
+		'onedrive'                     => array(
+			'title' => 'OneDrive',
+			'also'  => 'OneDrive for Business',
+			'short' => 'Der persönliche Cloud-Speicher in Microsoft 365: Die eigenen Dateien sind auf allen Geräten verfügbar und werden laufend abgeglichen.',
+			'text'  => 'OneDrive ist für die eigenen Arbeitsdateien gedacht, SharePoint für die gemeinsamen Dateien des Teams. Der Abgleich ist aber kein Backup: Wird eine Datei gelöscht oder von einem Erpressungstrojaner verschlüsselt, wandert diese Änderung auch in die Cloud.',
+			'link'  => 'post:microsoft-365-backup',
+		),
+		'passkey'                      => array(
+			'title' => 'Passkey',
+			'also'  => 'Passkeys',
+			'short' => 'Eine Anmeldung ohne Passwort: Das Gerät weist sich mit einem gespeicherten Schlüssel aus, freigegeben per Fingerabdruck, Gesicht oder PIN.',
+			'text'  => 'Ein Passkey besteht aus einem Schlüsselpaar. Der geheime Teil bleibt auf dem Gerät oder im Passwort-Manager, die Website kennt nur den öffentlichen Teil. Weil der Passkey fest an die echte Adresse der Website gebunden ist, funktioniert er auf einer gefälschten Anmeldeseite nicht – das macht ihn widerstandsfähig gegen Phishing. Passkeys werden inzwischen von vielen großen Diensten unterstützt, darunter Microsoft, Google und Apple.',
+			'link'  => 'post:zwei-faktor-anmeldung',
+		),
+		'passphrase'                   => array(
+			'title' => 'Passphrase',
+			'also'  => 'Passphrasen',
+			'short' => 'Ein Passwort aus mehreren Wörtern. Es ist lang und damit schwer zu knacken, lässt sich aber leichter merken als eine kurze Zeichenfolge.',
+			'text'  => 'Für die Sicherheit eines Passworts zählt vor allem die Länge. Mehrere zufällig gewählte Wörter ergeben eine Passphrase, die sich gut merken lässt. Wichtig: Die Wörter sollten wirklich zufällig sein – kein bekanntes Zitat und keine Angaben zur eigenen Person. Und jede Passphrase gehört nur zu einem einzigen Konto.',
+			'link'  => 'passwort-check',
 		),
 		'passwort-manager'             => array(
 			'title' => 'Passwort-Manager',
@@ -261,12 +368,33 @@ function meit_content_glossary() {
 			'text'  => 'Phishing-Mails geben sich etwa als Bank, Paketdienst, Microsoft oder als eigener Chef aus und erzeugen Zeitdruck: Konto gesperrt, Rechnung offen, dringend zahlen. Wer auf den Link klickt, landet auf einer gefälschten Anmeldeseite. Schutz bieten ein guter E-Mail-Filter, die Zwei-Faktor-Anmeldung und vor allem Mitarbeitende, die die typischen Anzeichen kennen.',
 			'link'  => 'post:phishing-erkennen',
 		),
+		'raid'                         => array(
+			'title' => 'RAID',
+			'also'  => 'RAID-Verbund',
+			'short' => 'Mehrere Festplatten arbeiten als Verbund zusammen, sodass der Ausfall einer einzelnen Platte nicht zum Datenverlust führt.',
+			'text'  => "Je nach RAID-Stufe werden die Daten gespiegelt oder mit Prüfinformationen auf mehrere Platten verteilt. Fällt eine Festplatte aus, läuft das System weiter, und die defekte Platte kann getauscht werden.\n\nEin RAID schützt aber nur vor dem Ausfall einzelner Festplatten – nicht vor versehentlichem Löschen, Erpressungstrojanern, Diebstahl oder Feuer. Es ersetzt deshalb kein Backup.",
+			'link'  => 'cloud-backup-disaster-recovery',
+		),
 		'ransomware'                   => array(
 			'title' => 'Ransomware',
 			'also'  => 'Erpressungstrojaner, Erpressungssoftware',
 			'short' => 'Schadsoftware, die Daten verschlüsselt oder stiehlt und sie erst gegen Lösegeld wieder freigeben soll.',
 			'text'  => "Angreifer kommen meist über Phishing-Mails, gestohlene Zugangsdaten oder nicht geschlossene Sicherheitslücken ins Netzwerk, sehen sich dort oft tagelang um und schalten Backups ab, bevor sie verschlüsseln. Häufig drohen sie zusätzlich, gestohlene Daten zu veröffentlichen.\n\nLösegeld zu zahlen, garantiert nichts. Die wichtigsten Gegenmittel sind Früherkennung (EDR, MDR), aktuelle Updates und ein Backup, das nicht mitverschlüsselt werden kann.",
 			'link'  => 'it-notfall',
+		),
+		'rdp'                          => array(
+			'title' => 'Remotedesktop (RDP)',
+			'also'  => 'RDP, Remotedesktop, Remote Desktop, Remotedesktopverbindung',
+			'short' => 'Eine Windows-Funktion, mit der sich ein PC oder Server aus der Ferne bedienen lässt, als säße man davor.',
+			'text'  => 'Praktisch für Homeoffice und Wartung – aber ein beliebtes Angriffsziel. Ist der Remotedesktop direkt aus dem Internet erreichbar, probieren Angreifer dort automatisiert Passwörter durch. Der Zugang gehört deshalb hinter ein VPN und mit Zwei-Faktor-Anmeldung abgesichert, nie als offene Freigabe ins Internet.',
+			'link'  => 'securepoint-firewall-it-security',
+		),
+		'router'                       => array(
+			'title' => 'Router',
+			'also'  => '',
+			'short' => 'Das Gerät, das das eigene Netzwerk mit dem Internet verbindet.',
+			'text'  => 'Zuhause ist der Router meist das Gerät vom Internetanbieter, das auch gleich das WLAN bereitstellt. In Betrieben übernimmt oft eine Firewall diese Aufgabe: Sie verbindet das Netzwerk mit dem Internet und kontrolliert zusätzlich, welche Verbindungen erlaubt sind.',
+			'link'  => 'netzwerk-wlan-loesungen',
 		),
 		'rto-rpo'                      => array(
 			'title' => 'RTO und RPO',
@@ -281,6 +409,20 @@ function meit_content_glossary() {
 			'short' => 'Schulungen, die Mitarbeitende für Gefahren wie Phishing sensibilisieren – damit sie Betrugsversuche erkennen und richtig reagieren.',
 			'text'  => 'Die meisten Angriffe beginnen mit einer Nachricht, die jemand öffnet. Gute Awareness-Schulungen sind kurz, praxisnah und werden wiederholt: echte Beispiele, simulierte Phishing-Mails und eine klare Antwort auf die Frage, was im Ernstfall zu tun ist. Ziel ist nicht Angst, sondern Sicherheit im Umgang.',
 			'link'  => 'securepoint-firewall-it-security',
+		),
+		'sharepoint'                   => array(
+			'title' => 'SharePoint',
+			'also'  => 'SharePoint Online',
+			'short' => 'Die gemeinsame Dateiablage in Microsoft 365: Dokumente liegen in der Cloud und können im Team gleichzeitig bearbeitet werden.',
+			'text'  => 'SharePoint ersetzt in vielen Betrieben das Netzlaufwerk am Server. Dateien sind von überall erreichbar, ältere Versionen lassen sich wiederherstellen, und auch Microsoft Teams speichert seine Dateien dort. Wichtig sind klare Berechtigungen – und ein eigenes Backup, denn der Papierkorb ist keine Datensicherung.',
+			'link'  => 'post:microsoft-365-backup',
+		),
+		'sicherheitsschluessel'        => array(
+			'title' => 'Sicherheitsschlüssel',
+			'also'  => 'FIDO2-Sicherheitsschlüssel, FIDO2-Schlüssel, FIDO2, Security Key',
+			'short' => 'Ein kleiner Stecker für USB oder NFC, der bei der Anmeldung als zweiter Faktor dient. Auf gefälschten Anmeldeseiten funktioniert er nicht.',
+			'text'  => 'Der Schlüssel wird beim Anmelden angesteckt oder ans Handy gehalten und per Tastendruck bestätigt. Er prüft dabei die Adresse der Website mit – eine nachgebaute Seite bekommt keine gültige Antwort. Sinnvoll ist ein zweiter Schlüssel als Reserve, falls der erste verloren geht.',
+			'link'  => 'post:zwei-faktor-anmeldung',
 		),
 		'siem'                         => array(
 			'title' => 'SIEM',
@@ -310,12 +452,33 @@ function meit_content_glossary() {
 			'text'  => "Empfangende Mailserver prüfen bei jeder Mail, ob der sendende Server auf dieser Liste steht. Der Eintrag beginnt mit „v=spf1“, nennt die erlaubten Server und Dienste und endet meist mit „-all“ oder „~all“ für alle anderen.\n\nPro Domain darf es nur einen SPF-Eintrag geben, und er darf beim Prüfen höchstens zehn weitere DNS-Abfragen auslösen – sonst gilt er als fehlerhaft. Allein schützt SPF nur begrenzt, weil er die technische Absenderadresse prüft und nicht die, die man im Mailprogramm sieht. Wirksam wird er zusammen mit DKIM und DMARC.",
 			'link'  => 'e-mail-check',
 		),
+		'switch'                       => array(
+			'title' => 'Switch',
+			'also'  => 'Switches, Netzwerk-Switch',
+			'short' => 'Der Verteiler im Netzwerk: Am Switch sind PCs, Drucker, Server und Access Points per Kabel angeschlossen.',
+			'text'  => 'Der Switch leitet Daten gezielt an das Gerät weiter, für das sie bestimmt sind. Verwaltbare Switches können das Netzwerk zusätzlich in getrennte Bereiche (VLANs) teilen und versorgen Geräte wie Access Points oder Telefone über das Netzwerkkabel mit Strom (PoE).',
+			'link'  => 'netzwerk-wlan-loesungen',
+		),
+		'tpm'                          => array(
+			'title' => 'TPM',
+			'also'  => 'TPM 2.0, Trusted Platform Module',
+			'short' => 'Ein Sicherheitschip im PC, der Schlüssel geschützt aufbewahrt. TPM 2.0 ist Voraussetzung für Windows 11.',
+			'text'  => 'Das Trusted Platform Module sitzt als eigener Chip auf der Hauptplatine oder ist im Prozessor eingebaut. Windows nutzt es zum Beispiel für die Laufwerksverschlüsselung BitLocker und für die Anmeldung mit Windows Hello. Bei manchen PCs ist TPM vorhanden, aber in den UEFI-Einstellungen ausgeschaltet – dann genügt es, die Funktion einzuschalten.',
+			'link'  => 'post:windows-10-support-ende',
+		),
 		'usv'                          => array(
 			'title' => 'USV',
 			'also'  => 'unterbrechungsfreie Stromversorgung',
 			'short' => 'Eine unterbrechungsfreie Stromversorgung: ein Akku-Gerät, das Server und Netzwerktechnik bei einem Stromausfall weiterversorgt.',
 			'text'  => 'Schon ein kurzer Stromausfall oder eine Spannungsspitze kann einen Server abstürzen lassen und Daten beschädigen. Eine USV überbrückt solche Momente und fährt die Geräte bei längeren Ausfällen kontrolliert herunter. Ihre Akkus altern und sollten regelmäßig geprüft und nach einigen Jahren getauscht werden.',
 			'link'  => 'hardware-verkauf',
+		),
+		'vier-augen-prinzip'           => array(
+			'title' => 'Vier-Augen-Prinzip',
+			'also'  => 'Vieraugenprinzip, Vier-Augen-Kontrolle',
+			'short' => 'Eine wichtige Handlung – etwa eine Überweisung – wird von einer zweiten Person geprüft und freigegeben.',
+			'text'  => 'Wer eine Zahlung vorbereitet, gibt sie nicht selbst frei. So fällt ein Fehler oder ein Betrugsversuch eher auf, bevor Geld fließt. Auch in der IT ist das Prinzip sinnvoll – zum Beispiel, wenn Administratorrechte vergeben oder die Bankdaten eines Lieferanten geändert werden.',
+			'link'  => 'post:ceo-fraud-rechnungsbetrug',
 		),
 		'virtualisierung'              => array(
 			'title' => 'Virtualisierung',
@@ -344,6 +507,13 @@ function meit_content_glossary() {
 			'short' => 'Eine verschlüsselte Verbindung über das Internet, mit der Sie von unterwegs oder aus dem Homeoffice sicher auf das Firmennetzwerk zugreifen.',
 			'text'  => 'Ein VPN (Virtual Private Network) baut einen geschützten Tunnel zwischen Ihrem Gerät und dem Büro auf. Was durch diesen Tunnel läuft, kann unterwegs niemand mitlesen – auch nicht im Hotel- oder Café-WLAN. Ebenso lassen sich zwei Standorte dauerhaft verbinden. Der Zugang sollte immer zusätzlich mit Zwei-Faktor-Anmeldung geschützt sein.',
 			'link'  => 'securepoint-firewall-it-security',
+		),
+		'wartungsvertrag'              => array(
+			'title' => 'Wartungsvertrag',
+			'also'  => 'IT-Wartungsvertrag, Wartungsverträge, Wartungsvertrags, Betreuungsvertrag',
+			'short' => 'Eine Vereinbarung mit dem IT-Betreuer über die laufende Betreuung: Wartung, Updates, Überwachung und festgelegte Reaktionszeiten.',
+			'text'  => 'Statt nur im Störungsfall anzurufen, wird die IT regelmäßig gewartet. Der Vertrag regelt, was enthalten ist, wie schnell im Störungsfall reagiert wird und was extra verrechnet wird. Worauf Sie vor der Unterschrift achten sollten, steht in unserem Ratgeber.',
+			'link'  => 'post:it-betreuer-finden',
 		),
 		'xdr'                          => array(
 			'title' => 'XDR',

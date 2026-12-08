@@ -232,3 +232,115 @@ add_action(
 	},
 	5
 );
+
+/* ---------- Ergebnisseite der normalen Suche (/?s=…) ---------- */
+
+/**
+ * Begriffe aus dem IT-Lexikon, die zur Suchanfrage passen – für den Kasten „Kurz erklärt“
+ * über den Treffern. Genaue Treffer (Begriff oder andere Schreibweise) stehen vorn.
+ *
+ * @param string $query Suchanfrage.
+ * @param int    $max   Höchstzahl.
+ * @return array
+ */
+function meit_search_lexikon_hits( $query, $max = 2 ) {
+	if ( ! function_exists( 'meit_lexikon_terms' ) || ! meit_lexikon_page() ) {
+		return array();
+	}
+	$q = trim( meit_search_norm( $query ) );
+	if ( mb_strlen( $q ) < 2 ) {
+		return array();
+	}
+	$exact   = array();
+	$partial = array();
+	foreach ( meit_lexikon_terms() as $term ) {
+		if ( '' === $term['short'] ) {
+			continue;
+		}
+		$rank = 0;
+		foreach ( array_merge( array( $term['title'] ), $term['also'] ) as $name ) {
+			$n = trim( meit_search_norm( $name ) );
+			if ( '' === $n ) {
+				continue;
+			}
+			if ( $n === $q ) {
+				$rank = 2;
+				break;
+			}
+			// „passk“ findet „Passkey“; „was ist ein passkey“ findet ihn auch (nur als ganzes Wort).
+			if ( mb_strlen( $q ) >= 3 && ( 0 === strpos( $n, $q ) || ( mb_strlen( $n ) >= 3 && preg_match( '/(^|[^a-z0-9])' . preg_quote( $n, '/' ) . '($|[^a-z0-9])/', $q ) ) ) ) {
+				$rank = 1;
+			}
+		}
+		if ( 2 === $rank ) {
+			$exact[] = $term;
+		} elseif ( 1 === $rank ) {
+			$partial[] = $term;
+		}
+	}
+	return array_slice( array_merge( $exact, $partial ), 0, max( 1, (int) $max ) );
+}
+
+/**
+ * Bereich, Symbol und Kurztext eines Treffers.
+ *
+ * @param WP_Post $post Seite oder Artikel.
+ * @return array kind, icon, text
+ */
+function meit_search_hit_meta( $post ) {
+	$clean = function ( $text ) {
+		$text = html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' );
+		return trim( preg_replace( '/\s+/u', ' ', $text ) );
+	};
+	if ( 'post' === $post->post_type ) {
+		$cat = function_exists( 'meit_post_category' ) ? meit_post_category( $post ) : null;
+		return array(
+			/* translators: %s: Thema des Artikels */
+			'kind' => $cat ? sprintf( __( 'Ratgeber · %s', 'meit' ), $cat->name ) : __( 'Ratgeber', 'meit' ),
+			'icon' => 'graduation',
+			'text' => $clean( get_the_excerpt( $post ) ),
+		);
+	}
+	$catalog = function_exists( 'meit_service_catalog' ) ? meit_service_catalog() : array();
+	$slug    = $post->post_name;
+	$icon    = isset( $catalog[ $slug ] ) ? $catalog[ $slug ][1] : meit_page_icon( $post );
+	$text    = (string) get_post_meta( $post->ID, '_meit_meta_desc', true );
+	if ( '' === $text ) {
+		$text = isset( $catalog[ $slug ] ) ? $catalog[ $slug ][2] : ( has_excerpt( $post ) ? get_the_excerpt( $post ) : '' );
+	}
+	$parent = 'page' === $post->post_type ? meit_breadcrumb_parent( $post ) : null;
+	return array(
+		'kind' => $parent && function_exists( 'meit_lexikon_link_title' ) ? meit_lexikon_link_title( $parent ) : __( 'Seite', 'meit' ),
+		'icon' => $icon ? $icon : 'file-check',
+		'text' => $clean( $text ),
+	);
+}
+
+/**
+ * Text sicher ausgeben und die gesuchten Wörter hervorheben.
+ *
+ * @param string $text  Text (ohne HTML).
+ * @param string $query Suchanfrage.
+ * @return string HTML
+ */
+function meit_search_mark( $text, $query ) {
+	$words = array();
+	foreach ( preg_split( '/\s+/u', trim( (string) $query ) ) as $word ) {
+		if ( mb_strlen( $word ) >= 3 ) {
+			$words[] = preg_quote( $word, '/' );
+		}
+	}
+	$words = array_slice( array_unique( $words ), 0, 6 );
+	if ( ! $words ) {
+		return esc_html( $text );
+	}
+	$pieces = preg_split( '/(' . implode( '|', $words ) . ')/iu', (string) $text, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! is_array( $pieces ) ) {
+		return esc_html( $text );
+	}
+	$out = '';
+	foreach ( $pieces as $i => $piece ) {
+		$out .= ( $i % 2 ) ? '<mark>' . esc_html( $piece ) . '</mark>' : esc_html( $piece );
+	}
+	return $out;
+}
