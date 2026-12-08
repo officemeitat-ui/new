@@ -1,5 +1,6 @@
 <form class="formular" action="/anfrage.php" method="post" accept-charset="UTF-8">
   <input type="hidden" name="art" value="angebot">
+  {{baustein:herkunft}}
   <div class="honig" aria-hidden="true"><label for="a-website">Bitte leer lassen</label><input id="a-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
   <div class="feld"><label for="a-name">Name</label><input id="a-name" name="name" type="text" autocomplete="name" required maxlength="100"></div>
   <div class="feld"><label for="a-firma">Firma / Hausverwaltung <span class="opt">(optional)</span></label><input id="a-firma" name="firma" type="text" autocomplete="organization" maxlength="120"></div>

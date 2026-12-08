@@ -280,7 +280,8 @@ function bausteine(ctx, seite) {
     },
     heldKnopf: () => {
       if (seite.meta.heldKnopf === false) return ''
-      const [text, href] = seite.meta.heldKnopf || ['Kontaktieren Sie uns!', '/kontakt/#anfrage']
+      // Leistungsseiten haben das Anfrageformular selbst, der Knopf springt dorthin
+      const [text, href] = seite.meta.heldKnopf || ['Kontaktieren Sie uns!', leistung ? '#anfrage' : '/kontakt/#anfrage']
       return `<a class="knopf pille" href="${esc(href)}">${esc(text)}</a>`
     },
     menueSymbole: () => `<span class="s-auf">${symbol('menue')}</span><span class="s-zu">${symbol('schliessen')}</span>`,
@@ -347,7 +348,10 @@ function bausteine(ctx, seite) {
         .map((s) => `<article class="kachel"><h3>${symbol('team')}${esc(s.titel)}</h3><p class="leise">${esc([s.ort, s.umfang].filter(Boolean).join(' · '))}</p><p>${esc(s.text)}</p><p class="klein leise">${esc(s.gehalt)}</p></article>`)
         .join('')}</div>`
     },
-    leistungAuswahl: () => `<div class="wahl">${leistungen.map((l) => `<label><input type="checkbox" name="leistungen[]" value="${esc(l.titel)}">${esc(l.titel)}</label>`).join('')}</div>`,
+    // auf einer Leistungsseite ist diese Leistung schon angehakt
+    leistungAuswahl: () => `<div class="wahl">${leistungen.map((l) => `<label><input type="checkbox" name="leistungen[]" value="${esc(l.titel)}"${l.pfad === leistung?.pfad ? ' checked' : ''}>${esc(l.titel)}</label>`).join('')}</div>`,
+    // von welcher Seite die Anfrage kommt (steht in der Mail)
+    herkunft: () => `<input type="hidden" name="seite" value="${esc(seite.url)}">`,
     adresseZeile: () => esc(`${firma.adresse.strasse}, ${firma.adresse.plz} ${firma.adresse.ort}`),
     oeffnungszeiten: () => (firma.oeffnungszeiten ? `<p>${symbol('uhr')}<span>${esc(firma.oeffnungszeiten)}</span></p>` : ''),
     flooros: () => (firma.partner?.matten ? `<a href="${esc(firma.partner.matten.url)}" rel="noopener">${esc(firma.partner.matten.url.replace(/^https?:\/\//, ''))}</a>` : ''),
@@ -403,6 +407,13 @@ export function feinsatz(html) {
   return html.slice(0, start) + teile.join('')
 }
 
+/** Vorschaubild beim Teilen: das Foto oben auf der Seite (held-glas → teilen-glas.jpg), sonst teilen.jpg */
+function teilenDatei(ctx, seite) {
+  const held = seite.url === '/' ? null : seite.meta.held ?? 'held-wasser'
+  const datei = held ? `teilen-${held.replace(/^held-/, '')}.jpg` : 'teilen.jpg'
+  return ctx.plan[datei] ? datei : 'teilen.jpg'
+}
+
 export function rendereSeite(ctx, seite) {
   const { firma } = ctx
   const voll = `${firma.domain}${seite.url === '/404.html' ? '/' : seite.url}`
@@ -416,7 +427,7 @@ export function rendereSeite(ctx, seite) {
     url: voll,
     vollerTitel: seite.meta.vollerTitel || `${seite.meta.titel} | ${firma.name}`,
     robots: seite.meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
-    teilenBild: `${firma.domain}${bildPfad(ctx, 'teilen.jpg')}`,
+    teilenBild: `${firma.domain}${bildPfad(ctx, teilenDatei(ctx, seite))}`,
   }
   const b = bausteine(ctx, s)
   let html = teileEinsetzen(ctx.vorlage.replace('{{inhalt}}', () => seite.html), ctx.teile)

@@ -76,7 +76,8 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   verlangt das Feld `gehalt`: In Österreich muss ein Inserat das KV-Mindestentgelt und die Bereitschaft
   zur Überzahlung nennen (§ 9 Abs. 2 GlBG). Ohne Eintrag zeigt die Karriere-Seite die Initiativbewerbung.
 - **Neues Bild:** Original irgendwo ablegen, in `werkzeug/bilder.py` unter `BILDER` eintragen und
-  `python3 website/werkzeug/bilder.py <Ordner der Originale>` laufen lassen (braucht Pillow).
+  `python3 website/werkzeug/bilder.py <Ordner der Originale>` laufen lassen (braucht Pillow). Ein neues
+  Foto oben (`held-…`) bekommt dabei auch sein Vorschaubild zum Teilen (`teilen-….jpg`).
 - **Neue Seite:** Datei in `seiten/` anlegen; sie kommt von selbst in die Sitemap.
 - **Einsatzgebiet:** `firma.json` → `einsatzorte` (Orte für Seiten und Google-Daten) und `regionen`
   (die Ortsseiten mit Kurztext für Startseite, Menü und Fußzeile). Neue Ortsseite, z. B. für Hallwang:
@@ -195,9 +196,13 @@ schaden, Weiterleitungen nur für `cleanos.at`), sauberer ist trotzdem der eigen
   „Antworten“ geht an die anfragende Person. Gegen Spam: unsichtbares Feld, höchstens 5 Anfragen
   je Stunde und Adresse (nur ein Hash der IP-Adresse, nach einem Tag gelöscht), höchstens 3 Links,
   nur von der eigenen Seite. Gespeichert wird nichts. Funktioniert ohne JavaScript.
+  Das Anfrageformular steht auf der Kontaktseite und unten auf jeder Leistungsseite (dort ist die Leistung
+  schon angehakt, der Knopf im Foto springt zum Formular). In der Mail steht „Gesendet von der Seite“:
+  So sehen Sie ohne Statistik-Werkzeug, über welche Seite Anfragen kommen.
 - **Suchmaschinen:** Titel und Beschreibung je Seite, `canonical`, `sitemap.xml`, `robots.txt`,
   strukturierte Daten (LocalBusiness mit Adresse, Telefon, UID, Leistungen; Brotkrumen),
-  Vorschaubild für WhatsApp und soziale Netzwerke, 301-Weiterleitungen aller alten Adressen.
+  Vorschaubild für WhatsApp und soziale Netzwerke (je Seite das Foto oben, `teilen-….jpg`),
+  301-Weiterleitungen aller alten Adressen.
 - **Barrierefreiheit:** echte Überschriften-Reihenfolge, „Zum Inhalt springen“, sichtbarer Fokus,
   Formularfelder mit Beschriftung, Kontrast mindestens 4,5:1 (große Überschriften 3:1), Menü ohne JavaScript (`<details>`,
   ein Tipp neben die Menüleiste schließt sie), „Bewegung reduzieren“ wird beachtet.

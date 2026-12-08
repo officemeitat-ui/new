@@ -63,6 +63,25 @@ def zuschneiden(im, verhaeltnis, oben):
     return im.crop((0, y, b, y + nh))
 
 
+def teilenbilder(quelle):
+    """Vorschaubilder beim Teilen (WhatsApp, Facebook, LinkedIn): 1200 × 630, JPEG.
+
+    teilen.jpg aus dem Startfoto, dazu teilen-<name>.jpg aus dem Foto oben auf jeder Seite
+    (held-glas → teilen-glas.jpg). Nur diesen Schritt ausführen:
+    python3 -c "import sys; sys.path.insert(0, 'website/werkzeug'); import bilder; bilder.teilenbilder('<Ordner>')"
+    """
+    for name, (datei, _breiten, _verhaeltnis, oben, *rest) in BILDER.items():
+        if not name.startswith('held-') or name == 'held-rasen':
+            continue
+        im = ImageOps.exif_transpose(Image.open(os.path.join(quelle, datei)))
+        if len(rest) > 1:
+            im = im.crop(rest[1])
+        og = zuschneiden(im.convert('RGB'), 1200 / 630, oben).resize((1200, 630), Image.LANCZOS)
+        ziel = 'teilen.jpg' if name == 'held-start' else f'teilen-{name[5:]}.jpg'
+        og.save(os.path.join(ZIEL, ziel), quality=78, optimize=True, progressive=True)
+        print(ziel)
+
+
 def main(quelle):
     os.makedirs(ZIEL, exist_ok=True)
     info = {}
@@ -96,9 +115,7 @@ def main(quelle):
         k.quantize(128, method=Image.Quantize.FASTOCTREE).save(os.path.join(ZIEL, f'logo-{b}.png'), optimize=True)
     info['logo'] = {'breiten': [240, 480], 'verhaeltnis': list(logo.size), 'nurPng': True}
 
-    # Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn): 1200 × 630, JPEG
-    og = zuschneiden(Image.open(os.path.join(quelle, BILDER['held-start'][0])).crop(BILDER['held-start'][5]).convert('RGB'), 1200 / 630, 0.3).resize((1200, 630), Image.LANCZOS)
-    og.save(os.path.join(ZIEL, 'teilen.jpg'), quality=78, optimize=True, progressive=True)
+    teilenbilder(quelle)
 
     # Symbole: favicon.ico (16, 32, 48) und Symbol für Apple-Geräte aus dem App-Symbol
     assets = os.path.join(os.path.dirname(ZIEL), '..', 'assets')

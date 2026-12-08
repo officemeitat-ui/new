@@ -241,6 +241,27 @@ test('Website: Feinsatz – keine Zeile beginnt mit Strich, Nummern und Abkürzu
   }
 })
 
+test('Website: Anfrageformular auf jeder Leistungsseite, Leistung schon angehakt', () => {
+  const haken = (h) => [...h.matchAll(/<input type="checkbox" name="leistungen\[\]" value="([^"]+)"( checked)?>/g)].filter((m) => m[2]).map((m) => m[1])
+  for (const l of JSON.parse(readFileSync(join(QUELLE, 'leistungen.json'), 'utf8'))) {
+    const h = html(l.pfad)
+    assert.equal((h.match(/<form /g) || []).length, 1, l.pfad)
+    assert.match(h, /<section class="abschnitt(?: grau)?" id="anfrage">/, l.pfad)
+    assert.deepEqual(haken(h), [l.titel], l.pfad)
+    assert.ok(h.includes(`<input type="hidden" name="seite" value="${l.pfad}">`), l.pfad)
+    assert.match(h, /<a class="knopf pille" href="#anfrage">/, l.pfad)
+  }
+  const kontakt = html('/kontakt/')
+  assert.deepEqual(haken(kontakt), [])
+  // Vorschaubild beim Teilen: Foto der Seite, Startseite und Seiten ohne eigenes Foto wie bisher
+  const og = (url) => html(url).match(/<meta property="og:image" content="[^"]*\/bilder\/([a-z-]+)\.[0-9a-f]{8}\.jpg">/)?.[1]
+  assert.equal(og('/'), 'teilen')
+  assert.equal(og('/leistungen/glas-und-fassadenreinigung/'), 'teilen-glas')
+  assert.equal(og('/kontakt/'), 'teilen-kontakt')
+  assert.equal(og('/impressum/'), 'teilen-wasser')
+  assert.ok(kontakt.includes('<input type="hidden" name="seite" value="/kontakt/">'))
+})
+
 test('Website hochladen: Reihenfolge, eigener Ordner, App und WordPress erkannt', () => {
   const r = reihenfolge(['index.html', '.htaccess', 'kontakt/index.html', 'bilder/a.1234abcd.webp', 'anfrage.php', 'privat/einstellungen.php', 'favicon.ico', 'sitemap.xml'])
   assert.equal(r[0], 'bilder/a.1234abcd.webp')
@@ -278,6 +299,9 @@ test('Formular (PHP): Pflichtfelder, Kontaktweg, Spam', { skip: !mitPhp && 'PHP 
   assert.equal(gut.spam, false)
   assert.equal(gut.daten['Gewünschte Leistungen'], 'Winterdienst, Hausbetreuung')
   assert.equal(gut.daten.Nachricht, 'Zeile 1\nZeile 2')
+  // Herkunft: nur ein Pfad der eigenen Website
+  assert.equal(p({ art: 'angebot', name: 'M', email: 'm@example.at', seite: '/leistungen/winterdienst/' }).daten['Gesendet von der Seite'], '/leistungen/winterdienst/')
+  for (const seite of ['https://example.com/', '/a b', ['/x/']]) assert.equal(p({ art: 'angebot', name: 'M', email: 'm@example.at', seite }).daten['Gesendet von der Seite'], undefined)
   assert.deepEqual(p({ art: 'angebot', name: 'Maria' }).fehler, ['kontakt'])
   assert.deepEqual(p({ art: 'angebot', name: '', email: 'kaputt' }).fehler.sort(), ['email', 'kontakt', 'name'])
   assert.deepEqual(p({ art: 'bewerbung', name: 'Ana', email: 'ana@example.at' }).fehler, ['telefon'])

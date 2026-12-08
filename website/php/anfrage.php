@@ -99,6 +99,11 @@ function cleanos_pruefen(array $post): array
             $ergebnis['daten'][$beschriftung] = implode(', ', $werte);
         }
     }
+    // Von welcher Seite die Anfrage kam: nur ein Pfad der eigenen Website, sonst weglassen
+    $seite = cleanos_text($post['seite'] ?? '', 120);
+    if (preg_match('~^/[a-z0-9/._-]*$~', $seite)) {
+        $ergebnis['daten']['Gesendet von der Seite'] = $seite;
+    }
     // Ohne Rückrufnummer und ohne E-Mail können wir nicht antworten.
     if ($art === 'angebot' && $ergebnis['email'] === '' && !isset($ergebnis['daten']['Telefon'])) {
         $ergebnis['fehler'][] = 'kontakt';
