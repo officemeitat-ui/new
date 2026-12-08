@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { adresseVon, baue, dateiVon, einstellungenPhp, feinsatz, htaccessFuer, leseSeite, QUELLE } from '../scripts/website.js'
+import { adresseVon, baue, dateiVon, einstellungenPhp, feinsatz, htaccessFuer, leseSeite, QUELLE, vorschauServer } from '../scripts/website.js'
 import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
 import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
 
@@ -38,7 +38,8 @@ test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
   const urls = ergebnis.seiten.map((s) => s.url)
   for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/'])
     assert.ok(urls.includes(u), `fehlt: ${u}`)
-  const text = urls.map(html).join(' ')
+  // sichtbarer Text ohne Auszeichnung (Feinsatz setzt z. B. <span class="zus"> um Wörter mit Bindestrich)
+  const text = urls.map(html).join(' ').replace(/<span class="zus">|<\/span>/g, '')
   // Inhalte der bisherigen WordPress-Seite dürfen nicht verloren gehen
   for (const w of ['Stiegenhausreinigung', 'Aufzugswart', '24/7', 'HVLP', 'Bauendreinigung', 'Industriereinigung', 'Kristallisation', 'Tiefgarage', 'Photovoltaik', 'HACCP', 'Mietmatten', 'flooros.at', 'Mitarbeiterakademie', 'Raphael Wodnar', 'Carina Auer-Janschitz', 'Eva Sturm', 'Wiestal Landesstraße 45', 'ATU81157427'])
     assert.ok(text.includes(w), `Inhalt fehlt: ${w}`)
@@ -224,21 +225,32 @@ test('Website: Formular-Einstellungen aus firma.json, Adressen geprüft', () => 
 
 test('Website: Feinsatz – keine Zeile beginnt mit Strich, Nummern und Abkürzungen bleiben zusammen', () => {
   const nb = '\u00a0'
-  const roh = '<head><title>A – B</title></head><body id="x" data-t="a – b"><p>Cleanos GmbH – Ihr Partner, z. B. in St. Koloman: +43 6245 21 901, 5400 Hallein, 350 m², 3 m breit, ab 1. März, § 14 UGB, Art. 6 Abs. 1 lit. f, so geht\'s.</p><script>x = "a – b"</script><textarea>a – b</textarea></body>'
+  const roh = '<head><title>A – B</title></head><body id="x" data-t="a – b"><p>Cleanos GmbH – Ihr Partner, z. B. in St. Koloman: +43 6245 21 901, 5400 Hallein, 350 m², 3 m breit, ab 1. März, § 14 UGB, Art. 6 Abs. 1 lit. f, so geht\'s, HACCP-Standard und 24/7-Notrufnummer von 6–22 Uhr, Glas- und Fassaden.</p><script>x = "a – b"</script><textarea>a – b</textarea></body>'
   const aus = feinsatz(roh)
-  assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², 3${nb}m breit, ab 1.${nb}März, §${nb}14 UGB, Art.${nb}6 Abs.${nb}1 lit.${nb}f, so geht’s.</p>`), aus)
+  assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², 3${nb}m breit, ab 1.${nb}März, §${nb}14 UGB, Art.${nb}6 Abs.${nb}1 lit.${nb}f, so geht’s, <span class="zus">HACCP-Standard</span> und <span class="zus">24/7-Notrufnummer</span> von <span class="zus">6–22</span>${nb}Uhr, Glas- und Fassaden.</p>`), aus)
   // Kopf, Attribute, Skripte und Formularfelder bleiben unverändert
   assert.ok(aus.startsWith('<head><title>A – B</title></head><body id="x" data-t="a – b">'))
   assert.ok(aus.includes('<script>x = "a – b"</script><textarea>a – b</textarea>'))
+  // in Auswahllisten keine Auszeichnung (dort wäre <span> ungültig)
+  assert.equal(feinsatz('<body><select><option>14-tägig</option></select></body>'), '<body><select><option>14-tägig</option></select></body>')
 
   // auf den gebauten Seiten: Telefonnummer und „§ 14“ bricht nicht um, kein Absatz beginnt eine Zeile mit „–“
   const impressum = html('/impressum/')
   assert.ok(impressum.includes(`+43${nb}6245${nb}21${nb}901`))
   assert.ok(impressum.includes(`§${nb}14`))
-  for (const url of ['/', '/leistungen/unterhaltsreinigung/', '/gebaeudereinigung-tennengau/']) {
-    const body = html(url).split('<body')[1].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '')
+  for (const { url } of ergebnis.seiten) {
+    const roh = html(url).split('<body')[1].replace(/<(script|select|textarea)[\s\S]*?<\/\1>/g, '')
+    const body = roh.replace(/<[^>]+>/g, '')
     assert.ok(!body.includes(' – '), `${url}: Gedankenstrich ohne geschütztes Leerzeichen davor`)
+    // kein Wort mit Binde-, Gedanken- oder Schrägstrich außerhalb von <span class="zus"> (könnte am Strich umbrechen)
+    let ohneZus = roh
+    for (let alt = ''; alt !== ohneZus; ) [alt, ohneZus] = [ohneZus, ohneZus.replace(/<span class="zus">[^<]*<\/span>/g, '')]
+    const rest = ohneZus.replace(/<[^>]+>/g, ' ').match(/\S*[\p{L}\p{N}][-–/][\p{L}\p{N}]\S*/u)
+    assert.equal(rest, null, `${url}: „${rest?.[0]}“ kann am Strich umbrechen`)
   }
+  // keine Silbentrennung im CSS, keine weichen Trennstellen
+  assert.doesNotMatch(readFileSync(join(QUELLE, 'vorlage', 'stil.css'), 'utf8'), /hyphens:\s*auto|overflow-wrap:\s*(anywhere|break-word)|word-break/)
+  for (const { url } of ergebnis.seiten) assert.doesNotMatch(html(url), /&shy;|\u00ad/, url)
 })
 
 test('Website: Anfrageformular auf jeder Leistungsseite, Leistung schon angehakt', () => {
@@ -260,6 +272,24 @@ test('Website: Anfrageformular auf jeder Leistungsseite, Leistung schon angehakt
   assert.equal(og('/kontakt/'), 'teilen-kontakt')
   assert.equal(og('/impressum/'), 'teilen-wasser')
   assert.ok(kontakt.includes('<input type="hidden" name="seite" value="/kontakt/">'))
+})
+
+test('Website: Vorschau-Server leitet Ordner weiter und stürzt nicht ab', async () => {
+  const server = vorschauServer(ziel)
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  const basis = `http://127.0.0.1:${server.address().port}`
+  try {
+    const hol = (pfad) => fetch(basis + pfad, { redirect: 'manual' })
+    const weiter = await hol('/leistungen/winterdienst')
+    assert.equal(weiter.status, 301)
+    assert.equal(weiter.headers.get('location'), '/leistungen/winterdienst/')
+    assert.equal((await hol('/leistungen/winterdienst/')).status, 200)
+    assert.equal((await hol('/gibt-es-nicht/')).status, 404)
+    assert.equal((await hol('/bilder')).status, 404) // Ordner ohne index.html
+    assert.equal((await hol('/privat/einstellungen.php')).status, 403)
+  } finally {
+    server.close()
+  }
 })
 
 test('Website hochladen: Reihenfolge, eigener Ordner, App und WordPress erkannt', () => {

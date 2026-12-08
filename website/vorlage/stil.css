@@ -50,8 +50,8 @@ svg { flex: none; }
 a { color: var(--blau); text-underline-offset: 0.18em; }
 a:hover { color: var(--blau-dunkel); }
 :focus-visible { outline: 3px solid var(--blau); outline-offset: 2px; border-radius: 4px; }
-h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; text-wrap: balance; overflow-wrap: break-word; }
-h1 { font-size: clamp(1.6rem, 1.1rem + 3.2vw, 4rem); font-weight: 300; letter-spacing: 0.1em; }
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.6em; text-wrap: balance; }
+h1 { font-size: clamp(1.6rem, 1rem + 3.2vw, 4rem); font-weight: 300; letter-spacing: 0.1em; }
 h2 { font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.6rem); font-weight: 300; color: var(--gruen-text); }
 h3 { font-size: 1.15rem; font-weight: 600; }
 p { margin: 0 0 1em; }
@@ -104,7 +104,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .menue nav > .gruppe { display: block; padding: 1rem 0 0.35rem 1rem; border-bottom: 1px solid var(--linie); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--leise); }
 .menue nav .knopf { margin-top: 1.25rem; width: 100%; }
 .menue nav p { margin: 1.25rem 0 0; display: grid; gap: 0.6rem; }
-.menue nav p a { display: flex; gap: 0.6rem; align-items: center; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.menue nav p a { display: flex; gap: 0.6rem; align-items: center; font-weight: 600; text-decoration: none; }
 .menue nav p svg { width: 1.2rem; height: 1.2rem; }
 
 /* Großes Foto oben mit blauem Band */
@@ -175,7 +175,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; }
 .zahlen div { display: flex; flex-direction: column; background: var(--weiss); border-top: 4px solid var(--gruen); border-radius: var(--karte); padding: 1.1rem 1.25rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
 .zahlen dt { color: var(--leise); font-size: 0.95rem; }
-.zahlen dd { margin: 0; order: -1; font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); overflow-wrap: break-word; font-weight: 700; color: var(--blau); line-height: 1.25; }
+.zahlen dd { margin: 0; order: -1; font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); font-weight: 700; color: var(--blau); line-height: 1.25; }
 @media (max-width: 960px) { .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .zahlen { grid-template-columns: 1fr; } }
 
@@ -245,9 +245,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .region p { color: var(--leise); }
 /* Häufige Fragen: aufklappbar ohne JavaScript */
 .fragen details { background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--karte); margin-bottom: 0.75rem; }
-.fragen summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; font-weight: 600; cursor: pointer; list-style: none; text-wrap: balance; }
+.fragen summary { display: block; position: relative; padding: 1rem 3rem 1rem 1.25rem; font-weight: 600; cursor: pointer; list-style: none; text-wrap: balance; }
 .fragen summary::-webkit-details-marker { display: none; }
-.fragen summary::after { content: '+'; color: var(--blau); font-weight: 700; font-size: 1.3rem; line-height: 1; }
+.fragen summary::after { content: '+'; position: absolute; top: 1.15rem; right: 1.25rem; color: var(--blau); font-weight: 700; font-size: 1.3rem; line-height: 1; }
 .fragen details[open] summary::after { content: '–'; }
 .fragen details p { margin: 0; padding: 0 1.25rem 1.1rem; }
 .text { max-width: 46rem; }
@@ -265,10 +265,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .person { background: var(--weiss); border-radius: var(--karte); overflow: hidden; box-shadow: var(--schatten); display: flex; flex-direction: column; }
 .person img, .person .initialen { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
 .person .initialen { display: grid; place-items: center; background: linear-gradient(160deg, var(--blau-hell), #eef6e2); color: var(--blau-dunkel); font-size: 3.5rem; font-weight: 300; }
-.person div:not(.initialen) { flex: 1; background: var(--blau); color: var(--weiss); padding: 1.1rem 1.2rem 1.3rem; text-align: center; }
+.person div:not(.initialen) { flex: 1; background: var(--blau); color: var(--weiss); padding: 1.1rem 1rem 1.3rem; text-align: center; }
 .person h3 { margin: 0; color: inherit; font-size: 1.45rem; font-weight: 400; }
 .person p { margin: 0.6rem 0 0.7rem; padding: 0.5rem 0; border-top: 2px solid var(--gruen); border-bottom: 2px solid var(--gruen); }
-.person a { display: block; color: inherit; font-size: 0.92rem; overflow-wrap: anywhere; }
+.person a { display: block; color: inherit; font-size: 0.85rem; }
 .person:nth-child(even) div:not(.initialen) { background: var(--gruen); color: var(--nacht); }
 .person:nth-child(even) p { border-color: var(--blau); }
 
@@ -345,12 +345,9 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
   .fuss-leiste ul { gap: 0.6rem; }
   .person img, .person .initialen { aspect-ratio: 1; object-position: 50% 22%; }
 }
-@media (max-width: 480px) {
-  /* schmale Spalten: lange Wörter mit Trennstrich statt großer Lücken */
-  h1, h2, h3, main p, main li, main dd, main summary { -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
-  .karte h3 { letter-spacing: 0.05em; }
-  main a { -webkit-hyphens: manual; hyphens: manual; }
-}
+/* Wörter werden nie getrennt (keine Silbentrennung, kein Umbruch am Bindestrich: siehe Feinsatz) */
+@media (max-width: 480px) { .karte h3 { letter-spacing: 0.05em; } }
+@media (max-width: 359px) { .fuss-leiste > .huelle:first-child { grid-template-columns: 1fr; } .karte h3 { letter-spacing: 0.02em; } }
 @media (max-width: 400px) { .knopf.pille { font-size: 0.875rem; letter-spacing: 0.05em; padding: 0.8rem 1.25rem; } }
 
 @media print {

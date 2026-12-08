@@ -14,7 +14,7 @@
 // - .htaccess (HTTPS, Weiterleitungen der alten WordPress-Adressen, Cache, Kompression, Sicherheit),
 //   sitemap.xml, robots.txt und das Formular (anfrage.php mit privat/einstellungen.php).
 import { createHash } from 'node:crypto'
-import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { dirname, extname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -373,7 +373,9 @@ function teileEinsetzen(html, teile, tiefe = 0) {
 // – kein Gedankenstrich eine Zeile beginnt („Mehrwert – Ihr …“ bricht vor dem Wort danach),
 // – Telefonnummer, „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „350 m²“, „5400 Hallein“, „1. März“
 //   und „Cleanos GmbH“ nicht auseinandergerissen werden,
-// – ein gerader Apostroph zum typografischen wird (geht’s).
+// – ein gerader Apostroph zum typografischen wird (geht’s),
+// – kein Wort je über zwei Zeilen geht: Wörter mit Binde-, Gedanken- oder Schrägstrich kommen in
+//   <span class="zus"> (nowrap), Silbentrennung gibt es im CSS nicht.
 const NB = ' '
 const MONATE = 'Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
 const FEINSATZ = [
@@ -388,6 +390,8 @@ const FEINSATZ = [
   [new RegExp(`\\b(\\d{1,2})\\. (?=(?:${MONATE})\\b)`, 'g'), `$1.${NB}`],
   [/ GmbH\b/g, `${NB}GmbH`],
   [/([A-Za-zÄÖÜäöüß])(?:'|&#39;)(?=[a-z])/g, '$1’'],
+  // Wörter mit Binde-, Gedanken- oder Schrägstrich (HACCP-Standard, 24/7-Notrufnummer, 6–22) bleiben ganz
+  [/[^\s<>]*[\p{L}\p{N}][-–/][\p{L}\p{N}][^\s<>]*/gu, '<span class="zus">$&</span>'],
 ]
 export function feinsatz(html) {
   const start = html.search(/<body[\s>]/)
@@ -397,7 +401,7 @@ export function feinsatz(html) {
   for (let i = 0; i < teile.length; i++) {
     const t = teile[i]
     if (i % 2 === 1) {
-      const m = /^<(\/?)(script|style|textarea|pre|code)\b/i.exec(t)
+      const m = /^<(\/?)(script|style|textarea|select|pre|code)\b/i.exec(t)
       if (m) ueberspringen = m[1] ? null : m[2].toLowerCase()
       continue
     }
@@ -652,9 +656,11 @@ export function vorschauServer(ziel = ZIEL) {
     if (pfad.split('/').some((t) => t === '..' || t.startsWith('.')) || pfad.startsWith('/privat')) return res.writeHead(403).end()
     let datei = resolve(ziel, `.${pfad.endsWith('/') ? `${pfad}index.html` : pfad}`)
     if (!datei.startsWith(resolve(ziel))) return res.writeHead(403).end()
-    if (!existsSync(datei) && existsSync(join(datei, 'index.html'))) return res.writeHead(301, { location: `${pfad}/` }).end()
+    // Ordner ohne Schrägstrich am Ende (/leistungen/winterdienst): weiterleiten wie am Webspace
+    const ordner = existsSync(datei) && statSync(datei).isDirectory()
+    if (ordner && existsSync(join(datei, 'index.html'))) return res.writeHead(301, { location: `${pfad}/` }).end()
     let status = 200
-    if (!existsSync(datei)) {
+    if (!existsSync(datei) || ordner) {
       status = 404
       datei = join(ziel, '404.html')
     }

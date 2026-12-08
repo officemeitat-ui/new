@@ -65,9 +65,11 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 - **Schreibweise:** Texte ganz normal schreiben (Gedankenstrich „–“, Anführungszeichen „…“). Beim Bau
   kommen automatisch geschützte Leerzeichen dazu, damit nichts unschön umbricht: vor dem Gedankenstrich,
   in der Telefonnummer, bei „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „350 m²“, „5400 Hallein“,
-  „1. März“ und „Cleanos GmbH“; aus „geht's“ wird „geht’s“. Sehr lange Wörter in großen Überschriften
-  bekommen eine Trennstelle mit `&shy;` (z. B. `Datenschutz&shy;erklärung`), ein Ausdruck, der nie
-  umbrechen soll, kommt in `<span class="zus">…</span>`.
+  „1. März“ und „Cleanos GmbH“; aus „geht's“ wird „geht’s“. **Wörter werden nie getrennt** (am Handy und
+  am PC): keine Silbentrennung, und Wörter mit Binde-, Gedanken- oder Schrägstrich („HACCP-Standard“,
+  „24/7-Notrufnummer“, „6–22 Uhr“) kommen automatisch in `<span class="zus">…</span>`. Ein Ausdruck aus
+  mehreren Wörtern, der nie umbrechen soll, kommt ebenfalls in `<span class="zus">…</span>`. Kein `&shy;`
+  verwenden. Ein neues sehr langes Wort in einer großen Überschrift auf dem Handy (320 px) ansehen.
 - **Foto oben auf einer Seite:** im Kopf der Seite `"held": "held-team"` (Name aus `bilder/bilder.json`,
   ohne Angabe das Wasserfoto `held-wasser`). Der Knopf im blauen Band: `"heldKnopf": ["Text", "/adresse/"]`
   oder `false` für keinen.
