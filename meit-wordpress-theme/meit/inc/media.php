@@ -54,6 +54,24 @@ function meit_media_id( $key ) {
 }
 
 /**
+ * Ist das Bild ein Schaubild mit eigener Schrift (media.json: "grafik": true)?
+ *
+ * Schaubilder stehen im Kopf eines Ratgeber-Artikels rechts neben dem Text statt dahinter –
+ * sonst liest man ihre Schrift durch die Überschrift mit. Eigene Bilder lassen sich über den
+ * Filter meit_media_is_graphic genauso kennzeichnen.
+ *
+ * @param int $attachment_id Anhang-ID.
+ * @return bool
+ */
+function meit_media_is_graphic( $attachment_id ) {
+	$attachment_id = (int) $attachment_id;
+	$key           = $attachment_id ? (string) get_post_meta( $attachment_id, '_meit_media_key', true ) : '';
+	$manifest      = meit_media_manifest();
+	$is_graphic    = '' !== $key && ! empty( $manifest[ $key ]['grafik'] );
+	return (bool) apply_filters( 'meit_media_is_graphic', $is_graphic, $attachment_id );
+}
+
+/**
  * URL eines Theme-Bilds (aus der Mediathek, sonst direkt aus dem Theme).
  *
  * @param string $key  Schlüssel.

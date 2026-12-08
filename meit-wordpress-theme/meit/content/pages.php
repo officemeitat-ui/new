@@ -1327,6 +1327,10 @@ function meit_content_pages() {
 
 	$pages['contact'] = require __DIR__ . '/page-contact.php';
 
+	/* ------------------------------------------------------------------ Einsatzgebiet */
+
+	$pages['it-betreuung-tennengau'] = require __DIR__ . '/page-einsatzgebiet.php';
+
 	/* ------------------------------------------------------------------ Ratgeber (Beitragsseite) */
 
 	// Ist die Seite als Beitragsseite festgelegt, zeigt WordPress dort die Artikel-Übersicht

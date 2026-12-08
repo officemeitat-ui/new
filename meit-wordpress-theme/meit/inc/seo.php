@@ -239,6 +239,50 @@ function meit_block_text( $block ) {
 	return trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( render_block( $block ) ) ) );
 }
 
+
+/**
+ * Quellen eines Ratgeber-Artikels für das Schema (citation).
+ *
+ * Liest die Quellenliste am Ende des Artikels (Liste mit der Klasse meit-sources): pro Eintrag
+ * der Text vor dem Link als Name und die Adresse des Links. So sehen Suchmaschinen und
+ * KI-Assistenten, worauf sich der Artikel stützt.
+ *
+ * @param string $content Beitragsinhalt.
+ * @return array Liste von CreativeWork-Einträgen (leer, wenn es keine Quellenliste gibt).
+ */
+function meit_post_citations( $content ) {
+	if ( false === strpos( $content, 'meit-sources' ) ) {
+		return array();
+	}
+	if ( ! preg_match( '#<(ol|ul)[^>]*class="[^"]*meit-sources[^"]*"[^>]*>(.*?)</\\1>#s', $content, $list ) ) {
+		return array();
+	}
+	if ( ! preg_match_all( '#<li[^>]*>(.*?)</li>#s', $list[2], $items ) ) {
+		return array();
+	}
+	$out = array();
+	foreach ( $items[1] as $item ) {
+		if ( ! preg_match( '#<a[^>]+href="(https?://[^"]+)"#', $item, $link ) ) {
+			continue;
+		}
+		$name = preg_split( '#<a[\\s>]#', $item, 2 );
+		$name = trim( html_entity_decode( wp_strip_all_tags( (string) $name[0] ), ENT_QUOTES, 'UTF-8' ) );
+		$name = (string) preg_replace( '/[\s:\x{00A0}]+$/u', '', $name );
+		if ( '' === $name ) {
+			continue;
+		}
+		$out[] = array(
+			'@type' => 'CreativeWork',
+			'name'  => $name,
+			'url'   => esc_url_raw( html_entity_decode( $link[1], ENT_QUOTES, 'UTF-8' ) ),
+		);
+		if ( count( $out ) >= 20 ) {
+			break;
+		}
+	}
+	return $out;
+}
+
 /**
  * FAQ aus Details-Blöcken der Seite lesen.
  *
@@ -503,6 +547,7 @@ function meit_schema_graph() {
 					'inLanguage'       => meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' ),
 					'articleSection'   => $cat ? $cat->name : '',
 					'wordCount'        => count( preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ) ),
+					'citation'         => meit_post_citations( (string) $post->post_content ),
 					'isAccessibleForFree' => true,
 				)
 			);
@@ -580,21 +625,48 @@ add_action(
 /**
  * /llms.txt – Kurzprofil der Website für KI-Assistenten und KI-Suchmaschinen
  * (Vorschlag nach llmstxt.org). Wird aus Firmendaten und Seiten automatisch erzeugt.
+ * /llms-full.txt – dieselben Seiten und alle Ratgeber-Artikel mit vollem Text als Markdown.
  */
 add_action(
 	'parse_request',
 	function () {
 		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
-		if ( untrailingslashit( $base ) . '/llms.txt' !== $path ) {
+		$file = untrailingslashit( $base ) . '/llms.txt' === $path ? 'kurz' : ( untrailingslashit( $base ) . '/llms-full.txt' === $path ? 'voll' : '' );
+		if ( '' === $file ) {
 			return;
 		}
 		header( 'Content-Type: text/plain; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
-		echo meit_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput
+		echo 'voll' === $file ? meit_llms_full_txt() : meit_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput
 		exit;
 	}
 );
+
+/**
+ * Seiten für /llms.txt und /llms-full.txt, nach Themen gruppiert.
+ *
+ * @return array Überschrift => Slugs.
+ */
+function meit_llms_groups() {
+	$tools  = function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array();
+	$groups = array(
+		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
+		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
+		'Kostenlose Selbsttests und Werkzeuge (ohne Anmeldung)' => array_merge( array( 'it-sicherheit-testen' ), $tools, array( 'sicherheitswarnungen' ) ),
+		'Wissen'                     => array( 'it-lexikon' ),
+		'Über ME-IT'                 => array( 'about', 'it-betreuung-tennengau', 'contact', 'impressum' ),
+	);
+	if ( function_exists( 'meit_blog_has_posts' ) && meit_blog_has_posts() ) {
+		$groups['Wissen'][] = 'ratgeber';
+	}
+	/**
+	 * Gruppen und Seiten-Slugs in /llms.txt anpassen.
+	 *
+	 * @param array $groups Überschrift => Slugs.
+	 */
+	return (array) apply_filters( 'meit_llms_groups', $groups );
+}
 
 /**
  * Inhalt von /llms.txt.
@@ -611,24 +683,9 @@ function meit_llms_txt() {
 	$lines[] = '- E-Mail: ' . meit_opt( 'email' );
 	$lines[] = '- Öffnungszeiten: ' . str_replace( "\n", ', ', (string) meit_opt( 'hours_text' ) );
 	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
+	$lines[] = '- Volltext aller Seiten und Ratgeber-Artikel als Markdown: ' . home_url( '/llms-full.txt' );
 	$lines[] = '';
-	$tools  = function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array();
-	$groups = array(
-		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
-		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
-		'Kostenlose Selbsttests und Werkzeuge (ohne Anmeldung)' => array_merge( array( 'it-sicherheit-testen' ), $tools, array( 'sicherheitswarnungen' ) ),
-		'Wissen'                     => array( 'it-lexikon' ),
-		'Über ME-IT'                 => array( 'about', 'contact', 'impressum' ),
-	);
-	if ( function_exists( 'meit_blog_has_posts' ) && meit_blog_has_posts() ) {
-		$groups['Wissen'][] = 'ratgeber';
-	}
-	/**
-	 * Gruppen und Seiten-Slugs in /llms.txt anpassen.
-	 *
-	 * @param array $groups Überschrift => Slugs.
-	 */
-	$groups = (array) apply_filters( 'meit_llms_groups', $groups );
+	$groups  = meit_llms_groups();
 	foreach ( $groups as $title => $slugs ) {
 		$items = array();
 		foreach ( array_unique( (array) $slugs ) as $slug ) {
@@ -664,3 +721,351 @@ function meit_llms_txt() {
 	}
 	return implode( "\n", $lines );
 }
+
+/**
+ * Inhalt von /llms-full.txt: die Seiten aus /llms.txt und alle Ratgeber-Artikel mit vollem Text als Markdown.
+ * Wird zwischengespeichert und beim Speichern einer Seite oder eines Beitrags neu erzeugt.
+ *
+ * @return string
+ */
+function meit_llms_full_txt() {
+	$key    = 'meit_llms_full_' . md5( MEIT_VERSION . home_url( '/' ) );
+	$cached = get_transient( $key );
+	if ( is_string( $cached ) && '' !== $cached ) {
+		return $cached;
+	}
+	$plain = function ( $text ) {
+		return trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' ) );
+	};
+	$entry = function ( $post ) use ( $plain ) {
+		$out   = array();
+		$out[] = '## ' . $plain( get_the_title( $post ) );
+		$out[] = '';
+		$out[] = 'Adresse: ' . get_permalink( $post );
+		$out[] = 'Zuletzt aktualisiert: ' . get_the_modified_date( 'Y-m-d', $post );
+		$out[] = '';
+		if ( has_excerpt( $post ) ) {
+			$out[] = $plain( get_the_excerpt( $post ) );
+			$out[] = '';
+		}
+		$body = meit_md_from_html( (string) $post->post_content, 1 );
+		if ( '' !== $body ) {
+			$out[] = $body;
+			$out[] = '';
+		}
+		$out[] = '---';
+		$out[] = '';
+		return $out;
+	};
+
+	$lines   = array();
+	$lines[] = '# ' . meit_opt( 'company' ) . ' – alle Inhalte im Volltext';
+	$lines[] = '';
+	$lines[] = '> ' . meit_opt( 'company' ) . ' ist ein IT-Dienstleister mit Sitz in ' . meit_address_line() . ' (Österreich). Diese Datei enthält den Text der wichtigsten Seiten und aller Ratgeber-Artikel von ' . home_url( '/' ) . ' – zum Nachlesen und Zitieren. Die Kurzfassung mit Verweisen steht in ' . home_url( '/llms.txt' ) . '.';
+	$lines[] = '';
+	$lines[] = '- Telefon: ' . meit_opt( 'phone' );
+	$lines[] = '- E-Mail: ' . meit_opt( 'email' );
+	$lines[] = '- Öffnungszeiten: ' . str_replace( "\n", ', ', (string) meit_opt( 'hours_text' ) );
+	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
+	$lines[] = '';
+	$lines[] = '---';
+	$lines[] = '';
+
+	$front = (int) get_option( 'page_on_front' );
+	$seen  = array();
+	if ( $front && 'publish' === get_post_status( $front ) ) {
+		$lines          = array_merge( $lines, $entry( get_post( $front ) ) );
+		$seen[ $front ] = true;
+	}
+	foreach ( meit_llms_groups() as $slugs ) {
+		foreach ( array_unique( (array) $slugs ) as $slug ) {
+			$page = meit_page_by_slug( $slug );
+			// Beitragsseite (Ratgeber-Übersicht), Entwürfe und geschützte Seiten auslassen.
+			if ( ! $page || isset( $seen[ $page->ID ] ) || 'publish' !== $page->post_status || '' !== $page->post_password || (int) get_option( 'page_for_posts' ) === (int) $page->ID ) {
+				continue;
+			}
+			$seen[ $page->ID ] = true;
+			$lines             = array_merge( $lines, $entry( $page ) );
+		}
+	}
+	$posts = get_posts(
+		array(
+			'post_type'      => 'post',
+			'post_status'    => 'publish',
+			'posts_per_page' => 60,
+			'has_password'   => false,
+		)
+	);
+	foreach ( $posts as $post ) {
+		$lines = array_merge( $lines, $entry( $post ) );
+	}
+	$text = implode( "\n", $lines );
+	set_transient( $key, $text, 12 * HOUR_IN_SECONDS );
+	return $text;
+}
+
+/**
+ * Zwischenspeicher von /llms-full.txt leeren, sobald sich Inhalte oder Firmendaten ändern.
+ */
+function meit_llms_full_flush() {
+	delete_transient( 'meit_llms_full_' . md5( MEIT_VERSION . home_url( '/' ) ) );
+}
+add_action( 'save_post', 'meit_llms_full_flush' );
+add_action( 'deleted_post', 'meit_llms_full_flush' );
+add_action( 'customize_save_after', 'meit_llms_full_flush' );
+add_action( 'after_switch_theme', 'meit_llms_full_flush' );
+
+/**
+ * Block-Inhalt (HTML) in schlichtes Markdown umwandeln: Überschriften, Absätze, Listen, Tabellen,
+ * Fragen und Antworten, Verweise. Eigene Blöcke mit Bedienung (Selbsttests, Formulare), Knöpfe,
+ * Bilder und Laufschriften bleiben weg – sie haben keinen lesbaren Text.
+ *
+ * @param string $html  Inhalt eines Beitrags.
+ * @param int    $shift Überschriften um so viele Ebenen tiefer setzen (h2 wird bei 1 zu ###).
+ * @return string
+ */
+function meit_md_from_html( $html, $shift = 0 ) {
+	$html = preg_replace( '/<!--.*?-->/s', '', (string) $html );
+	if ( '' === trim( $html ) ) {
+		return '';
+	}
+	if ( ! class_exists( 'DOMDocument' ) ) {
+		return trim( preg_replace( '/\n{3,}/', "\n\n", html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) ) );
+	}
+	$doc  = new DOMDocument();
+	$prev = libxml_use_internal_errors( true );
+	$doc->loadHTML( '<?xml encoding="utf-8"?><div id="meit-md-root">' . $html . '</div>' );
+	libxml_clear_errors();
+	libxml_use_internal_errors( $prev );
+	$root = $doc->getElementById( 'meit-md-root' );
+	if ( ! $root ) {
+		return '';
+	}
+	$md = meit_md_blocks( $root, (int) $shift );
+	$md = preg_replace( '/[ \t]+\n/', "\n", $md );
+	return trim( preg_replace( '/\n{3,}/', "\n\n", $md ) );
+}
+
+/**
+ * Block-Elemente eines Knotens als Markdown (Hilfsfunktion zu meit_md_from_html).
+ *
+ * @param DOMNode $node  Knoten.
+ * @param int     $shift Verschiebung der Überschriften-Ebene.
+ * @return string
+ */
+function meit_md_blocks( $node, $shift ) {
+	$out    = '';
+	$inline = '';
+	$flush  = function () use ( &$out, &$inline ) {
+		$text = trim( preg_replace( '/\s+/u', ' ', $inline ) );
+		if ( '' !== $text ) {
+			$out .= $text . "\n\n";
+		}
+		$inline = '';
+	};
+	foreach ( $node->childNodes as $child ) {
+		if ( XML_TEXT_NODE === $child->nodeType ) {
+			$inline .= $child->nodeValue;
+			continue;
+		}
+		if ( XML_ELEMENT_NODE !== $child->nodeType ) {
+			continue;
+		}
+		$tag   = strtolower( $child->nodeName );
+		$class = ' ' . $child->getAttribute( 'class' ) . ' ';
+		if ( in_array( $tag, array( 'script', 'style', 'svg', 'form', 'button', 'input', 'select', 'textarea', 'nav', 'noscript', 'iframe', 'template', 'img', 'picture', 'video', 'figcaption' ), true )
+			|| preg_match( '/ (wp-block-buttons|wp-block-button|is-style-ticker|meit-ticker|meit-marquee|wp-block-image|wp-block-spacer|wp-block-separator) /', $class ) ) {
+			continue;
+		}
+		if ( preg_match( '/^h([1-6])$/', $tag, $m ) ) {
+			$flush();
+			$text = trim( meit_md_inline( $child ) );
+			if ( '' !== $text ) {
+				$out .= str_repeat( '#', min( 6, (int) $m[1] + $shift ) ) . ' ' . $text . "\n\n";
+			}
+		} elseif ( 'p' === $tag ) {
+			$flush();
+			$text = trim( meit_md_inline( $child ) );
+			if ( '' !== $text ) {
+				$out .= $text . "\n\n";
+			}
+		} elseif ( 'ul' === $tag || 'ol' === $tag ) {
+			$flush();
+			$n = 0;
+			foreach ( $child->childNodes as $li ) {
+				if ( XML_ELEMENT_NODE !== $li->nodeType || 'li' !== strtolower( $li->nodeName ) ) {
+					continue;
+				}
+				$text = trim( preg_replace( '/\s+/u', ' ', meit_md_inline( $li ) ) );
+				if ( '' !== $text ) {
+					$out .= ( 'ol' === $tag ? ( ++$n ) . '. ' : '- ' ) . $text . "\n";
+				}
+			}
+			$out .= "\n";
+		} elseif ( 'details' === $tag ) {
+			$flush();
+			$question = '';
+			$answer   = '';
+			foreach ( $child->childNodes as $part ) {
+				if ( XML_ELEMENT_NODE === $part->nodeType && 'summary' === strtolower( $part->nodeName ) ) {
+					$question = trim( meit_md_inline( $part ) );
+				} elseif ( XML_ELEMENT_NODE === $part->nodeType ) {
+					$wrap = $part->ownerDocument->createElement( 'div' );
+					$wrap->appendChild( $part->cloneNode( true ) );
+					$answer .= meit_md_blocks( $wrap, $shift );
+				} elseif ( XML_TEXT_NODE === $part->nodeType ) {
+					$answer .= $part->nodeValue;
+				}
+			}
+			if ( '' !== $question ) {
+				$out .= '**' . $question . "**\n\n" . trim( $answer ) . "\n\n";
+			}
+		} elseif ( 'table' === $tag ) {
+			$flush();
+			$first = true;
+			foreach ( $child->getElementsByTagName( 'tr' ) as $tr ) {
+				$cells = array();
+				foreach ( $tr->childNodes as $cell ) {
+					if ( XML_ELEMENT_NODE === $cell->nodeType && in_array( strtolower( $cell->nodeName ), array( 'th', 'td' ), true ) ) {
+						$cells[] = str_replace( '|', '/', trim( preg_replace( '/\s+/u', ' ', meit_md_inline( $cell ) ) ) );
+					}
+				}
+				if ( ! $cells ) {
+					continue;
+				}
+				$out .= '| ' . implode( ' | ', $cells ) . " |\n";
+				if ( $first ) {
+					$out  .= '|' . str_repeat( ' --- |', count( $cells ) ) . "\n";
+					$first = false;
+				}
+			}
+			$out .= "\n";
+		} elseif ( 'blockquote' === $tag ) {
+			$flush();
+			$text = trim( meit_md_blocks( $child, $shift ) );
+			if ( '' !== $text ) {
+				$out .= '> ' . str_replace( "\n", "\n> ", $text ) . "\n\n";
+			}
+		} elseif ( 'br' === $tag ) {
+			$inline .= ' ';
+		} elseif ( in_array( $tag, array( 'div', 'section', 'article', 'aside', 'figure', 'main', 'header', 'footer', 'li', 'dl', 'dt', 'dd', 'thead', 'tbody' ), true ) ) {
+			$flush();
+			$out .= meit_md_blocks( $child, $shift );
+		} else {
+			// Zeichen-Elemente (a, strong, em, span …) direkt im Behälter.
+			$inline .= meit_md_inline_node( $child );
+		}
+	}
+	$flush();
+	return $out;
+}
+
+/**
+ * Text eines Elements mit Verweisen und Hervorhebungen als Markdown.
+ *
+ * @param DOMNode $node Knoten.
+ * @return string
+ */
+function meit_md_inline( $node ) {
+	$out = '';
+	foreach ( $node->childNodes as $child ) {
+		if ( XML_TEXT_NODE === $child->nodeType ) {
+			$out .= $child->nodeValue;
+		} elseif ( XML_ELEMENT_NODE === $child->nodeType ) {
+			$out .= meit_md_inline_node( $child );
+		}
+	}
+	return preg_replace( '/\s+/u', ' ', $out );
+}
+
+/**
+ * Ein Zeichen-Element als Markdown (Hilfsfunktion zu meit_md_inline).
+ *
+ * @param DOMElement $el Element.
+ * @return string
+ */
+function meit_md_inline_node( $el ) {
+	$tag = strtolower( $el->nodeName );
+	if ( in_array( $tag, array( 'script', 'style', 'svg', 'button', 'img', 'input', 'select', 'textarea', 'noscript' ), true ) ) {
+		return '';
+	}
+	if ( 'br' === $tag ) {
+		return ' ';
+	}
+	$text = meit_md_inline( $el );
+	$trim = trim( $text );
+	if ( '' === $trim ) {
+		return $text;
+	}
+	// Leerzeichen am Rand außerhalb der Auszeichnung lassen („**Wort** danach“).
+	$lead = ltrim( $text ) !== $text ? ' ' : '';
+	$tail = rtrim( $text ) !== $text ? ' ' : '';
+	if ( 'a' === $tag ) {
+		$href = trim( $el->getAttribute( 'href' ) );
+		if ( preg_match( '#^https?://#i', $href ) ) {
+			return $lead . '[' . $trim . '](' . $href . ')' . $tail;
+		}
+		return $text;
+	}
+	if ( 'strong' === $tag || 'b' === $tag ) {
+		return $lead . '**' . $trim . '**' . $tail;
+	}
+	if ( 'em' === $tag || 'i' === $tag ) {
+		return $lead . '*' . $trim . '*' . $tail;
+	}
+	if ( 'code' === $tag ) {
+		return $lead . '`' . $trim . '`' . $tail;
+	}
+	if ( in_array( $tag, array( 'ul', 'ol' ), true ) ) {
+		// Liste in einem Listenpunkt: Unterpunkte mit Strichpunkt anhängen.
+		$items = array();
+		foreach ( $el->childNodes as $li ) {
+			if ( XML_ELEMENT_NODE === $li->nodeType ) {
+				$items[] = trim( meit_md_inline( $li ) );
+			}
+		}
+		return ' (' . implode( '; ', array_filter( $items ) ) . ')';
+	}
+	return $text;
+}
+
+/**
+ * robots.txt: KI-Suchmaschinen und KI-Assistenten ausdrücklich zulassen und auf /llms.txt hinweisen.
+ * Ohne diese Zeilen gilt für sie ohnehin „User-agent: *“ – der Abschnitt macht die Erlaubnis eindeutig,
+ * auch falls ein Dienst nur auf Regeln mit dem eigenen Namen achtet. Abschaltbar:
+ * add_filter( 'meit_robots_ai', '__return_false' ). Liegt eine echte Datei robots.txt im Webspace
+ * oder verwaltet ein SEO-Plugin die robots.txt, gilt deren Inhalt.
+ */
+add_filter(
+	'robots_txt',
+	function ( $output, $public ) {
+		if ( ! $public || ! apply_filters( 'meit_robots_ai', true ) ) {
+			return $output;
+		}
+		/**
+		 * Kennungen der KI-Dienste in der robots.txt.
+		 *
+		 * @param string[] $agents User-agent-Namen.
+		 */
+		$agents = (array) apply_filters(
+			'meit_robots_ai_agents',
+			array( 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'MistralAI-User', 'DuckAssistBot' )
+		);
+		if ( ! $agents ) {
+			return $output;
+		}
+		$admin  = (string) wp_parse_url( admin_url(), PHP_URL_PATH );
+		$block  = "\n# KI-Suchmaschinen und KI-Assistenten dürfen die öffentlichen Seiten lesen und zitieren.\n";
+		$block .= '# Kurzprofil für KI-Systeme: ' . home_url( '/llms.txt' ) . "\n";
+		$block .= '# Volltext als Markdown: ' . home_url( '/llms-full.txt' ) . "\n";
+		foreach ( $agents as $agent ) {
+			$block .= 'User-agent: ' . preg_replace( '/[^A-Za-z0-9._ -]/', '', (string) $agent ) . "\n";
+		}
+		$block .= "Allow: /\n";
+		$block .= 'Disallow: ' . $admin . "\n";
+		$block .= 'Allow: ' . $admin . "admin-ajax.php\n";
+		return rtrim( $output ) . "\n" . $block;
+	},
+	20,
+	2
+);

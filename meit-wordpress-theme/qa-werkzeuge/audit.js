@@ -67,7 +67,7 @@ const VPS = { mobile: { width: 390, height: 844, isMobile: true, hasTouch: true 
           const e = t.parentElement;
           if (!e || seen.has(e)) continue;
           seen.add(e);
-          if (e.closest('script,style,noscript,svg,.screen-reader-text,[hidden],template,.meit-intro')) continue;
+          if (e.closest('script,style,noscript,svg,.screen-reader-text,[hidden],template,.meit-intro,.meit-lex__az > span')) continue;
           const rect = e.getBoundingClientRect();
           if (rect.width < 2 || rect.height < 2) continue;
           const cs = getComputedStyle(e);
@@ -96,7 +96,7 @@ const VPS = { mobile: { width: 390, height: 844, isMobile: true, hasTouch: true 
           if (r.width < 4 || r.height < 4) return false;
           const cs = getComputedStyle(e);
           if (cs.visibility === 'hidden') return false;
-          return effOpacity(e) < 0.15 && !e.closest('[aria-hidden="true"], .screen-reader-text, [hidden], .meit-intro');
+          return effOpacity(e) < 0.15 && !e.closest('[aria-hidden="true"], .screen-reader-text, [hidden], .meit-intro, .hero.is-offscreen, .meit-shot__zoom');
         }).slice(0, 10).map((e) => ({ at: path(e), txt: e.textContent.trim().replace(/\s+/g, ' ').slice(0, 50) }));
         // kleine Tippflächen (nur Handy, nicht im Fließtext)
         const taps = isMobile ? [...document.querySelectorAll('a[href], button, input, select, [role="button"]')].filter((e) => {

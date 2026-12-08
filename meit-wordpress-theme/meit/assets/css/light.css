@@ -153,6 +153,16 @@
 	}
 }
 
+/* Ratgeber-Kopf mit Schaubild: Schaubild rechts in voller Stärke, links bleibt die Fläche frei für den Text */
+@media (min-width: 961px) {
+	.meit-light .hero--article.has-graphic .hero__glow {
+		background: none;
+	}
+	.meit-light .hero--article.has-graphic .hero__image img {
+		filter: none;
+	}
+}
+
 /* Foto-Kopf: eigenes Foto rechts frei, links hell für die Schrift */
 .meit-light .hero--default.has-photo .hero__glow {
 	background: linear-gradient(90deg, rgba(242, 251, 252, 0.97) 0%, rgba(242, 251, 252, 0.9) 38%, rgba(242, 251, 252, 0.32) 60%, rgba(242, 251, 252, 0) 80%);
@@ -1195,6 +1205,40 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .hv-quote {
 	border-left-color: var(--tq);
 	color: var(--ink);
+}
+/* Einsatzgebiet: Umkreis ab Hallein */
+.meit-light .hv-geo {
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(var(--tq-rgb, 0, 188, 212), 0.1) 72%);
+	box-shadow: 0 0 0 1px rgba(0, 151, 167, 0.22), 0 24px 60px -30px rgba(0, 151, 167, 0.5);
+}
+.meit-light .hv-geo__rings {
+	background:
+		repeating-radial-gradient(circle closest-side, transparent 0 calc(20% - 1px), rgba(0, 151, 167, 0.2) calc(20% - 1px) 20%),
+		linear-gradient(rgba(0, 151, 167, 0.14), rgba(0, 151, 167, 0.14)) center / 1px 100% no-repeat,
+		linear-gradient(90deg, rgba(0, 151, 167, 0.14), rgba(0, 151, 167, 0.14)) center / 100% 1px no-repeat;
+}
+.meit-light .hv-geo__sweep {
+	background: conic-gradient(from 0deg, transparent 270deg, rgba(0, 151, 167, 0.06) 320deg, rgba(0, 151, 167, 0.32));
+}
+.meit-light .hv-geo__dot {
+	background: var(--tq-deep);
+	box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.16);
+	animation-name: meit-geo-ping-light;
+}
+.meit-light .hv-geo__home {
+	border-color: var(--tq-deep);
+	box-shadow: 0 0 0 5px rgba(0, 151, 167, 0.16), 0 6px 16px -4px rgba(0, 151, 167, 0.6);
+}
+.meit-light .hv-geo__label {
+	color: var(--ink);
+	text-shadow: 0 0 4px #fff, 0 0 2px #fff, 0 0 1px #fff;
+}
+.meit-light .hv-geo__km {
+	color: var(--slate);
+}
+@keyframes meit-geo-ping-light {
+	0% { transform: scale(1.9); box-shadow: 0 0 0 6px rgba(0, 151, 167, 0.26); }
+	16%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.16); }
 }
 .meit-light .hv-open {
 	background: rgba(245, 158, 11, 0.14);

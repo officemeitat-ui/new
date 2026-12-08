@@ -78,6 +78,119 @@ html.fx [data-reveal="mask"].is-visible img {
 	transform: none;
 }
 
+/* ---------- Bild-Bühne: Fotos mit Sucher-Ecken, Lichtlinie, Schweben und Neigung ----------
+   Der Rahmen (.meit-shot__stage > .meit-shot__frame) kommt aus main.js. Aufdecken wie bisher mit Maske,
+   nur sitzt die Maske jetzt am Rahmen, damit die Ecken außen sichtbar bleiben. */
+
+html.fx .meit-shot[data-reveal="mask"]:not([data-reveal="none"]) {
+	clip-path: none;
+	overflow: visible;
+}
+html.fx .meit-shot[data-reveal="mask"] .meit-shot__frame {
+	clip-path: inset(18% 8% 18% 8% round 28px);
+	transition: clip-path 1.3s var(--ease-expo);
+}
+html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
+	clip-path: inset(0 0 0 0 round var(--radius));
+}
+.fx .meit-shot__stage {
+	/* schwebt beim Scrollen ein paar Pixel mit (motion.js setzt --shot-y) */
+	translate: 0 var(--shot-y, 0px);
+	transition: transform 0.7s var(--ease-expo), box-shadow 0.9s ease 0.5s;
+}
+.fx .meit-shot.is-shot-in .meit-shot__stage {
+	box-shadow: 0 30px 60px -30px rgba(10, 18, 32, 0.38);
+}
+/* Lichtlinie läuft einmal von oben nach unten über das Bild */
+.meit-shot__scan {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 46%;
+	background: linear-gradient(180deg, rgba(95, 228, 242, 0) 0%, rgba(95, 228, 242, 0.2) 86%, rgba(255, 255, 255, 0.95) 98.5%, rgba(255, 255, 255, 0) 100%);
+	opacity: 0;
+	transform: translateY(-100%);
+	pointer-events: none;
+}
+.meit-shot.is-shot-in .meit-shot__scan {
+	animation: meit-shot-scan 1.35s 0.3s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+@keyframes meit-shot-scan {
+	0% { opacity: 1; transform: translateY(-100%); }
+	96% { opacity: 1; }
+	100% { opacity: 0; transform: translateY(222%); }
+}
+/* Lichtreflex folgt der Maus */
+.meit-shot__glare {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 46%);
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	pointer-events: none;
+}
+.meit-shot__stage.is-tilt .meit-shot__glare {
+	opacity: 1;
+}
+/* Sucher-Ecken außen um das Bild */
+.meit-shot__corners {
+	position: absolute;
+	inset: -9px;
+	pointer-events: none;
+}
+.meit-shot__corners i {
+	position: absolute;
+	width: 26px;
+	height: 26px;
+	border: 2px solid var(--cyan);
+	opacity: 0;
+	transition: opacity 0.5s ease 0.75s, transform 0.9s var(--ease-expo) 0.75s;
+}
+.meit-shot__corners i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: calc(var(--radius) + 9px); transform: translate(18px, 18px); }
+.meit-shot__corners i:nth-child(2) { top: 0; right: 0; border-bottom: 0; border-left: 0; border-top-right-radius: calc(var(--radius) + 9px); transform: translate(-18px, 18px); }
+.meit-shot__corners i:nth-child(3) { right: 0; bottom: 0; border-top: 0; border-left: 0; border-bottom-right-radius: calc(var(--radius) + 9px); transform: translate(-18px, -18px); }
+.meit-shot__corners i:nth-child(4) { bottom: 0; left: 0; border-top: 0; border-right: 0; border-bottom-left-radius: calc(var(--radius) + 9px); transform: translate(18px, -18px); }
+.meit-shot.is-shot-in .meit-shot__corners i {
+	opacity: 1;
+	transform: none;
+}
+@media (hover: hover) {
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i {
+		transition-delay: 0s;
+		transition-duration: 0.4s;
+	}
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(1) { transform: translate(-5px, -5px); }
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(2) { transform: translate(5px, -5px); }
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(3) { transform: translate(5px, 5px); }
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(4) { transform: translate(-5px, 5px); }
+}
+@media (max-width: 560px) {
+	.meit-shot__corners { inset: -6px; }
+	.meit-shot__corners i { width: 20px; height: 20px; }
+}
+.alignfull.meit-shot .meit-shot__corners {
+	display: none;
+}
+/* Artikel-Karten: Lichtkante wischt beim Darüberfahren über das Bild */
+.post-card__media {
+	position: relative;
+}
+.fx .post-card__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(105deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 64%);
+	transform: translateX(-120%);
+	pointer-events: none;
+}
+@media (hover: hover) {
+	.fx .post-card:hover .post-card__media::after {
+		transform: translateX(120%);
+		transition: transform 0.95s var(--ease-expo);
+	}
+}
+
 /* ---------- Statement: Text füllt sich beim Scrollen ---------- */
 
 .is-style-statement-text,

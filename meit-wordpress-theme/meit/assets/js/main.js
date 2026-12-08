@@ -796,6 +796,157 @@
 		return;
 	}
 
+	/* ---------- Fotos im Inhalt: Rahmen und Vergrößern ---------- */
+	// Jedes größere Bild bekommt einen Rahmen (darauf setzen die Bild-Effekte in motion.js auf)
+	// und lässt sich per Klick, Tipp oder Tastatur groß ansehen. Ohne JavaScript bleibt es ein normales Bild.
+
+	(function () {
+		var figs = $$('.entry-content figure.wp-block-image').filter(function (fig) {
+			if (fig.classList.contains('meit-tip__photo') || fig.closest('.meit-card, .meit-logos, .meit-person, .meit-spot, .meit-tip, .is-style-hscroll, .is-style-stack')) { return false; }
+			var img = $('img', fig);
+			return !!img && (parseInt(img.getAttribute('width'), 10) || 0) >= 400;
+		});
+		if (!figs.length) { return; }
+
+		var box = null;
+		var boxImg = null;
+		var boxCap = null;
+		var boxClose = null;
+		var from = null;
+		var lastFocus = null;
+
+		// Größte Fassung aus srcset (das Bild im Text ist oft nur eine verkleinerte).
+		function largest(img) {
+			var best = { url: img.currentSrc || img.src, w: parseInt(img.getAttribute('width'), 10) || 0 };
+			(img.getAttribute('srcset') || '').split(',').forEach(function (c) {
+				var m = c.trim().match(/^(\S+)\s+(\d+)w$/);
+				if (m && +m[2] > best.w) { best = { url: m[1], w: +m[2] }; }
+			});
+			return best;
+		}
+		function fly(toThumb) {
+			if (!FX || !from) { return; }
+			var a = from.getBoundingClientRect();
+			boxImg.style.transition = 'none';
+			boxImg.style.transform = '';
+			var b = boxImg.getBoundingClientRect();
+			if (!b.width || !a.width) { return; }
+			var t = 'translate(' + (a.left - b.left).toFixed(1) + 'px,' + (a.top - b.top).toFixed(1) + 'px) scale(' + (a.width / b.width).toFixed(4) + ')';
+			if (toThumb) {
+				boxImg.style.transition = '';
+				boxImg.style.transform = t;
+			} else {
+				boxImg.style.transform = t;
+				void boxImg.offsetWidth;
+				boxImg.style.transition = '';
+				boxImg.style.transform = '';
+			}
+		}
+		function close() {
+			if (!box || !box.classList.contains('is-on')) { return; }
+			box.classList.remove('is-big');
+			fly(true);
+			box.classList.remove('is-open');
+			root.classList.remove('meit-lightbox-open');
+			if (window.meitLenis) { window.meitLenis.start(); }
+			window.setTimeout(function () {
+				box.classList.remove('is-on');
+				boxImg.removeAttribute('src');
+				boxImg.style.transform = '';
+			}, FX ? 320 : 0);
+			if (lastFocus && lastFocus.focus) { lastFocus.focus({ preventScroll: true }); }
+		}
+		function build() {
+			box = doc.createElement('div');
+			box.className = 'meit-lightbox';
+			box.setAttribute('role', 'dialog');
+			box.setAttribute('aria-modal', 'true');
+			box.setAttribute('aria-label', 'Bild in groß');
+			boxImg = doc.createElement('img');
+			boxImg.className = 'meit-lightbox__img';
+			boxCap = doc.createElement('p');
+			boxCap.className = 'meit-lightbox__cap';
+			boxClose = doc.createElement('button');
+			boxClose.type = 'button';
+			boxClose.className = 'meit-lightbox__close';
+			boxClose.setAttribute('aria-label', 'Schließen');
+			boxClose.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+			box.appendChild(boxImg);
+			box.appendChild(boxCap);
+			box.appendChild(boxClose);
+			doc.body.appendChild(box);
+			box.addEventListener('click', function (e) {
+				// Am Handy: Tipp aufs Bild zeigt es in voller Größe zum Verschieben, noch ein Tipp schließt.
+				if (e.target === boxImg && box._canBig && !box.classList.contains('is-big')) {
+					box.classList.add('is-big');
+					return;
+				}
+				close();
+			});
+			doc.addEventListener('keydown', function (e) {
+				if (!box.classList.contains('is-on')) { return; }
+				if (e.key === 'Escape') { close(); }
+				if (e.key === 'Tab') { e.preventDefault(); boxClose.focus(); }
+			});
+		}
+		function open(fig, img) {
+			if (!box) { build(); }
+			from = img;
+			lastFocus = doc.activeElement;
+			var big = largest(img);
+			boxImg.alt = img.alt || '';
+			boxImg.width = parseInt(img.getAttribute('width'), 10) || img.naturalWidth || 0;
+			boxImg.height = parseInt(img.getAttribute('height'), 10) || img.naturalHeight || 0;
+			boxImg.src = img.currentSrc || img.src;
+			if (big.url !== boxImg.src) {
+				var pre = new Image();
+				pre.onload = function () { if (from === img && box.classList.contains('is-open')) { boxImg.src = big.url; } };
+				pre.src = big.url;
+			}
+			var cap = $('figcaption', fig);
+			boxCap.textContent = cap ? cap.textContent : '';
+			boxCap.hidden = !cap;
+			box.classList.add('is-on');
+			var shown = boxImg.getBoundingClientRect().width || 1;
+			box._canBig = big.w > shown * 1.3;
+			box.style.setProperty('--big-w', Math.min(big.w, Math.round(window.innerWidth * 2.4)) + 'px');
+			box.classList.toggle('can-big', box._canBig);
+			fly(false);
+			void box.offsetWidth;
+			box.classList.add('is-open');
+			root.classList.add('meit-lightbox-open');
+			if (window.meitLenis) { window.meitLenis.stop(); }
+			boxClose.focus({ preventScroll: true });
+		}
+
+		figs.forEach(function (fig) {
+			var img = $('img', fig);
+			var holder = img.parentNode === fig ? img : img.parentNode;
+			if (holder.parentNode !== fig) { return; }
+			var linked = holder.tagName === 'A';
+			var stage = doc.createElement('span');
+			stage.className = 'meit-shot__stage';
+			var frame = doc.createElement('span');
+			frame.className = 'meit-shot__frame';
+			fig.insertBefore(stage, holder);
+			stage.appendChild(frame);
+			frame.appendChild(holder);
+			fig.classList.add('meit-shot');
+			if (linked) { return; } // Bild ist schon ein Link – der Link gewinnt
+			var btn = doc.createElement('button');
+			btn.type = 'button';
+			btn.className = 'meit-shot__zoom';
+			btn.setAttribute('aria-label', 'Bild vergrößern');
+			btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></g></svg>';
+			stage.appendChild(btn);
+			fig.classList.add('is-zoomable');
+			stage.addEventListener('click', function (e) {
+				e.preventDefault();
+				open(fig, img);
+			});
+		});
+	}());
+
 	/* ---------- Einblenden mit Zoom ---------- */
 
 	var GRID_SELECTOR = '.is-layout-grid, .wp-block-columns, .meit-stats, .meit-steps, .meit-pricing, .meit-faq, .post-grid';

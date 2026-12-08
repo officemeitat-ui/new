@@ -207,6 +207,72 @@
 		observeReveal(img);
 	});
 
+	/* ------------------------------------------------------------------ Bild-Bühne */
+	// Fotos im Inhalt (Rahmen aus main.js): Sucher-Ecken und Lichtlinie beim Erscheinen,
+	// das Bild schwebt beim Scrollen leicht mit und neigt sich am Computer zur Maus.
+
+	var shots = [];
+	$$('.entry-content figure.meit-shot').forEach(function (fig) {
+		var stage = $('.meit-shot__stage', fig);
+		var frame = $('.meit-shot__frame', fig);
+		if (!stage || !frame) { return; }
+		['scan', 'glare'].forEach(function (n) {
+			var el = doc.createElement('span');
+			el.className = 'meit-shot__' + n;
+			el.setAttribute('aria-hidden', 'true');
+			frame.appendChild(el);
+		});
+		var corners = doc.createElement('span');
+		corners.className = 'meit-shot__corners';
+		corners.setAttribute('aria-hidden', 'true');
+		corners.innerHTML = '<i></i><i></i><i></i><i></i>';
+		stage.appendChild(corners);
+		var shot = { fig: fig, stage: stage, vis: false, amp: FINE ? 16 : 9 };
+		shots.push(shot);
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (es) {
+				var e = es[0];
+				shot.vis = e.isIntersecting;
+				if (e.isIntersecting && (e.intersectionRatio >= 0.3 || e.intersectionRect.height >= vh * 0.3)) { fig.classList.add('is-shot-in'); }
+				if (shot.vis) { dirty = true; kick(); }
+			}, { threshold: [0, 0.3, 0.6] }).observe(fig);
+		} else {
+			fig.classList.add('is-shot-in');
+		}
+		if (!FINE) { return; }
+		var raf = 0;
+		var pe = null;
+		stage.addEventListener('pointermove', function (e) {
+			pe = e;
+			if (raf) { return; }
+			raf = requestAnimationFrame(function () {
+				raf = 0;
+				var r = frame.getBoundingClientRect();
+				var px = clamp((pe.clientX - r.left) / r.width, 0, 1) - 0.5;
+				var py = clamp((pe.clientY - r.top) / r.height, 0, 1) - 0.5;
+				stage.style.transform = 'perspective(1100px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg) scale(1.012)';
+				stage.style.setProperty('--gx', ((px + 0.5) * 100).toFixed(1) + '%');
+				stage.style.setProperty('--gy', ((py + 0.5) * 100).toFixed(1) + '%');
+				stage.classList.add('is-tilt');
+			});
+		});
+		stage.addEventListener('pointerleave', function () {
+			if (raf) { cancelAnimationFrame(raf); raf = 0; }
+			stage.style.transform = '';
+			stage.classList.remove('is-tilt');
+		});
+	});
+	if (shots.length) {
+		scrollHandlers.push(function () {
+			shots.forEach(function (s) {
+				if (!s.vis) { return; }
+				var r = s.fig.getBoundingClientRect();
+				var p = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
+				s.stage.style.setProperty('--shot-y', (p * s.amp).toFixed(1) + 'px');
+			});
+		});
+	}
+
 	/* ------------------------------------------------------------------ Dachzeilen entschlüsseln sich */
 
 	if (cfg.decode) {

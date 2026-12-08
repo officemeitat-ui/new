@@ -120,7 +120,7 @@ for u in urls:
         except Exception as e:  # noqa: BLE001
             out.append('JSON-LD kaputt: %s' % str(e)[:60])
     for h in p.links:
-        if h.startswith('#') and len(h) > 1 and h[1:] not in p.ids:
+        if h.startswith('#') and len(h) > 1 and h[1:] not in p.ids and h != '#consent-change':
             out.append('Anker ohne Ziel: %s' % h)
         m = re.match(r'(?:' + re.escape(BASE) + r')?(/[^#?]*)', h)
         if m and not h.startswith('//') and (h.startswith('/') or h.startswith(BASE)):

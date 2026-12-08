@@ -2057,6 +2057,93 @@ meit-nw {
 	font-style: italic;
 }
 
+/* Einsatzgebiet: Umkreis ab Hallein. Der äußere Ring sind 25 km, die Ringe liegen alle 5 km;
+   Lage der Orte kommt aus meit_area_places() (template-parts/hero-visual-gebiet.php). */
+.hv-geo {
+	position: relative;
+	width: min(100%, 268px);
+	aspect-ratio: 1;
+	margin: 0.3rem auto 1.15rem;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(var(--tq-rgb, 0, 188, 212), 0.17), rgba(10, 18, 32, 0.15) 72%);
+	box-shadow: 0 0 0 1px rgba(3, 205, 212, 0.3), 0 0 70px -24px rgba(var(--tq-rgb, 0, 188, 212), 0.6);
+}
+.hv-geo__rings,
+.hv-geo__sweep {
+	position: absolute;
+	inset: 0;
+	border-radius: 50%;
+}
+.hv-geo__rings {
+	background:
+		repeating-radial-gradient(circle closest-side, transparent 0 calc(20% - 1px), rgba(3, 205, 212, 0.2) calc(20% - 1px) 20%),
+		linear-gradient(rgba(3, 205, 212, 0.13), rgba(3, 205, 212, 0.13)) center / 1px 100% no-repeat,
+		linear-gradient(90deg, rgba(3, 205, 212, 0.13), rgba(3, 205, 212, 0.13)) center / 100% 1px no-repeat;
+}
+.hv-geo__sweep {
+	background: conic-gradient(from 0deg, transparent 270deg, rgba(3, 205, 212, 0.1) 320deg, rgba(3, 205, 212, 0.5));
+	animation: meit-spin 8s linear infinite;
+}
+.hv-geo__dot,
+.hv-geo__home {
+	position: absolute;
+	left: var(--x, 50%);
+	top: var(--y, 50%);
+	border-radius: 50%;
+}
+.hv-geo__dot {
+	width: 8px;
+	height: 8px;
+	margin: -4px;
+	background: var(--cyan-2);
+	box-shadow: 0 0 0 3px rgba(3, 205, 212, 0.18), 0 0 10px rgba(3, 205, 212, 0.75);
+	/* leuchtet auf, wenn der Suchstrahl vorbeikommt (--a = Richtung als Anteil einer Umdrehung) */
+	animation: meit-geo-ping 8s calc(var(--a, 0) * 8s) infinite;
+}
+.hv-geo__home {
+	width: 14px;
+	height: 14px;
+	margin: -7px;
+	border: 3px solid var(--cyan-2);
+	background: #fff;
+	box-shadow: 0 0 0 5px rgba(3, 205, 212, 0.2), 0 0 22px rgba(3, 205, 212, 0.9);
+}
+.hv-geo__label,
+.hv-geo__km {
+	position: absolute;
+	white-space: nowrap;
+	line-height: 1;
+}
+.hv-geo__label {
+	left: var(--x, 50%);
+	top: var(--y, 50%);
+	color: #d6e6ec;
+	font-size: 0.66rem;
+	font-weight: 600;
+	text-shadow: 0 1px 6px rgba(10, 18, 32, 0.95), 0 0 2px rgba(10, 18, 32, 0.9);
+	transform: translate(9px, -50%);
+}
+.hv-geo__label.is-left {
+	transform: translate(calc(-100% - 9px), -50%);
+}
+.hv-geo__label--home {
+	color: #fff;
+	font-size: 0.72rem;
+	font-weight: 700;
+	transform: translate(13px, 9px);
+}
+.hv-geo__km {
+	left: calc(50% + var(--r));
+	top: 50%;
+	color: rgba(168, 181, 199, 0.78);
+	font-size: 0.56rem;
+	transform: translate(3px, 4px);
+}
+@keyframes meit-geo-ping {
+	0% { transform: scale(1.9); box-shadow: 0 0 0 5px rgba(3, 205, 212, 0.32), 0 0 18px rgba(3, 205, 212, 1); }
+	16%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(3, 205, 212, 0.18), 0 0 10px rgba(3, 205, 212, 0.75); }
+}
+
 /* Kontakt: Wochenplan mit Öffnungszeiten (heute und „jetzt“ markiert per JavaScript) */
 .hv-open {
 	display: flex;
@@ -3133,6 +3220,45 @@ meit-nw {
 .hero--article .hero__title {
 	font-size: clamp(min(2.1rem, 7.6vw), 4.6vw, 3.6rem);
 }
+
+/* Ratgeber-Kopf mit Schaubild: Ein Schaubild trägt eigene Schrift. Es steht deshalb rechts neben dem
+   Text statt dahinter – sonst liest man es durch die Überschrift mit. Am Handy bleibt der Kopf ruhig. */
+@media (min-width: 961px) {
+	.hero--article.has-graphic .hero__copy {
+		max-width: min(54rem, 55%);
+	}
+	.hero--article.has-graphic .hero__image {
+		left: auto;
+		width: 78%;
+		-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%), linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
+		mask-image: linear-gradient(90deg, transparent 0, #000 26%), linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
+		-webkit-mask-composite: source-in;
+		mask-composite: intersect;
+	}
+	.hero--article.has-graphic .hero__image img {
+		object-fit: contain;
+		object-position: 100% 50%;
+		transform-origin: 100% 50%;
+		/* Das Schaubild ist hell gezeichnet: auf dem dunklen Kopf umgekehrt, Farbtöne bleiben erhalten */
+		filter: invert(0.93) hue-rotate(180deg) saturate(1.15);
+		animation: meit-graphic-float 11s ease-in-out infinite alternate;
+	}
+	.hero--default.hero--article.has-graphic .hero__glow {
+		background: radial-gradient(40% 50% at 78% 40%, rgba(var(--tq-rgb, 0, 188, 212), 0.14), transparent 70%);
+	}
+}
+.hero__image picture {
+	display: contents;
+}
+@media (max-width: 960px) {
+	.hero--article.has-graphic .hero__image {
+		display: none;
+	}
+}
+@keyframes meit-graphic-float {
+	from { transform: translate3d(0, -0.5rem, 0) scale(1); }
+	to { transform: translate3d(0, 0.5rem, 0) scale(1.025); }
+}
 .hero__meta {
 	display: flex;
 	flex-wrap: wrap;
@@ -3747,6 +3873,31 @@ html:not(.js) .article__progress,
 	}
 }
 
+/* Schalter „Animationen“ im Fußbereich ausgeschaltet (html.fx-off, gesetzt in inc/setup.php):
+   dasselbe wie „Bewegung reduzieren“. Vorher hielt der Schalter nur die Effekte aus dem Skript an –
+   Radar, Puls-Punkte, Raster und andere endlose CSS-Animationen liefen weiter. */
+html.fx-off *,
+html.fx-off *::before,
+html.fx-off *::after {
+	animation-duration: 0.001ms !important;
+	animation-iteration-count: 1 !important;
+	transition-duration: 0.001ms !important;
+	scroll-behavior: auto !important;
+}
+html.fx-off .radar__blip {
+	background: var(--green);
+}
+html.fx-off .meit-story .st-move {
+	display: none;
+}
+html.fx-off .meit-term-pop,
+html.fx-off .meit-term-pop.is-above {
+	transform: none;
+}
+html.fx-off .meit-lex__term.is-flash::before {
+	opacity: 0;
+}
+
 /* ---------- Keyframes ---------- */
 
 @keyframes meit-ping {
@@ -3990,6 +4141,162 @@ html:not(.js) .quick-contact__list li:not(:first-child) {
 body.nav-open .quick-contact {
 	display: none;
 }
+
+/* ---------- Fotos im Inhalt: Rahmen und Vergrößern (main.js) ---------- */
+
+.meit-shot__stage {
+	position: relative;
+	display: block;
+	width: fit-content;
+	max-width: 100%;
+	border-radius: var(--radius);
+}
+.wp-block-image.aligncenter > .meit-shot__stage {
+	margin-inline: auto;
+}
+.meit-shot__frame {
+	position: relative;
+	display: block;
+	overflow: hidden;
+	border-radius: var(--radius);
+}
+.meit-shot__frame img {
+	display: block;
+}
+.is-zoomable .meit-shot__frame {
+	cursor: zoom-in;
+}
+.meit-shot__zoom {
+	position: absolute;
+	top: 0.65rem;
+	right: 0.65rem;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	border-radius: 50%;
+	background: rgba(10, 18, 32, 0.6);
+	color: #fff;
+	cursor: zoom-in;
+	opacity: 0;
+	transform: scale(0.86);
+	transition: opacity 0.25s ease, transform 0.35s var(--ease-expo), background 0.2s ease;
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+.meit-shot__stage:hover .meit-shot__zoom,
+.meit-shot__zoom:focus-visible {
+	opacity: 1;
+	transform: none;
+}
+.meit-shot__zoom:hover {
+	background: rgba(10, 18, 32, 0.82);
+}
+.meit-shot__zoom:focus-visible {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
+@media (hover: none) {
+	/* Touchscreen: Knopf immer sichtbar – es gibt kein „Darüberfahren“ */
+	.meit-shot__zoom {
+		opacity: 0.92;
+		transform: none;
+	}
+}
+
+.meit-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 9990;
+	display: none;
+	place-items: center;
+	overflow: auto;
+	overscroll-behavior: contain;
+	background: rgba(6, 11, 20, 0.9);
+	opacity: 0;
+	transition: opacity 0.3s ease;
+	cursor: zoom-out;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+.meit-lightbox.is-on {
+	display: grid;
+}
+.meit-lightbox.is-open {
+	opacity: 1;
+}
+.meit-lightbox__img {
+	width: auto;
+	height: auto;
+	max-width: min(94vw, 1500px);
+	max-height: 84vh;
+	border-radius: 14px;
+	box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+	transform-origin: 0 0;
+}
+.fx .meit-lightbox__img {
+	transition: transform 0.45s var(--ease-expo);
+}
+.meit-lightbox.can-big:not(.is-big) .meit-lightbox__img {
+	cursor: zoom-in;
+}
+.meit-lightbox.is-big {
+	place-items: start;
+}
+.meit-lightbox.is-big .meit-lightbox__img {
+	width: var(--big-w, 200vw);
+	max-width: none;
+	max-height: none;
+	border-radius: 0;
+	transition: none;
+}
+.meit-lightbox__cap {
+	position: fixed;
+	right: 0;
+	bottom: 0.9rem;
+	left: 0;
+	margin: 0;
+	padding-inline: 1.2rem;
+	color: #dfe6ee;
+	font-size: 0.9rem;
+	text-align: center;
+	pointer-events: none;
+}
+.meit-lightbox.is-big .meit-lightbox__cap {
+	display: none;
+}
+.meit-lightbox__close {
+	position: fixed;
+	top: 1rem;
+	right: 1rem;
+	display: grid;
+	place-items: center;
+	width: 3rem;
+	height: 3rem;
+	padding: 0;
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 50%;
+	background: rgba(10, 18, 32, 0.7);
+	color: #fff;
+	cursor: pointer;
+}
+.meit-lightbox__close:hover {
+	background: rgba(255, 255, 255, 0.16);
+}
+.meit-lightbox__close:focus-visible {
+	outline: 2px solid var(--cyan);
+	outline-offset: 3px;
+}
+html.meit-lightbox-open {
+	overflow: hidden;
+}
+html.meit-lightbox-open .quick-contact {
+	display: none;
+}
+
 @media (pointer: coarse) {
 	.quick-contact {
 		transition: transform 0.25s ease, opacity 0.2s ease;

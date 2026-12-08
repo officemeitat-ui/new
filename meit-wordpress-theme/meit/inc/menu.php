@@ -154,6 +154,7 @@ function meit_footer_structure( $location ) {
 		array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf' ),
 		array( 'slug' => 'it-fuer-ordinationen', 'title' => 'IT für Ordinationen' ),
 		array( 'slug' => 'privatkunden', 'title' => 'Privatkunden' ),
+		array( 'slug' => 'it-betreuung-tennengau', 'title' => 'Einsatzgebiet' ),
 		array( 'slug' => 'services', 'title' => 'Alle Dienstleistungen' ),
 	);
 }

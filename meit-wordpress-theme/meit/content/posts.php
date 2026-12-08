@@ -41,6 +41,239 @@ function meit_content_posts() {
 		);
 	};
 
+	/* ------------------------------------------------------------------ CEO-Fraud und Rechnungsbetrug */
+
+	$posts['ceo-fraud-rechnungsbetrug'] = array(
+		'title'    => 'CEO-Fraud und gefälschte Rechnungen: So schützen Sie Ihren Betrieb vor Überweisungsbetrug',
+		'category' => array( 'IT-Sicherheit', 'it-sicherheit' ),
+		'image'    => 'ratgeber-ceo-fraud',
+		'excerpt'  => 'Eine E-Mail vom Chef mit einer dringenden Überweisung, eine Rechnung mit neuer Bankverbindung: Für diese Betrugsmasche braucht es keinen Virus – nur einen glaubwürdigen Text. Woran Sie sie erkennen, welche Regeln schützen und was zu tun ist, wenn das Geld schon überwiesen wurde.',
+		'meta'     => array(
+			'_meit_seo_title' => 'CEO-Fraud & Rechnungsbetrug erkennen und verhindern | ME-IT',
+			'_meit_meta_desc' => 'Gefälschte Chef-Mails und Rechnungen mit neuer IBAN: So erkennen Sie CEO-Fraud, diese Regeln schützen Ihren Betrieb – und das tun Sie im Ernstfall.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Beim CEO-Fraud und beim Rechnungsbetrug bringen Betrüger Mitarbeiter per E-Mail dazu, Geld auf ein fremdes Konto zu überweisen – als angeblicher Chef oder als angeblicher Lieferant mit „neuer Bankverbindung“. Der wirksamste Schutz kostet nichts: <strong>Jede geänderte Bankverbindung und jede dringende Zahlungsanweisung wird telefonisch geprüft – unter einer Nummer, die Sie schon kennen.</strong> Dazu kommt das Vier-Augen-Prinzip bei Überweisungen.' ),
+			meit_b_p( 'Für diese Masche braucht es keine Schadsoftware und keinen technischen Trick. Es reicht eine gut gemachte E-Mail zum richtigen Zeitpunkt. Fachleute sprechen von „Business E-Mail Compromise“, kurz BEC. CERT.at, das österreichische Computer-Notfallteam, hat im August 2026 vor einer Häufung solcher Betrugsversuche gewarnt.' ),
+			meit_b_p( 'Wie verbreitet Betrug im Internet ist, zeigt der Sicherheitsbericht des Innenministeriums: 2023 wurden in Österreich 34.069 Fälle von Internetbetrug angezeigt – um 23,3 Prozent mehr als im Jahr davor. Wie viele davon auf CEO-Fraud und Rechnungsbetrug entfallen, geht aus dieser Zahl nicht hervor.' ),
+			meit_b_h( 'Die drei häufigsten Maschen' ),
+			meit_b_h( '1. Der falsche Chef (CEO-Fraud)', 3 ),
+			meit_b_p( 'Die Buchhaltung bekommt eine E-Mail, scheinbar von der Geschäftsführung: Es geht um eine vertrauliche, eilige Überweisung, und der Chef ist gerade „im Termin“ und nicht erreichbar. Angeschrieben werden gezielt jene Personen, die Zahlungen anweisen dürfen oder Zugang zu vertraulichen Informationen haben.' ),
+			meit_b_h( '2. Die Rechnung mit neuer Bankverbindung', 3 ),
+			meit_b_p( 'Ein bekannter Lieferant teilt mit, dass sich seine Kontonummer geändert hat. Offene und künftige Zahlungen sollen auf das neue Konto gehen. Die Nachricht stammt aber von Betrügern. Das Bundeskriminalamt beschreibt es so: Die Täter treten im Namen des echten Geschäftspartners auf und ersuchen, Zahlungen auf ein anderes Bankkonto als üblich zu überweisen. Oft werden auch echte Rechnungen abgefangen – meist PDF-Dateien – und nur die Kontodaten (IBAN) darin geändert.' ),
+			meit_b_h( '3. Das gekaperte Postfach', 3 ),
+			meit_b_p( 'Am schwersten zu erkennen ist der Betrug, wenn die Nachricht wirklich aus dem Postfach des Geschäftspartners kommt – oder aus Ihrem eigenen. Haben Angreifer ein Postfach übernommen, lesen sie laut CERT.at unbemerkt mit, warten auf eine echte Rechnung und schleusen dann falsche Zahlungsanweisungen in die laufende Unterhaltung ein. Absender, Anrede, Verlauf: alles stimmt. Nur die Kontonummer nicht.' ),
+			meit_b_h( 'Woran Sie den Betrug erkennen' ),
+			meit_b_list(
+				array(
+					'<strong>Es eilt:</strong> Die Zahlung muss „heute noch“ hinaus.',
+					'<strong>Es soll vertraulich bleiben:</strong> Niemand sonst soll davon wissen.',
+					'<strong>Der Absender ist angeblich nicht erreichbar</strong> – im Termin, im Flugzeug, im Ausland.',
+					'<strong>Eine Bankverbindung ändert sich.</strong>',
+					'<strong>Die Absenderadresse weicht leicht ab:</strong> ein Buchstabe anders, eine andere Endung.',
+					'<strong>Der übliche Ablauf wird umgangen:</strong> keine Bestellung, keine Freigabe, ein anderer Ansprechpartner.',
+				)
+			),
+			meit_b_p( 'Verlassen Sie sich dabei nicht auf Sprache und Aufmachung. Gut gemachte Nachrichten sind fehlerfrei und treffen den richtigen Ton. Mehr dazu steht in unserem Artikel <a href="{{post:phishing-erkennen}}">Phishing erkennen</a>.' ),
+			meit_b_h( 'Die wichtigste Regel: zurückrufen' ),
+			meit_b_p( 'CERT.at empfiehlt, jede Bitte um Änderung von Zahlungs- oder Bankdaten und jede dringende Überweisungsanfrage telefonisch zu überprüfen – über eine bereits bekannte, hinterlegte Nummer, niemals über eine Nummer aus der E-Mail selbst. Das Bundeskriminalamt rät dasselbe: Für die Überprüfung soll unbedingt ein anderer Kommunikationsweg verwendet werden als jener, über den der Änderungswunsch gekommen ist.' ),
+			meit_b_p( 'In der Praxis heißt das: nicht auf die E-Mail antworten und nicht die Telefonnummer aus der Signatur anrufen. Nehmen Sie die Nummer aus Ihren Stammdaten, vom letzten Lieferschein oder aus dem Vertrag.' ),
+			meit_b_tip( 'Legen Sie die Regel schriftlich fest und sagen Sie Ihrem Team ausdrücklich: Wer bei einer Zahlungsanweisung zurückruft und nachfragt, macht alles richtig – auch wenn er damit den Chef im Termin stört. Betrüger rechnen damit, dass sich das niemand traut.' ),
+			meit_b_h( 'Weitere Schutzmaßnahmen' ),
+			meit_b_h( 'Im Ablauf', 3 ),
+			meit_b_list(
+				array(
+					'<strong>Vier-Augen-Prinzip:</strong> Bei Überweisungen gibt nie dieselbe Person frei, die sie auch ausführt. Das empfehlen CERT.at und die Wirtschaftskammer.',
+					'<strong>Stammdaten schützen:</strong> Die Bankverbindung eines Lieferanten wird erst nach dem Rückruf geändert – und nur von der Person, die dafür zuständig ist.',
+					'<strong>Keine Ausnahmen bei Eile:</strong> Auch dringende Zahlungen laufen über denselben Weg wie alle anderen.',
+					'<strong>Darüber reden:</strong> Zeigen Sie Ihrem Team, wie solche Nachrichten aussehen. Wer die Masche kennt, wird stutzig.',
+				)
+			),
+			meit_b_h( 'In der Technik', 3 ),
+			meit_b_list(
+				array(
+					'<strong>Zwei-Faktor-Anmeldung (MFA)</strong> für alle Postfächer. Dann reicht ein gestohlenes Passwort nicht, um mitzulesen. Wie das geht, steht im Artikel <a href="{{post:zwei-faktor-anmeldung}}">Zwei-Faktor-Anmeldung einrichten</a>.',
+					'<strong>SPF, DKIM und DMARC</strong> für die eigene Domain, mit DMARC auf der strengen Einstellung „reject“. Damit wird es schwerer, Mails in Ihrem Namen zu fälschen. Ob das bei Ihnen eingerichtet ist, zeigt unser <a href="' . $home . '/e-mail-check/">E-Mail-Check</a>.',
+					'<strong>Weiterleitungen einschränken:</strong> Automatische Weiterleitungen an fremde Adressen sollten gesperrt und neue Regeln im Postfach protokolliert werden. In einem übernommenen Postfach lesen Angreifer sonst unbemerkt mit.',
+				)
+			),
+			meit_b_h( 'Hilft die Empfängerüberprüfung der Bank?' ),
+			meit_b_p( 'Seit 9. Oktober 2025 vergleicht die Bank bei jeder SEPA-Überweisung in Euro vor der Freigabe den eingegebenen Empfängernamen mit dem tatsächlichen Kontoinhaber. Sie bekommen eines von vier Ergebnissen: Der Name stimmt überein, er stimmt nahezu überein, er stimmt nicht überein – oder die Prüfung war nicht möglich.' ),
+			meit_b_p( 'Das hilft gerade bei gefälschten Rechnungen: Gehört das „neue Konto des Lieferanten“ jemand ganz anderem, fällt das jetzt auf. Verlassen sollten Sie sich darauf trotzdem nicht:' ),
+			meit_b_list(
+				array(
+					'Die Überweisung lässt sich auch bei einer Warnung durchführen. Wer unter Zeitdruck steht, klickt Hinweise leicht weg.',
+					'Bei Sammelüberweisungen können Unternehmen auf die Prüfung verzichten.',
+					'Für Überweisungen in anderen Währungen oder in Länder außerhalb des Europäischen Wirtschaftsraums gilt sie nicht.',
+				)
+			),
+			meit_b_p( 'Die Wirtschaftskammer hält dazu fest: Unabhängig vom Ergebnis der Empfängerüberprüfung sollten die Maßnahmen zum Schutz vor betrügerischen Zahlungen beachtet werden. Der Rückruf bleibt also wichtig. Und zeigt die Bank „Name stimmt nicht überein“ an, überweisen Sie nicht, bevor das geklärt ist.' ),
+			meit_b_h( 'Schon überwiesen? Jetzt zählt jede Minute' ),
+			$todo(
+				array(
+					'Sofort die eigene Bank anrufen, damit sie versucht, die Zahlung zu stoppen oder zurückzuholen',
+					'Betroffene Zugänge sperren und Passwörter ändern – vor allem beim E-Mail-Postfach',
+					'Alles aufheben: E-Mails nicht löschen, Rechnungen, Überweisungsbelege und Uhrzeiten festhalten',
+					'Anzeige erstatten – das geht bei jeder Polizeiinspektion',
+					'Den echten Geschäftspartner informieren',
+					'Von der IT prüfen lassen, ob ein Postfach übernommen wurde: Weiterleitungen, Regeln, fremde Anmeldungen',
+				)
+			),
+			meit_b_p( 'So rät es auch das Bundeskriminalamt: schnellstmöglich die überweisende Bank kontaktieren, um das Geld zurückzufordern, betroffene Zugänge sperren, den Vorfall dokumentieren und Anzeige erstatten. Versprechen kann Ihnen niemand, dass das Geld zurückkommt – aber je früher die Bank Bescheid weiß, desto eher kann sie etwas tun.' ),
+			meit_b_p( 'Die Meldestelle für Internetkriminalität des Bundeskriminalamts erreichen Sie unter against-cybercrime@bmi.gv.at. Mitglieder der Wirtschaftskammer können außerdem rund um die Uhr die Cyber-Security-Hotline der WKO unter 0800 888 133 anrufen.' ),
+			meit_b_h( 'Häufige Fragen zu CEO-Fraud und Rechnungsbetrug' ),
+			meit_b_faq(
+				array(
+					array( 'Was ist der Unterschied zwischen CEO-Fraud und Phishing?', 'Phishing will meist Zugangsdaten abgreifen oder Schadsoftware einschleusen. Beim CEO-Fraud und beim Rechnungsbetrug geht es direkt ums Geld: Jemand soll eine Überweisung auslösen. Oft hängt beides zusammen – mit einem per Phishing gestohlenen Passwort lesen Betrüger im Postfach mit und bereiten den Betrug vor.' ),
+					array( 'Trifft das auch kleine Betriebe?', 'Ja. Die Masche funktioniert überall, wo Rechnungen per E-Mail kommen und jemand Überweisungen durchführt. In kleinen Betrieben gibt außerdem oft eine Person allein Zahlungen frei – dann fehlt der zweite Blick.' ),
+					array( 'Die Bank zeigt „Name stimmt nicht überein“. Was tun?', 'Nicht überweisen, bevor das geklärt ist. Rufen Sie den Empfänger unter der bekannten Nummer an und fragen Sie nach. Manchmal ist der Grund harmlos, etwa ein abweichender Firmenwortlaut – bestätigen sollte das aber der echte Geschäftspartner.' ),
+					array( 'Bekommen wir das Geld zurück?', 'Das lässt sich nicht versprechen. Entscheidend ist, dass Sie Ihre Bank sofort informieren: Sie kann versuchen, die Zahlung zu stoppen oder zurückzuholen. Erstatten Sie außerdem Anzeige.' ),
+					array( 'Zahlt eine Cyberversicherung solche Schäden?', 'Das hängt vom Vertrag ab. Ob und unter welchen Bedingungen Überweisungsbetrug mitversichert ist, steht in den Versicherungsbedingungen – fragen Sie Ihren Versicherer oder Makler. Was Versicherer bei der IT typischerweise voraussetzen, zeigt unser <a href="' . $home . '/cyberversicherung/">Cyberversicherungs-Check</a>.' ),
+					array( 'Wie kann ME-IT dabei helfen?', 'Wir sichern Ihre Postfächer mit Zwei-Faktor-Anmeldung ab, richten SPF, DKIM und DMARC ein, sperren unerwünschte Weiterleitungen und prüfen nach einem Vorfall, ob ein Postfach übernommen wurde. Die Regeln für Zahlungen legen Sie fest – wir sorgen dafür, dass die Technik dazu passt.' ),
+				)
+			),
+			meit_b_p( 'Möchten Sie wissen, wie gut Ihre E-Mail-Adressen gegen Fälschung geschützt sind – oder Ihr Team einmal an echten Beispielen üben lassen? Beides geht gleich hier, kostenlos und ohne Anmeldung.' ),
+			meit_b_buttons(
+				array(
+					array( 'E-Mail-Check starten', $home . '/e-mail-check/' ),
+					array( 'Zum Phishing-Test', $home . '/phishing-test/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'CERT.at: Häufung von Betrugsversuchen durch Business Email Compromise (BEC), 26. August 2026', 'https://www.cert.at/de/aktuelles/2026/8/vermehrt-betrugsversuche-durch-business-email-compromise-bec' ),
+					array( 'Bundeskriminalamt: Präventionsinformation „Gemeinsam.Sicher“ (veröffentlicht von der WKO)', 'https://www.wko.at/oe/it-sicherheit/gemeinsam-sicher-praevention.pdf' ),
+					array( 'WKO: Cybersicherheit für Unternehmen', 'https://www.wko.at/it-sicherheit/cybersicherheit-fuer-unternehmen' ),
+					array( 'WKO Oberösterreich: Elektronischer Betrug', 'https://www.wko.at/ooe/news/elektronischer-betrug' ),
+					array( 'WKO: EU-Instant-Payment-Verordnung und Empfängerüberprüfung', 'https://www.wko.at/oe/bank-versicherung/eu-instant-payment-verordnung' ),
+					array( 'Wiener Wirtschaft vom 19. Februar 2026: Interview mit dem Bundeskriminalamt', 'https://www.wko.at/wien/news/wiener-wirtschaft-2026-19-02-2026-4.pdf' ),
+					array( 'Bundesministerium für Inneres: Sicherheitsbericht 2023', 'https://www.ris.bka.gv.at/Dokumente/Mrp/MRP_20250618_15/007_002.pdf' ),
+					array( 'WKO: Cyber-Security-Hotline', 'https://www.wko.at/it-sicherheit/cyber-security-hotline' ),
+				)
+			)
+		),
+	);
+
+	/* ------------------------------------------------------------------ Windows 10 nach dem Support-Ende */
+
+	$posts['windows-10-support-ende'] = array(
+		'title'    => 'Windows 10 nach dem Support-Ende: Windows 11, Zusatz-Updates oder neuer PC?',
+		'category' => array( 'IT-Betreuung', 'it-betreuung' ),
+		'image'    => 'ratgeber-windows10',
+		'excerpt'  => 'Seit 14. Oktober 2025 bekommt Windows 10 keine regulären Sicherheitsupdates mehr. Was das für PCs im Betrieb und zuhause bedeutet, wie lange die Zusatz-Updates (ESU) noch helfen und wie Sie prüfen, ob Ihr Gerät Windows 11 schafft.',
+		'meta'     => array(
+			'_meit_seo_title' => 'Windows 10 Support-Ende: Was jetzt zu tun ist | ME-IT',
+			'_meit_meta_desc' => 'Windows 10 bekommt seit 14. Oktober 2025 keine regulären Updates mehr. Ihre Möglichkeiten: kostenlos auf Windows 11 umsteigen, ESU nutzen oder neuer PC.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Der Support für Windows 10 ist am <strong>14. Oktober 2025</strong> ausgelaufen. Seither liefert Microsoft keine regulären Sicherheitsupdates mehr. Sie haben drei Möglichkeiten: <strong>kostenlos auf Windows 11 umsteigen</strong>, wenn der PC die Anforderungen erfüllt, mit den <strong>Zusatz-Updates (ESU)</strong> Zeit gewinnen – bei Privatgeräten längstens bis 12. Oktober 2027 – oder <strong>das Gerät ersetzen</strong>.' ),
+			meit_b_p( 'Ein PC mit Windows 10 läuft weiter wie bisher. Genau das macht die Sache tückisch: Man merkt nicht, dass Sicherheitslücken nicht mehr geschlossen werden. In vielen Betrieben und Haushalten stehen deshalb noch solche Geräte – der PC am Empfang, der Rechner an der Maschine oder der Laptop, „der eh noch gut geht“.' ),
+			meit_b_h( 'Was bedeutet das Support-Ende konkret?' ),
+			meit_b_p( 'Microsoft beschreibt es so: PCs mit Windows 10 funktionieren weiterhin, erhalten aber keine Software- und Funktionsupdates, keine Sicherheitsupdates und keinen technischen Support mehr. Das Gerät wird dadurch anfälliger für Viren und Schadsoftware.' ),
+			meit_b_list(
+				array(
+					'<strong>Keine Sicherheitsupdates:</strong> Neu entdeckte Lücken bleiben offen – außer das Gerät ist für die Zusatz-Updates (ESU) registriert.',
+					'<strong>Keine neuen Funktionen</strong> und keine Fehlerbehebungen.',
+					'<strong>Kein technischer Support</strong> von Microsoft.',
+					'<strong>Ein Virenschutz ersetzt die Updates nicht:</strong> Er kann helfen, reicht laut Microsoft aber nicht aus. Ohne Sicherheitsupdates bleibt das Betriebssystem neuen Bedrohungen ausgesetzt.',
+				)
+			),
+			meit_b_p( 'Für Betriebe kommt etwas dazu: Wer personenbezogene Daten verarbeitet, muss sie nach der DSGVO mit geeigneten technischen Maßnahmen schützen. Ein Betriebssystem ohne Sicherheitsupdates passt dazu schlecht. Auch Cyberversicherer fragen typischerweise, ob noch Systeme ohne Hersteller-Support im Einsatz sind – mehr dazu in unserem <a href="' . $home . '/cyberversicherung/">Cyberversicherungs-Check</a>.' ),
+			meit_b_h( 'Möglichkeit 1: Auf Windows 11 umsteigen' ),
+			meit_b_p( 'Das Upgrade von Windows 10 Home oder Pro auf die entsprechende Edition von Windows 11 ist laut Microsoft kostenlos. Voraussetzung: Der PC erfüllt die Mindestanforderungen, und Windows 10 ist mindestens in Version 2004 installiert.' ),
+			meit_b_table(
+				array( 'Bauteil', 'Mindestanforderung für Windows 11' ),
+				array(
+					array( 'Prozessor', '1 GHz oder schneller, mindestens 2 Kerne, kompatibler 64-Bit-Prozessor' ),
+					array( 'Arbeitsspeicher', '4 GB' ),
+					array( 'Speicherplatz', '64 GB' ),
+					array( 'Systemfirmware', 'UEFI mit aktivierbarem „Sicherem Start“ (Secure Boot)' ),
+					array( 'TPM', 'Trusted Platform Module (TPM) Version 2.0' ),
+					array( 'Grafik', 'DirectX 12 oder höher mit WDDM-2.0-Treiber' ),
+					array( 'Bildschirm', '720p, größer als 9 Zoll' ),
+				),
+				'Mindestanforderungen laut Microsoft, Stand Dezember 2026.',
+				'meit-compare meit-compare--plain',
+				''
+			),
+			meit_b_p( 'Bei älteren Geräten fehlt meist TPM 2.0, oder der Prozessor wird nicht unterstützt. Manchmal ist TPM vorhanden, aber in den UEFI-Einstellungen ausgeschaltet – dann genügt es, die Funktion einzuschalten.' ),
+			meit_b_p( 'Ob Ihr PC geeignet ist, zeigt die kostenlose App <strong>„PC-Integritätsprüfung“</strong> von Microsoft. Oder Sie schauen unter Einstellungen → Update &amp; Sicherheit → Windows Update nach: Ist das Gerät geeignet, wird das Upgrade dort angeboten.' ),
+			meit_b_tip( 'Vor dem Umstieg: Daten sichern und klären, ob die wichtigen Programme und Geräte mitspielen – Branchensoftware, ältere Drucker, Kartenleser. Der Hersteller sagt Ihnen, ab welcher Version Windows 11 unterstützt wird. Und: 4 GB Arbeitsspeicher erfüllen zwar die Mindestanforderung, für den Büroalltag raten wir zu deutlich mehr.' ),
+			meit_b_h( 'Möglichkeit 2: Mit Zusatz-Updates (ESU) Zeit gewinnen' ),
+			meit_b_p( 'ESU steht für „Extended Security Updates“, auf Deutsch erweiterte Sicherheitsupdates. Registrierte Geräte bekommen weiterhin kritische und wichtige Sicherheitsupdates – aber keine neuen Funktionen. Gedacht ist das als Überbrückung, bis der Umstieg erledigt ist.' ),
+			meit_b_h( 'Für Privatgeräte', 3 ),
+			meit_b_list(
+				array(
+					'Das Programm läuft bis <strong>12. Oktober 2027</strong>. Registrieren können Sie sich bis dahin jederzeit.',
+					'Voraussetzung sind Windows 10 in Version 22H2 und ein Microsoft-Konto.',
+					'Im Europäischen Wirtschaftsraum – also auch in Österreich – kostet ESU nichts extra, solange Sie mit dem Microsoft-Konto am PC angemeldet bleiben. Wer lieber ein lokales Konto verwendet, kann laut Microsoft einmalig 30 US-Dollar bzw. den Gegenwert in der Landeswährung zahlen.',
+					'Eine ESU-Lizenz gilt für bis zu zehn Geräte.',
+					'Die Registrierung finden Sie unter Einstellungen → Update &amp; Sicherheit → Windows Update.',
+				)
+			),
+			meit_b_h( 'Für Firmengeräte', 3 ),
+			meit_b_p( 'Das Programm für Privatanwender darf laut Microsoft nicht im geschäftlichen Umfeld verwendet werden. Für Geräte, die mit einer Domäne (Active Directory) oder mit Microsoft Entra verbunden sind oder zentral verwaltet werden, wird die Registrierung gar nicht angeboten. Für Organisationen gibt es ein eigenes, kostenpflichtiges ESU-Programm. Es wird pro Gerät und Jahr abgerechnet und lässt sich höchstens bis 10. Oktober 2028 verlängern.' ),
+			meit_b_note( 'ESU ändert nichts daran, dass Windows 10 ein Auslaufmodell ist. Nutzen Sie die gewonnene Zeit für den Umstieg – nicht dafür, das Thema noch einmal zu verschieben.' ),
+			meit_b_h( 'Möglichkeit 3: Gerät ersetzen' ),
+			meit_b_p( 'Erfüllt der PC die Anforderungen nicht, bleibt auf Dauer nur der Tausch. Das muss nicht bei allen Geräten gleichzeitig passieren: Mit ESU lässt sich der Austausch staffeln. Hilfreich ist eine Liste aller Geräte mit Alter, Ausstattung und Aufgabe. Dann sehen Sie schnell, was auf Windows 11 umgestellt werden kann und was ersetzt werden sollte.' ),
+			meit_b_p( 'Bevor ein altes Gerät weitergegeben oder entsorgt wird, müssen die Daten darauf sicher gelöscht werden – gerade bei Firmengeräten mit Kunden- oder Patientendaten.' ),
+			meit_b_h( 'Und Office? Auch hier laufen Fristen' ),
+			meit_b_list(
+				array(
+					'<strong>Microsoft 365 Apps</strong> laufen auf Windows 10 weiter und bekommen dort noch bis 10. Oktober 2028 Sicherheitsupdates. Microsoft empfiehlt trotzdem dringend den Umstieg auf Windows 11.',
+					'<strong>Office 2016 und Office 2019:</strong> Der Support ist auf allen Betriebssystemen beendet. Die Programme starten weiterhin, bekommen aber keine Updates mehr.',
+					'<strong>Office 2021</strong> wurde auf Windows 11 nur bis Oktober 2026 unterstützt.',
+					'<strong>Office 2024</strong> wird auf Windows 11 bis Oktober 2029 unterstützt. Auf Windows 10 gibt es dafür keinen Support mehr.',
+				)
+			),
+			meit_b_p( 'Welche Fristen für Ihre Windows-, Server- und Office-Versionen gelten, zeigt unser <a href="' . $home . '/support-ende-check/">Support-Ende-Check</a> – mit Datum und einer Empfehlung für jedes Produkt.' ),
+			meit_b_h( 'So gehen Sie jetzt vor' ),
+			$todo(
+				array(
+					'Alle Geräte mit Windows 10 auflisten – auch den PC im Lager, an der Maschine und im Homeoffice',
+					'Für jedes Gerät prüfen, ob es Windows 11 schafft (PC-Integritätsprüfung)',
+					'Daten sichern, bevor etwas umgestellt wird',
+					'Klären, ob Branchensoftware, Drucker und Zusatzgeräte unter Windows 11 laufen',
+					'Geeignete Geräte auf Windows 11 umstellen',
+					'Für alle anderen: ESU registrieren und den Austausch einplanen',
+					'Die Office-Version gleich mitprüfen',
+					'Alte Geräte erst nach dem sicheren Löschen der Daten weitergeben oder entsorgen',
+				)
+			),
+			meit_b_h( 'Häufige Fragen zum Support-Ende von Windows 10' ),
+			meit_b_faq(
+				array(
+					array( 'Kann ich Windows 10 einfach weiterverwenden?', 'Technisch ja, der PC funktioniert weiter. Ohne Sicherheitsupdates wird er aber mit jeder neu entdeckten Lücke angreifbarer. Für Geräte, mit denen Sie im Internet sind oder E-Mails lesen, ist das auf Dauer keine gute Idee. Mit ESU lässt sich die Zeit bis zum Umstieg überbrücken.' ),
+					array( 'Kostet das Upgrade auf Windows 11 etwas?', 'Nein. Von Windows 10 Home oder Pro auf die entsprechende Edition von Windows 11 ist das Upgrade laut Microsoft kostenlos, wenn das Gerät die Mindestanforderungen erfüllt.' ),
+					array( 'Wie lange gibt es noch Zusatz-Updates (ESU)?', 'Für Privatgeräte bis 12. Oktober 2027. Für Firmengeräte gibt es ein eigenes, kostenpflichtiges Programm, das sich höchstens bis 10. Oktober 2028 verlängern lässt.' ),
+					array( 'Mein PC hat kein TPM 2.0. Was nun?', 'Lassen Sie zuerst prüfen, ob TPM nur ausgeschaltet ist – es lässt sich dann in den UEFI-Einstellungen einschalten. Ist es nicht vorhanden oder wird der Prozessor nicht unterstützt, bleiben ESU als Überbrückung und danach ein neues Gerät.' ),
+					array( 'Reicht ein guter Virenschutz statt der Updates?', 'Nein. Microsoft vergleicht es mit einem Schloss an der Tür: Der Virenschutz ist das Schloss, ohne Sicherheitsupdates bleibt aber der Türrahmen anfällig. Beides gehört zusammen.' ),
+					array( 'Kann ME-IT den Umstieg übernehmen?', 'Ja. Wir prüfen Ihre Geräte, sichern die Daten, stellen geeignete PCs auf Windows 11 um und beraten bei neuen Geräten – für Betriebe und Privatkunden in Hallein, Salzburg und im Tennengau.' ),
+				)
+			),
+			meit_b_p( 'Sie wissen nicht genau, welche Geräte bei Ihnen noch mit Windows 10 laufen? Wir machen die Bestandsaufnahme und sagen Ihnen, was sich umstellen lässt und was ersetzt werden sollte.' ),
+			meit_b_buttons(
+				array(
+					array( 'Umstieg anfragen', $home . '/contact/' ),
+					array( 'Zum Support-Ende-Check', $home . '/support-ende-check/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'Microsoft: Ende des Supports für Windows 10', 'https://www.microsoft.com/de-at/windows/end-of-support' ),
+					array( 'Microsoft: Erweiterte Sicherheitsupdates (ESU) für Windows 10', 'https://www.microsoft.com/de-at/windows/extended-security-updates' ),
+					array( 'Microsoft: Windows 11 – Spezifikationen und Systemanforderungen', 'https://www.microsoft.com/de-at/windows/windows-11-specifications' ),
+					array( 'Microsoft: So erhalten Sie Windows 11', 'https://www.microsoft.com/de-at/windows/get-windows-11' ),
+					array( 'Microsoft Learn: Extended Security Updates (ESU) program for Windows 10', 'https://learn.microsoft.com/windows/whats-new/extended-security-updates' ),
+				)
+			)
+		),
+	);
+
 	/* ------------------------------------------------------------------ IT-Offboarding */
 
 	$posts['it-offboarding-checkliste'] = array(

@@ -82,6 +82,12 @@
 :where(html[data-scheme="dark"]) .hv-bk__rule li::after {
 	color: #dde1e8;
 }
+:where(html[data-scheme="dark"]) .hv-geo {
+	background: radial-gradient(circle, rgba(var(--tq-rgb, 0, 188, 212), 0.17), rgba(255, 255, 255, 0.165) 72%);
+}
+:where(html[data-scheme="dark"]) .hv-geo__home {
+	background: #161e2a;
+}
 :where(html[data-scheme="dark"]) .cta-band__circle:hover {
 	background: #161e2a;
 	color: #dde1e8;

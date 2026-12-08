@@ -88,6 +88,7 @@ return array(
 			array(
 				meit_b_head( 'Wo wir arbeiten', 'Aus Hallein für den Tennengau und die Stadt Salzburg', 'Kurze Wege, wenn es vor Ort sein muss – und sichere Fernwartung für alles andere.', 'center' ),
 				meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ),
+				meit_b_p( '<a href="{{home}}/it-betreuung-tennengau/">Alle Orte und was wir vor Ort erledigen</a>', 'card-link', 'center' ),
 				meit_b_head( 'Technik, mit der wir arbeiten', 'Bewährte Hersteller statt Experimente', '', 'center' ),
 				meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Securepoint', 'ESET', 'Hornetsecurity', 'Veeam', 'Entra ID', 'Microsoft Teams', 'HP DesignJet' ), 'meit-marquee' ),
 			),

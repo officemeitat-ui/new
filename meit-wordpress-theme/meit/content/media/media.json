@@ -333,7 +333,8 @@
   "height": 1000,
   "symbolbild": false,
   "title": "Zwei-Faktor-Anmeldung mit Zahlenabgleich",
-  "width": 1600
+  "width": 1600,
+  "grafik": true
  },
  "ratgeber-offboarding": {
   "file": "it-offboarding-zugaenge-sperren.webp",
@@ -342,5 +343,23 @@
   "symbolbild": true,
   "width": 1600,
   "height": 899
+ },
+ "ratgeber-windows10": {
+  "file": "windows-10-support-ende-optionen.webp",
+  "alt": "Windows 10 nach dem Support-Ende: Zeitleiste vom 14. Oktober 2025 bis zum Ende der Zusatz-Updates für Privatgeräte am 12. Oktober 2027, daneben die drei Möglichkeiten Windows 11, ESU und neues Gerät (Grafik)",
+  "title": "Windows 10 nach dem Support-Ende",
+  "symbolbild": false,
+  "width": 1600,
+  "height": 1000,
+  "grafik": true
+ },
+ "ratgeber-ceo-fraud": {
+  "file": "ceo-fraud-rechnungsbetrug-rueckruf.webp",
+  "alt": "Gefälschte E-Mail der Geschäftsführung mit Zeitdruck und neuer IBAN, daneben ein Handy mit dem Hinweis „Erst anrufen, dann zahlen“ und das Vier-Augen-Prinzip (Grafik)",
+  "title": "CEO-Fraud und Rechnungsbetrug erkennen",
+  "symbolbild": false,
+  "width": 1600,
+  "height": 1000,
+  "grafik": true
  }
 }

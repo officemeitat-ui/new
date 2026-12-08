@@ -9,15 +9,20 @@
 defined( 'ABSPATH' ) || exit;
 
 $has_image = $hero['post'] && has_post_thumbnail( $hero['post'] );
+$is_graphic = $has_image && function_exists( 'meit_media_is_graphic' ) && meit_media_is_graphic( get_post_thumbnail_id( $hero['post'] ) );
 $photo     = function_exists( 'meit_media_id' ) ? meit_media_id( 'michael' ) : 0;
 $published = get_the_date( 'U', $hero['post'] );
 $modified  = get_the_modified_date( 'U', $hero['post'] );
 ?>
-<section class="hero hero--default hero--article<?php echo $has_image ? ' has-image' : ''; ?>" data-hero>
+<section class="hero hero--default hero--article<?php echo $has_image ? ' has-image' : ''; ?><?php echo $is_graphic ? ' has-graphic' : ''; ?>" data-hero>
 	<div class="hero__bg" data-zoom-scroll aria-hidden="true">
 		<?php if ( $has_image ) : ?>
 			<div class="hero__image">
 				<?php
+				// Schaubild: am Handy ist es ausgeblendet – dort lädt der Browser statt der Datei nur einen leeren Bildpunkt.
+				if ( $is_graphic ) {
+					echo '<picture><source media="(max-width: 960px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />';
+				}
 				echo get_the_post_thumbnail(
 					$hero['post'],
 					'meit-hero',
@@ -25,9 +30,12 @@ $modified  = get_the_modified_date( 'U', $hero['post'] );
 						'loading'       => 'eager',
 						'fetchpriority' => 'high',
 						'alt'           => '',
-						'sizes'         => '100vw',
+						'sizes'         => $is_graphic ? '(max-width: 960px) 1px, 78vw' : '100vw',
 					)
 				);
+				if ( $is_graphic ) {
+					echo '</picture>';
+				}
 				?>
 			</div>
 		<?php else : ?>
