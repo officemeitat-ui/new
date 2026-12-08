@@ -438,8 +438,8 @@ function meit_render_karte( $atts ) {
 			<div class="meit-map__consent">
 				<span class="meit-map__pin"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 				<p class="meit-map__address"><strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br><?php echo esc_html( meit_address_line() ); ?></p>
-				<button type="button" class="btn btn--primary" data-meit-map-load><span><?php esc_html_e( 'Karte laden', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
-				<label class="meit-map__remember"><input type="checkbox" data-meit-map-remember> <?php esc_html_e( 'Karten künftig automatisch laden', 'meit' ); ?></label>
+				<button type="button" class="btn btn--primary needs-js" data-meit-map-load><span><?php esc_html_e( 'Karte laden', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
+				<label class="meit-map__remember needs-js"><input type="checkbox" data-meit-map-remember> <?php esc_html_e( 'Karten künftig automatisch laden', 'meit' ); ?></label>
 				<p class="meit-map__note">
 					<?php esc_html_e( 'Beim Laden der Karte werden Daten (z. B. Ihre IP-Adresse) an Google übertragen.', 'meit' ); ?>
 					<?php if ( $privacy ) : ?>

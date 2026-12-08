@@ -592,6 +592,19 @@ function meit_rate_hit( $bucket, $limit, $ttl, $per_ip = true ) {
 }
 
 /**
+ * Text aus einer Formular-Eingabe.
+ *
+ * Felder können statt als Text auch als Liste ankommen (name[]=…, meist von Bots). Eine Liste in Text
+ * umzuwandeln, erzeugt eine PHP-Warnung – solche Felder zählen deshalb schlicht als leer.
+ *
+ * @param mixed $value Rohwert.
+ * @return string
+ */
+function meit_scalar( $value ) {
+	return is_scalar( $value ) ? (string) $value : '';
+}
+
+/**
  * Kommt die Anfrage von dieser Website?
  *
  * @param WP_REST_Request $request Anfrage.
@@ -659,13 +672,13 @@ function meit_chat_rest( WP_REST_Request $request ) {
 	$s       = meit_chat_settings();
 	$phone   = meit_opt( 'phone' );
 	$fail    = sprintf( 'Der Assistent ist im Moment leider nicht erreichbar. Sie erreichen uns telefonisch unter %1$s oder per E-Mail an %2$s.', $phone, meit_opt( 'email' ) );
-	$token   = (string) $request->get_param( 'token' );
-	$message = trim( wp_strip_all_tags( (string) $request->get_param( 'message' ) ) );
+	$token   = meit_scalar( $request->get_param( 'token' ) );
+	$message = trim( wp_strip_all_tags( meit_scalar( $request->get_param( 'message' ) ) ) );
 
 	if ( ! meit_chat_active() || ! meit_same_origin( $request ) ) {
 		return meit_chat_reply( array( 'ok' => false, 'code' => 'off', 'reply' => $fail ) );
 	}
-	if ( '' !== (string) $request->get_param( 'website' ) ) {
+	if ( '' !== meit_scalar( $request->get_param( 'website' ) ) ) {
 		return meit_chat_reply( array( 'ok' => false, 'code' => 'spam', 'reply' => $fail ) );
 	}
 	if ( '' === $message ) {
@@ -750,7 +763,7 @@ function meit_chat_rest( WP_REST_Request $request ) {
 		'content' => array(
 			array(
 				'type' => 'text',
-				'text' => meit_chat_context_line( (string) $request->get_param( 'page' ) ),
+				'text' => meit_chat_context_line( meit_scalar( $request->get_param( 'page' ) ) ),
 			),
 			array(
 				'type' => 'text',
@@ -819,15 +832,15 @@ function meit_callback_rest( WP_REST_Request $request ) {
 	if ( ! meit_callback_active() || ! meit_same_origin( $request ) ) {
 		return meit_chat_reply( array( 'ok' => false, 'reply' => $fail ) );
 	}
-	if ( '' !== (string) $request->get_param( 'website' ) ) {
+	if ( '' !== meit_scalar( $request->get_param( 'website' ) ) ) {
 		// Honeypot ausgefüllt: so tun, als hätte es geklappt.
 		return meit_chat_reply( array( 'ok' => true, 'reply' => 'Danke!' ) );
 	}
 
-	$name    = sanitize_text_field( (string) $request->get_param( 'name' ) );
-	$tel     = sanitize_text_field( (string) $request->get_param( 'tel' ) );
-	$topic   = sanitize_textarea_field( (string) $request->get_param( 'topic' ) );
-	$when    = sanitize_key( (string) $request->get_param( 'when' ) );
+	$name    = sanitize_text_field( meit_scalar( $request->get_param( 'name' ) ) );
+	$tel     = sanitize_text_field( meit_scalar( $request->get_param( 'tel' ) ) );
+	$topic   = sanitize_textarea_field( meit_scalar( $request->get_param( 'topic' ) ) );
+	$when    = sanitize_key( meit_scalar( $request->get_param( 'when' ) ) );
 	$consent = rest_sanitize_boolean( $request->get_param( 'consent' ) );
 	$times   = array(
 		'asap'       => 'So bald wie möglich',
@@ -876,10 +889,10 @@ function meit_callback_rest( WP_REST_Request $request ) {
 	$lines[] = 'Telefon: ' . $tel;
 	$lines[] = 'Wann: ' . ( isset( $times[ $when ] ) ? $times[ $when ] : $times['asap'] );
 	$lines[] = 'Anliegen: ' . ( '' !== $topic ? mb_substr( $topic, 0, 600 ) : '–' );
-	$lines[] = 'Seite: ' . esc_url_raw( home_url( '/' . ltrim( (string) wp_parse_url( (string) $request->get_param( 'page' ), PHP_URL_PATH ), '/' ) ) );
+	$lines[] = 'Seite: ' . esc_url_raw( home_url( '/' . ltrim( (string) wp_parse_url( meit_scalar( $request->get_param( 'page' ) ), PHP_URL_PATH ), '/' ) ) );
 
 	// Chat-Verlauf nur, wenn der Besucher das ausdrücklich angehakt hat.
-	$token = (string) $request->get_param( 'token' );
+	$token = meit_scalar( $request->get_param( 'token' ) );
 	if ( rest_sanitize_boolean( $request->get_param( 'with_chat' ) ) && preg_match( '/^[a-f0-9]{32}$/', $token ) ) {
 		$conv = get_transient( 'meit_chat_c_' . $token );
 		if ( is_array( $conv ) && ! empty( $conv['messages'] ) ) {

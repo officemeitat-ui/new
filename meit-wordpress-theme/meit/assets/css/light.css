@@ -980,6 +980,30 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .hero--404 .search-field::placeholder {
 	color: var(--slate);
 }
+.meit-light .e404__guess-title {
+	color: var(--slate);
+}
+.meit-light .e404__guess-list a {
+	border-color: rgba(0, 131, 143, 0.2);
+	background: rgba(255, 255, 255, 0.86);
+	color: var(--ink);
+	box-shadow: 0 6px 20px rgba(10, 18, 32, 0.05);
+}
+.meit-light .e404__guess-list a:hover,
+.meit-light .e404__guess-list a:focus-visible {
+	border-color: var(--tq-deep);
+	background: #fff;
+}
+.meit-light .e404__guess-icon {
+	background: rgba(0, 131, 143, 0.1);
+	color: var(--tq-deep);
+}
+.meit-light .e404__guess-text small {
+	color: var(--slate);
+}
+.meit-light .e404__guess-arrow {
+	color: var(--tq-deep);
+}
 .meit-light .e404__links {
 	border-top-color: var(--line-tq);
 }

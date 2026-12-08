@@ -473,7 +473,8 @@ function meit_hero( $args = array() ) {
 /**
  * Buttons ausgeben.
  *
- * @param array $buttons Liste aus [ Text, URL, Variante ].
+ * @param array $buttons Liste aus [ Text, URL, Variante ]. Zusätze in der Variante: „phone“ (Hörer-Symbol),
+ *                       „needs-js“ (ohne JavaScript ausgeblendet).
  */
 function meit_buttons( $buttons ) {
 	if ( ! $buttons ) {
@@ -483,12 +484,14 @@ function meit_buttons( $buttons ) {
 	foreach ( $buttons as $b ) {
 		$is_phone = false !== strpos( $b[2], 'phone' );
 		printf(
-			'<a class="btn btn--%1$s" href="%2$s">%3$s<span>%4$s</span>%5$s</a>',
+			'<a class="btn btn--%1$s%6$s" href="%2$s">%3$s<span>%4$s</span>%5$s</a>',
 			esc_attr( strtok( $b[2], ' ' ) ),
 			esc_url( $b[1], array( 'http', 'https', 'tel', 'mailto' ) ),
 			$is_phone ? meit_icon( 'phone', 'btn-icon' ) : '', // phpcs:ignore WordPress.Security.EscapeOutput
 			esc_html( $b[0] ),
-			$is_phone ? '' : meit_icon( 'arrow-right', 'btn-arrow' ) // phpcs:ignore WordPress.Security.EscapeOutput
+			$is_phone ? '' : meit_icon( 'arrow-right', 'btn-arrow' ), // phpcs:ignore WordPress.Security.EscapeOutput
+			// Knöpfe, die nur mit JavaScript etwas tun (Chat öffnen), bleiben ohne JavaScript ausgeblendet.
+			false !== strpos( $b[2], 'needs-js' ) ? ' needs-js' : ''
 		);
 	}
 	echo '</div>';

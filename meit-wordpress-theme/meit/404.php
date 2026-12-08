@@ -1,7 +1,7 @@
 <?php
 /**
  * Seite nicht gefunden: dunkler Seitenkopf mit Netzwerk, „404“ mit Glitch-Effekt,
- * Suche, Telefon, KI-Assistent und die wichtigsten Seiten.
+ * Vorschläge passend zur aufgerufenen Adresse, Suche, Telefon, KI-Assistent und die wichtigsten Seiten.
  *
  * @package meit
  */
@@ -31,6 +31,23 @@ $meit_links = array(
 				<p class="e404__code" data-text="404" aria-hidden="true">404</p>
 				<h1 class="hero__title"><?php echo meit_hero_title_html( __( 'Diese Seite ist <em>nicht erreichbar.</em>', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
 				<p class="hero__lead"><?php esc_html_e( 'Vielleicht wurde sie verschoben, oder in der Adresse hat sich ein Tippfehler eingeschlichen. Suchen Sie hier weiter – oder fragen Sie uns direkt.', 'meit' ); ?></p>
+				<?php $meit_guess = function_exists( 'meit_404_suggestions' ) ? meit_404_suggestions() : array(); ?>
+				<?php if ( $meit_guess ) : ?>
+					<div class="e404__guess">
+						<p class="e404__guess-title" id="e404-guess"><?php esc_html_e( 'Meinten Sie vielleicht:', 'meit' ); ?></p>
+						<ul class="e404__guess-list" aria-labelledby="e404-guess">
+							<?php foreach ( $meit_guess as $meit_hit ) : ?>
+								<li>
+									<a href="<?php echo esc_url( $meit_hit['url'] ); ?>">
+										<span class="e404__guess-icon" aria-hidden="true"><?php echo meit_icon( $meit_hit['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+										<span class="e404__guess-text"><small><?php echo esc_html( $meit_hit['kind'] ); ?></small><strong><?php echo esc_html( $meit_hit['title'] ); ?></strong></span>
+										<?php echo meit_icon( 'arrow-right', 'e404__guess-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+									</a>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				<?php endif; ?>
 				<?php get_search_form(); ?>
 				<?php
 				$meit_buttons = array(
@@ -38,7 +55,7 @@ $meit_links = array(
 					array( meit_opt( 'phone' ), meit_phone_href(), 'ghost phone' ),
 				);
 				if ( function_exists( 'meit_chat_active' ) && meit_chat_active() ) {
-					$meit_buttons[] = array( __( 'KI-Assistent fragen', 'meit' ), '#ki-assistent', 'ghost' );
+					$meit_buttons[] = array( __( 'KI-Assistent fragen', 'meit' ), '#ki-assistent', 'ghost needs-js' );
 				}
 				meit_buttons( $meit_buttons );
 				?>

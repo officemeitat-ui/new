@@ -109,7 +109,7 @@ $meit_hits  = '' !== $meit_query && have_posts();
 		}
 		$meit_buttons = array( array( meit_opt( 'phone' ), meit_phone_href(), 'primary phone' ) );
 		if ( function_exists( 'meit_chat_active' ) && meit_chat_active() ) {
-			$meit_buttons[] = array( __( 'KI-Assistent fragen', 'meit' ), '#ki-assistent', 'ghost' );
+			$meit_buttons[] = array( __( 'KI-Assistent fragen', 'meit' ), '#ki-assistent', 'ghost needs-js' );
 		}
 		?>
 		<div class="search-empty">

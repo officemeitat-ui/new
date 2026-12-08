@@ -182,9 +182,16 @@ function meit_render_anfrage( $a = array() ) {
 		return esc_attr( $uid . '-' . $s );
 	};
 
+	// Sprungmarke #anfrage: nur setzen, wenn sie der Abschnitt rundherum nicht schon trägt – sonst stünde die ID doppelt auf der Seite.
+	$anchor = '';
+	if ( 1 === $count ) {
+		$host   = get_post();
+		$anchor = ( $host && false !== strpos( (string) $host->post_content, 'id="anfrage"' ) ) ? '' : ' id="anfrage"';
+	}
+
 	ob_start();
 	?>
-	<div class="meit-anfrage"<?php echo 1 === $count ? ' id="anfrage"' : ''; ?> data-anfrage data-af-rest="<?php echo esc_url( rest_url( 'meit/v1/anfrage' ) ); ?>" data-af-map="<?php echo esc_attr( wp_json_encode( $map ) ); ?>" data-af-phone="<?php echo esc_attr( $phone ); ?>" data-af-mail="<?php echo esc_attr( meit_opt( 'email' ) ); ?>">
+	<div class="meit-anfrage"<?php echo $anchor; // phpcs:ignore WordPress.Security.EscapeOutput ?> data-anfrage data-af-rest="<?php echo esc_url( rest_url( 'meit/v1/anfrage' ) ); ?>" data-af-map="<?php echo esc_attr( wp_json_encode( $map ) ); ?>" data-af-phone="<?php echo esc_attr( $phone ); ?>" data-af-mail="<?php echo esc_attr( meit_opt( 'email' ) ); ?>">
 		<?php if ( '' !== trim( (string) $a['title'] ) || '' !== trim( (string) $a['intro'] ) ) : ?>
 			<div class="meit-anfrage__head">
 				<?php if ( '' !== trim( (string) $a['title'] ) ) : ?>
@@ -415,10 +422,10 @@ function meit_anfrage_handle( array $in ) {
 	);
 
 	// Spam: verstecktes Feld ausgefüllt oder schneller als ein Mensch. So tun, als hätte es geklappt.
-	if ( '' !== trim( (string) ( isset( $in['website'] ) ? $in['website'] : '' ) ) ) {
+	if ( '' !== trim( meit_scalar( isset( $in['website'] ) ? $in['website'] : '' ) ) ) {
 		return $pass;
 	}
-	$ts = isset( $in['ts'] ) ? (string) $in['ts'] : '';
+	$ts = isset( $in['ts'] ) ? meit_scalar( $in['ts'] ) : '';
 	if ( preg_match( '/^(\d{9,11})\.([a-f0-9]{16})$/', $ts, $m ) && hash_equals( substr( hash_hmac( 'sha256', 'meit-anfrage|' . $m[1], wp_salt( 'nonce' ) ), 0, 16 ), $m[2] ) && time() - (int) $m[1] < 3 ) {
 		return $pass;
 	}
@@ -428,13 +435,13 @@ function meit_anfrage_handle( array $in ) {
 
 	$picked = array();
 	foreach ( (array) ( isset( $in['thema'] ) ? $in['thema'] : array() ) as $t ) {
-		$t = sanitize_key( (string) $t );
+		$t = sanitize_key( meit_scalar( $t ) );
 		if ( isset( $topics[ $t ] ) ) {
 			$picked[ $t ] = $topics[ $t ]['label'];
 		}
 	}
 	$get = function ( $key, $list ) use ( $in ) {
-		$v = isset( $in[ $key ] ) ? sanitize_key( (string) $in[ $key ] ) : '';
+		$v = isset( $in[ $key ] ) ? sanitize_key( meit_scalar( $in[ $key ] ) ) : '';
 		return isset( $list[ $v ] ) ? $v : '';
 	};
 	$wer     = $get( 'wer', $choices['wer'] );
@@ -442,12 +449,12 @@ function meit_anfrage_handle( array $in ) {
 	$eile    = $get( 'eile', $choices['eile'] );
 	$weg     = $get( 'weg', $choices['weg'] );
 	$weg     = $weg ? $weg : 'email';
-	$name    = mb_substr( sanitize_text_field( (string) ( isset( $in['name'] ) ? $in['name'] : '' ) ), 0, 80 );
-	$firma   = mb_substr( sanitize_text_field( (string) ( isset( $in['firma'] ) ? $in['firma'] : '' ) ), 0, 120 );
-	$email   = sanitize_email( (string) ( isset( $in['email'] ) ? $in['email'] : '' ) );
-	$tel     = mb_substr( sanitize_text_field( (string) ( isset( $in['tel'] ) ? $in['tel'] : '' ) ), 0, 30 );
-	$text    = mb_substr( sanitize_textarea_field( (string) ( isset( $in['nachricht'] ) ? $in['nachricht'] : '' ) ), 0, 3000 );
-	$consent = ! empty( $in['consent'] ) && '0' !== (string) $in['consent'] && 'false' !== (string) $in['consent'];
+	$name    = mb_substr( sanitize_text_field( meit_scalar( isset( $in['name'] ) ? $in['name'] : '' ) ), 0, 80 );
+	$firma   = mb_substr( sanitize_text_field( meit_scalar( isset( $in['firma'] ) ? $in['firma'] : '' ) ), 0, 120 );
+	$email   = sanitize_email( meit_scalar( isset( $in['email'] ) ? $in['email'] : '' ) );
+	$tel     = mb_substr( sanitize_text_field( meit_scalar( isset( $in['tel'] ) ? $in['tel'] : '' ) ), 0, 30 );
+	$text    = mb_substr( sanitize_textarea_field( meit_scalar( isset( $in['nachricht'] ) ? $in['nachricht'] : '' ) ), 0, 3000 );
+	$consent = ! empty( $in['consent'] ) && is_scalar( $in['consent'] ) && '0' !== (string) $in['consent'] && 'false' !== (string) $in['consent'];
 
 	$errors = array();
 	if ( ! $picked ) {
@@ -506,7 +513,7 @@ function meit_anfrage_handle( array $in ) {
 
 	$wer_text = $choices['wer'][ $wer ] . ( $groesse && 'privat' !== $wer ? ' (' . $choices['groesse'][ $groesse ] . ' Arbeitsplätze)' : '' );
 	$eile_txt = $choices['eile'][ $eile ][0] . ' – ' . $choices['eile'][ $eile ][1];
-	$page     = isset( $in['page'] ) ? esc_url_raw( (string) $in['page'] ) : '';
+	$page     = isset( $in['page'] ) ? esc_url_raw( meit_scalar( $in['page'] ) ) : '';
 	if ( $page && strtolower( (string) wp_parse_url( $page, PHP_URL_HOST ) ) !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
 		$page = '';
 	}
@@ -603,7 +610,7 @@ function meit_anfrage_post() {
 		return '' !== (string) $url && strtolower( (string) wp_parse_url( (string) $url, PHP_URL_HOST ) ) === $host;
 	};
 	// Zurück auf die Seite mit dem Formular: gesendete Seitenadresse, sonst Referer, sonst Startseite.
-	$page = isset( $_POST['page'] ) ? esc_url_raw( wp_unslash( $_POST['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+	$page = isset( $_POST['page'] ) ? esc_url_raw( meit_scalar( wp_unslash( $_POST['page'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$ref  = (string) wp_get_referer();
 	$back = $same( $page ) ? $page : ( $same( $ref ) ? $ref : home_url( '/' ) );
 	// Herkunft: Browser senden bei Formularen „Origin“; fehlt er, zählt der Referer.

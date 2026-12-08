@@ -162,15 +162,39 @@ add_filter(
 	}
 );
 
-// Suche und 404 nicht indexieren.
+// Suche, 404 und Datumsarchive nicht indexieren. Datumsarchive (/2026/, /2026/12/) wiederholen nur,
+// was im Ratgeber und in den Themen schon steht – in den Suchergebnissen sollen die Artikel selbst stehen.
 add_filter(
 	'wp_robots',
 	function ( $robots ) {
-		if ( meit_seo_fallback_enabled() && ( is_search() || is_404() ) ) {
+		if ( meit_seo_fallback_enabled() && ( is_search() || is_404() || is_date() ) ) {
 			$robots['noindex'] = true;
 			$robots['follow']  = true;
 		}
 		return $robots;
+	}
+);
+
+// Anhang-Seiten (eine eigene Seite je hochgeladenem Bild) sind leere Hüllen: weiter zum Beitrag, in dem
+// das Bild steckt, sonst direkt zur Datei. Neue WordPress-Installationen tun das von sich aus, ältere nicht.
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! is_attachment() || ! meit_seo_fallback_enabled() ) {
+			return;
+		}
+		$att    = get_queried_object();
+		$parent = $att instanceof WP_Post && $att->post_parent ? get_post( $att->post_parent ) : null;
+		$target = '';
+		if ( $parent && 'publish' === $parent->post_status && is_post_type_viewable( $parent->post_type ) ) {
+			$target = get_permalink( $parent );
+		} elseif ( $att instanceof WP_Post ) {
+			$target = wp_get_attachment_url( $att->ID );
+		}
+		if ( $target ) {
+			wp_safe_redirect( $target, 301 );
+			exit;
+		}
 	}
 );
 
@@ -654,6 +678,64 @@ add_action(
 		header( 'Content-Type: text/plain; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
 		echo 'voll' === $file ? meit_llms_full_txt() : meit_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput
+		exit;
+	}
+);
+
+/**
+ * /.well-known/security.txt (Standard RFC 9116): An wen wendet sich jemand, der auf dieser Website eine
+ * Sicherheitslücke entdeckt? Für einen IT-Sicherheits-Dienstleister gehört die Antwort an den dafür
+ * vorgesehenen Platz. Die Angaben kommen aus den Firmendaten des Themes; das Ablaufdatum („Expires“) wandert
+ * automatisch mit, damit die Datei nie veraltet. Liegt eine echte Datei am Server, hat sie Vorrang.
+ *
+ * @return string Inhalt, leer = keine Ausgabe.
+ */
+function meit_security_txt() {
+	$email = sanitize_email( (string) meit_opt( 'email' ) );
+	if ( ! $email ) {
+		return '';
+	}
+	$lines = array(
+		'# Sicherheitslücke auf dieser Website entdeckt? Bitte melden Sie sie uns direkt – danke.',
+		'# Found a security issue on this website? Please report it to us directly – thank you.',
+		'Contact: mailto:' . $email,
+	);
+	$phone = function_exists( 'meit_phone_href' ) ? (string) meit_phone_href() : '';
+	if ( 0 === strpos( $phone, 'tel:+' ) ) {
+		$lines[] = 'Contact: ' . $phone;
+	}
+	// Höchstens ein Jahr im Voraus (RFC 9116); auf den Monatsersten gerundet, damit sich die Datei nicht täglich ändert.
+	$lines[] = 'Expires: ' . gmdate( 'Y-m-01\T00:00:00\Z', strtotime( '+7 months' ) );
+	$lines[] = 'Preferred-Languages: de, en';
+	$lines[] = 'Canonical: ' . home_url( '/.well-known/security.txt' );
+	/**
+	 * Inhalt von /.well-known/security.txt anpassen; leerer Text schaltet die Datei ab.
+	 *
+	 * @param string $text Inhalt.
+	 */
+	return (string) apply_filters( 'meit_security_txt', implode( "\n", $lines ) . "\n" );
+}
+
+add_action(
+	'parse_request',
+	function () {
+		$path = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$base = untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
+		if ( $base . '/.well-known/security.txt' !== $path && $base . '/security.txt' !== $path ) {
+			return;
+		}
+		$text = meit_security_txt();
+		if ( '' === trim( $text ) ) {
+			return;
+		}
+		if ( $base . '/security.txt' === $path ) {
+			// Der Standard sieht die Datei unter /.well-known/ vor; die alte Kurzadresse leitet dorthin.
+			wp_safe_redirect( home_url( '/.well-known/security.txt' ), 301 );
+			exit;
+		}
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Robots-Tag: noindex' );
+		echo $text; // phpcs:ignore WordPress.Security.EscapeOutput
 		exit;
 	}
 );

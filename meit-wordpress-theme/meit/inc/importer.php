@@ -698,7 +698,7 @@ function meit_render_import_page() {
 			<p><label><input type="checkbox" name="meit_legal" value="1" checked> <?php esc_html_e( 'Impressum, Datenschutz, Cookie-Richtlinie und AGB auf die Vorlage „Rechtstext“ stellen (Inhalt bleibt unverändert)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_front" value="1" checked> <?php esc_html_e( 'Startseite als statische Seite festlegen', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_media" value="1" checked> <?php esc_html_e( 'Optimierte Bilder (WebP, mit Alt-Texten) in die Mediathek übernehmen und als Beitragsbilder setzen – liefert das Theme ein Bild in höherer Auflösung, wird die ältere Fassung in der Mediathek ersetzt (gleicher Dateiname)', 'meit' ); ?></label></p>
-			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365 absichern & sichern, Zwei-Faktor-Anmeldung, IT-Betreuer finden, IT-Offboarding, Windows 10 nach dem Support-Ende, CEO-Fraud & Rechnungsbetrug, Windows Server 2016: Support-Ende) als Entwurf anlegen – vorhandene Artikel bleiben unverändert; bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
+			<p><label><input type="checkbox" name="meit_posts" value="1" checked> <?php esc_html_e( 'Ratgeber-Artikel (Phishing, 3-2-1-Backup, Microsoft 365 absichern & sichern, Zwei-Faktor-Anmeldung, IT-Betreuer finden, IT-Offboarding, Windows 10 nach dem Support-Ende, CEO-Fraud & Rechnungsbetrug, Windows Server 2016: Support-Ende, IT-Jahrescheck) als Entwurf anlegen – vorhandene Artikel bleiben unverändert; bitte lesen und dann veröffentlichen', 'meit' ); ?></label></p>
 			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_publish_posts" value="1"> <?php esc_html_e( 'Ratgeber-Artikel sofort veröffentlichen statt als Entwurf', 'meit' ); ?></label></p>
 			<p style="margin-left:1.6rem"><label><input type="checkbox" name="meit_overwrite_posts" value="1"> <?php esc_html_e( 'Vorhandene Ratgeber-Artikel mit dem neuen Text überschreiben (alter Stand bleibt als Revision; nur wenn Sie die Artikel nicht selbst geändert haben)', 'meit' ); ?></label></p>
 			<p><label><input type="checkbox" name="meit_glossary" value="1" checked> <?php
@@ -759,6 +759,84 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 				WP_CLI::log( $line );
 			}
 			WP_CLI::success( 'ME-IT Inhalte eingerichtet.' );
-		}
+		},
+		array(
+			'shortdesc' => 'Spielt die Inhalte des ME-IT-Themes ein: Seiten, Menüs, Bilder, Ratgeber-Artikel und IT-Lexikon. Vorhandenes bleibt ohne --overwrite… unverändert.',
+			'synopsis'  => array(
+				array(
+					'type'        => 'assoc',
+					'name'        => 'pages',
+					'optional'    => true,
+					'description' => 'Nur diese Seiten einspielen: Kurzadressen mit Komma getrennt, „front“ für die Startseite. Ohne Angabe: alle.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'overwrite',
+					'optional'    => true,
+					'description' => 'Vorhandene Seiten mit dem Stand des Themes überschreiben (eigene Änderungen an diesen Seiten gehen verloren).',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'skip-menus',
+					'optional'    => true,
+					'description' => 'Menüs nicht anlegen oder zuweisen.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'skip-media',
+					'optional'    => true,
+					'description' => 'Mitgelieferte Bilder nicht in die Mediathek laden.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'posts',
+					'optional'    => true,
+					'description' => 'Ratgeber-Artikel auch dann einspielen, wenn mit --pages nur einzelne Seiten gewählt sind.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'skip-posts',
+					'optional'    => true,
+					'description' => 'Keine Ratgeber-Artikel einspielen.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'publish-posts',
+					'optional'    => true,
+					'description' => 'Neue Ratgeber-Artikel sofort veröffentlichen statt als Entwurf anzulegen.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'overwrite-posts',
+					'optional'    => true,
+					'description' => 'Vorhandene Ratgeber-Artikel mit dem Stand des Themes überschreiben.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'glossary',
+					'optional'    => true,
+					'description' => 'IT-Lexikon auch dann einspielen, wenn mit --pages nur einzelne Seiten gewählt sind.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'skip-glossary',
+					'optional'    => true,
+					'description' => 'Keine Lexikon-Begriffe einspielen.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'overwrite-glossary',
+					'optional'    => true,
+					'description' => 'Vorhandene Lexikon-Begriffe mit dem neuen Text überschreiben.',
+				),
+				array(
+					'type'        => 'flag',
+					'name'        => 'impressum',
+					'optional'    => true,
+					'description' => 'Impressum-Entwurf nach österreichischem Recht einsetzen. Achtung: ersetzt den Text einer vorhandenen Impressum-Seite (der alte Stand bleibt als Revision erhalten); ohne vorhandene Seite entsteht ein Entwurf.',
+				),
+			),
+			'longdesc'  => "## BEISPIELE\n\n    # Nach einem Theme-Update: neue Seiten, Artikel und Begriffe ergänzen, Menüs nicht anfassen\n    wp meit import --skip-menus --publish-posts\n\n    # Nur eine Seite neu einspielen\n    wp meit import --pages=it-notfall --overwrite --skip-menus",
+		)
 	);
 }

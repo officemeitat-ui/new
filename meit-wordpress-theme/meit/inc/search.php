@@ -344,3 +344,95 @@ function meit_search_mark( $text, $query ) {
 	}
 	return $out;
 }
+
+/* ---------- Vorschläge auf der 404-Seite ---------- */
+
+/**
+ * Passende Seiten und Artikel zur aufgerufenen, nicht gefundenen Adresse.
+ *
+ * Die Wörter der Adresse (/leistungen/firewall-angebot/ → „leistungen“, „firewall“, „angebot“) werden mit
+ * Adresse, Titel und Zwischenüberschriften aller Seiten und Ratgeber-Artikel verglichen – auch mit kleinem
+ * Tippfehler. So landet niemand in der Sackgasse, wenn ein alter Link oder ein Verschreiber nicht mehr passt.
+ *
+ * @param int $max Höchstzahl.
+ * @return array[] Je Vorschlag: title, url, kind, icon.
+ */
+function meit_404_suggestions( $max = 3 ) {
+	if ( empty( $_SERVER['REQUEST_URI'] ) ) {
+		return array();
+	}
+	$path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+	$path = meit_search_norm( rawurldecode( $path ) );
+	$base = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+	if ( strlen( $base ) > 1 && 0 === strpos( $path, $base ) ) {
+		$path = substr( $path, strlen( $base ) );
+	}
+	// Füllwörter und technische Reste, die nichts über das gesuchte Thema sagen.
+	$stop  = array( 'www', 'html', 'htm', 'php', 'asp', 'aspx', 'index', 'home', 'seite', 'seiten', 'page', 'pages', 'und', 'oder', 'der', 'die', 'das', 'den', 'dem', 'ein', 'eine', 'fuer', 'mit', 'von', 'bei', 'zum', 'zur', 'the', 'and', 'for', 'category', 'kategorie', 'tag', 'author', 'feed', 'amp', 'content', 'uploads', 'themes', 'plugins', 'includes', 'admin', 'login', 'meit' );
+	$words = array();
+	foreach ( preg_split( '/[^a-z0-9]+/', $path, -1, PREG_SPLIT_NO_EMPTY ) as $w ) {
+		if ( strlen( $w ) >= 3 && ! ctype_digit( $w ) && ! in_array( $w, $stop, true ) ) {
+			$words[ $w ] = true;
+		}
+	}
+	$words = array_slice( array_keys( $words ), 0, 6 );
+	if ( ! $words ) {
+		return array();
+	}
+
+	$found = array();
+	foreach ( meit_search_index() as $n => $item ) {
+		if ( ! isset( $item['k'], $item['u'], $item['t'] ) || ! in_array( $item['k'], array( 'Seite', 'Ratgeber' ), true ) ) {
+			continue;
+		}
+		$slug   = preg_split( '/[^a-z0-9]+/', meit_search_norm( (string) wp_parse_url( $item['u'], PHP_URL_PATH ) ), -1, PREG_SPLIT_NO_EMPTY );
+		$title  = preg_split( '/[^a-z0-9]+/', meit_search_norm( $item['t'] ), -1, PREG_SPLIT_NO_EMPTY );
+		$tokens = array_merge( $slug, $title );
+		$more   = meit_search_norm( ( isset( $item['d'] ) ? $item['d'] : '' ) . ' ' . ( isset( $item['key'] ) ? $item['key'] : '' ) );
+		$score  = 0;
+		foreach ( $words as $w ) {
+			$best = 0;
+			foreach ( $tokens as $t ) {
+				if ( $t === $w ) {
+					$best = 4;
+					break;
+				}
+				// Wortanfang („firewall“ ↔ „firewalls“, „backup“ ↔ „backups“) oder Teil eines zusammengesetzten Worts.
+				if ( strlen( $w ) >= 4 && strlen( $t ) >= 4 && ( 0 === strpos( $t, $w ) || 0 === strpos( $w, $t ) ) ) {
+					$best = max( $best, 3 );
+				} elseif ( strlen( $w ) >= 5 && false !== strpos( $t, $w ) ) {
+					$best = max( $best, 2 );
+				} elseif ( strlen( $w ) >= 5 && abs( strlen( $t ) - strlen( $w ) ) <= 2 && levenshtein( $w, $t ) <= ( strlen( $w ) >= 8 ? 2 : 1 ) ) {
+					// Tippfehler: ein vertauschter, fehlender oder falscher Buchstabe.
+					$best = max( $best, 2 );
+				}
+			}
+			if ( ! $best && strlen( $w ) >= 5 && false !== strpos( $more, $w ) ) {
+				$best = 1;
+			}
+			$score += $best;
+		}
+		if ( $score >= 2 ) {
+			$found[] = array(
+				'score' => $score * 100 - $n, // bei gleicher Punktzahl gilt die Reihenfolge des Index (Menüseiten zuerst)
+				'title' => $item['t'],
+				'url'   => $item['u'],
+				'kind'  => 'Ratgeber' === $item['k'] ? __( 'Ratgeber', 'meit' ) : __( 'Seite', 'meit' ),
+				'icon'  => isset( $item['i'] ) ? $item['i'] : 'file-check',
+			);
+		}
+	}
+	usort(
+		$found,
+		function ( $a, $b ) {
+			return $b['score'] - $a['score'];
+		}
+	);
+	/**
+	 * Vorschläge auf der 404-Seite anpassen oder abschalten (leere Liste).
+	 *
+	 * @param array[] $found Vorschläge, beste zuerst.
+	 * @param string[] $words Ausgewertete Wörter der Adresse.
+	 */
+	return (array) apply_filters( 'meit_404_suggestions', array_slice( $found, 0, max( 0, (int) $max ) ), $words );
+}

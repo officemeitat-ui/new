@@ -156,7 +156,7 @@ function meit_content_glossary() {
 			'also'  => 'Datenschutz-Grundverordnung',
 			'short' => 'Die Datenschutz-Grundverordnung der EU: Sie regelt, wie personenbezogene Daten verarbeitet und geschützt werden müssen.',
 			'text'  => 'Für die IT heißt das unter anderem: Daten müssen durch passende technische und organisatorische Maßnahmen geschützt werden – etwa Zugriffsrechte, Verschlüsselung, Backups und aktuelle Systeme (Art. 32 DSGVO). Kommt es zu einer Datenschutzverletzung, muss sie unverzüglich und möglichst binnen 72 Stunden der Datenschutzbehörde gemeldet werden, außer sie führt voraussichtlich zu keinem Risiko für die Betroffenen (Art. 33 DSGVO).',
-			'link'  => '',
+			'link'  => 'post:it-jahrescheck',
 		),
 		'edr'                          => array(
 			'title' => 'EDR',

@@ -266,7 +266,7 @@ function meit_related_posts( $post, $count = 3 ) {
  */
 function meit_page_guides_map() {
 	$map = array(
-		'services'                          => array( 'it-betreuer-finden', 'windows-server-2016-support-ende', 'it-offboarding-checkliste' ),
+		'services'                          => array( 'it-betreuer-finden', 'it-jahrescheck', 'windows-server-2016-support-ende' ),
 		'windows-server-office-365'         => array( 'windows-server-2016-support-ende', 'microsoft-365-absichern', 'microsoft-365-backup' ),
 		'securepoint-firewall-it-security'  => array( 'phishing-erkennen', 'zwei-faktor-anmeldung', 'ceo-fraud-rechnungsbetrug' ),
 		'edr-mdr-soc'                       => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'zwei-faktor-anmeldung' ),
@@ -275,15 +275,15 @@ function meit_page_guides_map() {
 		'hardware-verkauf'                  => array( 'windows-10-support-ende', 'windows-server-2016-support-ende' ),
 		'it-fuer-ordinationen'              => array( 'backup-3-2-1-regel', 'phishing-erkennen', 'it-betreuer-finden' ),
 		'neugruender'                       => array( 'it-betreuer-finden', 'microsoft-365-absichern', 'zwei-faktor-anmeldung' ),
-		'it-risikoanalyse-fuer-unternehmen' => array( 'backup-3-2-1-regel', 'microsoft-365-absichern', 'it-offboarding-checkliste' ),
-		'it-betreuung-tennengau'            => array( 'it-betreuer-finden', 'windows-server-2016-support-ende', 'windows-10-support-ende' ),
+		'it-risikoanalyse-fuer-unternehmen' => array( 'it-jahrescheck', 'backup-3-2-1-regel', 'microsoft-365-absichern' ),
+		'it-betreuung-tennengau'            => array( 'it-betreuer-finden', 'it-jahrescheck', 'windows-server-2016-support-ende' ),
 		'cyberversicherung'                 => array( 'zwei-faktor-anmeldung', 'backup-3-2-1-regel', 'ceo-fraud-rechnungsbetrug' ),
 		'it-notfall'                        => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'backup-3-2-1-regel' ),
 		'privatkunden'                      => array( 'windows-10-support-ende', 'phishing-erkennen', 'zwei-faktor-anmeldung' ),
 		'pc-laptop-service'                 => array( 'windows-10-support-ende', 'phishing-erkennen' ),
 		'backup-datensicherheit'            => array( 'backup-3-2-1-regel', 'windows-10-support-ende' ),
 		// Selbsttests: der Artikel zum Thema als nächster Schritt.
-		'it-sicherheitscheck'               => array( 'zwei-faktor-anmeldung', 'backup-3-2-1-regel', 'phishing-erkennen' ),
+		'it-sicherheitscheck'               => array( 'it-jahrescheck', 'zwei-faktor-anmeldung', 'backup-3-2-1-regel' ),
 		'support-ende-check'                => array( 'windows-server-2016-support-ende', 'windows-10-support-ende' ),
 		'phishing-test'                     => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'zwei-faktor-anmeldung' ),
 		'passwort-check'                    => array( 'zwei-faktor-anmeldung', 'phishing-erkennen', 'it-offboarding-checkliste' ),

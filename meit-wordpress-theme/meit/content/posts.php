@@ -41,6 +41,188 @@ function meit_content_posts() {
 		);
 	};
 
+	/* ------------------------------------------------------------------ IT-Jahrescheck */
+
+	$posts['it-jahrescheck'] = array(
+		'title'    => 'IT-Jahrescheck: 10 Punkte, die jeder Betrieb einmal im Jahr prüfen sollte',
+		'category' => array( 'IT-Betreuung', 'it-betreuung' ),
+		'image'    => 'ratgeber-it-jahrescheck',
+		'excerpt'  => 'Einmal im Jahr die IT von vorne bis hinten durchgehen: Geräte und Updates, Datensicherung, Benutzerkonten, Passwörter, E-Mail-Domain, Firewall, Notfallplan, Verträge und das Wissen im Team. Eine Checkliste in zehn Punkten – mit kostenlosen Selbsttests zu den wichtigsten davon.',
+		'meta'     => array(
+			'_meit_seo_title' => 'IT-Jahrescheck: Checkliste in 10 Punkten | ME-IT',
+			'_meit_meta_desc' => 'Einmal im Jahr die IT prüfen: Updates, Backup, Benutzerkonten, Passwörter, Firewall und Notfallplan. Checkliste in 10 Punkten mit kostenlosen Selbsttests.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'Ein <strong>IT-Jahrescheck</strong> ist ein fixer Termin, an dem Sie die IT Ihres Betriebs einmal im Jahr von vorne bis hinten durchgehen. Zehn Punkte gehören dazu: <strong>Geräte und Software, Updates, Datensicherung, Benutzerkonten, Passwörter und Zwei-Faktor-Anmeldung, E-Mail und Domain, Firewall und WLAN, Notfallplan, Verträge und Lizenzen sowie das Wissen im Team.</strong> Am Ende steht eine Seite mit dem, was aufgefallen ist – und wer es bis wann erledigt.' ),
+			meit_b_p( 'Viele IT-Probleme kündigen sich an: ein Server, für den es bald keine Updates mehr gibt. Ein Backup, das seit Wochen Fehler meldet. Das Benutzerkonto einer Mitarbeiterin, die längst nicht mehr im Betrieb ist. Im Alltag schaut niemand hin, weil ja alles läuft. Der Jahrescheck ist der Termin, an dem jemand hinschaut.' ),
+			meit_b_p( 'Dazu kommt die DSGVO: Sie verlangt in Art. 32 ein Verfahren, mit dem die Wirksamkeit der Schutzmaßnahmen <strong>regelmäßig überprüft</strong> wird. Wie oft, legt die Verordnung nicht fest. Einmal im Jahr ist aus unserer Sicht das Mindeste.' ),
+			meit_b_h( 'Die 10 Punkte im Überblick' ),
+			meit_b_table(
+				array( 'Punkt', 'Die Frage dahinter', 'Hilft beim Prüfen' ),
+				array(
+					array( '<strong>1. Geräte und Software</strong>', 'Bekommt alles noch Sicherheitsupdates?', '<a href="' . $home . '/support-ende-check/">Support-Ende-Check</a>' ),
+					array( '<strong>2. Updates</strong>', 'Werden sie wirklich installiert – auch auf Router, Firewall und Drucker?', '<a href="' . $home . '/sicherheitswarnungen/">Aktuelle Warnungen</a>' ),
+					array( '<strong>3. Datensicherung</strong>', 'Läuft das Backup, und lässt es sich zurückspielen?', '<a href="' . $home . '/backup-check/">Backup-Check</a>' ),
+					array( '<strong>4. Benutzerkonten</strong>', 'Gehört zu jedem Konto noch eine Person, die es braucht?', '<a href="{{post:it-offboarding-checkliste}}">Offboarding-Checkliste</a>' ),
+					array( '<strong>5. Passwörter und Zwei-Faktor</strong>', 'Sind die wichtigen Zugänge doppelt abgesichert?', '<a href="' . $home . '/passwort-check/">Passwort-Check</a>' ),
+					array( '<strong>6. E-Mail und Domain</strong>', 'Kann jemand in Ihrem Namen E-Mails verschicken?', '<a href="' . $home . '/e-mail-check/">E-Mail-Check</a>' ),
+					array( '<strong>7. Firewall, Fernzugriff, WLAN</strong>', 'Was ist aus dem Internet erreichbar?', '<a href="' . $home . '/it-sicherheitscheck/">IT-Sicherheits-Check</a>' ),
+					array( '<strong>8. Notfallplan</strong>', 'Weiß jeder, wen er anruft, wenn nichts mehr geht?', '<a href="' . $home . '/it-notfall/">Seite IT-Notfall</a>' ),
+					array( '<strong>9. Verträge und Lizenzen</strong>', 'Was läuft im kommenden Jahr aus?', '<a href="' . $home . '/cyberversicherung/">Versicherungs-Check</a>' ),
+					array( '<strong>10. Wissen im Team</strong>', 'Erkennen alle eine gefälschte E-Mail?', '<a href="' . $home . '/phishing-test/">Phishing-Test</a>' ),
+				),
+				'Die zehn Punkte des IT-Jahreschecks. Die Selbsttests sind kostenlos und laufen ohne Anmeldung.',
+				'meit-compare meit-compare--plain',
+				''
+			),
+			meit_b_h( '1. Geräte und Software: Was läuft, und bekommt es noch Updates?' ),
+			meit_b_p( 'Am Anfang steht eine Liste: alle PCs, Notebooks und Server, dazu Firewall, Netzwerkspeicher und Drucker – und was darauf läuft. Entscheidend ist, ob der Hersteller noch Sicherheitsupdates liefert. <a href="{{post:windows-10-support-ende}}">Windows 10</a> bekommt seit 14. Oktober 2025 keine regulären Updates mehr, dasselbe gilt für Office 2016 und Office 2019. Für <a href="{{post:windows-server-2016-support-ende}}">Windows Server 2016</a> ist am 12. Jänner 2027 Schluss.' ),
+			$todo(
+				array(
+					'Geräteliste auf den neuesten Stand bringen: Was ist dazugekommen, was ist weg?',
+					'Die Windows-Version auf jedem Gerät prüfen: Windows-Taste + R drücken und winver eingeben',
+					'Im <a href="' . $home . '/support-ende-check/">Support-Ende-Check</a> nachsehen, was im kommenden Jahr ausläuft, und den Tausch einplanen',
+					'Ausgemusterte Geräte nicht einfach weggeben: Datenträger vorher sicher löschen oder vernichten lassen',
+				)
+			),
+			meit_b_h( '2. Updates: Werden sie wirklich installiert?' ),
+			meit_b_p( 'Dass Updates eingeschaltet sind, heißt noch nicht, dass sie ankommen. Ein PC, der nie neu gestartet wird, schiebt sie vor sich her. Und manche Geräte werden gern vergessen: Auch Router, Firewall, WLAN-Zugangspunkte, Netzwerkspeicher, Drucker und Kameras haben eine Software, in der Lücken stecken können. Für welche Lücken es gerade Warnungen gibt, zeigen die <a href="' . $home . '/sicherheitswarnungen/">aktuellen Sicherheitswarnungen</a> von CERT.at.' ),
+			$todo(
+				array(
+					'Auf jedem PC unter „Windows Update“ nachsehen, wann zuletzt etwas installiert wurde',
+					'Browser, PDF-Programm und Branchensoftware auf den aktuellen Stand bringen',
+					'Die Firmware von Router, Firewall, WLAN, Netzwerkspeicher und Druckern prüfen',
+					'Was sich nicht mehr aktualisieren lässt: vom Internet trennen oder ersetzen',
+				)
+			),
+			meit_b_h( '3. Datensicherung: Lässt sie sich zurückspielen?' ),
+			meit_b_p( 'Ein Backup ist erst dann etwas wert, wenn das Zurückspielen funktioniert. Spielen Sie deshalb einmal im Jahr probeweise etwas zurück: eine einzelne Datei, ein Postfach und – wenn möglich – einen ganzen Server. Prüfen Sie auch, ob alles Neue in der Sicherung landet: der neue Ordner, das neue Programm, die Daten in Microsoft 365. Wie gut Ihre Sicherung aufgestellt ist, zeigt der <a href="' . $home . '/backup-check/">Backup-Check</a>. Den Hintergrund erklärt der Artikel zur <a href="{{post:backup-3-2-1-regel}}">3-2-1-Regel</a>.' ),
+			$todo(
+				array(
+					'Die Protokolle der letzten Wochen ansehen: Gab es Fehler oder Warnungen?',
+					'Eine Wiederherstellung testen und aufschreiben, wie lange sie gedauert hat',
+					'Prüfen, ob eine Kopie außer Haus liegt und ob eine Kopie vor dem Löschen geschützt ist',
+					'Microsoft 365 nicht vergessen: <a href="{{post:microsoft-365-backup}}">Papierkorb und Cloud sind kein Backup</a>',
+				)
+			),
+			meit_b_tip( 'Machen Sie den Rückspieltest zuerst. Stellt sich dabei heraus, dass die Sicherung nicht funktioniert, hat alles andere Zeit bis morgen.' ),
+			meit_b_h( '4. Benutzerkonten: Wer hat worauf Zugriff?' ),
+			meit_b_p( 'Konten sammeln sich an: die Praktikantin vom Sommer, der frühere Mitarbeiter, das Testkonto von der Einrichtung. Jedes davon ist eine Tür, auf die niemand mehr schaut. Was beim Austritt alles zu erledigen ist, steht in der <a href="{{post:it-offboarding-checkliste}}">Offboarding-Checkliste</a>.' ),
+			$todo(
+				array(
+					'Alle Konten durchgehen: Windows-Anmeldung, Microsoft 365, Branchensoftware, Fernzugriff',
+					'Konten ohne Person sperren oder löschen',
+					'Administrator-Rechte prüfen: Wer hat sie, und wer braucht sie wirklich?',
+					'Gemeinsam genutzte Zugänge durch persönliche ersetzen, wo es geht',
+					'Freigaben nach außen ansehen: geteilte Ordner und Links in OneDrive und SharePoint',
+				)
+			),
+			meit_b_h( '5. Passwörter und Zwei-Faktor-Anmeldung' ),
+			meit_b_p( 'Für E-Mail, Microsoft 365, Bankzugang, Fernzugriff und alle Administrator-Konten reicht ein Passwort allein nicht. Prüfen Sie, ob die <a href="{{post:zwei-faktor-anmeldung}}">Zwei-Faktor-Anmeldung</a> überall eingeschaltet ist – für alle im Betrieb, ohne Ausnahmen. Welche Einstellungen in Microsoft 365 dazugehören, lesen Sie im Artikel <a href="{{post:microsoft-365-absichern}}">Microsoft 365 absichern</a>.' ),
+			$todo(
+				array(
+					'Zwei-Faktor-Anmeldung für jedes Konto prüfen',
+					'Passwörter aus Excel-Listen und von Zetteln in einen Passwort-Manager übertragen',
+					'Passwörter ändern, die mehrere Personen kennen oder die ein früherer Mitarbeiter kannte',
+					'Den Notfall regeln: Wer kommt an die wichtigsten Zugangsdaten, wenn die Chefin oder der Chef ausfällt?',
+					'Im <a href="' . $home . '/passwort-check/">Passwort-Check</a> ausprobieren, wie lange ein Passwort einem Angriff standhält – am besten mit einem ähnlich aufgebauten Beispiel statt mit dem echten',
+				)
+			),
+			meit_b_h( '6. E-Mail und Domain' ),
+			meit_b_p( 'Mit drei Einträgen bei Ihrer Domain – SPF, DKIM und DMARC – legen Sie fest, wer in Ihrem Namen E-Mails verschicken darf. Fehlen sie, lässt sich Ihre Adresse leichter fälschen. Kommt im Lauf des Jahres ein neuer Dienst dazu, etwa ein Newsletter-Programm oder eine neue Rechnungssoftware, müssen die Einträge nachgezogen werden. Der <a href="' . $home . '/e-mail-check/">E-Mail-Check</a> zeigt den Stand Ihrer Domain, der <a href="' . $home . '/website-check/">Website-Check</a> prüft Verschlüsselung und Zertifikat Ihrer Website.' ),
+			$todo(
+				array(
+					'E-Mail-Check und Website-Check für die eigene Domain machen',
+					'Nachsehen, auf wen die Domain registriert ist und wer die Zugangsdaten zum Anbieter hat',
+					'Ablaufdaten von Domain und Zertifikaten in den Kalender eintragen',
+					'Weiterleitungen und Regeln in den Postfächern ansehen: Gibt es welche, die niemand kennt?',
+				)
+			),
+			meit_b_h( '7. Firewall, Fernzugriff und WLAN' ),
+			meit_b_p( 'Was vor Jahren einmal schnell freigeschaltet wurde, ist oft noch offen. Jede Freigabe von außen gehört einmal im Jahr hinterfragt. Der Remotedesktop (RDP) darf nie direkt aus dem Internet erreichbar sein – Fernzugriff läuft über ein VPN. Mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Sicherheit</a> und <a href="' . $home . '/netzwerk-wlan-loesungen/">Netzwerk &amp; WLAN</a>.' ),
+			$todo(
+				array(
+					'Freigaben und Portweiterleitungen an der Firewall durchgehen und Unnötiges schließen',
+					'VPN-Zugänge prüfen: Wer hat einen, und wer braucht ihn noch?',
+					'Ein eigenes WLAN für Gäste einrichten, getrennt vom Firmennetz',
+					'Das WLAN-Passwort ändern, wenn es viele kennen',
+					'Lizenz und Laufzeit der Firewall prüfen, damit sie weiter Updates bekommt',
+				)
+			),
+			meit_b_h( '8. Notfallplan: ein Blatt Papier genügt' ),
+			meit_b_p( 'Wenn nichts mehr geht, ist keine Zeit zum Suchen. Ein Blatt genügt: Wen rufen wir an? Was tun wir zuerst? Ausgedruckt, weil im Ernstfall vielleicht kein PC mehr läuft. Die wichtigsten Sofortmaßnahmen stehen auf unserer Seite zum <a href="' . $home . '/it-notfall/">IT-Notfall</a>.' ),
+			$todo(
+				array(
+					'Telefonnummern aktualisieren: IT-Betreuer, Bank, Versicherung, Internet-Anbieter',
+					'Das Blatt ausdrucken und dort aufhängen, wo es jeder findet',
+					'Mit dem Team durchsprechen: betroffene Geräte vom Netzwerk trennen, aber nicht ausschalten – und sofort melden',
+					'Festhalten, welche Programme und Daten der Betrieb als Erstes wieder braucht',
+				)
+			),
+			meit_b_h( '9. Verträge, Lizenzen und Versicherung' ),
+			meit_b_p( 'Einmal im Jahr lohnt sich der Blick auf alles, was abläuft oder laufend Geld kostet: Lizenzen, Wartungsverträge, Garantien, Domains. Haben Sie eine <a href="' . $home . '/cyberversicherung/">Cyberversicherung</a>, vergleichen Sie Ihre Angaben im Antrag mit dem heutigen Stand: Was dort mit „Ja“ beantwortet wurde – etwa Zwei-Faktor-Anmeldung oder regelmäßige Backups –, sollte auch heute stimmen.' ),
+			$todo(
+				array(
+					'Microsoft-365-Lizenzen mit der Liste der Mitarbeiterinnen und Mitarbeiter abgleichen',
+					'Garantie und Wartung von Server und Firewall prüfen',
+					'Dienstleister, die Daten für Sie verarbeiten: Gibt es jeweils eine Vereinbarung zur Auftragsverarbeitung?',
+					'Alte Daten aufräumen – aber Fristen beachten: Bücher, Aufzeichnungen und Belege sind in der Regel sieben Jahre aufzubewahren (§ 132 BAO)',
+				)
+			),
+			meit_b_h( '10. Wissen im Team' ),
+			meit_b_p( 'Die beste Technik hilft wenig, wenn jemand auf den falschen Link klickt. Eine kurze Auffrischung einmal im Jahr bringt viel: Woran erkenne ich eine <a href="{{post:phishing-erkennen}}">gefälschte E-Mail</a>? Was mache ich, wenn mir etwas komisch vorkommt? Wichtig ist, dass sich niemand genieren muss, einen Fehler zu melden.' ),
+			$todo(
+				array(
+					'Den <a href="' . $home . '/phishing-test/">Phishing-Test</a> gemeinsam im Team machen',
+					'Die Regel für Zahlungen wiederholen: Bankverbindungen werden nur nach einem Rückruf geändert – mehr dazu im Artikel über <a href="{{post:ceo-fraud-rechnungsbetrug}}">Rechnungsbetrug</a>',
+					'Klären, wer neuen Kolleginnen und Kollegen die Regeln am ersten Tag erklärt',
+				)
+			),
+			meit_b_h( 'Das Ergebnis festhalten' ),
+			meit_b_p( 'Schreiben Sie auf, wann Sie geprüft haben, was aufgefallen ist und wer was bis wann erledigt. Eine Seite reicht. Sie hat drei Vorteile:' ),
+			meit_b_list(
+				array(
+					'<strong>Nächstes Jahr</strong> wissen Sie, wo Sie stehen, und müssen nicht von vorne anfangen.',
+					'<strong>Gegenüber einer Cyberversicherung</strong> können Sie zeigen, was eingerichtet ist.',
+					'<strong>Nach der DSGVO</strong> können Sie belegen, dass Sie Ihre Schutzmaßnahmen regelmäßig überprüfen.',
+				)
+			),
+			meit_b_note( '„Weiß ich nicht“ ist auch ein Ergebnis. Schreiben Sie solche Punkte genauso auf wie die erledigten – oft sind es die wichtigsten. Geklärt werden sie dann mit dem IT-Betreuer.' ),
+			meit_b_h( 'Wann ist der beste Zeitpunkt?' ),
+			meit_b_p( 'Jeder fixe Termin ist besser als keiner. Gut eignen sich ruhige Wochen, etwa rund um den Jahreswechsel oder im Sommer. Tragen Sie den Termin als jährliche Serie in den Kalender ein. Ein zusätzlicher Durchgang lohnt sich nach größeren Änderungen: neuer Server, Übersiedlung, neue Branchensoftware oder ein Wechsel im Team.' ),
+			meit_b_h( 'Häufige Fragen zum IT-Jahrescheck' ),
+			meit_b_faq(
+				array(
+					array( 'Wie lange dauert ein IT-Jahrescheck?', 'Das hängt von der Größe des Betriebs ab und davon, wie gut die Unterlagen sind. Beim ersten Mal dauert es am längsten, weil die Listen erst entstehen. Ab dem zweiten Jahr vergleichen Sie nur noch mit dem Vorjahr.' ),
+					array( 'Kann ich den Check selbst machen?', 'Vieles ja: Geräteliste, Benutzerkonten, Lizenzen und Notfallblatt kennen Sie selbst am besten, und die Selbsttests auf dieser Website laufen ohne Anmeldung. Für Firewall, Server und den Test der Wiederherstellung braucht es jemanden mit Administrator-Zugang und Erfahrung.' ),
+					array( 'Ist ein jährlicher IT-Check gesetzlich vorgeschrieben?', 'Einen „IT-Jahrescheck“ kennt das Gesetz nicht. Die DSGVO verlangt aber in Art. 32 ein Verfahren, mit dem die Wirksamkeit der Schutzmaßnahmen regelmäßig überprüft wird. Wie oft, lässt sie offen. Ob für Ihren Betrieb zusätzlich die Pflichten aus NIS-2 gelten, zeigt der NIS2-Check auf dieser Website.' ),
+					array( 'Was ist der Unterschied zum IT-Sicherheits-Check auf dieser Website?', 'Der IT-Sicherheits-Check ist ein Selbsttest mit zehn Fragen und gibt in zwei Minuten eine erste Einschätzung. Der Jahrescheck geht weiter: Dabei wird wirklich nachgesehen – an den Geräten, in den Konten und in der Sicherung.' ),
+					array( 'Was mache ich mit Punkten, die ich nicht beantworten kann?', 'Aufschreiben und nachfragen. Wer zum Beispiel nicht weiß, ob das Backup zurückgespielt werden kann, hat damit schon den wichtigsten Punkt für die Liste gefunden.' ),
+					array( 'Macht ME-IT den Jahrescheck für uns?', 'Ja. Für Betriebe und Ordinationen in Hallein, Salzburg und im Tennengau gehen wir die Punkte gemeinsam mit Ihnen durch, halten das Ergebnis schriftlich fest und sagen Ihnen, was dringend ist und was warten kann.' ),
+				)
+			),
+			meit_b_p( 'Sie möchten die zehn Punkte nicht alleine durchgehen? Wir sehen uns Ihre IT an und sagen Ihnen ehrlich, wo Sie stehen.' ),
+			meit_b_buttons(
+				array(
+					array( 'Jahrescheck anfragen', $home . '/contact/' ),
+					array( 'Alle kostenlosen IT-Tools', $home . '/it-sicherheit-testen/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'Datenschutz-Grundverordnung (DSGVO), Art. 32: Sicherheit der Verarbeitung', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
+					array( 'Unternehmensserviceportal (USP): Aufbewahrungspflicht', 'https://www.usp.gv.at/steuern-finanzen/steuerliche-gewinnermittlung/weitere-informationen-zur-steuerlichen-gewinnermittlung/betriebliches-rechnungswesen/aufbewahrungspflicht.html' ),
+					array( 'Microsoft: Ende des Supports für Windows 10', 'https://www.microsoft.com/de-at/windows/end-of-support' ),
+					array( 'Microsoft Support: End of support for Office 2016 and Office 2019', 'https://support.microsoft.com/KB/5002369' ),
+					array( 'Microsoft Learn: Windows Server 2016 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/windows-server-2016' ),
+					array( 'CERT.at: Warnungen', 'https://www.cert.at/de/meldungen/warnungen/' ),
+				)
+			)
+		),
+	);
+
 	/* ------------------------------------------------------------------ Windows Server 2016: Support-Ende */
 
 	$posts['windows-server-2016-support-ende'] = array(

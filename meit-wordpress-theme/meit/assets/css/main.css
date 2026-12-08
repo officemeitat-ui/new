@@ -484,14 +484,14 @@ body.admin-bar .site-header {
 		color: var(--ink);
 	}
 	.site-nav .menu > li.menu-item-has-children > .menu-link:not(.menu-parent) {
-		padding-right: 0.4rem;
+		padding-right: 0.2rem;
 	}
 	.submenu-toggle {
+		/* schließt bündig an den Link an – ohne Überlappung bleibt die volle Klickfläche frei (mind. 24 × 24 px) */
 		display: inline-grid;
 		place-items: center;
 		width: 1.6rem;
 		height: 1.6rem;
-		margin-left: -0.2rem;
 		padding: 0;
 		border: 0;
 		border-radius: 50%;
@@ -646,6 +646,20 @@ body.admin-bar .site-header {
 		width: 2rem;
 		height: 2rem;
 		padding: 0.45rem;
+	}
+}
+
+/* Schmale Desktop-Fenster (1100–1199 px, z. B. iPad quer): Telefon als runder Knopf – mit der
+   ausgeschriebenen Nummer reicht der Platz nicht, die Menüpunkte würden in zwei Zeilen umbrechen. */
+@media (min-width: 1100px) and (max-width: 1199.98px) {
+	.site-header__phone span {
+		display: none;
+	}
+	.site-header__phone {
+		width: 46px;
+		height: 46px;
+		padding: 0;
+		justify-content: center;
 	}
 }
 
@@ -4440,6 +4454,7 @@ html.fx [data-reveal] .meit-face img.meit-face__img {
 .js .quick-contact.is-open .quick-contact__list li:nth-last-child(2) { transition-delay: 0.04s; }
 .js .quick-contact.is-open .quick-contact__list li:nth-last-child(3) { transition-delay: 0.08s; }
 .js .quick-contact.is-open .quick-contact__list li:nth-last-child(4) { transition-delay: 0.12s; }
+html:not(.js) .needs-js,
 html:not(.js) .quick-contact__toggle,
 html:not(.js) .quick-contact__list li:not(:first-child) {
 	display: none;
@@ -5056,7 +5071,10 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 /* ---------- Dachzeilen-Decoder ---------- */
 
 .meit-decode {
-	white-space: pre;
+	/* Leerzeichen bleiben stehen (die Zeichen „rattern“ an Ort und Stelle), lange Dachzeilen dürfen
+	   auf schmalen Handys aber umbrechen – mit „pre“ ragten sie über den Rand. */
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
 }
 
 /* ---------- Fehlerseite 404 ---------- */
@@ -5151,6 +5169,89 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 	color: var(--ink);
 	font: 650 1rem var(--font-display);
 	cursor: pointer;
+}
+/* Vorschläge passend zur aufgerufenen Adresse („Meinten Sie vielleicht …“) */
+.e404__guess {
+	max-width: 44rem;
+	margin: 1.8rem 0 1.6rem;
+}
+.e404__guess-title {
+	margin: 0 0 0.7rem;
+	color: rgba(255, 255, 255, 0.72);
+	font: 600 0.8rem var(--font-display);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.e404__guess-list {
+	display: grid;
+	gap: 0.6rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.e404__guess-list a {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.05);
+	color: #fff;
+	text-decoration: none;
+	transition: border-color 0.25s, background-color 0.25s, transform 0.25s;
+}
+.e404__guess-list a:hover,
+.e404__guess-list a:focus-visible {
+	border-color: var(--cyan);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+	transform: translateX(4px);
+}
+.e404__guess-icon {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 12px;
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.16);
+	color: var(--cyan-2);
+}
+.e404__guess-icon .meit-svg {
+	width: 1.2rem;
+	height: 1.2rem;
+}
+.e404__guess-text {
+	display: grid;
+	flex: 1;
+	min-width: 0;
+	gap: 0.1rem;
+}
+.e404__guess-text small {
+	color: rgba(255, 255, 255, 0.66);
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.e404__guess-text strong {
+	font: 650 1.02rem/1.3 var(--font-display);
+	overflow-wrap: anywhere;
+}
+.e404__guess-arrow {
+	flex: none;
+	width: 1.1rem;
+	height: 1.1rem;
+	color: var(--cyan-2);
+}
+@media (prefers-reduced-motion: reduce) {
+	.e404__guess-list a {
+		transition: none;
+	}
+	.e404__guess-list a:hover,
+	.e404__guess-list a:focus-visible {
+		transform: none;
+	}
 }
 .e404__links {
 	display: flex;

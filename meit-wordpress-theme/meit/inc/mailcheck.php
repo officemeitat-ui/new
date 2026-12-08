@@ -1477,8 +1477,8 @@ add_action(
 						return new WP_REST_Response( array( 'ok' => false ), 403 );
 					}
 					$res = meit_mailcheck_handle(
-						(string) $request->get_param( 'domain' ),
-						(string) $request->get_param( 'selector' ),
+						meit_scalar( $request->get_param( 'domain' ) ),
+						meit_scalar( $request->get_param( 'selector' ) ),
 						array(
 							'level' => 3 === (int) $request->get_param( 'level' ) ? 3 : 2,
 							'cta'   => (bool) $request->get_param( 'cta' ),

@@ -630,6 +630,20 @@
 		var active = -1;
 		var ticking = false;
 
+		// Langes Inhaltsverzeichnis: Der Kasten scrollt in sich. Damit der aktive Eintrag nicht unter
+		// dem Rand verschwindet, wandert der Kasten mit – nur er, nicht die Seite.
+		var keepInView = function (a) {
+			if (!toc || !wide.matches || toc.scrollHeight <= toc.clientHeight + 1) { return; }
+			var box = toc.getBoundingClientRect();
+			var r = a.getBoundingClientRect();
+			var pad = Math.min(48, box.height / 4);
+			if (r.top < box.top + pad) {
+				toc.scrollTop += r.top - box.top - pad;
+			} else if (r.bottom > box.bottom - pad) {
+				toc.scrollTop += r.bottom - box.bottom + pad;
+			}
+		};
+
 		var update = function () {
 			ticking = false;
 			var vh = window.innerHeight;
@@ -648,6 +662,7 @@
 					a.classList.toggle('is-active', i === now);
 					if (i === now) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); }
 				});
+				if (now > -1) { keepInView(links[now]); }
 			}
 		};
 		var request = function () {

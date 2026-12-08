@@ -704,7 +704,8 @@
 	// Beim Überfahren rollt die Beschriftung nach oben und kommt von unten neu herein. Die zweite Zeile
 	// ist nur ein Textschatten – Screenreader lesen den Text also weiterhin genau einmal.
 	if (FINE) {
-		var inlineOnly = /^(STRONG|EM|B|I)$/;
+		// Gehört zur Beschriftung: Fett/Kursiv und zusammengehaltene Wörter (<meit-nw> aus inc/typo.php).
+		var inlineOnly = /^(STRONG|EM|B|I|MEIT-NW)$/;
 		$$('a.btn, a.wp-block-button__link').forEach(function (a) {
 			if (a.closest('.meit-assistant, .quick-contact, .site-nav, .main-nav') || a.querySelector('.roll')) { return; }
 			var host = a;
@@ -718,8 +719,15 @@
 			// Nur reiner Text (gern mit Fett/Kursiv); Knöpfe mit Symbolen mitten im Text bleiben, wie sie sind.
 			var parts = Array.prototype.slice.call(host.childNodes);
 			if (host === a) {
-				parts = parts.filter(function (n) { return n.nodeType === 3 && n.nodeValue.trim() !== ''; });
-				if (parts.length !== 1) { return; }
+				// Die Beschriftung reicht vom ersten bis zum letzten Textstück; Symbole davor oder danach
+				// bleiben außerhalb. Steht ein Symbol mittendrin, bleibt der Knopf, wie er ist.
+				var isLabel = function (n) { return n.nodeType === 3 ? n.nodeValue.trim() !== '' : inlineOnly.test(n.tagName); };
+				var from = -1;
+				var to = -1;
+				parts.forEach(function (n, i) { if (isLabel(n)) { if (from < 0) { from = i; } to = i; } });
+				if (from < 0) { return; }
+				parts = parts.slice(from, to + 1);
+				if (parts.some(function (n) { return n.nodeType === 1 && !inlineOnly.test(n.tagName); })) { return; }
 			} else if (nodes.some(function (n) { return n.nodeType === 1; })) {
 				return;
 			}

@@ -472,3 +472,58 @@ function meit_fallback_site_icon() {
 add_action( 'wp_head', 'meit_fallback_site_icon', 99 );
 add_action( 'login_head', 'meit_fallback_site_icon' );
 add_action( 'admin_head', 'meit_fallback_site_icon' );
+
+// /favicon.ico: Ohne eigenes Website-Icon würde WordPress hier sein eigenes „W“-Logo ausliefern.
+add_action(
+	'do_faviconico',
+	function () {
+		if ( ! has_site_icon() ) {
+			wp_safe_redirect( MEIT_URI . '/assets/img/icon-32.png' );
+			exit;
+		}
+	}
+);
+
+/**
+ * Nicht gefundene Dateien schlank beantworten.
+ *
+ * Fehlt ein Bild, ein Skript oder sucht ein Bot nach „irgendwas.php“, liefert WordPress sonst jedes Mal
+ * die komplette 404-Seite aus. Hier genügt eine Zeile Text – das spart Rechenzeit und Bandbreite.
+ * Seiten ohne Dateiendung (Tippfehler, alte Links) bekommen weiterhin die gestaltete 404-Seite.
+ * Abschalten: add_filter( 'meit_lean_404_extensions', '__return_empty_array' );
+ */
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! is_404() || empty( $_SERVER['REQUEST_URI'] ) ) {
+			return;
+		}
+		$path = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+		$file = strtolower( basename( $path ) );
+
+		// iPhones und iPads fragen diese Adressen von sich aus ab – auch ohne Verweis im Seitenkopf.
+		if ( preg_match( '/^apple-touch-icon(-\d+x\d+)?(-precomposed)?\.png$/', $file ) ) {
+			$icon = has_site_icon() ? get_site_icon_url( 180 ) : MEIT_URI . '/assets/img/icon-180.png';
+			if ( $icon ) {
+				wp_safe_redirect( $icon );
+				exit;
+			}
+		}
+
+		$exts = (array) apply_filters(
+			'meit_lean_404_extensions',
+			array( 'png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'svg', 'ico', 'css', 'js', 'map', 'json', 'xml', 'txt', 'woff', 'woff2', 'ttf', 'eot', 'otf', 'mp4', 'webm', 'mp3', 'php', 'asp', 'aspx', 'jsp', 'cgi', 'env', 'sql', 'bak', 'ini', 'log', 'yml', 'yaml', 'gz', 'tar', 'rar', '7z', 'old', 'swp' )
+		);
+		$ext  = strtolower( (string) pathinfo( $file, PATHINFO_EXTENSION ) );
+		if ( '' === $ext || ! in_array( $ext, $exts, true ) ) {
+			return;
+		}
+		status_header( 404 );
+		nocache_headers();
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'X-Robots-Tag: noindex' );
+		echo '404 – Datei nicht gefunden';
+		exit;
+	},
+	999
+);

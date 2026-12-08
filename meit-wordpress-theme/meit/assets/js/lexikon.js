@@ -214,7 +214,6 @@
 	var elClose = pop.querySelector('.meit-term-pop__close');
 	elKicker.textContent = t.kicker || 'IT-Lexikon';
 	elClose.setAttribute('aria-label', t.close || 'Schließen');
-	buttons.forEach(function (btn) { btn.setAttribute('aria-controls', pop.id); });
 
 	var current = null;
 	var pinned = false;
@@ -279,6 +278,8 @@
 		} else {
 			pop.hidden = false;
 		}
+		/* Verweis erst setzen, wenn das Kästchen wirklich im Dokument steht */
+		btn.setAttribute('aria-controls', pop.id);
 		btn.setAttribute('aria-expanded', 'true');
 		btn.classList.add('is-open');
 		place();
@@ -298,6 +299,7 @@
 		} else {
 			pop.hidden = true;
 		}
+		btn.removeAttribute('aria-controls');
 		btn.setAttribute('aria-expanded', 'false');
 		btn.classList.remove('is-open');
 		if (focusBack) { btn.focus(); }
