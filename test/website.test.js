@@ -86,15 +86,34 @@ test('Website: alle internen Links und Bilder zeigen auf vorhandene Dateien', ()
       for (const teil of set.split(',')) assert.ok(vorhanden.has(teil.trim().split(' ')[0].slice(1)), `${url}: ${teil}`)
     for (const [, pfad, id] of h.matchAll(/href="(\/[^"#]*)#([a-z-]+)"/g))
       assert.match(readFileSync(join(ziel, dateiVon(pfad)), 'utf8'), new RegExp(`id="${id}"`), `${url}: Sprungmarke ${pfad}#${id} fehlt`)
+    for (const [, id] of h.matchAll(/href="#([a-z-]+)"/g)) assert.match(h, new RegExp(`id="${id}"`), `${url}: Sprungmarke #${id} fehlt`)
+  }
+})
+
+test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Server', () => {
+  const vorhanden = new Set(alle(ziel))
+  const css = html('/').match(/<style>([\s\S]*?)<\/style>/)[1]
+  const schrift = css.match(/url\(\/?(schrift\/open-sans\.[0-9a-f]{8}\.woff2)\)/)
+  assert.ok(schrift && vorhanden.has(schrift[1]), 'Open Sans fehlt im CSS oder im Bau')
+  assert.ok(vorhanden.has('schrift/OFL.txt'), 'Lizenz der Schrift fehlt')
+  assert.match(readFileSync(join(ziel, '.htaccess'), 'utf8'), /font-src 'self'/)
+  for (const { url } of ergebnis.seiten) {
+    const h = html(url)
+    // ganzes Logo (mit Unterzeile) oben, Schrift vorgeladen, großes Foto oben, Kontaktbereich mit Rasenfoto am Ende
+    assert.match(h, /<a class="marke"[^>]*><img src="\/bilder\/logo-240\.[0-9a-f]{8}\.png"[^>]*alt="Cleanos – Gebäudereinigung &amp; Facility Service"/, url)
+    assert.ok(h.includes(`<link rel="preload" href="/${schrift[1]}" as="font" type="font/woff2" crossorigin>`), `${url}: Schrift nicht vorgeladen`)
+    assert.match(h, /<section class="(held|seitenkopf)">\s*<picture>/, `${url}: großes Foto oben`)
+    assert.equal(h.match(/Wir freuen uns, von Ihnen zu hören!/g)?.length, 1, `${url}: Kontaktbereich am Ende`)
+    assert.match(h, /held-rasen-/, url)
   }
 })
 
 test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {
-  assert.ok(ergebnis.cssBytes < 20000, `CSS ${ergebnis.cssBytes} B`)
+  assert.ok(ergebnis.cssBytes < 22000, `CSS ${ergebnis.cssBytes} B`)
   for (const s of ergebnis.seiten) assert.ok(s.gzip < 15000, `${s.url}: ${s.gzip} B komprimiert`)
   // Bild im sichtbaren Bereich: sofort und mit Vorrang, die übrigen erst beim Scrollen
   const start = html('/')
-  assert.match(start, /<img [^>]*start-1024[^>]*fetchpriority="high"/)
+  assert.match(start, /<img [^>]*held-start-1280[^>]*fetchpriority="high"/)
   assert.ok((start.match(/loading="lazy"/g) || []).length >= 6)
   for (const d of alle(join(ziel, 'bilder'))) assert.ok(statSync(join(ziel, 'bilder', d)).size < 150000, `Bild zu groß: ${d}`)
 })

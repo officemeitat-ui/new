@@ -1,5 +1,6 @@
 <!--seite {
   "titel": "Unternehmen",
+  "held": "held-team",
   "vollerTitel": "Über uns: Cleanos GmbH, Meisterbetrieb aus Hallein | Cleanos GmbH",
   "beschreibung": "Die Cleanos GmbH wurde 2021 von Raphael Wodnar gegründet: Meisterbetrieb für Gebäudereinigung in Hallein mit 35 Mitarbeitenden, eigener Mitarbeiterakademie und persönlichen Ansprechpersonen.",
   "nav": "unternehmen",
@@ -7,10 +8,12 @@
   "prioritaet": "0.7"
 } -->
 <section class="seitenkopf">
+  {{baustein:heldBild}}
   <div class="huelle">
     {{baustein:pfad}}
     <h1>{{firma.name}} – Ihr Mehrwert</h1>
     <p class="lead">Ihr zuverlässiger Partner für professionelle Gebäudereinigung in {{firma.einsatzgebiet}}: dynamisch, modern und mit einem Team, das Verantwortung übernimmt.</p>
+    {{baustein:heldKnopf}}
   </div>
 </section>
 <section class="abschnitt">
@@ -51,4 +54,3 @@
   </div>
 </section>
 {{> warum}}
-{{> aufruf}}

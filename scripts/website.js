@@ -9,7 +9,8 @@
 //   Platzhalter {{firma.…}}, {{seite.…}}, {{symbol:…}}, {{baustein:…}}, {{> teil}} und <bild …> ersetzen.
 // - CSS minimieren und in jede Seite einbetten (keine zusätzliche Anfrage); sein Hash kommt in die
 //   Content-Security-Policy, so ist kein anderes Stylesheet und kein Skript erlaubt.
-// - Bilder mit Inhalts-Hash im Namen kopieren (ein Jahr cachebar), AVIF mit WebP als Rückfall.
+// - Bilder und Schrift (Open Sans, selbst ausgeliefert, nichts von Google) mit Inhalts-Hash im Namen
+//   kopieren (ein Jahr cachebar), Fotos als AVIF mit WebP als Rückfall.
 // - .htaccess (HTTPS, Weiterleitungen der alten WordPress-Adressen, Cache, Kompression, Sicherheit),
 //   sitemap.xml, robots.txt und das Formular (anfrage.php mit privat/einstellungen.php).
 import { createHash } from 'node:crypto'
@@ -103,13 +104,29 @@ export function bilderPlan(quelle) {
   return plan
 }
 
+/** Schriften mit Hash im Namen: { 'open-sans.woff2': 'schrift/open-sans.1a2b3c4d.woff2' } */
+export function schriftPlan(quelle) {
+  const dir = join(quelle, 'schrift')
+  const plan = {}
+  for (const d of dateienIn(dir).filter((d) => d.endsWith('.woff2'))) plan[d] = `schrift/${d.slice(0, -'.woff2'.length)}.${hash8(readFileSync(join(dir, d)))}.woff2`
+  return plan
+}
+
+/** {{schrift:open-sans.woff2}} im CSS durch die Adresse mit Hash ersetzen */
+export function schriftenEinsetzen(css, plan) {
+  return css.replace(/\{\{schrift:([a-z0-9.-]+)\}\}/g, (_, d) => {
+    if (!plan[d]) throw new Error(`Schrift ${d} fehlt in website/schrift/`)
+    return `/${plan[d]}`
+  })
+}
+
 function bildPfad(ctx, datei) {
   const p = ctx.plan[datei]
   if (!p) throw new Error(`Bild ${datei} fehlt in website/bilder/ (website/werkzeug/bilder.py laufen lassen)`)
   return `/${p}`
 }
 
-/** <bild name="start" alt="…" groessen="(min-width: 900px) 50vw, 100vw" sofort> → <picture> mit AVIF und WebP */
+/** <bild name="team" alt="…" groessen="(min-width: 900px) 50vw, 100vw"> → <picture> mit AVIF und WebP */
 export function bildHtml(ctx, attr) {
   const info = ctx.bilder[attr.name]
   if (!info) throw new Error(`<bild name="${attr.name}">: unbekanntes Bild (website/bilder/bilder.json)`)
@@ -123,7 +140,6 @@ export function bildHtml(ctx, attr) {
   const laden = 'sofort' in attr ? ' fetchpriority="high"' : ' loading="lazy"'
   const klasse = attr.klasse ? ` class="${esc(attr.klasse)}"` : ''
   const img = `<img src="${bildPfad(ctx, `${attr.name}-${mitte}.webp`)}" srcset="${set('webp')}" sizes="${esc(sizes)}" width="${mitte}" height="${hoehe}" alt="${esc(attr.alt)}"${laden} decoding="async"${klasse}>`
-  if (info.nurWebp) return img
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${esc(sizes)}">${img}</picture>`
 }
 
@@ -186,7 +202,7 @@ function bausteine(ctx, seite) {
       name: firma.name,
       description: `${firma.slogan} in ${firma.einsatzgebiet}`,
       url: `${firma.domain}/`,
-      logo: `${firma.domain}${bildPfad(ctx, 'logo-ganz-440.png')}`,
+      logo: `${firma.domain}${bildPfad(ctx, 'logo-480.png')}`,
       image: `${firma.domain}${bildPfad(ctx, 'teilen.jpg')}`,
       telephone: firma.telefon,
       email: firma.email,
@@ -220,22 +236,28 @@ function bausteine(ctx, seite) {
     css: () => ctx.cssMin,
     kanonisch: () => (seite.meta.noindex ? '' : `<link rel="canonical" href="${esc(seite.voll)}">`),
     jsonld: () => jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n'),
-    leisteOrt: () => esc([firma.meisterbetrieb ? 'Meisterbetrieb' : '', firma.einsatzgebiet].filter(Boolean).join(' · ')),
+    schriftVorladen: () => `<link rel="preload" href="/${ctx.schriften['open-sans.woff2']}" as="font" type="font/woff2" crossorigin>`,
+    // das ganze Logo wie auf der bisherigen Website (Dach, Tropfen, Schriftzug und Unterzeile)
     logoKopf: () => {
       const [b, h] = ctx.bilder.logo.verhaeltnis
-      return `<img src="${bildPfad(ctx, 'logo-150.webp')}" srcset="${bildPfad(ctx, 'logo-150.webp')} 1x, ${bildPfad(ctx, 'logo-300.webp')} 2x" width="112" height="${Math.round((112 * h) / b)}" alt="${esc(firma.kurzname)}" fetchpriority="high">`
+      const [k, g] = ctx.bilder.logo.breiten
+      return `<img src="${bildPfad(ctx, `logo-${k}.png`)}" srcset="${bildPfad(ctx, `logo-${k}.png`)} ${k}w, ${bildPfad(ctx, `logo-${g}.png`)} ${g}w" sizes="(max-width: 760px) 150px, 240px" width="240" height="${Math.round((240 * h) / b)}" alt="${esc(firma.kurzname)} – ${esc(firma.slogan)}" fetchpriority="high">`
     },
-    logoFuss: () => {
-      const [b, h] = ctx.bilder['logo-ganz'].verhaeltnis
-      return `<img src="${bildPfad(ctx, 'logo-ganz-220.webp')}" srcset="${bildPfad(ctx, 'logo-ganz-220.webp')} 1x, ${bildPfad(ctx, 'logo-ganz-440.webp')} 2x" width="170" height="${Math.round((170 * h) / b)}" alt="${esc(firma.kurzname)} – ${esc(firma.slogan)}" loading="lazy">`
+    // großes Foto oben auf der Seite (website/bilder/bilder.json, Name im Kopf der Seite: "held"); nur Zierde, daher alt=""
+    heldBild: () => {
+      const name = seite.meta.held ?? 'held-wasser'
+      return name ? bildHtml(ctx, { name, alt: '', groessen: '100vw', sofort: '' }) : ''
     },
-    navigation: () =>
-      `<nav class="nav" aria-label="Hauptmenü">${nav.map(([k, href, text]) => `<a href="${href}"${aktiv(k)}>${text}</a>`).join('')}<a class="knopf" href="/kontakt/#anfrage">Angebot anfordern</a></nav>`,
+    heldKnopf: () => {
+      if (seite.meta.heldKnopf === false) return ''
+      const [text, href] = seite.meta.heldKnopf || ['Kontaktieren Sie uns!', '/kontakt/#anfrage']
+      return `<a class="knopf pille" href="${esc(href)}">${esc(text)}</a>`
+    },
     menueSymbole: () => `<span class="s-auf">${symbol('menue')}</span><span class="s-zu">${symbol('schliessen')}</span>`,
     menue: () =>
-      `<nav aria-label="Menü">${nav
+      `<nav aria-label="Menü"><a href="/"${aktiv('start')}>Start</a>${nav
         .map(([k, href, text]) => `<a href="${href}"${aktiv(k)}>${text}</a>${k === 'leistungen' ? leistungen.map((l) => `<a class="unter" href="${l.pfad}"${seite.url === l.pfad ? ' aria-current="page"' : ''}>${esc(l.titel)}</a>`).join('') : ''}`)
-        .join('')}<a class="knopf" href="/kontakt/#anfrage">Angebot anfordern</a></nav>`,
+        .join('')}<a class="knopf" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a><p><a href="tel:${firma.telefonLink}">${symbol('telefon')}${esc(firma.telefon)}</a><a href="mailto:${esc(firma.email)}">${symbol('mail')}${esc(firma.email)}</a></p></nav>`,
     fussLeistungen: () => `<ul>${leistungen.map((l) => `<li><a href="${l.pfad}">${esc(l.titel)}</a></li>`).join('')}</ul>`,
     jahr: () => String(jahr()),
     meisterText: () => (firma.meisterbetrieb ? ' · Meisterbetrieb' : ''),
@@ -356,6 +378,7 @@ export function htaccessFuer({ cssHash, weiterleitungen, domain }) {
     "default-src 'none'",
     `style-src '${cssHash}'`,
     "img-src 'self'",
+    "font-src 'self'",
     "form-action 'self'",
     "base-uri 'none'",
     "frame-ancestors 'none'",
@@ -369,6 +392,7 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 AddType image/avif .avif
 AddType image/webp .webp
+AddType font/woff2 .woff2
 AddCharset utf-8 .html .xml .txt
 
 <IfModule mod_rewrite.c>
@@ -387,17 +411,17 @@ ${nurHier.join('\n')}
 </IfModule>
 
 <IfModule mod_headers.c>
-  # Nur das eingebettete Stylesheet (Hash) und eigene Bilder; keine Skripte, keine fremden Quellen
+  # Nur das eingebettete Stylesheet (Hash), eigene Bilder und die eigene Schrift; keine Skripte, keine fremden Quellen
   Header always set Content-Security-Policy "${csp}"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
   Header always set Strict-Transport-Security "max-age=31536000"
-  # Seiten immer frisch (mit ETag nur ein kurzer Abgleich), Bilder mit Hash im Namen ein Jahr
+  # Seiten immer frisch (mit ETag nur ein kurzer Abgleich), Bilder und Schrift mit Hash im Namen ein Jahr
   <FilesMatch "\\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\\.[0-9a-f]{8}\\.(avif|webp|png|jpg)$">
+  <FilesMatch "\\.[0-9a-f]{8}\\.(avif|webp|png|jpg|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
   <FilesMatch "^(favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png)$">
@@ -461,9 +485,10 @@ function sitemapFuer(firma, seiten, datum) {
 export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise = false, datum = new Date().toISOString().slice(0, 10) } = {}) {
   const q = ladeQuellen(quelle)
   const plan = bilderPlan(quelle)
-  const cssMin = await minimiereCss(q.css)
+  const schriften = schriftPlan(quelle)
+  const cssMin = await minimiereCss(schriftenEinsetzen(q.css, schriften))
   const cssHash = `sha256-${createHash('sha256').update(cssMin).digest('base64')}`
-  const ctx = { ...q, plan, cssMin }
+  const ctx = { ...q, plan, schriften, cssMin }
 
   rmSync(ziel, { recursive: true, force: true })
   mkdirSync(ziel, { recursive: true })
@@ -486,6 +511,9 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
   mkdirSync(join(ziel, 'bilder'), { recursive: true })
   for (const [von, nach] of Object.entries(plan)) copyFileSync(join(quelle, 'bilder', von), join(ziel, ...nach.split('/')))
   for (const d of ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png']) copyFileSync(join(quelle, 'bilder', d), join(ziel, d))
+  mkdirSync(join(ziel, 'schrift'), { recursive: true })
+  for (const [von, nach] of Object.entries(schriften)) copyFileSync(join(quelle, 'schrift', von), join(ziel, ...nach.split('/')))
+  copyFileSync(join(quelle, 'schrift', 'OFL.txt'), join(ziel, 'schrift', 'OFL.txt'))
 
   schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain }))
   schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum))
@@ -510,7 +538,7 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
 
 // ---------- Vorschau ----------
 
-const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon' }
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2' }
 
 export function vorschauServer(ziel = ZIEL) {
   return createServer((req, res) => {
@@ -530,7 +558,10 @@ export function vorschauServer(ziel = ZIEL) {
       status = 404
       datei = join(ziel, '404.html')
     }
-    res.writeHead(status, { 'content-type': TYPEN[extname(datei)] || 'application/octet-stream', 'cache-control': 'no-store' }).end(readFileSync(datei))
+    // Text komprimiert wie am Webspace (.htaccess: Brotli bzw. Deflate), damit Messungen in der Vorschau stimmen
+    const text = /\.(html|xml|txt)$/.test(datei) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')
+    const kopf = { 'content-type': TYPEN[extname(datei)] || 'application/octet-stream', 'cache-control': 'no-store', ...(text ? { 'content-encoding': 'gzip', vary: 'Accept-Encoding' } : {}) }
+    res.writeHead(status, kopf).end(text ? gzipSync(readFileSync(datei)) : readFileSync(datei))
   })
 }
 

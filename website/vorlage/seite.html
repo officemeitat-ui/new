@@ -7,7 +7,7 @@
 <meta name="description" content="{{seite.beschreibung}}">
 <meta name="robots" content="{{seite.robots}}">
 {{baustein:kanonisch}}
-<meta name="theme-color" content="#0e2433">
+<meta name="theme-color" content="#0f6fb7">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_AT">
 <meta property="og:site_name" content="{{firma.name}}">
@@ -20,23 +20,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{{baustein:schriftVorladen}}
 <style>{{baustein:css}}</style>
 {{baustein:jsonld}}
 </head>
-<body>
+<body id="oben">
 <a class="springen" href="#inhalt">Zum Inhalt springen</a>
-<div class="leiste">
-  <div class="huelle">
-    <span class="ort">{{baustein:leisteOrt}}</span>
-    <a href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
-    <a href="mailto:{{firma.email}}">{{symbol:mail}}{{firma.email}}</a>
-  </div>
-</div>
 <header class="kopf">
   <div class="huelle">
     <a class="marke" href="/" aria-label="{{firma.name}} – zur Startseite">{{baustein:logoKopf}}</a>
-    {{baustein:navigation}}
-    <a class="anruf" href="tel:{{firma.telefonLink}}" aria-label="Anrufen: {{firma.telefon}}">{{symbol:telefon}}</a>
+    <a class="knopf rand-blau kontakt" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a>
     <details class="menue">
       <summary aria-label="Menü">{{baustein:menueSymbole}}</summary>
       {{baustein:menue}}
@@ -47,17 +40,12 @@
 {{inhalt}}
 </main>
 <footer class="fuss">
-  <div class="huelle">
-    <div>
+  {{> aufruf}}
+  <div class="fuss-leiste">
+    <div class="huelle">
       <div>
-        <a class="logo" href="/" aria-label="{{firma.name}} – zur Startseite">{{baustein:logoFuss}}</a>
-        <address>
-          <strong>{{firma.name}}</strong><br>
-          {{firma.adresse.strasse}}<br>
-          {{firma.adresse.plz}} {{firma.adresse.ort}}<br>
-          <a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a><br>
-          <a href="mailto:{{firma.email}}">{{firma.email}}</a>
-        </address>
+        <h2>{{firma.name}}</h2>
+        <p>{{firma.slogan}}{{baustein:meisterText}}<br>{{firma.adresse.strasse}}, {{firma.adresse.plz}} {{firma.adresse.ort}}</p>
       </div>
       <nav aria-label="Leistungen">
         <h2>Leistungen</h2>
@@ -72,21 +60,16 @@
           <li><a href="/kontakt/">Kontakt</a></li>
         </ul>
       </nav>
-      <div>
-        <h2>Gleich anfragen</h2>
-        <p>Unverbindliche Besichtigung vor Ort und ein Angebot ohne versteckte Kosten.</p>
-        <a class="knopf hell" href="/kontakt/#anfrage">Angebot anfordern</a>
-      </div>
     </div>
-    <div class="unten">
-      <span>© {{baustein:jahr}} {{firma.name}} · {{firma.slogan}}{{baustein:meisterText}}</span>
+    <div class="huelle unten">
+      <span>© {{baustein:jahr}} {{firma.name}}</span>
       <span><a href="/impressum/">Impressum</a> · <a href="/datenschutzerklaerung/">Datenschutz</a></span>
     </div>
   </div>
 </footer>
 <div class="schnell">
   <a class="knopf zweit" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}Anrufen</a>
-  <a class="knopf" href="/kontakt/#anfrage">Angebot anfordern</a>
+  <a class="knopf" href="/kontakt/#anfrage">Anfragen</a>
 </div>
 </body>
 </html>

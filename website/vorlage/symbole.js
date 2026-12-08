@@ -8,6 +8,7 @@ export const SYMBOLE = {
   mail: linie('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
   ort: linie('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
   pfeil: linie('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  hoch: linie('<path d="m6 15 6-6 6 6"/>'),
   haken: linie('<circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.7 2.7L16.5 9"/>'),
   menue: linie('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   schliessen: linie('<path d="M6 6l12 12M18 6 6 18"/>'),

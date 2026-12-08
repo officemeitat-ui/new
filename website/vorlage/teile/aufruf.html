@@ -1,14 +1,15 @@
-<section class="abschnitt">
+<section class="aufruf" aria-labelledby="aufruf-titel">
+  <bild name="held-rasen" alt="" groessen="100vw">
+  <a class="nach-oben" href="#oben">{{symbol:hoch}}<span class="unsichtbar">Nach oben</span></a>
   <div class="huelle">
-    <div class="aufruf">
-      <div>
-        <h2>Wir freuen uns, von Ihnen zu hören!</h2>
-        <p>Erzählen Sie uns von Ihrem Objekt. Wir kommen zur Besichtigung vorbei und schicken Ihnen ein transparentes Angebot – unverbindlich.</p>
-      </div>
-      <div class="knoepfe">
-        <a class="knopf hell" href="/kontakt/#anfrage">Angebot anfordern</a>
-        <a class="knopf rahmen-hell" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
-      </div>
+    <h2 id="aufruf-titel">Wir freuen uns, von Ihnen zu hören!</h2>
+    <div class="linien">
+      <a class="knopf gelb-rand" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a>
+      <ul class="kontakt-zeile">
+        <li><a href="{{firma.adresse.karte}}" rel="noopener">{{symbol:ort}}<span>{{firma.adresse.strasse}}, {{firma.adresse.plz}} {{firma.adresse.ort}}</span></a></li>
+        <li><a href="tel:{{firma.telefonLink}}">{{symbol:telefon}}<span>{{firma.telefon}}</span></a></li>
+        <li><a href="mailto:{{firma.email}}">{{symbol:mail}}<span>{{firma.email}}</span></a></li>
+      </ul>
     </div>
   </div>
 </section>

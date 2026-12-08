@@ -18,8 +18,23 @@ from PIL import Image, ImageOps
 ZIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bilder')
 
 # Name: (Datei im Ordner der Originale, Breiten, Zuschnitt als Seitenverhältnis B/H oder None, Ausrichtung des Zuschnitts 0..1 senkrecht)
+# Name: (Datei im Ordner der Originale, Breiten, Zuschnitt als Seitenverhältnis B/H oder None,
+#        Ausrichtung des Zuschnitts 0..1 senkrecht[, AVIF-Qualität[, Rand abschneiden (links, oben, rechts, unten) in Pixeln]])
+# „held-…“ sind die großen Fotos oben auf den Seiten (über die ganze Breite, wie auf der bisherigen Website).
 BILDER = {
-    'start': ('iStock-1191081847-scaled.jpg', [640, 1024, 1600], 16 / 10, 0.55),
+    # Original hat einen grauen Rahmen und unten links ein Stück Logo: vorher abschneiden
+    'held-start': ('Design-ohne-Titel-3.png', [768, 1280, 1920], 16 / 9, 0.3, 42, (100, 50, 3340, 1800)),
+    'held-wischen': ('iStock-1191081847-scaled.jpg', [640, 1024, 1600], 16 / 10, 0.55, 46),
+    'held-leistungen': ('Design-ohne-Titel-10.png', [768, 1280, 1920], 16 / 9, 0.4, 42),
+    'held-team': ('Design-ohne-Titel-11.png', [768, 1280, 1920], 16 / 9, 0.3, 42),
+    'held-kontakt': ('cropped-Kontaktieren-Sie-uns-gerne.png', [768, 1280, 1920], 16 / 9, 0.35, 42),
+    'held-karriere': ('Kein-Titel-A5-Querformat.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
+    'held-glas': ('Design-ohne-Titel-10-1.png', [768, 1280, 1920], 16 / 9, 0.45, 42),
+    'held-hausbetreuung': ('Design-ohne-Titel-31.png', [768, 1280, 1920], 16 / 9, 0.45, 42),
+    'held-sonder': ('Design-ohne-Titel-9.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
+    'held-matten': ('20250826_0757_Hochwertige-Fussmatten-Dynamik_simple_compose_01k3jf5rmcfwstffw30fmxvmsc-1.png', [768, 1024], 16 / 9, 0.6, 46),
+    'held-wasser': ('Ueahahahberschrift-hinzufuegen.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
+    'held-rasen': ('iStock-1264145990-scaled.jpg', [768, 1280, 1600], None, 0, 40),
     'unterhaltsreinigung': ('Design-ohne-Titel-9-1.png', [480, 800, 1200], 3 / 2, 0.5),
     'glasreinigung': ('Design-ohne-Titel-22.png', [480, 800, 1200], 3 / 2, 0.4),
     'hausbetreuung': ('Design-ohne-Titel-31.png', [480, 800, 1200], 3 / 2, 0.45),
@@ -30,7 +45,8 @@ BILDER = {
     'team': ('Design-ohne-Titel-11.png', [480, 800, 1200], 3 / 2, 0.35),
     'raphael-wodnar': ('WhatsApp-Image-2021-08-23-at-13.32.51-1.jpeg', [240, 480], 4 / 5, 0.25),
     'eva-sturm': ('cropped-Eva_Sturm_Cleanos_GmbH.png', [240, 480], 4 / 5, 0.25),
-    'meisterbetrieb': ('cropped-Design-ohne-Titel-6.png', [120, 240], None, 0),
+    'meisterbetrieb': ('cropped-Design-ohne-Titel-6.png', [140, 280], None, 0),
+    'innung': ('cropped-Design-ohne-Titel-5.png', [140, 280], None, 0),
 }
 
 
@@ -50,9 +66,12 @@ def zuschneiden(im, verhaeltnis, oben):
 def main(quelle):
     os.makedirs(ZIEL, exist_ok=True)
     info = {}
-    for name, (datei, breiten, verhaeltnis, oben) in BILDER.items():
+    for name, (datei, breiten, verhaeltnis, oben, *rest) in BILDER.items():
+        qualitaet = rest[0] if rest else 52
         im = Image.open(os.path.join(quelle, datei))
         im = ImageOps.exif_transpose(im)
+        if len(rest) > 1:
+            im = im.crop(rest[1])
         transparent = im.mode in ('RGBA', 'LA', 'P') and 'transparency' in im.info or im.mode in ('RGBA', 'LA')
         im = im.convert('RGBA' if transparent else 'RGB')
         im = zuschneiden(im, verhaeltnis, oben)
@@ -62,30 +81,23 @@ def main(quelle):
                 b = im.size[0]
             h = round(im.size[1] * b / im.size[0])
             k = im.resize((b, h), Image.LANCZOS)
-            k.save(os.path.join(ZIEL, f'{name}-{b}.avif'), quality=52, speed=4)
-            k.save(os.path.join(ZIEL, f'{name}-{b}.webp'), quality=74, method=6)
+            k.save(os.path.join(ZIEL, f'{name}-{b}.avif'), quality=qualitaet, speed=4)
+            k.save(os.path.join(ZIEL, f'{name}-{b}.webp'), quality=64 if name.startswith('held-') else 74, method=6)
             groessen.append(b)
         info[name] = {'breiten': sorted(set(groessen)), 'verhaeltnis': [im.size[0], im.size[1]]}
         print(name, im.size, groessen)
 
-    # Logo: oben ohne Unterzeile (für die Kopfzeile), dazu das ganze Logo (Fußzeile, Teilen)
+    # Logo wie auf der bisherigen Website: ganz, mit Dach, Tropfen und Unterzeile „Gebäudereinigung | Facility Service“
     logo = Image.open(os.path.join(os.path.dirname(ZIEL), '..', 'assets', 'cleanos-logo.png')).convert('RGBA')
-    kopf = logo.crop((0, 0, logo.size[0], 336))
-    for b in (150, 300):
-        h = round(kopf.size[1] * b / kopf.size[0])
-        k = kopf.resize((b, h), Image.LANCZOS)
-        k.save(os.path.join(ZIEL, f'logo-{b}.webp'), quality=90, method=6)
-    info['logo'] = {'breiten': [150, 300], 'verhaeltnis': list(kopf.size), 'nurWebp': True}
-    for b in (220, 440):
+    for b in (240, 480):
         h = round(logo.size[1] * b / logo.size[0])
         k = logo.resize((b, h), Image.LANCZOS)
-        k.save(os.path.join(ZIEL, f'logo-ganz-{b}.webp'), quality=90, method=6)
-        if b == 440:  # für Suchmaschinen (strukturierte Daten) zusätzlich als PNG
-            k.save(os.path.join(ZIEL, f'logo-ganz-{b}.png'), optimize=True)
-    info['logo-ganz'] = {'breiten': [220, 440], 'verhaeltnis': list(logo.size), 'nurWebp': True}
+        # wenige Flächenfarben: als PNG mit 128 Farben viel kleiner als WebP (rund 6 bzw. 15 KB), ohne sichtbaren Unterschied
+        k.quantize(128, method=Image.Quantize.FASTOCTREE).save(os.path.join(ZIEL, f'logo-{b}.png'), optimize=True)
+    info['logo'] = {'breiten': [240, 480], 'verhaeltnis': list(logo.size), 'nurPng': True}
 
     # Vorschaubild beim Teilen (WhatsApp, Facebook, LinkedIn): 1200 × 630, JPEG
-    og = zuschneiden(Image.open(os.path.join(quelle, BILDER['start'][0])).convert('RGB'), 1200 / 630, 0.55).resize((1200, 630), Image.LANCZOS)
+    og = zuschneiden(Image.open(os.path.join(quelle, BILDER['held-start'][0])).crop(BILDER['held-start'][5]).convert('RGB'), 1200 / 630, 0.3).resize((1200, 630), Image.LANCZOS)
     og.save(os.path.join(ZIEL, 'teilen.jpg'), quality=78, optimize=True, progressive=True)
 
     # Symbole: favicon.ico (16, 32, 48) und Symbol für Apple-Geräte aus dem App-Symbol

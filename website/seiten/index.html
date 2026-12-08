@@ -6,50 +6,38 @@
   "firmendaten": true
 } -->
 <section class="held">
+  <bild name="held-start" alt="" groessen="100vw" sofort>
   <div class="huelle">
-    <div>
-      <span class="ueber">Meisterbetrieb in {{firma.einsatzgebiet}}</span>
-      <h1>Gebäudereinigung und Facility Service, auf die Sie sich verlassen können</h1>
-      <p class="lead">Unterhaltsreinigung, Hausbetreuung, Glas- und Sonderreinigung, Winterdienst und Mattenservice für Unternehmen, Hausverwaltungen und Private – das ganze Jahr, mit festem Team.</p>
-      <div class="knoepfe">
-        <a class="knopf" href="/kontakt/#anfrage">Kostenloses Angebot anfordern</a>
-        <a class="knopf zweit" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
-      </div>
-      <ul class="haken">
-        <li>{{symbol:haken}}Unverbindliche Besichtigung vor Ort</li>
-        <li>{{symbol:haken}}Persönliche Ansprechperson und feste Reinigungskräfte</li>
-        <li>{{symbol:haken}}Regelmäßige Objektkontrollen für gleichbleibende Qualität</li>
-      </ul>
-    </div>
-    <div class="held-bild">
-      <bild name="start" alt="Reinigungskraft wischt den Boden eines hellen Büros, daneben ein Reinigungswagen und ein Warnschild" groessen="(min-width: 1150px) 540px, (min-width: 860px) 46vw, 100vw" sofort>
-      <div class="siegel"><bild name="meisterbetrieb" alt="Siegel Meisterbetrieb" groessen="60px"><span>Meisterbetrieb<small>Gebäudereinigung</small></span></div>
+    <h1>Herzlich willkommen bei Cleanos</h1>
+    <p class="lead">Gebäudereinigung und Facility Service in {{firma.einsatzgebiet}} – vom österreichischen Meisterbetrieb, das ganze Jahr, mit festem Team.</p>
+    <a class="knopf pille" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a>
+  </div>
+</section>
+
+<section class="salbei start-leistungen">
+  <div class="huelle">
+    <div class="gruenbox">
+      <h2 class="unsichtbar">Unsere Leistungen</h2>
+      {{baustein:leistungenKarten}}
     </div>
   </div>
 </section>
 
-<section class="abschnitt">
+<section class="abschnitt salbei">
   <div class="huelle">
-    <div class="kopfzeile">
-      <span class="ueber">Unsere Leistungen</span>
-      <h2>Alles für ein gepflegtes Gebäude – aus einer Hand</h2>
-      <p class="leise">Vom täglichen Büro bis zur Baustelle, vom Stiegenhaus bis zur Glasfassade: Wir stimmen jede Leistung auf Ihr Objekt und Ihre Zeiten ab.</p>
-    </div>
-    {{baustein:leistungenKarten}}
-  </div>
-</section>
-
-<section class="abschnitt grau">
-  <div class="huelle">
-    <div class="zwei">
-      <div>
-        <span class="ueber">Über Cleanos</span>
-        <h2>Ihr Partner für Sauberkeit, Hygiene und Werterhalt</h2>
-        <p>Die {{firma.name}} wurde {{firma.gegruendet}} von {{firma.gruender}} gegründet. Heute sorgen {{firma.mitarbeitende}} Mitarbeiterinnen und Mitarbeiter aus vielen Nationen in {{firma.einsatzgebiet}} für saubere Büros, gepflegte Wohnhäuser und glänzende Fassaden.</p>
-        <p>Als österreichischer Meisterbetrieb arbeiten wir mit modernen Methoden und klaren Abläufen. Neue Kolleginnen und Kollegen werden in unserer eigenen Mitarbeiterakademie eingeschult – damit die Qualität bei jedem Einsatz stimmt.</p>
-        <a class="knopf zweit" href="/unternehmen/">Mehr über uns</a>
+    <div class="ueber-karte">
+      <div class="text-karte">
+        <h2>{{firma.name}}: Ihr zuverlässiger Partner für Gebäudereinigung und Facility Service</h2>
+        <p>Als österreichischer Meisterbetrieb bieten wir professionelle Gebäudereinigung und Facility Service für Unternehmen und Privatpersonen. Unser erfahrenes Team sorgt das ganze Jahr über für Sauberkeit, Hygiene und den Werterhalt Ihrer Immobilien.</p>
+        <hr class="strich">
+        <p>Mit modernen Methoden und effizienten Abläufen garantieren wir zuverlässige und maßgeschneiderte Lösungen. Vertrauen Sie auf unsere Qualität und Erfahrung – kontaktieren Sie uns für ein unverbindliches Angebot!</p>
+        <div class="knoepfe abstand-oben"><a class="knopf zweit" href="/unternehmen/">Mehr über uns</a></div>
       </div>
-      <bild name="team" alt="Lächelndes Reinigungsteam mit Reinigungswagen und Arbeitsmaterial" groessen="(min-width: 860px) 45vw, 100vw">
+      <bild name="held-wischen" alt="Reinigungskraft wischt den Boden eines hellen Büros, daneben ein Reinigungswagen und ein Warnschild" groessen="(min-width: 1200px) 480px, (min-width: 861px) 40vw, 100vw">
+    </div>
+    <div class="siegel-reihe">
+      <bild name="meisterbetrieb" alt="Siegel: Meisterbetrieb" groessen="(min-width: 1400px) 280px, (min-width: 750px) 20vw, 150px">
+      <bild name="innung" alt="Siegel: Gebäudereiniger und Hausbetreuer Österreich" groessen="(min-width: 1400px) 280px, (min-width: 750px) 20vw, 150px">
     </div>
     <div class="abstand-oben">{{baustein:zahlen}}</div>
   </div>
@@ -57,4 +45,3 @@
 
 {{> warum}}
 {{> ablauf}}
-{{> aufruf}}
