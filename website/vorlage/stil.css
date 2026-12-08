@@ -111,6 +111,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .held, .seitenkopf { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; background: var(--blau-dunkel); color: var(--weiss); }
 .held > picture, .seitenkopf > picture { position: absolute; inset: 0; z-index: -2; }
 .held > picture img, .seitenkopf > picture img, .aufruf > picture img { width: 100%; height: 100%; object-fit: cover; }
+.fokus-rechts { object-position: 75% 50%; }
 .held::after, .seitenkopf::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.1); }
 .held { min-height: clamp(40rem, calc(100vh + 7rem), 68rem); padding: 15rem 0 9.5rem; }
 .seitenkopf { min-height: clamp(32rem, 86vh, 50rem); padding: 15rem 0 0; }

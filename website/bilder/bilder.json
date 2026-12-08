@@ -130,6 +130,17 @@
       1350
     ]
   },
+  "held-winter": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      5959,
+      3352
+    ]
+  },
   "unterhaltsreinigung": {
     "breiten": [
       480,
@@ -215,6 +226,17 @@
     "verhaeltnis": [
       2000,
       1333
+    ]
+  },
+  "winterdienst": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      6000,
+      4000
     ]
   },
   "raphael-wodnar": {

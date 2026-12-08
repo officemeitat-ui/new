@@ -305,7 +305,9 @@ function bausteine(ctx, seite) {
     // großes Foto oben auf der Seite (website/bilder/bilder.json, Name im Kopf der Seite: "held"); nur Zierde, daher alt=""
     heldBild: () => {
       const name = seite.meta.held ?? 'held-wasser'
-      return name ? bildHtml(ctx, { name, alt: '', groessen: '100vw', sofort: '' }) : ''
+      // "heldFokus": "rechts" – am Handy (schmaler Ausschnitt) den rechten Teil des Fotos zeigen
+      const klasse = seite.meta.heldFokus ? `fokus-${seite.meta.heldFokus}` : ''
+      return name ? bildHtml(ctx, { name, alt: '', groessen: '100vw', sofort: '', klasse }) : ''
     },
     heldKnopf: () => {
       if (seite.meta.heldKnopf === false) return ''

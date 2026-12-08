@@ -145,6 +145,9 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
     assert.equal(h.match(/Wir freuen uns, von(?: |&nbsp;)Ihnen zu(?: |&nbsp;)hören!/g)?.length, 1, `${url}: Kontaktbereich am Ende`)
     assert.match(h, /held-rasen-/, url)
   }
+  // Winterdienst: Foto mit Schneepflug oben, am Handy der rechte Teil (dort steht der Traktor)
+  assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*held-winter-1280[^>]*class="fokus-rechts"/)
+  assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?75% 50%;? ?\}/)
 })
 
 test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {

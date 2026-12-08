@@ -75,14 +75,16 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   verwenden. Ein neues sehr langes Wort in einer großen Überschrift auf dem Handy (320 px) ansehen.
 - **Foto oben auf einer Seite:** im Kopf der Seite `"held": "held-team"` (Name aus `bilder/bilder.json`,
   ohne Angabe das Wasserfoto `held-wasser`). Der Knopf im blauen Band: `"heldKnopf": ["Text", "/adresse/"]`
-  oder `false` für keinen.
+  oder `false` für keinen. Steht das Wichtige rechts im Foto, zeigt `"heldFokus": "rechts"` am Handy
+  (dort ist nur ein schmaler Streifen zu sehen) den rechten Teil statt der Mitte.
 - **Firmendaten, Team, Empfänger der Formulare:** `firma.json`. Werte in `⟨…⟩` sind noch offen.
 - **Stellenanzeige:** in `firma.json` unter `stellen` eintragen (Vorlage `_stellen_beispiel`). Der Bau
   verlangt das Feld `gehalt`: In Österreich muss ein Inserat das KV-Mindestentgelt und die Bereitschaft
   zur Überzahlung nennen (§ 9 Abs. 2 GlBG). Ohne Eintrag zeigt die Karriere-Seite die Initiativbewerbung.
 - **Neues Bild:** Original irgendwo ablegen, in `werkzeug/bilder.py` unter `BILDER` eintragen und
   `python3 website/werkzeug/bilder.py <Ordner der Originale>` laufen lassen (braucht Pillow). Ein neues
-  Foto oben (`held-…`) bekommt dabei auch sein Vorschaubild zum Teilen (`teilen-….jpg`).
+  Foto oben (`held-…`) bekommt dabei auch sein Vorschaubild zum Teilen (`teilen-….jpg`). Nur einzelne
+  Bilder neu erzeugen: die Namen anhängen, z. B. `… <Ordner> held-winter winterdienst`.
 - **Neue Seite:** Datei in `seiten/` anlegen; sie kommt von selbst in die Sitemap.
 - **Ratgeber-Artikel:** Datei in `seiten/ratgeber/` anlegen (Vorlage: `raeum-und-streupflicht.html`). Im Kopf
   `"artikel": { "nr", "veroeffentlicht": "JJJJ-MM-TT", "symbol", "ueberschrift", "kurz" }`; bei einer
@@ -118,8 +120,13 @@ node --test test/website.test.js
    iStock-Fotos brauchen eine gekaufte Lizenz; Getty verschickt bei fehlender Lizenz Rechnungen. Lizenz
    im iStock-Konto (oder beim früheren Webdesigner) nachsehen oder die zwei Fotos ersetzen. Außerdem: Darf
    das Siegel „Gebäudereiniger & Hausbetreuer“ weiter geführt werden, möchte Carina Auer-Janschitz ein Foto
-   (derzeit Initialen)? Eigene Fotos von Team und Objekten wirken stärker als Stockfotos; für den
-   Winterdienst gibt es noch keines (derzeit ein Symbol).
+   (derzeit Initialen)? Eigene Fotos von Team und Objekten wirken stärker als Stockfotos.
+   Die zwei Winterdienst-Fotos sind frei von **Pexels** (Pexels-Lizenz: gewerbliche Nutzung erlaubt,
+   Namensnennung nicht nötig; nicht erlaubt ist, den Eindruck zu erwecken, die abgebildeten Personen
+   empfehlen Cleanos): Schneepflug oben (`held-winter`, Foto 29210013 von Sergei Starostin) und Mann mit
+   Schneefräse (`winterdienst`, Foto 4325328 von Александр Коновалов); Links stehen in
+   `werkzeug/bilder.py`. Ein eigenes Foto vom Cleanos-Räumfahrzeug mit Mitarbeiter in Firmenkleidung wäre
+   besser und lässt sich unter denselben Namen einfach austauschen.
 3. **Absender der Formular-Mails** (`formular.absender`) muss ein Postfach von cleanos.at sein.
 
 Bestätigt von Cleanos (Dezember 2026): Übernahme der Räum- und Streupflicht per Vertrag, automatischer

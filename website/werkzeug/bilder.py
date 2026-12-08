@@ -3,6 +3,7 @@
 Aufruf (einmalig bzw. wenn ein Bild dazukommt; braucht Python 3 mit Pillow):
 
     python3 website/werkzeug/bilder.py <Ordner mit den Originalen>
+    python3 website/werkzeug/bilder.py <Ordner mit den Originalen> held-winter winterdienst   # nur diese Bilder
 
 Die Originale (oft mehrere MB große PNG-Dateien aus WordPress) bleiben außerhalb
 des Repositorys. Ins Repository kommen nur die fertigen Dateien in website/bilder/
@@ -35,6 +36,9 @@ BILDER = {
     'held-matten': ('20250826_0757_Hochwertige-Fussmatten-Dynamik_simple_compose_01k3jf5rmcfwstffw30fmxvmsc-1.png', [768, 1024], 16 / 9, 0.6, 46),
     'held-wasser': ('Ueahahahberschrift-hinzufuegen.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
     'held-rasen': ('iStock-1264145990-scaled.jpg', [768, 1280, 1600], None, 0, 40),
+    # Winterdienst: freie Fotos von Pexels (Pexels-Lizenz: gewerbliche Nutzung erlaubt, ohne Namensnennung)
+    # https://www.pexels.com/photo/snowplow-clearing-snow-from-urban-street-29210013/ (Sergei Starostin)
+    'held-winter': ('pexels-29210013-schneepflug.jpg', [768, 1280, 1920], 16 / 9, 0.5, 42),
     'unterhaltsreinigung': ('Design-ohne-Titel-9-1.png', [480, 800, 1200], 3 / 2, 0.5),
     'glasreinigung': ('Design-ohne-Titel-22.png', [480, 800, 1200], 3 / 2, 0.4),
     'hausbetreuung': ('Design-ohne-Titel-31.png', [480, 800, 1200], 3 / 2, 0.45),
@@ -43,6 +47,8 @@ BILDER = {
     'fenster': ('Kein-Titel-A5-Querformat-1.png', [480, 800, 1200], 3 / 2, 0.45),
     'matten': ('cropped-b392720d-5a28-44e6-b18b-8d469657dd11.png', [480, 800], 3 / 2, 0.6),
     'team': ('Design-ohne-Titel-11.png', [480, 800, 1200], 3 / 2, 0.35),
+    # https://www.pexels.com/photo/man-removing-snow-with-snow-blower-4325328/ (Александр Коновалов)
+    'winterdienst': ('pexels-4325328-schneefraese.jpg', [480, 800, 1200], 3 / 2, 0.5),
     'raphael-wodnar': ('WhatsApp-Image-2021-08-23-at-13.32.51-1.jpeg', [240, 480], 4 / 5, 0.25),
     'eva-sturm': ('cropped-Eva_Sturm_Cleanos_GmbH.png', [240, 480], 4 / 5, 0.25),
     'meisterbetrieb': ('cropped-Design-ohne-Titel-6.png', [140, 280], None, 0),
@@ -63,7 +69,7 @@ def zuschneiden(im, verhaeltnis, oben):
     return im.crop((0, y, b, y + nh))
 
 
-def teilenbilder(quelle):
+def teilenbilder(quelle, nur=None):
     """Vorschaubilder beim Teilen (WhatsApp, Facebook, LinkedIn): 1200 × 630, JPEG.
 
     teilen.jpg aus dem Startfoto, dazu teilen-<name>.jpg aus dem Foto oben auf jeder Seite
@@ -71,7 +77,7 @@ def teilenbilder(quelle):
     python3 -c "import sys; sys.path.insert(0, 'website/werkzeug'); import bilder; bilder.teilenbilder('<Ordner>')"
     """
     for name, (datei, _breiten, _verhaeltnis, oben, *rest) in BILDER.items():
-        if not name.startswith('held-') or name == 'held-rasen':
+        if not name.startswith('held-') or name == 'held-rasen' or (nur and name not in nur):
             continue
         im = ImageOps.exif_transpose(Image.open(os.path.join(quelle, datei)))
         if len(rest) > 1:
@@ -82,10 +88,19 @@ def teilenbilder(quelle):
         print(ziel)
 
 
-def main(quelle):
+def main(quelle, nur=None):
+    """Alle Bilder erzeugen oder nur die in `nur` genannten (bilder.json wird dann ergänzt, Logo und Symbole bleiben)."""
     os.makedirs(ZIEL, exist_ok=True)
     info = {}
+    if nur:
+        unbekannt = [n for n in nur if n not in BILDER]
+        if unbekannt:
+            sys.exit(f'Unbekannte Bilder: {", ".join(unbekannt)} (in BILDER eintragen)')
+        with open(os.path.join(ZIEL, 'bilder.json'), encoding='utf-8') as f:
+            info = json.load(f)
     for name, (datei, breiten, verhaeltnis, oben, *rest) in BILDER.items():
+        if nur and name not in nur:
+            continue
         qualitaet = rest[0] if rest else 52
         im = Image.open(os.path.join(quelle, datei))
         im = ImageOps.exif_transpose(im)
@@ -105,6 +120,13 @@ def main(quelle):
             groessen.append(b)
         info[name] = {'breiten': sorted(set(groessen)), 'verhaeltnis': [im.size[0], im.size[1]]}
         print(name, im.size, groessen)
+
+    if nur:
+        teilenbilder(quelle, nur)
+        with open(os.path.join(ZIEL, 'bilder.json'), 'w', encoding='utf-8') as f:
+            json.dump({n: info[n] for n in [*BILDER, 'logo'] if n in info}, f, ensure_ascii=False, indent=2)
+            f.write('\n')
+        return
 
     # Logo wie auf der bisherigen Website: ganz, mit Dach, Tropfen und Unterzeile „Gebäudereinigung | Facility Service“
     logo = Image.open(os.path.join(os.path.dirname(ZIEL), '..', 'assets', 'cleanos-logo.png')).convert('RGBA')
@@ -129,6 +151,6 @@ def main(quelle):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) < 2:
         sys.exit(__doc__)
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2:] or None)
