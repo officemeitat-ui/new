@@ -7,8 +7,9 @@ import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { adresseVon, baue, dateiVon, einstellungenPhp, feinsatz, htaccessFuer, leseSeite, QUELLE, vorschauServer } from '../scripts/website.js'
+import { adresseVon, baue, bewertungsLink, dateiVon, einstellungenPhp, feinsatz, htaccessFuer, leseSeite, QUELLE, vorschauServer } from '../scripts/website.js'
 import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
+import { karteHtml, qrPng, qrRaster, qrSvg } from '../scripts/website-bewertung.js'
 import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
@@ -36,7 +37,7 @@ test('Website: Adressen aus Dateinamen', () => {
 
 test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
   const urls = ergebnis.seiten.map((s) => s.url)
-  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/'])
+  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/'])
     assert.ok(urls.includes(u), `fehlt: ${u}`)
   // sichtbarer Text ohne Auszeichnung (Feinsatz setzt z. B. <span class="zus"> um Wörter mit Bindestrich)
   const text = urls.map(html).join(' ').replace(/<span class="zus">|<\/span>/g, '')
@@ -53,7 +54,7 @@ test('Website: jede Seite mit Titel, Beschreibung, einer h1, Sprache und passend
     assert.match(h, /<meta name="description" content="[^"]{30,}">/, url)
     assert.equal(h.match(/<h1[ >]/g)?.length, 1, `${url}: genau eine h1`)
     const noindex = /noindex/.test(h.match(/<meta name="robots" content="([^"]+)"/)[1])
-    assert.equal(noindex, ['/danke/', '/karriere/danke/', '/fehler/', '/404.html'].includes(url), `${url}: robots`)
+    assert.equal(noindex, ['/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/bewertung/'].includes(url), `${url}: robots`)
     assert.equal(h.includes('rel="canonical"'), !noindex, `${url}: canonical`)
     const titel = h.match(/<title>([^<]+)</)[1]
     assert.ok(titel.length <= 90, `${url}: Titel zu lang (${titel.length})`)
@@ -186,7 +187,7 @@ test('Website: sitemap.xml und robots.txt nur mit öffentlichen Seiten', () => {
   const sm = readFileSync(join(ziel, 'sitemap.xml'), 'utf8')
   assert.match(sm, /<loc>https:\/\/www\.cleanos\.at\/<\/loc><lastmod>2026-12-07<\/lastmod>/)
   assert.match(sm, /leistungen\/winterdienst\//)
-  assert.doesNotMatch(sm, /danke|fehler|404/)
+  assert.doesNotMatch(sm, /danke|fehler|404|bewertung/)
   assert.match(readFileSync(join(ziel, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.cleanos\.at\/sitemap\.xml/)
 })
 
@@ -272,6 +273,52 @@ test('Website: Anfrageformular auf jeder Leistungsseite, Leistung schon angehakt
   assert.equal(og('/kontakt/'), 'teilen-kontakt')
   assert.equal(og('/impressum/'), 'teilen-wasser')
   assert.ok(kontakt.includes('<input type="hidden" name="seite" value="/kontakt/">'))
+})
+
+test('Website: /bewertung/ (QR-Code der Bewertungskarte) leitet zu Google, sobald der Link eingetragen ist', () => {
+  const link = 'https://g.page/r/CQxYz-12_ab/review'
+  const ht = htaccessFuer({ cssHash: 'sha256-x', weiterleitungen: {}, domain: 'https://www.cleanos.at', bewertung: link })
+  assert.match(ht, /RewriteRule \^bewertung\/\?\$ https:\/\/g\.page\/r\/CQxYz-12_ab\/review \[R=302,L,NE\]/)
+  // nur unter www.cleanos.at: gehört zu den übersprungenen Regeln
+  const [, n] = ht.match(/\[S=(\d+)\]/)
+  const danach = ht.slice(ht.indexOf('[S=')).split('</IfModule>')[0]
+  assert.equal((danach.match(/^\s*RewriteRule /gm) || []).length, Number(n))
+  assert.ok(danach.includes('bewertung'))
+  assert.match(htaccessFuer({ cssHash: 'sha256-x', weiterleitungen: {}, domain: 'https://www.cleanos.at', bewertung: 'https://search.google.com/local/writereview?placeid=ChIJ_ab-12' }), /writereview\?placeid=ChIJ_ab-12 \[R=302/)
+  assert.doesNotMatch(htaccessFuer({ cssHash: 'sha256-x', weiterleitungen: {}, domain: 'https://www.cleanos.at' }), /bewertung/)
+  // nichts, was die .htaccess verändern könnte
+  for (const falsch of ['http://g.page/r/x/review', 'https://g.page/r/x y', 'https://g.page/r/%{HTTP_HOST}', 'https://g.page/r/$1', 'https://g.page/"x', 'javascript:alert(1)', 'https://g.page'])
+    assert.throws(() => bewertungsLink({ bewertung: falsch }), /bewertung/, falsch)
+  assert.equal(bewertungsLink({ bewertung: ` ${link} ` }), link)
+  // Seite: ohne Link Telefon und E-Mail, nicht in der Sitemap, nicht im Index
+  const h = html('/bewertung/')
+  if (!bewertungsLink(JSON.parse(readFileSync(join(QUELLE, 'firma.json'), 'utf8')))) assert.match(h, /href="tel:\+43624521901"/)
+  assert.match(h, /<meta name="robots" content="noindex, follow">/)
+})
+
+test('Bewertungskarte: QR-Code mit der festen Adresse /bewertung/, SVG und PNG', () => {
+  const raster = qrRaster('https://www.cleanos.at/bewertung/')
+  assert.equal(raster.length, 29) // Version 3, Fehlerkorrektur M
+  // Suchmuster in drei Ecken: 7 × 7 mit dunklem Rand, hellem Ring und dunklem Kern
+  for (const [y0, x0] of [[0, 0], [0, 22], [22, 0]]) {
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+      const rand = i === 0 || i === 6 || j === 0 || j === 6
+      const kern = i >= 2 && i <= 4 && j >= 2 && j <= 4
+      assert.equal(raster[y0 + i][x0 + j], rand || kern, `Suchmuster bei ${y0},${x0}`)
+    }
+  }
+  const svg = qrSvg(raster, { titel: 'QR <x>' })
+  assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 37 37"/) // 4 Module Ruhezone je Seite
+  assert.match(svg, /<title>QR &lt;x&gt;<\/title>/)
+  assert.match(svg, /d="M4 4h7v1h-7z/)
+  const png = qrPng(raster, 1200)
+  assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])
+  assert.equal(png.readUInt32BE(16), 37 * 32)
+  const firma = JSON.parse(readFileSync(join(QUELLE, 'firma.json'), 'utf8'))
+  const html = karteHtml({ firma, qr: svg, logo: 'data:,', schrift: 'data:,' })
+  assert.equal(html.match(/<section class="karte">/g).length, 4)
+  assert.match(html, /<b>www\.cleanos\.at\/bewertung<\/b>/)
+  assert.match(html, /@page \{ size: A4; margin: 0; \}/)
 })
 
 test('Website: Vorschau-Server leitet Ordner weiter und stürzt nicht ab', async () => {

@@ -15,7 +15,8 @@
     "pruefung": "node pruefung/alle.mjs",
     "website": "node scripts/website.js",
     "website:vorschau": "node scripts/website.js --vorschau",
-    "website:hochladen": "node scripts/website-hochladen.js"
+    "website:hochladen": "node scripts/website-hochladen.js",
+    "website:bewertungskarte": "node scripts/website-bewertung.js"
   },
   "engines": {
     "node": ">=20"

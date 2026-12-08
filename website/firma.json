@@ -21,6 +21,8 @@
   ],
   "_profile": "Adressen der Firmenprofile (Google-Unternehmensprofil, Facebook, Instagram, LinkedIn): kommen als sameAs in die strukturierten Daten und in die Fußzeile. Schreibweise von Name, Adresse und Telefon überall genau wie hier.",
   "profile": [],
+  "_bewertung": "Link „Rezensionen anfordern“ aus dem Google-Unternehmensprofil (z. B. https://g.page/r/…/review). Ist er eingetragen, leitet www.cleanos.at/bewertung/ direkt dorthin weiter. Diese Adresse steht im QR-Code der Bewertungskarte (website/druck/): Gedruckte Karten bleiben gültig, auch wenn sich der Google-Link einmal ändert.",
+  "bewertung": "",
   "adresse": {
     "strasse": "Wiestal Landesstraße 45",
     "plz": "5400",

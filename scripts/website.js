@@ -180,6 +180,14 @@ async function minimiereCss(css) {
 const jahr = () => new Date().getFullYear()
 
 /** Lesbarer Name eines Firmenprofils aus seiner Adresse */
+/** Link zur Google-Bewertung (firma.json → bewertung): leer oder ein sicherer https-Link für die .htaccess */
+const BEWERTUNG_LINK = /^https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+\/[A-Za-z0-9\-._~/?=&+]*$/
+export function bewertungsLink(firma) {
+  const link = String(firma?.bewertung || '').trim()
+  if (link && !BEWERTUNG_LINK.test(link)) throw new Error(`firma.json → bewertung: „${link}“ ist kein gültiger Link (https://…, ohne Leerzeichen, Anführungszeichen, % oder $)`)
+  return link
+}
+
 export function profilName(url) {
   const host = new URL(url).host.replace(/^www\./, '')
   if (/(^|\.)google\.|goo\.gl$|g\.page$/.test(host)) return 'Google'
@@ -294,6 +302,12 @@ function bausteine(ctx, seite) {
     },
     fussRegionen: () => `<ul>${regionen.map((r) => `<li><a href="${r.pfad}">Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul>`,
     fussProfile: () => (firma.profile?.length ? `<p class="profile">${firma.profile.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(profilName(u))}</a>`).join(' · ')}</p>` : ''),
+    // /bewertung/: Knopf zu Google; ohne Link (noch nicht eingetragen) Telefon und E-Mail
+    bewertung: () => {
+      const link = bewertungsLink(firma)
+      if (!link) return `<p>Die Bewertung auf Google ist hier bald möglich. Bis dahin freuen wir uns über Ihre Rückmeldung per Telefon unter <a href="tel:${firma.telefonLink}">${esc(firma.telefon)}</a> oder per E-Mail an <a href="mailto:${esc(firma.email)}">${esc(firma.email)}</a>.</p>`
+      return `<div class="knoepfe"><a class="knopf" href="${esc(link)}" rel="noopener">Bewertung auf Google schreiben</a></div><p>Der Knopf öffnet das Bewertungsfenster von Google. Zum Schreiben brauchen Sie ein Google-Konto.</p>`
+    },
     fussLeistungen: () => `<ul>${leistungen.map((l) => `<li><a href="${l.pfad}">${esc(l.titel)}</a></li>`).join('')}</ul>`,
     jahr: () => String(jahr()),
     meisterZeile: () => (firma.meisterbetrieb ? '<br>Meisterbetrieb' : ''),
@@ -458,7 +472,7 @@ export function rendereSeite(ctx, seite) {
 /** Pfad einer Weiterleitung als RewriteRule-Muster (ohne führenden Schrägstrich, Schrägstrich am Ende optional) */
 const muster = (von) => `^${von.replace(/^\//, '').replace(/\/$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`
 
-export function htaccessFuer({ cssHash, weiterleitungen, domain }) {
+export function htaccessFuer({ cssHash, weiterleitungen, domain, bewertung = '' }) {
   const host = new URL(domain).host
   const ohneWww = host.replace(/^www\./, '')
   const hostMuster = `^(www\\.)?${ohneWww.replace(/\./g, '\\.')}$`
@@ -468,8 +482,10 @@ export function htaccessFuer({ cssHash, weiterleitungen, domain }) {
       if (!von.startsWith('/') || !nach.startsWith('/') || /[\s"]/.test(von + nach)) throw new Error(`Weiterleitung ${von} → ${nach}: Pfade müssen mit / beginnen, ohne Leerzeichen`)
       return `  RewriteRule ${muster(von)} ${nach} [R=301,L,NE]`
     })
+  const link = bewertungsLink({ bewertung })
   const nurHier = [
     ...regeln,
+    ...(link ? ['  # Kurzadresse im QR-Code der Bewertungskarte → Bewertungsfenster bei Google (302: der Link darf sich ändern)', `  RewriteRule ^bewertung/?$ ${link} [R=302,L,NE]`] : []),
     '  # alte WordPress-Links wie /?page_id=123 oder /?p=45 auf die Startseite',
     '  RewriteCond %{QUERY_STRING} (^|&)(page_id|p|cat|s)= [NC]',
     '  RewriteRule ^$ / [R=301,L,QSD]',
@@ -619,7 +635,7 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
   for (const [von, nach] of Object.entries(schriften)) copyFileSync(join(quelle, 'schrift', von), join(ziel, ...nach.split('/')))
   copyFileSync(join(quelle, 'schrift', 'OFL.txt'), join(ziel, 'schrift', 'OFL.txt'))
 
-  schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain }))
+  schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain, bewertung: q.firma.bewertung }))
   schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum))
   schreibe('robots.txt', `User-agent: *\nAllow: /\nDisallow: /anfrage.php\nDisallow: /privat/\n\nSitemap: ${q.firma.domain}/sitemap.xml\n`)
   schreibe('anfrage.php', readFileSync(join(quelle, 'php', 'anfrage.php')))
@@ -635,6 +651,7 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
       console.log('\nNoch offen (in website/firma.json eintragen):')
       for (const o of ergebnis.offen) console.log(`  ${o.text}  auf ${o.seiten.join(', ')}`)
     }
+    if (!bewertungsLink(q.firma)) console.log('\nHinweis: firma.json → bewertung ist leer. /bewertung/ (QR-Code der Bewertungskarte) zeigt bis dahin Telefon und E-Mail.')
   }
   if (streng && ergebnis.offen.length) throw new Error(`Noch ${ergebnis.offen.length} offene Angabe(n) ⟨…⟩ auf den Seiten – vor dem Hochladen in website/firma.json eintragen.`)
   return ergebnis

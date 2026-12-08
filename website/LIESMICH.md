@@ -52,9 +52,12 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 | `bilder/` | fertige Bilder (AVIF, WebP, Logo als PNG) und `bilder.json`; erzeugt mit `werkzeug/bilder.py` |
 | `schrift/` | Open Sans (woff2, freie Lizenz SIL OFL, `OFL.txt`) |
 | `php/anfrage.php` | Formular: schickt die Anfrage bzw. Bewerbung als E-Mail |
+| `druck/` | Bewertungskarte (A4 mit vier Karten A6) und QR-Code für www.cleanos.at/bewertung |
+| `google-profil.md` | Texte zum Einfügen ins Google-Unternehmensprofil, Vorlagen für Bewertungen |
 
 `scripts/website.js` baut alles nach `dist-website/`, `scripts/website-hochladen.js` lädt es hoch,
-`test/website.test.js` prüft Seiten, Links, Sicherheitsregeln und das Formular.
+`scripts/website-bewertung.js` erzeugt Bewertungskarte und QR-Code,
+`test/website.test.js` prüft Seiten, Links, Sicherheitsregeln, das Formular und den QR-Code.
 
 ## Ändern
 
@@ -85,10 +88,15 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   (die Ortsseiten mit Kurztext für Startseite, Menü und Fußzeile). Neue Ortsseite, z. B. für Hallwang:
   `seiten/gebaeudereinigung-hallwang.html` anlegen (Vorlage: die Salzburg-Seite) und unter `regionen` eintragen.
 - **Alte Adresse weiterleiten:** in `firma.json` unter `weiterleitungen`.
+- **Bewertungen:** den Link „Rezensionen anfordern“ aus dem Google-Profil in `firma.json` → `bewertung`
+  eintragen. Dann leitet www.cleanos.at/bewertung dorthin weiter (diese Adresse steht im QR-Code; gedruckte
+  Karten bleiben gültig, auch wenn sich der Google-Link ändert). Ohne Link zeigt die Seite Telefon und
+  E-Mail. Karte und QR-Code neu erzeugen (z. B. nach neuer Telefonnummer): `npm run website:bewertungskarte`.
 
 ```bash
 npm run website            # bauen; offene Angaben ⟨…⟩ werden aufgelistet
 npm run website:vorschau   # bauen und unter http://localhost:8090 ansehen (Formular schickt dort nichts)
+npm run website:bewertungskarte   # Bewertungskarte (PDF) und QR-Code nach website/druck/
 node --test test/website.test.js
 ```
 
@@ -150,9 +158,13 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
    - die Leistungen, die Öffnungs- bzw. Bürozeiten (auch in `firma.json` → `oeffnungszeiten`) und als
      Website `https://www.cleanos.at/`.
    Danach regelmäßig echte Fotos (Team, Fahrzeuge, Objekte) und ab und zu einen Beitrag veröffentlichen.
-2. **Bewertungen:** Nach einem gelungenen Auftrag Kunden und Hausverwaltungen um eine Google-Bewertung
-   bitten (Link unter „Rezensionen anfordern“ im Profil) und auf jede Bewertung antworten. Keine gekauften,
-   getauschten oder selbst geschriebenen Bewertungen: Google löscht sie, und sie sind nach dem UWG verboten.
+   **Alle Texte dafür (Beschreibung, Kategorien, Leistungen, Beiträge) stehen fertig in `google-profil.md`.**
+2. **Bewertungen:** Nach jedem Auftrag Kunden und Hausverwaltungen um eine Google-Bewertung bitten und auf
+   jede Bewertung antworten. Dafür gibt es die feste Adresse www.cleanos.at/bewertung (Link aus dem Profil
+   in `firma.json` → `bewertung` eintragen) und die Bewertungskarte mit QR-Code in `druck/` zum Ausdrucken
+   oder für die Rechnung; Vorlagen für Anfrage und Antworten in `google-profil.md`. Alle fragen, nicht nur
+   die Zufriedenen. Keine gekauften, getauschten oder selbst geschriebenen Bewertungen: Google löscht sie,
+   und sie sind nach dem UWG verboten.
 3. **Überall gleiche Firmendaten:** Name, Adresse und Telefon genau wie auf der Website (Cleanos GmbH,
    Wiestal Landesstraße 45, 5400 Hallein, +43 6245 21 901) im Google-Profil, bei WKO Firmen A–Z, Herold,
    Facebook, Instagram und in Branchenverzeichnissen. Alte oder abweichende Einträge korrigieren.
