@@ -175,7 +175,7 @@ return array(
 				meit_b_table(
 					array( 'Wann', 'Was' ),
 					array(
-						array( '<strong>1. Oktober 2026</strong>', 'Das NISG 2026 tritt in Kraft. Sicherheitsmaßnahmen und Meldepflichten gelten ab sofort.' ),
+						array( '<strong>1. Oktober 2026</strong>', 'Das NISG 2026 ist in Kraft getreten. Sicherheitsmaßnahmen und Meldepflichten gelten seit diesem Tag.' ),
 						array( '<strong>4. Jänner 2027</strong>', 'Die Registrierung muss erfolgt sein. Das Gesetz sieht drei Monate ab Inkrafttreten vor; laut WKO endet die Registrierung an diesem Tag. Wer erst später betroffen ist, hat drei Monate ab Erfüllung der Voraussetzungen.' ),
 						array( '<strong>Ende September 2027</strong>', 'Selbstdeklaration: Meldung an die Behörde, welche Maßnahmen umgesetzt sind.' ),
 						array( '<strong>Ab 1. Oktober 2028</strong>', 'Die Behörde kann verlangen, dass eine unabhängige Stelle die Umsetzung prüft – bei wichtigen Einrichtungen nur bei begründeten Hinweisen.' ),
@@ -210,7 +210,7 @@ return array(
 				meit_b_head( 'Lieferkette', 'Nicht betroffen? Dann vielleicht über Ihre Kunden', 'Kleine Betriebe fallen in der Regel nicht direkt unter das Gesetz. Spüren werden es viele trotzdem.' ),
 				meit_b_text(
 					array(
-						meit_b_p( 'Betroffene Unternehmen müssen die Sicherheit ihrer Lieferkette beachten – also auch die ihrer unmittelbaren Lieferanten und Dienstleister. Laut WKO werden diese deshalb in Folge vertraglich zu Sicherheitsmaßnahmen verpflichtet.' . $meit_src( 2 ) . ' Wer etwa ein Spital, einen Energieversorger oder einen Industriebetrieb beliefert oder betreut, sollte mit Fragebögen, neuen Vertragsklauseln und Nachweisen rechnen.' ),
+						meit_b_p( 'Betroffene Unternehmen müssen die Sicherheit ihrer Lieferkette beachten – also auch die ihrer unmittelbaren Lieferanten und Dienstleister. Laut WKO werden diese deshalb in der Folge vertraglich zu Sicherheitsmaßnahmen verpflichtet.' . $meit_src( 2 ) . ' Wer etwa ein Spital, einen Energieversorger oder einen Industriebetrieb beliefert oder betreut, sollte mit Fragebögen, neuen Vertragsklauseln und Nachweisen rechnen.' ),
 						meit_b_p( 'Und auch das gilt laut WKO: Wer seine IT komplett auslagert, bleibt als betroffene Einrichtung selbst verantwortlich. Sie muss sicherstellen und regelmäßig prüfen, dass der Dienstleister die Vorgaben umsetzt und Vorfälle richtig gemeldet werden.' . $meit_src( 3 ) ),
 					)
 				),

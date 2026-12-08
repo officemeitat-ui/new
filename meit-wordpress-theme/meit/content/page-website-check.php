@@ -57,7 +57,7 @@ return array(
 				meit_b_steps(
 					array(
 						array( 'HTTPS überall', 'Gültiges Zertifikat für alle Adressen – mit und ohne „www.“ – und eine dauerhafte Weiterleitung von http:// auf https://.' ),
-						array( 'Verlängerung automatisieren', 'Zertifikate automatisch erneuern lassen und den Ablauf im Blick behalten. Mit den kürzeren Laufzeiten ab 2026 geht es nicht mehr anders.' ),
+						array( 'Verlängerung automatisieren', 'Zertifikate automatisch erneuern lassen und den Ablauf im Blick behalten. Seit 2026 werden die Laufzeiten schrittweise kürzer – von Hand ist das kaum mehr zu schaffen.' ),
 						array( 'Header setzen', 'HSTS und die Schutz-Header ergänzen, danach die Website durchklicken. Eine Content-Security-Policy zuerst im Testmodus einführen.' ),
 						array( 'Aktuell bleiben', 'PHP, Seitenbaukasten, Plugins und Theme laufend aktualisieren und Versionsangaben abschalten. Was nicht mehr gepflegt wird, fliegt raus.' ),
 					)

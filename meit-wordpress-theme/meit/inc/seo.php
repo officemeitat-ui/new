@@ -45,10 +45,12 @@ function meit_meta_description() {
 	if ( is_singular() ) {
 		$id   = get_queried_object_id();
 		$desc = (string) get_post_meta( $id, '_meit_meta_desc', true );
-		if ( ! $desc && has_excerpt( $id ) ) {
+		// Passwortgeschützt: nichts aus Auszug oder Inhalt ableiten – das stünde sonst offen im Quelltext.
+		$open = '' === (string) get_post_field( 'post_password', $id );
+		if ( ! $desc && $open && has_excerpt( $id ) ) {
 			$desc = get_the_excerpt( $id );
 		}
-		if ( ! $desc ) {
+		if ( ! $desc && $open ) {
 			$desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', $id ) ) ), 30, '…' );
 		}
 	} elseif ( is_home() && ! is_front_page() && get_option( 'page_for_posts' ) ) {
@@ -195,6 +197,26 @@ add_action(
 			wp_safe_redirect( $target, 301 );
 			exit;
 		}
+	}
+);
+
+// Passwortgeschützte Seiten und Artikel zeigen Fremden nur das Passwortfeld: nicht in Suchmaschinen
+// und nicht in der XML-Sitemap von WordPress.
+add_filter(
+	'wp_robots',
+	function ( $robots ) {
+		if ( meit_seo_fallback_enabled() && is_singular() && '' !== (string) get_post_field( 'post_password', get_queried_object_id() ) ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+);
+add_filter(
+	'wp_sitemaps_posts_query_args',
+	function ( $args ) {
+		$args['has_password'] = false;
+		return $args;
 	}
 );
 
@@ -543,6 +565,9 @@ function meit_schema_graph() {
 			}
 		}
 
+		// Passwortgeschützte Inhalte: nichts aus dem Text in die strukturierten Daten übernehmen.
+		$locked = '' !== (string) $post->post_password;
+
 		// Seite mit Datum und Autor (nur ohne SEO-Plugin, das liefert sonst eine eigene WebPage).
 		if ( ! meit_seo_plugin_active() ) {
 			$graph[] = array_filter(
@@ -557,18 +582,22 @@ function meit_schema_graph() {
 					'dateModified'  => get_the_modified_date( 'c', $post ),
 					'author'        => array( '@id' => $home . '#person' ),
 					'about'         => array( '@id' => $business ),
+					'copyrightHolder' => array( '@id' => $business ),
+					'copyrightYear' => (int) get_the_date( 'Y', $post ),
+					'usageInfo'     => function_exists( 'meit_urheberrecht_url' ) ? meit_urheberrecht_url() : '',
 					'isPartOf'      => array(
-						'@type' => 'WebSite',
-						'@id'   => $home . '#website',
-						'url'   => $home,
-						'name'  => get_bloginfo( 'name' ),
+						'@type'           => 'WebSite',
+						'@id'             => $home . '#website',
+						'url'             => $home,
+						'name'            => get_bloginfo( 'name' ),
+						'copyrightHolder' => array( '@id' => $business ),
 					),
 				)
 			);
 		}
 
 		// Ratgeber-Artikel: BlogPosting mit Autor (Person) und Herausgeber (Unternehmen).
-		if ( 'post' === $post->post_type && ! meit_seo_plugin_active() ) {
+		if ( 'post' === $post->post_type && ! meit_seo_plugin_active() && ! $locked ) {
 			$cat     = function_exists( 'meit_post_category' ) ? meit_post_category( $post ) : null;
 			$text    = wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) );
 			$graph[] = array_filter(
@@ -582,6 +611,9 @@ function meit_schema_graph() {
 					'dateModified'     => get_the_modified_date( 'c', $post ),
 					'author'           => array( '@id' => $home . '#person' ),
 					'publisher'        => array( '@id' => $business ),
+					'copyrightHolder'  => array( '@id' => $business ),
+					'copyrightYear'    => (int) get_the_date( 'Y', $post ),
+					'usageInfo'        => function_exists( 'meit_urheberrecht_url' ) ? meit_urheberrecht_url() : '',
 					'mainEntityOfPage' => array( '@id' => get_permalink( $post ) . '#webpage' ),
 					'inLanguage'       => meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' ),
 					'articleSection'   => $cat ? $cat->name : '',
@@ -592,7 +624,7 @@ function meit_schema_graph() {
 			);
 		}
 
-		$faq = meit_extract_faq( $post->post_content );
+		$faq = $locked ? array() : meit_extract_faq( $post->post_content );
 		if ( count( $faq ) >= 2 ) {
 			$graph[] = array(
 				'@type'      => 'FAQPage',
@@ -677,6 +709,9 @@ add_action(
 		}
 		header( 'Content-Type: text/plain; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex' );
+		foreach ( function_exists( 'meit_tdm_headers' ) ? meit_tdm_headers() : array() as $name => $value ) {
+			header( $name . ': ' . $value );
+		}
 		echo 'voll' === $file ? meit_llms_full_txt() : meit_llms_txt(); // phpcs:ignore WordPress.Security.EscapeOutput
 		exit;
 	}
@@ -781,13 +816,16 @@ function meit_llms_txt() {
 	$lines[] = '- Öffnungszeiten: ' . str_replace( "\n", ', ', (string) meit_opt( 'hours_text' ) );
 	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
 	$lines[] = '- Volltext aller Seiten und Ratgeber-Artikel als Markdown: ' . home_url( '/llms-full.txt' );
+	if ( function_exists( 'meit_llms_usage_note' ) ) {
+		$lines[] = '- ' . meit_llms_usage_note();
+	}
 	$lines[] = '';
 	$groups  = meit_llms_groups();
 	foreach ( $groups as $title => $slugs ) {
 		$items = array();
 		foreach ( array_unique( (array) $slugs ) as $slug ) {
 			$page = meit_page_by_slug( $slug );
-			if ( ! $page ) {
+			if ( ! $page || '' !== (string) $page->post_password ) {
 				continue;
 			}
 			$desc    = has_excerpt( $page ) ? wp_strip_all_tags( get_the_excerpt( $page ) ) : '';
@@ -805,6 +843,7 @@ function meit_llms_txt() {
 			'post_type'      => 'post',
 			'post_status'    => 'publish',
 			'posts_per_page' => 30,
+			'has_password'   => false,
 		)
 	);
 	if ( $posts ) {
@@ -820,13 +859,23 @@ function meit_llms_txt() {
 }
 
 /**
+ * Schlüssel des Zwischenspeichers von /llms-full.txt (hängt an Version, Adresse und Nutzungsvorbehalt).
+ *
+ * @return string
+ */
+function meit_llms_full_key() {
+	$reserved = function_exists( 'meit_tdm_reserved' ) && meit_tdm_reserved();
+	return 'meit_llms_full_' . md5( MEIT_VERSION . home_url( '/' ) . ( $reserved ? '|tdm' : '' ) );
+}
+
+/**
  * Inhalt von /llms-full.txt: die Seiten aus /llms.txt und alle Ratgeber-Artikel mit vollem Text als Markdown.
  * Wird zwischengespeichert und beim Speichern einer Seite oder eines Beitrags neu erzeugt.
  *
  * @return string
  */
 function meit_llms_full_txt() {
-	$key    = 'meit_llms_full_' . md5( MEIT_VERSION . home_url( '/' ) );
+	$key    = meit_llms_full_key();
 	$cached = get_transient( $key );
 	if ( is_string( $cached ) && '' !== $cached ) {
 		return $cached;
@@ -864,6 +913,9 @@ function meit_llms_full_txt() {
 	$lines[] = '- E-Mail: ' . meit_opt( 'email' );
 	$lines[] = '- Öffnungszeiten: ' . str_replace( "\n", ', ', (string) meit_opt( 'hours_text' ) );
 	$lines[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
+	if ( function_exists( 'meit_llms_usage_note' ) ) {
+		$lines[] = '- ' . meit_llms_usage_note();
+	}
 	$lines[] = '';
 	$lines[] = '---';
 	$lines[] = '';
@@ -905,7 +957,7 @@ function meit_llms_full_txt() {
  * Zwischenspeicher von /llms-full.txt leeren, sobald sich Inhalte oder Firmendaten ändern.
  */
 function meit_llms_full_flush() {
-	delete_transient( 'meit_llms_full_' . md5( MEIT_VERSION . home_url( '/' ) ) );
+	delete_transient( meit_llms_full_key() );
 }
 add_action( 'save_post', 'meit_llms_full_flush' );
 add_action( 'deleted_post', 'meit_llms_full_flush' );

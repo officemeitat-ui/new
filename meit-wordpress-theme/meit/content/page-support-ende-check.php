@@ -28,7 +28,7 @@ return array(
 	),
 	'content' => meit_b_join(
 		meit_b_section(
-			meit_b_answer( 'Der <strong>Support-Ende-Check</strong> zeigt, ob die Software in Ihrem Betrieb noch Sicherheitsupdates bekommt. Die wichtigsten Termine: <strong>Windows 10</strong> wird seit 14. Oktober 2025 nur noch gegen Bezahlung versorgt (ESU, für Firmen höchstens bis 10. Oktober 2028). Für <strong>Windows Server 2016</strong> gibt es Sicherheitsupdates bis 12. Jänner 2027. <strong>Office 2016 und 2019</strong> sind seit 14. Oktober 2025 ohne Support, <strong>Office 2021</strong> seit 13. Oktober 2026. <strong>Exchange Server 2016 und 2019</strong> bekommen seit Oktober 2026 gar keine Updates mehr. Der Check läuft in Ihrem Browser, es wird nichts gespeichert.' )
+			meit_b_answer( 'Der <strong>Support-Ende-Check</strong> zeigt, ob die Software in Ihrem Betrieb noch Sicherheitsupdates bekommt. Die wichtigsten Termine: <strong>Windows 10</strong> bekommt seit 14. Oktober 2025 nur noch Zusatz-Updates (ESU): für Firmen gegen Bezahlung und höchstens bis 10. Oktober 2028, für Privatgeräte längstens bis 12. Oktober 2027. Für <strong>Windows Server 2016</strong> gibt es Sicherheitsupdates bis 12. Jänner 2027. <strong>Office 2016 und 2019</strong> sind seit 14. Oktober 2025 ohne Support, <strong>Office 2021</strong> seit 13. Oktober 2026. <strong>Exchange Server 2016 und 2019</strong> bekommen seit Oktober 2026 gar keine Updates mehr. Der Check läuft in Ihrem Browser, es wird nichts gespeichert.' )
 		),
 		meit_b_section(
 			array(

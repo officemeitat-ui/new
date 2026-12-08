@@ -46,7 +46,6 @@
 		var pointer = false;
 		var timer = 0;
 
-		function step(name) { return $('[data-step="' + name + '"]', root); }
 		function value(name) {
 			var el = $('[data-step="' + name + '"] input[type="radio"]:checked', root);
 			return el ? el.value : '';

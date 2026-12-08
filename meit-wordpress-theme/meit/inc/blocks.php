@@ -206,6 +206,10 @@ add_action(
 				__( 'Impressum-Angaben (aus den Firmendaten)', 'meit' ),
 				meit_b_dynamic( 'meit/impressum' ),
 			),
+			'urheberrecht'     => array(
+				__( 'Impressum: Abschnitt „Urheberrecht und Nutzungsrechte“', 'meit' ),
+				meit_b_dynamic( 'meit/urheberrecht' ),
+			),
 			'datenschutz-technik' => array(
 				__( 'Datenschutz: Abschnitt „Technik dieser Website“', 'meit' ),
 				meit_content_privacy_section(),

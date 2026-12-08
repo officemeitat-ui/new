@@ -258,6 +258,15 @@ add_action(
 				'attributes'      => array(),
 				'render_callback' => 'meit_render_impressum_daten',
 			),
+			'meit/urheberrecht'    => array(
+				'attributes'      => array(
+					'stufe' => array(
+						'type'    => 'number',
+						'default' => 3,
+					),
+				),
+				'render_callback' => 'meit_render_urheberrecht',
+			),
 			'meit/karte'           => array(
 				'attributes'      => array(
 					'query'  => array(

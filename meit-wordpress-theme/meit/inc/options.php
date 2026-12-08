@@ -65,6 +65,7 @@ function meit_defaults() {
 		'intro'          => true,
 		'decode'         => true,
 		'lexikon_tips'   => true,
+		'tdm_reserve'    => false,
 		'closed_dates'   => '',
 		'hero_video'     => 0,
 		'og_image'       => '',
@@ -267,6 +268,23 @@ add_action(
 				)
 			);
 		}
+
+		$wp_customize->add_setting(
+			'meit_tdm_reserve',
+			array(
+				'default'           => $defaults['tdm_reserve'],
+				'sanitize_callback' => 'rest_sanitize_boolean',
+			)
+		);
+		$wp_customize->add_control(
+			'meit_tdm_reserve',
+			array(
+				'label'       => __( 'KI-Training untersagen (Nutzungsvorbehalt nach § 42h Abs. 6 UrhG)', 'meit' ),
+				'description' => __( 'Aus (empfohlen, wenn die Website in KI-Antworten gut gefunden werden soll): KI-Dienste dürfen die Seiten lesen, zitieren und zum Training verwenden. Ein: Die Website erklärt für Menschen und Maschinen, dass ihre Inhalte nicht zum Training von KI-Modellen verwendet werden dürfen – in der robots.txt (Trainings-Crawler von OpenAI, Anthropic, Google, Apple, Meta, Common Crawl und ByteDance), in den Kopfzeilen, unter /.well-known/tdmrep.json und im Baustein „Urheberrecht und Nutzungsrechte“ fürs Impressum. KI-Suche und KI-Assistenten, die Fragen beantworten und auf die Website verlinken, bleiben zugelassen. Bei Google sperrt dieselbe Kennung auch die Nutzung in der Gemini-App. Seriöse Anbieter halten sich an den Vorbehalt; technisch verhindern lässt sich das Auslesen nicht.', 'meit' ),
+				'section'     => 'meit_features',
+				'type'        => 'checkbox',
+			)
+		);
 
 		$wp_customize->add_setting(
 			'meit_form_engine',

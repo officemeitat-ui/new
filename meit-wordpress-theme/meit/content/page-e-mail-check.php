@@ -53,7 +53,7 @@ return array(
 				meit_b_head( 'Schritt für Schritt', 'In vier Etappen zur geschützten Domain', 'So gehen wir bei unseren Kunden vor – für Microsoft 365, Google Workspace und andere Mail-Anbieter.', 'center' ),
 				meit_b_steps(
 					array(
-						array( 'SPF vervollständigen', 'Alle Dienste erfassen, die Mails mit Ihrer Adresse verschicken, und in einem einzigen, gültigen SPF-Eintrag zusammenführen – unter zehn DNS-Abfragen.' ),
+						array( 'SPF vervollständigen', 'Alle Dienste erfassen, die Mails mit Ihrer Adresse verschicken, und in einem einzigen, gültigen SPF-Eintrag zusammenführen – mit höchstens zehn DNS-Abfragen.' ),
 						array( 'DKIM einschalten', 'Schlüssel beim Mail-Anbieter erzeugen, im DNS eintragen und die Signatur aktivieren. Auch Newsletter- und Shop-Systeme bekommen eigene Schlüssel.' ),
 						array( 'DMARC beobachten', 'Mit „p=none“ und einer Berichtsadresse starten. Die Berichte zeigen, welche Server in Ihrem Namen senden – erwünschte wie unerwünschte.' ),
 						array( 'Schrittweise schärfen', 'Wenn alle eigenen Mails bestehen: auf „quarantine“ und dann auf „reject“ umstellen. Ab da werden Fälschungen abgewiesen.' ),

@@ -539,10 +539,10 @@ function meit_render_lexikon( $a ) {
 				'name'           => wp_strip_all_tags( get_the_title( $page_id ) ),
 				'url'            => $page_url,
 				'inLanguage'     => meit_opt( 'lang_at' ) ? 'de-AT' : 'de',
-				'publisher'      => array( '@id' => home_url( '/#organization' ) ),
+				'publisher'      => array( '@id' => home_url( '/#business' ) ),
 				'hasDefinedTerm' => $items,
 			);
-			echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>';
+			echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 		}
 		?>
 	</div>
@@ -586,7 +586,7 @@ function meit_lexikon_tips_for_page() {
 	}
 	$post = get_queried_object();
 	$lex  = meit_lexikon_page();
-	if ( ! $post instanceof WP_Post || ! $lex || (int) $lex->ID === (int) $post->ID || ! meit_opt( 'lexikon_tips' ) ) {
+	if ( ! $post instanceof WP_Post || ! $lex || (int) $lex->ID === (int) $post->ID || ! meit_opt( 'lexikon_tips' ) || post_password_required( $post ) ) {
 		return array();
 	}
 	if ( 'page-templates/template-legal.php' === get_page_template_slug( $post ) || has_block( 'meit/lexikon', $post ) ) {

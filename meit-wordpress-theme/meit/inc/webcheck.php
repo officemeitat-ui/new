@@ -1490,15 +1490,18 @@ function meit_render_webcheck( $a ) {
 	$value  = '';
 	$result = '';
 	if ( 1 === $count && isset( $_GET['webcheck'] ) && ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-		$value  = sanitize_text_field( wp_unslash( $_GET['webcheck'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
-		$res    = meit_webcheck_handle(
-			$value,
-			array(
-				'level' => $a['level'],
-				'cta'   => $a['cta'],
-			)
-		);
-		$result = $res['html'];
+		$value = sanitize_text_field( wp_unslash( $_GET['webcheck'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		// Von einer fremden Seite hierher geschickt: Adresse nur vorausfüllen, die Prüfung startet der Besucher selbst.
+		if ( meit_same_site_request() ) {
+			$res    = meit_webcheck_handle(
+				$value,
+				array(
+					'level' => $a['level'],
+					'cta'   => $a['cta'],
+				)
+			);
+			$result = $res['html'];
+		}
 	}
 	$action = is_singular() ? get_permalink() : home_url( '/' );
 

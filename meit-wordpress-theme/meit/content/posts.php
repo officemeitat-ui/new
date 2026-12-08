@@ -112,7 +112,7 @@ function meit_content_posts() {
 				array(
 					'Alle Konten durchgehen: Windows-Anmeldung, Microsoft 365, Branchensoftware, Fernzugriff',
 					'Konten ohne Person sperren oder löschen',
-					'Administrator-Rechte prüfen: Wer hat sie, und wer braucht sie wirklich?',
+					'Administratorrechte prüfen: Wer hat sie, und wer braucht sie wirklich?',
 					'Gemeinsam genutzte Zugänge durch persönliche ersetzen, wo es geht',
 					'Freigaben nach außen ansehen: geteilte Ordner und Links in OneDrive und SharePoint',
 				)
@@ -153,7 +153,7 @@ function meit_content_posts() {
 			meit_b_p( 'Wenn nichts mehr geht, ist keine Zeit zum Suchen. Ein Blatt genügt: Wen rufen wir an? Was tun wir zuerst? Ausgedruckt, weil im Ernstfall vielleicht kein PC mehr läuft. Die wichtigsten Sofortmaßnahmen stehen auf unserer Seite zum <a href="' . $home . '/it-notfall/">IT-Notfall</a>.' ),
 			$todo(
 				array(
-					'Telefonnummern aktualisieren: IT-Betreuer, Bank, Versicherung, Internet-Anbieter',
+					'Telefonnummern aktualisieren: IT-Betreuer, Bank, Versicherung, Internetanbieter',
 					'Das Blatt ausdrucken und dort aufhängen, wo es jeder findet',
 					'Mit dem Team durchsprechen: betroffene Geräte vom Netzwerk trennen, aber nicht ausschalten – und sofort melden',
 					'Festhalten, welche Programme und Daten der Betrieb als Erstes wieder braucht',
@@ -195,7 +195,7 @@ function meit_content_posts() {
 				array(
 					array( 'Wie lange dauert ein IT-Jahrescheck?', 'Das hängt von der Größe des Betriebs ab und davon, wie gut die Unterlagen sind. Beim ersten Mal dauert es am längsten, weil die Listen erst entstehen. Ab dem zweiten Jahr vergleichen Sie nur noch mit dem Vorjahr.' ),
 					array( 'Kann ich den Check selbst machen?', 'Vieles ja: Geräteliste, Benutzerkonten, Lizenzen und Notfallblatt kennen Sie selbst am besten, und die Selbsttests auf dieser Website laufen ohne Anmeldung. Für Firewall, Server und den Test der Wiederherstellung braucht es jemanden mit Administrator-Zugang und Erfahrung.' ),
-					array( 'Ist ein jährlicher IT-Check gesetzlich vorgeschrieben?', 'Einen „IT-Jahrescheck“ kennt das Gesetz nicht. Die DSGVO verlangt aber in Art. 32 ein Verfahren, mit dem die Wirksamkeit der Schutzmaßnahmen regelmäßig überprüft wird. Wie oft, lässt sie offen. Ob für Ihren Betrieb zusätzlich die Pflichten aus NIS-2 gelten, zeigt der NIS2-Check auf dieser Website.' ),
+					array( 'Ist ein jährlicher IT-Check gesetzlich vorgeschrieben?', 'Einen „IT-Jahrescheck“ kennt das Gesetz nicht. Die DSGVO verlangt aber in Art. 32 ein Verfahren, mit dem die Wirksamkeit der Schutzmaßnahmen regelmäßig überprüft wird. Wie oft, lässt sie offen. Ob für Ihren Betrieb zusätzlich die Pflichten aus dem NISG 2026 (NIS2) gelten, zeigt der NIS2-Check auf dieser Website.' ),
 					array( 'Was ist der Unterschied zum IT-Sicherheits-Check auf dieser Website?', 'Der IT-Sicherheits-Check ist ein Selbsttest mit zehn Fragen und gibt in zwei Minuten eine erste Einschätzung. Der Jahrescheck geht weiter: Dabei wird wirklich nachgesehen – an den Geräten, in den Konten und in der Sicherung.' ),
 					array( 'Was mache ich mit Punkten, die ich nicht beantworten kann?', 'Aufschreiben und nachfragen. Wer zum Beispiel nicht weiß, ob das Backup zurückgespielt werden kann, hat damit schon den wichtigsten Punkt für die Liste gefunden.' ),
 					array( 'Macht ME-IT den Jahrescheck für uns?', 'Ja. Für Betriebe und Ordinationen in Hallein, Salzburg und im Tennengau gehen wir die Punkte gemeinsam mit Ihnen durch, halten das Ergebnis schriftlich fest und sagen Ihnen, was dringend ist und was warten kann.' ),
@@ -293,7 +293,7 @@ function meit_content_posts() {
 			meit_b_note( 'ESU ist eine Überbrückung, keine Lösung. Die Zusatz-Updates kosten laufend Geld, die Hardware wird dabei älter, und spätestens 2030 stehen Sie vor derselben Entscheidung. Sinnvoll ist ESU, wenn der Umstieg nicht rechtzeitig machbar ist – etwa weil die Branchensoftware noch nicht für den neuen Server freigegeben ist.' ),
 			meit_b_h( 'Lizenzen: Woran viele nicht denken' ),
 			meit_b_p( 'Ein neuer Windows Server braucht nicht nur eine neue Serverlizenz. Die Ausgaben Standard und Datacenter werden nach Prozessorkernen lizenziert – mindestens 16 Kernlizenzen pro physischem Server. Dazu kommen die Zugriffslizenzen, kurz CALs, für jede Person oder jedes Gerät, das auf den Server zugreift.' ),
-			meit_b_p( 'Der Haken: CALs gelten laut Microsoft für dieselbe oder eine ältere Version der Serversoftware. Mit CALs für Windows Server 2016 dürfen Sie also nicht auf einen Windows Server 2025 zugreifen – sie müssen mit erneuert werden. Dasselbe gilt für die Lizenzen für den Remotedesktop (RDS-CALs).' ),
+			meit_b_p( 'Der Haken: CALs gelten laut Microsoft für dieselbe oder eine ältere Version der Serversoftware. Mit CALs für Windows Server 2016 dürfen Sie also nicht auf einen Windows Server 2025 zugreifen – sie müssen ebenfalls erneuert werden. Dasselbe gilt für die Lizenzen für den Remotedesktop (RDS-CALs).' ),
 			meit_b_p( 'Rechnen Sie diese Posten von Anfang an mit ein, dann gibt es beim Angebot keine Überraschung.' ),
 			meit_b_h( 'Wie lange hält der Nachfolger?' ),
 			meit_b_table(
@@ -383,7 +383,7 @@ function meit_content_posts() {
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Beim CEO-Fraud und beim Rechnungsbetrug bringen Betrüger Mitarbeiter per E-Mail dazu, Geld auf ein fremdes Konto zu überweisen – als angeblicher Chef oder als angeblicher Lieferant mit „neuer Bankverbindung“. Der wirksamste Schutz kostet nichts: <strong>Jede geänderte Bankverbindung und jede dringende Zahlungsanweisung wird telefonisch geprüft – unter einer Nummer, die Sie schon kennen.</strong> Dazu kommt das Vier-Augen-Prinzip bei Überweisungen.' ),
-			meit_b_p( 'Für diese Masche braucht es keine Schadsoftware und keinen technischen Trick. Es reicht eine gut gemachte E-Mail zum richtigen Zeitpunkt. Fachleute sprechen von „Business E-Mail Compromise“, kurz BEC. CERT.at, das österreichische Computer-Notfallteam, hat im August 2026 vor einer Häufung solcher Betrugsversuche gewarnt.' ),
+			meit_b_p( 'Für diese Masche braucht es keine Schadsoftware und keinen technischen Trick. Es reicht eine gut gemachte E-Mail zum richtigen Zeitpunkt. Fachleute sprechen von „Business Email Compromise“, kurz BEC. CERT.at, das österreichische Computer-Notfallteam, hat im August 2026 vor einer Häufung solcher Betrugsversuche gewarnt.' ),
 			meit_b_p( 'Wie verbreitet Betrug im Internet ist, zeigt der Sicherheitsbericht des Innenministeriums: 2023 wurden in Österreich 34.069 Fälle von Internetbetrug angezeigt – um 23,3 Prozent mehr als im Jahr davor. Wie viele davon auf CEO-Fraud und Rechnungsbetrug entfallen, geht aus dieser Zahl nicht hervor.' ),
 			meit_b_h( 'Die drei häufigsten Maschen' ),
 			meit_b_h( '1. Der falsche Chef (CEO-Fraud)', 3 ),
@@ -822,7 +822,7 @@ function meit_content_posts() {
 					'Ein Ordner wird versehentlich gelöscht – auffallen tut es erst Monate später, beim Jahresabschluss.',
 					'Ein Erpressungstrojaner verschlüsselt Dateien am PC, und OneDrive synchronisiert die verschlüsselten Versionen brav in die Cloud.',
 					'Angreifer übernehmen ein Konto und löschen Mails, um ihre Spuren zu verwischen.',
-					'Eine ausgeschiedene Mitarbeiterin wird gelöscht – und mit ihrem Konto nach Ablauf der Frist auch Postfach und Dateien.',
+					'Das Konto einer ausgeschiedenen Mitarbeiterin wird gelöscht – und mit ihm nach Ablauf der Frist auch Postfach und Dateien.',
 					'Ein Synchronisations- oder Migrationswerkzeug überschreibt Daten im großen Stil.',
 				)
 			),
@@ -1133,7 +1133,7 @@ function meit_content_posts() {
 				)
 			),
 			meit_b_h( 'Microsoft 365: Ist das nicht automatisch gesichert?' ),
-			meit_b_p( 'Microsoft sorgt dafür, dass seine Rechenzentren laufen und Daten nicht durch einen Hardware-Defekt verloren gehen. Gegen versehentliches Löschen, einen übernommenen Account oder einen Erpressungstrojaner, der synchronisierte OneDrive-Dateien verschlüsselt, schützt das aber nur begrenzt. Gelöschtes lässt sich nur eine gewisse Zeit zurückholen: in OneDrive und SharePoint standardmäßig 93 Tage, endgültig gelöschte E-Mails in Exchange Online standardmäßig 14 Tage. Microsoft spricht selbst von geteilter Verantwortung – für Ihre Daten sind Sie zuständig. Eine eigene Sicherung der Microsoft-365-Daten ist deshalb für Betriebe sinnvoll.' ),
+			meit_b_p( 'Microsoft sorgt dafür, dass seine Rechenzentren laufen und Daten nicht durch einen Hardwaredefekt verloren gehen. Gegen versehentliches Löschen, einen übernommenen Account oder einen Erpressungstrojaner, der synchronisierte OneDrive-Dateien verschlüsselt, schützt das aber nur begrenzt. Gelöschtes lässt sich nur eine gewisse Zeit zurückholen: in OneDrive und SharePoint standardmäßig 93 Tage, endgültig gelöschte E-Mails in Exchange Online standardmäßig 14 Tage. Microsoft spricht selbst von geteilter Verantwortung – für Ihre Daten sind Sie zuständig. Eine eigene Sicherung der Microsoft-365-Daten ist deshalb für Betriebe sinnvoll.' ),
 			meit_b_h( 'Wie oft sichern – und wie lange aufheben?' ),
 			meit_b_p( 'Zwei Fragen helfen bei der Planung. Erstens: <strong>Wie viel Arbeit dürfen Sie höchstens verlieren?</strong> Wer jeden Abend sichert, verliert im schlimmsten Fall einen Arbeitstag. Für viele Büros ist das in Ordnung, für eine Ordination mit laufender Dokumentation oft nicht – dann sind mehrere Sicherungen am Tag sinnvoll. Zweitens: <strong>Wie schnell müssen Sie wieder arbeiten können?</strong> Davon hängt ab, ob ein Rückspielen aus der Cloud über Nacht reicht oder ob ein Ersatzsystem vor Ort bereitstehen sollte.' ),
 			meit_b_p( 'Bei der Aufbewahrung gelten auch gesetzliche Pflichten: Bücher und Belege müssen in Österreich grundsätzlich sieben Jahre aufbewahrt werden (§ 132 BAO), die ärztliche Dokumentation mindestens zehn Jahre (§ 51 Ärztegesetz). Ein Backup ersetzt kein ordentliches Archiv, sollte aber genug Versionen behalten, um auch ältere Stände zurückholen zu können – ein Erpressungstrojaner fällt nicht immer am selben Tag auf.' ),
@@ -1228,7 +1228,7 @@ function meit_content_posts() {
 					'Globale Administratorrechte haben nur eigene Admin-Konten (weniger als fünf)',
 					'Ein Notfall-Administratorzugang ist angelegt und sicher verwahrt',
 					'Automatische Weiterleitungen an externe Adressen sind blockiert',
-					'„Jeder“-Freigabelinks sind eingeschränkt oder haben ein Ablaufdatum',
+					'„Jeder“-Freigabe-Links sind eingeschränkt oder haben ein Ablaufdatum',
 					'Benutzer können Apps nicht ungeprüft Zugriff erteilen',
 					'Exchange, OneDrive, SharePoint und Teams werden separat gesichert',
 					'Secure Score und Anmeldungen werden regelmäßig angesehen',

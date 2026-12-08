@@ -425,8 +425,18 @@ function meit_anfrage_handle( array $in ) {
 	if ( '' !== trim( meit_scalar( isset( $in['website'] ) ? $in['website'] : '' ) ) ) {
 		return $pass;
 	}
+	// Das Formular schickt immer einen Zeitstempel mit. Fehlt er, kam die Anfrage nicht aus dem Formular.
+	// Die Signatur zählt nur für „zu schnell“: Ein alter Stempel aus einem Seiten-Cache bleibt gültig.
 	$ts = isset( $in['ts'] ) ? meit_scalar( $in['ts'] ) : '';
-	if ( preg_match( '/^(\d{9,11})\.([a-f0-9]{16})$/', $ts, $m ) && hash_equals( substr( hash_hmac( 'sha256', 'meit-anfrage|' . $m[1], wp_salt( 'nonce' ) ), 0, 16 ), $m[2] ) && time() - (int) $m[1] < 3 ) {
+	if ( ! preg_match( '/^(\d{9,11})\.([a-f0-9]{16})$/', $ts, $m ) ) {
+		return array(
+			'ok'     => false,
+			'errors' => array(),
+			'code'   => 'stamp',
+			'reply'  => sprintf( 'Das Formular ist nicht mehr aktuell. Bitte laden Sie die Seite neu und senden Sie noch einmal – oder rufen Sie uns an: %s.', $phone ),
+		);
+	}
+	if ( hash_equals( substr( hash_hmac( 'sha256', 'meit-anfrage|' . $m[1], wp_salt( 'nonce' ) ), 0, 16 ), $m[2] ) && time() - (int) $m[1] < 3 ) {
 		return $pass;
 	}
 
@@ -503,7 +513,9 @@ function meit_anfrage_handle( array $in ) {
 		);
 	}
 
-	if ( ! meit_rate_hit( 'anfrage-day-' . wp_date( 'Ymd' ), 10, DAY_IN_SECONDS ) || ! meit_rate_hit( 'anfrage-hour-' . wp_date( 'YmdH' ), 40, HOUR_IN_SECONDS, false ) ) {
+	// Je Adresse zehn am Tag. Die Grenze für alle zusammen (40 je Stunde) gilt nur ohne bestandene
+	// Turnstile-Prüfung: Sonst könnte eine Spam-Welle das Formular für echte Besucher sperren.
+	if ( ! meit_rate_hit( 'anfrage-day-' . wp_date( 'Ymd' ), 10, DAY_IN_SECONDS ) || ( 'ok' !== $ts && ! meit_rate_hit( 'anfrage-hour-' . wp_date( 'YmdH' ), 40, HOUR_IN_SECONDS, false ) ) ) {
 		return array(
 			'ok'     => false,
 			'errors' => array(),
@@ -613,10 +625,8 @@ function meit_anfrage_post() {
 	$page = isset( $_POST['page'] ) ? esc_url_raw( meit_scalar( wp_unslash( $_POST['page'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 	$ref  = (string) wp_get_referer();
 	$back = $same( $page ) ? $page : ( $same( $ref ) ? $ref : home_url( '/' ) );
-	// Herkunft: Browser senden bei Formularen „Origin“; fehlt er, zählt der Referer.
-	$origin = isset( $_SERVER['HTTP_ORIGIN'] ) ? esc_url_raw( wp_unslash( $_SERVER['HTTP_ORIGIN'] ) ) : '';
-	$origin = '' !== $origin && 'null' !== $origin ? $origin : $ref;
-	$ok_src = '' === $origin || $same( $origin );
+	// Herkunft: nur von dieser Website (Sec-Fetch-Site, sonst Origin, sonst Referer).
+	$ok_src = meit_same_site_request();
 	// phpcs:ignore WordPress.Security.NonceVerification -- öffentliches Formular; Schutz über Herkunft, Zeitfalle und Begrenzung.
 	$res  = $ok_src ? meit_anfrage_handle( wp_unslash( $_POST ) ) : array( 'ok' => false );
 	$back = remove_query_arg( array( 'anfrage', 'thema' ), preg_replace( '/#.*$/', '', $back ) );

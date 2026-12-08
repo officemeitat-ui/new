@@ -424,7 +424,7 @@ function meit_content_pages() {
 						array(
 							meit_b_card( 'laptop', 'Praxissoftware & Arbeitsplätze', 'Wir betreuen die Systeme, auf denen Ihre Praxis- und Karteisoftware läuft: Installation, Updates, Umzüge auf neue Geräte – und die Abstimmung mit dem Softwarehersteller, wenn es klemmt.' ),
 							meit_b_card( 'network', 'Netzwerk & WLAN', 'Anmeldung, Behandlungsräume, Röntgen und Geräte hängen an einem Netz. Wir trennen, was getrennt gehört – Patienten-WLAN und Praxisnetz haben nichts miteinander zu tun.' ),
-							meit_b_card( 'lock', 'Firewall & Zugriffsschutz', 'Absicherung nach außen, sichere Fernzugriffe für Sie und den Softwarehersteller, und Zugriffsrechte pro Person statt einem Passwort für alle.' ),
+							meit_b_card( 'lock', 'Firewall & Zugriffsschutz', 'Absicherung nach außen, sichere Fernzugriffe für Sie und den Softwarehersteller sowie Zugriffsrechte pro Person statt eines Passworts für alle.' ),
 							meit_b_card( 'tool', 'Hardware & Ersatz', 'Beschaffung, Einrichtung und Tausch von Hardware und Software – abgestimmt auf Ihre Praxissoftware.' ),
 							meit_b_card( 'backup', 'Cloud Backup & Disaster Recovery', 'Mehrstufige Sicherung mit einer Kopie außer Haus. Entscheidend ist nicht das Backup, sondern die Rückspielung – die testen wir regelmäßig, nicht erst im Ernstfall.' ),
 							meit_b_card( 'eye', 'Virenschutz & Überwachung', 'Laufende Kontrolle von Servern, Arbeitsplätzen und Netzwerkgeräten. Wir sehen einen Plattenfehler oder einen ausgefallenen Sicherungslauf, bevor Sie ihn merken.' ),
@@ -830,7 +830,7 @@ function meit_content_pages() {
 					array( 'eye', 'Zentraler Überblick', 'Den Schutzstatus aller Endgeräte zentral überwachen und verwalten.' ),
 					array( 'refresh', 'Automatische Updates', 'Updates und Scans per Fernzugriff steuern und kontrollieren.' ),
 					array( 'alert', 'Sofortige Alarmierung', 'Bei Sicherheitsvorfällen werden wir sofort benachrichtigt.' ),
-					array( 'tool', 'Patch-Management', 'Sicherheitsupdates für Windows und Programme effizient automatisiert.' ),
+					array( 'tool', 'Patchmanagement', 'Sicherheitsupdates für Windows und Programme effizient automatisiert.' ),
 				),
 				'extra'          => meit_b_section(
 					meit_b_columns(

@@ -70,7 +70,7 @@ if ( meit_show_cta_band() ) {
 	</div>
 
 	<div class="site-footer__bottom">
-		<p>&copy; <?php echo esc_html( gmdate( 'Y' ) . ' ' . meit_opt( 'company' ) . ' · ' . meit_opt( 'city' ) . ' | ' . meit_opt( 'region' ) ); ?></p>
+		<p>&copy; <?php echo esc_html( wp_date( 'Y' ) . ' ' . meit_opt( 'company' ) . ' · ' . meit_opt( 'city' ) . ' | ' . meit_opt( 'region' ) ); ?> <span class="site-footer__rights"><span class="site-footer__dot" aria-hidden="true">· </span><?php esc_html_e( 'Alle Rechte vorbehalten', 'meit' ); ?></span></p>
 		<div class="site-footer__legal">
 			<?php meit_footer_menu( 'legal' ); ?>
 			<?php if ( 'off' !== meit_scheme_mode() ) : ?>

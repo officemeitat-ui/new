@@ -355,7 +355,9 @@ add_filter(
 			return $tag;
 		}
 		$async = str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
-		return $async . '<noscript>' . trim( $tag ) . '</noscript>' . "\n";
+		// Die Ersatz-Kopie trägt keine id: Sonst stünde dieselbe id zweimal im Dokument.
+		$plain = preg_replace( '/\sid=([\'"])[^\'"]*\1/', '', trim( $tag ) );
+		return $async . '<noscript>' . $plain . '</noscript>' . "\n";
 	},
 	10,
 	2

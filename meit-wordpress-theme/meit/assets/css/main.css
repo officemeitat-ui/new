@@ -2670,6 +2670,10 @@ meit-nw {
 .site-footer__bottom p {
 	margin: 0;
 }
+/* „Alle Rechte vorbehalten“ bleibt beisammen; am Handy steht es als eigene Zeile ohne Trennpunkt. */
+.site-footer__rights {
+	white-space: nowrap;
+}
 .site-footer__bottom .footer-menu {
 	display: flex;
 	flex-wrap: wrap;
@@ -2852,6 +2856,12 @@ meit-nw {
 	.site-footer__bottom {
 		gap: 0.75rem;
 		padding-bottom: 6rem;
+	}
+	.site-footer__rights {
+		display: block;
+	}
+	.site-footer__dot {
+		display: none;
 	}
 	.site-footer__bottom .footer-menu {
 		gap: 0 1.25rem;

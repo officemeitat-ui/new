@@ -38,7 +38,7 @@ function meit_search_build_index() {
 
 	foreach ( array_keys( $ids ) as $id ) {
 		$page = get_post( $id );
-		if ( ! $page || 'publish' !== $page->post_status || 'page' !== $page->post_type ) {
+		if ( ! $page || 'publish' !== $page->post_status || 'page' !== $page->post_type || '' !== (string) $page->post_password ) {
 			continue;
 		}
 		$slug  = $page->post_name;
@@ -76,6 +76,7 @@ function meit_search_build_index() {
 			'post_type'      => 'post',
 			'post_status'    => 'publish',
 			'posts_per_page' => 40,
+			'has_password'   => false,
 		)
 	);
 	foreach ( $posts as $post ) {

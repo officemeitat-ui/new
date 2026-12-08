@@ -89,6 +89,31 @@ function meit_meta_fields() {
 	);
 }
 
+/**
+ * Prüf-Funktion für ein Feld – gilt auch, wenn der Wert über die REST-Schnittstelle kommt.
+ *
+ * @param array $field Feld aus meit_meta_fields().
+ * @return callable|null
+ */
+function meit_meta_sanitizer( array $field ) {
+	switch ( $field['type'] ) {
+		case 'textarea':
+			return 'sanitize_textarea_field';
+		case 'url':
+			return 'esc_url_raw';
+		case 'text':
+			return 'sanitize_text_field';
+		case 'select':
+			// Nur Werte aus der Auswahlliste – alles andere wird verworfen.
+			$allowed = array_map( 'strval', array_keys( $field['options'] ) );
+			return function ( $value ) use ( $allowed ) {
+				$value = is_scalar( $value ) ? (string) $value : '';
+				return in_array( $value, $allowed, true ) ? $value : '';
+			};
+	}
+	return null;
+}
+
 add_action(
 	'init',
 	function () {
@@ -100,7 +125,7 @@ add_action(
 					'type'              => 'checkbox' === $field['type'] ? 'boolean' : 'string',
 					'single'            => true,
 					'show_in_rest'      => true,
-					'sanitize_callback' => 'textarea' === $field['type'] ? 'sanitize_textarea_field' : ( 'url' === $field['type'] ? 'esc_url_raw' : null ),
+					'sanitize_callback' => meit_meta_sanitizer( $field ),
 					'auth_callback'     => function () {
 						return current_user_can( 'edit_pages' );
 					},

@@ -54,7 +54,7 @@ return array(
 	'content' => meit_b_join(
 		// 0. Kurz gesagt.
 		meit_b_section(
-			meit_b_answer( '<strong>EDR</strong> (Endpoint Detection and Response) ist eine Schutzsoftware auf jedem Rechner und Server, die verdächtiges Verhalten erkennt und ein Gerät bei einem Angriff automatisch isoliert. <strong>MDR</strong> (Managed Detection and Response) ergänzt das um Security-Analysten, die Alarme rund um die Uhr prüfen und eingreifen. Das <strong>SOC</strong> (Security Operations Center) ist das Team und die Plattform dahinter. ME-IT aus Hallein richtet das für Unternehmen und Ordinationen in Salzburg ein und stellt nach einem Vorfall wieder her.' )
+			meit_b_answer( '<strong>EDR</strong> (Endpoint Detection and Response) ist eine Schutzsoftware auf jedem Rechner und Server, die verdächtiges Verhalten erkennt und ein Gerät bei einem Angriff automatisch isoliert. <strong>MDR</strong> (Managed Detection and Response) ergänzt das um Security-Analysten, die Alarme rund um die Uhr prüfen und eingreifen. Das <strong>SOC</strong> (Security Operations Center) ist das Team und die Plattform dahinter. ME-IT aus Hallein richtet das für Unternehmen und Ordinationen in Salzburg ein und stellt nach einem Vorfall die Systeme wieder her.' )
 		),
 
 		// 1. Warum Virenschutz allein nicht reicht.
@@ -351,7 +351,7 @@ return array(
 					),
 					'14rem'
 				),
-				meit_b_text( meit_b_note( 'Seit 1. Oktober 2026 gilt in Österreich das NISG 2026. Es betrifft mittlere und große Unternehmen in 18 Sektoren ' . $meit_src( 10 ) . '. Kleine Betriebe fallen meist nicht direkt darunter, spüren die Anforderungen aber als Zulieferer: Große Kunden verlangen Nachweise zur IT-Sicherheit, und Cyber-Versicherer fragen nach Zwei-Faktor-Anmeldung, Backups und EDR. Mit MDR haben Sie darauf eine dokumentierte Antwort. <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">Betrifft es Sie? Zum NIS2-Check</a>' ) ),
+				meit_b_text( meit_b_note( 'Seit 1. Oktober 2026 gilt in Österreich das NISG 2026. Es betrifft mittlere und große Unternehmen in 18 Sektoren ' . $meit_src( 10 ) . '. Kleine Betriebe fallen meist nicht direkt darunter, spüren die Anforderungen aber als Zulieferer: Große Kunden verlangen Nachweise zur IT-Sicherheit, und Cyberversicherer fragen nach Zwei-Faktor-Anmeldung, Backups und EDR. Mit MDR haben Sie darauf eine dokumentierte Antwort. <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">Betrifft es Sie? Zum NIS2-Check</a>' ) ),
 			),
 			'dark'
 		),
@@ -396,7 +396,7 @@ return array(
 						array( 'Darf ein Gerät ohne Rückfrage isoliert werden?', 'Das legen wir vorab gemeinsam fest. Üblich ist, dass Arbeitsplätze bei eindeutigen Angriffen sofort isoliert werden dürfen, während bei kritischen Servern zuerst eine Ansprechperson angerufen wird.' ),
 						array( 'Macht EDR die Computer langsamer?', 'Moderne EDR-Sensoren sind auf geringen Ressourcenverbrauch ausgelegt. In der Lernphase stimmen wir Ausnahmen für Ihre Branchensoftware ab, damit nichts ausgebremst oder fälschlich blockiert wird.' ),
 						array( 'Welche Geräte werden geschützt?', 'Windows-Arbeitsplätze und Windows-Server sind der Kern. Je nach eingesetzter Lösung lassen sich auch macOS, Linux und Cloud-Dienste wie Microsoft 365 einbinden – das klären wir beim Security-Check.' ),
-						array( 'Gilt NIS2 auch für meinen kleinen Betrieb?', 'Das österreichische NISG 2026 ist seit 1. Oktober 2026 in Kraft und gilt grundsätzlich für mittlere und große Unternehmen (ab 50 Beschäftigten oder mehr als 10 Mio. Euro Umsatz und Bilanzsumme) in bestimmten Sektoren. Kleine Betriebe sind meist nicht direkt betroffen, aber oft indirekt – über Verträge mit Kunden, die darunter fallen. Einen schnellen Überblick gibt unser <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>; im Zweifel klären wir es beim Security-Check.' ),
+						array( 'Gilt NIS2 auch für meinen kleinen Betrieb?', 'Das österreichische NISG 2026 ist seit 1. Oktober 2026 in Kraft und gilt grundsätzlich für mittlere und große Unternehmen (ab 50 Beschäftigten oder mehr als 10 Mio. Euro Umsatz und Bilanzsumme) in bestimmten Sektoren. Kleine Betriebe sind meist nicht direkt betroffen, aber oft indirekt – über Verträge mit Kunden, die darunterfallen. Einen schnellen Überblick gibt unser <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>; im Zweifel klären wir es beim Security-Check.' ),
 						array( 'Hilft MDR bei NIS2 oder der Cyberversicherung?', 'MDR deckt wichtige Anforderungen ab: Erkennung von Vorfällen, rasche Reaktion und Dokumentation. Es ersetzt aber kein vollständiges Sicherheitskonzept. Wir helfen Ihnen, die Nachweise für Versicherung oder Kunden zusammenzustellen. Welche Schutzmaßnahmen Versicherer vor dem Abschluss typischerweise abfragen, zeigt unser <a href="' . esc_attr( meit_c_url( 'cyberversicherung' ) ) . '">Cyberversicherungs-Check</a>.' ),
 						array( 'Ersetzt MDR das Backup?', 'Nein. MDR soll Angriffe stoppen, bevor Schaden entsteht. Gelingt einem Angreifer trotzdem etwas, brauchen Sie ein geprüftes Backup – idealerweise mit einer Kopie, die nicht mitverschlüsselt werden kann.' ),
 						array( 'Was kostet EDR bzw. MDR?', 'Abgerechnet wird pro geschütztem Gerät und Monat; die Höhe hängt von der Stufe und der Zahl der Geräte ab. Nach dem kostenlosen Security-Check erhalten Sie ein schriftliches Angebot.' ),

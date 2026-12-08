@@ -520,6 +520,8 @@ function meit_chat_log_error( $msg ) {
  * @param array $add Werte zum Addieren.
  */
 function meit_chat_track( array $add ) {
+	// Frisch aus der Datenbank: Die Antwort der KI kann viele Sekunden dauern, der Stand vom Anfang der Anfrage ist dann alt.
+	wp_cache_delete( 'meit_chat_usage', 'options' );
 	$all   = get_option( 'meit_chat_usage', array() );
 	$all   = is_array( $all ) ? $all : array();
 	$month = wp_date( 'Y-m' );
@@ -581,14 +583,94 @@ function meit_rate_hit( $bucket, $limit, $ttl, $per_ip = true ) {
 	if ( $limit <= 0 ) {
 		return true;
 	}
-	$who = $per_ip ? meit_client_ip() : 'alle';
+	$who = $per_ip ? meit_rate_who() : 'alle';
 	$key = 'meit_rl_' . substr( hash_hmac( 'sha256', $who . '|' . $bucket, wp_salt( 'nonce' ) ), 0, 24 );
-	$n   = (int) get_transient( $key );
-	if ( $n >= $limit ) {
-		return false;
+	return meit_counter_take( $key, (int) $limit, (int) $ttl );
+}
+
+/**
+ * Besucher-Kennung für Begrenzungen: IPv4 ganz, IPv6 auf das /64-Netz gekürzt. Ein Anschluss hat bei
+ * IPv6 üblicherweise ein ganzes /64 und könnte sonst mit jeder Anfrage unter neuer Adresse auftreten.
+ *
+ * @return string
+ */
+function meit_rate_who() {
+	$ip = meit_client_ip();
+	if ( ! filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+		return $ip;
 	}
-	set_transient( $key, $n + 1, $ttl );
-	return true;
+	$bin = inet_pton( $ip );
+	if ( false === $bin || 16 !== strlen( $bin ) ) {
+		return $ip;
+	}
+	// IPv4 in IPv6-Schreibweise (::ffff:a.b.c.d) bleibt eine einzelne Adresse.
+	if ( "\0\0\0\0\0\0\0\0\0\0\xff\xff" === substr( $bin, 0, 12 ) ) {
+		return (string) inet_ntop( substr( $bin, 12 ) );
+	}
+	return bin2hex( substr( $bin, 0, 8 ) ) . '/64';
+}
+
+/**
+ * Zähler um eins erhöhen, solange er unter dem Höchstwert liegt – in einem einzigen Schritt. Würde zuerst
+ * gelesen und dann geschrieben, sähen gleichzeitige Anfragen denselben Stand und kämen alle durch.
+ *
+ * @param string $key   Name des Zählers (Transient).
+ * @param int    $limit Höchstwert.
+ * @param int    $ttl   Lebensdauer in Sekunden.
+ * @return bool true, wenn noch erlaubt (und gezählt).
+ */
+function meit_counter_take( $key, $limit, $ttl ) {
+	global $wpdb;
+	if ( wp_using_ext_object_cache() ) {
+		wp_cache_add( $key, 0, 'meit_rl', $ttl );
+		$n = wp_cache_incr( $key, 1, 'meit_rl' );
+		// Zwischenspeicher nicht erreichbar: lieber durchlassen als alle Besucher aussperren.
+		return false === $n ? true : (int) $n <= $limit;
+	}
+	if ( false === get_transient( $key ) ) {
+		set_transient( $key, 0, $ttl );
+	}
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bewusst direkt: Erhöhen und Prüfen müssen ein Schritt sein.
+	$rows = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = option_value + 1 WHERE option_name = %s AND option_value + 0 < %d", '_transient_' . $key, $limit ) );
+	wp_cache_delete( '_transient_' . $key, 'options' );
+	return 1 === (int) $rows;
+}
+
+/**
+ * Monatszähler des KI-Chats: eine Nachricht reservieren, bevor die (kostenpflichtige) Antwort angefragt wird.
+ * Liegt dauerhaft in der Datenbank – ein geleerter Zwischenspeicher setzt die Kostenbremse nicht zurück.
+ *
+ * @param int $limit Höchstzahl im Monat; 0 = unbegrenzt.
+ * @return bool true, wenn noch erlaubt (und gezählt).
+ */
+function meit_chat_month_take( $limit ) {
+	global $wpdb;
+	if ( $limit <= 0 ) {
+		return true;
+	}
+	$name = 'meit_chat_n_' . wp_date( 'Ym' );
+	if ( false === get_option( $name ) ) {
+		// Erster Aufruf im Monat (oder nach dem Update): beim bisher gezählten Stand beginnen.
+		$usage = get_option( 'meit_chat_usage', array() );
+		$start = isset( $usage[ wp_date( 'Y-m' ) ]['messages'] ) ? (int) $usage[ wp_date( 'Y-m' ) ]['messages'] : 0;
+		add_option( $name, (string) $start, '', false );
+		delete_option( 'meit_chat_n_' . wp_date( 'Ym', strtotime( 'first day of last month' ) ) );
+	}
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- bewusst direkt: Erhöhen und Prüfen müssen ein Schritt sein.
+	$rows = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = option_value + 1 WHERE option_name = %s AND option_value + 0 < %d", $name, $limit ) );
+	wp_cache_delete( $name, 'options' );
+	return 1 === (int) $rows;
+}
+
+/**
+ * Reservierung zurückgeben, wenn keine Antwort zustande kam.
+ */
+function meit_chat_month_give() {
+	global $wpdb;
+	$name = 'meit_chat_n_' . wp_date( 'Ym' );
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->options} SET option_value = option_value - 1 WHERE option_name = %s AND option_value + 0 > 0", $name ) );
+	wp_cache_delete( $name, 'options' );
 }
 
 /**
@@ -605,20 +687,59 @@ function meit_scalar( $value ) {
 }
 
 /**
- * Kommt die Anfrage von dieser Website?
+ * Herkunft eines Aufrufs beurteilen.
+ *
+ * Aktuelle Browser sagen mit „Sec-Fetch-Site“ verlässlich, woher ein Aufruf kommt – auch dann, wenn
+ * die Website keine Herkunftsseite weitergibt (Referrer-Policy „no-referrer“). Ältere Browser liefern
+ * „Origin“ oder die Herkunftsseite. Programme ohne Browser schicken nichts davon; für sie gelten
+ * die übrigen Grenzen (Begrenzung je Adresse, Zeitfalle, Turnstile).
+ *
+ * @param string $site    Kopfzeile Sec-Fetch-Site.
+ * @param string $origin  Kopfzeile Origin.
+ * @param string $referer Kopfzeile Referer.
+ * @return bool
+ */
+function meit_origin_ok( $site, $origin, $referer ) {
+	$site = strtolower( trim( (string) $site ) );
+	if ( '' !== $site ) {
+		// „none“: Adresse getippt, Lesezeichen oder Link aus einem anderen Programm – der Besucher selbst.
+		return in_array( $site, array( 'same-origin', 'none' ), true );
+	}
+	$origin = trim( (string) $origin );
+	if ( 'null' === strtolower( $origin ) ) {
+		// Abgeschottete Rahmen und Datei-Seiten melden „null“ – das ist nicht diese Website.
+		return false;
+	}
+	$from = '' !== $origin ? $origin : trim( (string) $referer );
+	if ( '' === $from ) {
+		return true;
+	}
+	return strtolower( (string) wp_parse_url( $from, PHP_URL_HOST ) ) === strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+}
+
+/**
+ * Kommt die Anfrage (REST) von dieser Website?
  *
  * @param WP_REST_Request $request Anfrage.
  * @return bool
  */
 function meit_same_origin( WP_REST_Request $request ) {
-	$origin = (string) $request->get_header( 'origin' );
-	if ( '' === $origin ) {
-		$origin = (string) $request->get_header( 'referer' );
-	}
-	if ( '' === $origin ) {
-		return true;
-	}
-	return strtolower( (string) wp_parse_url( $origin, PHP_URL_HOST ) ) === strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	return meit_origin_ok( $request->get_header( 'sec_fetch_site' ), $request->get_header( 'origin' ), $request->get_header( 'referer' ) );
+}
+
+/**
+ * Kommt ein gewöhnlicher Aufruf (Seite oder Formular, kein REST) von dieser Website oder direkt vom Besucher?
+ *
+ * Für Adressen, die schon beim Laden etwas auslösen (?webcheck=…, ?mailcheck=…), und für das Formular
+ * ohne JavaScript: Eine fremde Seite soll solche Aufrufe nicht im Namen ihrer Besucher starten können.
+ *
+ * @return bool
+ */
+function meit_same_site_request() {
+	$get = function ( $key ) {
+		return isset( $_SERVER[ $key ] ) ? sanitize_text_field( wp_unslash( $_SERVER[ $key ] ) ) : '';
+	};
+	return meit_origin_ok( $get( 'HTTP_SEC_FETCH_SITE' ), $get( 'HTTP_ORIGIN' ), $get( 'HTTP_REFERER' ) );
 }
 
 /* ---------- REST: Chat ---------- */
@@ -774,9 +895,15 @@ function meit_chat_rest( WP_REST_Request $request ) {
 	$messages   = $conv['messages'];
 	$messages[] = $user_turn;
 
+	// Kostenbremse: Nachricht reservieren, bevor die Antwort angefragt wird.
+	if ( ! meit_chat_month_take( (int) $s['per_month'] ) ) {
+		return meit_chat_reply( array( 'ok' => false, 'code' => 'month', 'token' => $stored ? $token : '', 'reply' => $fail ) );
+	}
+
 	$result = meit_chat_call_api( $messages );
 
 	if ( ! $result['ok'] ) {
+		meit_chat_month_give();
 		meit_chat_track( array( 'errors' => 1 ) );
 		$reply = 'busy' === $result['error']
 			? sprintf( 'Ich bin gerade etwas ausgelastet. Versuchen Sie es bitte in einer Minute noch einmal – oder rufen Sie direkt an: %s.', $phone )
@@ -837,7 +964,7 @@ function meit_callback_rest( WP_REST_Request $request ) {
 		return meit_chat_reply( array( 'ok' => true, 'reply' => 'Danke!' ) );
 	}
 
-	$name    = sanitize_text_field( meit_scalar( $request->get_param( 'name' ) ) );
+	$name    = mb_substr( sanitize_text_field( meit_scalar( $request->get_param( 'name' ) ) ), 0, 80 );
 	$tel     = sanitize_text_field( meit_scalar( $request->get_param( 'tel' ) ) );
 	$topic   = sanitize_textarea_field( meit_scalar( $request->get_param( 'topic' ) ) );
 	$when    = sanitize_key( meit_scalar( $request->get_param( 'when' ) ) );

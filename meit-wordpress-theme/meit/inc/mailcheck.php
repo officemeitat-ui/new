@@ -1306,17 +1306,20 @@ function meit_render_mailcheck( $a ) {
 	$sel    = '';
 	$result = '';
 	if ( 1 === $count && isset( $_GET['mailcheck'] ) && ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-		$value  = sanitize_text_field( wp_unslash( $_GET['mailcheck'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
-		$sel    = isset( $_GET['dkim'] ) ? meit_mailcheck_selector( sanitize_text_field( wp_unslash( $_GET['dkim'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$res    = meit_mailcheck_handle(
-			$value,
-			$sel,
-			array(
-				'level' => $a['level'],
-				'cta'   => $a['cta'],
-			)
-		);
-		$result = $res['html'];
+		$value = sanitize_text_field( wp_unslash( $_GET['mailcheck'] ) ); // phpcs:ignore WordPress.Security.NonceVerification
+		$sel   = isset( $_GET['dkim'] ) ? meit_mailcheck_selector( sanitize_text_field( wp_unslash( $_GET['dkim'] ) ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		// Von einer fremden Seite hierher geschickt: Domain nur vorausfüllen, die Prüfung startet der Besucher selbst.
+		if ( meit_same_site_request() ) {
+			$res    = meit_mailcheck_handle(
+				$value,
+				$sel,
+				array(
+					'level' => $a['level'],
+					'cta'   => $a['cta'],
+				)
+			);
+			$result = $res['html'];
+		}
 	}
 	$action = is_singular() ? get_permalink() : home_url( '/' );
 

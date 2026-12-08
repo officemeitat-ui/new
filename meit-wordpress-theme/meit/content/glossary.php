@@ -82,7 +82,7 @@ function meit_content_glossary() {
 		),
 		'ceo-fraud'                    => array(
 			'title' => 'CEO-Fraud',
-			'also'  => 'Chef-Betrug, Fake President, Business E-Mail Compromise, BEC, Rechnungsbetrug',
+			'also'  => 'Chef-Betrug, Fake President, Business Email Compromise, BEC, Rechnungsbetrug',
 			'short' => 'Betrüger geben sich als Geschäftsführung oder Lieferant aus und fordern eine dringende Überweisung oder geänderte Bankdaten.',
 			'text'  => 'Die Nachrichten sind oft gut vorbereitet: richtige Namen, passender Ton, ein glaubwürdiger Anlass wie ein vertrauliches Geschäft oder eine neue Bankverbindung. Technisch lässt sich das kaum zuverlässig abfangen. Wirksam ist eine klare Regel im Betrieb: Zahlungen und geänderte Kontodaten werden immer über einen zweiten, bekannten Weg bestätigt – zum Beispiel per Rückruf unter der gewohnten Nummer.',
 			'link'  => 'post:ceo-fraud-rechnungsbetrug',
@@ -119,7 +119,7 @@ function meit_content_glossary() {
 		'disaster-recovery'            => array(
 			'title' => 'Disaster Recovery',
 			'also'  => 'Notfallwiederherstellung',
-			'short' => 'Plan und Technik, um nach einem schweren Ausfall – etwa Brand, Hardware-Defekt oder Hackerangriff – den Betrieb wieder zum Laufen zu bringen.',
+			'short' => 'Plan und Technik, um nach einem schweren Ausfall – etwa Brand, Hardwaredefekt oder Hackerangriff – den Betrieb wieder zum Laufen zu bringen.',
 			'text'  => 'Ein Backup sichert Daten. Disaster Recovery beschreibt den ganzen Weg zurück: Welche Systeme kommen zuerst wieder, wo laufen sie notfalls übergangsweise, wer macht was? Ziel ist, dass ein Betrieb nach Stunden statt nach Tagen wieder arbeiten kann. Wie schnell das gehen muss, legt man vorab mit RTO und RPO fest.',
 			'link'  => 'cloud-backup-disaster-recovery',
 		),

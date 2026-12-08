@@ -226,6 +226,18 @@
 	dynamicBlock('meit/impressum', 'Impressum-Angaben', 'id',
 		'Pflichtangaben nach § 5 ECG, § 63 GewO und § 25 MedienG aus den Firmendaten im Customizer.', {}, null);
 
+	dynamicBlock('meit/urheberrecht', 'Urheberrecht und Nutzungsrechte', 'shield',
+		'Fürs Impressum: was mit Texten, Schaubildern und Fotos erlaubt ist und was nicht. Ist im Customizer „KI-Training untersagen“ gesetzt, steht der Nutzungsvorbehalt automatisch dabei.',
+		{ stufe: { type: 'number', default: 3 } },
+		function (props) {
+			return el(c.SelectControl, {
+				label: 'Überschrift',
+				value: String(props.attributes.stufe),
+				options: [{ label: 'Zwischenüberschrift (H3)', value: '3' }, { label: 'Abschnittsüberschrift (H2)', value: '2' }],
+				onChange: function (v) { props.setAttributes({ stufe: parseInt(v, 10) === 2 ? 2 : 3 }); }
+			});
+		});
+
 	dynamicBlock('meit/leistungsliste', 'Leistungsliste groß (mit Bildvorschau)', 'list-view',
 		'Große Zeilen mit Nummer, Titel und Kurztext. Am Computer folgt ein Vorschaubild der Maus, am Handy steht ein kleines Bild daneben. Bilder = Beitragsbilder der Seiten.',
 		{ slugs: { type: 'string', default: '' } },

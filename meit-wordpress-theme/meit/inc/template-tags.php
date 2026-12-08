@@ -109,6 +109,10 @@ function meit_logo_mark( $class = 'site-logo__mark' ) {
  */
 function meit_hero_style( $post_id ) {
 	$style = $post_id ? (string) get_post_meta( $post_id, '_meit_hero_style', true ) : '';
+	// Nur bekannte Varianten – ein fremder Wert im Feld fällt auf „Automatisch“ zurück.
+	if ( ! in_array( $style, array( 'default', 'home', 'security', 'light', 'none' ), true ) ) {
+		$style = '';
+	}
 	if ( '' === $style ) {
 		$style = ( (int) get_option( 'page_on_front' ) === (int) $post_id && $post_id ) ? 'home' : 'default';
 	}
@@ -423,7 +427,7 @@ function meit_hero_is_photo( $post ) {
 function meit_hero_visual_part( $post, $context = 'security' ) {
 	$visual = meit_hero_visual( $post, $context );
 	$file   = MEIT_DIR . '/template-parts/hero-visual-' . $visual . '.php';
-	if ( '' === $visual || ! file_exists( $file ) ) {
+	if ( ! preg_match( '/^[a-z0-9-]+$/', (string) $visual ) || ! file_exists( $file ) ) {
 		return false;
 	}
 	include $file;
@@ -455,7 +459,7 @@ function meit_hero( $args = array() ) {
 	}
 
 	$template = MEIT_DIR . '/template-parts/hero-' . $style . '.php';
-	if ( ! file_exists( $template ) ) {
+	if ( ! preg_match( '/^[a-z0-9-]+$/', (string) $style ) || ! file_exists( $template ) ) {
 		$template = MEIT_DIR . '/template-parts/hero-default.php';
 	}
 	$hero = array(
