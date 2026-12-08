@@ -382,7 +382,7 @@ const FEINSATZ = [
   [/ – /g, `${NB}– `],
   [/§ (?=\d)/g, `§${NB}`],
   [/\b(z\.|u\.|d\.|o\.) (B\.|a\.|h\.|ä\.)/g, `$1${NB}$2`],
-  [/\b(Art\.|Abs\.|lit\.|Nr\.) (?=[\da-z])/g, `$1${NB}`],
+  [/\b(Art\.|Abs\.|lit\.|Nr\.|FN) (?=[\da-z])/g, `$1${NB}`],
   [/\bSt\. (?=[A-ZÄÖÜ])/g, `St.${NB}`],
   [/\+\d{2}(?: \d+)+/g, (t) => t.replace(/ /g, NB)],
   [/(\d) (?=(?:m²|m2|m|cm|mm|km|kg|Uhr|%|€|Minuten|Stunden|Tage|Jahre|Jahren)(?![\wäöüß]))/g, `$1${NB}`],

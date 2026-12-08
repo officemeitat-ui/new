@@ -94,20 +94,24 @@ node --test test/website.test.js
 
 ## Vor dem Start erledigen
 
-1. **Firmenbuchnummer** in `firma.json` → `recht.firmenbuchnummer` eintragen (steht im Impressum,
-   Pflichtangabe). Solange sie fehlt, wird nicht hochgeladen.
-2. **Impressum prüfen:** Firmenbuchgericht (Landesgericht Salzburg), Gewerbe, Kammer (WKO Salzburg,
-   Landesinnung) und Gewerbebehörde (BH Hallein) sind aus dem Standort abgeleitet, nicht von der alten
-   Seite übernommen (die hatte kein Impressum).
-3. **Aussagen bestätigen,** die aus der Cleanos App stammen und nicht auf der alten Seite standen:
-   automatischer Schnee- und Glätte-Alarm im Winterdienst, Objektkontrollen mit Prüfprotokoll,
-   Mülltonnen nach Abfuhrkalender, Dienstplan per E-Mail oder WhatsApp (Karriere).
-4. **Bilder:** übernommen von der alten Seite (iStock, Canva, Teamfotos, die beiden Siegel). Kurz prüfen,
-   ob die Lizenzen auf Cleanos laufen (dann dürfen sie auf der eigenen neuen Seite weiter verwendet werden),
-   ob das Siegel „Gebäudereiniger & Hausbetreuer“ weiter geführt werden darf, und ob Carina
-   Auer-Janschitz ein Foto möchte (derzeit Initialen). Eigene Fotos von Team und Objekten wirken stärker
-   als Stockfotos; für den Winterdienst gibt es noch keines (derzeit ein Symbol).
-5. **Absender der Formular-Mails** (`formular.absender`) muss ein Postfach von cleanos.at sein.
+1. **Impressum prüfen:** Firmenbuchnummer (FN 637211a) und Firmenbuchgericht (Landesgericht Salzburg)
+   stimmen mit dem Firmenbuch überein (EVI, Dezember 2026). Gewerbe, Kammer (WKO Salzburg, Landesinnung)
+   und Gewerbebehörde (BH Hallein) sind aus dem Standort abgeleitet, nicht von der alten Seite übernommen
+   (die hatte kein Impressum).
+2. **Bilder:** übernommen von der alten Seite. KI-Bilder (z. B. die Fußmatten), Canva-Designs
+   („Design ohne Titel …“) und eigene Fotos (Team) sind in Ordnung. Zwei Fotos stammen laut Dateiname von
+   **iStock** (Getty Images): `iStock-1191081847` (Foto oben bei der Unterhaltsreinigung) und
+   `iStock-1264145990` (Rasen im Aufruf unten auf jeder Seite und Grünflächen bei der Hausbetreuung).
+   iStock-Fotos brauchen eine gekaufte Lizenz; Getty verschickt bei fehlender Lizenz Rechnungen. Lizenz
+   im iStock-Konto (oder beim früheren Webdesigner) nachsehen oder die zwei Fotos ersetzen. Außerdem: Darf
+   das Siegel „Gebäudereiniger & Hausbetreuer“ weiter geführt werden, möchte Carina Auer-Janschitz ein Foto
+   (derzeit Initialen)? Eigene Fotos von Team und Objekten wirken stärker als Stockfotos; für den
+   Winterdienst gibt es noch keines (derzeit ein Symbol).
+3. **Absender der Formular-Mails** (`formular.absender`) muss ein Postfach von cleanos.at sein.
+
+Bestätigt von Cleanos (Dezember 2026): Übernahme der Räum- und Streupflicht per Vertrag, automatischer
+Schnee- und Glätte-Alarm, Objektkontrollen mit Prüfprotokoll, Mülltonnen nach Abfuhrkalender, Dienstplan
+per E-Mail oder WhatsApp.
 
 ## Bei Google gefunden werden: Salzburg, Hallein, Tennengau
 
