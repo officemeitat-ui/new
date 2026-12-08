@@ -179,6 +179,13 @@ async function minimiereCss(css) {
 
 const jahr = () => new Date().getFullYear()
 
+/** Lesbarer Name eines Firmenprofils aus seiner Adresse */
+export function profilName(url) {
+  const host = new URL(url).host.replace(/^www\./, '')
+  if (/(^|\.)google\.|goo\.gl$|g\.page$/.test(host)) return 'Google'
+  return { 'facebook.com': 'Facebook', 'instagram.com': 'Instagram', 'linkedin.com': 'LinkedIn', 'youtube.com': 'YouTube', 'tiktok.com': 'TikTok' }[host] || host
+}
+
 function bausteine(ctx, seite) {
   const { firma, leistungen } = ctx
   const aktiv = (key) => (seite.meta.nav === key ? ' aria-current="page"' : '')
@@ -192,6 +199,15 @@ function bausteine(ctx, seite) {
     if (!seite.meta.pfad) return []
     return [['Start', '/'], ...seite.meta.pfad, [seite.meta.titel, seite.url]]
   }
+  const regionen = firma.regionen || []
+  const orte = firma.einsatzorte || {}
+  // Einsatzgebiet für Suchmaschinen: der Bezirk Tennengau und jeder Ort einzeln
+  const gebiet = [
+    ...(orte.tennengau?.length ? [{ '@type': 'AdministrativeArea', name: 'Tennengau (Bezirk Hallein)' }] : []),
+    ...[...(orte.salzburg || []), ...(orte.tennengau || [])].map((o) => ({ '@type': 'City', name: o.replace(/^Stadt /, '') })),
+  ]
+  const firmaKurz = { '@type': 'LocalBusiness', '@id': `${firma.domain}/#firma`, name: firma.name, telephone: firma.telefon, address: { '@type': 'PostalAddress', streetAddress: firma.adresse.strasse, postalCode: firma.adresse.plz, addressLocality: firma.adresse.ort, addressCountry: 'AT' } }
+  const leistung = leistungen.find((l) => l.pfad === seite.url)
   const jsonld = []
   if (seite.meta.firmendaten) {
     const a = firma.adresse
@@ -207,7 +223,8 @@ function bausteine(ctx, seite) {
       telephone: firma.telefon,
       email: firma.email,
       address: { '@type': 'PostalAddress', streetAddress: a.strasse, postalCode: a.plz, addressLocality: a.ort, addressCountry: 'AT' },
-      areaServed: firma.einsatzgebiet,
+      areaServed: gebiet.length ? gebiet : firma.einsatzgebiet,
+      sameAs: firma.profile?.length ? firma.profile : undefined,
       foundingDate: String(firma.gegruendet || ''),
       founder: firma.gruender ? { '@type': 'Person', name: firma.gruender } : undefined,
       vatID: firma.recht?.uid,
@@ -216,6 +233,19 @@ function bausteine(ctx, seite) {
     }
     // leere und noch offene Angaben (⟨…⟩) nicht an Suchmaschinen geben
     jsonld.push(JSON.parse(JSON.stringify(daten, (k, v) => (typeof v === 'string' && (v === '' || IST_PLATZHALTER.test(v)) ? undefined : v))))
+  }
+  // Seite einer Leistung: Dienstleistung mit Anbieter und Einsatzgebiet
+  if (leistung) {
+    jsonld.push({
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: leistung.titel,
+      serviceType: leistung.titel,
+      description: seite.meta.beschreibung,
+      url: `${firma.domain}${leistung.pfad}`,
+      provider: firmaKurz,
+      areaServed: gebiet.length ? gebiet : firma.einsatzgebiet,
+    })
   }
   const pfad = breadcrumb()
   if (pfad.length) {
@@ -254,14 +284,34 @@ function bausteine(ctx, seite) {
       return `<a class="knopf pille" href="${esc(href)}">${esc(text)}</a>`
     },
     menueSymbole: () => `<span class="s-auf">${symbol('menue')}</span><span class="s-zu">${symbol('schliessen')}</span>`,
-    menue: () =>
-      `<nav aria-label="Menü"><a href="/"${aktiv('start')}>Start</a>${nav
-        .map(([k, href, text]) => `<a href="${href}"${aktiv(k)}>${text}</a>${k === 'leistungen' ? leistungen.map((l) => `<a class="unter" href="${l.pfad}"${seite.url === l.pfad ? ' aria-current="page"' : ''}>${esc(l.titel)}</a>`).join('') : ''}`)
-        .join('')}<a class="knopf" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a><p><a href="tel:${firma.telefonLink}">${symbol('telefon')}${esc(firma.telefon)}</a><a href="mailto:${esc(firma.email)}">${symbol('mail')}${esc(firma.email)}</a></p></nav>`,
+    menue: () => {
+      const unter = (href, text) => `<a class="unter" href="${href}"${seite.url === href ? ' aria-current="page"' : ''}>${esc(text)}</a>`
+      const gebiete = regionen.length ? `<span class="gruppe">Einsatzgebiet</span>${regionen.map((r) => unter(r.pfad, `Gebäudereinigung ${r.name}`)).join('')}` : ''
+      return `<nav aria-label="Menü"><a href="/"${aktiv('start')}>Start</a>${nav
+        .map(([k, href, text]) => `<a href="${href}"${aktiv(k)}>${text}</a>${k === 'leistungen' ? leistungen.map((l) => unter(l.pfad, l.titel)).join('') + gebiete : ''}`)
+        .join('')}<a class="knopf" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a><p><a href="tel:${firma.telefonLink}">${symbol('telefon')}${esc(firma.telefon)}</a><a href="mailto:${esc(firma.email)}">${symbol('mail')}${esc(firma.email)}</a></p></nav>`
+    },
+    fussRegionen: () => `<ul>${regionen.map((r) => `<li><a href="${r.pfad}">Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul>`,
+    fussProfile: () => (firma.profile?.length ? `<p class="profile">${firma.profile.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(profilName(u))}</a>`).join(' · ')}</p>` : ''),
     fussLeistungen: () => `<ul>${leistungen.map((l) => `<li><a href="${l.pfad}">${esc(l.titel)}</a></li>`).join('')}</ul>`,
     jahr: () => String(jahr()),
     meisterText: () => (firma.meisterbetrieb ? ' · Meisterbetrieb' : ''),
     leistungenKarten: () => `<div class="raster">${leistungen.map(karte).join('')}</div>`,
+    // Startseite: je Gebiet eine Kachel mit Link auf die Seite des Gebiets
+    regionenKarten: () =>
+      `<div class="raster drei regionen">${regionen
+        .map((r) => `<article class="kachel region"><h3>${symbol('ort')}<a href="${r.pfad}">Gebäudereinigung ${esc(r.name)}</a></h3><p>${esc(r.kurz)}</p></article>`)
+        .join('')}</div>`,
+    // Seite eines Gebiets: alle Leistungen kurz, mit Link
+    leistungenKurz: () => `<ul class="liste">${leistungen.map((l) => `<li><a href="${l.pfad}"><strong>${esc(l.titel)}</strong><span>${esc(l.kurz)}</span></a></li>`).join('')}</ul>`,
+    orteTennengau: () => `<ul class="orte">${(orte.tennengau || []).map((o) => `<li>${esc(o)}</li>`).join('')}</ul>`,
+    orteSalzburg: () => `<ul class="orte">${(orte.salzburg || []).map((o) => `<li>${esc(o)}</li>`).join('')}</ul>`,
+    // Seite einer Leistung: Einsatzgebiet mit Links auf die Gebiete
+    einsatzgebiet: () => {
+      if (!leistung || !regionen.length) return ''
+      const beispiele = [...(orte.salzburg || []).slice(1, 3), ...(orte.tennengau || []).filter((o) => ['Kuchl', 'Golling an der Salzach', 'Abtenau'].includes(o))]
+      return `<section class="abschnitt salbei einsatz"><div class="huelle"><div class="kopfzeile"><h2>${esc(leistung.titel)} in ${esc(firma.einsatzgebiet)}</h2><p>Von unserem Firmensitz in ${esc(firma.adresse.ort)} aus sind wir in der Stadt Salzburg und im ganzen Tennengau im Einsatz${beispiele.length ? ` – zum Beispiel in ${esc(beispiele.slice(0, -1).join(', '))} und ${esc(beispiele.at(-1))}` : ''}.</p></div><ul class="gebiete">${regionen.map((r) => `<li><a href="${r.pfad}">${symbol('ort')}Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul></div></section>`
+    },
     weitereLeistungen: () => `<div class="raster drei">${leistungen.filter((l) => l.pfad !== seite.url).slice(0, 3).map(karte).join('')}</div>`,
     pfad: () =>
       pfad.length

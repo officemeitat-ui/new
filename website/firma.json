@@ -8,7 +8,19 @@
   "gegruendet": 2021,
   "gruender": "Raphael Wodnar",
   "mitarbeitende": 35,
-  "einsatzgebiet": "Hallein, Salzburg und Umgebung",
+  "einsatzgebiet": "Salzburg, Hallein und im Tennengau",
+  "_einsatzgebiet": "einsatzgebiet steht im Text nach „in …“ (z. B. „Gebäudereinigung in Salzburg, Hallein und im Tennengau“). einsatzorte: Orte für Seiten, Menü und Suchmaschinen (areaServed) – bitte bestätigen, ob alle passen. regionen: die Seiten je Gebiet (Datei in seiten/ mit demselben Pfad).",
+  "einsatzorte": {
+    "tennengau": ["Hallein", "Oberalm", "Puch bei Hallein", "Adnet", "Bad Vigaun", "Kuchl", "Krispl", "St. Koloman", "Golling an der Salzach", "Scheffau am Tennengebirge", "Abtenau", "Annaberg-Lungötz", "Rußbach am Paß Gschütt"],
+    "salzburg": ["Stadt Salzburg", "Anif", "Grödig", "Elsbethen"]
+  },
+  "regionen": [
+    { "pfad": "/gebaeudereinigung-salzburg/", "name": "Salzburg", "kurz": "Büros, Ordinationen, Geschäftslokale und Wohnhäuser in der Stadt Salzburg, in Anif, Grödig und Elsbethen." },
+    { "pfad": "/gebaeudereinigung-hallein/", "name": "Hallein", "kurz": "Unser Firmensitz: kurze Wege für Reinigung, Hausbetreuung und Winterdienst in der Bezirkshauptstadt." },
+    { "pfad": "/gebaeudereinigung-tennengau/", "name": "Tennengau", "kurz": "Von Oberalm und Kuchl bis Golling, Abtenau und Annaberg-Lungötz – im ganzen Bezirk Hallein." }
+  ],
+  "_profile": "Adressen der Firmenprofile (Google-Unternehmensprofil, Facebook, Instagram, LinkedIn): kommen als sameAs in die strukturierten Daten und in die Fußzeile. Schreibweise von Name, Adresse und Telefon überall genau wie hier.",
+  "profile": [],
   "adresse": {
     "strasse": "Wiestal Landesstraße 45",
     "plz": "5400",

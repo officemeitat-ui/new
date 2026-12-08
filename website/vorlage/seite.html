@@ -45,11 +45,16 @@
     <div class="huelle">
       <div>
         <h2>{{firma.name}}</h2>
-        <p>{{firma.slogan}}{{baustein:meisterText}}<br>{{firma.adresse.strasse}}, {{firma.adresse.plz}} {{firma.adresse.ort}}</p>
+        <p>{{firma.slogan}}{{baustein:meisterText}}<br>{{firma.adresse.strasse}}, {{firma.adresse.plz}} {{firma.adresse.ort}}<br><a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a> · <a href="mailto:{{firma.email}}">{{firma.email}}</a></p>
+        {{baustein:fussProfile}}
       </div>
       <nav aria-label="Leistungen">
         <h2>Leistungen</h2>
         {{baustein:fussLeistungen}}
+      </nav>
+      <nav aria-label="Einsatzgebiet">
+        <h2>Einsatzgebiet</h2>
+        {{baustein:fussRegionen}}
       </nav>
       <nav aria-label="Unternehmen">
         <h2>Unternehmen</h2>

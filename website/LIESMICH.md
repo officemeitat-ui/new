@@ -42,7 +42,7 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 
 | Pfad | Inhalt |
 |---|---|
-| `firma.json` | Firmendaten (Adresse, Telefon, UID, Team, Formular-Empfänger, Stellen, Weiterleitungen) |
+| `firma.json` | Firmendaten (Adresse, Telefon, UID, Team, Einsatzgebiet, Formular-Empfänger, Stellen, Weiterleitungen) |
 | `leistungen.json` | die sechs Leistungen: Karten auf Start- und Leistungsseite, Menü, Fußzeile, Formular |
 | `seiten/` | die Seiten; Dateiname = Adresse (`leistungen/winterdienst.html` → `/leistungen/winterdienst/`) |
 | `vorlage/seite.html` | Rahmen jeder Seite: Kopf, Menü, Fußzeile |
@@ -72,6 +72,9 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 - **Neues Bild:** Original irgendwo ablegen, in `werkzeug/bilder.py` unter `BILDER` eintragen und
   `python3 website/werkzeug/bilder.py <Ordner der Originale>` laufen lassen (braucht Pillow).
 - **Neue Seite:** Datei in `seiten/` anlegen; sie kommt von selbst in die Sitemap.
+- **Einsatzgebiet:** `firma.json` → `einsatzorte` (Orte für Seiten und Google-Daten) und `regionen`
+  (die Ortsseiten mit Kurztext für Startseite, Menü und Fußzeile). Neue Ortsseite, z. B. für Hallwang:
+  `seiten/gebaeudereinigung-hallwang.html` anlegen (Vorlage: die Salzburg-Seite) und unter `regionen` eintragen.
 - **Alte Adresse weiterleiten:** in `firma.json` unter `weiterleitungen`.
 
 ```bash
@@ -96,6 +99,57 @@ node --test test/website.test.js
    Auer-Janschitz ein Foto möchte (derzeit Initialen). Eigene Fotos von Team und Objekten wirken stärker
    als Stockfotos; für den Winterdienst gibt es noch keines (derzeit ein Symbol).
 5. **Absender der Formular-Mails** (`formular.absender`) muss ein Postfach von cleanos.at sein.
+
+## Bei Google gefunden werden: Salzburg, Hallein, Tennengau
+
+Ziel: bei Suchen wie „Gebäudereinigung Salzburg“, „Reinigungsfirma Hallein“ oder „Stiegenhausreinigung
+Tennengau“ und in Google Maps weit oben stehen. Die Website liefert dafür die Grundlage. Den ersten Platz
+kann aber niemand versprechen: Bei Suchen mit Ort zählen das Google-Unternehmensprofil, die Bewertungen und
+die Entfernung zum Suchenden mindestens so viel wie die Website. Google braucht nach dem Umstieg einige
+Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich meist nach Wochen bis Monaten.
+
+**Auf der Website (erledigt):**
+
+- **Titel und Beschreibungen nennen Leistung und Ort**, z. B. „Gebäudereinigung Salzburg, Hallein &
+  Tennengau | Cleanos GmbH“ (Startseite) oder „Hausbetreuung & Stiegenhausreinigung Salzburg, Hallein“.
+  Auch die Hauptüberschrift der Startseite nennt das Einsatzgebiet.
+- **Drei Ortsseiten:** `/gebaeudereinigung-salzburg/`, `/gebaeudereinigung-hallein/` und
+  `/gebaeudereinigung-tennengau/`. Jede hat eigenen Text, die Leistungen, die Orte (Stadt Salzburg, Anif,
+  Grödig, Elsbethen und alle 13 Gemeinden des Tennengaus) und häufige Fragen. Verlinkt sind sie aus Menü,
+  Fußzeile, Startseite und jeder Leistungsseite; jede Leistungsseite hat unten den Abschnitt „… in Salzburg,
+  Hallein und im Tennengau“.
+- **Daten für Google (schema.org):** die Firma als „LocalBusiness“ mit Adresse, Telefon, Logo und
+  Einsatzgebiet (Bezirk Hallein und jeder Ort einzeln), jede Leistung als „Service“ mit Einsatzgebiet,
+  dazu Brotkrumen. Prüfen lässt sich das nach dem Start mit dem Google-Test für Rich-Suchergebnisse.
+- **Technik, die Google mitbewertet:** schnell (Lighthouse 100 in allen vier Bereichen), gut auf dem Handy,
+  HTTPS, Sitemap, saubere Weiterleitungen von den alten Adressen.
+
+**Was nur Sie tun können (wirkt bei Suchen mit Ort am meisten):**
+
+1. **Google-Unternehmensprofil** (business.google.com): bestätigen bzw. übernehmen. Dort eintragen:
+   - eine passende Hauptkategorie aus der Liste (nach „Gebäudereinigung“ bzw. „Reinigung“ suchen) und
+     Zusatzkategorien für Hausbetreuung, Fensterreinigung und Winterdienst;
+   - als Einzugsgebiet die Stadt Salzburg, Hallein und die Tennengau-Gemeinden;
+   - die Leistungen, die Öffnungs- bzw. Bürozeiten (auch in `firma.json` → `oeffnungszeiten`) und als
+     Website `https://www.cleanos.at/`.
+   Danach regelmäßig echte Fotos (Team, Fahrzeuge, Objekte) und ab und zu einen Beitrag veröffentlichen.
+2. **Bewertungen:** Nach einem gelungenen Auftrag Kunden und Hausverwaltungen um eine Google-Bewertung
+   bitten (Link unter „Rezensionen anfordern“ im Profil) und auf jede Bewertung antworten. Keine gekauften,
+   getauschten oder selbst geschriebenen Bewertungen: Google löscht sie, und sie sind nach dem UWG verboten.
+3. **Überall gleiche Firmendaten:** Name, Adresse und Telefon genau wie auf der Website (Cleanos GmbH,
+   Wiestal Landesstraße 45, 5400 Hallein, +43 6245 21 901) im Google-Profil, bei WKO Firmen A–Z, Herold,
+   Facebook, Instagram und in Branchenverzeichnissen. Alte oder abweichende Einträge korrigieren.
+4. **Profile verlinken:** die Adressen des Google-Profils und der Social-Media-Seiten in `firma.json` →
+   `profile` eintragen. Sie erscheinen dann in der Fußzeile und in den Daten für Google (`sameAs`).
+5. **Links von anderen Seiten:** Eintrag bei WKO und Landesinnung, Partnerfirmen, Kunden und
+   Hausverwaltungen, Gemeinden, Vereine (z. B. Sponsoring). Ein Link von einer Seite aus der Region zählt
+   mehr als viele Verzeichniseinträge.
+6. **Google Search Console und Bing Webmaster Tools:** Website bestätigen (per DNS), Sitemap einreichen und
+   nach einigen Wochen nachsehen, bei welchen Suchwörtern Cleanos erscheint und wo noch Text fehlt.
+7. **Echte Fotos und Referenzen:** Bilder von Einsätzen in Salzburg, Hallein und im Tennengau wirken
+   besser als Stockfotos. Kunden und Objekte nur mit deren Zustimmung nennen.
+8. **Orte prüfen:** In `firma.json` → `einsatzorte` stehen alle Orte, die auf der Seite und in den Daten
+   für Google genannt werden. Nur Orte stehen lassen, in denen Cleanos wirklich arbeitet.
 
 ## Live schalten (World4You)
 

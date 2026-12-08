@@ -36,7 +36,7 @@ test('Website: Adressen aus Dateinamen', () => {
 
 test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
   const urls = ergebnis.seiten.map((s) => s.url)
-  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html'])
+  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/'])
     assert.ok(urls.includes(u), `fehlt: ${u}`)
   const text = urls.map(html).join(' ')
   // Inhalte der bisherigen WordPress-Seite dürfen nicht verloren gehen
@@ -90,6 +90,43 @@ test('Website: alle internen Links und Bilder zeigen auf vorhandene Dateien', ()
   }
 })
 
+test('Website: bei Google für Salzburg, Hallein und Tennengau aufgestellt', () => {
+  const firma = JSON.parse(readFileSync(join(QUELLE, 'firma.json'), 'utf8'))
+  const sitemap = readFileSync(join(ziel, 'sitemap.xml'), 'utf8')
+  // jede Gebietsseite: eigene Seite, in der Sitemap, im Menü und in der Fußzeile jeder Seite
+  for (const r of firma.regionen) {
+    assert.ok(ergebnis.seiten.some((s) => s.url === r.pfad), `Seite fehlt: ${r.pfad}`)
+    assert.ok(sitemap.includes(`${firma.domain}${r.pfad}<`), `Sitemap: ${r.pfad}`)
+    const h = html(r.pfad)
+    assert.match(h, new RegExp(`<h1>Gebäudereinigung (in|im) [^<]*${r.name}`), `${r.pfad}: h1`)
+    assert.match(h.match(/<title>([^<]+)</)[1], new RegExp(`^Gebäudereinigung ${r.name}`), `${r.pfad}: Titel`)
+    assert.match(h, /class="fragen"/, `${r.pfad}: häufige Fragen`)
+  }
+  for (const { url } of ergebnis.seiten) {
+    const h = html(url)
+    for (const r of firma.regionen) assert.ok(h.includes(`<a class="unter" href="${r.pfad}"`) && h.includes(`<li><a href="${r.pfad}">`), `${url}: Link auf ${r.pfad} in Menü und Fußzeile`)
+  }
+  // Startseite: Suchbegriffe in Titel und h1, Kacheln auf die Gebiete
+  const start = html('/')
+  assert.match(start.match(/<title>([^<]+)</)[1], /^Gebäudereinigung Salzburg, Hallein &amp; Tennengau/)
+  assert.match(start.match(/<h1>([\s\S]*?)<\/h1>/)[1], /Gebäudereinigung in Salzburg, Hallein und im Tennengau/)
+  for (const r of firma.regionen) assert.ok(start.includes(`<a href="${r.pfad}">Gebäudereinigung ${r.name}</a></h3>`), `Start: Kachel ${r.name}`)
+  // strukturierte Daten: Einsatzgebiet als Bezirk und Orte; jede Leistung als Dienstleistung mit Anbieter
+  const daten = (h) => [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+  const firmaLd = daten(start).find((d) => d['@type'] === 'LocalBusiness')
+  const gebiete = firmaLd.areaServed.map((a) => a.name)
+  for (const o of ['Tennengau (Bezirk Hallein)', 'Salzburg', 'Hallein', 'Kuchl', 'Abtenau', 'Anif']) assert.ok(gebiete.includes(o), `areaServed: ${o}`)
+  for (const l of JSON.parse(readFileSync(join(QUELLE, 'leistungen.json'), 'utf8'))) {
+    const h = html(l.pfad)
+    const dienst = daten(h).find((d) => d['@type'] === 'Service')
+    assert.equal(dienst?.name, l.titel, `${l.pfad}: Service`)
+    assert.equal(dienst.provider['@id'], `${firma.domain}/#firma`)
+    assert.ok(dienst.areaServed.length > 10, `${l.pfad}: areaServed`)
+    assert.match(h, new RegExp(`<h2>${l.titel} in Salzburg, Hallein und im Tennengau</h2>`), `${l.pfad}: Einsatzgebiet`)
+    assert.match(h.match(/<meta name="description" content="([^"]+)"/)[1], /Salzburg/, `${l.pfad}: Beschreibung ohne Ort`)
+  }
+})
+
 test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Server', () => {
   const vorhanden = new Set(alle(ziel))
   const css = html('/').match(/<style>([\s\S]*?)<\/style>/)[1]
@@ -109,7 +146,7 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
 })
 
 test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {
-  assert.ok(ergebnis.cssBytes < 22000, `CSS ${ergebnis.cssBytes} B`)
+  assert.ok(ergebnis.cssBytes < 24000, `CSS ${ergebnis.cssBytes} B`)
   for (const s of ergebnis.seiten) assert.ok(s.gzip < 15000, `${s.url}: ${s.gzip} B komprimiert`)
   // Bild im sichtbaren Bereich: sofort und mit Vorrang, die übrigen erst beim Scrollen
   const start = html('/')
