@@ -154,22 +154,27 @@ html.fx [data-reveal="mask"].is-visible img {
 	color: var(--cyan-2);
 }
 
-/* ---------- Riesen-Laufschrift ---------- */
+/* ---------- Laufschrift ----------
+   2.28.2: schlanker statt riesig (vorher bis 160 px Schrift, die Wörter waren an beiden Rändern abgeschnitten).
+   Jetzt passt jedes Wort ganz auf den Bildschirm, die Ränder blenden weich aus, getrennt wird mit dem ME-IT-Ring. */
 
 .is-style-ticker,
 .meit-ticker {
 	margin: 0 !important;
-	padding: clamp(1.2rem, 3vw, 2.4rem) 0;
+	padding: clamp(1rem, 2.2vw, 1.7rem) 0;
 	font-family: var(--font-display);
-	font-size: clamp(3rem, 11vw, 10rem) !important;
-	font-weight: 600;
-	line-height: 1;
-	letter-spacing: -0.04em;
+	font-size: clamp(1.6rem, 1rem + 2.4vw, 3.1rem) !important;
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
 	color: var(--ink);
 	overflow: hidden;
 }
 .is-ticking {
 	white-space: nowrap;
+	/* weiche Ränder: Wörter gleiten herein und hinaus statt hart abgeschnitten zu werden */
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
 }
 .meit-ticker__track {
 	display: inline-flex;
@@ -181,25 +186,34 @@ html.fx [data-reveal="mask"].is-visible img {
 	flex: none;
 }
 .meit-ticker__item {
-	padding: 0 0.28em;
+	padding: 0 0.55em;
 }
 .meit-ticker__item:nth-child(4n + 3) {
-	color: transparent;
-	-webkit-text-stroke: 1.5px currentColor;
+	color: var(--cyan-2, var(--cyan));
 }
 .is-style-section-dark .meit-ticker__item:nth-child(4n + 3),
 .is-style-switch-dark .meit-ticker__item:nth-child(4n + 3) {
-	-webkit-text-stroke-color: rgba(255, 255, 255, 0.85);
+	color: var(--cyan-2, var(--cyan));
 }
-.meit-ticker__item:nth-child(4n + 3) {
-	-webkit-text-stroke-color: var(--ink);
-}
+/* Trennzeichen: der Ring aus dem ME-IT-Logo */
 .meit-ticker__sep {
-	display: inline-block;
-	padding: 0 0.1em;
+	display: inline-flex;
+	flex: none;
+	width: 0.54em;
+	height: 0.54em;
 	color: var(--cyan);
-	font-size: 0.5em;
-	transform: translateY(-0.08em);
+	transform: translateY(0.04em);
+	/* leichter Leuchtschein wie bei einem Einschaltknopf */
+	filter: drop-shadow(0 0 0.14em color-mix(in srgb, currentColor 55%, transparent));
+}
+.meit-ticker__sep svg {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.6;
+	stroke-linecap: round;
 }
 .is-style-section-dark .is-style-ticker,
 .is-style-section-dark .meit-ticker,
@@ -209,6 +223,12 @@ html.fx [data-reveal="mask"].is-visible img {
 .alignfull.is-style-ticker,
 .alignfull.meit-ticker {
 	max-width: none;
+}
+@media (max-width: 560px) {
+	.is-ticking {
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+	}
 }
 
 /* ---------- Horizontal-Scroll (Desktop gepinnt, Handy zum Wischen) ---------- */
@@ -991,7 +1011,7 @@ body.has-footer-reveal .site-footer {
 	color: #fff;
 }
 .meit-ticker-band--dark .meit-ticker__item:nth-child(4n + 3) {
-	-webkit-text-stroke-color: rgba(255, 255, 255, 0.85);
+	color: var(--cyan-2, var(--cyan));
 }
 /* Statement-Notiz und Buttons */
 .meit-statement-inner .wp-block-buttons {
@@ -1016,7 +1036,7 @@ body.has-footer-reveal .site-footer {
 
 .is-style-ticker:not(.is-ticking),
 .meit-ticker:not(.is-ticking) {
-	font-size: clamp(2rem, 6vw, 4.5rem) !important;
+	font-size: clamp(1.6rem, 1rem + 2.4vw, 3.1rem) !important; /* gleich groß wie die laufende Fassung: kein Springen beim Start */
 	white-space: nowrap;
 	-webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
 	mask-image: linear-gradient(90deg, #000 70%, transparent);

@@ -17,9 +17,6 @@
 :where(html[data-scheme="dark"]) .meit-ticker {
 	color: #dde1e8;
 }
-:where(html[data-scheme="dark"]) .meit-ticker__item:nth-child(4n + 3) {
-	-webkit-text-stroke-color: #dde1e8;
-}
 :where(html[data-scheme="dark"]) .meit-hs__bar {
 	background: rgba(255, 255, 255, 0.11);
 }

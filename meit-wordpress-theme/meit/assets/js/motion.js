@@ -344,7 +344,8 @@
 			a.textContent = it;
 			var sep = doc.createElement('span');
 			sep.className = 'meit-ticker__sep';
-			sep.textContent = '✦';
+			/* Ring mit Strich wie im ME-IT-Logo */
+			sep.innerHTML = '<svg viewBox="0 0 24 24" focusable="false"><path d="M7.4 6.2a8 8 0 1 0 9.2 0"/><path d="M12 2.6v8"/></svg>';
 			sep.setAttribute('aria-hidden', 'true');
 			group.appendChild(a);
 			group.appendChild(sep);
@@ -354,7 +355,10 @@
 		el.appendChild(sr);
 		el.appendChild(track);
 		el.classList.add('is-ticking');
-		var t = { el: el, track: track, group: group, x: 0, w: 0, visible: false, dir: el.getAttribute('data-direction') === 'right' ? 1 : -1, speed: parseFloat(el.getAttribute('data-speed')) || 70 };
+		var t = { el: el, track: track, group: group, x: 0, w: 0, f: 1, hover: false, visible: false, dir: el.getAttribute('data-direction') === 'right' ? 1 : -1, speed: parseFloat(el.getAttribute('data-speed')) || 55 };
+		/* Maus darüber: fast anhalten, damit man in Ruhe lesen kann */
+		el.addEventListener('mouseenter', function () { t.hover = true; kick(); });
+		el.addEventListener('mouseleave', function () { t.hover = false; kick(); });
 		t.measure = function () {
 			Array.prototype.slice.call(track.children).slice(1).forEach(function (c) { c.remove(); });
 			t.w = group.getBoundingClientRect().width || 1;
@@ -383,11 +387,13 @@
 			tickerList.forEach(function (t) {
 				if (!t.visible) { return; }
 				any = true;
-				var boost = 1 + Math.min(Math.abs(v) * 0.9, 12);
-				t.x += t.dir * dirSign * t.speed * boost * dt;
+				/* beim Scrollen nur leicht schneller (früher bis 13-fach – dann war nichts mehr lesbar) */
+				var boost = 1 + Math.min(Math.abs(v) * 0.2, 1.2);
+				t.f += ((t.hover ? 0.08 : 1) - t.f) * 0.08;
+				t.x += t.dir * dirSign * t.speed * boost * t.f * dt;
 				if (t.x <= -t.w) { t.x += t.w; }
 				if (t.x > 0) { t.x -= t.w; }
-				var skew = clamp(v * -0.35, -8, 8);
+				var skew = clamp(v * -0.12, -2.5, 2.5);
 				t.track.style.transform = 'translate3d(' + t.x.toFixed(2) + 'px,0,0) skewX(' + skew.toFixed(2) + 'deg)';
 			});
 			if (!any) { lastT = 0; }
