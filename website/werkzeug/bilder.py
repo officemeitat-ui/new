@@ -36,9 +36,10 @@ BILDER = {
     'held-matten': ('20250826_0757_Hochwertige-Fussmatten-Dynamik_simple_compose_01k3jf5rmcfwstffw30fmxvmsc-1.png', [768, 1024], 16 / 9, 0.6, 46),
     'held-wasser': ('Ueahahahberschrift-hinzufuegen.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
     'held-rasen': ('iStock-1264145990-scaled.jpg', [768, 1280, 1600], None, 0, 40),
-    # Winterdienst: freie Fotos von Pexels (Pexels-Lizenz: gewerbliche Nutzung erlaubt, ohne Namensnennung)
-    # https://www.pexels.com/photo/snowplow-clearing-snow-from-urban-street-29210013/ (Sergei Starostin)
-    'held-winter': ('pexels-29210013-schneepflug.jpg', [768, 1280, 1920], 16 / 9, 0.5, 42),
+    # Winterdienst oben: Steyr-Traktor mit Räumschild in Gries (Tirol), Henk Monster, CC BY 3.0 (Nachweis siehe NACHWEISE).
+    # Vorlage: 1920-px-Fassung von Wikimedia Commons, bearbeitet: Ladenschild links an der Hauswand wegretuschiert,
+    # Rauschen gemindert (Median 3 px), Wald oben leicht weichgezeichnet – sonst wird die Datei über 150 KB groß.
+    'held-winter': ('commons-gries-steyr-bearbeitet.png', [768, 1280, 1920], 16 / 9, 1.0, 42),
     'unterhaltsreinigung': ('Design-ohne-Titel-9-1.png', [480, 800, 1200], 3 / 2, 0.5),
     'glasreinigung': ('Design-ohne-Titel-22.png', [480, 800, 1200], 3 / 2, 0.4),
     'hausbetreuung': ('Design-ohne-Titel-31.png', [480, 800, 1200], 3 / 2, 0.45),
@@ -47,12 +48,26 @@ BILDER = {
     'fenster': ('Kein-Titel-A5-Querformat-1.png', [480, 800, 1200], 3 / 2, 0.45),
     'matten': ('cropped-b392720d-5a28-44e6-b18b-8d469657dd11.png', [480, 800], 3 / 2, 0.6),
     'team': ('Design-ohne-Titel-11.png', [480, 800, 1200], 3 / 2, 0.35),
+    # Winterdienst Karte und Abschnitt: frei von Pexels (Pexels-Lizenz: gewerbliche Nutzung erlaubt, ohne Namensnennung)
     # https://www.pexels.com/photo/man-removing-snow-with-snow-blower-4325328/ (Александр Коновалов)
     'winterdienst': ('pexels-4325328-schneefraese.jpg', [480, 800, 1200], 3 / 2, 0.5),
     'raphael-wodnar': ('WhatsApp-Image-2021-08-23-at-13.32.51-1.jpeg', [240, 480], 4 / 5, 0.25),
     'eva-sturm': ('cropped-Eva_Sturm_Cleanos_GmbH.png', [240, 480], 4 / 5, 0.25),
     'meisterbetrieb': ('cropped-Design-ohne-Titel-6.png', [140, 280], None, 0),
     'innung': ('cropped-Design-ohne-Titel-5.png', [140, 280], None, 0),
+}
+
+# Fotos mit Creative-Commons-Lizenz: Name, Lizenz und Quelle müssen genannt werden. Die Website zeigt den Nachweis
+# klein am Foto oben und im Impressum (Bildnachweis); er landet mit dem Bild in bilder.json.
+NACHWEISE = {
+    'held-winter': {
+        'autor': 'Henk Monster',
+        'quelle': 'https://commons.wikimedia.org/wiki/File:Every_day_removing_snow_from_the_roads_and_dosing_gravel_against_slippery_conditions._Perfect_work_at_Gries_-_panoramio.jpg',
+        'lizenz': 'CC BY 3.0',
+        'lizenzLink': 'https://creativecommons.org/licenses/by/3.0/deed.de',
+        'thema': 'Schneeräumung in Gries (Tirol)',
+        'bearbeitet': 'zugeschnitten, verkleinert, Ladenschild entfernt, Hintergrund weichgezeichnet',
+    },
 }
 
 
@@ -119,6 +134,8 @@ def main(quelle, nur=None):
             k.save(os.path.join(ZIEL, f'{name}-{b}.webp'), quality=64 if name.startswith('held-') else 74, method=6)
             groessen.append(b)
         info[name] = {'breiten': sorted(set(groessen)), 'verhaeltnis': [im.size[0], im.size[1]]}
+        if name in NACHWEISE:
+            info[name]['nachweis'] = NACHWEISE[name]
         print(name, im.size, groessen)
 
     if nur:

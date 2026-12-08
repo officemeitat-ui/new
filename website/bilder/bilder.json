@@ -137,9 +137,17 @@
       1920
     ],
     "verhaeltnis": [
-      5959,
-      3352
-    ]
+      1920,
+      1080
+    ],
+    "nachweis": {
+      "autor": "Henk Monster",
+      "quelle": "https://commons.wikimedia.org/wiki/File:Every_day_removing_snow_from_the_roads_and_dosing_gravel_against_slippery_conditions._Perfect_work_at_Gries_-_panoramio.jpg",
+      "lizenz": "CC BY 3.0",
+      "lizenzLink": "https://creativecommons.org/licenses/by/3.0/deed.de",
+      "thema": "Schneeräumung in Gries (Tirol)",
+      "bearbeitet": "zugeschnitten, verkleinert, Ladenschild entfernt, Hintergrund weichgezeichnet"
+    }
   },
   "unterhaltsreinigung": {
     "breiten": [

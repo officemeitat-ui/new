@@ -145,9 +145,15 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
     assert.equal(h.match(/Wir freuen uns, von(?: |&nbsp;)Ihnen zu(?: |&nbsp;)hören!/g)?.length, 1, `${url}: Kontaktbereich am Ende`)
     assert.match(h, /held-rasen-/, url)
   }
-  // Winterdienst: Foto mit Schneepflug oben, am Handy der rechte Teil (dort steht der Traktor)
+  // Winterdienst: Foto mit Räumtraktor oben, am Handy etwas rechts der Mitte (Kabine und Räumschild), Fotonachweis am Foto
   assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*held-winter-1280[^>]*class="fokus-rechts"/)
-  assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?75% 50%;? ?\}/)
+  assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?62% 50%;? ?\}/)
+  // Fotos mit CC-Lizenz: Autor und Lizenz am Foto (beide Seiten mit dem Bild) und im Impressum
+  for (const url of ['/leistungen/winterdienst/', '/ratgeber/raeum-und-streupflicht/']) {
+    assert.match(html(url), /<small class="bildnachweis">Foto: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"]+">Henk Monster<\/a>, <a href="https:\/\/creativecommons\.org\/licenses\/by\/3\.0\/deed\.de" rel="license">CC BY 3\.0<\/a><\/small>/, url)
+  }
+  assert.doesNotMatch(html('/'), /class="bildnachweis"/)
+  assert.match(html('/impressum/'), /Foto „Schneeräumung in Gries \(Tirol\)“: <a [^>]+>Henk Monster<\/a>, Wikimedia Commons, Lizenz <a [^>]+rel="license">CC BY 3\.0<\/a>; zugeschnitten/)
 })
 
 test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {

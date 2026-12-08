@@ -307,7 +307,11 @@ function bausteine(ctx, seite) {
       const name = seite.meta.held ?? 'held-wasser'
       // "heldFokus": "rechts" – am Handy (schmaler Ausschnitt) den rechten Teil des Fotos zeigen
       const klasse = seite.meta.heldFokus ? `fokus-${seite.meta.heldFokus}` : ''
-      return name ? bildHtml(ctx, { name, alt: '', groessen: '100vw', sofort: '', klasse }) : ''
+      if (!name) return ''
+      // Foto mit Creative-Commons-Lizenz (bilder.json → nachweis): Name und Lizenz klein am Foto
+      const n = ctx.bilder[name]?.nachweis
+      const nachweis = n ? `<small class="bildnachweis">Foto: <a href="${esc(n.quelle)}">${esc(n.autor)}</a>, <a href="${esc(n.lizenzLink)}" rel="license">${esc(n.lizenz)}</a></small>` : ''
+      return bildHtml(ctx, { name, alt: '', groessen: '100vw', sofort: '', klasse }) + nachweis
     },
     heldKnopf: () => {
       if (seite.meta.heldKnopf === false) return ''
@@ -361,6 +365,13 @@ function bausteine(ctx, seite) {
       return `<p class="leise">Stand: <time datetime="${esc(tag)}">${esc(datumLang(tag))}</time> · ${esc(firma.name)}, Meisterbetrieb für Gebäudereinigung in ${esc(firma.adresse.ort)}</p>`
     },
     // Unternehmen: die wichtigsten Fakten auf einen Blick (für Leser, Suchmaschinen und KI-Suchen gleich)
+    // Impressum: alle Fotos mit Creative-Commons-Lizenz (Autor, Quelle, Lizenz, Änderungen)
+    bildnachweise: () =>
+      Object.values(ctx.bilder)
+        .map((b) => b.nachweis)
+        .filter(Boolean)
+        .map((n) => `<p>Foto „${esc(n.thema)}“: <a href="${esc(n.quelle)}">${esc(n.autor)}</a>, Wikimedia Commons, Lizenz <a href="${esc(n.lizenzLink)}" rel="license">${esc(n.lizenz)}</a>${n.bearbeitet ? `; ${esc(n.bearbeitet)}` : ''}.</p>`)
+        .join(''),
     steckbrief: () => {
       const r = firma.recht || {}
       const a = firma.adresse
