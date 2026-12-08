@@ -60,7 +60,7 @@ function meit_reading_time( $post = null ) {
 	if ( ! $post ) {
 		return 1;
 	}
-	$text  = wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) );
+	$text  = wp_strip_all_tags( strip_shortcodes( meit_stichtag_content( $post->post_content, true ) ) );
 	$words = preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY );
 	return max( 1, (int) round( count( $words ) / 200 ) );
 }

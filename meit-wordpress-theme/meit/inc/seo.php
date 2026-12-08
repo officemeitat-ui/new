@@ -51,7 +51,7 @@ function meit_meta_description() {
 			$desc = get_the_excerpt( $id );
 		}
 		if ( ! $desc && $open ) {
-			$desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( get_post_field( 'post_content', $id ) ) ), 30, '…' );
+			$desc = wp_trim_words( wp_strip_all_tags( strip_shortcodes( meit_stichtag_content( get_post_field( 'post_content', $id ), true ) ) ), 30, '…' );
 		}
 	} elseif ( is_home() && ! is_front_page() && get_option( 'page_for_posts' ) ) {
 		$id   = (int) get_option( 'page_for_posts' );
@@ -372,7 +372,8 @@ function meit_extract_faq( $content ) {
 			}
 		}
 	};
-	$walk( parse_blocks( $content ) );
+	// Fragen außerhalb ihres Zeitraums (Stichtag) gehören nicht ins Schema.
+	$walk( parse_blocks( meit_stichtag_content( $content, true ) ) );
 	return $faq;
 }
 
@@ -599,7 +600,7 @@ function meit_schema_graph() {
 		// Ratgeber-Artikel: BlogPosting mit Autor (Person) und Herausgeber (Unternehmen).
 		if ( 'post' === $post->post_type && ! meit_seo_plugin_active() && ! $locked ) {
 			$cat     = function_exists( 'meit_post_category' ) ? meit_post_category( $post ) : null;
-			$text    = wp_strip_all_tags( strip_shortcodes( (string) $post->post_content ) );
+			$text    = wp_strip_all_tags( strip_shortcodes( meit_stichtag_content( $post->post_content, true ) ) );
 			$graph[] = array_filter(
 				array(
 					'@type'            => 'BlogPosting',
@@ -618,7 +619,7 @@ function meit_schema_graph() {
 					'inLanguage'       => meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' ),
 					'articleSection'   => $cat ? $cat->name : '',
 					'wordCount'        => count( preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ) ),
-					'citation'         => meit_post_citations( (string) $post->post_content ),
+					'citation'         => meit_post_citations( meit_stichtag_content( $post->post_content, true ) ),
 					'isAccessibleForFree' => true,
 				)
 			);
@@ -894,7 +895,7 @@ function meit_llms_full_txt() {
 			$out[] = $plain( get_the_excerpt( $post ) );
 			$out[] = '';
 		}
-		$body = meit_md_from_html( (string) $post->post_content, 1 );
+		$body = meit_md_from_html( meit_stichtag_content( $post->post_content ), 1 );
 		if ( '' !== $body ) {
 			$out[] = $body;
 			$out[] = '';

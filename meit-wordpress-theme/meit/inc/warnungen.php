@@ -451,27 +451,8 @@ function meit_cw_purge_pages() {
 			'%' . $wpdb->esc_like( '<!-- wp:meit/warnungen' ) . '%'
 		)
 	);
-	$ids   = array_map( 'intval', (array) apply_filters( 'meit_cw_purge_ids', $ids ) );
-	$front = (int) get_option( 'page_on_front' );
-	foreach ( $ids as $id ) {
-		$url = get_permalink( $id );
-		if ( function_exists( 'w3tc_flush_post' ) ) {
-			w3tc_flush_post( $id );
-			if ( $id === $front && function_exists( 'w3tc_flush_url' ) ) {
-				w3tc_flush_url( home_url( '/' ) );
-			}
-		}
-		if ( function_exists( 'rocket_clean_post' ) ) {
-			rocket_clean_post( $id );
-		}
-		if ( function_exists( 'wpsc_delete_post_cache' ) ) {
-			wpsc_delete_post_cache( $id );
-		}
-		if ( $url && function_exists( 'sg_cachepress_purge_cache' ) ) {
-			sg_cachepress_purge_cache( $url );
-		}
-		do_action( 'litespeed_purge_post', $id );
-	}
+	$ids = array_map( 'intval', (array) apply_filters( 'meit_cw_purge_ids', $ids ) );
+	meit_cache_purge_posts( $ids );
 	do_action( 'meit_cw_purged', $ids );
 }
 

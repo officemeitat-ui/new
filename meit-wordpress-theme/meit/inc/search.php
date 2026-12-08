@@ -55,7 +55,7 @@ function meit_search_build_index() {
 			'i' => isset( $catalog[ $slug ] ) ? $catalog[ $slug ][1] : ( meit_page_icon( $page ) ? meit_page_icon( $page ) : 'file-check' ),
 		);
 		// Häufige Fragen der Seite.
-		if ( preg_match_all( '#<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>#si', (string) $page->post_content, $m, PREG_SET_ORDER ) ) {
+		if ( preg_match_all( '#<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>#si', meit_stichtag_content( $page->post_content ), $m, PREG_SET_ORDER ) ) {
 			foreach ( $m as $qa ) {
 				$question = $clean( $qa[1], 120 );
 				$items[]  = array(
@@ -81,15 +81,16 @@ function meit_search_build_index() {
 	);
 	foreach ( $posts as $post ) {
 		$cat     = function_exists( 'meit_post_category' ) ? meit_post_category( $post ) : null;
+		$body    = meit_stichtag_content( $post->post_content );
 		$items[] = array(
 			't'   => $clean( get_the_title( $post ), 120 ),
-			'd'   => $clean( has_excerpt( $post ) ? get_the_excerpt( $post ) : $post->post_content, 150 ),
+			'd'   => $clean( has_excerpt( $post ) ? get_the_excerpt( $post ) : $body, 150 ),
 			'u'   => get_permalink( $post ),
 			'k'   => 'Ratgeber',
 			'p'   => $cat ? $cat->name : '',
 			'i'   => 'graduation',
 			// Zwischenüberschriften als zusätzliche Suchbegriffe (klein, ohne Umlaute wie in search.js).
-			'key' => preg_match_all( '#<h[23][^>]*>(.*?)</h[23]>#si', (string) $post->post_content, $hm ) ? meit_search_norm( $clean( implode( ' ', $hm[1] ), 600 ) ) : '',
+			'key' => preg_match_all( '#<h[23][^>]*>(.*?)</h[23]>#si', $body, $hm ) ? meit_search_norm( $clean( implode( ' ', $hm[1] ), 600 ) ) : '',
 		);
 	}
 	/**

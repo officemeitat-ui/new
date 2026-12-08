@@ -41,7 +41,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.32.0' );
+define( 'MEIT_VERSION', '2.33.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -85,6 +85,7 @@ require MEIT_DIR . '/inc/szene.php';
 require MEIT_DIR . '/inc/cloudflare.php';
 require MEIT_DIR . '/inc/anfrage.php';
 require MEIT_DIR . '/inc/jahrescheck.php';
+require MEIT_DIR . '/inc/stichtag.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

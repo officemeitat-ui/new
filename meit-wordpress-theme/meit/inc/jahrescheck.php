@@ -4,7 +4,8 @@
  *
  * Erscheint
  * - jedes Jahr im Dezember und Jänner, sobald der Stand der Fakten im Theme älter als ein Jahr ist, und
- * - sobald eine Frist vorbei ist, die auf der Website in der Zukunft beschrieben wird („bis 4. Jänner 2027“).
+ * - sobald eine Frist vorbei ist, die auf der Website in der Zukunft beschrieben wird („bis 4. Jänner 2027“) –
+ *   außer die Seite stellt ihre Texte an dem Tag selbst um (Stichtag-Automatik, inc/stichtag.php).
  * Mit „Erledigt“ wird der Hinweis für alle Administratoren ausgeblendet, bis zum nächsten Termin.
  * Pflege: Konstante MEIT_FACTS_STAND und die Filter `meit_jahrescheck_items` und `meit_jahrescheck_deadlines`.
  *
@@ -91,7 +92,7 @@ function meit_jahrescheck_due() {
 
 	$deadlines = array();
 	foreach ( meit_jahrescheck_deadlines() as $d ) {
-		if ( $d[0] <= $today && $d[0] > $ack['deadline'] && strtotime( $d[0] ) > $stand ) {
+		if ( $d[0] <= $today && $d[0] > $ack['deadline'] && strtotime( $d[0] ) > $stand && ! meit_jahrescheck_automatic( $d ) ) {
 			$deadlines[] = $d;
 		}
 	}
@@ -100,6 +101,22 @@ function meit_jahrescheck_due() {
 		'yearly'    => $yearly,
 		'deadlines' => $deadlines,
 	);
+}
+
+/**
+ * Hat sich die betroffene Seite an diesem Tag von selbst umgestellt (Stichtag-Automatik, inc/stichtag.php)?
+ * Dann braucht es keine Erinnerung.
+ *
+ * @param array $deadline Eintrag aus meit_jahrescheck_deadlines().
+ * @return bool
+ */
+function meit_jahrescheck_automatic( $deadline ) {
+	if ( empty( $deadline[3] ) || ! function_exists( 'meit_stichtag_plan' ) ) {
+		return false;
+	}
+	$page = get_page_by_path( $deadline[3] );
+	$plan = $page ? meit_stichtag_plan() : array();
+	return $page && isset( $plan['pages'][ $page->ID ] ) && in_array( $deadline[0], (array) $plan['pages'][ $page->ID ], true );
 }
 
 /**

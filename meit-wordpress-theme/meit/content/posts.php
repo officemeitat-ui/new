@@ -76,7 +76,7 @@ function meit_content_posts() {
 				''
 			),
 			meit_b_h( '1. Geräte und Software: Was läuft, und bekommt es noch Updates?' ),
-			meit_b_p( 'Am Anfang steht eine Liste: alle PCs, Notebooks und Server, dazu Firewall, Netzwerkspeicher und Drucker – und was darauf läuft. Entscheidend ist, ob der Hersteller noch Sicherheitsupdates liefert. <a href="{{post:windows-10-support-ende}}">Windows 10</a> bekommt seit 14. Oktober 2025 keine regulären Updates mehr, dasselbe gilt für Office 2016 und Office 2019. Für <a href="{{post:windows-server-2016-support-ende}}">Windows Server 2016</a> ist am 12. Jänner 2027 Schluss.' ),
+			meit_b_p( 'Am Anfang steht eine Liste: alle PCs, Notebooks und Server, dazu Firewall, Netzwerkspeicher und Drucker – und was darauf läuft. Entscheidend ist, ob der Hersteller noch Sicherheitsupdates liefert. <a href="{{post:windows-10-support-ende}}">Windows 10</a> bekommt seit 14. Oktober 2025 keine regulären Updates mehr, dasselbe gilt für Office 2016 und Office 2019. Für <a href="{{post:windows-server-2016-support-ende}}">Windows Server 2016</a> ' . meit_b_wechsel( '2027-01-12', 'ist', 'war' ) . ' am 12. Jänner 2027 Schluss.' ),
 			$todo(
 				array(
 					'Geräteliste auf den neuesten Stand bringen: Was ist dazugekommen, was ist weg?',
@@ -229,16 +229,18 @@ function meit_content_posts() {
 		'title'    => 'Windows Server 2016: Support-Ende am 12. Jänner 2027 – was Betriebe jetzt tun sollten',
 		'category' => array( 'IT-Betreuung', 'it-betreuung' ),
 		'image'    => 'ratgeber-windows-server-2016',
-		'excerpt'  => 'Am 12. Jänner 2027 liefert Microsoft das letzte reguläre Sicherheitsupdate für Windows Server 2016. Welche Server betroffen sind, welche Wege es gibt – Upgrade, neuer Server, Cloud oder Zusatz-Updates – und wie Sie den Umstieg ohne Hektik planen.',
+		'excerpt'  => 'Stichtag 12. Jänner 2027: das letzte reguläre Sicherheitsupdate für Windows Server 2016. Welche Server betroffen sind, welche Wege es gibt – Upgrade, neuer Server, Cloud oder Zusatz-Updates – und wie Sie den Umstieg ohne Hektik planen.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Windows Server 2016: Support-Ende am 12.1.2027 | ME-IT',
-			'_meit_meta_desc' => 'Am 12. Jänner 2027 endet der Support für Windows Server 2016. Ihre Möglichkeiten: Upgrade auf 2025, neuer Server, Cloud oder Zusatz-Updates (ESU).',
+			'_meit_meta_desc' => 'Support-Ende für Windows Server 2016 am 12. Jänner 2027. Ihre Möglichkeiten: Upgrade auf 2025, neuer Server, Cloud oder Zusatz-Updates (ESU).',
 		),
 		'content'  => meit_b_join(
-			meit_b_answer( 'Stichtag ist der <strong>12. Jänner 2027</strong>: An diesem Tag liefert Microsoft das letzte reguläre Sicherheitsupdate für Windows Server 2016. Danach gibt es Updates nur noch über das kostenpflichtige Zusatzprogramm ESU – für höchstens drei Jahre. Betriebe haben vier Möglichkeiten: <strong>auf Windows Server 2025 aktualisieren</strong>, <strong>auf einen neuen Server umziehen</strong>, <strong>Dienste in die Cloud verlagern</strong> oder mit <strong>ESU</strong> Zeit gewinnen.' ),
+			meit_b_answer( meit_b_wechsel( '2027-01-12', 'Stichtag ist der <strong>12. Jänner 2027</strong>: An diesem Tag liefert Microsoft das letzte reguläre Sicherheitsupdate für Windows Server 2016. Danach gibt es Updates nur noch über das kostenpflichtige Zusatzprogramm ESU – für höchstens drei Jahre.', 'Stichtag war der <strong>12. Jänner 2027</strong>: An diesem Tag hat Microsoft das letzte reguläre Sicherheitsupdate für Windows Server 2016 geliefert. Seither gibt es Updates nur noch über das kostenpflichtige Zusatzprogramm ESU – für höchstens drei Jahre.' ) . ' Betriebe haben vier Möglichkeiten: <strong>auf Windows Server 2025 aktualisieren</strong>, <strong>auf einen neuen Server umziehen</strong>, <strong>Dienste in die Cloud verlagern</strong> oder mit <strong>ESU</strong> Zeit gewinnen.' ),
+			// Erscheint von selbst ab dem Tag nach dem Stichtag (Block-Einstellung „Anzeigen ab“).
+			meit_b_zeit( meit_b_note( '<strong>Der Stichtag ist vorbei.</strong> Läuft bei Ihnen noch ein Windows Server 2016? Dann zählt jetzt zweierlei: den Server absichern – siehe <a href="#spaeter">Wenn der Umstieg erst später möglich ist</a> – und den Umstieg fix einplanen. <a href="' . $home . '/contact/">Wir helfen bei beidem</a>.' ), '2027-01-13' ),
 			meit_b_p( 'Ein Server mit Windows Server 2016 läuft nach dem Stichtag weiter wie bisher. Genau das macht die Sache tückisch: Niemand merkt, dass Sicherheitslücken ab dann offen bleiben. Und anders als ein einzelner PC ist der Server das Herz des Betriebs – dort liegen die Dateien, die Datenbank der Branchensoftware und die Anmeldungen aller Mitarbeiterinnen und Mitarbeiter.' ),
-			meit_b_h( 'Was endet am 12. Jänner 2027?' ),
-			meit_b_p( 'Windows Server 2016 ist im Oktober 2016 erschienen. Neue Funktionen gibt es schon seit Jänner 2022 nicht mehr, seither kamen nur noch Sicherheitsupdates. Microsoft hält fest: Der erweiterte Support für Windows Server 2016 endet gemäß der Lifecycle-Richtlinie am 12. Jänner 2027. Der Tag ist ein Dienstag – der monatliche Update-Tag von Microsoft.' ),
+			meit_b_h( 'Support-Ende am 12. Jänner 2027: Was fällt weg?' ),
+			meit_b_p( 'Windows Server 2016 ist im Oktober 2016 erschienen. Neue Funktionen gibt es schon seit Jänner 2022 nicht mehr, seither kamen nur noch Sicherheitsupdates. Microsoft hält fest: Der erweiterte Support für Windows Server 2016 endet gemäß der Lifecycle-Richtlinie am 12. Jänner 2027. Der Tag ' . meit_b_wechsel( '2027-01-12', 'ist', 'war' ) . ' ein Dienstag – der monatliche Update-Tag von Microsoft.' ),
 			meit_b_list(
 				array(
 					'<strong>Keine Sicherheitsupdates mehr:</strong> Neu entdeckte Lücken bleiben offen – außer der Server ist für die Zusatz-Updates (ESU) angemeldet.',
@@ -280,7 +282,7 @@ function meit_content_posts() {
 			meit_b_p( 'Nicht alles muss im eigenen Serverschrank laufen. Microsoft selbst nennt neben dem Upgrade auf Windows Server 2025 den Umzug in seine Cloud Azure als Alternative. Für kleine Betriebe ist oft ein anderer Schritt naheliegender: E-Mail und Kalender in Exchange Online, Dateien in SharePoint und OneDrive – beides ist Teil von <a href="' . $home . '/windows-server-office-365/">Microsoft 365</a>.' ),
 			meit_b_p( 'Ganz ohne Server geht es trotzdem oft nicht, etwa wenn die Branchensoftware einen braucht. Dann wird der Server aber kleiner und einfacher. Wichtig: Auch Daten in der Cloud brauchen ein eigenes Backup. Warum, lesen Sie im Artikel <a href="{{post:microsoft-365-backup}}">Microsoft 365 sichern</a>.' ),
 			meit_b_h( 'Möglichkeit 4: Mit Zusatz-Updates (ESU) Zeit gewinnen' ),
-			meit_b_p( 'ESU steht für „Extended Security Updates“, auf Deutsch erweiterte Sicherheitsupdates. Microsoft hat das Programm für Windows Server 2016 am 25. Februar 2026 angekündigt. Es beginnt am 12. Jänner 2027 und läuft höchstens drei Jahre, also bis Jänner 2030.' ),
+			meit_b_p( 'ESU steht für „Extended Security Updates“, auf Deutsch erweiterte Sicherheitsupdates. Microsoft hat das Programm für Windows Server 2016 am 25. Februar 2026 angekündigt. ' . meit_b_wechsel( '2027-01-12', 'Es beginnt am 12. Jänner 2027', 'Es hat am 12. Jänner 2027 begonnen' ) . ' und läuft höchstens drei Jahre, also bis Jänner 2030.' ),
 			meit_b_list(
 				array(
 					'Der Server wird dafür über <strong>Azure Arc</strong> mit Microsofts Cloud verbunden. Die Sicherheitsupdates werden über das Azure-Portal bereitgestellt.',
@@ -323,8 +325,8 @@ function meit_content_posts() {
 					'Den alten Server erst abschalten, wenn alles läuft, und die Datenträger sicher löschen',
 				)
 			),
-			meit_b_h( 'Wenn es sich nicht rechtzeitig ausgeht' ),
-			meit_b_p( 'Am Stichtag schaltet sich nichts ab. Das Risiko wächst aber mit jeder Lücke, die danach bekannt wird und offen bleibt. Ist der Umstieg erst später möglich, senken diese Maßnahmen das Risiko – ersetzen können sie die Updates nicht:' ),
+			meit_b_wrap( 'heading', array( 'anchor' => 'spaeter' ), '<h2 class="wp-block-heading" id="spaeter">Wenn der Umstieg erst später möglich ist</h2>' ),
+			meit_b_p( meit_b_wechsel( '2027-01-12', 'Am Stichtag schaltet sich nichts ab.', 'Am Stichtag hat sich nichts abgeschaltet.' ) . ' Das Risiko wächst aber mit jeder Lücke, die danach bekannt wird und offen bleibt. Ist der Umstieg erst später möglich, senken diese Maßnahmen das Risiko – ersetzen können sie die Updates nicht:' ),
 			meit_b_list(
 				array(
 					'Den Server für die Zusatz-Updates (ESU) anmelden, wenn die Lizenz das erlaubt.',

@@ -51,10 +51,29 @@
 			meitAnim: { type: 'string', default: '' },
 			meitDelay: { type: 'number', default: 0 },
 			meitHide: { type: 'string', default: '' },
-			meitShape: { type: 'string', default: '' }
+			meitShape: { type: 'string', default: '' },
+			meitAb: { type: 'string', default: '' },
+			meitBis: { type: 'string', default: '' }
 		});
 		return settings;
 	});
+
+	/* Stichtag: „2027-01-13“ als „13.1.2027“ anzeigen; nur vollständige Datumsangaben übernehmen. */
+	function dayLabel(iso) {
+		var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+		return m ? (parseInt(m[3], 10) + '.' + parseInt(m[2], 10) + '.' + m[1]) : '';
+	}
+	function cleanDay(v) {
+		return /^\d{4}-\d{2}-\d{2}$/.test(v || '') ? v : '';
+	}
+	function timeLabel(a) {
+		var ab = dayLabel(a.meitAb);
+		var bis = dayLabel(a.meitBis);
+		if (ab && bis) { return 'Sichtbar ' + ab + ' bis ' + bis; }
+		if (ab) { return 'Sichtbar ab ' + ab; }
+		if (bis) { return 'Sichtbar bis ' + bis; }
+		return '';
+	}
 
 	var SHAPES = [
 		{ label: 'Kein Übergang', value: '' },
@@ -141,6 +160,22 @@
 							options: HIDE,
 							onChange: function (v) { set({ meitHide: v }); }
 						}),
+						el(c.TextControl, {
+							label: 'Anzeigen ab (Datum)',
+							type: 'date',
+							value: a.meitAb || '',
+							onChange: function (v) { set({ meitAb: cleanDay(v) }); }
+						}),
+						el(c.TextControl, {
+							label: 'Anzeigen bis einschließlich (Datum)',
+							type: 'date',
+							help: 'Stichtag: Der Block erscheint auf der Website nur in diesem Zeitraum – zum Beispiel eine Fassung „bis 12.1.“ und eine zweite „ab 13.1.“. Leer lassen = immer. Im Editor bleibt er immer sichtbar.',
+							value: a.meitBis || '',
+							onChange: function (v) { set({ meitBis: cleanDay(v) }); }
+						}),
+						a.meitAb && a.meitBis && a.meitAb > a.meitBis && el(c.Notice, { status: 'warning', isDismissible: false },
+							'„Anzeigen ab“ liegt nach „Anzeigen bis“ – so wird der Block nie angezeigt.'
+						),
 						props.name === 'core/group' && el(c.SelectControl, {
 							label: 'Übergang zur Nachbar-Sektion (Form)',
 							help: 'Welle, Schräge oder Bogen – die Farbe passt sich der angrenzenden Sektion an.',
@@ -159,13 +194,17 @@
 	var withBadge = createHOC(function (BlockListBlock) {
 		return function (props) {
 			var a = props.attributes || {};
-			if (!supported(props.name) || (!a.meitAnim && !a.meitHide)) {
+			var zeit = timeLabel(a);
+			if (!supported(props.name) || (!a.meitAnim && !a.meitHide && !zeit)) {
 				return el(BlockListBlock, props);
 			}
 			var wrapperProps = Object.assign({}, props.wrapperProps, {
 				'data-meit-anim': a.meitAnim || '',
 				'data-meit-hide': a.meitHide || ''
 			});
+			if (zeit) {
+				wrapperProps['data-meit-zeit'] = zeit;
+			}
 			return el(BlockListBlock, Object.assign({}, props, { wrapperProps: wrapperProps }));
 		};
 	}, 'withMeitBadge');

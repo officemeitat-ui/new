@@ -577,6 +577,53 @@ function meit_b_note( $html ) {
 }
 
 /**
+ * Stichtag: zwei Fassungen eines Satzes. Die erste gilt bis einschließlich $last_day, die zweite ab dem
+ * Tag danach – die Website zeigt je nach Datum die richtige (siehe inc/stichtag.php).
+ * Nur innerhalb eines Absatzes, einer Tabellenzelle oder eines Listenpunkts verwenden.
+ *
+ * @param string $last_day Letzter Tag der ersten Fassung, JJJJ-MM-TT.
+ * @param string $before   Text bis zu diesem Tag (leer = nichts).
+ * @param string $after    Text danach (leer = nichts).
+ * @return string
+ */
+function meit_b_wechsel( $last_day, $before, $after ) {
+	$fmt  = function ( $day ) {
+		return (int) substr( $day, 8, 2 ) . '.' . (int) substr( $day, 5, 2 ) . '.' . substr( $day, 0, 4 );
+	};
+	$next = gmdate( 'Y-m-d', strtotime( $last_day . ' 12:00:00 UTC' ) + DAY_IN_SECONDS );
+	$out  = '' !== (string) $before ? '[meit_bis tag="' . $fmt( $last_day ) . '"]' . $before . '[/meit_bis]' : '';
+	return $out . ( '' !== (string) $after ? '[meit_ab tag="' . $fmt( $next ) . '"]' . $after . '[/meit_ab]' : '' );
+}
+
+/**
+ * Stichtag für einen ganzen Block: nur ab bzw. bis zu einem Datum ausgeben
+ * (im Editor: „ME-IT: Animation & Sichtbarkeit“ → Anzeigen ab / bis).
+ *
+ * @param string $block Block-Markup (der äußerste Block bekommt die Einstellung).
+ * @param string $ab    Erster Tag, JJJJ-MM-TT oder ''.
+ * @param string $bis   Letzter Tag, JJJJ-MM-TT oder ''.
+ * @return string
+ */
+function meit_b_zeit( $block, $ab = '', $bis = '' ) {
+	return (string) preg_replace_callback(
+		'/^<!-- wp:(\S+) (?:(\{.*?\}) )?-->/s',
+		function ( $m ) use ( $ab, $bis ) {
+			$attrs = isset( $m[2] ) ? json_decode( $m[2], true ) : array();
+			$attrs = is_array( $attrs ) ? $attrs : array();
+			if ( $ab ) {
+				$attrs['meitAb'] = $ab;
+			}
+			if ( $bis ) {
+				$attrs['meitBis'] = $bis;
+			}
+			return '<!-- wp:' . $m[1] . ' ' . ( $attrs ? serialize_block_attributes( $attrs ) . ' ' : '' ) . '-->';
+		},
+		(string) $block,
+		1
+	);
+}
+
+/**
  * Teile zusammenfügen.
  */
 function meit_b_join() {

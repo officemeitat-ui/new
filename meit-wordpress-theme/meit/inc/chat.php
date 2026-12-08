@@ -238,7 +238,7 @@ function meit_chat_build_knowledge() {
 		if ( in_array( $page->post_name, $skip_body, true ) || $budget <= 0 ) {
 			continue;
 		}
-		$content = (string) $page->post_content;
+		$content = meit_stichtag_content( $page->post_content );
 
 		// „Kurz gesagt“-Antwort und FAQ zuerst: das sind die dichtesten Informationen.
 		if ( preg_match( '#meit-answer__label[^>]*>.*?</p>\s*(?:<!--[^>]*-->\s*)*<p[^>]*>(.*?)</p>#si', $content, $m ) ) {
@@ -282,10 +282,11 @@ function meit_chat_build_knowledge() {
 			if ( has_excerpt( $post ) ) {
 				$out[] = 'Kurz: ' . meit_chat_plain( get_the_excerpt( $post ) );
 			}
-			if ( preg_match( '#meit-answer__label[^>]*>.*?</p>\s*(?:<!--[^>]*-->\s*)*<p[^>]*>(.*?)</p>#si', (string) $post->post_content, $m ) ) {
+			$body = meit_stichtag_content( $post->post_content );
+			if ( preg_match( '#meit-answer__label[^>]*>.*?</p>\s*(?:<!--[^>]*-->\s*)*<p[^>]*>(.*?)</p>#si', $body, $m ) ) {
 				$out[] = 'Kurz gesagt: ' . str_replace( "\n", ' ', meit_chat_plain( $m[1] ) );
 			}
-			if ( preg_match_all( '#<h2[^>]*>(.*?)</h2>#si', (string) $post->post_content, $hm ) ) {
+			if ( preg_match_all( '#<h2[^>]*>(.*?)</h2>#si', $body, $hm ) ) {
 				$out[] = 'Abschnitte: ' . implode( ' · ', array_map( 'meit_chat_plain', $hm[1] ) );
 			}
 		}

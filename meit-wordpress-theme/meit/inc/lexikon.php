@@ -76,8 +76,8 @@ function meit_lexikon_term_data( $p ) {
 		'slug'       => $p->post_name ? $p->post_name : sanitize_title( $p->post_title ),
 		'title'      => html_entity_decode( get_the_title( $p ), ENT_QUOTES, 'UTF-8' ),
 		'also'       => $also,
-		'short'      => trim( (string) $p->post_excerpt ),
-		'text'       => trim( (string) $p->post_content ),
+		'short'      => trim( meit_stichtag_inline( (string) $p->post_excerpt, meit_stichtag_real_today() ) ),
+		'text'       => trim( meit_stichtag_content( $p->post_content ) ),
 		'link_id'    => $valid ? (int) $lpost->ID : 0,
 		'link_url'   => $valid ? get_permalink( $lpost ) : '',
 		'link_title' => $valid ? meit_lexikon_link_title( $lpost ) : '',
@@ -595,7 +595,7 @@ function meit_lexikon_tips_for_page() {
 	if ( ! apply_filters( 'meit_lexikon_tips', true, $post ) ) {
 		return array();
 	}
-	$text = html_entity_decode( wp_strip_all_tags( preg_replace( '#<h[1-6][^>]*>.*?</h[1-6]>#si', ' ', (string) $post->post_content ) ), ENT_QUOTES, 'UTF-8' );
+	$text = html_entity_decode( wp_strip_all_tags( preg_replace( '#<h[1-6][^>]*>.*?</h[1-6]>#si', ' ', meit_stichtag_content( $post->post_content, true ) ) ), ENT_QUOTES, 'UTF-8' );
 	if ( '' === trim( $text ) ) {
 		return array();
 	}

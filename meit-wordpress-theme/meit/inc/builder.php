@@ -4,7 +4,7 @@
  *
  * - Jeder Block bekommt in der Seitenleiste „ME-IT: Animation & Sichtbarkeit“:
  *   Einblenden, Zoom, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung,
- *   „nur am Handy“ / „nur am Desktop“.
+ *   „nur am Handy“ / „nur am Desktop“, „Anzeigen ab / bis“ einem Datum (Stichtag, siehe inc/stichtag.php).
  * - Karten (Gruppe im Stil „Karte“) bekommen eine Symbol-Auswahl mit Vorschau.
  * - Eigene Blöcke in der Kategorie „ME-IT Baukasten“: Ansprechpartner, Kontaktkarte,
  *   Kontaktformular, Google-Buttons, Impressum-Angaben.
@@ -44,6 +44,15 @@ add_filter(
 					'default' => '',
 				),
 				'meitShape' => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				// Stichtag (inc/stichtag.php): Block nur ab bzw. bis zu einem Datum ausgeben, JJJJ-MM-TT.
+				'meitAb'    => array(
+					'type'    => 'string',
+					'default' => '',
+				),
+				'meitBis'   => array(
 					'type'    => 'string',
 					'default' => '',
 				),

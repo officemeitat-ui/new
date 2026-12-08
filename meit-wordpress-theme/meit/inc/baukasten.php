@@ -404,6 +404,19 @@ add_filter(
 	10
 );
 
+/**
+ * Einen obersten Block mitzählen, der gar nicht ausgegeben wird (z. B. außerhalb seines Stichtag-Zeitraums,
+ * inc/stichtag.php). Im Editor steht er trotzdem in der Liste – ohne das würden alle Stifte danach
+ * um einen Block danebenzeigen.
+ *
+ * @param mixed $parent Übergeordneter Block (null = oberste Ebene).
+ */
+function meit_edit_count_skip( $parent = null ) {
+	if ( null === $parent && ! empty( $GLOBALS['meit_edit_count'] ) && 0 === $GLOBALS['meit_edit_count']['depth'] ) {
+		++$GLOBALS['meit_edit_count']['index'];
+	}
+}
+
 // Oberste Blöcke nummerieren – in derselben Reihenfolge, die der Editor anzeigt.
 add_filter(
 	'render_block_data',

@@ -761,8 +761,16 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
 		/* translators: %d: Tage */
 		$it['notes'][] = array( 'good', sprintf( __( 'Kurze Laufzeit von %d Tagen – das spricht für eine automatische Verlängerung.', 'meit' ), $lifetime ) );
 	} elseif ( $lifetime > 200 ) {
-		/* translators: %d: Tage */
-		$it['notes'][] = array( 'info', sprintf( __( 'Das Zertifikat hat eine Laufzeit von %d Tagen. Seit 15. März 2026 werden öffentliche Zertifikate höchstens 200 Tage ausgestellt, ab März 2027 höchstens 100 Tage – spätestens dann sollte die Verlängerung automatisch laufen.', 'meit' ), $lifetime ) );
+		// Stichtag 15. März 2027 (CA/Browser-Forum): Der Hinweis stellt sich an dem Tag selbst um.
+		$short = function_exists( 'meit_stichtag_real_today' ) && meit_stichtag_real_today() >= '2027-03-15';
+		$it['notes'][] = array(
+			'info',
+			$short
+				/* translators: %d: Tage */
+				? sprintf( __( 'Das Zertifikat hat eine Laufzeit von %d Tagen. Seit 15. März 2027 werden öffentliche Zertifikate höchstens 100 Tage ausgestellt – die Verlängerung sollte deshalb automatisch laufen.', 'meit' ), $lifetime )
+				/* translators: %d: Tage */
+				: sprintf( __( 'Das Zertifikat hat eine Laufzeit von %d Tagen. Seit 15. März 2026 werden öffentliche Zertifikate höchstens 200 Tage ausgestellt, ab März 2027 höchstens 100 Tage – spätestens dann sollte die Verlängerung automatisch laufen.', 'meit' ), $lifetime ),
+		);
 	}
 	if ( $cert && 'RSA' === $cert['type'] && $cert['bits'] && $cert['bits'] < 2048 ) {
 		/* translators: %d: Bit */
