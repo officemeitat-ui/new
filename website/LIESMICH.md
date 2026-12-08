@@ -121,16 +121,18 @@ node --test test/website.test.js
    im iStock-Konto (oder beim früheren Webdesigner) nachsehen oder die zwei Fotos ersetzen. Außerdem: Darf
    das Siegel „Gebäudereiniger & Hausbetreuer“ weiter geführt werden, möchte Carina Auer-Janschitz ein Foto
    (derzeit Initialen)? Eigene Fotos von Team und Objekten wirken stärker als Stockfotos.
-   Winterdienst: Das Foto oben (`held-winter`, Steyr-Traktor mit Räumschild in Gries, Tirol) ist von Henk
-   Monster auf **Wikimedia Commons** unter **CC BY 3.0**. Diese Lizenz verlangt die Nennung von Autor,
-   Lizenz und Quelle: Die Seite zeigt sie klein am Foto und im Impressum (Bildnachweis), beides kommt von
-   selbst aus `NACHWEISE` in `werkzeug/bilder.py` (über `bilder.json`). Das Ladenschild an der Hauswand ist
-   wegretuschiert, der Wald oben leicht weichgezeichnet (kleinere Datei). Der Mann mit Schneefräse
-   (`winterdienst`, Karte und Abschnitt) ist frei von **Pexels** (Foto 4325328 von Александр Коновалов;
-   Pexels-Lizenz: gewerbliche Nutzung erlaubt, Namensnennung nicht nötig; nicht erlaubt ist, den Eindruck zu
-   erwecken, die abgebildete Person empfehle Cleanos). Ein eigenes Foto vom Cleanos-Räumfahrzeug mit
-   Mitarbeiter in Firmenkleidung wäre besser: unter demselben Namen in `bilder.py` eintragen und den Eintrag
-   in `NACHWEISE` löschen.
+   Winterdienst: Das Foto oben (`held-winter`, Kompakttraktor mit Räumschild und Streuer, Fahrer mit
+   Warnweste) ist von Jacek Rużyczka auf **Wikimedia Commons** unter **CC BY-SA 4.0**. Diese Lizenz verlangt
+   die Nennung von Autor, Lizenz und Quelle, und die bearbeitete Fassung steht ebenfalls unter CC BY-SA 4.0
+   (gilt nur für das Foto, nicht für die Website). Die Seite zeigt den Nachweis klein am Foto und im
+   Impressum (Bildnachweis), beides kommt von selbst aus `NACHWEISE` in `werkzeug/bilder.py` (über
+   `bilder.json`). Bearbeitet: Logos und Aufkleber der Betreiberfirma, Kennzeichen, Wegweiser und
+   Haltestellenschild entfernt, entrauscht, Hintergrund weichgezeichnet (kleinere Datei). Der Mann mit
+   Schneefräse (`winterdienst`, Karte und Abschnitt) ist frei von **Pexels** (Foto 4325328 von Александр
+   Коновалов; Pexels-Lizenz: gewerbliche Nutzung erlaubt, Namensnennung nicht nötig; nicht erlaubt ist, den
+   Eindruck zu erwecken, die abgebildete Person empfehle Cleanos). Ein eigenes Foto vom Cleanos-Räumfahrzeug
+   mit Mitarbeiter in Firmenkleidung wäre besser: unter demselben Namen in `bilder.py` eintragen und den
+   Eintrag in `NACHWEISE` löschen.
 3. **Absender der Formular-Mails** (`formular.absender`) muss ein Postfach von cleanos.at sein.
 
 Bestätigt von Cleanos (Dezember 2026): Übernahme der Räum- und Streupflicht per Vertrag, automatischer

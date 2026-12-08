@@ -36,10 +36,11 @@ BILDER = {
     'held-matten': ('20250826_0757_Hochwertige-Fussmatten-Dynamik_simple_compose_01k3jf5rmcfwstffw30fmxvmsc-1.png', [768, 1024], 16 / 9, 0.6, 46),
     'held-wasser': ('Ueahahahberschrift-hinzufuegen.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
     'held-rasen': ('iStock-1264145990-scaled.jpg', [768, 1280, 1600], None, 0, 40),
-    # Winterdienst oben: Steyr-Traktor mit Räumschild in Gries (Tirol), Henk Monster, CC BY 3.0 (Nachweis siehe NACHWEISE).
-    # Vorlage: 1920-px-Fassung von Wikimedia Commons, bearbeitet: Ladenschild links an der Hauswand wegretuschiert,
-    # Rauschen gemindert (Median 3 px), Wald oben leicht weichgezeichnet – sonst wird die Datei über 150 KB groß.
-    'held-winter': ('commons-gries-steyr-bearbeitet.png', [768, 1280, 1920], 16 / 9, 1.0, 42),
+    # Winterdienst oben: Kompakttraktor mit Räumschild und Streuer, Fahrer mit Warnweste (Oldenburg), Jacek Rużyczka,
+    # CC BY-SA 4.0 (Nachweis siehe NACHWEISE). Vorlage: 1920-px-Fassung von Wikimedia Commons, bearbeitet (OpenCV):
+    # Logos und Aufkleber der Betreiberfirma, Kennzeichen, Wegweiser und Haltestellenschild entfernt (mit Struktur aus
+    # der Nachbarschaft), entrauscht und Hintergrund rund um den Traktor weichgezeichnet – sonst über 150 KB.
+    'held-winter': ('commons-oldenburg-johndeere-bearbeitet.png', [768, 1280, 1920], 16 / 9, 1.0, 42),
     'unterhaltsreinigung': ('Design-ohne-Titel-9-1.png', [480, 800, 1200], 3 / 2, 0.5),
     'glasreinigung': ('Design-ohne-Titel-22.png', [480, 800, 1200], 3 / 2, 0.4),
     'hausbetreuung': ('Design-ohne-Titel-31.png', [480, 800, 1200], 3 / 2, 0.45),
@@ -61,12 +62,12 @@ BILDER = {
 # klein am Foto oben und im Impressum (Bildnachweis); er landet mit dem Bild in bilder.json.
 NACHWEISE = {
     'held-winter': {
-        'autor': 'Henk Monster',
-        'quelle': 'https://commons.wikimedia.org/wiki/File:Every_day_removing_snow_from_the_roads_and_dosing_gravel_against_slippery_conditions._Perfect_work_at_Gries_-_panoramio.jpg',
-        'lizenz': 'CC BY 3.0',
-        'lizenzLink': 'https://creativecommons.org/licenses/by/3.0/deed.de',
-        'thema': 'Schneeräumung in Gries (Tirol)',
-        'bearbeitet': 'zugeschnitten, verkleinert, Ladenschild entfernt, Hintergrund weichgezeichnet',
+        'autor': 'Jacek Rużyczka',
+        'quelle': 'https://commons.wikimedia.org/wiki/File:John_Deere_3045R_Fa._Quathamer_Sturmtief_Tristan_Oldenburg_Stedinger_Stra%C3%9Fe.jpg',
+        'lizenz': 'CC BY-SA 4.0',
+        'lizenzLink': 'https://creativecommons.org/licenses/by-sa/4.0/deed.de',
+        'thema': 'Kompakttraktor im Winterdienst (Oldenburg)',
+        'bearbeitet': 'zugeschnitten, verkleinert, entrauscht, Hintergrund weichgezeichnet, Firmenlogos, Kennzeichen und Verkehrsschilder entfernt; die bearbeitete Fassung steht ebenfalls unter CC BY-SA 4.0',
     },
 }
 

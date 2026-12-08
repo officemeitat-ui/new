@@ -150,10 +150,10 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
   assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?62% 50%;? ?\}/)
   // Fotos mit CC-Lizenz: Autor und Lizenz am Foto (beide Seiten mit dem Bild) und im Impressum
   for (const url of ['/leistungen/winterdienst/', '/ratgeber/raeum-und-streupflicht/']) {
-    assert.match(html(url), /<small class="bildnachweis">Foto: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"]+">Henk Monster<\/a>, <a href="https:\/\/creativecommons\.org\/licenses\/by\/3\.0\/deed\.de" rel="license">CC BY 3\.0<\/a><\/small>/, url)
+    assert.match(html(url), /<small class="bildnachweis">Foto: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"]+">Jacek Rużyczka<\/a>, <a href="https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/deed\.de" rel="license">CC (?:<span class="zus">)?BY-SA(?:<\/span>)? 4\.0<\/a><\/small>/, url)
   }
   assert.doesNotMatch(html('/'), /class="bildnachweis"/)
-  assert.match(html('/impressum/'), /Foto „Schneeräumung in Gries \(Tirol\)“: <a [^>]+>Henk Monster<\/a>, Wikimedia Commons, Lizenz <a [^>]+rel="license">CC BY 3\.0<\/a>; zugeschnitten/)
+  assert.match(html('/impressum/'), /Foto „Kompakttraktor im Winterdienst \(Oldenburg\)“: <a [^>]+>Jacek Rużyczka<\/a>, Wikimedia Commons, Lizenz <a [^>]+rel="license">CC (?:<span class="zus">)?BY-SA(?:<\/span>)? 4\.0<\/a>; zugeschnitten[^]*?ebenfalls unter CC (?:<span class="zus">)?BY-SA(?:<\/span>)? 4\.0\./)
 })
 
 test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {
