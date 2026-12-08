@@ -124,6 +124,10 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
   Grödig, Elsbethen und alle 13 Gemeinden des Tennengaus) und häufige Fragen. Verlinkt sind sie aus Menü,
   Fußzeile, Startseite und jeder Leistungsseite; jede Leistungsseite hat unten den Abschnitt „… in Salzburg,
   Hallein und im Tennengau“.
+- **Häufige Fragen auf jeder Leistungsseite:** vier bis fünf kurze Antworten, die nur Angaben aus dem Text
+  der Seite verwenden. Beim Winterdienst steht außerdem eine Kurzfassung der Räum- und Streupflicht nach
+  § 93 StVO (mit Link zum Gesetzestext im RIS). Fragen ändern oder ergänzen: in der Seite unter
+  `website/seiten/leistungen/` ein weiteres `<details><summary>Frage?</summary><p>Antwort.</p></details>`.
 - **Daten für Google (schema.org):** die Firma als „LocalBusiness“ mit Adresse, Telefon, Logo und
   Einsatzgebiet (Bezirk Hallein und jeder Ort einzeln), jede Leistung als „Service“ mit Einsatzgebiet,
   dazu Brotkrumen. Prüfen lässt sich das nach dem Start mit dem Google-Test für Rich-Suchergebnisse.

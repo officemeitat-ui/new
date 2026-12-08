@@ -379,7 +379,7 @@ const FEINSATZ = [
   [/\b(Art\.|Abs\.|lit\.|Nr\.) (?=[\da-z])/g, `$1${NB}`],
   [/\bSt\. (?=[A-ZÄÖÜ])/g, `St.${NB}`],
   [/\+\d{2}(?: \d+)+/g, (t) => t.replace(/ /g, NB)],
-  [/(\d) (?=(?:m²|m2|Uhr|%|€|km|Minuten|Stunden|Tage|Jahre|Jahren)(?![\wäöüß]))/g, `$1${NB}`],
+  [/(\d) (?=(?:m²|m2|m|cm|mm|km|kg|Uhr|%|€|Minuten|Stunden|Tage|Jahre|Jahren)(?![\wäöüß]))/g, `$1${NB}`],
   [/\b(\d{4}) (?=[A-ZÄÖÜ][a-zäöüß])/g, `$1${NB}`],
   [new RegExp(`\\b(\\d{1,2})\\. (?=(?:${MONATE})\\b)`, 'g'), `$1.${NB}`],
   [/ GmbH\b/g, `${NB}GmbH`],

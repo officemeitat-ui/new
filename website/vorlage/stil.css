@@ -110,7 +110,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 /* Großes Foto oben mit blauem Band */
 .held, .seitenkopf { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; background: var(--blau-dunkel); color: var(--weiss); }
 .held > picture, .seitenkopf > picture { position: absolute; inset: 0; z-index: -2; }
-.held > picture img, .seitenkopf > picture img { width: 100%; height: 100%; object-fit: cover; }
+.held > picture img, .seitenkopf > picture img, .aufruf > picture img { width: 100%; height: 100%; object-fit: cover; }
 .held::after, .seitenkopf::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.1); }
 .held { min-height: clamp(40rem, calc(100vh + 7rem), 68rem); padding: 15rem 0 9.5rem; }
 .seitenkopf { min-height: clamp(32rem, 86vh, 50rem); padding: 15rem 0 0; }
@@ -139,9 +139,8 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .salbei { background: radial-gradient(120% 55% at 0% 100%, rgb(255 255 255 / 0.22) 0 50%, transparent 50.3%), radial-gradient(80% 45% at 100% 0%, rgb(255 255 255 / 0.2) 0 50%, transparent 50.3%), linear-gradient(180deg, #c2cdb1, #d6dfc9); }
 .salbei h2 { color: var(--gruen-tief); }
 .abschnitt.blau { background: linear-gradient(160deg, var(--blau), #0b4f85); color: var(--weiss); }
-.blau h2, .blau h3 { color: var(--weiss); }
+.blau h2, .blau h3, .blau .ueber, .blau a, .blau a:hover { color: var(--weiss); }
 .blau .leise, .blau p { color: #e6f0f8; }
-.blau .ueber { color: var(--weiss); }
 .kopfzeile { max-width: 46rem; margin-bottom: 2.25rem; }
 .kopfzeile.mitte { margin-left: auto; margin-right: auto; text-align: center; }
 .kopfzeile p { font-size: 1.1rem; }
@@ -183,6 +182,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 /* Karten */
 .raster { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 .raster.drei { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.raster.paar { grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); }
 .karte { position: relative; display: flex; flex-direction: column; background: var(--weiss); border-radius: var(--karte); overflow: hidden; box-shadow: 0 3px 12px rgb(0 0 0 / 0.14); transition: box-shadow 0.15s; }
 .karte:hover { box-shadow: 0 10px 28px rgb(0 0 0 / 0.22); }
 .karte img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
@@ -245,7 +245,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .region p { color: var(--leise); }
 /* Häufige Fragen: aufklappbar ohne JavaScript */
 .fragen details { background: var(--weiss); border: 1px solid var(--linie); border-radius: var(--karte); margin-bottom: 0.75rem; }
-.fragen summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; font-weight: 600; cursor: pointer; list-style: none; }
+.fragen summary { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.25rem; font-weight: 600; cursor: pointer; list-style: none; text-wrap: balance; }
 .fragen summary::-webkit-details-marker { display: none; }
 .fragen summary::after { content: '+'; color: var(--blau); font-weight: 700; font-size: 1.3rem; line-height: 1; }
 .fragen details[open] summary::after { content: '–'; }
@@ -297,7 +297,6 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* Ende jeder Seite: Rasenfoto, gelbe Linien, Adresse, Telefon und E-Mail wie bisher */
 .aufruf { position: relative; isolation: isolate; color: var(--weiss); text-align: center; padding: clamp(4.5rem, 3rem + 4vw, 6.5rem) 0 clamp(3.5rem, 2.5rem + 4vw, 6rem); background: #1f2e14; }
 .aufruf > picture { position: absolute; inset: 0; z-index: -2; }
-.aufruf > picture img { width: 100%; height: 100%; object-fit: cover; }
 .aufruf::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 20 6 / 0.48), rgb(10 20 6 / 0.62)); }
 .aufruf h2 { color: var(--weiss); font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); max-width: 20ch; margin: 0 auto 2.25rem; }
 .linien { border-top: 4px solid var(--gelb); border-bottom: 4px solid var(--gelb); padding: 2.25rem 0; }

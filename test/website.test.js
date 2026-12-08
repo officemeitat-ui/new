@@ -224,9 +224,9 @@ test('Website: Formular-Einstellungen aus firma.json, Adressen geprüft', () => 
 
 test('Website: Feinsatz – keine Zeile beginnt mit Strich, Nummern und Abkürzungen bleiben zusammen', () => {
   const nb = '\u00a0'
-  const roh = '<head><title>A – B</title></head><body id="x" data-t="a – b"><p>Cleanos GmbH – Ihr Partner, z. B. in St. Koloman: +43 6245 21 901, 5400 Hallein, 350 m², ab 1. März, § 14 UGB, Art. 6 Abs. 1 lit. f, so geht\'s.</p><script>x = "a – b"</script><textarea>a – b</textarea></body>'
+  const roh = '<head><title>A – B</title></head><body id="x" data-t="a – b"><p>Cleanos GmbH – Ihr Partner, z. B. in St. Koloman: +43 6245 21 901, 5400 Hallein, 350 m², 3 m breit, ab 1. März, § 14 UGB, Art. 6 Abs. 1 lit. f, so geht\'s.</p><script>x = "a – b"</script><textarea>a – b</textarea></body>'
   const aus = feinsatz(roh)
-  assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², ab 1.${nb}März, §${nb}14 UGB, Art.${nb}6 Abs.${nb}1 lit.${nb}f, so geht’s.</p>`), aus)
+  assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², 3${nb}m breit, ab 1.${nb}März, §${nb}14 UGB, Art.${nb}6 Abs.${nb}1 lit.${nb}f, so geht’s.</p>`), aus)
   // Kopf, Attribute, Skripte und Formularfelder bleiben unverändert
   assert.ok(aus.startsWith('<head><title>A – B</title></head><body id="x" data-t="a – b">'))
   assert.ok(aus.includes('<script>x = "a – b"</script><textarea>a – b</textarea>'))
