@@ -27,7 +27,7 @@
     <div class="ueber-karte">
       <div class="text-karte">
         <h2>{{firma.name}}: Ihr zuverlässiger Partner für Gebäudereinigung und Facility Service</h2>
-        <p>Als österreichischer Meisterbetrieb bieten wir professionelle Gebäudereinigung und Facility Service für Unternehmen und Privatpersonen. Unser erfahrenes Team sorgt das ganze Jahr über für Sauberkeit, Hygiene und den Werterhalt Ihrer Immobilien.</p>
+        <p>Die {{firma.name}} ist ein österreichischer Meisterbetrieb für Gebäudereinigung und Facility Service mit Sitz in {{firma.adresse.ort}}. Seit {{firma.gegruendet}} reinigen und betreuen wir Büros, Geschäftslokale, Ordinationen, Wohnhäuser und Betriebe in {{firma.einsatzgebiet}} – heute mit {{firma.mitarbeitende}} Mitarbeiterinnen und Mitarbeitern. Unser Team sorgt das ganze Jahr über für Sauberkeit, Hygiene und den Werterhalt Ihrer Immobilien.</p>
         <hr class="strich">
         <p>Mit modernen Methoden und effizienten Abläufen garantieren wir zuverlässige und maßgeschneiderte Lösungen. Vertrauen Sie auf unsere Qualität und Erfahrung – kontaktieren Sie uns für ein unverbindliches Angebot!</p>
         <div class="knoepfe abstand-oben"><a class="knopf zweit" href="/unternehmen/">Mehr über uns</a></div>
@@ -54,4 +54,14 @@
 </section>
 
 {{> warum}}
+<section class="abschnitt">
+  <div class="huelle">
+    <div class="kopfzeile">
+      <span class="ueber">Ratgeber</span>
+      <h2>Gut zu wissen</h2>
+      <p class="leise">Räum- und Streupflicht, Reinigungsarten und Kosten – verständlich erklärt vom Meisterbetrieb.</p>
+    </div>
+    {{baustein:ratgeberKarten}}
+  </div>
+</section>
 {{> ablauf}}

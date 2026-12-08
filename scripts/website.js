@@ -233,7 +233,10 @@ function bausteine(ctx, seite) {
       address: { '@type': 'PostalAddress', streetAddress: a.strasse, postalCode: a.plz, addressLocality: a.ort, addressCountry: 'AT' },
       areaServed: gebiet.length ? gebiet : firma.einsatzgebiet,
       sameAs: firma.profile?.length ? firma.profile : undefined,
+      slogan: firma.slogan,
       foundingDate: String(firma.gegruendet || ''),
+      numberOfEmployees: firma.mitarbeitende ? { '@type': 'QuantitativeValue', value: firma.mitarbeitende } : undefined,
+      knowsAbout: leistungen.map((l) => l.titel),
       founder: firma.gruender ? { '@type': 'Person', name: firma.gruender } : undefined,
       vatID: firma.recht?.uid,
       hasMap: a.karte,
@@ -255,6 +258,23 @@ function bausteine(ctx, seite) {
       areaServed: gebiet.length ? gebiet : firma.einsatzgebiet,
     })
   }
+  // Ratgeber-Artikel: Datum, Herausgeber und Bild für Suchmaschinen und KI-Suchen
+  const artikel = seite.meta.artikel
+  if (artikel) {
+    jsonld.push({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: artikel.ueberschrift || seite.meta.titel,
+      description: seite.meta.beschreibung,
+      datePublished: artikel.veroeffentlicht,
+      dateModified: artikel.geaendert || artikel.veroeffentlicht,
+      inLanguage: 'de-AT',
+      mainEntityOfPage: `${firma.domain}${seite.url}`,
+      image: `${firma.domain}${bildPfad(ctx, teilenDatei(ctx, seite))}`,
+      author: { '@type': 'Organization', '@id': `${firma.domain}/#firma`, name: firma.name, url: `${firma.domain}/` },
+      publisher: { '@type': 'Organization', name: firma.name, logo: { '@type': 'ImageObject', url: `${firma.domain}${bildPfad(ctx, 'logo-480.png')}` } },
+    })
+  }
   const pfad = breadcrumb()
   if (pfad.length) {
     jsonld.push({
@@ -266,6 +286,7 @@ function bausteine(ctx, seite) {
   const nav = [
     ['leistungen', '/leistungen/', 'Leistungen'],
     ['unternehmen', '/unternehmen/', 'Unternehmen'],
+    ['ratgeber', '/ratgeber/', 'Ratgeber'],
     ['karriere', '/karriere/', 'Karriere'],
     ['kontakt', '/kontakt/', 'Kontakt'],
   ]
@@ -326,6 +347,35 @@ function bausteine(ctx, seite) {
       if (!leistung || !regionen.length) return ''
       const beispiele = [...(orte.salzburg || []).slice(1, 3), ...(orte.tennengau || []).filter((o) => ['Kuchl', 'Golling an der Salzach', 'Abtenau'].includes(o))]
       return `<section class="abschnitt salbei einsatz"><div class="huelle"><div class="kopfzeile"><h2>${esc(leistung.titel)} in ${esc(firma.einsatzgebiet)}</h2><p>Von unserem Firmensitz in ${esc(firma.adresse.ort)} aus sind wir in der Stadt Salzburg und im ganzen Tennengau im Einsatz${beispiele.length ? ` – zum Beispiel in ${esc(beispiele.slice(0, -1).join(', '))} und ${esc(beispiele.at(-1))}` : ''}.</p></div><ul class="gebiete">${regionen.map((r) => `<li><a href="${r.pfad}">${symbol('ort')}Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul></div></section>`
+    },
+    // Ratgeber: alle Artikel als Kacheln (Seiten mit "artikel" im Kopf, Reihenfolge nach artikel.nr)
+    ratgeberKarten: () =>
+      `<div class="raster drei regionen">${artikelListe(ctx)
+        .map((a) => `<article class="kachel region"><h3>${symbol(a.meta.artikel.symbol || 'pfeil')}<a href="${a.url}">${esc(a.meta.artikel.ueberschrift || a.meta.titel)}</a></h3><p>${esc(a.meta.artikel.kurz)}</p></article>`)
+        .join('')}</div>`,
+    artikelStand: () => {
+      const a = seite.meta.artikel
+      const tag = a.geaendert || a.veroeffentlicht
+      return `<p class="leise">Stand: <time datetime="${esc(tag)}">${esc(datumLang(tag))}</time> · ${esc(firma.name)}, Meisterbetrieb für Gebäudereinigung in ${esc(firma.adresse.ort)}</p>`
+    },
+    // Unternehmen: die wichtigsten Fakten auf einen Blick (für Leser, Suchmaschinen und KI-Suchen gleich)
+    steckbrief: () => {
+      const r = firma.recht || {}
+      const a = firma.adresse
+      const tennengau = orte.tennengau?.length ? ` und alle ${orte.tennengau.length} Gemeinden des Tennengaus (Bezirk ${esc(a.ort)})` : ''
+      const zeilen = [
+        ['Firma', esc(firma.name)],
+        ['Sitz', `${esc(a.strasse)}, ${esc(a.plz)} ${esc(a.ort)}, ${esc(a.land)}`],
+        ['Gegründet', esc(firma.gegruendet)],
+        ['Geschäftsführung', esc(r.geschaeftsfuehrung)],
+        ['Mitarbeitende', esc(firma.mitarbeitende)],
+        ['Gewerbe', esc(r.gewerbe)],
+        ['Leistungen', leistungen.map((l) => `<a href="${l.pfad}">${esc(l.titel)}</a>`).join(', ')],
+        ['Einsatzgebiet', `${esc((orte.salzburg || []).join(', '))}${tennengau}`],
+        ['Firmenbuch', [r.firmenbuchnummer, r.firmenbuchgericht].filter(Boolean).map(esc).join(', ')],
+        ['Kontakt', `<a href="tel:${firma.telefonLink}">${esc(firma.telefon)}</a>, <a href="mailto:${esc(firma.email)}">${esc(firma.email)}</a>`],
+      ].filter(([, w]) => w)
+      return `<dl class="daten">${zeilen.map(([k, w]) => `<dt>${k}</dt><dd>${w}</dd>`).join('')}</dl>`
     },
     weitereLeistungen: () => `<div class="raster drei">${leistungen.filter((l) => l.pfad !== seite.url).slice(0, 3).map(karte).join('')}</div>`,
     pfad: () =>
@@ -426,6 +476,33 @@ export function feinsatz(html) {
 }
 
 /** Vorschaubild beim Teilen: das Foto oben auf der Seite (held-glas → teilen-glas.jpg), sonst teilen.jpg */
+/** Ratgeber-Artikel (Seiten mit "artikel" im Kopf), sortiert nach artikel.nr */
+export function artikelListe(ctx) {
+  return ctx.seiten.filter((s) => s.meta.artikel).sort((a, b) => (a.meta.artikel.nr ?? 99) - (b.meta.artikel.nr ?? 99))
+}
+
+const datumLang = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('de-AT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+
+/** Text aus HTML: ohne Auszeichnung, Zeichen-Entitäten aufgelöst, Leerraum zusammengefasst */
+export function nurText(html) {
+  const zeichen = { amp: '&', lt: '<', gt: '>', quot: '"', nbsp: ' ', shy: '' }
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(parseInt(e.slice(1).replace(/^x/i, ''), /^#x/i.test(e) ? 16 : 10)) : (zeichen[e] ?? m)))
+    .replace(/\s+/g, ' ')
+    .replace(/ ([.,;:!?)])/g, '$1')
+    .replace(/\( /g, '(')
+    .trim()
+}
+
+/** Häufige Fragen einer Seite (<div class="fragen"> mit <details><summary>Frage</summary>Antwort</details>) */
+export function fragenAus(html) {
+  const fragen = []
+  for (const block of html.matchAll(/<div class="fragen[^"]*">([\s\S]*?)<\/div>/g))
+    for (const [, frage, antwort] of block[1].matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)) fragen.push({ frage: nurText(frage), antwort: nurText(antwort) })
+  return fragen
+}
+
 function teilenDatei(ctx, seite) {
   const held = seite.url === '/' ? null : seite.meta.held ?? 'held-wasser'
   const datei = held ? `teilen-${held.replace(/^held-/, '')}.jpg` : 'teilen.jpg'
@@ -464,6 +541,12 @@ export function rendereSeite(ctx, seite) {
     if (v == null || typeof v === 'object') throw new Error(`${seite.datei}: {{${ausdruck}}} ist leer oder kein Text`)
     return esc(v)
   })
+  // Häufige Fragen auch als Daten für Suchmaschinen und KI-Suchen (FAQPage): genau der sichtbare Text
+  const fragen = fragenAus(html)
+  if (fragen.length) {
+    const faq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })) }
+    html = html.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(faq).replace(/</g, '\\u003c')}</script>\n</head>`)
+  }
   return feinsatz(minimiereHtml(html))
 }
 
@@ -593,6 +676,47 @@ export function einstellungenPhp(firma) {
 }
 const phpString = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
 
+/** llms.txt: Kurzprofil und wichtigste Seiten als Markdown für KI-Assistenten und KI-Suchen (Vorschlag llmstxt.org) */
+export function llmsTxt({ firma, leistungen, seiten }, datum) {
+  const voll = (url) => `${firma.domain}${url}`
+  const beschreibung = (url) => seiten.find((s) => s.url === url)?.meta.beschreibung || ''
+  const orte = firma.einsatzorte || {}
+  const r = firma.recht || {}
+  const zeile = (titel, url, text = beschreibung(url)) => `- [${titel}](${voll(url)})${text ? `: ${text}` : ''}`
+  const artikel = seiten.filter((s) => s.meta.artikel).sort((a, b) => (a.meta.artikel.nr ?? 99) - (b.meta.artikel.nr ?? 99))
+  return [
+    `# ${firma.name}`,
+    '',
+    `> ${firma.name}: ${firma.meisterbetrieb ? 'Meisterbetrieb für ' : ''}${firma.slogan} mit Sitz in ${firma.adresse.ort} (Land Salzburg, Österreich). Gegründet ${firma.gegruendet}, ${firma.mitarbeitende} Mitarbeiterinnen und Mitarbeiter. Einsatzgebiet: ${[...(orte.salzburg || []), ...(orte.tennengau || [])].join(', ')}.`,
+    '',
+    `- Adresse: ${firma.adresse.strasse}, ${firma.adresse.plz} ${firma.adresse.ort}, ${firma.adresse.land}`,
+    `- Telefon: ${firma.telefon}`,
+    `- E-Mail: ${firma.email}`,
+    `- Geschäftsführung: ${r.geschaeftsfuehrung}`,
+    `- Firmenbuch: ${[r.firmenbuchnummer, r.firmenbuchgericht].filter(Boolean).join(', ')}; UID: ${r.uid}`,
+    `- Angebot: kostenlose Besichtigung vor Ort, danach ein schriftliches Angebot`,
+    '',
+    '## Leistungen',
+    '',
+    ...leistungen.map((l) => zeile(l.titel, l.pfad)),
+    '',
+    '## Einsatzgebiet',
+    '',
+    ...(firma.regionen || []).map((g) => zeile(`Gebäudereinigung ${g.name}`, g.pfad)),
+    '',
+    ...(artikel.length ? ['## Ratgeber', '', ...artikel.map((a) => zeile(a.meta.titel, a.url)), ''] : []),
+    '## Unternehmen',
+    '',
+    zeile('Über Cleanos', '/unternehmen/'),
+    zeile('Kontakt und Anfrage', '/kontakt/'),
+    zeile('Karriere', '/karriere/'),
+    zeile('Impressum', '/impressum/'),
+    '',
+    `Stand: ${datum}`,
+    '',
+  ].join('\n')
+}
+
 function sitemapFuer(firma, seiten, datum) {
   const urls = seiten
     .filter((s) => !s.meta.noindex && s.url !== '/404.html')
@@ -637,6 +761,9 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
 
   schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain, bewertung: q.firma.bewertung }))
   schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum))
+  const llms = llmsTxt(q, datum)
+  for (const m of llms.matchAll(PLATZHALTER)) offen.set(m[0], [...(offen.get(m[0]) || []), '/llms.txt'])
+  schreibe('llms.txt', llms)
   schreibe('robots.txt', `User-agent: *\nAllow: /\nDisallow: /anfrage.php\nDisallow: /privat/\n\nSitemap: ${q.firma.domain}/sitemap.xml\n`)
   schreibe('anfrage.php', readFileSync(join(quelle, 'php', 'anfrage.php')))
   schreibe('privat/einstellungen.php', einstellungenPhp(q.firma))

@@ -84,6 +84,11 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   `python3 website/werkzeug/bilder.py <Ordner der Originale>` laufen lassen (braucht Pillow). Ein neues
   Foto oben (`held-…`) bekommt dabei auch sein Vorschaubild zum Teilen (`teilen-….jpg`).
 - **Neue Seite:** Datei in `seiten/` anlegen; sie kommt von selbst in die Sitemap.
+- **Ratgeber-Artikel:** Datei in `seiten/ratgeber/` anlegen (Vorlage: `raeum-und-streupflicht.html`). Im Kopf
+  `"artikel": { "nr", "veroeffentlicht": "JJJJ-MM-TT", "symbol", "ueberschrift", "kurz" }`; bei einer
+  Überarbeitung `"geaendert"` ergänzen. Der Artikel erscheint dann von selbst auf `/ratgeber/`, auf der
+  Startseite und in `llms.txt`. Nur schreiben, was stimmt: Gesetze mit Paragraf und Link zum RIS, Aussagen
+  über Cleanos nur, wenn sie bestätigt sind.
 - **Einsatzgebiet:** `firma.json` → `einsatzorte` (Orte für Seiten und Google-Daten) und `regionen`
   (die Ortsseiten mit Kurztext für Startseite, Menü und Fußzeile). Neue Ortsseite, z. B. für Hallwang:
   `seiten/gebaeudereinigung-hallwang.html` anlegen (Vorlage: die Salzburg-Seite) und unter `regionen` eintragen.
@@ -148,6 +153,28 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
   dazu Brotkrumen. Prüfen lässt sich das nach dem Start mit dem Google-Test für Rich-Suchergebnisse.
 - **Technik, die Google mitbewertet:** schnell (Lighthouse 100 in allen vier Bereichen), gut auf dem Handy,
   HTTPS, Sitemap, saubere Weiterleitungen von den alten Adressen.
+
+- **Ratgeber** (`/ratgeber/`): drei Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
+  Streupflicht nach § 93 StVO (mit Strafe, Haftung, Checkliste), Unterhalts-, Grund- und Sonderreinigung im
+  Vergleich, und wovon die Kosten abhängen. Gesetze nachgelesen im RIS (Dezember 2026). Verlinkt aus Menü,
+  Fußzeile, Startseite und den passenden Leistungsseiten.
+
+**Für KI-Suchen (ChatGPT, Google-KI-Übersichten, Perplexity, Copilot):** Diese Dienste lesen Seiten und
+zitieren, was klar und belegt dasteht. Dafür:
+
+- Jede Seite beginnt mit einem Satz, der die Frage direkt beantwortet („Kurz gesagt: …“ in den Ratgebern,
+  „Die Cleanos GmbH ist ein Meisterbetrieb …“ auf der Startseite).
+- Häufige Fragen stehen sichtbar auf der Seite und zusätzlich als Daten (`FAQPage`), automatisch aus dem
+  sichtbaren Text erzeugt. Google zeigt dafür seit 2023 nur noch selten eigene Suchergebnisse, die Daten
+  helfen aber Programmen, Frage und Antwort zuzuordnen.
+- Ratgeber haben Datum und Herausgeber (`Article`), die Firma Mitarbeiterzahl, Gründung und Fachgebiete.
+- `/unternehmen/` hat „Cleanos auf einen Blick“: alle Fakten an einer Stelle (aus `firma.json`).
+- `llms.txt` im Hauptordner: Kurzprofil mit allen Leistungen, Gebieten und Artikeln als Markdown (Vorschlag
+  von llmstxt.org; ob ihn ein Dienst nutzt, ist offen, er kostet nichts).
+- `robots.txt` sperrt keine Suchmaschine und keinen KI-Dienst aus. Wer KI-Training ausschließen will, ohne
+  in KI-Suchen zu fehlen, kann dort z. B. `GPTBot` und `Google-Extended` sperren und `OAI-SearchBot` erlauben.
+- Am meisten zählt, was andere über Cleanos schreiben: Google-Bewertungen, Einträge bei WKO und Herold,
+  Erwähnungen auf Seiten aus der Region – mit überall gleichen Firmendaten.
 
 **Was nur Sie tun können (wirkt bei Suchen mit Ort am meisten):**
 
@@ -217,8 +244,8 @@ schaden, Weiterleitungen nur für `cleanos.at`), sauberer ist trotzdem der eigen
   Das Anfrageformular steht auf der Kontaktseite und unten auf jeder Leistungsseite (dort ist die Leistung
   schon angehakt, der Knopf im Foto springt zum Formular). In der Mail steht „Gesendet von der Seite“:
   So sehen Sie ohne Statistik-Werkzeug, über welche Seite Anfragen kommen.
-- **Suchmaschinen:** Titel und Beschreibung je Seite, `canonical`, `sitemap.xml`, `robots.txt`,
-  strukturierte Daten (LocalBusiness mit Adresse, Telefon, UID, Leistungen; Brotkrumen),
+- **Suchmaschinen:** Titel und Beschreibung je Seite, `canonical`, `sitemap.xml`, `robots.txt`, `llms.txt`,
+  strukturierte Daten (LocalBusiness mit Adresse, Telefon, UID, Leistungen; Service; FAQPage; Article; Brotkrumen),
   Vorschaubild für WhatsApp und soziale Netzwerke (je Seite das Foto oben, `teilen-….jpg`),
   301-Weiterleitungen aller alten Adressen.
 - **Barrierefreiheit:** echte Überschriften-Reihenfolge, „Zum Inhalt springen“, sichtbarer Fokus,

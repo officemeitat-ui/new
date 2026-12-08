@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { adresseVon, baue, bewertungsLink, dateiVon, einstellungenPhp, feinsatz, htaccessFuer, leseSeite, QUELLE, vorschauServer } from '../scripts/website.js'
+import { adresseVon, baue, bewertungsLink, dateiVon, einstellungenPhp, feinsatz, fragenAus, htaccessFuer, leseSeite, nurText, QUELLE, vorschauServer } from '../scripts/website.js'
 import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
 import { karteHtml, qrPng, qrRaster, qrSvg } from '../scripts/website-bewertung.js'
 import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
@@ -37,7 +37,7 @@ test('Website: Adressen aus Dateinamen', () => {
 
 test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
   const urls = ergebnis.seiten.map((s) => s.url)
-  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/'])
+  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/', '/ratgeber/', '/ratgeber/raeum-und-streupflicht/', '/ratgeber/reinigungsarten/', '/ratgeber/kosten-gebaeudereinigung/'])
     assert.ok(urls.includes(u), `fehlt: ${u}`)
   // sichtbarer Text ohne Auszeichnung (Feinsatz setzt z. B. <span class="zus"> um Wörter mit Bindestrich)
   const text = urls.map(html).join(' ').replace(/<span class="zus">|<\/span>/g, '')
@@ -188,6 +188,7 @@ test('Website: sitemap.xml und robots.txt nur mit öffentlichen Seiten', () => {
   assert.match(sm, /<loc>https:\/\/www\.cleanos\.at\/<\/loc><lastmod>2026-12-07<\/lastmod>/)
   assert.match(sm, /leistungen\/winterdienst\//)
   assert.doesNotMatch(sm, /danke|fehler|404|bewertung/)
+  assert.match(sm, /ratgeber\/raeum-und-streupflicht\//)
   assert.match(readFileSync(join(ziel, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.cleanos\.at\/sitemap\.xml/)
 })
 
@@ -319,6 +320,46 @@ test('Bewertungskarte: QR-Code mit der festen Adresse /bewertung/, SVG und PNG',
   assert.equal(html.match(/<section class="karte">/g).length, 4)
   assert.match(html, /<b>www\.cleanos\.at\/bewertung<\/b>/)
   assert.match(html, /@page \{ size: A4; margin: 0; \}/)
+})
+
+test('Website: für KI-Suchen lesbar – Fragen, Artikel, Fakten und llms.txt', () => {
+  const daten = (url) => [...html(url).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+  // Häufige Fragen: als FAQPage, genau so viele wie sichtbar, ohne HTML und Entitäten
+  for (const url of ['/leistungen/winterdienst/', '/gebaeudereinigung-hallein/', '/ratgeber/raeum-und-streupflicht/']) {
+    const faq = daten(url).find((j) => j['@type'] === 'FAQPage')
+    assert.ok(faq, `${url}: FAQPage fehlt`)
+    const sichtbar = html(url).split('<div class="fragen')[1]?.split('</div>')[0].match(/<summary>/g).length
+    assert.equal(faq.mainEntity.length, sichtbar, url)
+    for (const f of faq.mainEntity) {
+      assert.doesNotMatch(f.name + f.acceptedAnswer.text, /[<>]|&[a-z]+;|\u00a0/, url)
+      assert.ok(f.acceptedAnswer.text.length > 20, url)
+    }
+  }
+  assert.ok(!daten('/kontakt/').some((j) => j['@type'] === 'FAQPage'), 'keine FAQPage ohne Fragen')
+  assert.deepEqual(fragenAus('<div class="fragen text"><details><summary>Was &amp; wie?</summary><p>So, mit <a href="/x/">Link</a>.</p></details></div><details><summary>Menü</summary></details>'), [{ frage: 'Was & wie?', antwort: 'So, mit Link.' }])
+  assert.equal(nurText('A&nbsp;B &#8211; C (<b>x</b>)'), 'A B – C (x)')
+  // Ratgeber: Artikel mit Datum und Herausgeber, verlinkt aus Menü, Fußzeile, Startseite
+  const art = daten('/ratgeber/raeum-und-streupflicht/').find((j) => j['@type'] === 'Article')
+  assert.equal(art.headline, 'Räum- und Streupflicht: Was Eigentümer wissen müssen')
+  assert.match(art.datePublished, /^\d{4}-\d{2}-\d{2}$/)
+  assert.equal(art.publisher.name, 'Cleanos GmbH')
+  assert.match(html('/ratgeber/raeum-und-streupflicht/'), /Stand: <time datetime="2026-12-08">8\.(&nbsp;|\u00a0| )Dezember 2026<\/time>/)
+  for (const url of ['/', '/kontakt/']) assert.match(html(url), /href="\/ratgeber\/"/, url)
+  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
+  assert.match(html('/'), /href="\/ratgeber\/raeum-und-streupflicht\/"/)
+  // Firma: Fakten auf einen Blick und in den Daten für Google
+  const ld = daten('/').find((j) => j['@type'] === 'LocalBusiness')
+  assert.equal(ld.numberOfEmployees.value, 35)
+  assert.ok(ld.knowsAbout.includes('Winterdienst'))
+  const steckbrief = html('/unternehmen/').match(/<dl class="daten">([\s\S]*?)<\/dl>/)[1]
+  for (const w of ['Gegründet', '2021', 'Raphael Wodnar', 'FN', '637211a', 'Tennengaus']) assert.ok(steckbrief.includes(w), `Steckbrief: ${w}`)
+  // llms.txt: Kurzprofil mit Leistungen, Gebieten und Ratgeber, ohne offene Angaben
+  const llms = readFileSync(join(ziel, 'llms.txt'), 'utf8')
+  assert.match(llms, /^# Cleanos GmbH\n\n> /)
+  assert.match(llms, /\[Winterdienst\]\(https:\/\/www\.cleanos\.at\/leistungen\/winterdienst\/\): /)
+  assert.match(llms, /\[Gebäudereinigung Hallein\]\(https:\/\/www\.cleanos\.at\/gebaeudereinigung-hallein\/\)/)
+  assert.match(llms, /## Ratgeber\n\n- \[Räum- und Streupflicht/)
+  assert.doesNotMatch(llms, /⟨|undefined/)
 })
 
 test('Website: Vorschau-Server leitet Ordner weiter und stürzt nicht ab', async () => {

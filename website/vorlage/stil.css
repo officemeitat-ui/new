@@ -268,7 +268,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .person div:not(.initialen) { flex: 1; background: var(--blau); color: var(--weiss); padding: 1.1rem 1rem 1.3rem; text-align: center; }
 .person h3 { margin: 0; color: inherit; font-size: 1.45rem; font-weight: 400; }
 .person p { margin: 0.6rem 0 0.7rem; padding: 0.5rem 0; border-top: 2px solid var(--gruen); border-bottom: 2px solid var(--gruen); }
-.person a { display: block; color: inherit; font-size: 0.85rem; }
+.person a { display: block; color: inherit; font-size: 0.85rem; line-height: 1.9; }
 .person:nth-child(even) div:not(.initialen) { background: var(--gruen); color: var(--nacht); }
 .person:nth-child(even) p { border-color: var(--blau); }
 
