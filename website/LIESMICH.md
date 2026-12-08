@@ -62,6 +62,12 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   (Titel und Beschreibung für Google). Platzhalter: `{{firma.telefon}}`, `{{symbol:telefon}}`,
   `{{> aufruf}}` (Teil), `{{baustein:team}}` (aus `firma.json` erzeugt), Bilder mit
   `<bild name="team" alt="…" groessen="(min-width: 860px) 45vw, 100vw">`.
+- **Schreibweise:** Texte ganz normal schreiben (Gedankenstrich „–“, Anführungszeichen „…“). Beim Bau
+  kommen automatisch geschützte Leerzeichen dazu, damit nichts unschön umbricht: vor dem Gedankenstrich,
+  in der Telefonnummer, bei „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „350 m²“, „5400 Hallein“,
+  „1. März“ und „Cleanos GmbH“; aus „geht's“ wird „geht’s“. Sehr lange Wörter in großen Überschriften
+  bekommen eine Trennstelle mit `&shy;` (z. B. `Datenschutz&shy;erklärung`), ein Ausdruck, der nie
+  umbrechen soll, kommt in `<span class="zus">…</span>`.
 - **Foto oben auf einer Seite:** im Kopf der Seite `"held": "held-team"` (Name aus `bilder/bilder.json`,
   ohne Angabe das Wasserfoto `held-wasser`). Der Knopf im blauen Band: `"heldKnopf": ["Text", "/adresse/"]`
   oder `false` für keinen.

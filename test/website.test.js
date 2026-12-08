@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { adresseVon, baue, dateiVon, einstellungenPhp, htaccessFuer, leseSeite, QUELLE } from '../scripts/website.js'
+import { adresseVon, baue, dateiVon, einstellungenPhp, feinsatz, htaccessFuer, leseSeite, QUELLE } from '../scripts/website.js'
 import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
 import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
 
@@ -140,7 +140,7 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
     assert.match(h, /<a class="marke"[^>]*><img src="\/bilder\/logo-240\.[0-9a-f]{8}\.png"[^>]*alt="Cleanos – Gebäudereinigung &amp; Facility Service"/, url)
     assert.ok(h.includes(`<link rel="preload" href="/${schrift[1]}" as="font" type="font/woff2" crossorigin>`), `${url}: Schrift nicht vorgeladen`)
     assert.match(h, /<section class="(held|seitenkopf)">\s*<picture>/, `${url}: großes Foto oben`)
-    assert.equal(h.match(/Wir freuen uns, von Ihnen zu hören!/g)?.length, 1, `${url}: Kontaktbereich am Ende`)
+    assert.equal(h.match(/Wir freuen uns, von(?: |&nbsp;)Ihnen zu(?: |&nbsp;)hören!/g)?.length, 1, `${url}: Kontaktbereich am Ende`)
     assert.match(h, /held-rasen-/, url)
   }
 })
@@ -220,6 +220,25 @@ test('Website: Formular-Einstellungen aus firma.json, Adressen geprüft', () => 
   assert.throws(() => einstellungenPhp({ name: 'x', email: 'office@cleanos.at', formular: { angebot: ['kein-mail'] } }), /keine E-Mail/)
   assert.ok(existsSync(join(ziel, 'privat', '.htaccess')))
   assert.match(readFileSync(join(ziel, 'privat', '.htaccess'), 'utf8'), /Require all denied/)
+})
+
+test('Website: Feinsatz – keine Zeile beginnt mit Strich, Nummern und Abkürzungen bleiben zusammen', () => {
+  const nb = '\u00a0'
+  const roh = '<head><title>A – B</title></head><body id="x" data-t="a – b"><p>Cleanos GmbH – Ihr Partner, z. B. in St. Koloman: +43 6245 21 901, 5400 Hallein, 350 m², ab 1. März, § 14 UGB, Art. 6 Abs. 1 lit. f, so geht\'s.</p><script>x = "a – b"</script><textarea>a – b</textarea></body>'
+  const aus = feinsatz(roh)
+  assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², ab 1.${nb}März, §${nb}14 UGB, Art.${nb}6 Abs.${nb}1 lit.${nb}f, so geht’s.</p>`), aus)
+  // Kopf, Attribute, Skripte und Formularfelder bleiben unverändert
+  assert.ok(aus.startsWith('<head><title>A – B</title></head><body id="x" data-t="a – b">'))
+  assert.ok(aus.includes('<script>x = "a – b"</script><textarea>a – b</textarea>'))
+
+  // auf den gebauten Seiten: Telefonnummer und „§ 14“ bricht nicht um, kein Absatz beginnt eine Zeile mit „–“
+  const impressum = html('/impressum/')
+  assert.ok(impressum.includes(`+43${nb}6245${nb}21${nb}901`))
+  assert.ok(impressum.includes(`§${nb}14`))
+  for (const url of ['/', '/leistungen/unterhaltsreinigung/', '/gebaeudereinigung-tennengau/']) {
+    const body = html(url).split('<body')[1].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, '')
+    assert.ok(!body.includes(' – '), `${url}: Gedankenstrich ohne geschütztes Leerzeichen davor`)
+  }
 })
 
 test('Website hochladen: Reihenfolge, eigener Ordner, App und WordPress erkannt', () => {

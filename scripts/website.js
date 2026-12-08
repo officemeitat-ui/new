@@ -295,7 +295,7 @@ function bausteine(ctx, seite) {
     fussProfile: () => (firma.profile?.length ? `<p class="profile">${firma.profile.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(profilName(u))}</a>`).join(' · ')}</p>` : ''),
     fussLeistungen: () => `<ul>${leistungen.map((l) => `<li><a href="${l.pfad}">${esc(l.titel)}</a></li>`).join('')}</ul>`,
     jahr: () => String(jahr()),
-    meisterText: () => (firma.meisterbetrieb ? ' · Meisterbetrieb' : ''),
+    meisterZeile: () => (firma.meisterbetrieb ? '<br>Meisterbetrieb' : ''),
     leistungenKarten: () => `<div class="raster">${leistungen.map(karte).join('')}</div>`,
     // Startseite: je Gebiet eine Kachel mit Link auf die Seite des Gebiets
     regionenKarten: () =>
@@ -364,6 +364,45 @@ function teileEinsetzen(html, teile, tiefe = 0) {
   })
 }
 
+// ---------- Feinsatz: geschützte Leerzeichen und typografische Zeichen ----------
+// Nur sichtbarer Text im <body> (nie Attribute, Skripte, Formularfelder), damit
+// – kein Gedankenstrich eine Zeile beginnt („Mehrwert – Ihr …“ bricht vor dem Wort danach),
+// – Telefonnummer, „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „350 m²“, „5400 Hallein“, „1. März“
+//   und „Cleanos GmbH“ nicht auseinandergerissen werden,
+// – ein gerader Apostroph zum typografischen wird (geht’s).
+const NB = ' '
+const MONATE = 'Jänner|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember'
+const FEINSATZ = [
+  [/ – /g, `${NB}– `],
+  [/§ (?=\d)/g, `§${NB}`],
+  [/\b(z\.|u\.|d\.|o\.) (B\.|a\.|h\.|ä\.)/g, `$1${NB}$2`],
+  [/\b(Art\.|Abs\.|lit\.|Nr\.) (?=[\da-z])/g, `$1${NB}`],
+  [/\bSt\. (?=[A-ZÄÖÜ])/g, `St.${NB}`],
+  [/\+\d{2}(?: \d+)+/g, (t) => t.replace(/ /g, NB)],
+  [/(\d) (?=(?:m²|m2|Uhr|%|€|km|Minuten|Stunden|Tage|Jahre|Jahren)(?![\wäöüß]))/g, `$1${NB}`],
+  [/\b(\d{4}) (?=[A-ZÄÖÜ][a-zäöüß])/g, `$1${NB}`],
+  [new RegExp(`\\b(\\d{1,2})\\. (?=(?:${MONATE})\\b)`, 'g'), `$1.${NB}`],
+  [/ GmbH\b/g, `${NB}GmbH`],
+  [/([A-Za-zÄÖÜäöüß])(?:'|&#39;)(?=[a-z])/g, '$1’'],
+]
+export function feinsatz(html) {
+  const start = html.search(/<body[\s>]/)
+  if (start < 0) return html
+  const teile = html.slice(start).split(/(<[^>]*>)/)
+  let ueberspringen = null
+  for (let i = 0; i < teile.length; i++) {
+    const t = teile[i]
+    if (i % 2 === 1) {
+      const m = /^<(\/?)(script|style|textarea|pre|code)\b/i.exec(t)
+      if (m) ueberspringen = m[1] ? null : m[2].toLowerCase()
+      continue
+    }
+    if (ueberspringen || !t.trim()) continue
+    teile[i] = FEINSATZ.reduce((s, [muster, ersatz]) => s.replace(muster, ersatz), t)
+  }
+  return html.slice(0, start) + teile.join('')
+}
+
 export function rendereSeite(ctx, seite) {
   const { firma } = ctx
   const voll = `${firma.domain}${seite.url === '/404.html' ? '/' : seite.url}`
@@ -396,7 +435,7 @@ export function rendereSeite(ctx, seite) {
     if (v == null || typeof v === 'object') throw new Error(`${seite.datei}: {{${ausdruck}}} ist leer oder kein Text`)
     return esc(v)
   })
-  return minimiereHtml(html)
+  return feinsatz(minimiereHtml(html))
 }
 
 // ---------- Webspace-Dateien ----------

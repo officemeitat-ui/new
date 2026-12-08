@@ -10,7 +10,7 @@
   <div class="huelle">
     {{baustein:pfad}}
     <h1>Impressum</h1>
-    <p class="lead">Informationen und Offenlegung gemäß § 5 E-Commerce-Gesetz, § 14 Unternehmensgesetzbuch und § 25 Mediengesetz.</p>
+    <p class="lead">Informationen und Offenlegung gemäß <span class="zus">§ 5 E-Commerce-Gesetz</span>, <span class="zus">§ 14 Unternehmensgesetzbuch</span> und <span class="zus">§ 25 Mediengesetz</span>.</p>
     {{baustein:heldKnopf}}
   </div>
 </section>
@@ -21,17 +21,21 @@
     <p>Telefon: <a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a><br>E-Mail: <a href="mailto:{{firma.email}}">{{firma.email}}</a></p>
 
     <h2>Unternehmensdaten</h2>
-    <p>Unternehmensgegenstand: {{firma.slogan}}<br>
-    Geschäftsführung: {{firma.recht.geschaeftsfuehrung}}<br>
-    UID-Nummer: {{firma.recht.uid}}<br>
-    Firmenbuchnummer: {{firma.recht.firmenbuchnummer}}<br>
-    Firmenbuchgericht: {{firma.recht.firmenbuchgericht}}</p>
+    <dl class="daten">
+      <dt>Unternehmensgegenstand</dt><dd>{{firma.slogan}}</dd>
+      <dt>Geschäftsführung</dt><dd>{{firma.recht.geschaeftsfuehrung}}</dd>
+      <dt>UID-Nummer</dt><dd>{{firma.recht.uid}}</dd>
+      <dt>Firmenbuchnummer</dt><dd>{{firma.recht.firmenbuchnummer}}</dd>
+      <dt>Firmenbuchgericht</dt><dd>{{firma.recht.firmenbuchgericht}}</dd>
+    </dl>
 
     <h2>Gewerbe und Aufsicht</h2>
-    <p>Gewerbe: {{firma.recht.gewerbe}}<br>
-    Kammer: {{firma.recht.kammer}}<br>
-    Gewerbebehörde: {{firma.recht.behoerde}}<br>
-    Berufsrecht: Gewerbeordnung 1994 (GewO), abrufbar im Rechtsinformationssystem des Bundes unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></p>
+    <dl class="daten">
+      <dt>Gewerbe</dt><dd>{{firma.recht.gewerbe}}</dd>
+      <dt>Kammer</dt><dd>{{firma.recht.kammer}}</dd>
+      <dt>Gewerbebehörde</dt><dd>{{firma.recht.behoerde}}</dd>
+      <dt>Berufsrecht</dt><dd>Gewerbeordnung 1994 (GewO), abrufbar im Rechtsinformationssystem des Bundes unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></dd>
+    </dl>
 
     <h2>Grundlegende Richtung (Blattlinie)</h2>
     <p>Information über die Leistungen der {{firma.name}} in der Gebäudereinigung und im Facility Service.</p>

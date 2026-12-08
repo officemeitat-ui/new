@@ -43,9 +43,11 @@
   {{> aufruf}}
   <div class="fuss-leiste">
     <div class="huelle">
-      <div>
+      <div class="fuss-firma">
         <h2>{{firma.name}}</h2>
-        <p>{{firma.slogan}}{{baustein:meisterText}}<br>{{firma.adresse.strasse}}, {{firma.adresse.plz}} {{firma.adresse.ort}}<br><a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a> · <a href="mailto:{{firma.email}}">{{firma.email}}</a></p>
+        <p>{{firma.slogan}}{{baustein:meisterZeile}}</p>
+        <address>{{firma.adresse.strasse}}<br>{{firma.adresse.plz}} {{firma.adresse.ort}}</address>
+        <p><a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a><br><a href="mailto:{{firma.email}}">{{firma.email}}</a></p>
         {{baustein:fussProfile}}
       </div>
       <nav aria-label="Leistungen">
