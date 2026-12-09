@@ -121,8 +121,8 @@ node --test test/website.test.js
    im iStock-Konto (oder beim früheren Webdesigner) nachsehen oder die zwei Fotos ersetzen. Außerdem: Darf
    das Siegel „Gebäudereiniger & Hausbetreuer“ weiter geführt werden, möchte Carina Auer-Janschitz ein Foto
    (derzeit Initialen)? Eigene Fotos von Team und Objekten wirken stärker als Stockfotos.
-   Winterdienst: Das Bild oben (`held-winter`, Kompakttraktor mit orangem Räumschild und Fahrer,
-   verschneiter Wald zur blauen Stunde) ist **mit KI erzeugt** (Stable Diffusion XL base 1.0, Lizenz
+   Winterdienst: Das Bild oben (`held-winter`, Kompakttraktor in Cleanos-Farben – blau mit grünen
+   Räumschildern – und Fahrer, verschneiter Wald zur blauen Stunde) ist **mit KI erzeugt** (Stable Diffusion XL base 1.0, Lizenz
    CreativeML Open RAIL++-M: gewerbliche Nutzung erlaubt, keine Namensnennung nötig), daher steht kein
    Fotonachweis am Bild. Der Mann mit Schneefräse (`winterdienst`, Karte und Abschnitt) ist frei von
    **Pexels** (Foto 4325328 von Александр Коновалов; Pexels-Lizenz: gewerbliche Nutzung erlaubt,
