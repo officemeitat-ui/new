@@ -73,6 +73,13 @@ function meit_content_glossary() {
 			'text'  => "Entscheidend ist nicht, dass ein Backup läuft, sondern dass die Wiederherstellung funktioniert. Deshalb gehören eine Überwachung der Sicherungen und regelmäßige Rücksicherungstests dazu.\n\nEin Backup, das im selben Netzwerk ständig erreichbar ist, kann bei einem Angriff mitverschlüsselt werden. Darum sollte mindestens eine Kopie getrennt aufbewahrt werden – siehe 3-2-1-Regel.",
 			'link'  => 'cloud-backup-disaster-recovery',
 		),
+		'bedingter-zugriff'            => array(
+			'title' => 'Bedingter Zugriff',
+			'also'  => 'Conditional Access, bedingter Zugriff',
+			'short' => 'Regeln in Entra ID, die festlegen, unter welchen Bedingungen eine Anmeldung bei Microsoft 365 erlaubt ist – etwa nur mit Zwei-Faktor-Anmeldung oder nur von verwalteten Geräten.',
+			'text'  => 'Bedingter Zugriff setzt Entra ID P1 voraus, das zum Beispiel in Microsoft 365 Business Premium enthalten ist. Damit lassen sich Anmeldungen feiner steuern als mit den kostenlosen Sicherheitsstandards – etwa nach Gerät, Benutzergruppe oder Land. Wer bedingten Zugriff einsetzt, schaltet die Sicherheitsstandards ab; beides gleichzeitig geht nicht. Die eigenen Regeln müssen dann mindestens denselben Schutz bieten.',
+			'link'  => 'microsoft-365-check',
+		),
 		'cal'                          => array(
 			'title' => 'CAL',
 			'also'  => 'CALs, Client Access License, Zugriffslizenz, Zugriffslizenzen',
@@ -191,7 +198,7 @@ function meit_content_glossary() {
 			'also'  => 'Microsoft Entra ID, Azure AD, Azure Active Directory',
 			'short' => 'Microsofts Cloud-Dienst für Benutzerkonten, Anmeldungen und Berechtigungen in Microsoft 365 – früher Azure Active Directory (Azure AD).',
 			'text'  => 'In Entra ID wird festgelegt, wer sich anmelden darf, mit welchen Geräten und unter welchen Bedingungen. Dort werden die Zwei-Faktor-Anmeldung und – ab Entra ID P1, das etwa in Microsoft 365 Business Premium enthalten ist – der bedingte Zugriff eingerichtet. Damit lässt sich zum Beispiel festlegen, dass Anmeldungen nur von verwalteten Geräten aus möglich sind.',
-			'link'  => 'windows-server-office-365',
+			'link'  => 'microsoft-365-check',
 		),
 		'esu'                          => array(
 			'title' => 'ESU',
@@ -423,6 +430,13 @@ function meit_content_glossary() {
 			'short' => 'Ein kleiner Stecker für USB oder NFC, der bei der Anmeldung als zweiter Faktor dient. Auf gefälschten Anmeldeseiten funktioniert er nicht.',
 			'text'  => 'Der Schlüssel wird beim Anmelden angesteckt oder ans Handy gehalten und per Tastendruck bestätigt. Er prüft dabei die Adresse der Website mit – eine nachgebaute Seite bekommt keine gültige Antwort. Sinnvoll ist ein zweiter Schlüssel als Reserve, falls der erste verloren geht.',
 			'link'  => 'post:zwei-faktor-anmeldung',
+		),
+		'sicherheitsstandards'         => array(
+			'title' => 'Sicherheitsstandards (Microsoft)',
+			'also'  => 'Security Defaults, Sicherheitsstandards von Microsoft',
+			'short' => 'Kostenlose Grundeinstellungen von Microsoft für Microsoft 365: Sie verlangen von allen Benutzern eine Zwei-Faktor-Anmeldung und blockieren veraltete Anmeldeverfahren.',
+			'text'  => 'Die Sicherheitsstandards werden in Entra ID eingeschaltet und kosten nichts extra. Alle Benutzer müssen sich für die Zwei-Faktor-Anmeldung registrieren, Administratoren müssen sie bei jeder Anmeldung verwenden, und alte Verfahren ohne zweiten Faktor werden gesperrt. Die Alternative ist der bedingte Zugriff mit eigenen Regeln – beides gleichzeitig lässt sich nicht verwenden.',
+			'link'  => 'microsoft-365-check',
 		),
 		'siem'                         => array(
 			'title' => 'SIEM',

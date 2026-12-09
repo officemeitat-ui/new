@@ -1,9 +1,10 @@
 /*!
- * ME-IT Theme – Cyberversicherungs-Check (Block meit/cyber-check)
+ * ME-IT Theme – Fragebogen mit Auswertung: Cyberversicherungs-Check (meit/cyber-check) und
+ * Microsoft-365-Check (meit/m365-check), gemeinsame Ausgabe in inc/fragebogen.php.
  * Wertet die Antworten beim Ausfüllen aus – nur im Browser, nichts wird übertragen.
- * Offene Punkte: „Nein“, „Weiß nicht“ und „Teilweise“; Punkte, nach denen Versicherer besonders oft
- * fragen (data-core), stehen oben. Vollständig ausgefüllt meldet der Check sein Ergebnis ans
- * Sicherheitsprofil (nur auf Wunsch, siehe profil.js).
+ * Offene Punkte: „Nein“, „Weiß nicht“ und „Teilweise“; besonders wichtige Punkte (data-core) stehen
+ * oben. Vollständig ausgefüllt meldet der Check sein Ergebnis ans Sicherheitsprofil (nur auf Wunsch,
+ * siehe profil.js) – unter dem Schlüssel aus data-config „pf“, sonst „cyber“.
  */
 (function () {
 	'use strict';
@@ -119,7 +120,7 @@
 
 			// Fertig ausgefüllt: Ergebnis dem Sicherheitsprofil anbieten (nur im Browser, nur auf Wunsch)
 			if (answered === total && pfBox) {
-				(window.meitProfilQ = window.meitProfilQ || []).push([pfBox, 'cyber', {
+				(window.meitProfilQ = window.meitProfilQ || []).push([pfBox, cfg.pf || 'cyber', {
 					level: level,
 					title: info[0],
 					label: fmt(T.label, met, total),

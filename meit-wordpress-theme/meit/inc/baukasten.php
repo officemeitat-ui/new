@@ -176,6 +176,7 @@ function meit_render_baukasten() {
 		'meit/warnungen'         => __( 'Aktuelle Sicherheitswarnungen (CERT.at)', 'meit' ),
 		'meit/backup'            => __( 'Backup-Check (3-2-1-1-0)', 'meit' ),
 		'meit/cyber-check'       => __( 'Cyberversicherungs-Check', 'meit' ),
+		'meit/m365-check'        => __( 'Microsoft-365-Check', 'meit' ),
 		'meit/sicherheitsprofil' => __( 'Sicherheitsprofil (alle Tests)', 'meit' ),
 		'meit/werkzeuge'         => __( 'Werkzeug-Vitrine mit Live-Vorschau', 'meit' ),
 		'meit/szene'             => __( 'Szene (animierte Grafik je Leistung)', 'meit' ),

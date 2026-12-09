@@ -1210,9 +1210,9 @@ function meit_content_posts() {
 			meit_b_p( 'Microsoft bietet zwei Wege, MFA und weitere Grundregeln durchzusetzen. Die <strong>Sicherheitsstandards</strong> (Security Defaults) sind kostenlos und in neueren Umgebungen meist schon aktiv: Sie verlangen MFA, blockieren veraltete Anmeldeverfahren und schützen Administrator-Konten besonders.' ),
 			meit_b_p( 'Wer mehr Feinsteuerung braucht – etwa Anmeldungen nur aus bestimmten Ländern oder nur von betreuten Geräten zulassen –, verwendet den <strong>bedingten Zugriff</strong> (Conditional Access). Dafür ist Microsoft Entra ID P1 nötig, das zum Beispiel in Microsoft 365 Business Premium enthalten ist. Beides gleichzeitig geht nicht: Wer bedingten Zugriff nutzt, schaltet die Sicherheitsstandards ab und muss deren Schutz mit eigenen Regeln vollständig abbilden.' ),
 			meit_b_h( '3. Eigene Konten für die Verwaltung' ),
-			meit_b_p( 'Das Konto, mit dem Sie täglich Mails lesen, sollte keine globalen Administratorrechte haben. Legen Sie für die Verwaltung ein eigenes Admin-Konto an, das nur dafür verwendet und besonders gut geschützt wird. Microsoft empfiehlt weniger als fünf globale Administratoren; in kleinen Betrieben reichen meist zwei. Dazu gehört ein Notfallzugang für den Fall, dass ein Admin-Konto gesperrt ist oder die zuständige Person ausfällt – sicher verwahrt und nur im Ernstfall verwendet.' ),
+			meit_b_p( 'Das Konto, mit dem Sie täglich Mails lesen, sollte keine globalen Administratorrechte haben. Legen Sie für die Verwaltung ein eigenes Admin-Konto an, das nur dafür verwendet und besonders gut geschützt wird. Microsoft empfiehlt weniger als fünf globale Administratoren; in kleinen Betrieben reichen meist zwei. Dazu gehört ein Notfallzugang für den Fall, dass ein Admin-Konto gesperrt ist oder die zuständige Person ausfällt – sicher verwahrt und nur im Ernstfall verwendet. Microsoft empfiehlt dafür zwei Konten und eine Prüfung mindestens alle 90 Tage, ob die Anmeldung noch funktioniert.' ),
 			meit_b_h( '4. Keine automatischen Weiterleitungen nach außen' ),
-			meit_b_p( 'Eine beliebte Masche nach einer Kontoübernahme: Die Angreifer richten heimlich eine Regel ein, die alle Mails – oder nur solche mit „Rechnung“ im Betreff – an eine fremde Adresse weiterleitet. So lesen sie wochenlang mit, auch wenn das Passwort längst geändert ist. Stellen Sie sicher, dass automatische Weiterleitungen an externe Adressen blockiert sind (in neueren Umgebungen ist das Standard), und kontrollieren Sie nach einem Verdachtsfall die Posteingangsregeln des betroffenen Postfachs.' ),
+			meit_b_p( 'Eine beliebte Masche nach einer Kontoübernahme: Die Angreifer richten heimlich eine Regel ein, die alle Mails – oder nur solche mit „Rechnung“ im Betreff – an eine fremde Adresse weiterleitet. So lesen sie wochenlang mit, auch wenn das Passwort längst geändert ist. Stellen Sie sicher, dass automatische Weiterleitungen an externe Adressen blockiert sind. Die automatische Vorgabe von Microsoft blockiert sie inzwischen – Microsoft empfiehlt trotzdem, die Einstellung in der Richtlinie für ausgehenden Spam ausdrücklich auf „Aus“ zu setzen. Kontrollieren Sie außerdem nach einem Verdachtsfall die Posteingangsregeln des betroffenen Postfachs.' ),
 			meit_b_h( '5. Freigabe-Links mit Bedacht' ),
 			meit_b_p( 'In OneDrive und SharePoint lassen sich Dateien mit Links teilen, die jeder öffnen kann, der den Link kennt. Praktisch, aber riskant: Solche Links werden weitergeleitet und bleiben oft jahrelang gültig. Besser ist es, standardmäßig Links für bestimmte Personen oder nur innerhalb des Betriebs zu verwenden und für „Jeder“-Links ein Ablaufdatum festzulegen – oder sie ganz abzuschalten.' ),
 			meit_b_h( '6. Apps von Drittanbietern kontrollieren' ),
@@ -1236,6 +1236,7 @@ function meit_content_posts() {
 					'Secure Score und Anmeldungen werden regelmäßig angesehen',
 				)
 			),
+			meit_b_p( 'Lieber gleich durchklicken? Der kostenlose <a href="' . $home . '/microsoft-365-check/">Microsoft-365-Check</a> fragt diese Punkte ab – dazu SPF, DKIM und DMARC sowie die Konten ausgeschiedener Mitarbeiter –, zeigt, was bei Ihnen offen ist, und druckt das Ergebnis auf Wunsch als Checkliste.' ),
 			meit_b_h( 'Häufige Fragen zu Microsoft 365' ),
 			meit_b_faq(
 				array(
@@ -1253,6 +1254,17 @@ function meit_content_posts() {
 				),
 				'',
 				''
+			),
+			$sources(
+				array(
+					array( 'Microsoft Learn: Sicherheitsstandards in Microsoft Entra ID', 'https://learn.microsoft.com/entra/fundamentals/security-defaults' ),
+					array( 'Microsoft Learn: Best Practices für Microsoft-Entra-Rollen', 'https://learn.microsoft.com/entra/identity/role-based-access-control/best-practices' ),
+					array( 'Microsoft Learn: Konten für den Notfallzugriff verwalten', 'https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access' ),
+					array( 'Microsoft Learn: Automatische externe Weiterleitung steuern', 'https://learn.microsoft.com/defender-office-365/outbound-spam-policies-external-email-forwarding' ),
+					array( 'Microsoft Learn: Best Practices für das Teilen ohne Anmeldung', 'https://learn.microsoft.com/microsoft-365/solutions/best-practices-anonymous-sharing' ),
+					array( 'Microsoft Learn: Benutzerzustimmung für Apps konfigurieren', 'https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent' ),
+					array( 'Microsoft Learn: Microsoft Secure Score', 'https://learn.microsoft.com/defender-xdr/microsoft-secure-score' ),
+				)
 			)
 		),
 	);

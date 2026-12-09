@@ -34,7 +34,7 @@ return array(
 					'title'   => 'Alle Werkzeuge, ein Ziel: weniger Risiko',
 					'intro'   => 'Klicken Sie auf ein Werkzeug, um es zu starten. Fast alle werten nur in Ihrem Browser aus, auf unserem Server wird nichts gespeichert.',
 					'button'  => '',
-					'tools'   => 'check,mail,web,phish,nis2,backup,pass,eol,cyber,cost,lex,profil,notfall',
+					'tools'   => 'check,mail,web,phish,nis2,backup,m365,pass,eol,cyber,cost,lex,profil,notfall',
 				)
 			),
 			'',

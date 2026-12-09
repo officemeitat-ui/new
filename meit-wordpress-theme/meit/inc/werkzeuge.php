@@ -68,6 +68,14 @@ function meit_tools_list() {
 				'meta' => 'rund 2 Minuten',
 			),
 			array(
+				'key'  => 'm365',
+				'slug' => 'microsoft-365-check',
+				'name' => 'Microsoft-365-Check',
+				'text' => 'Zwölf Fragen zu den Einstellungen, die jeder Betrieb kennen sollte: Zwei-Faktor-Anmeldung, Admin-Konten, Weiterleitungen, Freigaben und Sicherung. Die Auswertung zeigt, was Sie zuerst angehen sollten.',
+				'meta' => 'rund 3 Minuten',
+				'size' => 'big',
+			),
+			array(
 				'key'  => 'pass',
 				'slug' => 'passwort-check',
 				'name' => 'Passwort-Check',
@@ -160,6 +168,14 @@ function meit_tools_demo( $key ) {
 			$o  = '<div class="td td--cyber"><div class="td-sheet"><span class="td-sheet__head">' . meit_icon( 'file-check' ) . 'Fragebogen</span><ul class="td-qs">';
 			foreach ( $qs as $i => $q ) {
 				$o .= '<li style="--r:' . $i . '"><span>' . $q[0] . '</span><b class="is-' . $q[1] . '">' . $q[2] . '</b></li>';
+			}
+			return $o . '</ul></div></div>';
+		case 'm365':
+			// Einstellungen schalten nacheinander auf „sicher“ (Grundbild: alle an).
+			$rows = array( 'Zwei-Faktor für alle', 'Sicherheitsstandards', 'Weiterleitung blockiert', 'Eigene Sicherung' );
+			$o    = '<div class="td td--m365"><div class="td-sheet"><span class="td-sheet__head">' . meit_icon( 'cloud' ) . 'Microsoft 365</span><ul class="td-tg">';
+			foreach ( $rows as $i => $r ) {
+				$o .= '<li style="--r:' . $i . '"><span>' . $r . '</span><i class="td-sw"></i></li>';
 			}
 			return $o . '</ul></div></div>';
 		case 'lex':

@@ -85,7 +85,7 @@ function meit_c_tools_section( $slugs ) {
 function meit_c_page_more( $slug ) {
 	$map = array(
 		'netzwerk-wlan-loesungen'                 => array( 'netz', 'check,eol,cost', 'Wie gut ist Ihre IT rund ums Netz aufgestellt?' ),
-		'windows-server-office-365'               => array( 'm365', 'mail,eol,pass', 'Server, E-Mail und Konten selbst prüfen' ),
+		'windows-server-office-365'               => array( 'm365', 'm365,mail,eol', 'Microsoft 365, E-Mail und Server selbst prüfen' ),
 		'virtualisierung'                         => array( 'virt', 'eol,backup,cost', 'Wie lange laufen Ihre Server noch?' ),
 		'securepoint-firewall-it-security'        => array( 'firewall', 'check,web,phish', 'Wie gut ist Ihr Betrieb geschützt?' ),
 		'cloud-backup-disaster-recovery'          => array( 'backup', 'backup,cost,check', 'Hält Ihre Sicherung, was sie verspricht?' ),
@@ -1403,6 +1403,10 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Cyberversicherung (neu in 2.23) */
 
 	$pages['cyberversicherung'] = require __DIR__ . '/page-cyberversicherung.php';
+
+	/* ------------------------------------------------------------------ Microsoft-365-Check (neu in 2.34) */
+
+	$pages['microsoft-365-check'] = require __DIR__ . '/page-microsoft-365-check.php';
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

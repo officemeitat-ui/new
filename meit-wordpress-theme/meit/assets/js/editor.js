@@ -566,6 +566,30 @@
 			);
 		});
 
+	dynamicBlock('meit/m365-check', 'Microsoft-365-Check', 'cloud',
+		'Zwölf Fragen zu den Einstellungen in Microsoft 365, die jeder Betrieb prüfen sollte (Zwei-Faktor, Sicherheitsstandards, Admin-Konten, Weiterleitung, Freigaben, Sicherung …). Die Auswertung läuft beim Ausfüllen mit – mit Drucken als Checkliste.',
+		{
+			title: { type: 'string', default: 'Wie gut ist Ihr Microsoft 365 abgesichert?' },
+			intro: { type: 'string', default: 'Zwölf Fragen zu den Einstellungen, die jeder Betrieb in Microsoft 365 prüfen sollte. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie zuerst angehen sollten.' },
+			guide: { type: 'boolean', default: true },
+			level: { type: 'number', default: 2 }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el(c.ToggleControl, { label: 'Kasten „Alle Einstellungen erklärt“', help: 'Verweist auf den Ratgeber „Microsoft 365 absichern“ – erscheint nur, wenn der Artikel veröffentlicht ist.', checked: !!a.guide, onChange: set('guide') }),
+				el('p', { className: 'components-base-control__help' }, 'Der Check läuft im Browser der Besucher – es wird nichts übertragen oder gespeichert. Die Fragen sind in inc/m365.php hinterlegt (Filter meit_m365_groups).')
+			);
+		});
+
 	dynamicBlock('meit/sicherheitsprofil', 'Sicherheitsprofil (alle Tests)', 'shield',
 		'Zeigt die Ergebnisse aller Selbsttests zusammen: Stand je Test, Gesamtbild, nächste Schritte, Drucken und „Mit ME-IT besprechen“. Gemerkt wird nur auf Wunsch der Besucher und nur in deren Browser.',
 		{
@@ -680,7 +704,7 @@
 				el(c.TextControl, { label: 'Knopf unter dem Raster (leer = kein Knopf)', value: a.button, onChange: set('button') }),
 				el(c.TextControl, {
 					label: 'Nur diese Werkzeuge (leer = alle)',
-					help: 'Kürzel mit Komma, in gewünschter Reihenfolge: check (Sicherheits-Check), mail, web, phish, nis2, backup, pass (Passwort), eol (Support-Ende), cyber (Cyberversicherung), cost (Ausfallkosten), lex (Lexikon), profil, notfall (IT-Notfall). Beispiel: backup,cost,check',
+					help: 'Kürzel mit Komma, in gewünschter Reihenfolge: check (Sicherheits-Check), mail, web, phish, nis2, backup, m365 (Microsoft 365), pass (Passwort), eol (Support-Ende), cyber (Cyberversicherung), cost (Ausfallkosten), lex (Lexikon), profil, notfall (IT-Notfall). Beispiel: backup,cost,check',
 					value: a.tools,
 					onChange: set('tools')
 				}),

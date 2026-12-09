@@ -77,6 +77,13 @@ function meit_profil_tools() {
 				'desc'  => 'Bereit für den Fragebogen der Versicherung?',
 				'time'  => 'rund 3 Minuten',
 			),
+			'm365'             => array(
+				'title' => 'Microsoft-365-Check',
+				'slug'  => 'microsoft-365-check',
+				'icon'  => 'cloud',
+				'desc'  => 'Ist Ihr Microsoft 365 richtig eingestellt?',
+				'time'  => 'rund 3 Minuten',
+			),
 		)
 	);
 }

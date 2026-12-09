@@ -45,6 +45,7 @@ function meit_menu_structure() {
 					'url'      => '#',
 					'children' => array(
 						array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365', 'classes' => 'icon-server', 'desc' => 'Einrichtung, Migration, Betreuung' ),
+						array( 'slug' => 'microsoft-365-check', 'title' => 'Microsoft-365-Check', 'classes' => 'icon-cloud badge-neu', 'desc' => 'Richtig eingestellt? Zwölf Punkte im Selbsttest' ),
 						array( 'slug' => 'netzwerk-wlan-loesungen', 'title' => 'Netzwerk & WLAN', 'classes' => 'icon-network', 'desc' => 'Stabil auch unter Last' ),
 						array( 'slug' => 'virtualisierung', 'title' => 'Virtualisierung', 'classes' => 'icon-cpu', 'desc' => 'Hyper-V, weniger Hardware' ),
 						array( 'slug' => 'drucker-plotter-service-hallein-salzburg', 'title' => 'Drucker & Plotter', 'classes' => 'icon-printer', 'desc' => 'Verkauf, Wartung, HP-Plotter' ),
@@ -124,6 +125,7 @@ function meit_footer_structure( $location ) {
 			array( 'slug' => 'support-ende-check', 'title' => 'Support-Ende-Check' ),
 			array( 'slug' => 'backup-check', 'title' => 'Backup-Check' ),
 			array( 'slug' => 'cyberversicherung', 'title' => 'Cyberversicherungs-Check' ),
+			array( 'slug' => 'microsoft-365-check', 'title' => 'Microsoft-365-Check' ),
 			array( 'slug' => 'sicherheitswarnungen', 'title' => 'Aktuelle Sicherheitswarnungen' ),
 			array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber' ),
 			array( 'slug' => 'it-lexikon', 'title' => 'IT-Lexikon' ),

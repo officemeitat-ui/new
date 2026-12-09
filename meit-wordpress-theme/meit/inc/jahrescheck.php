@@ -33,6 +33,7 @@ function meit_jahrescheck_items() {
 			array( 'e-mail-check', __( 'E-Mail-Check', 'meit' ), __( 'Absender-Regeln von Google und Microsoft, neue Fassungen von SPF, DKIM und DMARC.', 'meit' ) ),
 			array( 'backup-check', __( 'Backup-Check', 'meit' ), __( 'Empfehlungen und Aufbewahrungszeiten (z. B. Microsoft 365) noch aktuell?', 'meit' ) ),
 			array( 'cyberversicherung', __( 'Cyberversicherung', 'meit' ), __( 'Rechtsstand (VersVG) und Hinweise der WKO.', 'meit' ) ),
+			array( 'microsoft-365-check', __( 'Microsoft-365-Check', 'meit' ), __( 'Empfehlungen von Microsoft (Sicherheitsstandards, Admin-Rollen, Weiterleitung, Freigaben) und Fristen für gelöschte Daten noch aktuell?', 'meit' ) ),
 			array( '', __( 'Ratgeber-Artikel', 'meit' ), __( 'Artikel mit „Stand: …“ durchgehen – Zahlen, Menüpfade in Microsoft 365 und Links.', 'meit' ) ),
 			array( 'impressum', __( 'Impressum und Firmendaten', 'meit' ), __( 'Adresse, Telefon, UID, Gewerbe, Kammer, Behörde – im Customizer unter „ME-IT Firmendaten“.', 'meit' ) ),
 		)

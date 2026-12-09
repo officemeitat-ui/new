@@ -108,4 +108,7 @@
 	background: #401b1c;
 	color: #e07076;
 }
+:where(html[data-scheme="dark"]) .td-tg li {
+	background: #1a3037;
+}
 }
