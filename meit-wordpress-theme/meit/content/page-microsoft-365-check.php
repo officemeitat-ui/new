@@ -71,7 +71,7 @@ return array(
 			array(
 				meit_b_head( 'Gut zu wissen', 'Sicherheitsstandards oder bedingter Zugriff?', 'Microsoft bietet zwei Wege, die Zwei-Faktor-Anmeldung und weitere Grundregeln durchzusetzen. Welcher passt, hängt vor allem von Ihrer Lizenz ab.' ),
 				meit_b_table(
-					array( '', 'Sicherheitsstandards', 'Bedingter Zugriff' ),
+					array( 'Merkmal', 'Sicherheitsstandards', 'Bedingter Zugriff' ),
 					array(
 						array( 'Kosten', 'kostenlos, in jedem Microsoft 365 enthalten', 'braucht Microsoft Entra ID P1 – etwa in Microsoft 365 Business Premium' ),
 						array( 'Zwei-Faktor-Anmeldung', 'für alle Benutzer verpflichtend', 'nach eigenen Regeln, zum Beispiel für alle Benutzer und alle Apps' ),
