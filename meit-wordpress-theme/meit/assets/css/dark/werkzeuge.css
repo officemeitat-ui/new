@@ -111,4 +111,19 @@
 :where(html[data-scheme="dark"]) .td-tg li {
 	background: #1a3037;
 }
+:where(html[data-scheme="dark"]) .td-net__wan {
+	background: rgba(22, 30, 42, 0.72);
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .td-net__fw {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .td-net__zones li {
+	background: #161e2a;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .td-net__zones span {
+	color: #dde1e8;
+}
 }

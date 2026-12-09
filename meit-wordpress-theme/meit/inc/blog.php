@@ -278,6 +278,7 @@ function meit_page_guides_map() {
 		'it-risikoanalyse-fuer-unternehmen' => array( 'it-jahrescheck', 'backup-3-2-1-regel', 'microsoft-365-absichern' ),
 		'it-betreuung-tennengau'            => array( 'it-betreuer-finden', 'it-jahrescheck', 'windows-server-2016-support-ende' ),
 		'microsoft-365-check'               => array( 'microsoft-365-absichern', 'microsoft-365-backup', 'zwei-faktor-anmeldung' ),
+		'netzwerk-check'                    => array( 'it-jahrescheck', 'it-offboarding-checkliste', 'zwei-faktor-anmeldung' ),
 		'cyberversicherung'                 => array( 'zwei-faktor-anmeldung', 'backup-3-2-1-regel', 'ceo-fraud-rechnungsbetrug' ),
 		'it-notfall'                        => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'backup-3-2-1-regel' ),
 		'privatkunden'                      => array( 'windows-10-support-ende', 'phishing-erkennen', 'zwei-faktor-anmeldung' ),

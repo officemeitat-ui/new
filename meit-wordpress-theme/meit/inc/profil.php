@@ -84,6 +84,13 @@ function meit_profil_tools() {
 				'desc'  => 'Ist Ihr Microsoft 365 richtig eingestellt?',
 				'time'  => 'rund 3 Minuten',
 			),
+			'netz'             => array(
+				'title' => 'Netzwerk- & WLAN-Check',
+				'slug'  => 'netzwerk-check',
+				'icon'  => 'wifi',
+				'desc'  => 'Wie sicher sind Router, Firewall und WLAN?',
+				'time'  => 'rund 3 Minuten',
+			),
 		)
 	);
 }

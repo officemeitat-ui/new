@@ -1,6 +1,7 @@
 /*!
- * ME-IT Theme – Fragebogen mit Auswertung: Cyberversicherungs-Check (meit/cyber-check) und
- * Microsoft-365-Check (meit/m365-check), gemeinsame Ausgabe in inc/fragebogen.php.
+ * ME-IT Theme – Fragebogen mit Auswertung: Cyberversicherungs-Check (meit/cyber-check),
+ * Microsoft-365-Check (meit/m365-check) und Netzwerk- & WLAN-Check (meit/netz-check),
+ * gemeinsame Ausgabe in inc/fragebogen.php.
  * Wertet die Antworten beim Ausfüllen aus – nur im Browser, nichts wird übertragen.
  * Offene Punkte: „Nein“, „Weiß nicht“ und „Teilweise“; besonders wichtige Punkte (data-core) stehen
  * oben. Vollständig ausgefüllt meldet der Check sein Ergebnis ans Sicherheitsprofil (nur auf Wunsch,

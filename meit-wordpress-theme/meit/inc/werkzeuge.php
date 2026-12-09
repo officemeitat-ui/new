@@ -98,6 +98,14 @@ function meit_tools_list() {
 				'size' => 'big',
 			),
 			array(
+				'key'  => 'netz',
+				'slug' => 'netzwerk-check',
+				'name' => 'Netzwerk- & WLAN-Check',
+				'text' => 'Zwölf Fragen zu Router, Firewall und WLAN: Werkspasswort, Updates, WPA3, Gäste-WLAN und Fernzugriff. Die Auswertung zeigt, was Sie zuerst angehen sollten.',
+				'meta' => 'rund 3 Minuten',
+				'size' => 'big',
+			),
+			array(
 				'key'    => 'cost',
 				'slug'   => 'it-sicherheit-testen',
 				'anchor' => 'ausfallrechner',
@@ -176,6 +184,14 @@ function meit_tools_demo( $key ) {
 			$o    = '<div class="td td--m365"><div class="td-sheet"><span class="td-sheet__head">' . meit_icon( 'cloud' ) . 'Microsoft 365</span><ul class="td-tg">';
 			foreach ( $rows as $i => $r ) {
 				$o .= '<li style="--r:' . $i . '"><span>' . $r . '</span><i class="td-sw"></i></li>';
+			}
+			return $o . '</ul></div></div>';
+		case 'netz':
+			// Die Firewall trennt Büro, Gäste und Geräte – die Bereiche bekommen nacheinander ihr Häkchen.
+			$zones = array( array( 'laptop', 'Büro' ), array( 'users', 'Gäste' ), array( 'camera', 'Geräte' ) );
+			$o     = '<div class="td td--netz"><div class="td-net"><span class="td-net__wan">' . meit_icon( 'globe' ) . 'Internet</span><span class="td-net__fw">' . meit_icon( 'shield' ) . 'Firewall</span><ul class="td-net__zones">';
+			foreach ( $zones as $i => $z ) {
+				$o .= '<li style="--r:' . $i . '">' . meit_icon( $z[0] ) . '<span>' . $z[1] . '</span><i class="td-net__ok">' . $tick . '</i></li>';
 			}
 			return $o . '</ul></div></div>';
 		case 'lex':

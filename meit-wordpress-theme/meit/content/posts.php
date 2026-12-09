@@ -66,7 +66,7 @@ function meit_content_posts() {
 					array( '<strong>4. Benutzerkonten</strong>', 'Gehört zu jedem Konto noch eine Person, die es braucht?', '<a href="{{post:it-offboarding-checkliste}}">Offboarding-Checkliste</a>' ),
 					array( '<strong>5. Passwörter und Zwei-Faktor</strong>', 'Sind die wichtigen Zugänge doppelt abgesichert?', '<a href="' . $home . '/passwort-check/">Passwort-Check</a>' ),
 					array( '<strong>6. E-Mail und Domain</strong>', 'Kann jemand in Ihrem Namen E-Mails verschicken?', '<a href="' . $home . '/e-mail-check/">E-Mail-Check</a>' ),
-					array( '<strong>7. Firewall, Fernzugriff, WLAN</strong>', 'Was ist aus dem Internet erreichbar?', '<a href="' . $home . '/it-sicherheitscheck/">IT-Sicherheits-Check</a>' ),
+					array( '<strong>7. Firewall, Fernzugriff, WLAN</strong>', 'Was ist aus dem Internet erreichbar?', '<a href="' . $home . '/netzwerk-check/">Netzwerk- &amp; WLAN-Check</a>' ),
 					array( '<strong>8. Notfallplan</strong>', 'Weiß jeder, wen er anruft, wenn nichts mehr geht?', '<a href="' . $home . '/it-notfall/">Seite IT-Notfall</a>' ),
 					array( '<strong>9. Verträge und Lizenzen</strong>', 'Was läuft im kommenden Jahr aus?', '<a href="' . $home . '/cyberversicherung/">Versicherungs-Check</a>' ),
 					array( '<strong>10. Wissen im Team</strong>', 'Erkennen alle eine gefälschte E-Mail?', '<a href="' . $home . '/phishing-test/">Phishing-Test</a>' ),
@@ -139,7 +139,7 @@ function meit_content_posts() {
 				)
 			),
 			meit_b_h( '7. Firewall, Fernzugriff und WLAN' ),
-			meit_b_p( 'Was vor Jahren einmal schnell freigeschaltet wurde, ist oft noch offen. Jede Freigabe von außen gehört einmal im Jahr hinterfragt. Der Remotedesktop (RDP) darf nie direkt aus dem Internet erreichbar sein – Fernzugriff läuft über ein VPN. Mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Sicherheit</a> und <a href="' . $home . '/netzwerk-wlan-loesungen/">Netzwerk &amp; WLAN</a>.' ),
+			meit_b_p( 'Was vor Jahren einmal schnell freigeschaltet wurde, ist oft noch offen. Jede Freigabe von außen gehört einmal im Jahr hinterfragt. Der Remotedesktop (RDP) darf nie direkt aus dem Internet erreichbar sein – Fernzugriff läuft über ein VPN. Die wichtigsten Punkte zu Router, WLAN und Fernzugriff fragt der kostenlose <a href="' . $home . '/netzwerk-check/">Netzwerk- &amp; WLAN-Check</a> ab. Mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Sicherheit</a> und <a href="' . $home . '/netzwerk-wlan-loesungen/">Netzwerk &amp; WLAN</a>.' ),
 			$todo(
 				array(
 					'Freigaben und Portweiterleitungen an der Firewall durchgehen und Unnötiges schließen',

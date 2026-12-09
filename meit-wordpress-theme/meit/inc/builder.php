@@ -492,6 +492,7 @@ function meit_service_catalog() {
 		'sicherheitswarnungen'                     => array( 'Aktuelle Sicherheitswarnungen', 'shield-alert', 'Die neuesten Warnungen von CERT.at, stündlich aktualisiert – mit Einordnung: ausgenutzt, kritisch, Update da?' ),
 		'backup-check'                             => array( 'Backup-Check', 'backup', 'Übersteht Ihre Datensicherung Trojaner, Brand und Defekt? Prüfung nach 3-2-1-1-0 – mit Dauer der Wiederherstellung.' ),
 		'cyberversicherung'                        => array( 'Cyberversicherung', 'umbrella', 'Bereit für den Fragebogen der Versicherung? Zwölf typische Fragen mit Auswertung – und auf Wunsch der Kontakt zu einer guten Versicherung.' ),
+		'netzwerk-check'                           => array( 'Netzwerk- & WLAN-Check', 'wifi', 'Wie sicher sind Router, Firewall und WLAN? Zwölf Fragen zu Werkspasswort, Updates, WPA3, Gäste-WLAN und Fernzugriff – mit Auswertung.' ),
 		'microsoft-365-check'                      => array( 'Microsoft-365-Check', 'cloud', 'Ist Ihr Microsoft 365 richtig eingestellt? Zwölf Fragen zu Zwei-Faktor-Anmeldung, Admin-Konten, Weiterleitungen, Freigaben und Sicherung – mit Auswertung.' ),
 		'phishing-test'                            => array( 'Phishing-Test', 'hook', 'Neun typische Mails und SMS: echt oder Falle? Mit Auflösung und markierten Warnzeichen.' ),
 		'passwort-check'                           => array( 'Passwort-Check', 'key', 'Wie lange bräuchte ein Angreifer für Ihr Passwort? Mit Generator für sichere Passphrasen.' ),

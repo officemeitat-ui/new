@@ -350,6 +350,10 @@ add_action(
 				__( 'Microsoft-365-Check (zwölf Einstellungen)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/m365-check', array( 'align' => 'wide' ) ), 'mist' ),
 			),
+			'netz-check'       => array(
+				__( 'Netzwerk- & WLAN-Check (Router, Firewall, WLAN)', 'meit' ),
+				meit_b_section( meit_b_dynamic( 'meit/netz-check', array( 'align' => 'wide' ) ), 'mist' ),
+			),
 			'warnungen'        => array(
 				__( 'Aktuelle Sicherheitswarnungen (CERT.at, live)', 'meit' ),
 				meit_b_section( meit_b_dynamic( 'meit/warnungen', array( 'align' => 'wide' ) ), 'mist' ),

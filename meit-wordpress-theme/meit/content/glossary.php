@@ -228,6 +228,13 @@ function meit_content_glossary() {
 			'text'  => 'Eine Firewall für Unternehmen kann mehr als Verbindungen erlauben oder sperren. Sie prüft den Datenverkehr auf Schadsoftware, filtert gefährliche Webseiten, stellt VPN-Zugänge für das Homeoffice bereit und trennt Netzbereiche voneinander. Solche Geräte heißen oft UTM-Firewall (Unified Threat Management), weil sie mehrere Schutzfunktionen in einem Gerät vereinen.',
 			'link'  => 'securepoint-firewall-it-security',
 		),
+		'gaeste-wlan'                  => array(
+			'title' => 'Gäste-WLAN',
+			'also'  => 'Gast-WLAN, Gastzugang, Gästenetz',
+			'short' => 'Ein eigenes WLAN für Besucher, das nur ins Internet führt – getrennt vom Netzwerk mit den eigenen Rechnern.',
+			'text'  => 'Gäste, Kunden und private Handys sehen darin weder Rechner noch Drucker oder Freigaben. Auch das Gäste-WLAN braucht ein Passwort und laut BSI mindestens WPA2, besser WPA3. In kleinen Netzen eignet es sich ersatzweise auch für vernetzte Geräte wie Kameras oder Smart-TVs.',
+			'link'  => 'netzwerk-check',
+		),
 		'hsts'                         => array(
 			'title' => 'HSTS',
 			'also'  => 'HTTP Strict Transport Security, Strict-Transport-Security',
@@ -480,6 +487,13 @@ function meit_content_glossary() {
 			'text'  => 'Das Trusted Platform Module sitzt als eigener Chip auf der Hauptplatine oder ist im Prozessor eingebaut. Windows nutzt es zum Beispiel für die Laufwerksverschlüsselung BitLocker und für die Anmeldung mit Windows Hello. Bei manchen PCs ist TPM vorhanden, aber in den UEFI-Einstellungen ausgeschaltet – dann genügt es, die Funktion einzuschalten.',
 			'link'  => 'post:windows-10-support-ende',
 		),
+		'upnp'                         => array(
+			'title' => 'UPnP',
+			'also'  => 'Universal Plug and Play',
+			'short' => 'Eine Router-Funktion, über die sich Geräte im Netzwerk selbst Freigaben ins Internet einrichten können.',
+			'text'  => 'Praktisch für Spielkonsolen oder Kameras, die von außen erreichbar sein sollen – so entstehen aber Zugänge ins Netzwerk, von denen niemand etwas weiß. Das BSI rät, UPnP am Router abzuschalten, damit Geräte nicht unkontrolliert mit dem Internet kommunizieren.',
+			'link'  => 'netzwerk-check',
+		),
 		'usv'                          => array(
 			'title' => 'USV',
 			'also'  => 'unterbrechungsfreie Stromversorgung',
@@ -528,6 +542,20 @@ function meit_content_glossary() {
 			'short' => 'Eine Vereinbarung mit dem IT-Betreuer über die laufende Betreuung: Wartung, Updates, Überwachung und festgelegte Reaktionszeiten.',
 			'text'  => 'Statt nur im Störungsfall anzurufen, wird die IT regelmäßig gewartet. Der Vertrag regelt, was enthalten ist, wie schnell im Störungsfall reagiert wird und was extra verrechnet wird. Worauf Sie vor der Unterschrift achten sollten, steht in unserem Ratgeber.',
 			'link'  => 'post:it-betreuer-finden',
+		),
+		'wpa3'                         => array(
+			'title' => 'WPA3',
+			'also'  => 'WPA2, WLAN-Verschlüsselung',
+			'short' => 'Das aktuelle Verfahren, mit dem ein WLAN verschlüsselt wird – der Nachfolger von WPA2.',
+			'text'  => 'Das BSI empfiehlt WPA3 und, wo Geräte es noch nicht können, bis auf Weiteres WPA2. Viele Router bieten beide Verfahren gemeinsam an, damit ältere Geräte verbunden bleiben. Das alte WEP schützt nicht mehr ausreichend und sollte abgeschaltet sein.',
+			'link'  => 'netzwerk-check',
+		),
+		'wps'                          => array(
+			'title' => 'WPS',
+			'also'  => 'Wi-Fi Protected Setup, WPS-Taste',
+			'short' => 'Eine Funktion, mit der sich Geräte per Knopfdruck oder PIN mit dem WLAN verbinden, ohne das Passwort einzutippen.',
+			'text'  => 'Bequem, aber ein Risiko: Das PIN-Verfahren ist laut BSI anfällig dafür, dass Angreifer die PIN durch Ausprobieren erraten. WPS sollte deshalb abgeschaltet sein, wenn es nicht gebraucht wird – jedes Gerät lässt sich auch mit dem WLAN-Passwort verbinden.',
+			'link'  => 'netzwerk-check',
 		),
 		'xdr'                          => array(
 			'title' => 'XDR',

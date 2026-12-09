@@ -590,6 +590,28 @@
 			);
 		});
 
+	dynamicBlock('meit/netz-check', 'Netzwerk- & WLAN-Check', 'networking',
+		'Zwölf Fragen zu Router, Firewall und WLAN (Werkspasswort, Updates, WPA3, WPS, Gäste-WLAN, eigenes Netz für Geräte, VPN statt offenem Remotedesktop …). Die Auswertung läuft beim Ausfüllen mit – mit Drucken als Checkliste.',
+		{
+			title: { type: 'string', default: 'Wie sicher ist Ihr Netzwerk?' },
+			intro: { type: 'string', default: 'Zwölf Fragen zu Router, Firewall und WLAN. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie zuerst angehen sollten.' },
+			level: { type: 'number', default: 2 }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.SelectControl, {
+					label: 'Überschrift-Ebene', value: String(a.level),
+					options: [{ label: 'H2 (eigener Abschnitt)', value: '2' }, { label: 'H3 (unter einer Abschnitts-Überschrift)', value: '3' }],
+					onChange: function (v) { props.setAttributes({ level: parseInt(v, 10) }); }
+				}),
+				el('p', { className: 'components-base-control__help' }, 'Der Check läuft im Browser der Besucher – es wird nichts übertragen oder gespeichert. Die Fragen sind in inc/netzwerk.php hinterlegt (Filter meit_netz_groups).')
+			);
+		});
+
 	dynamicBlock('meit/sicherheitsprofil', 'Sicherheitsprofil (alle Tests)', 'shield',
 		'Zeigt die Ergebnisse aller Selbsttests zusammen: Stand je Test, Gesamtbild, nächste Schritte, Drucken und „Mit ME-IT besprechen“. Gemerkt wird nur auf Wunsch der Besucher und nur in deren Browser.',
 		{
@@ -704,7 +726,7 @@
 				el(c.TextControl, { label: 'Knopf unter dem Raster (leer = kein Knopf)', value: a.button, onChange: set('button') }),
 				el(c.TextControl, {
 					label: 'Nur diese Werkzeuge (leer = alle)',
-					help: 'Kürzel mit Komma, in gewünschter Reihenfolge: check (Sicherheits-Check), mail, web, phish, nis2, backup, m365 (Microsoft 365), pass (Passwort), eol (Support-Ende), cyber (Cyberversicherung), cost (Ausfallkosten), lex (Lexikon), profil, notfall (IT-Notfall). Beispiel: backup,cost,check',
+					help: 'Kürzel mit Komma, in gewünschter Reihenfolge: check (Sicherheits-Check), mail, web, phish, nis2, backup, m365 (Microsoft 365), pass (Passwort), eol (Support-Ende), cyber (Cyberversicherung), netz (Netzwerk & WLAN), cost (Ausfallkosten), lex (Lexikon), profil, notfall (IT-Notfall). Beispiel: backup,cost,check',
 					value: a.tools,
 					onChange: set('tools')
 				}),

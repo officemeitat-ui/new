@@ -1381,3 +1381,149 @@
 	0%, 8% { left: 0.15rem; }
 	16%, 100% { left: 1.05rem; }
 }
+
+/* ======================================================================
+   Netzwerk- & WLAN-Check: Die Firewall trennt Büro, Gäste und Geräte –
+   die Bereiche bekommen nacheinander ihr Häkchen
+   ====================================================================== */
+.td-net {
+	display: grid;
+	justify-items: center;
+	width: 14.5rem;
+	transform-origin: center;
+}
+.td-net svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+.td-net__wan,
+.td-net__fw {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	border-radius: 999px;
+	font-weight: 700;
+}
+.td-net__wan {
+	padding: 0.25rem 0.75rem;
+	background: rgba(255, 255, 255, 0.72);
+	box-shadow: inset 0 0 0 1px rgba(0, 122, 135, 0.25);
+	color: var(--t-acc-dark);
+	font-size: 0.72rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+.td-net__fw {
+	position: relative;
+	margin-top: 0.9rem;
+	padding: 0.42rem 0.95rem;
+	background: #fff;
+	box-shadow: 0 12px 26px -16px rgba(0, 98, 110, 0.65);
+	color: var(--ink, #0a1220);
+	font-size: 0.86rem;
+}
+.td-net__fw svg {
+	color: var(--t-ok-text);
+}
+/* Leitung vom Internet zur Firewall */
+.td-net__fw::before {
+	content: "";
+	position: absolute;
+	bottom: 100%;
+	left: 50%;
+	width: 2px;
+	height: 0.9rem;
+	margin-left: -1px;
+	background: var(--t-acc);
+}
+.td-net__zones {
+	position: relative;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+	width: 100%;
+	margin: 0.9rem 0 0;
+	padding: 0.9rem 0 0;
+	list-style: none;
+}
+/* Verteiler: von der Firewall zu den drei Bereichen */
+.td-net__zones::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 16.2%;
+	right: 16.2%;
+	height: 0.9rem;
+	border: 2px solid var(--t-acc);
+	border-bottom: 0;
+	border-radius: 8px 8px 0 0;
+}
+.td-net__zones::after {
+	content: "";
+	position: absolute;
+	top: -0.9rem;
+	left: 50%;
+	width: 2px;
+	height: 1.8rem;
+	margin-left: -1px;
+	background: var(--t-acc);
+}
+.td-net__zones li {
+	position: relative;
+	display: grid;
+	justify-items: center;
+	gap: 0.25rem;
+	padding: 0.55rem 0.25rem 0.45rem;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 10px 22px -16px rgba(0, 98, 110, 0.6);
+	color: var(--t-acc-dark);
+	font-size: 0.74rem;
+	font-weight: 700;
+}
+.td-net__zones span {
+	color: var(--ink, #0a1220);
+}
+.td-net__ok {
+	position: absolute;
+	top: -0.4rem;
+	right: -0.3rem;
+	display: grid;
+	place-items: center;
+	width: 1.1rem;
+	height: 1.1rem;
+	border-radius: 50%;
+	background: var(--t-ok);
+	color: #fff;
+}
+.td-net .td-net__ok svg {
+	width: 0.75rem;
+	height: 0.75rem;
+}
+/* Ohne große Kachel ist die Fläche niedriger: Grafik verkleinern (nicht .td, das zoomt beim Überfahren) */
+.meit-tools__tile:not(.is-big) .td-net {
+	scale: 0.62;
+}
+/* Große Kachel am Computer: etwas größer, damit die Fläche gefüllt ist */
+@media (min-width: 1024px) {
+	.meit-tools__tile.is-big .td-net {
+		scale: 1.2;
+	}
+}
+@media (max-width: 639px) {
+	.meit-tools__tile:not(.is-big) .td--netz {
+		scale: 1;
+	}
+	.meit-tools__tile:not(.is-big) .td-net {
+		scale: 0.5;
+	}
+}
+.fx .meit-tools.is-live .td-net__zones li {
+	animation-name: td-pop;
+	animation-delay: calc(var(--off) + 0.35s + var(--r, 0) * 0.32s);
+}
+.fx .meit-tools.is-live .td-net__ok {
+	animation-name: td-tick;
+	animation-delay: calc(var(--off) + 0.8s + var(--r, 0) * 0.32s);
+}

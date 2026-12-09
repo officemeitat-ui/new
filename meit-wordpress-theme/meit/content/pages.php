@@ -84,10 +84,10 @@ function meit_c_tools_section( $slugs ) {
  */
 function meit_c_page_more( $slug ) {
 	$map = array(
-		'netzwerk-wlan-loesungen'                 => array( 'netz', 'check,eol,cost', 'Wie gut ist Ihre IT rund ums Netz aufgestellt?' ),
+		'netzwerk-wlan-loesungen'                 => array( 'netz', 'netz,check,eol', 'Wie gut ist Ihr Netzwerk aufgestellt?' ),
 		'windows-server-office-365'               => array( 'm365', 'm365,mail,eol', 'Microsoft 365, E-Mail und Server selbst prüfen' ),
 		'virtualisierung'                         => array( 'virt', 'eol,backup,cost', 'Wie lange laufen Ihre Server noch?' ),
-		'securepoint-firewall-it-security'        => array( 'firewall', 'check,web,phish', 'Wie gut ist Ihr Betrieb geschützt?' ),
+		'securepoint-firewall-it-security'        => array( 'firewall', 'check,netz,phish', 'Wie gut ist Ihr Betrieb geschützt?' ),
 		'cloud-backup-disaster-recovery'          => array( 'backup', 'backup,cost,check', 'Hält Ihre Sicherung, was sie verspricht?' ),
 		'voip-video-kommunikation'                => array( 'voip', 'check,cost', 'Ihre IT im Schnell-Check' ),
 		'drucker-plotter-service-hallein-salzburg' => array( 'drucker', 'check,eol', 'Ihre IT im Schnell-Check' ),
@@ -1407,6 +1407,10 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Microsoft-365-Check (neu in 2.34) */
 
 	$pages['microsoft-365-check'] = require __DIR__ . '/page-microsoft-365-check.php';
+
+	/* ------------------------------------------------------------------ Netzwerk- & WLAN-Check (neu in 2.35) */
+
+	$pages['netzwerk-check'] = require __DIR__ . '/page-netzwerk-check.php';
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

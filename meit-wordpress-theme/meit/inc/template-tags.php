@@ -153,7 +153,7 @@ function meit_page_icon( $post ) {
  * @return string[]
  */
 function meit_tool_slugs() {
-	return (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check', 'backup-check', 'microsoft-365-check' ) );
+	return (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check', 'backup-check', 'microsoft-365-check', 'netzwerk-check' ) );
 }
 
 /**
@@ -342,6 +342,7 @@ function meit_hero_visuals() {
 		'backup'    => __( 'Backup-Check: 3-2-1-1-0 und Dauer der Wiederherstellung', 'meit' ),
 		'cyber'     => __( 'Cyberversicherung: Fragebogen mit Ampel', 'meit' ),
 		'm365'      => __( 'Microsoft-365-Check: Einstellungen mit Ampel', 'meit' ),
+		'netz'      => __( 'Netzwerk- & WLAN-Check: Router, WLAN und Netzbereiche', 'meit' ),
 		'tools'    => __( 'Werkzeugkasten: alle kostenlosen Tools', 'meit' ),
 		'profil'   => __( 'Über uns: Visitenkarte mit Eckdaten', 'meit' ),
 		'kontakt'  => __( 'Kontakt: Erreichbarkeit und Öffnungszeiten', 'meit' ),
@@ -372,6 +373,7 @@ function meit_hero_visual_setting( $post, $context = 'default' ) {
 			'backup-check'         => 'backup',
 			'cyberversicherung'    => 'cyber',
 			'microsoft-365-check'  => 'm365',
+			'netzwerk-check'       => 'netz',
 			'it-sicherheit-testen' => 'tools',
 			'about'                => 'profil',
 			'ueber-uns'            => 'profil',

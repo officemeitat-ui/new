@@ -22,7 +22,7 @@ return array(
 	),
 	'content' => meit_b_join(
 		meit_b_section(
-			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Backup-Check</strong> nach der 3-2-1-1-0-Regel, den <strong>Cyberversicherungs-Check</strong> zur Vorbereitung auf den Fragebogen der Versicherung, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und auf unserem Server wird nichts gespeichert. Wer möchte, sammelt die Ergebnisse im <strong>Sicherheitsprofil</strong> – mit Gesamtbild und den nächsten Schritten, gespeichert nur im eigenen Browser.' )
+			meit_b_answer( 'Hier finden Sie alle kostenlosen Selbsttests von ME-IT: den <strong>IT-Sicherheits-Check</strong> mit zehn Fragen für Betriebe, den <strong>NIS2-Check</strong> zum NISG 2026, den <strong>E-Mail-Check</strong> für SPF, DKIM und DMARC Ihrer Domain, den <strong>Website-Check</strong> für Zertifikat, HTTPS und Schutz-Header, den <strong>Support-Ende-Check</strong> für Windows, Server und Office, den <strong>Backup-Check</strong> nach der 3-2-1-1-0-Regel, den <strong>Microsoft-365-Check</strong> für die wichtigsten Einstellungen in Microsoft 365, den <strong>Netzwerk- &amp; WLAN-Check</strong> für Router, Firewall und WLAN, den <strong>Cyberversicherungs-Check</strong> zur Vorbereitung auf den Fragebogen der Versicherung, den <strong>Phishing-Test</strong> mit neun typischen Mails und SMS, den <strong>Passwort-Check</strong> mit Passphrasen-Generator, den <strong>Ausfallkosten-Rechner</strong> und das <strong>IT-Lexikon</strong> zum Nachschlagen. Alle Tools funktionieren ohne Anmeldung, und auf unserem Server wird nichts gespeichert. Wer möchte, sammelt die Ergebnisse im <strong>Sicherheitsprofil</strong> – mit Gesamtbild und den nächsten Schritten, gespeichert nur im eigenen Browser.' )
 		),
 		// Alle Werkzeuge als Vitrine mit Live-Vorschauen (Block meit/werkzeuge), dazu der IT-Notfall als ganze Zeile.
 		meit_b_section(
@@ -34,7 +34,7 @@ return array(
 					'title'   => 'Alle Werkzeuge, ein Ziel: weniger Risiko',
 					'intro'   => 'Klicken Sie auf ein Werkzeug, um es zu starten. Fast alle werten nur in Ihrem Browser aus, auf unserem Server wird nichts gespeichert.',
 					'button'  => '',
-					'tools'   => 'check,mail,web,phish,nis2,backup,m365,pass,eol,cyber,cost,lex,profil,notfall',
+					'tools'   => 'check,mail,web,phish,nis2,backup,m365,pass,eol,cyber,netz,cost,lex,profil,notfall',
 				)
 			),
 			'',

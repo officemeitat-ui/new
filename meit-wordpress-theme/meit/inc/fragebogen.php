@@ -1,9 +1,9 @@
 <?php
 /**
  * Fragebogen mit mitlaufender Auswertung – gemeinsame Ausgabe für den Cyberversicherungs-Check
- * (inc/cyber.php) und den Microsoft-365-Check (inc/m365.php).
+ * (inc/cyber.php), den Microsoft-365-Check (inc/m365.php) und den Netzwerk- & WLAN-Check (inc/netzwerk.php).
  *
- * Beide Checks teilen Aufbau, Stil (assets/css/cyber.css) und Auswertung (assets/js/cyber.js): Bereiche mit
+ * Die Checks teilen Aufbau, Stil (assets/css/cyber.css) und Auswertung (assets/js/cyber.js): Bereiche mit
  * Fragen, Antworten „Ja / Teilweise / Nein / Weiß nicht“, offene Punkte sortiert nach Wichtigkeit, Ausdruck als
  * Checkliste und auf Wunsch das Ergebnis im Sicherheitsprofil. Ausgewertet wird nur im Browser.
  *
@@ -252,7 +252,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$post = is_singular() ? get_queried_object() : null;
-		if ( $post instanceof WP_Post && ( has_block( 'meit/cyber-check', $post ) || has_block( 'meit/m365-check', $post ) ) ) {
+		if ( $post instanceof WP_Post && ( has_block( 'meit/cyber-check', $post ) || has_block( 'meit/m365-check', $post ) || has_block( 'meit/netz-check', $post ) ) ) {
 			wp_enqueue_style( 'meit-cyber' );
 		}
 	},
