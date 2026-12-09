@@ -36,11 +36,10 @@ BILDER = {
     'held-matten': ('20250826_0757_Hochwertige-Fussmatten-Dynamik_simple_compose_01k3jf5rmcfwstffw30fmxvmsc-1.png', [768, 1024], 16 / 9, 0.6, 46),
     'held-wasser': ('Ueahahahberschrift-hinzufuegen.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
     'held-rasen': ('iStock-1264145990-scaled.jpg', [768, 1280, 1600], None, 0, 40),
-    # Winterdienst oben: Kompakttraktor mit Räumschild und Streuer, Fahrer mit Warnweste (Oldenburg), Jacek Rużyczka,
-    # CC BY-SA 4.0 (Nachweis siehe NACHWEISE). Vorlage: 1920-px-Fassung von Wikimedia Commons, bearbeitet (OpenCV):
-    # Logos und Aufkleber der Betreiberfirma, Kennzeichen, Wegweiser und Haltestellenschild entfernt (mit Struktur aus
-    # der Nachbarschaft), entrauscht und Hintergrund rund um den Traktor weichgezeichnet – sonst über 150 KB.
-    'held-winter': ('commons-oldenburg-johndeere-bearbeitet.png', [768, 1280, 1920], 16 / 9, 1.0, 42),
+    # Winterdienst oben: Kompakttraktor mit orangem Räumschild und Fahrer, verschneiter Wald zur blauen Stunde.
+    # Mit KI erzeugt (Stable Diffusion XL base 1.0, Seed 404; Lizenz CreativeML Open RAIL++-M: gewerbliche Nutzung
+    # erlaubt, keine Namensnennung nötig), auf 1920 px vergrößert, Fantasie-Schriftzug auf der Motorhaube entfernt.
+    'held-winter': ('ki-winterdienst.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
     'unterhaltsreinigung': ('Design-ohne-Titel-9-1.png', [480, 800, 1200], 3 / 2, 0.5),
     'glasreinigung': ('Design-ohne-Titel-22.png', [480, 800, 1200], 3 / 2, 0.4),
     'hausbetreuung': ('Design-ohne-Titel-31.png', [480, 800, 1200], 3 / 2, 0.45),
@@ -56,19 +55,6 @@ BILDER = {
     'eva-sturm': ('cropped-Eva_Sturm_Cleanos_GmbH.png', [240, 480], 4 / 5, 0.25),
     'meisterbetrieb': ('cropped-Design-ohne-Titel-6.png', [140, 280], None, 0),
     'innung': ('cropped-Design-ohne-Titel-5.png', [140, 280], None, 0),
-}
-
-# Fotos mit Creative-Commons-Lizenz: Name, Lizenz und Quelle müssen genannt werden. Die Website zeigt den Nachweis
-# klein am Foto oben und im Impressum (Bildnachweis); er landet mit dem Bild in bilder.json.
-NACHWEISE = {
-    'held-winter': {
-        'autor': 'Jacek Rużyczka',
-        'quelle': 'https://commons.wikimedia.org/wiki/File:John_Deere_3045R_Fa._Quathamer_Sturmtief_Tristan_Oldenburg_Stedinger_Stra%C3%9Fe.jpg',
-        'lizenz': 'CC BY-SA 4.0',
-        'lizenzLink': 'https://creativecommons.org/licenses/by-sa/4.0/deed.de',
-        'thema': 'Kompakttraktor im Winterdienst (Oldenburg)',
-        'bearbeitet': 'zugeschnitten, verkleinert, entrauscht, Hintergrund weichgezeichnet, Firmenlogos, Kennzeichen und Verkehrsschilder entfernt; die bearbeitete Fassung steht ebenfalls unter CC BY-SA 4.0',
-    },
 }
 
 
@@ -135,8 +121,6 @@ def main(quelle, nur=None):
             k.save(os.path.join(ZIEL, f'{name}-{b}.webp'), quality=64 if name.startswith('held-') else 74, method=6)
             groessen.append(b)
         info[name] = {'breiten': sorted(set(groessen)), 'verhaeltnis': [im.size[0], im.size[1]]}
-        if name in NACHWEISE:
-            info[name]['nachweis'] = NACHWEISE[name]
         print(name, im.size, groessen)
 
     if nur:

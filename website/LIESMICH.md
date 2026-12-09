@@ -121,18 +121,15 @@ node --test test/website.test.js
    im iStock-Konto (oder beim früheren Webdesigner) nachsehen oder die zwei Fotos ersetzen. Außerdem: Darf
    das Siegel „Gebäudereiniger & Hausbetreuer“ weiter geführt werden, möchte Carina Auer-Janschitz ein Foto
    (derzeit Initialen)? Eigene Fotos von Team und Objekten wirken stärker als Stockfotos.
-   Winterdienst: Das Foto oben (`held-winter`, Kompakttraktor mit Räumschild und Streuer, Fahrer mit
-   Warnweste) ist von Jacek Rużyczka auf **Wikimedia Commons** unter **CC BY-SA 4.0**. Diese Lizenz verlangt
-   die Nennung von Autor, Lizenz und Quelle, und die bearbeitete Fassung steht ebenfalls unter CC BY-SA 4.0
-   (gilt nur für das Foto, nicht für die Website). Die Seite zeigt den Nachweis klein am Foto und im
-   Impressum (Bildnachweis), beides kommt von selbst aus `NACHWEISE` in `werkzeug/bilder.py` (über
-   `bilder.json`). Bearbeitet: Logos und Aufkleber der Betreiberfirma, Kennzeichen, Wegweiser und
-   Haltestellenschild entfernt, entrauscht, Hintergrund weichgezeichnet (kleinere Datei). Der Mann mit
-   Schneefräse (`winterdienst`, Karte und Abschnitt) ist frei von **Pexels** (Foto 4325328 von Александр
-   Коновалов; Pexels-Lizenz: gewerbliche Nutzung erlaubt, Namensnennung nicht nötig; nicht erlaubt ist, den
-   Eindruck zu erwecken, die abgebildete Person empfehle Cleanos). Ein eigenes Foto vom Cleanos-Räumfahrzeug
-   mit Mitarbeiter in Firmenkleidung wäre besser: unter demselben Namen in `bilder.py` eintragen und den
-   Eintrag in `NACHWEISE` löschen.
+   Winterdienst: Das Bild oben (`held-winter`, Kompakttraktor mit orangem Räumschild und Fahrer,
+   verschneiter Wald zur blauen Stunde) ist **mit KI erzeugt** (Stable Diffusion XL base 1.0, Lizenz
+   CreativeML Open RAIL++-M: gewerbliche Nutzung erlaubt, keine Namensnennung nötig), daher steht kein
+   Fotonachweis am Bild. Der Mann mit Schneefräse (`winterdienst`, Karte und Abschnitt) ist frei von
+   **Pexels** (Foto 4325328 von Александр Коновалов; Pexels-Lizenz: gewerbliche Nutzung erlaubt,
+   Namensnennung nicht nötig; nicht erlaubt ist, den Eindruck zu erwecken, die abgebildete Person empfehle
+   Cleanos). Fotos mit Creative-Commons-Lizenz (z. B. von Wikimedia Commons) bitte nicht verwenden: Sie
+   verlangen einen sichtbaren Nachweis mit Autor und Lizenz. Ein eigenes Foto vom Cleanos-Räumfahrzeug mit
+   Mitarbeiter in Firmenkleidung wäre am besten: unter demselben Namen in `bilder.py` eintragen.
 3. **Absender der Formular-Mails** (`formular.absender`) muss ein Postfach von cleanos.at sein.
 
 Bestätigt von Cleanos (Dezember 2026): Übernahme der Räum- und Streupflicht per Vertrag, automatischer

@@ -145,15 +145,13 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
     assert.equal(h.match(/Wir freuen uns, von(?: |&nbsp;)Ihnen zu(?: |&nbsp;)hören!/g)?.length, 1, `${url}: Kontaktbereich am Ende`)
     assert.match(h, /held-rasen-/, url)
   }
-  // Winterdienst: Foto mit Räumtraktor oben, am Handy etwas rechts der Mitte (Kabine und Räumschild), Fotonachweis am Foto
+  // Winterdienst: KI-Bild mit Räumtraktor oben, am Handy etwas rechts der Mitte; ohne eingeblendeten Fotonachweis
   assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*held-winter-1280[^>]*class="fokus-rechts"/)
   assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?62% 50%;? ?\}/)
-  // Fotos mit CC-Lizenz: Autor und Lizenz am Foto (beide Seiten mit dem Bild) und im Impressum
-  for (const url of ['/leistungen/winterdienst/', '/ratgeber/raeum-und-streupflicht/']) {
-    assert.match(html(url), /<small class="bildnachweis">Foto: <a href="https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"]+">Jacek Rużyczka<\/a>, <a href="https:\/\/creativecommons\.org\/licenses\/by-sa\/4\.0\/deed\.de" rel="license">CC (?:<span class="zus">)?BY-SA(?:<\/span>)? 4\.0<\/a><\/small>/, url)
+  for (const url of ['/', '/leistungen/winterdienst/', '/ratgeber/raeum-und-streupflicht/']) {
+    assert.doesNotMatch(html(url), /bildnachweis|creativecommons\.org/, url)
   }
-  assert.doesNotMatch(html('/'), /class="bildnachweis"/)
-  assert.match(html('/impressum/'), /Foto „Kompakttraktor im Winterdienst \(Oldenburg\)“: <a [^>]+>Jacek Rużyczka<\/a>, Wikimedia Commons, Lizenz <a [^>]+rel="license">CC (?:<span class="zus">)?BY-SA(?:<\/span>)? 4\.0<\/a>; zugeschnitten[^]*?ebenfalls unter CC (?:<span class="zus">)?BY-SA(?:<\/span>)? 4\.0\./)
+  assert.match(html('/impressum/'), /<h2>Bildnachweis<\/h2>\s*<p>[^<]*einzelne Bilder sind mit KI erzeugt\.<\/p>/)
 })
 
 test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {

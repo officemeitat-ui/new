@@ -112,7 +112,6 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .held > picture, .seitenkopf > picture { position: absolute; inset: 0; z-index: -2; }
 .held > picture img, .seitenkopf > picture img, .aufruf > picture img { width: 100%; height: 100%; object-fit: cover; }
 .fokus-rechts { object-position: 62% 50%; }
-.bildnachweis { position: absolute; right: 0.6rem; bottom: 0.3rem; }
 .held::after, .seitenkopf::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.1); }
 .held { min-height: clamp(40rem, calc(100vh + 7rem), 68rem); padding: 15rem 0 9.5rem; }
 .seitenkopf { min-height: clamp(32rem, 86vh, 50rem); padding: 15rem 0 0; }
@@ -127,7 +126,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .pfad { font-size: 0.9rem; margin-bottom: 0.75rem; }
 .pfad ol { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin: 0; padding: 0; }
 .pfad li:not(:last-child)::after { content: '›'; margin-left: 0.35rem; }
-.pfad a, .bildnachweis a { color: var(--weiss); }
+.pfad a { color: var(--weiss); }
 
 /* Einleitung unter dem Foto */
 .einleitung { padding: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem) 0 0; text-align: center; }
