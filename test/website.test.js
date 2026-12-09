@@ -147,7 +147,7 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
   }
   // Winterdienst: KI-Bild mit Räumtraktor oben, am Handy etwas rechts der Mitte; ohne eingeblendeten Fotonachweis
   assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*held-winter-1280[^>]*class="fokus-rechts"/)
-  assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?62% 50%;? ?\}/)
+  assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?57% 50%;? ?\}/)
   for (const url of ['/', '/leistungen/winterdienst/', '/ratgeber/raeum-und-streupflicht/']) {
     assert.doesNotMatch(html(url), /bildnachweis|creativecommons\.org/, url)
   }
