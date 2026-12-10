@@ -371,7 +371,7 @@
 		var update = function () {
 			var done = items.filter(function (li, i) { return isOn(i); }).length;
 			fill.style.width = (done / items.length * 100) + '%';
-			text.textContent = done === items.length ? 'Alles erledigt – gut gemacht.' : done + ' von ' + items.length + ' erledigt';
+			text.textContent = done === items.length ? 'Alles erledigt. Gut gemacht.' : done + ' von ' + items.length + ' erledigt';
 			bar.classList.toggle('is-done', done === items.length);
 			reset.hidden = !done;
 			try { sessionStorage.setItem(key, JSON.stringify(items.map(function (li, i) { return isOn(i); }))); } catch (e) { /* privat */ }

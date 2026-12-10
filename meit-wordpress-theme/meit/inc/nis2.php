@@ -261,7 +261,7 @@ function meit_render_nis2_check( $a ) {
 		(array) $a,
 		array(
 			'title' => 'Fällt Ihr Betrieb unter NIS2?',
-			'intro' => 'Drei kurze Fragen zu Branche und Größe – danach wissen Sie, wie das NISG 2026 Ihren Betrieb voraussichtlich einstuft und welche Pflichten und Fristen gelten.',
+			'intro' => 'Drei kurze Fragen zu Branche und Größe. Danach wissen Sie, wie das NISG 2026 Ihren Betrieb voraussichtlich einstuft und welche Pflichten und Fristen gelten.',
 			'level' => 2,
 			'cta'   => true,
 		)
@@ -286,10 +286,10 @@ function meit_render_nis2_check( $a ) {
 			'daysLeft' => __( 'noch %d Tage', 'meit' ),
 			'today'    => __( 'heute', 'meit' ),
 			'tomorrow' => __( 'morgen', 'meit' ),
-			'overdue'  => __( 'Frist vorbei – jetzt nachholen', 'meit' ),
+			'overdue'  => __( 'Frist vorbei, jetzt nachholen', 'meit' ),
 			'done'     => __( 'gilt bereits', 'meit' ),
 			'yours'    => __( 'Ihre Angaben:', 'meit' ),
-			'noMatch'  => __( 'Keine passende Branche gefunden. Wählen Sie „Keiner dieser Bereiche“ – oder fragen Sie uns.', 'meit' ),
+			'noMatch'  => __( 'Keine passende Branche gefunden. Wählen Sie „Keiner dieser Bereiche“ oder fragen Sie uns.', 'meit' ),
 			/* translators: %d: Anzahl Treffer */
 			'matches'  => __( '%d Branchen passen', 'meit' ),
 		)
@@ -317,7 +317,7 @@ function meit_render_nis2_check( $a ) {
 		array( 'Umgang mit Sicherheitsvorfällen', 'edr' ),
 		array( 'Backup, Wiederherstellung und Krisenmanagement', 'backup' ),
 		array( 'Sicherheit der Lieferkette', '' ),
-		array( 'Sicherheit bei Kauf, Entwicklung und Wartung von IT – inklusive Umgang mit Schwachstellen', '' ),
+		array( 'Sicherheit bei Kauf, Entwicklung und Wartung von IT, inklusive Umgang mit Schwachstellen', '' ),
 		array( 'Wirksamkeit der Maßnahmen regelmäßig bewerten', '' ),
 		array( 'Cyberhygiene und Schulungen', 'phish' ),
 		array( 'Kryptografie und Verschlüsselung', '' ),
@@ -345,7 +345,7 @@ function meit_render_nis2_check( $a ) {
 		<form class="meit-nis2__form" data-nis2-form novalidate>
 			<fieldset class="meit-nis2__step" data-step="sector" data-phase="1">
 				<legend class="meit-nis2__q" tabindex="-1"><?php esc_html_e( 'In welchem Bereich ist Ihr Betrieb tätig?', 'meit' ); ?></legend>
-				<p class="meit-nis2__hint"><?php esc_html_e( 'Trifft mehr als ein Bereich zu, wählen Sie den aus Anlage 1. Auch Nebentätigkeiten können zählen – nur bei Energie, Trinkwasser, Abwasser und Abfall kommt es laut WKO auf die Haupttätigkeit an.', 'meit' ); ?></p>
+				<p class="meit-nis2__hint"><?php esc_html_e( 'Trifft mehr als ein Bereich zu, wählen Sie den aus Anlage 1. Auch Nebentätigkeiten können zählen. Nur bei Energie, Trinkwasser, Abwasser und Abfall kommt es laut WKO auf die Haupttätigkeit an.', 'meit' ); ?></p>
 				<div class="meit-nis2__search">
 					<?php echo meit_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 					<label class="screen-reader-text" for="<?php echo esc_attr( $uid ); ?>-find"><?php esc_html_e( 'Branche suchen', 'meit' ); ?></label>
@@ -390,7 +390,7 @@ function meit_render_nis2_check( $a ) {
 
 			<fieldset class="meit-nis2__step" data-step="emp" data-phase="2" hidden>
 				<legend class="meit-nis2__q" tabindex="-1"><?php esc_html_e( 'Wie viele Mitarbeitende hat Ihr Unternehmen?', 'meit' ); ?></legend>
-				<p class="meit-nis2__hint"><?php esc_html_e( 'Gezählt werden Vollzeit-Äquivalente laut letztem Jahresabschluss; Teilzeit anteilig. Lehrlinge und Zeiten in Karenz zählen nicht. Gehört Ihr Betrieb zu einer Gruppe, werden verbundene Unternehmen (über 50 % Beteiligung) voll und Partnerunternehmen (25 bis 50 %) anteilig mitgerechnet – außer Ihre IT ist organisatorisch, technisch und operativ eigenständig.', 'meit' ); ?></p>
+				<p class="meit-nis2__hint"><?php esc_html_e( 'Gezählt werden Vollzeit-Äquivalente laut letztem Jahresabschluss; Teilzeit anteilig. Lehrlinge und Zeiten in Karenz zählen nicht. Gehört Ihr Betrieb zu einer Gruppe, werden verbundene Unternehmen (über 50 % Beteiligung) voll und Partnerunternehmen (25 bis 50 %) anteilig mitgerechnet, außer Ihre IT ist organisatorisch, technisch und operativ eigenständig.', 'meit' ); ?></p>
 				<div class="meit-nis2__opts meit-nis2__opts--size">
 					<?php
 					echo meit_nis2_option( $uid . '-emp', 'small', __( 'Weniger als 50', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -446,14 +446,14 @@ function meit_render_nis2_check( $a ) {
 						<span data-for="essential"><?php esc_html_e( 'Wesentliche Einrichtung', 'meit' ); ?></span>
 						<span data-for="important"><?php esc_html_e( 'Wichtige Einrichtung', 'meit' ); ?></span>
 						<span data-for="public"><?php esc_html_e( 'Öffentliche Verwaltung: eigene Regeln', 'meit' ); ?></span>
-						<span data-for="supply"><?php esc_html_e( 'Nicht direkt betroffen – aber über Ihre Kunden', 'meit' ); ?></span>
+						<span data-for="supply"><?php esc_html_e( 'Nicht direkt betroffen, aber über Ihre Kunden', 'meit' ); ?></span>
 						<span data-for="none"><?php esc_html_e( 'Voraussichtlich nicht betroffen', 'meit' ); ?></span>
 					</<?php echo esc_attr( $sub ); ?>>
 					<p class="meit-nis2__reason" data-nis2-reason></p>
 				</div>
 			</div>
 
-			<p class="meit-nis2__lead" data-for="essential"><?php esc_html_e( 'Nach Ihren Angaben fällt Ihr Betrieb als wesentliche Einrichtung unter das NISG 2026. Die Sicherheitsmaßnahmen sind dieselben wie für wichtige Einrichtungen – die Aufsicht ist aber strenger: Die Behörde darf auch ohne konkreten Anlass prüfen.', 'meit' ); ?></p>
+			<p class="meit-nis2__lead" data-for="essential"><?php esc_html_e( 'Nach Ihren Angaben fällt Ihr Betrieb als wesentliche Einrichtung unter das NISG 2026. Die Sicherheitsmaßnahmen sind dieselben wie für wichtige Einrichtungen. Die Aufsicht ist aber strenger: Die Behörde darf auch ohne konkreten Anlass prüfen.', 'meit' ); ?></p>
 			<p class="meit-nis2__lead" data-for="important"><?php esc_html_e( 'Nach Ihren Angaben fällt Ihr Betrieb als wichtige Einrichtung unter das NISG 2026. Sie müssen dieselben Sicherheitsmaßnahmen umsetzen wie wesentliche Einrichtungen; geprüft wird aber nur bei begründeten Hinweisen auf Versäumnisse.', 'meit' ); ?></p>
 			<div class="meit-nis2__lead" data-for="public">
 				<p><?php esc_html_e( 'Für die öffentliche Verwaltung hängt die Einstufung nicht von der Größe ab, sondern von der Ebene:', 'meit' ); ?></p>
@@ -463,7 +463,7 @@ function meit_render_nis2_check( $a ) {
 					<li><?php esc_html_e( 'Gemeinden und Gemeindeverbände sind ausgenommen, ebenso Schulen, Universitäten und Hochschulen, Gerichte und Gesetzgebung.', 'meit' ); ?></li>
 				</ul>
 			</div>
-			<p class="meit-nis2__lead" data-for="supply"><?php esc_html_e( 'Ihr Betrieb muss sich voraussichtlich nicht registrieren. Ihre Kunden müssen aber die Sicherheit ihrer Lieferkette beachten – und geben diese Anforderungen über Verträge, Fragebögen und Nachweise an Lieferanten und Dienstleister weiter. Wer dann solide Grundlagen vorweisen kann, ist klar im Vorteil.', 'meit' ); ?></p>
+			<p class="meit-nis2__lead" data-for="supply"><?php esc_html_e( 'Ihr Betrieb muss sich voraussichtlich nicht registrieren. Ihre Kunden müssen aber die Sicherheit ihrer Lieferkette beachten und geben diese Anforderungen über Verträge, Fragebögen und Nachweise an Lieferanten und Dienstleister weiter. Wer dann solide Grundlagen vorweisen kann, ist klar im Vorteil.', 'meit' ); ?></p>
 			<p class="meit-nis2__lead" data-for="none"><?php esc_html_e( 'Nach Ihren Angaben fällt Ihr Betrieb nicht unter das NISG 2026. Angreifer fragen allerdings nicht nach der Betriebsgröße: Ein gutes Backup, Zwei-Faktor-Anmeldung und aktuelle Updates schützen jeden Betrieb.', 'meit' ); ?></p>
 
 			<ul class="meit-nis2__notes">
@@ -471,9 +471,9 @@ function meit_render_nis2_check( $a ) {
 				<li data-note="health" hidden><?php esc_html_e( 'Gesundheitswesen: Gemeint sind laut WKO unter anderem Krankenanstalten, Sonderkrankenanstalten, Kuranstalten und selbständige Ambulatorien; die Langzeitpflege ist ausgenommen. Erhebliche Vorfälle gehen an das Austrian HealthCERT.', 'meit' ); ?></li>
 				<li data-note="main" hidden><?php esc_html_e( 'In diesem Sektor zählt laut WKO die Haupttätigkeit. Beispiel: Wer mit der eigenen Photovoltaik-Anlage nur Überschüsse ins Netz einspeist, fällt grundsätzlich nicht darunter.', 'meit' ); ?></li>
 				<li data-note="research" hidden><?php esc_html_e( 'Schulen, Universitäten und Hochschulen gelten nach § 24 Abs. 6 NISG 2026 nicht als wesentliche oder wichtige Einrichtungen.', 'meit' ); ?></li>
-				<li data-note="finance" hidden><?php esc_html_e( 'Sie kennen Umsatz und Bilanzsumme nicht? Dann ist das Ergebnis nur nach der Mitarbeiterzahl berechnet. Liegen beide Werte über 10 Mio. €, gilt Ihr Betrieb als mittleres Unternehmen – bitte nachprüfen.', 'meit' ); ?></li>
-				<li data-note="small" hidden><?php esc_html_e( 'Ihr Betrieb liegt unter der Größenschwelle. Die Cybersicherheitsbehörde kann einzelne Betriebe trotzdem einstufen – etwa wenn sie einziger Anbieter eines unverzichtbaren Dienstes in Österreich sind. Das geschieht per Bescheid, Sie würden also davon erfahren.', 'meit' ); ?></li>
-				<li data-note="group"><?php esc_html_e( 'Geprüft wird jede juristische Person für sich, im Konzern also jede Gesellschaft einzeln. Die Einschätzung muss Ihr Betrieb laut WKO selbst vornehmen – eine Einstufung durch die Behörde ist nur in Sonderfällen vorgesehen.', 'meit' ); ?></li>
+				<li data-note="finance" hidden><?php esc_html_e( 'Sie kennen Umsatz und Bilanzsumme nicht? Dann ist das Ergebnis nur nach der Mitarbeiterzahl berechnet. Liegen beide Werte über 10 Mio. €, gilt Ihr Betrieb als mittleres Unternehmen. Bitte nachprüfen.', 'meit' ); ?></li>
+				<li data-note="small" hidden><?php esc_html_e( 'Ihr Betrieb liegt unter der Größenschwelle. Die Cybersicherheitsbehörde kann einzelne Betriebe trotzdem einstufen, etwa wenn sie einziger Anbieter eines unverzichtbaren Dienstes in Österreich sind. Das geschieht per Bescheid, Sie würden also davon erfahren.', 'meit' ); ?></li>
+				<li data-note="group"><?php esc_html_e( 'Geprüft wird jede juristische Person für sich, im Konzern also jede Gesellschaft einzeln. Die Einschätzung muss Ihr Betrieb laut WKO selbst vornehmen. Eine Einstufung durch die Behörde ist nur in Sonderfällen vorgesehen.', 'meit' ); ?></li>
 			</ul>
 
 			<div class="meit-nis2__duties" data-for="essential important">
@@ -489,13 +489,13 @@ function meit_render_nis2_check( $a ) {
 					</li>
 					<li data-date="2027-09-30">
 						<p class="meit-nis2__when"><?php esc_html_e( 'Bis Ende September 2027', 'meit' ); ?> <span class="meit-nis2__badge" data-badge></span></p>
-						<p><?php esc_html_e( 'Selbstdeklaration: der Cybersicherheitsbehörde melden, welche Maßnahmen umgesetzt sind – 12 Monate nach Beginn der Registrierungspflicht.', 'meit' ); ?></p>
+						<p><?php esc_html_e( 'Selbstdeklaration: der Cybersicherheitsbehörde melden, welche Maßnahmen umgesetzt sind (12 Monate nach Beginn der Registrierungspflicht).', 'meit' ); ?></p>
 					</li>
 					<li data-date="2028-10-01">
 						<p class="meit-nis2__when"><?php esc_html_e( 'Ab 1. Oktober 2028', 'meit' ); ?> <span class="meit-nis2__badge" data-badge></span></p>
 						<p>
-							<span data-for="essential"><?php esc_html_e( 'Die Behörde kann verlangen, dass eine unabhängige Stelle die Umsetzung prüft – bei wesentlichen Einrichtungen auch ohne konkreten Anlass.', 'meit' ); ?></span>
-							<span data-for="important"><?php esc_html_e( 'Die Behörde kann eine Prüfung durch eine unabhängige Stelle verlangen – bei wichtigen Einrichtungen nur bei begründeten Hinweisen auf Pflichtverletzungen.', 'meit' ); ?></span>
+							<span data-for="essential"><?php esc_html_e( 'Die Behörde kann verlangen, dass eine unabhängige Stelle die Umsetzung prüft, bei wesentlichen Einrichtungen auch ohne konkreten Anlass.', 'meit' ); ?></span>
+							<span data-for="important"><?php esc_html_e( 'Die Behörde kann eine Prüfung durch eine unabhängige Stelle verlangen, bei wichtigen Einrichtungen nur bei begründeten Hinweisen auf Pflichtverletzungen.', 'meit' ); ?></span>
 						</p>
 					</li>
 				</ol>
@@ -594,11 +594,11 @@ function meit_render_nis2_check( $a ) {
 		<dl class="meit-nis2__sizes">
 			<div>
 				<dt><?php esc_html_e( 'Groß', 'meit' ); ?></dt>
-				<dd><?php esc_html_e( 'ab 250 Mitarbeitende – oder mehr als 50 Mio. € Umsatz und mehr als 43 Mio. € Bilanzsumme', 'meit' ); ?></dd>
+				<dd><?php esc_html_e( 'ab 250 Mitarbeitende, oder mehr als 50 Mio. € Umsatz und mehr als 43 Mio. € Bilanzsumme', 'meit' ); ?></dd>
 			</div>
 			<div>
 				<dt><?php esc_html_e( 'Mittel', 'meit' ); ?></dt>
-				<dd><?php esc_html_e( 'ab 50 Mitarbeitende – oder mehr als 10 Mio. € Umsatz und mehr als 10 Mio. € Bilanzsumme', 'meit' ); ?></dd>
+				<dd><?php esc_html_e( 'ab 50 Mitarbeitende, oder mehr als 10 Mio. € Umsatz und mehr als 10 Mio. € Bilanzsumme', 'meit' ); ?></dd>
 			</div>
 			<div>
 				<dt><?php esc_html_e( 'Klein', 'meit' ); ?></dt>
@@ -609,7 +609,7 @@ function meit_render_nis2_check( $a ) {
 
 	<p class="meit-nis2__note">
 		<?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		<span><?php esc_html_e( 'Erste Orientierung nach § 24 und § 25 NISG 2026 (BGBl. I Nr. 94/2025) und den Informationen der WKO, Stand Dezember 2026 – keine Rechtsberatung. Ihre Angaben bleiben in Ihrem Browser und werden nicht an uns übertragen.', 'meit' ); ?></span>
+		<span><?php esc_html_e( 'Erste Orientierung nach § 24 und § 25 NISG 2026 (BGBl. I Nr. 94/2025) und den Informationen der WKO, Stand Dezember 2026. Keine Rechtsberatung. Ihre Angaben bleiben in Ihrem Browser und werden nicht an uns übertragen.', 'meit' ); ?></span>
 	</p>
 	<?php
 	$html = ob_get_clean();
@@ -650,7 +650,7 @@ add_action(
 					),
 					'intro' => array(
 						'type'    => 'string',
-						'default' => 'Drei kurze Fragen zu Branche und Größe – danach wissen Sie, wie das NISG 2026 Ihren Betrieb voraussichtlich einstuft und welche Pflichten und Fristen gelten.',
+						'default' => 'Drei kurze Fragen zu Branche und Größe. Danach wissen Sie, wie das NISG 2026 Ihren Betrieb voraussichtlich einstuft und welche Pflichten und Fristen gelten.',
 					),
 					'level' => array(
 						'type'    => 'number',

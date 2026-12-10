@@ -73,8 +73,8 @@ function meit_chat_defaults() {
 		'per_day'     => 30,
 		'per_hour'    => 120,
 		'per_month'   => 1000,
-		'greeting'    => 'Grüß Gott! Ich bin der digitale Assistent von ME-IT. Fragen Sie mich zu IT-Betreuung, IT-Sicherheit, Backup oder Microsoft 365 – oder schildern Sie kurz Ihr Problem.',
-		'suggestions' => "Was ist der Unterschied zwischen EDR und MDR?\nBetreuen Sie auch Arztpraxen?\nMein Laptop ist sehr langsam – was kann ich tun?\nIch glaube, wir wurden gehackt – was jetzt?",
+		'greeting'    => 'Grüß Gott! Ich bin der digitale Assistent von ME-IT. Fragen Sie mich zu IT-Betreuung, IT-Sicherheit, Backup oder Microsoft 365. Sie können mir auch kurz Ihr Problem schildern.',
+		'suggestions' => "Was ist der Unterschied zwischen EDR und MDR?\nBetreuen Sie auch Arztpraxen?\nMein Laptop ist sehr langsam. Was kann ich tun?\nIch glaube, wir wurden gehackt. Was jetzt?",
 		'notes'       => '',
 	);
 }
@@ -828,7 +828,7 @@ function meit_chat_rest( WP_REST_Request $request ) {
 				array(
 					'ok'    => false,
 					'code'  => 'turnstile',
-					'reply' => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie Ihre Frage noch einmal – oder rufen Sie uns an: %s.', $phone ),
+					'reply' => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie Ihre Frage noch einmal oder rufen Sie uns an: %s.', $phone ),
 				)
 			);
 		}
@@ -855,7 +855,7 @@ function meit_chat_rest( WP_REST_Request $request ) {
 				'ok'    => false,
 				'code'  => 'chat',
 				'token' => $token,
-				'reply' => sprintf( 'Unser Gespräch ist schon recht lang geworden. Alles Weitere besprechen wir am besten persönlich: %s – oder fordern Sie einen Rückruf an.', $phone ),
+				'reply' => sprintf( 'Unser Gespräch ist schon recht lang geworden. Alles Weitere besprechen wir am besten persönlich. Rufen Sie uns an unter %s oder fordern Sie einen Rückruf an.', $phone ),
 			)
 		);
 	}
@@ -875,7 +875,7 @@ function meit_chat_rest( WP_REST_Request $request ) {
 				'ok'    => false,
 				'code'  => 'busy',
 				'token' => $token,
-				'reply' => sprintf( 'Gerade fragen sehr viele Leute gleichzeitig. Versuchen Sie es bitte in ein paar Minuten noch einmal – oder rufen Sie an: %s.', $phone ),
+				'reply' => sprintf( 'Gerade fragen sehr viele Leute gleichzeitig. Versuchen Sie es bitte in ein paar Minuten noch einmal oder rufen Sie an: %s.', $phone ),
 			)
 		);
 	}
@@ -907,7 +907,7 @@ function meit_chat_rest( WP_REST_Request $request ) {
 		meit_chat_month_give();
 		meit_chat_track( array( 'errors' => 1 ) );
 		$reply = 'busy' === $result['error']
-			? sprintf( 'Ich bin gerade etwas ausgelastet. Versuchen Sie es bitte in einer Minute noch einmal – oder rufen Sie direkt an: %s.', $phone )
+			? sprintf( 'Ich bin gerade etwas ausgelastet. Versuchen Sie es bitte in einer Minute noch einmal oder rufen Sie direkt an: %s.', $phone )
 			: $fail;
 		return meit_chat_reply( array( 'ok' => false, 'code' => $result['error'], 'token' => $stored ? $token : '', 'reply' => $reply ) );
 	}
@@ -916,7 +916,7 @@ function meit_chat_rest( WP_REST_Request $request ) {
 	if ( 'refusal' === $result['stop'] ) {
 		$text = sprintf( 'Dazu kann ich hier leider nichts sagen. Für Ihr Anliegen sprechen Sie am besten direkt mit uns: %s.', $phone );
 	} elseif ( '' === $text ) {
-		$text = sprintf( 'Da bin ich leider nicht weitergekommen. Formulieren Sie die Frage gern noch einmal anders – oder rufen Sie uns an: %s.', $phone );
+		$text = sprintf( 'Da bin ich leider nicht weitergekommen. Formulieren Sie die Frage gern noch einmal anders oder rufen Sie uns an: %s.', $phone );
 	} elseif ( 'max_tokens' === $result['stop'] ) {
 		$text .= ' …';
 	}
@@ -1002,7 +1002,7 @@ function meit_callback_rest( WP_REST_Request $request ) {
 			array(
 				'ok'    => false,
 				'code'  => 'turnstile',
-				'reply' => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie noch einmal – oder rufen Sie uns direkt an: %s.', $phone ),
+				'reply' => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie noch einmal oder rufen Sie uns direkt an: %s.', $phone ),
 			)
 		);
 	}

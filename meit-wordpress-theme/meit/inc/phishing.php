@@ -37,7 +37,7 @@ function meit_phishing_items() {
 			'explain'   => 'Eine der häufigsten Phishing-Mails überhaupt. Hinter dem Link wartet eine täuschend echte Kopie der Microsoft-Anmeldung, die Benutzername und Passwort abfängt. Speicherplatz wird nie über einen Link in einer Mail „bestätigt“.',
 			'flags'     => array(
 				1 => 'Die Absender-Adresse gehört nicht zu Microsoft, sondern zu einer fremden Domain.',
-				2 => 'Unpersönliche Anrede – Ihr echter Anbieter kennt Ihren Namen.',
+				2 => 'Unpersönliche Anrede. Ihr echter Anbieter kennt Ihren Namen.',
 				3 => 'Zeitdruck: „innerhalb von 24 Stunden“ soll zum schnellen Klick verleiten.',
 				4 => 'Der Link führt zu „m365-speicher-warnung.com“ und nicht zu microsoft.com.',
 			),
@@ -54,7 +54,7 @@ function meit_phishing_items() {
 			'explain'   => 'Den Code haben Sie selbst ausgelöst: Er kommt genau in dem Moment, in dem Sie sich anmelden, enthält keinen Link und verlangt nichts. Aber Achtung: Kommt so ein Code, ohne dass Sie sich angemeldet haben, kennt jemand Ihr Passwort. Dann sofort das Passwort ändern und die Bank verständigen.',
 			'flags'     => array(
 				1 => 'Passt genau zu dem, was Sie gerade selbst getan haben.',
-				2 => 'Kein Link, keine Aufforderung – nur der Hinweis, den Code für sich zu behalten.',
+				2 => 'Kein Link, keine Aufforderung, nur der Hinweis, den Code für sich zu behalten.',
 			),
 		),
 		array(
@@ -68,12 +68,12 @@ function meit_phishing_items() {
 			'subject'   => 'Kurze Bitte – dringend',
 			'body'      => "Hallo,\n\nbist du gerade am Platz? [[2|Ich sitze in einem Termin und kann nicht telefonieren.]] [[3|Wir müssen heute noch eine Anzahlung an einen neuen Lieferanten überweisen]], 18.400 Euro. Die Bankdaten schicke ich dir gleich.\n\n[[4|Bitte behandle das vertraulich und sprich vorerst mit niemandem darüber]] – das Projekt ist noch nicht offiziell.\n\nDanke dir!\nAndrea",
 			'title'     => 'Chef-Masche (CEO-Betrug)',
-			'explain'   => 'Betrüger geben sich als Geschäftsführung aus und setzen auf Respekt, Zeitdruck und Geheimhaltung. Wer gerade auf Reisen ist, steht oft öffentlich im Internet. Die Regel für jeden Betrieb: Zahlungen nur nach Rückruf unter der bekannten Nummer – nie auf Zuruf per Mail.',
+			'explain'   => 'Betrüger geben sich als Geschäftsführung aus und setzen auf Respekt, Zeitdruck und Geheimhaltung. Wer gerade auf Reisen ist, steht oft öffentlich im Internet. Die Regel für jeden Betrieb: Zahlungen nur nach Rückruf unter der bekannten Nummer, nie auf Zuruf per Mail.',
 			'flags'     => array(
 				1 => 'Private Gmail-Adresse statt der Firmenadresse.',
-				2 => 'Angeblich nicht erreichbar – damit Sie nicht zurückrufen.',
+				2 => 'Angeblich nicht erreichbar, damit Sie nicht zurückrufen.',
 				3 => 'Ungewöhnliche, dringende Zahlung an einen neuen Empfänger, kurz vor dem Wochenende.',
-				4 => 'Aufforderung zur Geheimhaltung – damit niemand nachfragt.',
+				4 => 'Aufforderung zur Geheimhaltung, damit niemand nachfragt.',
 			),
 		),
 		array(
@@ -85,10 +85,10 @@ function meit_phishing_items() {
 			'time'      => 'Heute, 10:03',
 			'body'      => 'Ihr Paket konnte nicht zugestellt werden. [[2|Bitte bezahlen Sie die offene Zollgebühr von 1,99 € innerhalb von 48 Std.]], sonst geht die Sendung zurück: [[3|https://post-zustellung-at.top/z/8Hk2]]',
 			'title'     => 'Paket-SMS mit Mini-Gebühr',
-			'explain'   => 'Der kleine Betrag soll harmlos wirken. Auf der Seite geben Sie Ihre Kreditkartendaten ein – und die werden danach für weit höhere Abbuchungen missbraucht. Den Stand einer Sendung prüfen Sie immer direkt in der App oder auf der Website des Paketdienstes, nie über einen Link aus einer SMS.',
+			'explain'   => 'Der kleine Betrag soll harmlos wirken. Auf der Seite geben Sie Ihre Kreditkartendaten ein. Diese werden danach für weit höhere Abbuchungen missbraucht. Den Stand einer Sendung prüfen Sie immer direkt in der App oder auf der Website des Paketdienstes, nie über einen Link aus einer SMS.',
 			'flags'     => array(
 				1 => 'Unbekannte ausländische Handynummer als Absender.',
-				2 => 'Kleiner Betrag mit kurzer Frist – typisch für Betrugs-SMS.',
+				2 => 'Kleiner Betrag mit kurzer Frist: typisch für Betrugs-SMS.',
 				3 => 'Die Adresse endet auf „.top“ und gehört nicht zum Paketdienst.',
 			),
 		),
@@ -106,7 +106,7 @@ function meit_phishing_items() {
 			'link_url'  => '[[4|https://www.tintolino-shop.at/konto/bestellungen]]',
 			'sign'      => 'Ihr Tintolino-Team',
 			'title'     => 'Echte Versandbestätigung',
-			'explain'   => 'Die Nachricht bezieht sich auf eine Bestellung, die Sie wirklich aufgegeben haben – mit Bestellnummer und Artikel. Sie verlangt kein Geld und keine Daten, und Absender und Link gehören zur Domain des Shops. Im Zweifel prüfen Sie die Sendung direkt in Ihrem Kundenkonto.',
+			'explain'   => 'Die Nachricht bezieht sich mit Bestellnummer und Artikel auf eine Bestellung, die Sie wirklich aufgegeben haben. Sie verlangt kein Geld und keine Daten, und Absender und Link gehören zur Domain des Shops. Im Zweifel prüfen Sie die Sendung direkt in Ihrem Kundenkonto.',
 			'flags'     => array(
 				1 => 'Absender-Domain gehört zu dem Shop, bei dem Sie bestellt haben.',
 				2 => 'Konkrete Bestellnummer und genau der Artikel, den Sie bestellt haben.',
@@ -126,9 +126,9 @@ function meit_phishing_items() {
 			'body'      => "Sehr geehrte Damen und Herren,\n\nwir haben unsere Hausbank gewechselt. [[2|Bitte überweisen Sie offene und künftige Rechnungen ab sofort nur noch auf unser neues Konto]]:\n\nIBAN: [[3|LT45 3250 0674 1287 9063]]\n\nDie offene Rechnung Nr. 2026-1187 über 2.340,00 € bitten wir bis Freitag zu begleichen.",
 			'sign'      => "Freundliche Grüße\nSabine Huber, Buchhaltung",
 			'title'     => 'Geänderte Bankdaten (Rechnungsbetrug)',
-			'explain'   => 'Bei dieser Masche lesen Betrüger oft wochenlang mit und schlagen zu, wenn eine echte Rechnung offen ist. Die Absender-Domain unterscheidet sich nur in zwei Buchstaben. Neue Bankdaten deshalb immer telefonisch bestätigen lassen – unter der Nummer, die Sie schon kennen, nicht unter der aus der Mail.',
+			'explain'   => 'Bei dieser Masche lesen Betrüger oft wochenlang mit und schlagen zu, wenn eine echte Rechnung offen ist. Die Absender-Domain unterscheidet sich nur in zwei Buchstaben. Neue Bankdaten deshalb immer telefonisch bestätigen lassen, und zwar unter der Nummer, die Sie schon kennen, nicht unter der aus der Mail.',
 			'flags'     => array(
-				1 => 'Die Domain endet auf „.co“ statt „.at“ – ein winziger, gewollter Unterschied.',
+				1 => 'Die Domain endet auf „.co“ statt „.at“. Der Unterschied ist winzig und gewollt.',
 				2 => 'Aufforderung, Zahlungen auf ein neues Konto umzuleiten.',
 				3 => 'Ausländisches Konto (LT = Litauen) für einen Lieferanten aus der Region.',
 			),
@@ -149,9 +149,9 @@ function meit_phishing_items() {
 			'title'     => 'Falsche Steuer-Rückerstattung',
 			'explain'   => 'Geld-Versprechen im Namen von Behörden sind ein Klassiker. Echte Bescheide finden Sie in Ihrer FinanzOnline-Databox, die Sie selbst über die bekannte Adresse aufrufen. Für eine Rückerstattung braucht das Finanzamt keine Kreditkartendaten.',
 			'flags'     => array(
-				1 => 'Die Adresse endet auf „.info“ – österreichische Behörden verwenden „.gv.at“.',
+				1 => 'Die Adresse endet auf „.info“. Österreichische Behörden verwenden „.gv.at“.',
 				2 => 'Unerwartetes Geld als Köder.',
-				3 => 'Kreditkartendaten für eine Rückerstattung – das verlangt keine Behörde.',
+				3 => 'Kreditkartendaten für eine Rückerstattung verlangt keine Behörde.',
 				4 => 'Der Link führt auf eine fremde Seite statt zu finanzonline.bmf.gv.at.',
 			),
 		),
@@ -169,11 +169,11 @@ function meit_phishing_items() {
 			'link_url'  => '[[4|https://www.quellbach-net.at/meinkonto]]',
 			'sign'      => 'Ihr Quellbach-Net-Team',
 			'title'     => 'Echte Rechnungs-Info',
-			'explain'   => 'Die Mail passt zu einem Vertrag, den Sie wirklich haben, nennt Sie beim Namen, verlangt nichts und setzt keine Frist. Absender und Link gehören zur selben Domain. Tipp: Öffnen Sie das Kundenkonto trotzdem lieber über Ihr Lesezeichen – dann sind Sie auch bei perfekten Fälschungen auf der sicheren Seite.',
+			'explain'   => 'Die Mail passt zu einem Vertrag, den Sie wirklich haben, nennt Sie beim Namen, verlangt nichts und setzt keine Frist. Absender und Link gehören zur selben Domain. Tipp: Öffnen Sie das Kundenkonto trotzdem lieber über Ihr Lesezeichen. Dann sind Sie auch bei perfekten Fälschungen auf der sicheren Seite.',
 			'flags'     => array(
 				1 => 'Absender-Domain passt zu Ihrem Anbieter.',
 				2 => 'Persönliche Anrede mit Ihrem Namen.',
-				3 => 'Keine Zahlungsaufforderung, keine Frist – alles läuft wie gewohnt.',
+				3 => 'Keine Zahlungsaufforderung, keine Frist. Alles läuft wie gewohnt.',
 				4 => 'Der Link führt auf dieselbe Domain wie der Absender.',
 			),
 		),
@@ -190,11 +190,11 @@ function meit_phishing_items() {
 			'attachment' => '[[4|Forderung_47112.zip]]',
 			'att_size'   => '182 KB',
 			'title'      => 'Gefälschte Mahnung mit Schadsoftware',
-			'explain'    => 'Angst vor dem Gericht soll Sie zum Öffnen bringen. Im verschlüsselten ZIP steckt meist Schadsoftware – das Kennwort sorgt dafür, dass der Virenschutz nicht hineinsehen kann. Eine echte Forderung lässt sich in Ruhe prüfen: Haben Sie bei diesem Unternehmen überhaupt etwas offen?',
+			'explain'    => 'Angst vor dem Gericht soll Sie zum Öffnen bringen. Im verschlüsselten ZIP steckt meist Schadsoftware. Das Kennwort sorgt dafür, dass der Virenschutz nicht hineinsehen kann. Eine echte Forderung lässt sich in Ruhe prüfen: Haben Sie bei diesem Unternehmen überhaupt etwas offen?',
 			'flags'      => array(
 				1 => 'Unbekannter Absender mit beliebig klingender Adresse.',
 				2 => 'Drohung und sehr kurze Frist.',
-				3 => 'Kennwort für den Anhang – damit Schutzprogramme den Inhalt nicht prüfen können.',
+				3 => 'Kennwort für den Anhang, damit Schutzprogramme den Inhalt nicht prüfen können.',
 				4 => 'ZIP-Datei im Anhang: ein häufiger Träger für Schadsoftware.',
 			),
 		),
@@ -279,23 +279,23 @@ function meit_render_phishing_test( $a ) {
 		'ratings' => array(
 			array(
 				'min'   => $total,
-				'title' => __( 'Hervorragend – Sie lassen sich nicht reinlegen.', 'meit' ),
+				'title' => __( 'Hervorragend: Sie lassen sich nicht reinlegen.', 'meit' ),
 				'text'  => __( 'Alle Nachrichten richtig eingeordnet. Bleiben Sie wachsam: Angreifer werden laufend besser, und im Alltag fehlt oft die Ruhe, die Sie hier hatten.', 'meit' ),
 			),
 			array(
 				'min'   => $total - 2,
-				'title' => __( 'Sehr gut – mit kleinen Lücken.', 'meit' ),
-				'text'  => __( 'Sie erkennen die meisten Fallen. Schauen Sie sich die Nachrichten, bei denen es nicht geklappt hat, noch einmal an – genau solche Lücken nutzen Angreifer aus.', 'meit' ),
+				'title' => __( 'Sehr gut, mit kleinen Lücken.', 'meit' ),
+				'text'  => __( 'Sie erkennen die meisten Fallen. Schauen Sie sich die Nachrichten, bei denen es nicht geklappt hat, noch einmal an. Genau solche Lücken nutzen Angreifer aus.', 'meit' ),
 			),
 			array(
 				'min'   => (int) ceil( $total / 2 ),
-				'title' => __( 'Vorsicht – einige Fallen wären zugeschnappt.', 'meit' ),
+				'title' => __( 'Vorsicht: Einige Fallen wären zugeschnappt.', 'meit' ),
 				'text'  => __( 'Mit den Regeln unten erkennen Sie die meisten Betrugsversuche. Für Ihr Team lohnt sich eine kurze Schulung mit echten Beispielen.', 'meit' ),
 			),
 			array(
 				'min'   => 0,
 				'title' => __( 'Hier besteht Nachholbedarf.', 'meit' ),
-				'text'  => __( 'Keine Sorge – genau dafür gibt es diesen Test. Die fünf Regeln unten helfen sofort. Und wenn es in Ihrem Betrieb anderen ähnlich geht, schulen wir Ihr Team gerne.', 'meit' ),
+				'text'  => __( 'Keine Sorge, genau dafür gibt es diesen Test. Die fünf Regeln unten helfen sofort. Und wenn es in Ihrem Betrieb anderen ähnlich geht, schulen wir Ihr Team gerne.', 'meit' ),
 			),
 		),
 	);
@@ -416,7 +416,7 @@ function meit_render_phishing_test( $a ) {
 								<button type="button" class="meit-phish__choice meit-phish__choice--phish" data-pick="phish"><?php echo meit_icon( 'hook' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Phishing', 'meit' ); ?></button>
 							</div>
 							<?php if ( ! $is_sms && $it['link_text'] ) : ?>
-								<p class="meit-phish__hint"><?php echo meit_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Tipp: Zeigen Sie mit der Maus auf den Link (am Handy antippen) – so sehen Sie, wohin er führt.', 'meit' ); ?></p>
+								<p class="meit-phish__hint"><?php echo meit_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Tipp: Zeigen Sie mit der Maus auf den Link (am Handy antippen). So sehen Sie, wohin er führt.', 'meit' ); ?></p>
 							<?php endif; ?>
 						</div>
 						<details class="meit-phish__solution">
@@ -460,10 +460,10 @@ function meit_render_phishing_test( $a ) {
 		<div class="meit-phish__rules">
 			<p class="meit-phish__rules-title"><?php esc_html_e( 'Fünf Regeln, die vor den meisten Fallen schützen', 'meit' ); ?></p>
 			<ol>
-				<li><?php esc_html_e( 'Absender genau lesen – vor allem den Teil nach dem @.', 'meit' ); ?></li>
+				<li><?php esc_html_e( 'Absender genau lesen, vor allem den Teil nach dem @.', 'meit' ); ?></li>
 				<li><?php esc_html_e( 'Vor dem Klick auf den Link zeigen (am Handy lange drücken) und das Ziel prüfen.', 'meit' ); ?></li>
 				<li><?php esc_html_e( 'Zeitdruck, Drohungen und Geheimhaltung sind Alarmzeichen.', 'meit' ); ?></li>
-				<li><?php esc_html_e( 'Zahlungen, Bankdaten und Passwörter nie auf Zuruf – immer über einen bekannten Weg rückfragen.', 'meit' ); ?></li>
+				<li><?php esc_html_e( 'Zahlungen, Bankdaten und Passwörter nie auf Zuruf. Immer über einen bekannten Weg rückfragen.', 'meit' ); ?></li>
 				<li><?php esc_html_e( 'Doch geklickt? Sofort melden. Je früher die IT Bescheid weiß, desto kleiner der Schaden.', 'meit' ); ?></li>
 			</ol>
 		</div>

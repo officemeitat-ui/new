@@ -40,7 +40,7 @@ function meit_render_passwort_check( $a ) {
 		(array) $a,
 		array(
 			'title'     => 'Wie sicher ist Ihr Passwort?',
-			'intro'     => 'Tippen Sie ein Passwort ein und sehen Sie sofort, wie lange ein Angreifer bräuchte, um es zu knacken – und was es stärker macht.',
+			'intro'     => 'Tippen Sie ein Passwort ein und sehen Sie sofort, wie lange ein Angreifer bräuchte, um es zu knacken, und was es stärker macht.',
 			'level'     => 2,
 			'generator' => true,
 		)
@@ -95,7 +95,7 @@ function meit_render_passwort_check( $a ) {
 				</ul>
 				<ul class="meit-pw__tips" data-pw-tips></ul>
 				<p class="screen-reader-text" role="status" aria-live="polite" data-pw-live></p>
-				<p class="meit-pw__assume"><?php esc_html_e( 'Annahme: 10 Milliarden Versuche pro Sekunde – so schnell lassen sich gestohlene, schwach gespeicherte Passwörter mit moderner Hardware durchprobieren. Viele Online-Dienste bremsen Angreifer stärker; die Schätzung zeigt den ungünstigen Fall. Ein Passwort, das schon einmal in einem Datenleck aufgetaucht ist, gilt immer als unsicher.', 'meit' ); ?></p>
+				<p class="meit-pw__assume"><?php esc_html_e( 'Annahme: 10 Milliarden Versuche pro Sekunde. So schnell lassen sich gestohlene, schwach gespeicherte Passwörter mit moderner Hardware durchprobieren. Viele Online-Dienste bremsen Angreifer stärker; die Schätzung zeigt den ungünstigen Fall. Ein Passwort, das schon einmal in einem Datenleck aufgetaucht ist, gilt immer als unsicher.', 'meit' ); ?></p>
 			</div>
 			<p class="meit-pw__nojs"><?php esc_html_e( 'Für den Passwort-Check bitte JavaScript aktivieren. Die wichtigsten Regeln stehen gleich darunter.', 'meit' ); ?></p>
 		</div>
@@ -104,10 +104,10 @@ function meit_render_passwort_check( $a ) {
 			<div class="meit-pw__gen" data-pw-gen>
 				<p class="meit-pw__eyebrow meit-pw__eyebrow--light"><?php echo meit_icon( 'sparkles' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Passphrasen-Generator', 'meit' ); ?></p>
 				<<?php echo esc_attr( $sub ); ?> class="meit-pw__gen-title"><?php esc_html_e( 'Lieber gleich eine starke Passphrase?', 'meit' ); ?></<?php echo esc_attr( $sub ); ?>>
-				<p class="meit-pw__gen-lead"><?php esc_html_e( 'Mehrere zufällige Wörter sind leichter zu merken als „X7#q!fZ“ – und trotzdem sehr schwer zu knacken. Ideal als Hauptpasswort für den Passwort-Manager.', 'meit' ); ?></p>
+				<p class="meit-pw__gen-lead"><?php esc_html_e( 'Mehrere zufällige Wörter sind leichter zu merken als „X7#q!fZ“ und trotzdem sehr schwer zu knacken. Ideal als Hauptpasswort für den Passwort-Manager.', 'meit' ); ?></p>
 				<div class="meit-pw__phrase-box">
 					<p class="meit-pw__phrase" data-pw-phrase aria-live="polite">Tanne-Kompass-Wolke-Geige-Laterne-Ofen-73</p>
-					<p class="meit-pw__phrase-note" data-pw-example><?php esc_html_e( 'Beispiel – bitte nicht verwenden.', 'meit' ); ?></p>
+					<p class="meit-pw__phrase-note" data-pw-example><?php esc_html_e( 'Beispiel, bitte nicht verwenden.', 'meit' ); ?></p>
 				</div>
 				<div class="meit-pw__gen-controls meit-pw__js">
 					<div class="meit-pw__row">
@@ -157,7 +157,7 @@ function meit_render_passwort_check( $a ) {
 		</li>
 		<li>
 			<strong><?php esc_html_e( 'Zwei-Faktor-Anmeldung einschalten', 'meit' ); ?></strong>
-			<span><?php esc_html_e( 'Dann reicht ein gestohlenes Passwort allein nicht mehr – besonders wichtig bei E-Mail und Microsoft 365.', 'meit' ); ?></span>
+			<span><?php esc_html_e( 'Dann reicht ein gestohlenes Passwort allein nicht mehr. Besonders wichtig ist das bei E-Mail und Microsoft 365.', 'meit' ); ?></span>
 			<?php if ( ! empty( $lex['mfa'] ) ) : ?>
 				<a href="<?php echo esc_url( $lex['mfa'] ); ?>"><?php esc_html_e( 'Zwei-Faktor einfach erklärt', 'meit' ); ?></a>
 			<?php endif; ?>
@@ -202,7 +202,7 @@ add_action(
 					),
 					'intro'     => array(
 						'type'    => 'string',
-						'default' => 'Tippen Sie ein Passwort ein und sehen Sie sofort, wie lange ein Angreifer bräuchte, um es zu knacken – und was es stärker macht.',
+						'default' => 'Tippen Sie ein Passwort ein und sehen Sie sofort, wie lange ein Angreifer bräuchte, um es zu knacken, und was es stärker macht.',
 					),
 					'level'     => array(
 						'type'    => 'number',

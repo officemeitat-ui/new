@@ -427,7 +427,7 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 	if ( array() === $recs ) {
 		$it['status']  = 'bad';
 		$it['label']   = __( 'Fehlt', 'meit' );
-		$it['summary'] = __( 'Es gibt keinen SPF-Eintrag. Empfänger können nicht prüfen, ob eine Mail mit Ihrer Absenderadresse von einem erlaubten Server kommt – Fälschungen fallen so kaum auf.', 'meit' );
+		$it['summary'] = __( 'Es gibt keinen SPF-Eintrag. Empfänger können nicht prüfen, ob eine Mail mit Ihrer Absenderadresse von einem erlaubten Server kommt. Fälschungen fallen so kaum auf.', 'meit' );
 		if ( ! $sends ) {
 			$it['fix']    = __( 'Wenn über diese Domain keine E-Mails verschickt werden, sagen Sie das mit diesem Eintrag ausdrücklich:', 'meit' );
 			$it['record'] = array( $domain, 'TXT', 'v=spf1 -all' );
@@ -447,7 +447,7 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 		$it['status']  = 'bad';
 		$it['label']   = __( 'Fehlerhaft', 'meit' );
 		/* translators: %d: Anzahl SPF-Einträge */
-		$it['summary'] = sprintf( __( 'Es gibt %d SPF-Einträge. Erlaubt ist genau einer – bei mehreren werten Empfänger SPF als Fehler, und der Schutz fällt ganz weg.', 'meit' ), count( $recs ) );
+		$it['summary'] = sprintf( __( 'Es gibt %d SPF-Einträge. Erlaubt ist genau einer. Bei mehreren werten Empfänger SPF als Fehler, und der Schutz fällt ganz weg.', 'meit' ), count( $recs ) );
 		$it['fix']     = __( 'Fassen Sie die Einträge zu einem einzigen zusammen: ein „v=spf1“ am Anfang, alle Angaben dazwischen, ein „-all“ oder „~all“ am Ende.', 'meit' );
 		return $it;
 	}
@@ -497,10 +497,10 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 	if ( $st['lookups'] > 10 ) {
 		$bad[]         = 'lookups';
 		/* translators: %d: Anzahl DNS-Abfragen */
-		$it['notes'][] = array( 'bad', sprintf( __( 'Der Eintrag braucht %d DNS-Abfragen, erlaubt sind höchstens 10. Empfänger werten SPF dann als Fehler – er wirkt für niemanden. Abhilfe: nicht mehr genutzte Dienste entfernen oder Angaben zusammenfassen.', 'meit' ), $st['lookups'] ) );
+		$it['notes'][] = array( 'bad', sprintf( __( 'Der Eintrag braucht %d DNS-Abfragen, erlaubt sind höchstens 10. Empfänger werten SPF dann als Fehler. Er wirkt damit für niemanden. Abhilfe: nicht mehr genutzte Dienste entfernen oder Angaben zusammenfassen.', 'meit' ), $st['lookups'] ) );
 	} elseif ( $st['lookups'] >= 8 ) {
 		/* translators: %d: Anzahl DNS-Abfragen */
-		$it['notes'][] = array( 'warn', sprintf( __( '%d von höchstens 10 DNS-Abfragen sind belegt – nur wenig Reserve für weitere Dienste.', 'meit' ), $st['lookups'] ) );
+		$it['notes'][] = array( 'warn', sprintf( __( '%d von höchstens 10 DNS-Abfragen sind belegt. Es bleibt nur wenig Reserve für weitere Dienste.', 'meit' ), $st['lookups'] ) );
 	} elseif ( $st['lookups'] > 0 ) {
 		/* translators: %d: Anzahl DNS-Abfragen */
 		$it['notes'][] = array( 'info', sprintf( __( '%d von höchstens 10 erlaubten DNS-Abfragen belegt.', 'meit' ), $st['lookups'] ) );
@@ -527,7 +527,7 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 	if ( $st['unknown'] ) {
 		$warn[]        = 'unknown';
 		/* translators: %s: unbekannte Angaben */
-		$it['notes'][] = array( 'warn', sprintf( __( 'Unbekannte Angabe: %s – vermutlich ein Tippfehler.', 'meit' ), implode( ' ', array_slice( array_unique( $st['unknown'] ), 0, 5 ) ) ) );
+		$it['notes'][] = array( 'warn', sprintf( __( 'Unbekannte Angabe: %s (vermutlich ein Tippfehler).', 'meit' ), implode( ' ', array_slice( array_unique( $st['unknown'] ), 0, 5 ) ) ) );
 	}
 	if ( $st['macros'] ) {
 		$it['notes'][] = array( 'info', __( 'Enthält Makros (%{…}). Diese Teile prüft der Check nicht.', 'meit' ) );
@@ -610,7 +610,7 @@ function meit_mailcheck_check_dmarc( $dns, $domain, $sends ) {
 	if ( array() === $recs ) {
 		$it['status']  = 'bad';
 		$it['label']   = __( 'Fehlt', 'meit' );
-		$it['summary'] = __( 'Es gibt keinen DMARC-Eintrag. Damit entscheidet jeder Empfänger selbst, was mit gefälschten Mails in Ihrem Namen passiert – oft landen sie trotzdem im Posteingang. Und Sie erfahren nicht davon.', 'meit' );
+		$it['summary'] = __( 'Es gibt keinen DMARC-Eintrag. Damit entscheidet jeder Empfänger selbst, was mit gefälschten Mails in Ihrem Namen passiert. Oft landen sie trotzdem im Posteingang. Und Sie erfahren nicht davon.', 'meit' );
 		if ( $sends ) {
 			$it['fix']    = __( 'Starten Sie mit „p=none“ (nur beobachten) und Berichten an ein eigenes Postfach. Zeigen die Berichte nach ein paar Wochen, dass alle eigenen Mails sauber ankommen, stellen Sie schrittweise auf „p=quarantine“ und dann „p=reject“ um. Das Berichts-Postfach vorher anlegen.', 'meit' );
 			$it['record'] = array( '_dmarc.' . $domain, 'TXT', 'v=DMARC1; p=none; rua=mailto:dmarc@' . $domain );
@@ -625,7 +625,7 @@ function meit_mailcheck_check_dmarc( $dns, $domain, $sends ) {
 		$it['status']  = 'bad';
 		$it['label']   = __( 'Fehlerhaft', 'meit' );
 		/* translators: %d: Anzahl DMARC-Einträge */
-		$it['summary'] = sprintf( __( 'Es gibt %d DMARC-Einträge. Erlaubt ist genau einer – bei mehreren ignorieren Empfänger DMARC.', 'meit' ), count( $recs ) );
+		$it['summary'] = sprintf( __( 'Es gibt %d DMARC-Einträge. Erlaubt ist genau einer. Bei mehreren ignorieren Empfänger DMARC.', 'meit' ), count( $recs ) );
 		$it['fix']     = __( 'Löschen Sie alle bis auf einen Eintrag und übernehmen Sie die gewünschten Angaben in diesen.', 'meit' );
 		return $it;
 	}
@@ -647,7 +647,7 @@ function meit_mailcheck_check_dmarc( $dns, $domain, $sends ) {
 
 	if ( $inherited ) {
 		/* translators: %s: übergeordnete Domain */
-		$it['notes'][] = array( 'info', sprintf( __( 'Kein eigener Eintrag – es gilt der Eintrag der übergeordneten Domain %s.', 'meit' ), $found ) );
+		$it['notes'][] = array( 'info', sprintf( __( 'Kein eigener Eintrag: Es gilt der Eintrag der übergeordneten Domain %s.', 'meit' ), $found ) );
 	}
 
 	if ( '' === $policy ) {
@@ -657,9 +657,9 @@ function meit_mailcheck_check_dmarc( $dns, $domain, $sends ) {
 	} elseif ( 'none' === $policy ) {
 		$it['status']  = 'warn';
 		$it['label']   = __( 'Nur Beobachtung', 'meit' );
-		$it['summary'] = __( 'DMARC ist eingerichtet, steht aber auf „p=none“: Empfänger melden Fälschungen nur, stellen sie aber trotzdem zu. Ein guter erster Schritt – das Ziel ist „quarantine“ oder „reject“.', 'meit' );
+		$it['summary'] = __( 'DMARC ist eingerichtet, steht aber auf „p=none“: Empfänger melden Fälschungen nur, stellen sie aber trotzdem zu. Das ist ein guter erster Schritt. Ziel ist „quarantine“ oder „reject“.', 'meit' );
 		if ( $sends ) {
-			$it['notes'][] = array( 'info', __( 'Für Großversender (ab etwa 5.000 Mails am Tag an Gmail- oder Outlook.com-Adressen) verlangen Google und Microsoft mindestens DMARC mit „p=none“ – das ist erfüllt.', 'meit' ) );
+			$it['notes'][] = array( 'info', __( 'Für Großversender (ab etwa 5.000 Mails am Tag an Gmail- oder Outlook.com-Adressen) verlangen Google und Microsoft mindestens DMARC mit „p=none“. Das ist erfüllt.', 'meit' ) );
 		}
 	} elseif ( 'quarantine' === $policy ) {
 		$it['status']  = 'good';
@@ -683,18 +683,18 @@ function meit_mailcheck_check_dmarc( $dns, $domain, $sends ) {
 			/* translators: %s: Adressen */
 			$it['notes'][] = array( 'good', sprintf( __( 'Berichte gehen an: %s', 'meit' ), implode( ', ', $rua ) ) );
 		} elseif ( $sends ) {
-			$it['notes'][] = array( 'warn', __( 'Keine Berichtsadresse („rua“): Sie erfahren nicht, welche Server in Ihrem Namen senden – und merken Fehler erst, wenn Mails fehlen.', 'meit' ) );
+			$it['notes'][] = array( 'warn', __( 'Keine Berichtsadresse („rua“): Sie erfahren nicht, welche Server in Ihrem Namen senden, und merken Fehler erst, wenn Mails fehlen.', 'meit' ) );
 		}
 		if ( isset( $tags['pct'] ) && is_numeric( $tags['pct'] ) && (int) $tags['pct'] < 100 && 'none' !== $policy ) {
 			/* translators: %d: Prozent */
-			$it['notes'][] = array( 'warn', sprintf( __( '„pct=%d“: Ältere Empfänger wenden die Regel nur auf einen Teil der Mails an. Im aktuellen DMARC-Standard (RFC 9989) ist „pct“ gestrichen – besser weglassen.', 'meit' ), (int) $tags['pct'] ) );
+			$it['notes'][] = array( 'warn', sprintf( __( '„pct=%d“: Ältere Empfänger wenden die Regel nur auf einen Teil der Mails an. Im aktuellen DMARC-Standard (RFC 9989) ist „pct“ gestrichen. Besser weglassen.', 'meit' ), (int) $tags['pct'] ) );
 		}
 		if ( isset( $tags['t'] ) && 'y' === strtolower( $tags['t'] ) && 'none' !== $policy ) {
 			$it['notes'][] = array( 'info', __( 'Testmodus („t=y“): Empfänger wenden die Regel nur abgeschwächt an.', 'meit' ) );
 		}
 		if ( ! $inherited && isset( $tags['sp'] ) && 'none' === strtolower( $tags['sp'] ) && 'none' !== $policy ) {
 			/* translators: %s: Beispiel-Subdomain */
-			$it['notes'][] = array( 'warn', sprintf( __( '„sp=none“: Subdomains sind nicht geschützt – Absender wie %s ließen sich weiter fälschen.', 'meit' ), 'rechnung.' . $domain ) );
+			$it['notes'][] = array( 'warn', sprintf( __( '„sp=none“: Subdomains sind nicht geschützt. Absender wie %s ließen sich weiter fälschen.', 'meit' ), 'rechnung.' . $domain ) );
 		}
 		if ( ( isset( $tags['adkim'] ) && 's' === strtolower( $tags['adkim'] ) ) || ( isset( $tags['aspf'] ) && 's' === strtolower( $tags['aspf'] ) ) ) {
 			$it['notes'][] = array( 'info', __( 'Strenge Zuordnung (adkim/aspf=s): Absender-Domain und geprüfte Domain müssen genau übereinstimmen, Subdomains zählen nicht.', 'meit' ) );
@@ -824,14 +824,14 @@ function meit_mailcheck_check_dkim( $dns, $domain, $selector, $provider, $sends 
 		if ( count( $weak ) === count( $active ) ) {
 			$it['status']  = 'warn';
 			$it['label']   = __( 'Schlüssel zu kurz', 'meit' );
-			$it['summary'] = __( 'DKIM ist eingerichtet, der Schlüssel ist aber kürzer als 2048 Bit. Der Standard (RFC 8301) empfiehlt mindestens 2048 Bit – ein neuer Schlüssel lässt sich beim Mail-Anbieter meist mit wenigen Klicks erzeugen.', 'meit' );
+			$it['summary'] = __( 'DKIM ist eingerichtet, der Schlüssel ist aber kürzer als 2048 Bit. Der Standard (RFC 8301) empfiehlt mindestens 2048 Bit. Ein neuer Schlüssel lässt sich beim Mail-Anbieter meist mit wenigen Klicks erzeugen.', 'meit' );
 		} else {
 			$it['status']  = 'good';
 			$it['label']   = __( 'Gefunden', 'meit' );
 			$it['summary'] = __( 'Ihre Mails können eine digitale Unterschrift tragen. Empfänger erkennen damit, dass eine Mail wirklich von Ihnen kommt und unterwegs nicht verändert wurde.', 'meit' );
 			if ( $weak ) {
 				/* translators: %s: Selektoren */
-				$it['notes'][] = array( 'warn', sprintf( __( 'Kürzer als 2048 Bit: %s – bei Gelegenheit erneuern.', 'meit' ), implode( ', ', $weak ) ) );
+				$it['notes'][] = array( 'warn', sprintf( __( 'Kürzer als 2048 Bit: %s. Bei Gelegenheit erneuern.', 'meit' ), implode( ', ', $weak ) ) );
 			}
 		}
 		$it['notes'][] = array( 'info', __( 'Ob jede einzelne Mail tatsächlich unterschrieben wird, zeigt nur ein Blick in den Kopf einer gesendeten Mail (DKIM-Signature).', 'meit' ) );
@@ -846,12 +846,12 @@ function meit_mailcheck_check_dkim( $dns, $domain, $selector, $provider, $sends 
 	if ( 'Microsoft 365' === $provider && '' === $selector ) {
 		$it['status']  = 'warn';
 		$it['label']   = __( 'Vermutlich aus', 'meit' );
-		$it['summary'] = __( 'Bei Microsoft 365 heißen die DKIM-Einträge „selector1“ und „selector2“ – sie fehlen. Dann ist DKIM für diese Domain sehr wahrscheinlich nicht eingeschaltet.', 'meit' );
-		$it['fix']     = __( 'DKIM wird im Microsoft Defender-Portal bei den Einstellungen zur E-Mail-Authentifizierung eingeschaltet. Vorher kommen zwei CNAME-Einträge (selector1 und selector2) in die DNS-Verwaltung Ihrer Domain – die genauen Werte zeigt Microsoft dort an.', 'meit' );
+		$it['summary'] = __( 'Bei Microsoft 365 heißen die DKIM-Einträge „selector1“ und „selector2“. Diese Einträge fehlen. Dann ist DKIM für diese Domain sehr wahrscheinlich nicht eingeschaltet.', 'meit' );
+		$it['fix']     = __( 'DKIM wird im Microsoft Defender-Portal bei den Einstellungen zur E-Mail-Authentifizierung eingeschaltet. Vorher kommen zwei CNAME-Einträge (selector1 und selector2) in die DNS-Verwaltung Ihrer Domain. Die genauen Werte zeigt Microsoft dort an.', 'meit' );
 	} elseif ( 'Google Workspace' === $provider && '' === $selector ) {
 		$it['status']  = 'warn';
 		$it['label']   = __( 'Vermutlich aus', 'meit' );
-		$it['summary'] = __( 'Bei Google Workspace heißt der übliche DKIM-Eintrag „google“ – er fehlt. Dann ist DKIM für diese Domain sehr wahrscheinlich nicht eingerichtet.', 'meit' );
+		$it['summary'] = __( 'Bei Google Workspace heißt der übliche DKIM-Eintrag „google“. Dieser Eintrag fehlt. Dann ist DKIM für diese Domain sehr wahrscheinlich nicht eingerichtet.', 'meit' );
 		$it['fix']     = __( 'In der Google Admin-Konsole bei Gmail unter „E-Mail authentifizieren“ einen Schlüssel erzeugen, den angezeigten TXT-Eintrag in Ihre DNS-Verwaltung übernehmen und dann die Authentifizierung starten.', 'meit' );
 	} else {
 		$it['summary'] = __( 'Unter den üblichen Namen haben wir keinen DKIM-Schlüssel gefunden. DKIM kann trotzdem aktiv sein, wenn Ihr Anbieter einen eigenen Namen (Selektor) verwendet.', 'meit' );
@@ -982,7 +982,7 @@ function meit_mailcheck_run( $domain, $selector = '' ) {
 	} else {
 		$mx_item['label']   = __( 'Kein MX', 'meit' );
 		$mx_item['summary'] = $sends
-			? __( 'Es gibt keinen MX-Eintrag, an diese Domain lassen sich also keine Mails zustellen. Für eine reine Versand-Domain, etwa für Newsletter, kann das gewollt sein – Antworten an diese Absenderadresse kommen dann aber nicht an.', 'meit' )
+			? __( 'Es gibt keinen MX-Eintrag, an diese Domain lassen sich also keine Mails zustellen. Für eine reine Versand-Domain, etwa für Newsletter, kann das gewollt sein. Antworten an diese Absenderadresse kommen dann aber nicht an.', 'meit' )
 			: __( 'Es gibt keinen MX-Eintrag, die Domain empfängt also keine E-Mails. Für eine reine Website-Domain ist das in Ordnung.', 'meit' );
 	}
 	$r['provider'] = $provider;
@@ -1006,7 +1006,7 @@ function meit_mailcheck_run( $domain, $selector = '' ) {
 	}
 
 	if ( $dns->errors ) {
-		$r['notes'][] = __( 'Der DNS-Server hat nicht auf jede Abfrage geantwortet. Das Ergebnis kann unvollständig sein – bitte in ein paar Minuten noch einmal prüfen.', 'meit' );
+		$r['notes'][] = __( 'Der DNS-Server hat nicht auf jede Abfrage geantwortet. Das Ergebnis kann unvollständig sein. Bitte in ein paar Minuten noch einmal prüfen.', 'meit' );
 	}
 	if ( $dns->exhausted ) {
 		$r['notes'][] = __( 'Nicht alle Einträge konnten im Zeitrahmen geprüft werden. Das Ergebnis kann unvollständig sein.', 'meit' );
@@ -1048,7 +1048,7 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 			'cta_texts' => null,
 			'lights'    => null,
 			'info_icon' => 'mail',
-			'fix_hint'  => __( 'Manche Anbieter wollen beim Namen nur den vorderen Teil – etwa „_dmarc“ statt „_dmarc.firma.at“ oder „@“ für die Domain selbst. Änderungen im DNS wirken meist nach wenigen Minuten, manchmal erst nach Stunden.', 'meit' ),
+			'fix_hint'  => __( 'Manche Anbieter wollen beim Namen nur den vorderen Teil, etwa „_dmarc“ statt „_dmarc.firma.at“ oder „@“ für die Domain selbst. Änderungen im DNS wirken meist nach wenigen Minuten, manchmal erst nach Stunden.', 'meit' ),
 		)
 	);
 	$h_res  = 3 === (int) $args['level'] ? 'h4' : 'h3';
@@ -1059,7 +1059,7 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 		/* translators: %s: Domain */
 		'error'   => array( __( 'Keine Antwort vom DNS', 'meit' ), __( 'Für %s kam keine Antwort. Bitte in ein paar Minuten noch einmal versuchen.', 'meit' ) ),
 		/* translators: %s: Domain */
-		'missing' => array( __( 'Keine Einträge gefunden', 'meit' ), __( 'Für %s gibt es weder Mail- noch Website-Einträge. Bitte prüfen Sie die Schreibweise – zum Beispiel firma.at statt firma.com.', 'meit' ) ),
+		'missing' => array( __( 'Keine Einträge gefunden', 'meit' ), __( 'Für %s gibt es weder Mail- noch Website-Einträge. Bitte prüfen Sie die Schreibweise, zum Beispiel firma.at statt firma.com.', 'meit' ) ),
 	);
 	if ( isset( $empty[ $r['grade'] ] ) ) {
 		ob_start();
@@ -1075,12 +1075,12 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 	$verdicts = is_array( $args['verdicts'] ) ? $args['verdicts'] : array(
 		'good' => array( __( 'Gut geschützt', 'meit' ), __( 'Ihre Domain ist gut gegen Fälschung geschützt: Empfänger können prüfen, ob eine Mail wirklich von Ihnen kommt, und gefälschte Mails werden aussortiert.', 'meit' ), 'shield' ),
 		'warn' => array( __( 'Ausbaufähig', 'meit' ), __( 'Die Grundlagen sind da, aber noch nicht dicht: Gefälschte Mails in Ihrem Namen kommen je nach Empfänger noch durch, und eigene Mails landen leichter im Spam.', 'meit' ), 'shield-alert' ),
-		'bad'  => array( __( 'Fälschen leicht gemacht', 'meit' ), __( 'Betrüger können derzeit recht einfach E-Mails verschicken, die aussehen, als kämen sie von Ihnen – etwa gefälschte Rechnungen an Ihre Kunden. Das lässt sich mit ein paar DNS-Einträgen beheben.', 'meit' ), 'alert' ),
+		'bad'  => array( __( 'Fälschen leicht gemacht', 'meit' ), __( 'Betrüger können derzeit recht einfach E-Mails verschicken, die aussehen, als kämen sie von Ihnen. Das können etwa gefälschte Rechnungen an Ihre Kunden sein. Das lässt sich mit ein paar DNS-Einträgen beheben.', 'meit' ), 'alert' ),
 	);
 	if ( 'nomail' === $r['mode'] && ! is_array( $args['verdicts'] ) ) {
 		$verdicts['good'][1] = __( 'Diese Domain verschickt keine E-Mails und sagt das auch ausdrücklich. So kann niemand glaubwürdig in ihrem Namen Mails fälschen.', 'meit' );
-		$verdicts['warn'][1] = __( 'Diese Domain verschickt offenbar keine E-Mails. Damit niemand das ausnutzt, sollte sie das ausdrücklich sagen – mit zwei kurzen Einträgen.', 'meit' );
-		$verdicts['bad'][1]  = __( 'Diese Domain verschickt offenbar keine E-Mails, sagt das aber nicht. Betrüger können sie so für gefälschte Mails nutzen – zwei kurze Einträge schließen die Lücke.', 'meit' );
+		$verdicts['warn'][1] = __( 'Diese Domain verschickt offenbar keine E-Mails. Damit niemand das ausnutzt, sollte sie das mit zwei kurzen Einträgen ausdrücklich sagen.', 'meit' );
+		$verdicts['bad'][1]  = __( 'Diese Domain verschickt offenbar keine E-Mails, sagt das aber nicht. Betrüger können sie so für gefälschte Mails nutzen. Zwei kurze Einträge schließen die Lücke.', 'meit' );
 	}
 	$v = isset( $verdicts[ $r['grade'] ] ) ? $verdicts[ $r['grade'] ] : $verdicts['warn'];
 
@@ -1115,7 +1115,7 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 		),
 		'other' => array(
 			__( 'Wir richten SPF, DKIM und DMARC für Sie ein.', 'meit' ),
-			__( 'Sauber und Schritt für Schritt, ohne dass Ihre eigenen Mails hängen bleiben – für Microsoft 365, Google Workspace und andere Anbieter.', 'meit' ),
+			__( 'Sauber und Schritt für Schritt, ohne dass Ihre eigenen Mails hängen bleiben. Das geht bei Microsoft 365, Google Workspace und anderen Anbietern.', 'meit' ),
 			__( 'Einrichtung anfragen', 'meit' ),
 		),
 	);
@@ -1236,7 +1236,7 @@ function meit_mailcheck_handle( $input, $selector, $args = array() ) {
 		return array(
 			'ok'     => false,
 			'status' => 503,
-			'html'   => meit_mailcheck_render_message( __( 'Der E-Mail-Check ist auf diesem Server gerade nicht verfügbar. Rufen Sie uns gerne an – wir sehen uns Ihre Domain an.', 'meit' ) ),
+			'html'   => meit_mailcheck_render_message( __( 'Der E-Mail-Check ist auf diesem Server gerade nicht verfügbar. Rufen Sie uns gerne an, wir sehen uns Ihre Domain an.', 'meit' ) ),
 		);
 	}
 	$domain = meit_mailcheck_normalize( $input );
@@ -1258,7 +1258,7 @@ function meit_mailcheck_handle( $input, $selector, $args = array() ) {
 		return array(
 			'ok'     => false,
 			'status' => 429,
-			'html'   => meit_mailcheck_render_message( __( 'Für den Moment sind genug Prüfungen gelaufen. Bitte in einer Stunde noch einmal versuchen – oder rufen Sie uns an.', 'meit' ) ),
+			'html'   => meit_mailcheck_render_message( __( 'Für den Moment sind genug Prüfungen gelaufen. Bitte versuchen Sie es in einer Stunde noch einmal, oder rufen Sie uns an.', 'meit' ) ),
 		);
 	}
 	$result = meit_mailcheck_run( $domain, meit_mailcheck_selector( $selector ) );
@@ -1342,7 +1342,7 @@ function meit_render_mailcheck( $a ) {
 		</div>
 		<details class="meit-mc__more"<?php echo '' !== $sel ? ' open' : ''; ?>>
 			<summary><?php esc_html_e( 'Eigenen DKIM-Selektor prüfen (optional)', 'meit' ); ?></summary>
-			<label class="meit-mc__label meit-mc__label--small" for="<?php echo esc_attr( $uid ); ?>-sel"><?php esc_html_e( 'Selektor – steht im Mail-Kopf bei „DKIM-Signature“ nach „s=“', 'meit' ); ?></label>
+			<label class="meit-mc__label meit-mc__label--small" for="<?php echo esc_attr( $uid ); ?>-sel"><?php esc_html_e( 'Selektor (steht im Mail-Kopf bei „DKIM-Signature“ nach „s=“)', 'meit' ); ?></label>
 			<input id="<?php echo esc_attr( $uid ); ?>-sel" class="meit-mc__sel" name="dkim" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="63" placeholder="<?php esc_attr_e( 'z. B. selector1', 'meit' ); ?>" value="<?php echo esc_attr( $sel ); ?>" data-mc-selector>
 		</details>
 		<p class="meit-mc__privacy" id="<?php echo esc_attr( $uid ); ?>-privacy"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Geprüft werden nur öffentliche DNS-Einträge. Es wird keine Mail verschickt und die Domain nicht gespeichert.', 'meit' ); ?></span></p>
@@ -1371,7 +1371,7 @@ function meit_render_mailcheck( $a ) {
 		</div>
 		<div>
 			<p class="meit-mc__explain-name">DMARC</p>
-			<p><?php esc_html_e( 'Die Hausordnung: Was soll der Empfänger mit Mails tun, die beides nicht bestehen – zustellen, Spam oder ablehnen?', 'meit' ); ?></p>
+			<p><?php esc_html_e( 'Die Hausordnung: Was soll der Empfänger mit Mails tun, die beides nicht bestehen: zustellen, Spam oder ablehnen?', 'meit' ); ?></p>
 		</div>
 	</div>
 	<?php

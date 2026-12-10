@@ -22,7 +22,7 @@ function meit_story_default_steps() {
 		array(
 			'Erkennen | Der EDR-Sensor meldet ungewöhnliches Verhalten: ein Skript, das Zugangsdaten ausliest und sich im Netzwerk umsieht.',
 			'Bewerten | Security-Analysten prüfen den Alarm im Kontext: echter Angriff oder harmlose Software? Fehlalarme werden aussortiert.',
-			'Eindämmen | Das Gerät wird vom Netzwerk isoliert, der Prozess gestoppt, betroffene Konten werden gesperrt – auch mitten in der Nacht.',
+			'Eindämmen | Auch mitten in der Nacht wird das Gerät vom Netzwerk isoliert, der Prozess gestoppt und betroffene Konten werden gesperrt.',
 			'Bereinigen & wiederherstellen | ME-IT entfernt die Ursache, setzt Passwörter zurück und stellt bei Bedarf aus dem Backup wieder her.',
 			'Berichten & verbessern | Sie erhalten einen verständlichen Bericht: was passiert ist, was getan wurde und wie es künftig verhindert wird.',
 		)

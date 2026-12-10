@@ -81,7 +81,7 @@ get_header();
 							<p>
 								<?php
 								/* translators: 1: Firma, 2: Ort */
-								echo esc_html( sprintf( __( 'Gründer von %1$s in %2$s. Betreut Unternehmen, Ordinationen und Privatkunden in Salzburg und im Tennengau – und schreibt hier auf, was er im Alltag immer wieder erklärt.', 'meit' ), meit_opt( 'company' ), meit_opt( 'city' ) ) );
+								echo esc_html( sprintf( __( 'Gründer von %1$s in %2$s. Betreut Unternehmen, Ordinationen und Privatkunden in Salzburg und im Tennengau. Hier schreibt er auf, was er im Alltag immer wieder erklärt.', 'meit' ), meit_opt( 'company' ), meit_opt( 'city' ) ) );
 								?>
 							</p>
 							<p class="article-author__meta">

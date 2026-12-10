@@ -195,7 +195,7 @@
 			if (d && d.at) {
 				li.setAttribute('data-level', d.level);
 				chip.textContent = (T.levels || {})[d.level] || '';
-				label.textContent = [d.label, when(d.at)].filter(Boolean).join(' · ') + (old ? ' – ' + T.old : '');
+				label.textContent = [d.label, when(d.at)].filter(Boolean).join(' · ') + (old ? ' · ' + T.old : '');
 				var showTitle = d.title && d.title.toLowerCase() !== String(chip.textContent).toLowerCase();
 				title.textContent = showTitle ? d.title : '';
 				title.hidden = !showTitle;
@@ -239,7 +239,7 @@
 			var tool = TOOLS[e.key] || {};
 			var lv = (T.levels || {})[e.d.level];
 			var bits = [lv, e.d.title && String(e.d.title).toLowerCase() !== String(lv).toLowerCase() ? e.d.title : '', e.d.label].filter(Boolean);
-			lines.push('– ' + tool.title + ': ' + bits.join(' – ') + ' (' + when(e.d.at) + ')');
+			lines.push('– ' + tool.title + ': ' + bits.join(' · ') + ' (' + when(e.d.at) + ')');
 		});
 		var tl = todos(list);
 		if (tl.length) {

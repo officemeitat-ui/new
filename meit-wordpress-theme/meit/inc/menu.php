@@ -50,7 +50,7 @@ function meit_menu_structure() {
 						array( 'slug' => 'netzwerk-check', 'title' => 'Netzwerk- & WLAN-Check', 'classes' => 'icon-wifi badge-neu', 'desc' => 'Router, Firewall, WLAN: zwölf Punkte im Selbsttest' ),
 						array( 'slug' => 'virtualisierung', 'title' => 'Virtualisierung', 'classes' => 'icon-cpu', 'desc' => 'Hyper-V, weniger Hardware' ),
 						array( 'slug' => 'drucker-plotter-service-hallein-salzburg', 'title' => 'Drucker & Plotter', 'classes' => 'icon-printer', 'desc' => 'Verkauf, Wartung, HP-Plotter' ),
-						array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf', 'classes' => 'icon-laptop', 'desc' => 'PCs, Laptops, Server – eingerichtet' ),
+						array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf', 'classes' => 'icon-laptop', 'desc' => 'Eingerichtete PCs, Laptops und Server' ),
 						array( 'slug' => 'support-ende-check', 'title' => 'Support-Ende-Check', 'classes' => 'icon-calendar-check badge-neu', 'desc' => 'Windows 10, Server 2016: noch Updates?' ),
 					),
 				),
@@ -58,7 +58,7 @@ function meit_menu_structure() {
 					'title'    => 'IT-Sicherheit',
 					'url'      => '#',
 					'children' => array(
-						array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC', 'classes' => 'icon-radar badge-neu', 'desc' => 'Angriffe erkennen und stoppen – rund um die Uhr' ),
+						array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC', 'classes' => 'icon-radar badge-neu', 'desc' => 'Angriffe rund um die Uhr erkennen und stoppen' ),
 						array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security', 'classes' => 'icon-shield', 'desc' => 'Securepoint, Virenschutz, Awareness' ),
 						array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery', 'classes' => 'icon-backup', 'desc' => 'In Stunden wieder arbeitsfähig' ),
 						array( 'slug' => 'backup-check', 'title' => 'Backup-Check', 'classes' => 'icon-backup badge-neu', 'desc' => 'Übersteht Ihr Backup den Ernstfall?' ),

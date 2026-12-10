@@ -649,7 +649,7 @@ function meit_render_warnungen( $a ) {
 		(array) $a,
 		array(
 			'title'  => 'Aktuelle Sicherheitswarnungen aus Österreich',
-			'intro'  => 'Die neuesten Warnungen von CERT.at, dem nationalen Computer-Notfallteam – automatisch aktualisiert und auf einen Blick eingeordnet.',
+			'intro'  => 'Die neuesten Warnungen von CERT.at, dem nationalen Computer-Notfallteam, automatisch aktualisiert und auf einen Blick eingeordnet.',
 			'level'  => 2,
 			'source' => 'all',
 			'count'  => 6,
@@ -881,7 +881,7 @@ function meit_render_warnungen( $a ) {
 			<div class="meit-cw__cta">
 				<div>
 					<strong><?php esc_html_e( 'Betrifft Sie eine dieser Warnungen?', 'meit' ); ?></strong>
-					<p><?php esc_html_e( 'Schicken Sie uns den Link. Wir prüfen, ob Ihre Geräte betroffen sind, und kümmern uns um das Update – bei aktiv ausgenutzten Lücken auch um die Frage, ob schon jemand eingedrungen ist.', 'meit' ); ?></p>
+					<p><?php esc_html_e( 'Schicken Sie uns den Link. Wir prüfen, ob Ihre Geräte betroffen sind, und kümmern uns um das Update. Bei aktiv ausgenutzten Lücken kümmern wir uns auch um die Frage, ob schon jemand eingedrungen ist.', 'meit' ); ?></p>
 				</div>
 				<a class="btn btn--primary" href="<?php echo esc_url( $contact ); ?>"><?php esc_html_e( 'Prüfung anfragen', 'meit' ); ?><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			</div>
@@ -950,7 +950,7 @@ add_action(
 					),
 					'intro'  => array(
 						'type'    => 'string',
-						'default' => 'Die neuesten Warnungen von CERT.at, dem nationalen Computer-Notfallteam – automatisch aktualisiert und auf einen Blick eingeordnet.',
+						'default' => 'Die neuesten Warnungen von CERT.at, dem nationalen Computer-Notfallteam, automatisch aktualisiert und auf einen Blick eingeordnet.',
 					),
 					'level'  => array(
 						'type'    => 'number',

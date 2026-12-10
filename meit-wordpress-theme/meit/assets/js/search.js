@@ -113,7 +113,7 @@
 				+ '</span><span class="meit-search__kind">' + esc(r.k) + '</span></li>';
 		});
 		if (q && results.length <= 2) {
-			html = '<li class="meit-search__empty" role="presentation">Keine direkten Treffer – versuchen Sie ein anderes Wort oder fragen Sie den KI-Assistenten.</li>' + html;
+			html = '<li class="meit-search__empty" role="presentation">Keine direkten Treffer. Versuchen Sie ein anderes Wort oder fragen Sie den KI-Assistenten.</li>' + html;
 		}
 		list.innerHTML = html;
 		input.setAttribute('aria-activedescendant', results.length ? 'meit-sr-0' : '');

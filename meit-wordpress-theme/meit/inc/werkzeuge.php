@@ -93,7 +93,7 @@ function meit_tools_list() {
 				'key'  => 'cyber',
 				'slug' => 'cyberversicherung',
 				'name' => 'Cyberversicherungs-Check',
-				'text' => 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie vor dem Antrag klären sollten – auf Wunsch als Checkliste zum Ausdrucken.',
+				'text' => 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie vor dem Antrag klären sollten, auf Wunsch als Checkliste zum Ausdrucken.',
 				'meta' => 'rund 3 Minuten',
 				'size' => 'big',
 			),

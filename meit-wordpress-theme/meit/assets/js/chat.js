@@ -236,12 +236,12 @@
 	var tsMessage = function (code) {
 		var call = '[' + cfg.phone + '](' + cfg.phoneHref + ')';
 		return code === 'challenge'
-			? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal – oder rufen Sie uns an: ' + call
-			: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden – vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal – oder rufen Sie uns an: ' + call;
+			? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal. Sie können uns auch anrufen: ' + call
+			: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden. Vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: ' + call;
 	};
 
 	var offline = function () {
-		return 'Die Verbindung hat gerade nicht geklappt. Bitte versuchen Sie es noch einmal – oder rufen Sie uns an: [' + cfg.phone + '](' + cfg.phoneHref + ')';
+		return 'Die Verbindung hat gerade nicht geklappt. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: [' + cfg.phone + '](' + cfg.phoneHref + ')';
 	};
 
 	var autosize = function () {
@@ -437,8 +437,8 @@
 				status.textContent = !(er && er.ts)
 					? 'Das hat leider nicht geklappt. Bitte rufen Sie uns direkt an: ' + cfg.phone
 					: (er.ts === 'challenge'
-						? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal – oder rufen Sie uns direkt an: ' + cfg.phone
-						: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden – vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal oder rufen Sie uns direkt an: ' + cfg.phone);
+						? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal. Sie können uns auch direkt anrufen: ' + cfg.phone
+						: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden. Vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal oder rufen Sie uns direkt an: ' + cfg.phone);
 			}).then(function () {
 				submit.disabled = false;
 			});

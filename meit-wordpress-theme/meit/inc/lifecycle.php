@@ -26,13 +26,13 @@ defined( 'ABSPATH' ) || exit;
  * @return array{stand:string,groups:array,items:array}
  */
 function meit_lifecycle_data() {
-	$win_old   = __( 'Nicht mehr mit dem Internet verbinden. Meist ist ein neues Gerät die günstigste Lösung – betriebsbereit eingerichtet, mit Ihren Programmen.', 'meit' );
+	$win_old   = __( 'Nicht mehr mit dem Internet verbinden. Meist ist ein neues Gerät die günstigste Lösung, betriebsbereit eingerichtet und mit Ihren Programmen.', 'meit' );
 	$win11_up  = __( 'Das kostenlose Funktionsupdate auf Version 25H2 oder 26H2 über Windows Update installieren. Daten und Programme bleiben erhalten.', 'meit' );
-	$server_go = __( 'Dringend ablösen: auf Windows Server 2025 umziehen – als neuer Server oder als virtuelle Maschine – oder Dienste in Microsoft 365 verlagern.', 'meit' );
+	$server_go = __( 'Dringend ablösen: auf Windows Server 2025 umziehen (als neuer Server oder als virtuelle Maschine) oder Dienste in Microsoft 365 verlagern.', 'meit' );
 	$keep      = __( 'Gut versorgt. Die monatlichen Updates weiter einspielen und das Support-Ende im Kalender vormerken.', 'meit' );
 	$office_up = __( 'Auf Microsoft 365 Apps (im Abo) oder Office 2024 umsteigen. Dateien, Vorlagen und Gewohnheiten bleiben.', 'meit' );
 	$sql_up    = __( 'Mit dem Hersteller der Branchensoftware klären, welche SQL-Server-Version er unterstützt, und die Datenbank umziehen.', 'meit' );
-	$esxi_up   = __( 'Auf eine unterstützte Version aktualisieren oder auf Hyper-V umsteigen – wir rechnen beides durch.', 'meit' );
+	$esxi_up   = __( 'Auf eine unterstützte Version aktualisieren oder auf Hyper-V umsteigen. Wir rechnen beides durch.', 'meit' );
 
 	$data = array(
 		'stand'  => __( 'Dezember 2026', 'meit' ),
@@ -68,7 +68,7 @@ function meit_lifecycle_data() {
 				'end'   => '2025-10-14',
 				'esu'   => '2028-10-10',
 				'note'  => __( 'Die Zusatz-Updates (ESU) kosten für Firmen pro Gerät und Jahr und lassen sich höchstens bis 10. Oktober 2028 verlängern. Für Privatgeräte enden sie am 12. Oktober 2027.', 'meit' ),
-				'next'  => __( 'Auf Windows 11 umsteigen. Das Upgrade ist kostenlos, braucht aber TPM 2.0 und einen unterstützten Prozessor – ältere Geräte ersetzen. ESU überbrückt nur.', 'meit' ),
+				'next'  => __( 'Auf Windows 11 umsteigen. Das Upgrade ist kostenlos, braucht aber TPM 2.0 und einen unterstützten Prozessor. Ältere Geräte ersetzen. ESU überbrückt nur.', 'meit' ),
 				'link'  => 'hardware-verkauf',
 			),
 			array(
@@ -96,7 +96,7 @@ function meit_lifecycle_data() {
 				'sub'   => __( 'Home und Pro', 'meit' ),
 				'end'   => '2027-10-12',
 				'note'  => __( 'Enterprise und Education: bis 10. Oktober 2028.', 'meit' ),
-				'next'  => __( 'Rechtzeitig auf die nächste Version wechseln – Windows Update bietet sie kostenlos an.', 'meit' ),
+				'next'  => __( 'Rechtzeitig auf die nächste Version wechseln. Windows Update bietet sie kostenlos an.', 'meit' ),
 			),
 			array(
 				'id'    => 'win11-26h2',
@@ -133,7 +133,7 @@ function meit_lifecycle_data() {
 				'group' => 'server',
 				'name'  => 'Windows Server 2016',
 				'end'   => '2027-01-12',
-				'note'  => __( 'Microsoft bietet danach bezahlte Zusatz-Updates (ESU) für bis zu drei Jahre an – als Überbrückung, nicht als Dauerlösung.', 'meit' ),
+				'note'  => __( 'Microsoft bietet danach bezahlte Zusatz-Updates (ESU) für bis zu drei Jahre an. Das ist eine Überbrückung, keine Dauerlösung.', 'meit' ),
 				'next'  => __( 'Jetzt den Umstieg auf Windows Server 2025 planen: Hardware, Lizenzen und Branchensoftware prüfen, dann in einer Randzeit umziehen.', 'meit' ),
 				'link'  => 'windows-server-office-365',
 			),
@@ -143,7 +143,7 @@ function meit_lifecycle_data() {
 				'name'  => 'Windows Server 2019',
 				'end'   => '2029-01-09',
 				'note'  => __( 'Neue Funktionen gibt es seit 9. Jänner 2024 nicht mehr, Sicherheitsupdates schon.', 'meit' ),
-				'next'  => __( 'Den Umstieg rechtzeitig vor 2029 einplanen – am besten zusammen mit der nächsten Hardware-Erneuerung.', 'meit' ),
+				'next'  => __( 'Den Umstieg rechtzeitig vor 2029 einplanen, am besten zusammen mit der nächsten Hardware-Erneuerung.', 'meit' ),
 				'link'  => 'windows-server-office-365',
 			),
 			array(
@@ -210,7 +210,7 @@ function meit_lifecycle_data() {
 				'sub'     => __( 'im Abo', 'meit' ),
 				'rolling' => true,
 				'note'    => __( 'Bleibt mit dem Abo laufend aktuell. Auf Windows 10 gibt es dafür nur noch bis 10. Oktober 2028 Sicherheitsupdates.', 'meit' ),
-				'next'    => __( 'Updates nicht dauerhaft zurückhalten – unterstützt wird nur eine aktuelle Version.', 'meit' ),
+				'next'    => __( 'Updates nicht dauerhaft zurückhalten. Unterstützt wird nur eine aktuelle Version.', 'meit' ),
 			),
 
 			/* Exchange, SharePoint, SQL Server */
@@ -237,7 +237,7 @@ function meit_lifecycle_data() {
 				'group'   => 'apps',
 				'name'    => 'Exchange Server SE',
 				'rolling' => true,
-				'note'    => __( 'Der Nachfolger von Exchange 2019 wird laufend unterstützt – vorausgesetzt, die Updates werden eingespielt.', 'meit' ),
+				'note'    => __( 'Der Nachfolger von Exchange 2019 wird laufend unterstützt, vorausgesetzt, die Updates werden eingespielt.', 'meit' ),
 				'next'    => __( 'Kumulative Updates und Sicherheitsupdates zeitnah einspielen.', 'meit' ),
 			),
 			array(
@@ -246,7 +246,7 @@ function meit_lifecycle_data() {
 				'name'  => 'SharePoint Server 2016',
 				'sub'   => __( 'auch 2019', 'meit' ),
 				'end'   => '2026-07-14',
-				'next'  => __( 'Auf SharePoint in Microsoft 365 umziehen – oder, wenn es im Haus bleiben muss, auf SharePoint Server Subscription Edition.', 'meit' ),
+				'next'  => __( 'Auf SharePoint in Microsoft 365 umziehen oder, wenn es im Haus bleiben muss, auf SharePoint Server Subscription Edition.', 'meit' ),
 				'link'  => 'windows-server-office-365',
 			),
 			array(
@@ -412,7 +412,7 @@ function meit_render_lifecycle( $a ) {
 		(array) $a,
 		array(
 			'title'  => 'Bekommt Ihre Software noch Sicherheitsupdates?',
-			'intro'  => 'Wählen Sie aus, was in Ihrem Betrieb läuft. Sie sehen sofort, wie lange es noch Updates gibt – und was zu tun ist, wenn nicht.',
+			'intro'  => 'Wählen Sie aus, was in Ihrem Betrieb läuft. Sie sehen sofort, wie lange es noch Updates gibt und was zu tun ist, wenn nicht.',
 			'level'  => 2,
 			'groups' => '',
 			'preset' => '',
@@ -507,7 +507,7 @@ function meit_render_lifecycle( $a ) {
 	$txt = array(
 		'status'   => $labels,
 		'verdict'  => array(
-			'bad'  => array( __( 'Handlungsbedarf', 'meit' ), __( 'Für %s gibt es keine Sicherheitsupdates mehr. Neu entdeckte Lücken bleiben dort offen – und genau solche Systeme suchen Angreifer gezielt.', 'meit' ) ),
+			'bad'  => array( __( 'Handlungsbedarf', 'meit' ), __( 'Für %s gibt es keine Sicherheitsupdates mehr. Neu entdeckte Lücken bleiben dort offen, und genau solche Systeme suchen Angreifer gezielt.', 'meit' ) ),
 			'warn' => array( __( 'Bald handeln', 'meit' ), __( 'Noch ist alles versorgt, aber für %s läuft die Zeit ab. Jetzt ist ein guter Moment, den Umstieg in Ruhe zu planen.', 'meit' ) ),
 			'ok'   => array( __( 'Alles aktuell', 'meit' ), __( 'Alles, was Sie ausgewählt haben, bekommt noch Sicherheitsupdates. Tragen Sie sich die Termine in den Kalender, dann überrascht Sie kein Support-Ende.', 'meit' ) ),
 		),
@@ -522,8 +522,8 @@ function meit_render_lifecycle( $a ) {
 		'and'      => __( 'und', 'meit' ),
 		/* translators: %d: Anzahl */
 		'yourN'    => __( '%d Ihrer Produkte', 'meit' ),
-		'endPast'  => __( 'Support endete am %1$s – vor %2$s.', 'meit' ),
-		'endFut'   => __( 'Sicherheitsupdates bis %1$s – noch %2$s.', 'meit' ),
+		'endPast'  => __( 'Support endete am %1$s (vor %2$s).', 'meit' ),
+		'endFut'   => __( 'Sicherheitsupdates bis %1$s (noch %2$s).', 'meit' ),
 		'endToday' => __( 'Heute, am %s, gibt es die letzten Sicherheitsupdates.', 'meit' ),
 		'rolling'  => __( 'Laufend aktuell, solange die Updates eingespielt werden.', 'meit' ),
 		'esuFut'   => __( 'Bezahlte Zusatz-Updates (ESU) gibt es noch bis %s.', 'meit' ),
@@ -551,8 +551,8 @@ function meit_render_lifecycle( $a ) {
 		'live'     => __( 'Ergebnis: %s', 'meit' ),
 		'none'     => __( 'Keine Auswahl.', 'meit' ),
 		'cta'      => array(
-			'bad'  => array( __( 'Umstieg planen – ohne Stillstand', 'meit' ), __( 'Wir prüfen Hardware, Lizenzen und Branchensoftware, planen den Wechsel und stellen in einer Randzeit um.', 'meit' ), __( 'Umstieg besprechen', 'meit' ) ),
-			'ok'   => array( __( 'Termine im Blick behalten – ohne daran zu denken', 'meit' ), __( 'Mit einem Wartungsvertrag kümmern wir uns um Updates und melden uns rechtzeitig vor jedem Support-Ende.', 'meit' ), __( 'Wartung anfragen', 'meit' ) ),
+			'bad'  => array( __( 'Umstieg ohne Stillstand planen', 'meit' ), __( 'Wir prüfen Hardware, Lizenzen und Branchensoftware, planen den Wechsel und stellen in einer Randzeit um.', 'meit' ), __( 'Umstieg besprechen', 'meit' ) ),
+			'ok'   => array( __( 'Termine im Blick behalten, ohne daran zu denken', 'meit' ), __( 'Mit einem Wartungsvertrag kümmern wir uns um Updates und melden uns rechtzeitig vor jedem Support-Ende.', 'meit' ), __( 'Wartung anfragen', 'meit' ) ),
 		),
 		'contact'  => $contact,
 		'host'     => wp_parse_url( home_url(), PHP_URL_HOST ),
@@ -657,7 +657,7 @@ function meit_render_lifecycle( $a ) {
 					<?php endforeach; ?>
 				</table>
 			</div>
-			<p class="meit-lc__source"><?php esc_html_e( 'Quellen: Microsoft Lifecycle und Windows Release Health, für VMware Broadcom. Alle Angaben ohne Gewähr – maßgeblich sind die Seiten der Hersteller. Bei Windows 11 gelten die Termine für Home und Pro; Enterprise und Education laufen ein Jahr länger.', 'meit' ); ?></p>
+			<p class="meit-lc__source"><?php esc_html_e( 'Quellen: Microsoft Lifecycle und Windows Release Health, für VMware Broadcom. Alle Angaben ohne Gewähr. Maßgeblich sind die Seiten der Hersteller. Bei Windows 11 gelten die Termine für Home und Pro; Enterprise und Education laufen ein Jahr länger.', 'meit' ); ?></p>
 		</details>
 	<?php endif; ?>
 
@@ -715,7 +715,7 @@ add_action(
 					),
 					'intro'  => array(
 						'type'    => 'string',
-						'default' => 'Wählen Sie aus, was in Ihrem Betrieb läuft. Sie sehen sofort, wie lange es noch Updates gibt – und was zu tun ist, wenn nicht.',
+						'default' => 'Wählen Sie aus, was in Ihrem Betrieb läuft. Sie sehen sofort, wie lange es noch Updates gibt und was zu tun ist, wenn nicht.',
 					),
 					'level'  => array(
 						'type'    => 'number',

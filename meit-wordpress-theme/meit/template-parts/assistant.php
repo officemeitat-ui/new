@@ -36,7 +36,7 @@ $meit_ts_on   = function_exists( 'meit_turnstile_active' ) && meit_turnstile_act
 			<div class="meit-assistant__view meit-assistant__intro" data-view="intro">
 				<div class="meit-assistant__hello">
 					<span class="meit-assistant__badge"><?php esc_html_e( 'KI', 'meit' ); ?></span>
-					<p><strong><?php esc_html_e( 'Hallo! Ich bin der digitale Assistent von ME-IT – eine künstliche Intelligenz, kein Mensch.', 'meit' ); ?></strong></p>
+					<p><strong><?php esc_html_e( 'Hallo! Ich bin der digitale Assistent von ME-IT, eine künstliche Intelligenz, kein Mensch.', 'meit' ); ?></strong></p>
 					<p><?php esc_html_e( 'Ich beantworte Fragen zu unseren Leistungen und zu allgemeinen IT-Themen, rund um die Uhr. Ich kann mich irren: Verbindlich ist nur, was wir Ihnen persönlich sagen.', 'meit' ); ?></p>
 				</div>
 				<div class="meit-assistant__consent">
@@ -71,7 +71,7 @@ $meit_ts_on   = function_exists( 'meit_turnstile_active' ) && meit_turnstile_act
 
 		<?php if ( meit_callback_active() ) : ?>
 			<form class="meit-assistant__view meit-assistant__callback" data-view="callback" data-callback-form hidden novalidate>
-				<p class="meit-assistant__lead"><?php esc_html_e( 'Hinterlassen Sie Name und Nummer – wir rufen Sie während unserer Öffnungszeiten zurück.', 'meit' ); ?></p>
+				<p class="meit-assistant__lead"><?php esc_html_e( 'Hinterlassen Sie Name und Nummer. Wir rufen Sie während unserer Öffnungszeiten zurück.', 'meit' ); ?></p>
 				<p class="meit-field">
 					<label for="meit-cb-name"><?php esc_html_e( 'Name', 'meit' ); ?> <span aria-hidden="true">*</span></label>
 					<input id="meit-cb-name" name="name" type="text" autocomplete="name" required maxlength="80">

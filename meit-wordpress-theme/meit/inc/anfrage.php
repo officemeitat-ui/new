@@ -232,7 +232,7 @@ function meit_render_anfrage( $a = array() ) {
 				<?php
 				printf(
 					/* translators: %s: Telefonnummer */
-					esc_html__( 'Die Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Name, E-Mail und die Einwilligung – oder rufen Sie uns an: %s.', 'meit' ),
+					esc_html__( 'Die Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Name, E-Mail und die Einwilligung. Sie können uns auch anrufen: %s.', 'meit' ),
 					'<a href="' . esc_url( $phone_url ) . '">' . esc_html( $phone ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput
 				);
 				?>
@@ -317,7 +317,7 @@ function meit_render_anfrage( $a = array() ) {
 								<a href="<?php echo esc_url( $remote ); ?>" rel="noopener"><?php esc_html_e( 'Fernwartung starten', 'meit' ); ?></a>
 							<?php endif; ?>
 						</p>
-						<p class="meit-anfrage__urgent-note"><?php esc_html_e( 'Sie können die Anfrage trotzdem schicken – dann haben wir alle Details gleich vor uns.', 'meit' ); ?></p>
+						<p class="meit-anfrage__urgent-note"><?php esc_html_e( 'Sie können die Anfrage trotzdem schicken. Dann haben wir alle Details gleich vor uns.', 'meit' ); ?></p>
 					</div>
 				</div>
 
@@ -433,7 +433,7 @@ function meit_anfrage_handle( array $in ) {
 			'ok'     => false,
 			'errors' => array(),
 			'code'   => 'stamp',
-			'reply'  => sprintf( 'Das Formular ist nicht mehr aktuell. Bitte laden Sie die Seite neu und senden Sie noch einmal – oder rufen Sie uns an: %s.', $phone ),
+			'reply'  => sprintf( 'Das Formular ist nicht mehr aktuell. Bitte laden Sie die Seite neu und senden Sie noch einmal. Sie können uns auch anrufen: %s.', $phone ),
 		);
 	}
 	if ( hash_equals( substr( hash_hmac( 'sha256', 'meit-anfrage|' . $m[1], wp_salt( 'nonce' ) ), 0, 16 ), $m[2] ) && time() - (int) $m[1] < 3 ) {
@@ -468,7 +468,7 @@ function meit_anfrage_handle( array $in ) {
 
 	$errors = array();
 	if ( ! $picked ) {
-		$errors['thema'] = 'Bitte wählen Sie mindestens ein Thema – oder „Etwas anderes“.';
+		$errors['thema'] = 'Bitte wählen Sie mindestens ein Thema oder „Etwas anderes“.';
 	}
 	if ( ! $wer ) {
 		$errors['wer'] = 'Bitte wählen Sie, für wen die Anfrage ist.';
@@ -509,7 +509,7 @@ function meit_anfrage_handle( array $in ) {
 			'ok'     => false,
 			'errors' => array(),
 			'code'   => 'turnstile',
-			'reply'  => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie noch einmal – oder rufen Sie uns an: %s.', $phone ),
+			'reply'  => sprintf( 'Die Sicherheitsprüfung hat nicht geklappt. Bitte senden Sie noch einmal oder rufen Sie uns an: %s.', $phone ),
 		);
 	}
 

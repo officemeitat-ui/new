@@ -423,7 +423,7 @@
 		'Besucher testen, wie lange ein Passwort zum Knacken bräuchte, und erzeugen sichere Passphrasen. Alles bleibt im Browser.',
 		{
 			title: { type: 'string', default: 'Wie sicher ist Ihr Passwort?' },
-			intro: { type: 'string', default: 'Tippen Sie ein Passwort ein und sehen Sie sofort, wie lange ein Angreifer bräuchte, um es zu knacken – und was es stärker macht.' },
+			intro: { type: 'string', default: 'Tippen Sie ein Passwort ein und sehen Sie sofort, wie lange ein Angreifer bräuchte, um es zu knacken, und was es stärker macht.' },
 			level: { type: 'number', default: 2 },
 			generator: { type: 'boolean', default: true }
 		},
@@ -446,7 +446,7 @@
 		'Fällt der Betrieb unter das NISG 2026? Fragt Branche und Größe ab und zeigt Einstufung, Fristen, Mindestmaßnahmen und Meldepflichten.',
 		{
 			title: { type: 'string', default: 'Fällt Ihr Betrieb unter NIS2?' },
-			intro: { type: 'string', default: 'Drei kurze Fragen zu Branche und Größe – danach wissen Sie, wie das NISG 2026 Ihren Betrieb voraussichtlich einstuft und welche Pflichten und Fristen gelten.' },
+			intro: { type: 'string', default: 'Drei kurze Fragen zu Branche und Größe. Danach wissen Sie, wie das NISG 2026 Ihren Betrieb voraussichtlich einstuft und welche Pflichten und Fristen gelten.' },
 			level: { type: 'number', default: 2 },
 			cta: { type: 'boolean', default: true }
 		},
@@ -494,7 +494,7 @@
 		'Prüft eine Website von außen: HTTPS und Zertifikat, Weiterleitung, HSTS, Schutz-Header und sichtbare Software-Versionen – mit Erklärung und Lösung.',
 		{
 			title: { type: 'string', default: 'Wie sicher ist Ihre Website eingerichtet?' },
-			intro: { type: 'string', default: 'Geben Sie die Adresse Ihrer Website ein. Der Check ruft die Startseite ab wie ein Browser und prüft Verschlüsselung, Zertifikat, Weiterleitung und Schutz-Header – mit Erklärung in einfachen Worten.' },
+			intro: { type: 'string', default: 'Geben Sie die Adresse Ihrer Website ein. Der Check ruft die Startseite ab wie ein Browser und prüft Verschlüsselung, Zertifikat, Weiterleitung und Schutz-Header. Das Ergebnis wird in einfachen Worten erklärt.' },
 			level: { type: 'number', default: 2 },
 			cta: { type: 'boolean', default: true }
 		},
@@ -518,7 +518,7 @@
 		'Besucher haken an, wo ihre Sicherungen liegen, und beantworten ein paar kurze Fragen. Ergebnis: 3-2-1-1-0-Regel, vier Ernstfälle (Defekt, Verschlüsselungstrojaner, Brand, spät bemerkter Fehler), Dauer der Wiederherstellung und Empfehlungen.',
 		{
 			title: { type: 'string', default: 'Wären Ihre Daten morgen wieder da?' },
-			intro: { type: 'string', default: 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.' },
+			intro: { type: 'string', default: 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht und wie lange das Zurückholen dauert.' },
 			level: { type: 'number', default: 2 },
 			m365: { type: 'boolean', default: true },
 			table: { type: 'boolean', default: true },
@@ -546,7 +546,7 @@
 		'Zwölf typische Fragen aus dem Risiko-Fragebogen der Versicherer (Zwei-Faktor, Backup, Updates, EDR, Notfallplan …). Die Auswertung läuft beim Ausfüllen mit und zeigt die offenen Punkte vor dem Antrag – mit Drucken als Checkliste.',
 		{
 			title: { type: 'string', default: 'Bereit für den Fragebogen der Versicherung?' },
-			intro: { type: 'string', default: 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit – und zeigt, was Sie vor dem Antrag klären sollten.' },
+			intro: { type: 'string', default: 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie vor dem Antrag klären sollten.' },
 			partner: { type: 'boolean', default: true },
 			level: { type: 'number', default: 2 }
 		},
@@ -616,7 +616,7 @@
 		'Zeigt die Ergebnisse aller Selbsttests zusammen: Stand je Test, Gesamtbild, nächste Schritte, Drucken und „Mit ME-IT besprechen“. Gemerkt wird nur auf Wunsch der Besucher und nur in deren Browser.',
 		{
 			title: { type: 'string', default: 'Ihr Sicherheitsprofil' },
-			intro: { type: 'string', default: 'Alle Ihre Selbsttests auf einen Blick: wo es passt, wo es hakt und was zuerst drankommt. Das Profil entsteht nur, wenn Sie bei einem Test „Im Profil merken“ wählen – und es liegt nur in Ihrem Browser.' },
+			intro: { type: 'string', default: 'Alle Ihre Selbsttests auf einen Blick: wo es passt, wo es hakt und was zuerst drankommt. Das Profil entsteht nur, wenn Sie bei einem Test „Im Profil merken“ wählen. Es liegt nur in Ihrem Browser.' },
 			level: { type: 'number', default: 2 }
 		},
 		function (props) {
@@ -645,7 +645,7 @@
 			steps: { type: 'string', default: [
 				'Erkennen | Der EDR-Sensor meldet ungewöhnliches Verhalten: ein Skript, das Zugangsdaten ausliest und sich im Netzwerk umsieht.',
 				'Bewerten | Security-Analysten prüfen den Alarm im Kontext: echter Angriff oder harmlose Software? Fehlalarme werden aussortiert.',
-				'Eindämmen | Das Gerät wird vom Netzwerk isoliert, der Prozess gestoppt, betroffene Konten werden gesperrt – auch mitten in der Nacht.',
+				'Eindämmen | Auch mitten in der Nacht wird das Gerät vom Netzwerk isoliert, der Prozess gestoppt und betroffene Konten werden gesperrt.',
 				'Bereinigen & wiederherstellen | ME-IT entfernt die Ursache, setzt Passwörter zurück und stellt bei Bedarf aus dem Backup wieder her.',
 				'Berichten & verbessern | Sie erhalten einen verständlichen Bericht: was passiert ist, was getan wurde und wie es künftig verhindert wird.'
 			].join('\n') }
@@ -679,7 +679,7 @@
 			intro: { type: 'string', default: 'Drei Worte stehen in unserem Logo. Das bedeuten sie im Alltag Ihres Betriebs:' },
 			steps: { type: 'string', default: [
 				'Sicher | Firewall, Virenschutz bzw. EDR, Zwei-Faktor-Anmeldung und Backups greifen ineinander. Sicherungen werden nicht nur gemacht, sondern regelmäßig zurückgespielt und geprüft.',
-				'Innovativ | Microsoft 365, Cloud-Backup, Virtualisierung und EDR mit 24/7-Überwachung durch ein Security Operations Center: moderne Technik dort, wo sie Ihrem Betrieb nützt – von bewährten Herstellern statt Experimenten.',
+				'Innovativ | Microsoft 365, Cloud-Backup, Virtualisierung und EDR mit 24/7-Überwachung durch ein Security Operations Center: moderne Technik dort, wo sie Ihrem Betrieb nützt. Wir setzen dabei auf bewährte Hersteller statt auf Experimente.',
 				'Persönlich | IT-Betreuung direkt aus Hallein: Vieles lösen wir sofort per Fernwartung, die Sie selbst freigeben. Muss es vor Ort sein, sind die Wege im Tennengau kurz.'
 			].join('\n') },
 			outro: { type: 'string', default: '' },
@@ -921,7 +921,7 @@
 		'Die neuesten Warnungen von CERT.at, stündlich automatisch abgerufen – mit Kennzeichen „wird ausgenutzt“, CVSS-Wert und „Update verfügbar“, Themen-Filter und Lagebild.',
 		{
 			title: { type: 'string', default: 'Aktuelle Sicherheitswarnungen aus Österreich' },
-			intro: { type: 'string', default: 'Die neuesten Warnungen von CERT.at, dem nationalen Computer-Notfallteam – automatisch aktualisiert und auf einen Blick eingeordnet.' },
+			intro: { type: 'string', default: 'Die neuesten Warnungen von CERT.at, dem nationalen Computer-Notfallteam, automatisch aktualisiert und auf einen Blick eingeordnet.' },
 			level: { type: 'number', default: 2 },
 			source: { type: 'string', default: 'all' },
 			count: { type: 'number', default: 6 },
@@ -979,7 +979,7 @@
 		'Besucher wählen ihre Software aus (Windows, Server, Office, Exchange, SQL Server, VMware) und sehen, bis wann es Sicherheitsupdates gibt – mit Zeitstrahl und Kalender-Erinnerung.',
 		{
 			title: { type: 'string', default: 'Bekommt Ihre Software noch Sicherheitsupdates?' },
-			intro: { type: 'string', default: 'Wählen Sie aus, was in Ihrem Betrieb läuft. Sie sehen sofort, wie lange es noch Updates gibt – und was zu tun ist, wenn nicht.' },
+			intro: { type: 'string', default: 'Wählen Sie aus, was in Ihrem Betrieb läuft. Sie sehen sofort, wie lange es noch Updates gibt und was zu tun ist, wenn nicht.' },
 			level: { type: 'number', default: 2 },
 			groups: { type: 'string', default: '' },
 			preset: { type: 'string', default: '' },
@@ -1062,7 +1062,7 @@
 		'Interaktiver Check mit 10 Fragen, Punktewert und Empfehlungen – Antworten bleiben im Browser des Besuchers.',
 		{
 			title: { type: 'string', default: 'Wie sicher ist Ihre IT?' },
-			intro: { type: 'string', default: 'Zehn Fragen, rund zwei Minuten. Am Ende sehen Sie, wo Ihr Betrieb steht – und welche drei Schritte am meisten bringen.' },
+			intro: { type: 'string', default: 'Zehn Fragen, rund zwei Minuten. Am Ende sehen Sie, wo Ihr Betrieb steht und welche drei Schritte am meisten bringen.' },
 			level: { type: 'number', default: 2 }
 		},
 		function (props) {

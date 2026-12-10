@@ -22,7 +22,7 @@ function meit_logo( $context = 'header' ) {
 	printf(
 		'<a class="site-logo" href="%1$s" rel="home">%2$s</a>',
 		esc_url( home_url( '/' ) ),
-		meit_logo_img( $context, sprintf( /* translators: %s: Firmenname */ __( '%s – zur Startseite', 'meit' ), $name ) )
+		meit_logo_img( $context, sprintf( /* translators: %s: Firmenname */ __( 'Zur Startseite von %s', 'meit' ), $name ) )
 	);
 }
 

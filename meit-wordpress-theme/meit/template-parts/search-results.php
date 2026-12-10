@@ -115,10 +115,10 @@ $meit_hits  = '' !== $meit_query && have_posts();
 		<div class="search-empty">
 			<?php if ( '' === $meit_query ) : ?>
 				<h2 class="search-empty__title"><?php esc_html_e( 'Wonach suchen Sie?', 'meit' ); ?></h2>
-				<p class="search-empty__lead"><?php esc_html_e( 'Geben Sie oben einen Begriff ein – zum Beispiel „Backup“, „Firewall“ oder „Microsoft 365“. Oder steigen Sie hier direkt ein:', 'meit' ); ?></p>
+				<p class="search-empty__lead"><?php esc_html_e( 'Geben Sie oben einen Begriff ein, zum Beispiel „Backup“, „Firewall“ oder „Microsoft 365“. Oder steigen Sie hier direkt ein:', 'meit' ); ?></p>
 			<?php else : ?>
 				<h2 class="search-empty__title"><?php echo esc_html( $meit_terms ? __( 'Dazu gibt es sonst noch keine eigene Seite', 'meit' ) : __( 'Dazu haben wir nichts gefunden', 'meit' ) ); ?></h2>
-				<p class="search-empty__lead"><?php esc_html_e( 'Oft hilft ein kürzeres, allgemeineres Wort – etwa „Backup“ statt „Datensicherung wiederherstellen“. Oder steigen Sie hier direkt ein:', 'meit' ); ?></p>
+				<p class="search-empty__lead"><?php esc_html_e( 'Oft hilft ein kürzeres, allgemeineres Wort, etwa „Backup“ statt „Datensicherung wiederherstellen“. Oder steigen Sie hier direkt ein:', 'meit' ); ?></p>
 			<?php endif; ?>
 			<?php if ( $meit_links ) : ?>
 				<ul class="search-empty__links">

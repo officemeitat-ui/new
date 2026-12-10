@@ -472,7 +472,7 @@ function meit_render_lexikon( $a ) {
 		<div class="meit-lex__none" hidden data-lex-none>
 			<p><?php esc_html_e( 'Dazu steht noch nichts im Lexikon.', 'meit' ); ?>
 			<?php if ( $contact ) : ?>
-				<a href="<?php echo esc_url( get_permalink( $contact ) ); ?>"><?php esc_html_e( 'Fragen Sie uns einfach – wir erklären es gern.', 'meit' ); ?></a>
+				<a href="<?php echo esc_url( get_permalink( $contact ) ); ?>"><?php esc_html_e( 'Fragen Sie uns einfach, wir erklären es gern.', 'meit' ); ?></a>
 			<?php endif; ?></p>
 		</div>
 		<?php foreach ( $letters as $l ) : ?>

@@ -30,7 +30,7 @@ $meit_links = array(
 				<p class="hero__kicker"><span class="pulse-dot pulse-dot--warn" aria-hidden="true"></span><span class="e404__kicker-text"><?php esc_html_e( 'Fehler 404 · Verbindung unterbrochen', 'meit' ); ?></span></p>
 				<p class="e404__code" data-text="404" aria-hidden="true">404</p>
 				<h1 class="hero__title"><?php echo meit_hero_title_html( __( 'Diese Seite ist <em>nicht erreichbar.</em>', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
-				<p class="hero__lead"><?php esc_html_e( 'Vielleicht wurde sie verschoben, oder in der Adresse hat sich ein Tippfehler eingeschlichen. Suchen Sie hier weiter – oder fragen Sie uns direkt.', 'meit' ); ?></p>
+				<p class="hero__lead"><?php esc_html_e( 'Vielleicht wurde sie verschoben, oder in der Adresse hat sich ein Tippfehler eingeschlichen. Suchen Sie hier weiter oder fragen Sie uns direkt.', 'meit' ); ?></p>
 				<?php $meit_guess = function_exists( 'meit_404_suggestions' ) ? meit_404_suggestions() : array(); ?>
 				<?php if ( $meit_guess ) : ?>
 					<div class="e404__guess">

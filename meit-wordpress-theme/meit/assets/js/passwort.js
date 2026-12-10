@@ -277,11 +277,11 @@
 		r.tokens.forEach(function (t) { kinds[t.kind] = kinds[t.kind] || []; kinds[t.kind].push(t); });
 		var lvl = levelOf(r.secs);
 		if (kinds.common && r.tokens.length <= 2) {
-			tips.push(['bad', 'Das gehört zu den häufigsten Passwörtern überhaupt – Angreifer probieren es als Erstes.']);
+			tips.push(['bad', 'Das gehört zu den häufigsten Passwörtern überhaupt. Angreifer probieren es als Erstes.']);
 		} else if (kinds.common || kinds.name || kinds.word) {
 			var words = [].concat(kinds.common || [], kinds.name || [], kinds.word || []);
 			if (words.length < 4 || lvl < 3) {
-				tips.push(['bad', 'Enthält ' + (words.length === 1 ? 'ein bekanntes Wort oder einen Namen' : 'bekannte Wörter oder Namen') + ' („' + words.map(function (t) { return t.word; }).slice(0, 3).join('“, „') + '“). Wörter stehen in den Listen der Angreifer – erst mehrere zufällige Wörter machen es stark.']);
+				tips.push(['bad', 'Enthält ' + (words.length === 1 ? 'ein bekanntes Wort oder einen Namen' : 'bekannte Wörter oder Namen') + ' („' + words.map(function (t) { return t.word; }).slice(0, 3).join('“, „') + '“). Wörter stehen in den Listen der Angreifer. Erst mehrere zufällige Wörter machen es stark.']);
 			}
 		}
 		if (kinds.year || kinds.date) {
@@ -294,13 +294,13 @@
 			tips.push(['bad', 'Wiederholungen wie „aaa“ bringen kaum Sicherheit.']);
 		}
 		if (r.tokens.some(function (t) { return t.leet; })) {
-			tips.push(['bad', 'Ersetzungen wie „4“ für „a“ oder „0“ für „o“ kennen Angreifer – sie helfen kaum.']);
+			tips.push(['bad', 'Ersetzungen wie „4“ für „a“ oder „0“ für „o“ kennen Angreifer, deshalb helfen sie kaum.']);
 		}
 		if (/^[A-ZÄÖÜ][a-zäöüß]+[0-9]+[^A-Za-z0-9]?$/.test(pw)) {
 			tips.push(['bad', 'Großer Anfangsbuchstabe, Wort, Zahl und Zeichen am Ende ist das häufigste Muster überhaupt.']);
 		}
 		if (r.length < 8) {
-			tips.push(['bad', 'Viel zu kurz: Nehmen Sie mindestens 12 Zeichen – oder gleich eine Passphrase aus mehreren Wörtern.']);
+			tips.push(['bad', 'Viel zu kurz: Nehmen Sie mindestens 12 Zeichen oder gleich eine Passphrase aus mehreren Wörtern.']);
 		} else if (r.length < 12 && lvl < 4) {
 			tips.push(['warn', 'Etwas kurz: Ab 12 Zeichen wird es deutlich sicherer.']);
 		}
@@ -434,7 +434,7 @@
 			void phraseEl.offsetWidth;
 			phraseEl.classList.add('is-new');
 			var bits = n * log2(WORDS.length) + 2 + (numIn.checked ? log2(90) : 0);
-			info.textContent = n + ' Wörter aus ' + nf.format(WORDS.length) + (numIn.checked ? ' plus Zahl' : '') + ': rund ' + Math.round(bits) + ' Bit Zufall – geschätzte Zeit zum Knacken: ' + duration(Math.pow(2, bits) / 2 / RATE) + '.';
+			info.textContent = n + ' Wörter aus ' + nf.format(WORDS.length) + (numIn.checked ? ' plus Zahl' : '') + ': rund ' + Math.round(bits) + ' Bit Zufall. Geschätzte Zeit zum Knacken: ' + duration(Math.pow(2, bits) / 2 / RATE) + '.';
 			wordsOut.textContent = String(n);
 			wordsIn.style.setProperty('--fill', ((n - 5) / 3 * 100) + '%');
 			wordsIn.setAttribute('aria-valuetext', n + ' Wörter');

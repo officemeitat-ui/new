@@ -133,7 +133,7 @@ function meit_backup_data() {
 				'icon' => 'layers',
 			),
 			'none' => array(
-				'name' => __( 'Noch keine Sicherung – oder ich weiß es nicht', 'meit' ),
+				'name' => __( 'Noch keine Sicherung oder ich weiß es nicht', 'meit' ),
 				'sub'  => '',
 				'icon' => 'alert',
 			),
@@ -174,7 +174,7 @@ function meit_backup_data() {
 				'opts'  => array(
 					'yes'     => __( 'Es kommt eine Meldung, jemand kümmert sich', 'meit' ),
 					'ignored' => __( 'Meldungen kommen, aber niemand schaut sicher', 'meit' ),
-					'no'      => __( 'Niemand – oder weiß nicht', 'meit' ),
+					'no'      => __( 'Niemand oder weiß nicht', 'meit' ),
 				),
 			),
 			'm' => array(
@@ -273,7 +273,7 @@ function meit_render_backup( $a ) {
 		(array) $a,
 		array(
 			'title' => 'Wären Ihre Daten morgen wieder da?',
-			'intro' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.',
+			'intro' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht und wie lange das Zurückholen dauert.',
 			'level' => 2,
 			'm365'  => true,
 			'table' => true,
@@ -352,9 +352,9 @@ function meit_render_backup( $a ) {
 		/* translators: %d: erfüllte Regeln */
 		'score'     => __( '%d von 5 Regeln erfüllt', 'meit' ),
 		'verdict'   => array(
-			'none' => array( __( 'Noch keine Angaben', 'meit' ), __( 'Haken Sie oben an, wo Ihre Sicherungen liegen – das Ergebnis erscheint sofort.', 'meit' ) ),
+			'none' => array( __( 'Noch keine Angaben', 'meit' ), __( 'Haken Sie oben an, wo Ihre Sicherungen liegen. Das Ergebnis erscheint sofort.', 'meit' ) ),
 			'bad'  => array( __( 'Hohes Risiko', 'meit' ), __( 'Ein Verschlüsselungstrojaner, ein Brand oder ein Einbruch könnte Ihre Daten samt Sicherung erwischen. Das sollten Sie bald ändern.', 'meit' ) ),
-			'warn' => array( __( 'Gute Basis, aber Lücken', 'meit' ), __( 'Für den Alltag reicht das. Im Ernstfall kommt es auf die Lücken unten an – die meisten lassen sich mit wenig Aufwand schließen.', 'meit' ) ),
+			'warn' => array( __( 'Gute Basis, aber Lücken', 'meit' ), __( 'Für den Alltag reicht das. Im Ernstfall kommt es auf die Lücken unten an. Die meisten lassen sich mit wenig Aufwand schließen.', 'meit' ) ),
 			'ok'   => array( __( 'Gut aufgestellt', 'meit' ), __( 'Ihre Sicherung erfüllt die 3-2-1-1-0-Regel und übersteht alle vier Ernstfälle. Bleiben Sie beim regelmäßigen Testen.', 'meit' ) ),
 		),
 		'loss'      => array(
@@ -381,9 +381,9 @@ function meit_render_backup( $a ) {
 		),
 		'scenText'  => array(
 			'diskOk'      => __( 'Die Daten sind in der Sicherung.', 'meit' ),
-			'diskRaid'    => __( 'Die Spiegelung fängt nur eine einzelne defekte Platte ab – keinen defekten Server, keinen Bedienfehler und keinen Angriff.', 'meit' ),
-			'diskSync'    => __( 'Nur was in OneDrive & Co. synchronisiert wird, ist noch da – Programme, Datenbanken und Einstellungen nicht.', 'meit' ),
-			'diskBad'     => __( 'Ohne Sicherung bleibt oft nur eine teure Datenrettung im Labor – ohne Garantie.', 'meit' ),
+			'diskRaid'    => __( 'Die Spiegelung fängt nur eine einzelne defekte Platte ab, aber keinen defekten Server, keinen Bedienfehler und keinen Angriff.', 'meit' ),
+			'diskSync'    => __( 'Nur was in OneDrive & Co. synchronisiert wird, ist noch da. Programme, Datenbanken und Einstellungen fehlen.', 'meit' ),
+			'diskBad'     => __( 'Ohne Sicherung bleibt oft nur eine teure Datenrettung im Labor, und das ohne Garantie.', 'meit' ),
 			'cryptoOk'    => __( 'Die Kopie, die offline oder unveränderbar ist, übersteht den Angriff.', 'meit' ),
 			'cryptoWarn'  => __( 'Ihre Sicherungen sind über das Netzwerk erreichbar. Angreifer suchen gezielt danach, um sie zu verschlüsseln oder zu löschen.', 'meit' ),
 			'cryptoBad'   => __( 'Synchronisierte Ordner übernehmen verschlüsselte Dateien. Ohne eigene Sicherung sind Sie den Erpressern ausgeliefert.', 'meit' ),
@@ -391,9 +391,9 @@ function meit_render_backup( $a ) {
 			'noneBad'     => __( 'Ohne Sicherung sind die Daten verloren.', 'meit' ),
 			'fireOk'      => __( 'Die Kopie außer Haus ist vom Schaden nicht betroffen.', 'meit' ),
 			'fireSync'    => __( 'Nur die synchronisierten Ordner liegen außer Haus.', 'meit' ),
-			'fireBad'     => __( 'Alle Sicherungen liegen im selben Gebäude – sie wären mit betroffen.', 'meit' ),
+			'fireBad'     => __( 'Alle Sicherungen liegen im selben Gebäude und wären mit betroffen.', 'meit' ),
 			'lateOk'      => __( 'Sie können auf einen Stand von vor dem Fehler zurückgehen.', 'meit' ),
-			'lateBad'     => __( 'Die Sicherungen reichen nicht so weit zurück – der fehlerfreie Stand ist schon überschrieben.', 'meit' ),
+			'lateBad'     => __( 'Die Sicherungen reichen nicht so weit zurück. Der fehlerfreie Stand ist schon überschrieben.', 'meit' ),
 			'lateUnk'     => __( 'Hängt davon ab, wie lange Ihre Sicherungen aufbewahrt werden. Sehen Sie in den Einstellungen nach.', 'meit' ),
 			'lateSync'    => __( 'Der Versionsverlauf von OneDrive & Co. reicht nur begrenzt zurück und ersetzt keine Sicherung.', 'meit' ),
 			/* translators: 1: Speicherort, 2: Dauer */
@@ -406,30 +406,30 @@ function meit_render_backup( $a ) {
 		'barsTitle' => __( 'So lange dauert es, %s zurückzuholen', 'meit' ),
 		/* translators: %s: Bandbreite */
 		'barsNet'   => __( 'bei %s Internet', 'meit' ),
-		'barsNote'  => __( 'Reine Übertragungszeit bei voll ausgelasteter Leitung. Dazu kommen das Neuaufsetzen der Geräte und Prüfen der Daten – in der Praxis dauert es länger.', 'meit' ),
+		'barsNote'  => __( 'Reine Übertragungszeit bei voll ausgelasteter Leitung. Dazu kommen das Neuaufsetzen der Geräte und Prüfen der Daten. In der Praxis dauert es länger.', 'meit' ),
 		'recTitle'  => __( 'Was wir Ihnen empfehlen', 'meit' ),
-		'recNone'   => __( 'Keine Lücken gefunden. Testen Sie die Wiederherstellung weiter regelmäßig – am besten mit einem festen Termin im Kalender.', 'meit' ),
+		'recNone'   => __( 'Keine Lücken gefunden. Testen Sie die Wiederherstellung weiter regelmäßig, am besten mit einem festen Termin im Kalender.', 'meit' ),
 		'recs'      => array(
 			'none'   => array( 'alert', __( 'Automatische Sicherung einrichten', 'meit' ), __( 'Ohne Sicherung kann ein einziger Defekt, ein Fehlklick oder ein Angriff alle Daten kosten. Eine automatische, tägliche Sicherung ist der wichtigste erste Schritt.', 'meit' ) ),
 			'sync'   => array( 'refresh', __( 'OneDrive & Co. sind kein Backup', 'meit' ), __( 'Synchronisierte Ordner übertragen auch Löschungen und verschlüsselte Dateien. Der Versionsverlauf hilft, ersetzt aber keine unabhängige Sicherung.', 'meit' ) ),
 			'raid'   => array( 'layers', __( 'Spiegelung (RAID) ist kein Backup', 'meit' ), __( 'Gespiegelte Platten fangen den Ausfall einer einzelnen Platte ab. Gelöschte, überschriebene oder verschlüsselte Dateien sind aber auf beiden Platten sofort weg.', 'meit' ) ),
 			'air'    => array( 'unplug', __( 'Eine Kopie offline oder unveränderbar', 'meit' ), __( 'Verschlüsselungstrojaner suchen gezielt nach erreichbaren Sicherungen. Eine Kopie, die abgesteckt ist oder sich für eine festgelegte Zeit nicht löschen lässt, übersteht auch einen Angriff mit Administratorrechten.', 'meit' ) ),
 			'off'    => array( 'flame', __( 'Eine Kopie außer Haus', 'meit' ), __( 'Brand, Wasserschaden oder Einbruch treffen alles im selben Gebäude. Eine Kopie in einem Rechenzentrum oder an einem zweiten Ort schützt davor.', 'meit' ) ),
-			'copies' => array( 'backup', __( 'Zweite Sicherung auf einem anderen Speicher', 'meit' ), __( 'Mit nur einer Sicherung – oder zwei auf derselben Art von Speicher – kann ein einziger Fehler alles kosten. Bewährt hat sich eine Kopie vor Ort zum schnellen Zurückholen plus eine Kopie in der Cloud.', 'meit' ) ),
+			'copies' => array( 'backup', __( 'Zweite Sicherung auf einem anderen Speicher', 'meit' ), __( 'Mit nur einer Sicherung oder mit zwei auf derselben Art von Speicher kann ein einziger Fehler alles kosten. Bewährt hat sich eine Kopie vor Ort zum schnellen Zurückholen plus eine Kopie in der Cloud.', 'meit' ) ),
 			'm365'   => array( 'cloud', __( 'Microsoft 365 extra sichern', 'meit' ), __( 'Microsoft sorgt dafür, dass der Dienst läuft. Gelöschtes holen Sie aber nur begrenzt zurück: Mails standardmäßig 14 Tage (höchstens 30), Dateien aus dem Papierkorb von OneDrive und SharePoint 93 Tage. Ein eigenes Backup sichert Mails, OneDrive, SharePoint und Teams unabhängig davon.', 'meit' ) ),
-			'test'   => array( 'rotate', __( 'Wiederherstellung testen', 'meit' ), __( 'Ob eine Sicherung taugt, zeigt erst das Zurückholen. Testen Sie regelmäßig einzelne Dateien und ganze Systeme. Die DSGVO verlangt in Art. 32 die Fähigkeit, Daten nach einem Zwischenfall rasch wiederherzustellen – und dass die Maßnahmen regelmäßig überprüft werden.', 'meit' ) ),
-			'freq'   => array( 'clock', __( 'Öfter und automatisch sichern', 'meit' ), __( 'Alles seit der letzten Sicherung ist im Ernstfall verloren. Für die meisten Betriebe heißt das: mindestens täglich und automatisch – nicht von Hand.', 'meit' ) ),
+			'test'   => array( 'rotate', __( 'Wiederherstellung testen', 'meit' ), __( 'Ob eine Sicherung taugt, zeigt erst das Zurückholen. Testen Sie regelmäßig einzelne Dateien und ganze Systeme. Die DSGVO verlangt in Art. 32 die Fähigkeit, Daten nach einem Zwischenfall rasch wiederherzustellen, und eine regelmäßige Überprüfung der Maßnahmen.', 'meit' ) ),
+			'freq'   => array( 'clock', __( 'Öfter und automatisch sichern', 'meit' ), __( 'Alles seit der letzten Sicherung ist im Ernstfall verloren. Für die meisten Betriebe heißt das: mindestens täglich und automatisch, nicht von Hand.', 'meit' ) ),
 			'keep'   => array( 'calendar-check', __( 'Sicherungen länger aufbewahren', 'meit' ), __( 'Fehler und Angriffe fallen oft erst nach Wochen auf. Bewahren Sie Sicherungen mindestens einen Monat auf, wichtige Monats- oder Jahresstände auch länger.', 'meit' ) ),
-			'watch'  => array( 'eye', __( 'Fehlermeldungen im Blick behalten', 'meit' ), __( 'Sicherungen scheitern oft still: Speicher voll, Kennwort geändert, Festplatte nicht angesteckt. Jemand muss die Meldungen lesen – und sich darum kümmern.', 'meit' ) ),
+			'watch'  => array( 'eye', __( 'Fehlermeldungen im Blick behalten', 'meit' ), __( 'Sicherungen scheitern oft still: Speicher voll, Kennwort geändert, Festplatte nicht angesteckt. Jemand muss die Meldungen lesen und sich darum kümmern.', 'meit' ) ),
 			/* translators: %s: Dauer */
-			'local'  => array( 'zap', __( 'Für die schnelle Rückkehr: eine Kopie vor Ort', 'meit' ), __( 'Aus der Cloud dauert das Zurückholen Ihrer Datenmenge rund %s. Eine Kopie auf einem NAS oder einer Festplatte im Büro bringt die Daten in Stunden zurück – die Cloud bleibt die Versicherung für den Ernstfall.', 'meit' ) ),
+			'local'  => array( 'zap', __( 'Für die schnelle Rückkehr: eine Kopie vor Ort', 'meit' ), __( 'Aus der Cloud dauert das Zurückholen Ihrer Datenmenge rund %s. Eine Kopie auf einem NAS oder einer Festplatte im Büro bringt die Daten in Stunden zurück. Die Cloud bleibt die Versicherung für den Ernstfall.', 'meit' ) ),
 		),
 		'recLink'   => array(
 			'cloud-backup-disaster-recovery' => __( 'Cloud Backup & Recovery', 'meit' ),
 			'windows-server-office-365'      => __( 'Microsoft 365 betreuen lassen', 'meit' ),
 		),
 		'copied'    => __( 'Link kopiert', 'meit' ),
-		'copyFail'  => __( 'Kopieren nicht möglich – bitte die Adresse aus der Adresszeile kopieren.', 'meit' ),
+		'copyFail'  => __( 'Kopieren nicht möglich. Bitte die Adresse aus der Adresszeile kopieren.', 'meit' ),
 		/* translators: 1: Urteil, 2: z. B. „3 von 5 Regeln erfüllt“ */
 		'live'      => __( 'Ergebnis: %1$s. %2$s.', 'meit' ),
 	);
@@ -461,9 +461,9 @@ function meit_render_backup( $a ) {
 		<p><strong><?php esc_html_e( 'Die 3-2-1-1-0-Regel für eine Datensicherung, die den Ernstfall übersteht:', 'meit' ); ?></strong></p>
 		<ol>
 			<li><?php echo wp_kses_post( __( '<strong>3 Kopien</strong> Ihrer Daten: das Original und zwei Sicherungen.', 'meit' ) ); ?></li>
-			<li><?php echo wp_kses_post( __( '<strong>2 verschiedene Speicherarten</strong>, z. B. NAS und Cloud – damit nicht ein Fehler beide trifft.', 'meit' ) ); ?></li>
-			<li><?php echo wp_kses_post( __( '<strong>1 Kopie außer Haus</strong> – gegen Brand, Wasser und Einbruch.', 'meit' ) ); ?></li>
-			<li><?php echo wp_kses_post( __( '<strong>1 Kopie offline oder unveränderbar</strong> – gegen Verschlüsselungstrojaner.', 'meit' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( '<strong>2 verschiedene Speicherarten</strong>, z. B. NAS und Cloud, damit nicht ein Fehler beide trifft.', 'meit' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( '<strong>1 Kopie außer Haus</strong> als Schutz vor Brand, Wasser und Einbruch.', 'meit' ) ); ?></li>
+			<li><?php echo wp_kses_post( __( '<strong>1 Kopie offline oder unveränderbar</strong> als Schutz vor Verschlüsselungstrojanern.', 'meit' ) ); ?></li>
 			<li><?php echo wp_kses_post( __( '<strong>0 Fehler</strong> beim Test: Die Wiederherstellung wird regelmäßig geprüft und Fehlermeldungen werden gelesen.', 'meit' ) ); ?></li>
 		</ol>
 		<p><?php esc_html_e( 'Der interaktive Check braucht JavaScript. Die Tabelle unten zeigt, wie lange das Zurückholen typischer Datenmengen dauert.', 'meit' ); ?></p>
@@ -563,7 +563,7 @@ function meit_render_backup( $a ) {
 			<div class="meit-bk__cta">
 				<div>
 					<p class="meit-bk__cta-title"><?php esc_html_e( 'Datensicherung prüfen lassen?', 'meit' ); ?></p>
-					<p><?php esc_html_e( 'Wir sehen uns Ihre Sicherung an, holen testweise Daten zurück und schließen die Lücken – vor Ort im Tennengau und in Salzburg oder per Fernwartung.', 'meit' ); ?></p>
+					<p><?php esc_html_e( 'Wir sehen uns Ihre Sicherung an, holen testweise Daten zurück und schließen die Lücken. Das geht vor Ort im Tennengau und in Salzburg oder per Fernwartung.', 'meit' ); ?></p>
 				</div>
 				<a class="btn" href="<?php echo esc_url( $contact ); ?>"><span><?php esc_html_e( 'Backup-Prüfung anfragen', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			</div>
@@ -607,11 +607,11 @@ function meit_render_backup( $a ) {
 					</tbody>
 				</table>
 			</div>
-			<p class="meit-bk__source"><?php esc_html_e( 'Gerechnet mit 1 TB = 1.000 GB, wie bei Festplatten angegeben. In der Praxis bremsen Verschlüsselung, viele kleine Dateien, der Speicher selbst und andere Nutzer der Leitung – rechnen Sie mit deutlich mehr Zeit. Dazu kommt das Neuaufsetzen der Geräte.', 'meit' ); ?></p>
+			<p class="meit-bk__source"><?php esc_html_e( 'Gerechnet mit 1 TB = 1.000 GB, wie bei Festplatten angegeben. In der Praxis bremsen Verschlüsselung, viele kleine Dateien, der Speicher selbst und andere Nutzer der Leitung. Rechnen Sie mit deutlich mehr Zeit. Dazu kommt das Neuaufsetzen der Geräte.', 'meit' ); ?></p>
 		</details>
 	<?php endif; ?>
 
-	<p class="meit-bk__note"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Der Check läuft in Ihrem Browser. Ihre Angaben werden nicht an uns übertragen – nur wenn Sie den Link kopieren, stehen sie im Link.', 'meit' ); ?></span></p>
+	<p class="meit-bk__note"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Der Check läuft in Ihrem Browser. Ihre Angaben werden nicht an uns übertragen. Nur wenn Sie den Link kopieren, stehen sie im Link.', 'meit' ); ?></span></p>
 	<p class="screen-reader-text" role="status" aria-live="polite" data-bk-live></p>
 	<?php
 	$html = ob_get_clean();
@@ -679,7 +679,7 @@ add_action(
 					),
 					'intro' => array(
 						'type'    => 'string',
-						'default' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht – und wie lange das Zurückholen dauert.',
+						'default' => 'Haken Sie an, wo Ihre Sicherungen liegen, und beantworten Sie ein paar kurze Fragen. Sie sehen sofort, welche Ernstfälle Ihre Datensicherung übersteht und wie lange das Zurückholen dauert.',
 					),
 					'level' => array(
 						'type'    => 'number',

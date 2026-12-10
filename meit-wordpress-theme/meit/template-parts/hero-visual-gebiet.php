@@ -58,7 +58,7 @@ foreach ( $meit_places as $meit_name => $meit_p ) {
 		</div>
 		<ul class="status-panel__rows hv-facts">
 			<li style="--d:0"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Vor Ort', 'meit' ); ?><small><?php esc_html_e( 'Tennengau und Stadt Salzburg', 'meit' ); ?></small></span><b class="ok"><?php echo esc_html( sprintf( /* translators: %d: Anzahl der Orte */ __( '%d Orte', 'meit' ), count( $meit_places ) ) ); ?></b></li>
-			<li style="--d:1"><?php echo meit_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Fernwartung', 'meit' ); ?><small><?php esc_html_e( 'sicher – auch darüber hinaus', 'meit' ); ?></small></span></li>
+			<li style="--d:1"><?php echo meit_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Fernwartung', 'meit' ); ?><small><?php esc_html_e( 'sicher, auch darüber hinaus', 'meit' ); ?></small></span></li>
 		</ul>
 	</div>
 	<div class="float-chip float-chip--a hv-chip--info"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( meit_address_line() ); ?></div>

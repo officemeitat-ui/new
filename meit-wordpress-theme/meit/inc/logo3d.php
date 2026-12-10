@@ -23,7 +23,7 @@ function meit_l3d_default_steps() {
 		"\n",
 		array(
 			'Sicher | Firewall, Virenschutz bzw. EDR, Zwei-Faktor-Anmeldung und Backups greifen ineinander. Sicherungen werden nicht nur gemacht, sondern regelmäßig zurückgespielt und geprüft.',
-			'Innovativ | Microsoft 365, Cloud-Backup, Virtualisierung und EDR mit 24/7-Überwachung durch ein Security Operations Center: moderne Technik dort, wo sie Ihrem Betrieb nützt – von bewährten Herstellern statt Experimenten.',
+			'Innovativ | Microsoft 365, Cloud-Backup, Virtualisierung und EDR mit 24/7-Überwachung durch ein Security Operations Center: moderne Technik dort, wo sie Ihrem Betrieb nützt. Wir setzen dabei auf bewährte Hersteller statt auf Experimente.',
 			'Persönlich | IT-Betreuung direkt aus Hallein: Vieles lösen wir sofort per Fernwartung, die Sie selbst freigeben. Muss es vor Ort sein, sind die Wege im Tennengau kurz.',
 		)
 	);

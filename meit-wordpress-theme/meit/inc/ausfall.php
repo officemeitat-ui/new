@@ -30,10 +30,10 @@ function meit_ausfall_hours_label( $h ) {
 	$map = array(
 		'0.5' => __( '30 Minuten', 'meit' ),
 		'1'   => __( '1 Stunde', 'meit' ),
-		'8'   => __( '8 Stunden – ein Arbeitstag', 'meit' ),
-		'16'  => __( '16 Stunden – zwei Arbeitstage', 'meit' ),
-		'24'  => __( '24 Stunden – drei Arbeitstage', 'meit' ),
-		'40'  => __( '40 Stunden – eine Arbeitswoche', 'meit' ),
+		'8'   => __( '8 Stunden (ein Arbeitstag)', 'meit' ),
+		'16'  => __( '16 Stunden (zwei Arbeitstage)', 'meit' ),
+		'24'  => __( '24 Stunden (drei Arbeitstage)', 'meit' ),
+		'40'  => __( '40 Stunden (eine Arbeitswoche)', 'meit' ),
 	);
 	$key = (string) ( 0.5 === (float) $h ? '0.5' : (int) $h );
 	/* translators: %d: Stunden */
@@ -137,7 +137,7 @@ function meit_render_ausfallrechner( $a ) {
 			<?php
 			echo $slider( 'people', __( 'Mitarbeitende, die nicht arbeiten können', 'meit' ), 1, 100, 1, $people, $people_out ); // phpcs:ignore WordPress.Security.EscapeOutput
 			echo $slider( 'hours', __( 'Dauer des Ausfalls', 'meit' ), 0, count( $steps ) - 1, 1, $hidx, meit_ausfall_hours_label( $hours ), '', ' data-steps="' . esc_attr( wp_json_encode( $steps ) ) . '" data-labels="' . esc_attr( wp_json_encode( $labels ) ) . '"' ); // phpcs:ignore WordPress.Security.EscapeOutput
-			echo $slider( 'rate', __( 'Personalkosten pro Stunde und Person', 'meit' ), 15, 120, 5, $rate, meit_ausfall_eur( $rate ), __( 'Beispielwert – bitte Ihren eigenen Wert einsetzen: Bruttolohn plus Lohnnebenkosten, umgerechnet auf eine Arbeitsstunde.', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo $slider( 'rate', __( 'Personalkosten pro Stunde und Person', 'meit' ), 15, 120, 5, $rate, meit_ausfall_eur( $rate ), __( 'Beispielwert. Bitte Ihren eigenen Wert einsetzen: Bruttolohn plus Lohnnebenkosten, umgerechnet auf eine Arbeitsstunde.', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 			?>
 			<fieldset class="meit-ausfall__field meit-ausfall__impact">
 				<legend><?php esc_html_e( 'Wie stark steht die Arbeit?', 'meit' ); ?></legend>
@@ -157,7 +157,7 @@ function meit_render_ausfallrechner( $a ) {
 				</div>
 			</fieldset>
 			<?php
-			echo $slider( 'revenue', __( 'Entgangener Umsatz pro Stunde (optional)', 'meit' ), 0, 5000, 50, $rev, $rev ? meit_ausfall_eur( $rev ) : __( 'nicht eingerechnet', 'meit' ), __( 'Nur, wenn in der Zeit tatsächlich Umsatz verloren geht – etwa weil die Kassa, der Webshop oder die Terminvergabe steht.', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
+			echo $slider( 'revenue', __( 'Entgangener Umsatz pro Stunde (optional)', 'meit' ), 0, 5000, 50, $rev, $rev ? meit_ausfall_eur( $rev ) : __( 'nicht eingerechnet', 'meit' ), __( 'Nur, wenn in der Zeit tatsächlich Umsatz verloren geht, etwa weil die Kassa, der Webshop oder die Terminvergabe steht.', 'meit' ) ); // phpcs:ignore WordPress.Security.EscapeOutput
 			?>
 			<a class="meit-ausfall__mini" href="#<?php echo esc_attr( $uid ); ?>-result" tabindex="-1" aria-hidden="true"><span><?php esc_html_e( 'geschätzte Kosten', 'meit' ); ?></span><strong data-mini><?php echo esc_html( meit_ausfall_eur( $total ) ); ?></strong></a>
 		</form>

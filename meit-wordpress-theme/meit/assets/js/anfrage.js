@@ -19,7 +19,7 @@
 	};
 
 	var MSG = {
-		thema: 'Bitte wählen Sie mindestens ein Thema – oder „Etwas anderes“.',
+		thema: 'Bitte wählen Sie mindestens ein Thema oder „Etwas anderes“.',
 		wer: 'Bitte wählen Sie, für wen die Anfrage ist.',
 		eile: 'Bitte sagen Sie uns, wie dringend es ist.',
 		name: 'Bitte geben Sie Ihren Namen an.',
@@ -394,8 +394,8 @@
 					if (e && e.ts) {
 						var tel = root.getAttribute('data-af-phone') || '';
 						fail(e.ts === 'challenge'
-							? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal – oder rufen Sie uns an: ' + tel + '.'
-							: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden – vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: ' + tel + '.', true);
+							? 'Die Sicherheitsprüfung von Cloudflare hat Ihren Browser leider nicht bestätigt. Bitte laden Sie die Seite neu und versuchen Sie es noch einmal. Sie können uns auch anrufen: ' + tel + '.'
+							: 'Die Sicherheitsprüfung von Cloudflare ließ sich nicht laden. Vielleicht blockiert ein Werbe- oder Skriptblocker sie. Bitte versuchen Sie es noch einmal oder rufen Sie uns an: ' + tel + '.', true);
 						return;
 					}
 					fail('', true);

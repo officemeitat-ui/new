@@ -20,7 +20,7 @@ function meit_check_questions() {
 	$q = array(
 		array(
 			'id'     => 'backup',
-			'q'      => 'Werden Ihre Daten täglich gesichert – mit mindestens einer Kopie außer Haus oder offline?',
+			'q'      => 'Werden Ihre Daten täglich gesichert, und liegt mindestens eine Kopie außer Haus oder offline?',
 			'hint'   => 'Eine Kopie, die ständig mit dem Netzwerk verbunden ist, verschlüsselt ein Erpressungstrojaner gleich mit.',
 			'weight' => 3,
 			'rec'    => 'Backup nach der 3-2-1-Regel aufbauen: drei Kopien, zwei Medien, eine davon außer Haus oder unveränderbar.',
@@ -29,7 +29,7 @@ function meit_check_questions() {
 		array(
 			'id'     => 'restore',
 			'q'      => 'Wurde in den letzten 12 Monaten getestet, ob sich ein Backup wirklich zurückspielen lässt?',
-			'hint'   => 'Viele Sicherungen scheitern erst im Ernstfall – an fehlenden Dateien oder an der Zeit, die das Zurückspielen dauert.',
+			'hint'   => 'Viele Sicherungen scheitern erst im Ernstfall: an fehlenden Dateien oder an der Zeit, die das Zurückspielen dauert.',
 			'weight' => 2,
 			'rec'    => 'Wiederherstellung regelmäßig testen und messen, wie lange Sie im Ernstfall stillstehen würden.',
 			'slug'   => 'cloud-backup-disaster-recovery',
@@ -39,7 +39,7 @@ function meit_check_questions() {
 			'q'      => 'Ist für E-Mail, Microsoft 365 und Fernzugänge eine Zwei-Faktor-Anmeldung (MFA) aktiv?',
 			'hint'   => 'Gestohlene Passwörter sind einer der häufigsten Einstiege. MFA macht sie für Angreifer fast wertlos.',
 			'weight' => 3,
-			'rec'    => 'Zwei-Faktor-Anmeldung für alle Konten einschalten – zuerst für E-Mail, Microsoft 365 und VPN.',
+			'rec'    => 'Zwei-Faktor-Anmeldung für alle Konten einschalten, zuerst für E-Mail, Microsoft 365 und VPN.',
 			'slug'   => 'windows-server-office-365',
 		),
 		array(
@@ -47,12 +47,12 @@ function meit_check_questions() {
 			'q'      => 'Werden Windows, Programme, Server und Firewall mindestens monatlich aktualisiert?',
 			'hint'   => 'Bekannte Sicherheitslücken werden oft schon wenige Tage nach ihrer Veröffentlichung ausgenutzt.',
 			'weight' => 2,
-			'rec'    => 'Updates zentral und automatisch einspielen lassen – inklusive Server, Firewall und Fachprogrammen.',
+			'rec'    => 'Updates zentral und automatisch einspielen lassen, inklusive Server, Firewall und Fachprogrammen.',
 			'slug'   => 'services',
 		),
 		array(
 			'id'     => 'firewall',
-			'q'      => 'Schützt eine professionell gewartete Firewall Ihr Firmennetz – nicht nur der Router vom Provider?',
+			'q'      => 'Schützt eine professionell gewartete Firewall Ihr Firmennetz, nicht nur der Router vom Provider?',
 			'hint'   => 'Eine Firmen-Firewall filtert Schadsoftware, trennt Netzbereiche und meldet Auffälligkeiten.',
 			'weight' => 2,
 			'rec'    => 'Eine gewartete Firewall mit Virenfilter und getrennten Netzbereichen (z. B. Gäste-WLAN) einsetzen.',
@@ -61,22 +61,22 @@ function meit_check_questions() {
 		array(
 			'id'     => 'edr',
 			'q'      => 'Ist auf allen PCs und Servern ein moderner Endpoint-Schutz (EDR) installiert statt nur eines klassischen Virenscanners?',
-			'hint'   => 'EDR erkennt verdächtiges Verhalten – auch bei Angriffen, für die es noch keine Virensignatur gibt.',
+			'hint'   => 'EDR erkennt verdächtiges Verhalten, auch bei Angriffen, für die es noch keine Virensignatur gibt.',
 			'weight' => 2,
 			'rec'    => 'Den klassischen Virenscanner durch EDR ersetzen, der Angriffe am Verhalten erkennt und Geräte isolieren kann.',
 			'slug'   => 'edr-mdr-soc',
 		),
 		array(
 			'id'     => 'monitoring',
-			'q'      => 'Schaut jemand auch nachts und am Wochenende auf Sicherheitsalarme – und greift sofort ein?',
+			'q'      => 'Schaut jemand auch nachts und am Wochenende auf Sicherheitsalarme und greift sofort ein?',
 			'hint'   => 'Viele Angriffe starten am Freitagabend oder in der Nacht, wenn niemand hinsieht.',
 			'weight' => 2,
-			'rec'    => 'Alarme rund um die Uhr überwachen lassen (MDR) – damit ein Angriff gestoppt wird, bevor er Schaden anrichtet.',
+			'rec'    => 'Alarme rund um die Uhr überwachen lassen (MDR), damit ein Angriff gestoppt wird, bevor er Schaden anrichtet.',
 			'slug'   => 'edr-mdr-soc',
 		),
 		array(
 			'id'     => 'admin',
-			'q'      => 'Arbeiten alle im Alltag ohne Administratorrechte – mit eigenen, persönlichen Zugängen?',
+			'q'      => 'Arbeiten alle im Alltag ohne Administratorrechte und mit eigenen, persönlichen Zugängen?',
 			'hint'   => 'Mit Adminrechten darf Schadsoftware alles. Gemeinsame Konten machen es unmöglich, nachzuvollziehen, wer was getan hat.',
 			'weight' => 1,
 			'rec'    => 'Persönliche Konten für alle und Adminrechte nur dort, wo sie wirklich gebraucht werden.',
@@ -87,13 +87,13 @@ function meit_check_questions() {
 			'q'      => 'Wurden Ihre Mitarbeitenden in den letzten 12 Monaten zu Phishing und Betrugsmaschen geschult?',
 			'hint'   => 'Gefälschte Rechnungen und angebliche „Chef-Mails“ gehören zu den häufigsten Betrugsmaschen gegen Betriebe.',
 			'weight' => 2,
-			'rec'    => 'Kurze, regelmäßige Schulungen zu Phishing und Betrugsmaschen – mit Beispielen aus dem eigenen Alltag.',
+			'rec'    => 'Kurze, regelmäßige Schulungen zu Phishing und Betrugsmaschen, mit Beispielen aus dem eigenen Alltag.',
 			'slug'   => 'securepoint-firewall-it-security',
 		),
 		array(
 			'id'     => 'plan',
 			'q'      => 'Gibt es einen schriftlichen Notfallplan: wen Sie anrufen, was abgeschaltet wird, wer Kunden und Behörden informiert?',
-			'hint'   => 'Bei einer Datenpanne laufen gesetzliche Meldefristen – etwa 72 Stunden nach DSGVO.',
+			'hint'   => 'Bei einer Datenpanne laufen gesetzliche Meldefristen, etwa 72 Stunden nach DSGVO.',
 			'weight' => 1,
 			'rec'    => 'Einen einseitigen Notfallplan erstellen: Ansprechpartner, Sofortmaßnahmen, Meldepflichten.',
 			'slug'   => 'edr-mdr-soc',
@@ -113,7 +113,7 @@ function meit_render_sicherheitscheck( $atts ) {
 		$atts,
 		array(
 			'title' => 'Wie sicher ist Ihre IT?',
-			'intro' => 'Zehn Fragen, rund zwei Minuten. Am Ende sehen Sie, wo Ihr Betrieb steht – und welche drei Schritte am meisten bringen.',
+			'intro' => 'Zehn Fragen, rund zwei Minuten. Am Ende sehen Sie, wo Ihr Betrieb steht und welche drei Schritte am meisten bringen.',
 			'level' => 2,
 		)
 	);
@@ -128,7 +128,7 @@ function meit_render_sicherheitscheck( $atts ) {
 		'levels'   => array(
 			'good' => array(
 				'title' => 'Gut aufgestellt',
-				'text'  => 'Die wichtigsten Grundlagen sind da. Lassen Sie die Details trotzdem regelmäßig prüfen – Angreifer suchen gezielt nach der einen Lücke.',
+				'text'  => 'Die wichtigsten Grundlagen sind da. Lassen Sie die Details trotzdem regelmäßig prüfen. Angreifer suchen gezielt nach der einen Lücke.',
 			),
 			'mid'  => array(
 				'title' => 'Ausbaufähig',
@@ -136,7 +136,7 @@ function meit_render_sicherheitscheck( $atts ) {
 			),
 			'bad'  => array(
 				'title' => 'Dringender Handlungsbedarf',
-				'text'  => 'Ein Angriff hätte derzeit leichtes Spiel – und ohne verlässliches Backup drohen tagelange Ausfälle. Fangen Sie hier an:',
+				'text'  => 'Ein Angriff hätte derzeit leichtes Spiel, und ohne verlässliches Backup drohen tagelange Ausfälle. Fangen Sie hier an:',
 			),
 		),
 	);
@@ -185,8 +185,8 @@ function meit_render_sicherheitscheck( $atts ) {
 	<div class="meit-check-tool__result" data-check-result hidden tabindex="-1"></div>
 	<p class="meit-check-tool__note">
 		<?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-		<span class="meit-check-tool__note-js"><?php esc_html_e( 'Ihre Antworten bleiben in Ihrem Browser – an uns wird nichts übertragen. Der Check ersetzt keine Prüfung vor Ort.', 'meit' ); ?></span>
-		<span class="meit-check-tool__note-nojs"><?php esc_html_e( 'Für die automatische Auswertung bitte JavaScript aktivieren – oder nutzen Sie die Fragen als Checkliste.', 'meit' ); ?></span>
+		<span class="meit-check-tool__note-js"><?php esc_html_e( 'Ihre Antworten bleiben in Ihrem Browser, an uns wird nichts übertragen. Der Check ersetzt keine Prüfung vor Ort.', 'meit' ); ?></span>
+		<span class="meit-check-tool__note-nojs"><?php esc_html_e( 'Für die automatische Auswertung bitte JavaScript aktivieren oder die Fragen als Checkliste nutzen.', 'meit' ); ?></span>
 	</p>
 	<?php
 	$html = ob_get_clean();
@@ -226,7 +226,7 @@ add_action(
 					),
 					'intro' => array(
 						'type'    => 'string',
-						'default' => 'Zehn Fragen, rund zwei Minuten. Am Ende sehen Sie, wo Ihr Betrieb steht – und welche drei Schritte am meisten bringen.',
+						'default' => 'Zehn Fragen, rund zwei Minuten. Am Ende sehen Sie, wo Ihr Betrieb steht und welche drei Schritte am meisten bringen.',
 					),
 					'level' => array(
 						'type'    => 'number',

@@ -30,7 +30,7 @@ $meit_paged = max( 1, (int) get_query_var( 'paged' ) );
 				'kicker'  => __( 'Ratgeber · Thema', 'meit' ),
 				'title'   => single_cat_title( '', false ),
 				/* translators: %s: Thema */
-				'lead'    => $meit_desc ? $meit_desc : sprintf( __( 'Alle Artikel zum Thema %s – verständlich erklärt, aus der Praxis in Hallein.', 'meit' ), single_cat_title( '', false ) ),
+				'lead'    => $meit_desc ? $meit_desc : sprintf( __( 'Alle Artikel zum Thema %s: verständlich erklärt, aus der Praxis in Hallein.', 'meit' ), single_cat_title( '', false ) ),
 				'buttons' => array(),
 			)
 		);
@@ -77,7 +77,7 @@ $meit_paged = max( 1, (int) get_query_var( 'paged' ) );
 		<?php else : ?>
 			<div class="post-list__empty">
 				<p><strong><?php esc_html_e( 'Hier entstehen gerade die ersten Artikel.', 'meit' ); ?></strong></p>
-				<p><?php esc_html_e( 'Bis dahin beantworten wir Ihre Fragen gern persönlich – oder Sie fragen unseren KI-Assistenten.', 'meit' ); ?></p>
+				<p><?php esc_html_e( 'Bis dahin beantworten wir Ihre Fragen gern persönlich. Sie können auch unseren KI-Assistenten fragen.', 'meit' ); ?></p>
 				<?php meit_buttons( array( array( meit_opt( 'phone' ), meit_phone_href(), 'primary phone' ) ) ); ?>
 			</div>
 		<?php endif; ?>

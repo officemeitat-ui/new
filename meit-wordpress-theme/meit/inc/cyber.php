@@ -66,7 +66,7 @@ function meit_cyber_groups() {
 					'id'    => 'backup',
 					'short' => 'Tägliche, automatische Sicherung',
 					'q'     => 'Werden alle wichtigen Daten mindestens täglich automatisch gesichert?',
-					'why'   => 'Was seit der letzten Sicherung dazugekommen ist, ist nach einem Angriff verloren – egal, was die Versicherung zahlt.',
+					'why'   => 'Was seit der letzten Sicherung dazugekommen ist, ist nach einem Angriff verloren, egal, was die Versicherung zahlt.',
 					'rec'   => 'Automatische, tägliche Sicherung aller wichtigen Daten einrichten und überwachen.',
 					'slug'  => 'cloud-backup-disaster-recovery',
 					'core'  => true,
@@ -84,7 +84,7 @@ function meit_cyber_groups() {
 					'id'    => 'restore',
 					'short' => 'Wiederherstellung getestet',
 					'q'     => 'Wurde in den letzten 12 Monaten getestet, ob sich die Sicherung wirklich zurückspielen lässt?',
-					'why'   => 'Erst das Zurückholen zeigt, ob eine Sicherung taugt – und wie lange Sie im Ernstfall stillstehen.',
+					'why'   => 'Erst das Zurückholen zeigt, ob eine Sicherung taugt und wie lange Sie im Ernstfall stillstehen.',
 					'rec'   => 'Wiederherstellung regelmäßig testen und das Ergebnis festhalten.',
 					'slug'  => 'backup-check',
 					'core'  => false,
@@ -100,7 +100,7 @@ function meit_cyber_groups() {
 					'short' => 'Updates zeitnah',
 					'q'     => 'Werden Sicherheitsupdates für Windows, Server, Firewall und Programme zeitnah eingespielt?',
 					'why'   => 'Bekannte Lücken werden oft wenige Tage nach ihrer Veröffentlichung ausgenutzt. Fragebögen fragen deshalb nach dem Update-Rhythmus.',
-					'rec'   => 'Updates zentral und automatisch einspielen – inklusive Server, Firewall und Fachprogrammen.',
+					'rec'   => 'Updates zentral und automatisch einspielen, inklusive Server, Firewall und Fachprogrammen.',
 					'slug'  => 'services',
 					'core'  => true,
 				),
@@ -125,7 +125,7 @@ function meit_cyber_groups() {
 				array(
 					'id'    => 'firewall',
 					'short' => 'Gewartete Firewall',
-					'q'     => 'Schützt eine gewartete Firewall den Übergang ins Internet – nicht nur der Router vom Provider?',
+					'q'     => 'Schützt eine gewartete Firewall den Übergang ins Internet, nicht nur der Router vom Provider?',
 					'why'   => 'Eine Firmen-Firewall filtert Schadsoftware, trennt Netzbereiche und meldet Auffälliges.',
 					'rec'   => 'Eine gewartete Firewall mit Virenfilter und getrennten Netzbereichen einsetzen.',
 					'slug'  => 'securepoint-firewall-it-security',
@@ -142,7 +142,7 @@ function meit_cyber_groups() {
 					'short' => 'Schulung zu Phishing',
 					'q'     => 'Wurden Ihre Mitarbeitenden in den letzten 12 Monaten zu Phishing und Betrugsmaschen geschult?',
 					'why'   => 'Gefälschte Rechnungen und angebliche Chef-Mails richten sich an Menschen, nicht an Technik.',
-					'rec'   => 'Kurze, regelmäßige Schulungen zu Phishing und Betrugsmaschen – mit Beispielen aus Ihrem Alltag.',
+					'rec'   => 'Kurze, regelmäßige Schulungen zu Phishing und Betrugsmaschen mit Beispielen aus Ihrem Alltag.',
 					'slug'  => 'phishing-test',
 					'core'  => false,
 				),
@@ -150,7 +150,7 @@ function meit_cyber_groups() {
 					'id'    => 'plan',
 					'short' => 'Notfallplan',
 					'q'     => 'Gibt es einen Notfallplan: wer bei einem Angriff was tut und wen Sie anrufen?',
-					'why'   => 'Im Ernstfall zählen Stunden. Mit Plan sind die ersten Schritte klar, und Meldefristen – etwa 72 Stunden nach DSGVO – gehen nicht unter.',
+					'why'   => 'Im Ernstfall zählen Stunden. Mit Plan sind die ersten Schritte klar, und Meldefristen (etwa 72 Stunden nach DSGVO) gehen nicht unter.',
 					'rec'   => 'Einen kurzen Notfallplan erstellen: Ansprechpartner, Sofortmaßnahmen, Meldepflichten.',
 					'slug'  => 'it-notfall',
 					'core'  => false,
@@ -182,7 +182,7 @@ function meit_render_cyber_check( $a ) {
 		$a,
 		array(
 			'title'   => 'Bereit für den Fragebogen der Versicherung?',
-			'intro'   => 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit – und zeigt, was Sie vor dem Antrag klären sollten.',
+			'intro'   => 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie vor dem Antrag klären sollten.',
 			'partner' => true,
 			'level'   => 2,
 		)
@@ -210,17 +210,17 @@ function meit_render_cyber_check( $a ) {
 				'date'      => __( 'Stand: %s', 'meit' ),
 				'label'     => __( '%1$d von %2$d Punkten erfüllt', 'meit' ),
 				'mailHead'  => __( 'Ich bereite mich auf eine Cyberversicherung vor. Laut Cyberversicherungs-Check sind diese Punkte offen:', 'meit' ),
-				'mailAsk'   => __( 'Sie kennen eine gute Cyberversicherung – bitte nennen Sie mir den Kontakt. Außerdem möchte ich besprechen, wie wir die IT auf den Fragebogen vorbereiten.', 'meit' ),
+				'mailAsk'   => __( 'Sie kennen eine gute Cyberversicherung. Bitte nennen Sie mir den Kontakt. Außerdem möchte ich besprechen, wie wir die IT auf den Fragebogen vorbereiten.', 'meit' ),
 				'levels'    => array(
-					'start' => array( __( 'Noch keine Antworten', 'meit' ), __( 'Beantworten Sie die Fragen links – die Auswertung läuft mit.', 'meit' ) ),
+					'start' => array( __( 'Noch keine Antworten', 'meit' ), __( 'Beantworten Sie die Fragen links. Die Auswertung läuft mit.', 'meit' ) ),
 					'run'   => array( __( 'Auswertung läuft', 'meit' ), __( 'Die offenen Punkte erscheinen hier, sobald Sie antworten.', 'meit' ) ),
 					'good'  => array( __( 'Gut vorbereitet', 'meit' ), __( 'Ihre Antworten decken die Punkte ab, nach denen Versicherer typischerweise fragen. Halten Sie den Stand aktuell und belegbar.', 'meit' ) ),
 					'mid'   => array( __( 'Fast bereit', 'meit' ), __( 'Die Grundlagen stehen. Diese Punkte sollten Sie noch schließen oder belegen können:', 'meit' ) ),
 					'bad'   => array( __( 'Vor dem Antrag klären', 'meit' ), __( 'Bei Punkten, nach denen Versicherer besonders oft fragen, gibt es Lücken oder Unklarheiten. Klären Sie sie, bevor Sie den Fragebogen ausfüllen:', 'meit' ) ),
 				),
 			),
-			'side'         => $a['partner'] ? meit_fb_side( 'umbrella', __( 'Wir kennen eine gute Cyberversicherung.', 'meit' ), __( 'Fragen Sie nach – wir nennen Ihnen gern den Kontakt.', 'meit' ), $contact[0], __( 'Kontakt erfragen', 'meit' ), 'data-cyb-ask' ) : '',
-			'note'         => __( 'Ihre Antworten bleiben in Ihrem Browser, an uns wird nichts übertragen. Die Fragen sind typische Beispiele, jeder Versicherer fragt anders. Im echten Fragebogen gilt: wahrheitsgemäß antworten – falsche oder fehlende Angaben können den Versicherungsschutz kosten. ME-IT vermittelt keine Versicherungen und berät nicht zu Tarifen.', 'meit' ),
+			'side'         => $a['partner'] ? meit_fb_side( 'umbrella', __( 'Wir kennen eine gute Cyberversicherung.', 'meit' ), __( 'Fragen Sie nach, wir nennen Ihnen gern den Kontakt.', 'meit' ), $contact[0], __( 'Kontakt erfragen', 'meit' ), 'data-cyb-ask' ) : '',
+			'note'         => __( 'Ihre Antworten bleiben in Ihrem Browser, an uns wird nichts übertragen. Die Fragen sind typische Beispiele, jeder Versicherer fragt anders. Im echten Fragebogen gilt: wahrheitsgemäß antworten. Falsche oder fehlende Angaben können den Versicherungsschutz kosten. ME-IT vermittelt keine Versicherungen und berät nicht zu Tarifen.', 'meit' ),
 		)
 	);
 }
@@ -240,7 +240,7 @@ add_action(
 					),
 					'intro'   => array(
 						'type'    => 'string',
-						'default' => 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit – und zeigt, was Sie vor dem Antrag klären sollten.',
+						'default' => 'Zwölf Fragen, wie sie Versicherer vor einer Cyberversicherung typischerweise stellen. Die Auswertung läuft beim Ausfüllen mit und zeigt, was Sie vor dem Antrag klären sollten.',
 					),
 					'partner' => array(
 						'type'    => 'boolean',

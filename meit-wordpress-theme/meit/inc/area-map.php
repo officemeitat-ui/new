@@ -136,7 +136,7 @@ function meit_render_einzugsgebiet( $atts ) {
 	}
 
 	$title = isset( $atts['title'] ) && '' !== $atts['title'] ? $atts['title'] : __( 'Unser Einzugsgebiet', 'meit' );
-	$note  = isset( $atts['note'] ) && '' !== $atts['note'] ? $atts['note'] : __( 'Entfernungen als Luftlinie ab Hallein. Vieles erledigen wir zusätzlich per sicherer Fernwartung – auch über diese Orte hinaus.', 'meit' );
+	$note  = isset( $atts['note'] ) && '' !== $atts['note'] ? $atts['note'] : __( 'Entfernungen als Luftlinie ab Hallein. Vieles erledigen wir zusätzlich per sicherer Fernwartung, auch über diese Orte hinaus.', 'meit' );
 
 	$uid = 'meit-area-title-' . wp_unique_id();
 	$svg = '<svg class="meit-area__svg" viewBox="0 0 ' . $w . ' ' . $h . '" role="img" aria-labelledby="' . esc_attr( $uid ) . '" focusable="false">'

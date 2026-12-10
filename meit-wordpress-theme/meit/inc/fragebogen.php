@@ -164,8 +164,8 @@ function meit_render_fragebogen( $s ) {
 				<div class="meit-cyb__status" data-cyb-status aria-live="polite">
 					<p class="meit-cyb__level" data-cyb-level><?php esc_html_e( 'Noch keine Antworten', 'meit' ); ?></p>
 					<p class="meit-cyb__text" data-cyb-text>
-						<span class="meit-cyb__js"><?php esc_html_e( 'Beantworten Sie die Fragen – die Auswertung läuft mit.', 'meit' ); ?></span>
-						<span class="meit-cyb__nojs"><?php esc_html_e( 'Für die automatische Auswertung bitte JavaScript aktivieren – oder nutzen Sie die Fragen als Checkliste.', 'meit' ); ?></span>
+						<span class="meit-cyb__js"><?php esc_html_e( 'Beantworten Sie die Fragen. Die Auswertung läuft mit.', 'meit' ); ?></span>
+						<span class="meit-cyb__nojs"><?php esc_html_e( 'Für die automatische Auswertung bitte JavaScript aktivieren. Oder nutzen Sie die Fragen als Checkliste.', 'meit' ); ?></span>
 					</p>
 				</div>
 				<div class="meit-cyb__gaps" data-cyb-gaps hidden>

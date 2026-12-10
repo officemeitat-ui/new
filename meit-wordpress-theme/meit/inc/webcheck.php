@@ -660,7 +660,7 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
 	if ( null === $res ) {
 		$it['status']  = 'bad';
 		$it['label']   = __( 'Fehlt', 'meit' );
-		$it['summary'] = __( 'Die Website ist nur unverschlüsselt über http:// erreichbar. Browser zeigen „Nicht sicher“ an, und Eingaben – etwa im Kontaktformular – gehen im Klartext durchs Netz.', 'meit' );
+		$it['summary'] = __( 'Die Website ist nur unverschlüsselt über http:// erreichbar. Browser zeigen „Nicht sicher“ an, und Eingaben, etwa im Kontaktformular, gehen im Klartext durchs Netz.', 'meit' );
 		$it['fix']     = __( 'Ein kostenloses Zertifikat, etwa von Let’s Encrypt, lässt sich bei fast jedem Webhoster im Kundenmenü einschalten. Danach eine dauerhafte Weiterleitung von http:// auf https:// einrichten.', 'meit' );
 		return $it;
 	}
@@ -707,11 +707,11 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
 		$problem = meit_webcheck_cert_problem( $cert, $host );
 		$texts   = array(
 			/* translators: %s: Datum */
-			'expired' => array( 'bad', __( 'Abgelaufen', 'meit' ), $cert ? sprintf( __( 'Das Zertifikat ist am %s abgelaufen. Besucher sehen eine ganzseitige Warnung, und die meisten verlassen die Seite sofort.', 'meit' ), meit_webcheck_date( $cert['to'] ) ) : '', __( 'Zertifikat beim Webhoster erneuern lassen – und die automatische Verlängerung prüfen, damit das nicht wieder passiert.', 'meit' ) ),
-			'notyet'  => array( 'bad', __( 'Noch nicht gültig', 'meit' ), __( 'Das Zertifikat gilt erst ab einem späteren Datum. Browser zeigen bis dahin eine Warnung – oft stimmt die Uhrzeit am Server nicht.', 'meit' ), __( 'Uhrzeit am Server prüfen und das Zertifikat neu ausstellen lassen.', 'meit' ) ),
+			'expired' => array( 'bad', __( 'Abgelaufen', 'meit' ), $cert ? sprintf( __( 'Das Zertifikat ist am %s abgelaufen. Besucher sehen eine ganzseitige Warnung, und die meisten verlassen die Seite sofort.', 'meit' ), meit_webcheck_date( $cert['to'] ) ) : '', __( 'Zertifikat beim Webhoster erneuern lassen und die automatische Verlängerung prüfen, damit das nicht wieder passiert.', 'meit' ) ),
+			'notyet'  => array( 'bad', __( 'Noch nicht gültig', 'meit' ), __( 'Das Zertifikat gilt erst ab einem späteren Datum. Browser zeigen bis dahin eine Warnung. Oft stimmt die Uhrzeit am Server nicht.', 'meit' ), __( 'Uhrzeit am Server prüfen und das Zertifikat neu ausstellen lassen.', 'meit' ) ),
 			/* translators: 1: Namen im Zertifikat, 2: Host */
-			'name'    => array( 'bad', __( 'Falscher Name', 'meit' ), $cert ? sprintf( __( 'Das Zertifikat gilt für %1$s, nicht für %2$s. Browser zeigen deshalb eine Warnung.', 'meit' ), implode( ', ', array_slice( ! empty( $cert['san'] ) ? $cert['san'] : array( $cert['cn'] ), 0, 3 ) ), $host ) : '', __( 'Ein Zertifikat ausstellen lassen, das alle Adressen abdeckt – mit und ohne „www.“.', 'meit' ) ),
-			'self'    => array( 'bad', __( 'Selbst ausgestellt', 'meit' ), __( 'Das Zertifikat ist selbst ausgestellt und nicht von einer anerkannten Stelle bestätigt. Browser zeigen eine Warnung.', 'meit' ), __( 'Ein Zertifikat einer anerkannten Stelle verwenden – etwa das kostenlose von Let’s Encrypt, das fast jeder Webhoster anbietet.', 'meit' ) ),
+			'name'    => array( 'bad', __( 'Falscher Name', 'meit' ), $cert ? sprintf( __( 'Das Zertifikat gilt für %1$s, nicht für %2$s. Browser zeigen deshalb eine Warnung.', 'meit' ), implode( ', ', array_slice( ! empty( $cert['san'] ) ? $cert['san'] : array( $cert['cn'] ), 0, 3 ) ), $host ) : '', __( 'Ein Zertifikat ausstellen lassen, das alle Adressen abdeckt: mit und ohne „www.“.', 'meit' ) ),
+			'self'    => array( 'bad', __( 'Selbst ausgestellt', 'meit' ), __( 'Das Zertifikat ist selbst ausgestellt und nicht von einer anerkannten Stelle bestätigt. Browser zeigen eine Warnung.', 'meit' ), __( 'Ein Zertifikat einer anerkannten Stelle verwenden, etwa das kostenlose von Let’s Encrypt, das fast jeder Webhoster anbietet.', 'meit' ) ),
 			'chain'   => array( 'warn', __( 'Kette prüfen', 'meit' ), __( 'Das Zertifikat selbst passt, ließ sich aber nicht bis zu einer vertrauenswürdigen Stelle zurückverfolgen. Meist fehlt auf dem Server das Zwischenzertifikat. Viele Browser gleichen das aus, manche Geräte und Programme zeigen aber eine Warnung.', 'meit' ), __( 'Beim Webhoster das Zertifikat samt Zwischenzertifikat („Full Chain“) einspielen lassen.', 'meit' ) ),
 			'unknown' => array( 'bad', __( 'Ungültig', 'meit' ), __( 'Das Zertifikat wurde nicht als gültig erkannt. Browser zeigen eine Warnung.', 'meit' ), __( 'Beim Webhoster ein gültiges Zertifikat einrichten lassen.', 'meit' ) ),
 		);
@@ -741,7 +741,7 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
 	if ( $cert ) {
 		$it['summary'] = sprintf(
 			/* translators: 1: TLS-Version, 2: Aussteller, 3: Datum, 4: Tage */
-			_n( 'Die Verbindung ist mit %1$s verschlüsselt. Das Zertifikat von %2$s gilt bis %3$s – noch %4$d Tag.', 'Die Verbindung ist mit %1$s verschlüsselt. Das Zertifikat von %2$s gilt bis %3$s – noch %4$d Tage.', $days, 'meit' ),
+			_n( 'Die Verbindung ist mit %1$s verschlüsselt. Das Zertifikat von %2$s gilt bis %3$s (noch %4$d Tag).', 'Die Verbindung ist mit %1$s verschlüsselt. Das Zertifikat von %2$s gilt bis %3$s (noch %4$d Tage).', $days, 'meit' ),
 			'' !== $prot ? $prot : 'TLS',
 			$issuer,
 			meit_webcheck_date( $cert['to'] ),
@@ -754,12 +754,12 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
 	if ( $cert && ( $days < 7 || ( $days < 14 && $lifetime > 30 ) ) ) {
 		$it['status'] = $days < 7 && $lifetime > 14 ? 'bad' : 'warn';
 		$it['label']  = __( 'Läuft bald ab', 'meit' );
-		$it['notes'][] = array( 'warn', __( 'Bei automatischer Verlängerung wäre das Zertifikat um diese Zeit meist schon erneuert. Bitte prüfen, ob die Verlängerung läuft – sonst sehen Besucher bald eine Warnung.', 'meit' ) );
+		$it['notes'][] = array( 'warn', __( 'Bei automatischer Verlängerung wäre das Zertifikat um diese Zeit meist schon erneuert. Bitte prüfen, ob die Verlängerung läuft. Sonst sehen Besucher bald eine Warnung.', 'meit' ) );
 		$it['fix']     = __( 'Beim Webhoster die automatische Verlängerung prüfen oder das Zertifikat jetzt erneuern lassen.', 'meit' );
 	}
 	if ( $lifetime > 0 && $lifetime <= 100 && 'good' === $it['status'] ) {
 		/* translators: %d: Tage */
-		$it['notes'][] = array( 'good', sprintf( __( 'Kurze Laufzeit von %d Tagen – das spricht für eine automatische Verlängerung.', 'meit' ), $lifetime ) );
+		$it['notes'][] = array( 'good', sprintf( __( 'Kurze Laufzeit von %d Tagen. Das spricht für eine automatische Verlängerung.', 'meit' ), $lifetime ) );
 	} elseif ( $lifetime > 200 ) {
 		// Stichtag 15. März 2027 (CA/Browser-Forum): Der Hinweis stellt sich an dem Tag selbst um.
 		$short = function_exists( 'meit_stichtag_real_today' ) && meit_stichtag_real_today() >= '2027-03-15';
@@ -767,9 +767,9 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
 			'info',
 			$short
 				/* translators: %d: Tage */
-				? sprintf( __( 'Das Zertifikat hat eine Laufzeit von %d Tagen. Seit 15. März 2027 werden öffentliche Zertifikate höchstens 100 Tage ausgestellt – die Verlängerung sollte deshalb automatisch laufen.', 'meit' ), $lifetime )
+				? sprintf( __( 'Das Zertifikat hat eine Laufzeit von %d Tagen. Seit 15. März 2027 werden öffentliche Zertifikate höchstens 100 Tage ausgestellt. Die Verlängerung sollte deshalb automatisch laufen.', 'meit' ), $lifetime )
 				/* translators: %d: Tage */
-				: sprintf( __( 'Das Zertifikat hat eine Laufzeit von %d Tagen. Seit 15. März 2026 werden öffentliche Zertifikate höchstens 200 Tage ausgestellt, ab März 2027 höchstens 100 Tage – spätestens dann sollte die Verlängerung automatisch laufen.', 'meit' ), $lifetime ),
+				: sprintf( __( 'Das Zertifikat hat eine Laufzeit von %d Tagen. Seit 15. März 2026 werden öffentliche Zertifikate höchstens 200 Tage ausgestellt, ab März 2027 höchstens 100 Tage. Spätestens dann sollte die Verlängerung automatisch laufen.', 'meit' ), $lifetime ),
 		);
 	}
 	if ( $cert && 'RSA' === $cert['type'] && $cert['bits'] && $cert['bits'] < 2048 ) {
@@ -803,7 +803,7 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
 		}
 	}
 	if ( '' !== $body && preg_match( '#<form\b[^>]*\saction\s*=\s*["\']?http://#i', $body ) ) {
-		$it['notes'][] = array( 'bad', __( 'Ein Formular schickt seine Eingaben an eine http://-Adresse – also unverschlüsselt.', 'meit' ) );
+		$it['notes'][] = array( 'bad', __( 'Ein Formular schickt seine Eingaben an eine http://-Adresse, also unverschlüsselt.', 'meit' ) );
 		if ( 'good' === $it['status'] ) {
 			$it['status'] = 'warn';
 			$it['label']  = __( 'Lücken', 'meit' );
@@ -871,7 +871,7 @@ function meit_webcheck_check_redirect( $c, $host, $chain, $down ) {
 	if ( 'connect' === $first['error'] ) {
 		$it['status']  = 'good';
 		$it['label']   = __( 'Nur HTTPS', 'meit' );
-		$it['summary'] = __( 'Unter http:// antwortet die Website gar nicht – Besucher kommen nur verschlüsselt auf die Seite.', 'meit' );
+		$it['summary'] = __( 'Unter http:// antwortet die Website gar nicht. Besucher kommen nur verschlüsselt auf die Seite.', 'meit' );
 		$it['notes'][] = array( 'info', __( 'Alte Links und Lesezeichen mit http:// führen dann allerdings ins Leere. Eine Weiterleitung auf https:// wäre besucherfreundlicher.', 'meit' ) );
 	} elseif ( $to ) {
 		$it['status'] = 'good';
@@ -940,7 +940,7 @@ function meit_webcheck_check_hsts( $res, $host ) {
 		/* translators: %d: Tage */
 		$span          = $days >= 365 ? ( $days >= 730 ? sprintf( __( '%d Jahre', 'meit' ), (int) floor( $days / 365 ) ) : __( 'ein Jahr', 'meit' ) ) : sprintf( __( '%d Tage', 'meit' ), $days );
 		/* translators: %s: Zeitraum */
-		$it['summary'] = sprintf( __( 'Der Browser merkt sich für %s, diese Website nur verschlüsselt aufzurufen – auch wenn jemand http:// eintippt oder einen alten Link öffnet.', 'meit' ), $span );
+		$it['summary'] = sprintf( __( 'Der Browser merkt sich für %s, diese Website nur verschlüsselt aufzurufen, auch wenn jemand http:// eintippt oder einen alten Link öffnet.', 'meit' ), $span );
 		if ( preg_match( '/includesubdomains/i', $val ) ) {
 			$it['notes'][] = array( 'good', __( 'Gilt auch für alle Subdomains (includeSubDomains).', 'meit' ) );
 		}
@@ -963,7 +963,7 @@ function meit_webcheck_check_hsts( $res, $host ) {
 	} else {
 		$it['status']  = 'warn';
 		$it['label']   = '' !== $val ? __( 'Aus', 'meit' ) : __( 'Fehlt', 'meit' );
-		$it['summary'] = __( 'Die Website sagt dem Browser nicht, dass sie nur verschlüsselt aufgerufen werden soll. Mit HSTS (Strict-Transport-Security) merkt er sich das – und schützt Besucher etwa im offenen WLAN vor umgeleiteten Verbindungen.', 'meit' );
+		$it['summary'] = __( 'Die Website sagt dem Browser nicht, dass sie nur verschlüsselt aufgerufen werden soll. Mit HSTS (Strict-Transport-Security) merkt er sich das und schützt Besucher etwa im offenen WLAN vor umgeleiteten Verbindungen.', 'meit' );
 		$it['fix']     = __( 'Erst einschalten, wenn die ganze Website zuverlässig über https:// läuft. „includeSubDomains“ nur ergänzen, wenn auch alle Subdomains ein gültiges Zertifikat haben.', 'meit' );
 		$it['code']    = $snippets;
 	}
@@ -1006,7 +1006,7 @@ function meit_webcheck_check_headers( $res ) {
 		),
 		'csp'     => array(
 			'ok'      => '' !== $csp,
-			'good'    => __( 'Content-Security-Policy: Die Website legt fest, woher Skripte geladen werden dürfen – das bremst eingeschleusten Schadcode.', 'meit' ),
+			'good'    => __( 'Content-Security-Policy: Die Website legt fest, woher Skripte geladen werden dürfen. Das bremst eingeschleusten Schadcode.', 'meit' ),
 			'missing' => '' !== meit_webcheck_h( $res, 'content-security-policy-report-only' )
 				? __( 'Content-Security-Policy nur im Testmodus (Report-Only): Sie meldet Verstöße, blockiert aber noch nichts.', 'meit' )
 				: __( 'Content-Security-Policy fehlt: Eingeschleuster Schadcode (Cross-Site-Scripting) würde nicht zusätzlich gebremst. Sie muss zur Website passen und wird am besten mit der Webagentur eingerichtet.', 'meit' ),
@@ -1045,12 +1045,12 @@ function meit_webcheck_check_headers( $res ) {
 		/* translators: %d: Anzahl */
 		? sprintf( __( '%d von 5 empfohlenen Schutz-Headern sind gesetzt. Der Browser bekommt klare Regeln, was er auf dieser Website darf.', 'meit' ), $score )
 		: ( 0 === $score
-			? __( 'Keiner der fünf empfohlenen Schutz-Header ist gesetzt. Das ist bei kleineren Websites häufig – und mit ein paar Zeilen behoben.', 'meit' )
+			? __( 'Keiner der fünf empfohlenen Schutz-Header ist gesetzt. Das ist bei kleineren Websites häufig und mit ein paar Zeilen behoben.', 'meit' )
 			/* translators: %d: Anzahl */
 			: sprintf( __( 'Nur %d von 5 empfohlenen Schutz-Headern sind gesetzt. Die fehlenden sind meist mit ein paar Zeilen ergänzt.', 'meit' ), $score ) );
 
 	if ( $apache ) {
-		$it['fix']  = __( 'Die fehlenden Header in der Server-Einstellung ergänzen – bei Apache in der .htaccess, bei nginx in der Server-Konfiguration, bei manchen Webhostern und bei Cloudflare auch im Kundenmenü. Danach die Website einmal durchklicken, ob alles funktioniert.', 'meit' );
+		$it['fix']  = __( 'Die fehlenden Header in der Server-Einstellung ergänzen: bei Apache in der .htaccess, bei nginx in der Server-Konfiguration, bei manchen Webhostern und bei Cloudflare auch im Kundenmenü. Danach die Website einmal durchklicken, ob alles funktioniert.', 'meit' );
 		$it['code'] = array(
 			array( __( 'Apache (.htaccess)', 'meit' ), "<IfModule mod_headers.c>\n" . implode( "\n", $apache ) . "\n</IfModule>" ),
 			array( __( 'nginx (Server-Konfiguration)', 'meit' ), implode( "\n", $nginx ) ),
@@ -1109,10 +1109,10 @@ function meit_webcheck_check_software( $res ) {
 			$end  = isset( $eol[ $ver ] ) ? strtotime( $eol[ $ver ] . ' 23:59:59 UTC' ) : ( version_compare( $ver, '5.6', '<' ) ? 1 : 0 );
 			if ( $end && $end < $now ) {
 				/* translators: 1: Version, 2: Datum */
-				$add( 'bad', $end > 1 ? sprintf( __( 'PHP %1$s – für diese Version gibt es seit %2$s keine Sicherheitsupdates mehr.', 'meit' ), $full, meit_webcheck_date( $end ) ) : sprintf( __( 'PHP %s – diese Version bekommt seit vielen Jahren keine Sicherheitsupdates mehr.', 'meit' ), $full ) );
+				$add( 'bad', $end > 1 ? sprintf( __( 'PHP %1$s: Für diese Version gibt es seit %2$s keine Sicherheitsupdates mehr.', 'meit' ), $full, meit_webcheck_date( $end ) ) : sprintf( __( 'PHP %s: Diese Version bekommt seit vielen Jahren keine Sicherheitsupdates mehr.', 'meit' ), $full ) );
 			} elseif ( $end && $end - $now < 90 * DAY_IN_SECONDS ) {
 				/* translators: 1: Version, 2: Datum */
-				$add( 'warn', sprintf( __( 'PHP %1$s – Sicherheitsupdates gibt es nur noch bis %2$s. Jetzt das Update auf eine neuere Version planen.', 'meit' ), $full, meit_webcheck_date( $end ) ) );
+				$add( 'warn', sprintf( __( 'PHP %1$s: Sicherheitsupdates gibt es nur noch bis %2$s. Jetzt das Update auf eine neuere Version planen.', 'meit' ), $full, meit_webcheck_date( $end ) ) );
 			} else {
 				/* translators: %s: Version */
 				$add( 'warn', sprintf( __( 'Die PHP-Version %s ist öffentlich sichtbar (X-Powered-By). Das erspart Angreifern die Suche nach passenden Lücken.', 'meit' ), $full ) );
@@ -1128,7 +1128,7 @@ function meit_webcheck_check_software( $res ) {
 		$add( 'bad', sprintf( __( 'Der Webserver meldet %s. Apache 2.2 bekommt seit 2017 keine Updates mehr.', 'meit' ), $m[0] ) );
 	} elseif ( preg_match( '#Microsoft-IIS/(\d+)\.(\d+)#i', $server, $m ) && (int) $m[1] < 10 ) {
 		/* translators: %s: Server */
-		$add( 'bad', sprintf( __( 'Der Webserver meldet %s. Das läuft auf Windows Server 2012 R2 oder älter – dafür gibt es keine regulären Sicherheitsupdates mehr.', 'meit' ), $m[0] ) );
+		$add( 'bad', sprintf( __( 'Der Webserver meldet %s. Das läuft auf Windows Server 2012 R2 oder älter. Dafür gibt es keine regulären Sicherheitsupdates mehr.', 'meit' ), $m[0] ) );
 	} elseif ( preg_match( '#^[^\s/]+/\d+(?:\.\d+)+#', $server, $m ) && ! preg_match( '#^PHP/#i', $server ) ) {
 		/* translators: %s: Server */
 		$add( 'warn', sprintf( __( 'Der Webserver nennt seine Version: %s. Das erspart Angreifern die Suche nach passenden Lücken.', 'meit' ), $server ) );
@@ -1163,20 +1163,20 @@ function meit_webcheck_check_software( $res ) {
 	$it['status'] = $worst;
 	if ( 'bad' === $worst ) {
 		$it['label']   = __( 'Veraltet', 'meit' );
-		$it['summary'] = __( 'Die Website meldet Software, für die es keine Sicherheitsupdates mehr gibt. Bekannte Lücken bleiben damit offen – das sollte rasch aktualisiert werden.', 'meit' );
+		$it['summary'] = __( 'Die Website meldet Software, für die es keine Sicherheitsupdates mehr gibt. Bekannte Lücken bleiben damit offen. Das sollte rasch aktualisiert werden.', 'meit' );
 	} elseif ( 'warn' === $worst ) {
 		$it['label']   = __( 'Version sichtbar', 'meit' );
 		$it['summary'] = __( 'Die Website verrät Versionsnummern ihrer Software. Das ist keine Lücke an sich, erspart Angreifern aber die Suche.', 'meit' );
 	} else {
 		$it['label']   = __( 'Unauffällig', 'meit' );
 		$it['summary'] = $gens
-			? __( 'Webserver und PHP halten sich mit Versionsangaben bedeckt. Nur der Seitenbaukasten ist im Quelltext erkennbar – das ist üblich.', 'meit' )
+			? __( 'Webserver und PHP halten sich mit Versionsangaben bedeckt. Nur der Seitenbaukasten ist im Quelltext erkennbar. Das ist üblich.', 'meit' )
 			: __( 'Webserver, PHP und Seitenbaukasten halten sich mit Versionsangaben bedeckt.', 'meit' );
 	}
 	if ( 'bad' === $worst ) {
-		$it['fix'] = __( 'Veraltete Software beim Webhoster aktualisieren lassen – die PHP-Version lässt sich meist im Kundenmenü umstellen. Danach die Versionsangaben abschalten: bei PHP mit „expose_php = Off“, bei Apache mit „ServerTokens Prod“, bei nginx mit „server_tokens off;“.', 'meit' );
+		$it['fix'] = __( 'Veraltete Software beim Webhoster aktualisieren lassen. Die PHP-Version lässt sich meist im Kundenmenü umstellen. Danach die Versionsangaben abschalten: bei PHP mit „expose_php = Off“, bei Apache mit „ServerTokens Prod“, bei nginx mit „server_tokens off;“.', 'meit' );
 	} elseif ( 'warn' === $worst ) {
-		$it['fix'] = __( 'Versionsangaben abschalten – meist kann das der Webhoster: bei PHP mit „expose_php = Off“, bei Apache mit „ServerTokens Prod“, bei nginx mit „server_tokens off;“.', 'meit' );
+		$it['fix'] = __( 'Versionsangaben abschalten. Meist kann das der Webhoster: bei PHP mit „expose_php = Off“, bei Apache mit „ServerTokens Prod“, bei nginx mit „server_tokens off;“.', 'meit' );
 	}
 	return $it;
 }
@@ -1219,7 +1219,7 @@ function meit_webcheck_check_securitytxt( $c, $host ) {
 	$base          = preg_replace( '/^www\./', '', $host );
 	$it['status']  = 'info';
 	$it['label']   = __( 'Nicht vorhanden', 'meit' );
-	$it['summary'] = __( 'Es gibt keine security.txt. Sie ist freiwillig, sagt aber, wohin Hinweise auf Sicherheitslücken gehen sollen – statt ins Leere oder an die allgemeine Adresse.', 'meit' );
+	$it['summary'] = __( 'Es gibt keine security.txt. Sie ist freiwillig, sagt aber, wohin Hinweise auf Sicherheitslücken gehen sollen, statt ins Leere oder an die allgemeine Adresse.', 'meit' );
 	$it['fix']     = __( 'Eine Textdatei unter /.well-known/security.txt anlegen (RFC 9116). Das Ablaufdatum höchstens ein Jahr in die Zukunft setzen und rechtzeitig erneuern.', 'meit' );
 	$it['code']    = array(
 		array( '/.well-known/security.txt', 'Contact: mailto:security@' . $base . "\nExpires: " . gmdate( 'Y-m-d', time() + 360 * DAY_IN_SECONDS ) . "T23:00:00.000Z\nPreferred-Languages: de, en" ),
@@ -1368,7 +1368,7 @@ function meit_webcheck_run( $host ) {
 
 	if ( $final['status'] >= 400 ) {
 		/* translators: %d: HTTP-Status */
-		$r['notes'][] = sprintf( __( 'Die Startseite hat mit dem Fehlercode %d geantwortet. Manche Websites sperren automatische Abrufe – Kopfzeilen und Software-Angaben können dann von der normalen Seite abweichen.', 'meit' ), (int) $final['status'] );
+		$r['notes'][] = sprintf( __( 'Die Startseite hat mit dem Fehlercode %d geantwortet. Manche Websites sperren automatische Abrufe. Kopfzeilen und Software-Angaben können dann von der normalen Seite abweichen.', 'meit' ), (int) $final['status'] );
 	}
 	if ( $c->exhausted ) {
 		$r['notes'][] = __( 'Nicht alles konnte im Zeitrahmen geprüft werden. Das Ergebnis kann unvollständig sein.', 'meit' );
@@ -1392,11 +1392,11 @@ function meit_webcheck_render_args() {
 		),
 		'empty'     => array(
 			/* translators: %s: Domain */
-			'missing' => array( __( 'Keine Website gefunden', 'meit' ), __( 'Unter %s ist keine Website eingetragen – auch nicht mit „www.“ davor. Bitte prüfen Sie die Schreibweise, zum Beispiel firma.at statt firma.com.', 'meit' ) ),
+			'missing' => array( __( 'Keine Website gefunden', 'meit' ), __( 'Unter %s ist keine Website eingetragen, auch nicht mit „www.“ davor. Bitte prüfen Sie die Schreibweise, zum Beispiel firma.at statt firma.com.', 'meit' ) ),
 			/* translators: %s: Domain */
 			'blocked' => array( __( 'Adresse nicht prüfbar', 'meit' ), __( '%s zeigt auf eine interne oder reservierte Adresse. Solche Ziele prüft der Check aus Sicherheitsgründen nicht.', 'meit' ) ),
 			/* translators: %s: Domain */
-			'error'   => array( __( 'Keine Antwort', 'meit' ), __( 'Die Website unter %s hat nicht geantwortet. Vielleicht ist sie gerade nicht erreichbar oder sperrt automatische Abrufe – bitte später noch einmal versuchen.', 'meit' ) ),
+			'error'   => array( __( 'Keine Antwort', 'meit' ), __( 'Die Website unter %s hat nicht geantwortet. Vielleicht ist sie gerade nicht erreichbar oder sperrt automatische Abrufe. Bitte später noch einmal versuchen.', 'meit' ) ),
 		),
 		'cta_texts' => array(
 			'good'  => array(
@@ -1428,7 +1428,7 @@ function meit_webcheck_handle( $input, $args = array() ) {
 			return array(
 				'ok'     => false,
 				'status' => 503,
-				'html'   => meit_mailcheck_render_message( __( 'Der Website-Check ist auf diesem Server gerade nicht verfügbar. Rufen Sie uns gerne an – wir sehen uns Ihre Website an.', 'meit' ) ),
+				'html'   => meit_mailcheck_render_message( __( 'Der Website-Check ist auf diesem Server gerade nicht verfügbar. Rufen Sie uns gerne an, wir sehen uns Ihre Website an.', 'meit' ) ),
 			);
 		}
 	}
@@ -1451,7 +1451,7 @@ function meit_webcheck_handle( $input, $args = array() ) {
 		return array(
 			'ok'     => false,
 			'status' => 429,
-			'html'   => meit_mailcheck_render_message( __( 'Für den Moment sind genug Prüfungen gelaufen. Bitte in einer Stunde noch einmal versuchen – oder rufen Sie uns an.', 'meit' ) ),
+			'html'   => meit_mailcheck_render_message( __( 'Für den Moment sind genug Prüfungen gelaufen. Bitte versuchen Sie es in einer Stunde noch einmal, oder rufen Sie uns an.', 'meit' ) ),
 		);
 	}
 	$result = meit_webcheck_run( $host );
@@ -1479,7 +1479,7 @@ function meit_render_webcheck( $a ) {
 		(array) $a,
 		array(
 			'title' => 'Wie sicher ist Ihre Website eingerichtet?',
-			'intro' => 'Geben Sie die Adresse Ihrer Website ein. Der Check ruft die Startseite ab wie ein Browser und prüft Verschlüsselung, Zertifikat, Weiterleitung und Schutz-Header – mit Erklärung in einfachen Worten.',
+			'intro' => 'Geben Sie die Adresse Ihrer Website ein. Der Check ruft die Startseite ab wie ein Browser und prüft Verschlüsselung, Zertifikat, Weiterleitung und Schutz-Header. Das Ergebnis wird in einfachen Worten erklärt.',
 			'level' => 2,
 			'cta'   => true,
 		)
@@ -1530,7 +1530,7 @@ function meit_render_webcheck( $a ) {
 			<input id="<?php echo esc_attr( $uid ); ?>-in" name="webcheck" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="254" required placeholder="<?php esc_attr_e( 'firma.at', 'meit' ); ?>" value="<?php echo esc_attr( $value ); ?>" data-mc-input aria-describedby="<?php echo esc_attr( $uid ); ?>-privacy">
 			<button type="submit" class="btn meit-mc__go" data-mc-go><span><?php esc_html_e( 'Prüfen', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 		</div>
-		<p class="meit-mc__privacy" id="<?php echo esc_attr( $uid ); ?>-privacy"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Abgerufen wird nur die Startseite – so wie bei jedem Besuch. Es werden keine Lücken ausprobiert und nichts gespeichert.', 'meit' ); ?></span></p>
+		<p class="meit-mc__privacy" id="<?php echo esc_attr( $uid ); ?>-privacy"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Abgerufen wird nur die Startseite, so wie bei jedem Besuch. Es werden keine Lücken ausprobiert und nichts gespeichert.', 'meit' ); ?></span></p>
 	</form>
 
 	<div class="meit-mc__progress" data-mc-progress hidden aria-hidden="true">
@@ -1552,7 +1552,7 @@ function meit_render_webcheck( $a ) {
 		</div>
 		<div>
 			<p class="meit-mc__explain-name"><?php esc_html_e( 'Schutz-Header', 'meit' ); ?></p>
-			<p><?php esc_html_e( 'Die Hausregeln: Was darf der Browser auf Ihrer Website – und was nicht?', 'meit' ); ?></p>
+			<p><?php esc_html_e( 'Die Hausregeln: Was darf der Browser auf Ihrer Website und was nicht?', 'meit' ); ?></p>
 		</div>
 		<div>
 			<p class="meit-mc__explain-name"><?php esc_html_e( 'Software', 'meit' ); ?></p>
@@ -1592,7 +1592,7 @@ add_action(
 					),
 					'intro' => array(
 						'type'    => 'string',
-						'default' => 'Geben Sie die Adresse Ihrer Website ein. Der Check ruft die Startseite ab wie ein Browser und prüft Verschlüsselung, Zertifikat, Weiterleitung und Schutz-Header – mit Erklärung in einfachen Worten.',
+						'default' => 'Geben Sie die Adresse Ihrer Website ein. Der Check ruft die Startseite ab wie ein Browser und prüft Verschlüsselung, Zertifikat, Weiterleitung und Schutz-Header. Das Ergebnis wird in einfachen Worten erklärt.',
 					),
 					'level' => array(
 						'type'    => 'number',

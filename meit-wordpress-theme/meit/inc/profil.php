@@ -137,9 +137,9 @@ function meit_profil_config() {
 		'tools'   => $tools,
 		't'       => array(
 			'offerTitle' => __( 'Ergebnis merken?', 'meit' ),
-			'offerText'  => __( 'Im Sicherheitsprofil sehen Sie alle Ihre Tests zusammen – mit den nächsten Schritten. Gespeichert wird nur in diesem Browser, an uns wird nichts übertragen.', 'meit' ),
+			'offerText'  => __( 'Im Sicherheitsprofil sehen Sie alle Ihre Tests zusammen, mit den nächsten Schritten. Gespeichert wird nur in diesem Browser, an uns wird nichts übertragen.', 'meit' ),
 			'offerBtn'   => __( 'Im Profil merken', 'meit' ),
-			'saved'      => __( 'Im Sicherheitsprofil gemerkt – nur in diesem Browser.', 'meit' ),
+			'saved'      => __( 'Im Sicherheitsprofil gemerkt, nur in diesem Browser.', 'meit' ),
 			'open'       => __( 'Profil ansehen', 'meit' ),
 			'failed'     => __( 'Ihr Browser erlaubt das Speichern hier nicht (z. B. im privaten Modus).', 'meit' ),
 			'levels'     => array(
@@ -150,11 +150,11 @@ function meit_profil_config() {
 				'open' => __( 'Noch nicht gemacht', 'meit' ),
 			),
 			'overall'    => array(
-				'none'    => array( __( 'Noch keine Ergebnisse', 'meit' ), __( 'Machen Sie einen der Tests und merken Sie sich das Ergebnis – hier sehen Sie dann alles zusammen.', 'meit' ) ),
-				'bad'     => array( __( 'Hier sollten Sie bald handeln', 'meit' ), __( 'Mindestens ein Test zeigt eine ernste Lücke. Die wichtigsten Schritte stehen unten – am besten fangen Sie oben an.', 'meit' ) ),
-				'mid'     => array( __( 'Solide Basis mit offenen Punkten', 'meit' ), __( 'Vieles passt schon. Ein paar Punkte sind offen – unten sehen Sie, welche zuerst drankommen sollten.', 'meit' ) ),
-				'good'    => array( __( 'Sehr gut aufgestellt', 'meit' ), __( 'Alle gemachten Tests sehen gut aus. Wiederholen Sie sie ab und zu – Software, Geräte und Angriffe ändern sich.', 'meit' ) ),
-				'partial' => array( __( 'Bisher gut – machen Sie die restlichen Tests', 'meit' ), __( 'Was Sie getestet haben, sieht gut aus. Ein vollständiges Bild ergibt sich erst mit den übrigen Tests.', 'meit' ) ),
+				'none'    => array( __( 'Noch keine Ergebnisse', 'meit' ), __( 'Machen Sie einen der Tests und merken Sie sich das Ergebnis. Hier sehen Sie dann alles zusammen.', 'meit' ) ),
+				'bad'     => array( __( 'Hier sollten Sie bald handeln', 'meit' ), __( 'Mindestens ein Test zeigt eine ernste Lücke. Die wichtigsten Schritte stehen unten. Am besten fangen Sie oben an.', 'meit' ) ),
+				'mid'     => array( __( 'Solide Basis mit offenen Punkten', 'meit' ), __( 'Vieles passt schon. Ein paar Punkte sind offen. Unten sehen Sie, welche zuerst drankommen sollten.', 'meit' ) ),
+				'good'    => array( __( 'Sehr gut aufgestellt', 'meit' ), __( 'Alle gemachten Tests sehen gut aus. Wiederholen Sie sie ab und zu, denn Software, Geräte und Angriffe ändern sich.', 'meit' ) ),
+				'partial' => array( __( 'Bisher gut: Machen Sie die restlichen Tests', 'meit' ), __( 'Was Sie getestet haben, sieht gut aus. Ein vollständiges Bild ergibt sich erst mit den übrigen Tests.', 'meit' ) ),
 				'start'   => array( __( 'Ein guter Anfang', 'meit' ), __( 'Als Nächstes lohnt sich der IT-Sicherheits-Check: In zwei Minuten sehen Sie, wo Ihr Betrieb bei Backup, Updates und Anmeldung steht.', 'meit' ) ),
 			),
 			'progress'   => __( '%1$d von %2$d Tests', 'meit' ),
@@ -162,7 +162,7 @@ function meit_profil_config() {
 			'todoNone'   => __( 'Keine offenen Schritte aus Ihren Tests.', 'meit' ),
 			'start'      => __( 'Test starten', 'meit' ),
 			'again'      => __( 'Wiederholen', 'meit' ),
-			'old'        => __( 'älter als ein halbes Jahr – lieber wiederholen', 'meit' ),
+			'old'        => __( 'älter als ein halbes Jahr, lieber wiederholen', 'meit' ),
 			'today'      => __( 'heute', 'meit' ),
 			'yesterday'  => __( 'gestern', 'meit' ),
 			'daysAgo'    => __( 'vor %d Tagen', 'meit' ),
@@ -175,13 +175,13 @@ function meit_profil_config() {
 			/* translators: %s: Domain der Website */
 			'mailIntro'  => sprintf( __( 'Hallo, ich habe die Selbsttests auf %s gemacht und möchte die Ergebnisse besprechen:', 'meit' ), preg_replace( '/^www\./', '', (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ),
 			'mailTodo'   => __( 'Offene Schritte:', 'meit' ),
-			'mailNote'   => __( '(Übernommen aus meinem Sicherheitsprofil – vor dem Absenden änderbar.)', 'meit' ),
+			'mailNote'   => __( '(Übernommen aus meinem Sicherheitsprofil, vor dem Absenden änderbar.)', 'meit' ),
 			'nis2Todo'   => array(
-				'essential' => __( 'NIS2: Registrierung im Unternehmensserviceportal (USP) und Selbstdeklaration einplanen – Fristen im NIS2-Check', 'meit' ),
-				'important' => __( 'NIS2: Registrierung im Unternehmensserviceportal (USP) und Selbstdeklaration einplanen – Fristen im NIS2-Check', 'meit' ),
+				'essential' => __( 'NIS2: Registrierung im Unternehmensserviceportal (USP) und Selbstdeklaration einplanen (Fristen im NIS2-Check)', 'meit' ),
+				'important' => __( 'NIS2: Registrierung im Unternehmensserviceportal (USP) und Selbstdeklaration einplanen (Fristen im NIS2-Check)', 'meit' ),
 				'supply'    => __( 'Grundlagen dokumentieren, die NIS2-pflichtige Kunden als Nachweis verlangen können', 'meit' ),
 			),
-			'phishTodo'  => __( 'Warnzeichen von Phishing im Team besprechen – der Phishing-Test eignet sich als Einstieg', 'meit' ),
+			'phishTodo'  => __( 'Warnzeichen von Phishing im Team besprechen, der Phishing-Test eignet sich als Einstieg', 'meit' ),
 			'lcBad'      => __( 'Ersetzen oder aktualisieren (keine Sicherheitsupdates mehr): %s', 'meit' ),
 			'lcWarn'     => __( 'Umstieg planen (Support endet bald): %s', 'meit' ),
 			'bkLabel'    => __( '%1$d von %2$d Regeln erfüllt', 'meit' ),
@@ -222,7 +222,7 @@ add_action(
 					),
 					'intro' => array(
 						'type'    => 'string',
-						'default' => 'Alle Ihre Selbsttests auf einen Blick: wo es passt, wo es hakt und was zuerst drankommt. Das Profil entsteht nur, wenn Sie bei einem Test „Im Profil merken“ wählen – und es liegt nur in Ihrem Browser.',
+						'default' => 'Alle Ihre Selbsttests auf einen Blick: wo es passt, wo es hakt und was zuerst drankommt. Das Profil entsteht nur, wenn Sie bei einem Test „Im Profil merken“ wählen. Es liegt nur in Ihrem Browser.',
 					),
 					'level' => array(
 						'type'    => 'number',
@@ -334,7 +334,7 @@ function meit_render_profil( $a ) {
 			<div class="meit-pf__verdict" aria-live="polite">
 				<p class="meit-pf__progress" data-pf-progress></p>
 				<<?php echo esc_attr( $sub ); ?> class="meit-pf__verdict-title" data-pf-vtitle><?php esc_html_e( 'Noch keine Ergebnisse', 'meit' ); ?></<?php echo esc_attr( $sub ); ?>>
-				<p data-pf-vtext><?php esc_html_e( 'Machen Sie einen der Tests und merken Sie sich das Ergebnis – hier sehen Sie dann alles zusammen.', 'meit' ); ?></p>
+				<p data-pf-vtext><?php esc_html_e( 'Machen Sie einen der Tests und merken Sie sich das Ergebnis. Hier sehen Sie dann alles zusammen.', 'meit' ); ?></p>
 			</div>
 		</div>
 
