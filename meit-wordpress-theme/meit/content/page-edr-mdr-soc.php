@@ -147,7 +147,7 @@ return array(
 					array(
 						meit_b_card( 'mail', 'Phishing & gestohlene Passwörter', array( 'Gefälschte Anmeldeseiten für Microsoft 365 sehen täuschend echt aus. Moderne Phishing-Kits schalten sich sogar zwischen Sie und Microsoft und fangen den zweiten Faktor mit ab.', '<strong>Was hilft:</strong> phishing-resistente Anmeldung, Schulung des Teams und Überwachung ungewöhnlicher Anmeldungen.' ) ),
 						meit_b_card( 'lock', 'Ransomware & Erpressung', array( 'Daten werden verschlüsselt und vorher kopiert. Gedroht wird dann zweifach: mit Stillstand und mit Veröffentlichung.', '<strong>Was hilft:</strong> EDR, das Verschlüsselung in Sekunden stoppt, und ein Backup, das der Angreifer nicht erreicht.' ) ),
-						meit_b_card( 'shield-alert', 'Lücken in Firewall, VPN & Servern', array( 'Das Ausnutzen von Schwachstellen ist erstmals der häufigste Einstiegsweg bei Datenpannen (31 %) ' . $meit_src( 5 ) . '.', '<strong>Was hilft:</strong> konsequentes Patchmanagement und regelmäßige Schwachstellen-Scans.' ) ),
+						meit_b_card( 'shield-alert', 'Lücken in Firewall, VPN & Servern', array( 'Das Ausnutzen von Schwachstellen ist erstmals der häufigste Einstiegsweg bei Datenpannen (31 %) ' . $meit_src( 5 ) . '. Diese Zahl gilt für Datenpannen insgesamt. Bei Ransomware beginnen laut einer anderen Studie die meisten Angriffe mit gestohlenen Zugangsdaten ' . $meit_src( 7 ) . '.', '<strong>Was hilft:</strong> konsequentes Patchmanagement und regelmäßige Schwachstellen-Scans.' ) ),
 						meit_b_card( 'users', 'Angriffe über Lieferanten', array( 'Fernwartungszugänge von Dienstleistern und Software-Updates werden als Hintertür genutzt. Betroffen waren 22 % der österreichischen Unternehmen ' . $meit_src( 3 ) . '.', '<strong>Was hilft:</strong> Zugänge beschränken, Zwei-Faktor-Anmeldung und Protokollierung.' ) ),
 						meit_b_card( 'clock', 'Angriffe in der Nacht', array( 'Angreifer wählen Zeiten, in denen niemand reagiert: Nächte, Wochenenden, Feiertage ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> MDR mit Security-Analysten, die rund um die Uhr eingreifen.' ) ),
 						meit_b_card( 'eye', 'Unentdeckte Eindringlinge', array( 'Viele Angreifer sehen sich wochenlang um, bevor sie zuschlagen. Im Schnitt dauert es 247 Tage, bis eine Datenpanne erkannt und eingedämmt ist ' . $meit_src( 6 ) . '.', '<strong>Was hilft:</strong> EDR-Aufzeichnung und aktive Suche nach Angreifern (Threat Hunting).' ) ),
@@ -410,7 +410,7 @@ return array(
 				array(
 					meit_b_h( 'Woher die Zahlen stammen', 3 ),
 					meit_b_list( $meit_source_items, 'meit-sources', true ),
-					meit_b_p( 'Stand: Dezember 2026. Zahlen aus den jeweils neuesten verfügbaren Ausgaben; Umfragen und Vorfallsstatistiken messen Unterschiedliches und sind nicht direkt vergleichbar.', 'meit-cite' ),
+					meit_b_p( 'Stand: Dezember 2026. Zahlen aus den jeweils neuesten verfügbaren Ausgaben. Umfragen und Vorfallsstatistiken messen Unterschiedliches und sind nicht direkt vergleichbar: Verizon wertet Datenpannen aller Art aus, die Zahlen von Sophos betreffen nur Ransomware-Angriffe.', 'meit-cite' ),
 				)
 			),
 			'',

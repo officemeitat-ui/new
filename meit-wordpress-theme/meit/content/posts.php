@@ -96,7 +96,7 @@ function meit_content_posts() {
 				)
 			),
 			meit_b_h( '3. Datensicherung: Lässt sie sich zurückspielen?' ),
-			meit_b_p( 'Ein Backup ist erst dann etwas wert, wenn das Zurückspielen funktioniert. Spielen Sie deshalb einmal im Jahr probeweise etwas zurück: eine einzelne Datei, ein Postfach und, wenn möglich, einen ganzen Server. Prüfen Sie auch, ob alles Neue in der Sicherung landet: der neue Ordner, das neue Programm, die Daten in Microsoft 365. Wie gut Ihre Sicherung aufgestellt ist, zeigt der <a href="' . $home . '/backup-check/">Backup-Check</a>. Den Hintergrund erklärt der Artikel zur <a href="{{post:backup-3-2-1-regel}}">3-2-1-Regel</a>.' ),
+			meit_b_p( 'Ein Backup ist erst dann etwas wert, wenn das Zurückspielen funktioniert. Einzelne Dateien spielen Sie am besten jedes Quartal probeweise zurück. Beim Jahrescheck kommt der große Test dazu: ein ganzes Postfach und, wenn möglich, ein ganzer Server. Prüfen Sie auch, ob alles Neue in der Sicherung landet: der neue Ordner, das neue Programm, die Daten in Microsoft 365. Wie gut Ihre Sicherung aufgestellt ist, zeigt der <a href="' . $home . '/backup-check/">Backup-Check</a>. Den Hintergrund erklärt der Artikel zur <a href="{{post:backup-3-2-1-regel}}">3-2-1-Regel</a>.' ),
 			$todo(
 				array(
 					'Die Protokolle der letzten Wochen ansehen: Gab es Fehler oder Warnungen?',
@@ -1084,6 +1084,14 @@ function meit_content_posts() {
 				),
 				'',
 				''
+			),
+			$sources(
+				array(
+					array( 'Datenschutz-Grundverordnung (EU) 2016/679, Art. 33: Meldung von Verletzungen des Schutzes personenbezogener Daten an die Aufsichtsbehörde', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
+					array( 'Österreichische Datenschutzbehörde', 'https://www.dsb.gv.at/' ),
+					array( 'Watchlist Internet: aktuelle Betrugsmaschen in Österreich', 'https://www.watchlist-internet.at/' ),
+					array( 'FIDO Alliance: Passkeys', 'https://fidoalliance.org/passkeys/' ),
+				)
 			)
 		),
 	);
@@ -1185,6 +1193,16 @@ function meit_content_posts() {
 				),
 				'',
 				''
+			),
+			$sources(
+				array(
+					array( 'Bundesabgabenordnung (BAO), § 132: Aufbewahrung von Büchern, Aufzeichnungen und Belegen', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940' ),
+					array( 'Unternehmensserviceportal (USP): Aufbewahrungspflicht', 'https://www.usp.gv.at/steuern-finanzen/steuerliche-gewinnermittlung/weitere-informationen-zur-steuerlichen-gewinnermittlung/betriebliches-rechnungswesen/aufbewahrungspflicht.html' ),
+					array( 'Ärztegesetz 1998, § 51: Dokumentationspflicht und Auskunftserteilung', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011138' ),
+					array( 'Microsoft Learn: SharePoint data deletion in Microsoft 365 (93 Tage)', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+					array( 'Microsoft Learn: Recoverable Items folder in Exchange Online (14 Tage)', 'https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder' ),
+					array( 'Microsoft Learn: Shared responsibility in the cloud', 'https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility' ),
+				)
 			)
 		),
 	);
