@@ -108,6 +108,13 @@ test('Website: bei Google für Salzburg, Hallein und Tennengau aufgestellt', () 
     const h = html(url)
     for (const r of firma.regionen) assert.ok(h.includes(`<a class="unter" href="${r.pfad}"`) && h.includes(`<li><a href="${r.pfad}">`), `${url}: Link auf ${r.pfad} in Menü und Fußzeile`)
   }
+  // Menü: „Leistungen“ und „Einsatzgebiet“ klappen auf (ohne JavaScript); offen ist nur die Gruppe der aktuellen Seite
+  const gruppen = (url) => [...html(url).matchAll(/<details class="gruppe"( open)?><summary[^>]*>([^<]+)<\/summary>/g)].map((m) => `${m[2]}${m[1] ? ' offen' : ''}`)
+  assert.deepEqual(gruppen('/'), ['Leistungen', 'Einsatzgebiet'])
+  assert.deepEqual(gruppen('/leistungen/winterdienst/'), ['Leistungen offen', 'Einsatzgebiet'])
+  assert.deepEqual(gruppen('/gebaeudereinigung-hallein/'), ['Leistungen', 'Einsatzgebiet offen'])
+  assert.match(html('/leistungen/'), /<summary class="aktiv">Leistungen<\/summary><a class="unter" href="\/leistungen\/" aria-current="page">Alle Leistungen im Überblick<\/a>/)
+  assert.match(html('/leistungen/winterdienst/'), /<a class="unter" href="\/leistungen\/winterdienst\/" aria-current="page">/)
   // Startseite: Suchbegriffe in Titel und h1, Kacheln auf die Gebiete
   const start = html('/')
   assert.match(start.match(/<title>([^<]+)</)[1], /^Gebäudereinigung Salzburg, Hallein &amp; Tennengau/)

@@ -88,8 +88,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .marke img { width: 240px; height: auto; }
 @media (min-width: 761px) and (max-width: 1100px) { .marke img { width: 200px; } }
 .kopf .kontakt { font-size: 0.875rem; letter-spacing: 0.05em; min-height: 2.75rem; padding: 0.55rem 1.2rem; }
-.menue > summary { list-style: none; display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--gruen); color: var(--nacht); cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); }
-.menue > summary::-webkit-details-marker { display: none; }
+.menue summary { list-style: none; }
+.menue > summary { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--gruen); color: var(--nacht); cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); }
+.menue summary::-webkit-details-marker { display: none; }
 .menue > summary:hover { background: var(--gruen-hell); }
 .menue > summary svg { width: 1.7rem; height: 1.7rem; }
 .menue[open] .s-auf, .menue:not([open]) .s-zu { display: none; }
@@ -97,11 +98,13 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .menue[open] > summary { position: fixed; inset: 0; z-index: 1; width: auto; height: auto; border-radius: 0; background: rgb(14 36 51 / 0.7); box-shadow: none; display: flex; justify-content: flex-end; align-items: flex-start; padding: 1rem calc(min(23rem, 86vw) + 1rem) 0 0; }
 .menue[open] .s-zu { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--weiss); color: var(--nacht); }
 .menue nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 2; width: min(23rem, 86vw); overflow: auto; background: var(--weiss); padding: 1.25rem 1.5rem 2rem; box-shadow: -12px 0 32px rgb(0 0 0 / 0.25); }
-.menue nav > a:not(.knopf) { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--linie); color: var(--text); font-weight: 600; text-decoration: none; font-size: 1.05rem; }
-.menue nav > a:not(.knopf):hover { color: var(--blau); }
-.menue nav > a[aria-current] { color: var(--blau); }
-.menue nav > a.unter { padding-left: 1rem; font-weight: 400; font-size: 0.98rem; }
-.menue nav > .gruppe { display: block; padding: 1rem 0 0.35rem 1rem; border-bottom: 1px solid var(--linie); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--leise); }
+.menue nav > a:not(.knopf), .gruppe > * { display: block; padding: 0.75rem 0; border-bottom: 1px solid var(--linie); color: var(--text); font-weight: 600; text-decoration: none; font-size: 1.05rem; }
+.menue nav a:not(.knopf):hover, .menue nav a[aria-current], .gruppe > :hover, .gruppe > .aktiv { color: var(--blau); }
+/* aufklappbare Gruppen (Leistungen, Einsatzgebiet): Pfeil dreht beim Öffnen */
+.gruppe > summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.gruppe > summary::after { content: ''; width: 0.5rem; height: 0.5rem; margin: 0 0.4rem 0.3rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gruppe[open] > summary::after { transform: rotate(225deg); margin-bottom: -0.2rem; }
+.gruppe a { padding: 0.6rem 0 0.6rem 1rem; font-weight: 400; font-size: 0.98rem; }
 .menue nav .knopf { margin-top: 1.25rem; width: 100%; }
 .menue nav p { margin: 1.25rem 0 0; display: grid; gap: 0.6rem; }
 .menue nav p a { display: flex; gap: 0.6rem; align-items: center; font-weight: 600; text-decoration: none; }
@@ -362,6 +365,5 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* Karte ohne Foto (z. B. Winterdienst): Symbol auf Cleanos-Blau statt eines fremden Bildes */
 .bildersatz { aspect-ratio: 3 / 2; display: grid; place-items: center; background: radial-gradient(circle at 70% 20%, #3b8fd0, var(--blau-dunkel) 70%); color: var(--weiss); }
 .bildersatz svg { width: 34%; height: auto; opacity: 0.9; }
-.bildersatz.gross { border-radius: var(--karte); box-shadow: var(--schatten); }
 .zus { white-space: nowrap; }
 .abstand-oben { margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }

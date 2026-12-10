@@ -316,11 +316,17 @@ function bausteine(ctx, seite) {
       return `<a class="knopf pille" href="${esc(href)}">${esc(text)}</a>`
     },
     menueSymbole: () => `<span class="s-auf">${symbol('menue')}</span><span class="s-zu">${symbol('schliessen')}</span>`,
+    // Menü: „Leistungen“ und „Einsatzgebiet“ klappen auf (details/summary, ohne JavaScript);
+    // die Gruppe der aktuellen Seite ist offen
     menue: () => {
       const unter = (href, text) => `<a class="unter" href="${href}"${seite.url === href ? ' aria-current="page"' : ''}>${esc(text)}</a>`
-      const gebiete = regionen.length ? `<span class="gruppe">Einsatzgebiet</span>${regionen.map((r) => unter(r.pfad, `Gebäudereinigung ${r.name}`)).join('')}` : ''
+      const gruppe = (titel, offen, links) => `<details class="gruppe"${offen ? ' open' : ''}><summary${offen ? ' class="aktiv"' : ''}>${titel}</summary>${links}</details>`
+      const leistungsGruppe = gruppe('Leistungen', seite.meta.nav === 'leistungen', unter('/leistungen/', 'Alle Leistungen im Überblick') + leistungen.map((l) => unter(l.pfad, l.titel)).join(''))
+      const gebiete = regionen.length
+        ? gruppe('Einsatzgebiet', regionen.some((r) => r.pfad === seite.url), regionen.map((r) => unter(r.pfad, `Gebäudereinigung ${r.name}`)).join(''))
+        : ''
       return `<nav aria-label="Menü"><a href="/"${aktiv('start')}>Start</a>${nav
-        .map(([k, href, text]) => `<a href="${href}"${aktiv(k)}>${text}</a>${k === 'leistungen' ? leistungen.map((l) => unter(l.pfad, l.titel)).join('') + gebiete : ''}`)
+        .map(([k, href, text]) => (k === 'leistungen' ? leistungsGruppe + gebiete : `<a href="${href}"${aktiv(k)}>${text}</a>`))
         .join('')}<a class="knopf" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a><p><a href="tel:${firma.telefonLink}">${symbol('telefon')}${esc(firma.telefon)}</a><a href="mailto:${esc(firma.email)}">${symbol('mail')}${esc(firma.email)}</a></p></nav>`
     },
     fussRegionen: () => `<ul>${regionen.map((r) => `<li><a href="${r.pfad}">Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul>`,

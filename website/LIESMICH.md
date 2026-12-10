@@ -5,8 +5,8 @@ jQuery, 25 Skripte, Bilder mit bis zu 8 MB). Gleiche Inhalte und Adressen, neu g
 Karriere-Seite mit Bewerbungsformular, Impressum und eine kurze Datenschutzerklärung.
 
 **Aussehen wie bisher:** das ganze Logo (Dach, Tropfen, Schriftzug, „Gebäudereinigung | Facility Service“)
-oben rechts auf der weißen Schräge, darunter „Kontaktieren Sie uns!“ und der grüne Menü-Knopf; oben auf
-jeder Seite ein großes Foto mit blauem Band und heller, gesperrter Überschrift; grüne Knöpfe, Salbeigrün,
+oben rechts auf der weißen Schräge, darunter „Kontaktieren Sie uns!“ und der grüne Menü-Knopf (im Menü klappen
+„Leistungen“ und „Einsatzgebiet“ auf, die Gruppe der aktuellen Seite ist offen); oben auf jeder Seite ein großes Foto mit blauem Band und heller, gesperrter Überschrift; grüne Knöpfe, Salbeigrün,
 grüne Überschriften, die Siegel „Meisterbetrieb“ und „Gebäudereiniger & Hausbetreuer“; am Ende jeder Seite
 das Rasenfoto mit „Wir freuen uns, von Ihnen zu hören!“, gelben Linien, Adresse, Telefon und E-Mail.
 Schrift Open Sans wie bisher. Bewusst anders: dunkle statt weißer Schrift auf den grünen Knöpfen und ein
