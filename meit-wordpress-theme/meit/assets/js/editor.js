@@ -706,65 +706,6 @@
 		},
 		{ html: false, align: ['full'] });
 
-	(function () {
-		var imgs = (data && data.wfImages) || {};
-		var imgOptions = Object.keys(imgs).map(function (k) { return { label: imgs[k], value: k }; });
-		var MU = be.MediaUpload;
-		var MUC = be.MediaUploadCheck || function (p) { return p.children; };
-		dynamicBlock('meit/wortfenster', 'Wort-Fenster (Foto im Riesenwort)', 'editor-textcolor',
-			'Ein riesiges Wort, in dessen Buchstaben ein Foto liegt. Beim Scrollen bleibt der Abschnitt stehen und man fliegt durch einen Buchstaben ins Foto – danach erscheinen Überschrift, Text und Knopf. Ohne Effekte (und hier im Editor) steht das Foto mit dem Text als großes Bild da.',
-			{
-				word: { type: 'string', default: 'Betreut.' },
-				mediaKey: { type: 'string', default: 'hero-virtualisierung' },
-				imageId: { type: 'integer', default: 0 },
-				label: { type: 'string', default: 'Laufende IT-Betreuung' },
-				tagline: { type: 'string', default: 'Überwacht. Gewartet. Erreichbar.' },
-				eyebrow: { type: 'string', default: 'Ihre externe IT-Abteilung' },
-				title: { type: 'string', default: 'Ihre IT läuft. <em>Wir schauen drauf.</em>' },
-				text: { type: 'string', default: 'Server, Arbeitsplätze, Backups und Netzwerk werden laufend überwacht, Updates und Umstellungen erledigen wir in Randzeiten – und Sie haben einen festen Ansprechpartner aus Hallein.' },
-				buttonText: { type: 'string', default: 'So funktioniert laufende IT-Betreuung' },
-				buttonUrl: { type: 'string', default: '' },
-				align: { type: 'string', default: 'full' }
-			},
-			function (props) {
-				var a = props.attributes;
-				var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
-				return el(Fragment, null,
-					el(c.TextControl, {
-						label: 'Riesenwort', value: a.word, maxLength: 14, onChange: set('word'),
-						help: 'Kurz und kräftig, am besten ein Wort mit Punkt (z. B. „Betreut.“, „Sicher.“, „Gesichert.“). Höchstens 14 Zeichen.'
-					}),
-					el(c.SelectControl, {
-						label: 'Foto im Wort', value: a.mediaKey, options: imgOptions,
-						disabled: !!a.imageId,
-						help: a.imageId ? 'Ein eigenes Foto ist gewählt – es ersetzt die Auswahl hier.' : 'Im hellen Farbstil steht das Wort auf Weiß – ein eher dunkles Foto hebt sich dort am besten ab.',
-						onChange: set('mediaKey')
-					}),
-					MU && el(MUC, null,
-						el(MU, {
-							allowedTypes: ['image'], value: a.imageId,
-							onSelect: function (m) { props.setAttributes({ imageId: m && m.id ? m.id : 0 }); },
-							render: function (o) {
-								return el('div', { style: { display: 'flex', gap: '8px', marginBottom: '16px' } },
-									el(c.Button, { variant: 'secondary', onClick: o.open }, a.imageId ? 'Anderes eigenes Foto' : 'Eigenes Foto wählen'),
-									a.imageId ? el(c.Button, { variant: 'link', isDestructive: true, onClick: function () { props.setAttributes({ imageId: 0 }); } }, 'Entfernen') : null
-								);
-							}
-						})
-					),
-					el(c.TextControl, { label: 'Zeile oben links (Bereich)', value: a.label, onChange: set('label') }),
-					el(c.TextControl, { label: 'Zeile oben rechts (Leitsatz)', value: a.tagline, onChange: set('tagline') }),
-					el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
-					el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title'), help: 'Mit <em>…</em> wird ein Teil türkis hervorgehoben.' }),
-					el(c.TextareaControl, { label: 'Text', value: a.text, onChange: set('text') }),
-					el(c.TextControl, { label: 'Knopf-Text', value: a.buttonText, onChange: set('buttonText') }),
-					el(c.TextControl, { label: 'Knopf-Link', value: a.buttonUrl, onChange: set('buttonUrl'), help: 'Leer = Seite „Leistungen“.' }),
-					el('p', { className: 'components-base-control__help' }, 'Das Foto braucht eine ruhige, eher dunkle Stelle unten links, dort steht der Text. Querformat ab ca. 1600 Pixel Breite.')
-				);
-			},
-			{ html: false, align: ['full'] });
-	}());
-
 	dynamicBlock('meit/werkzeuge', 'Werkzeug-Vitrine (alle Selbsttests)', 'screenoptions',
 		'Alle kostenlosen Selbsttests als Kachel-Raster mit kleinen Live-Vorschauen: Sicherheits-Check, E-Mail-, Website-, NIS2-, Backup-, Passwort- und Support-Ende-Check, Phishing-Test, Ausfallkosten-Rechner, Lexikon, Sicherheitsprofil und IT-Notfall. Mit „Nur diese Werkzeuge“ und Anordnung „Reihe“ auch als kurze, passende Auswahl auf einer Leistungsseite. Adressen kommen automatisch aus den Seiten.',
 		{
