@@ -50,12 +50,8 @@
 	color: var(--cyan-dark);
 }
 .eyebrow::before {
-	content: "";
-	flex: none; /* Strich bleibt sichtbar, auch wenn der Text umbricht */
-	width: 1.6em;
-	height: 2px;
-	border-radius: 2px;
-	background: linear-gradient(90deg, var(--cyan), var(--cyan-2));
+	/* seit 2.37: kein Strich mehr vor der Dachzeile (wirkte wie eine Baukasten-Vorlage) */
+	content: none;
 }
 .has-text-align-center.eyebrow,
 .has-text-align-center .eyebrow {
@@ -67,9 +63,6 @@
 		align-items: baseline;
 		letter-spacing: 0.1em;
 		overflow-wrap: anywhere;
-	}
-	.eyebrow::before {
-		align-self: center;
 	}
 }
 

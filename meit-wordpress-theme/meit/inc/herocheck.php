@@ -98,13 +98,11 @@ function meit_herocheck_html() {
 	?>
 	<div class="status-panel hero-check" data-meit-herocheck data-config="<?php echo esc_attr( wp_json_encode( $config ) ); ?>">
 		<div class="status-panel__head">
-			<span class="status-panel__dots" aria-hidden="true"><i></i><i></i><i></i></span>
 			<span><?php esc_html_e( 'Kurz-Check', 'meit' ); ?><span class="hero-check__opt"> · <?php esc_html_e( 'ohne Anmeldung', 'meit' ); ?></span></span>
-			<span class="status-panel__live hero-check__pill"><?php esc_html_e( '1 Minute', 'meit' ); ?></span>
 		</div>
 		<h2 class="hero-check__title" id="<?php echo esc_attr( $uid ); ?>-t"><?php esc_html_e( 'Wie gut ist Ihr Betrieb geschützt?', 'meit' ); ?></h2>
 		<p class="hero-check__nojs">
-			<?php esc_html_e( 'Zehn Fragen, rund zwei Minuten – danach sehen Sie, wo Ihr Betrieb steht.', 'meit' ); ?>
+			<?php esc_html_e( 'Zehn Fragen, rund zwei Minuten. Danach sehen Sie, wo Ihr Betrieb steht.', 'meit' ); ?>
 			<?php if ( $full ) : ?>
 				<a href="<?php echo esc_url( get_permalink( $full ) ); ?>"><?php esc_html_e( 'Zum IT-Sicherheits-Check', 'meit' ); ?> <?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			<?php endif; ?>

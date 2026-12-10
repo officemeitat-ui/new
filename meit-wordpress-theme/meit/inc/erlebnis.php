@@ -139,11 +139,11 @@ function meit_ex_default_words() {
 	return implode(
 		"\n",
 		array(
-			'Drucker | Dru·cker | der | Gerät, das genau dann streikt, wenn’s pressiert. | Drucker und Plotter: Beratung, Verkauf und Einrichtung – und Reparatur von HP-DesignJet-Plottern. | drucker-plotter-service-hallein-salzburg | Drucker- & Plotter-Service',
-			'Passwort | Pass·wort | das | Geheimes Wort, das auf einem Zettel am Bildschirm klebt. | Wie lange bräuchte ein Angreifer für Ihr Passwort? Der Passwort-Check zeigt es – mit Generator für sichere Passphrasen. | passwort-check | Zum Passwort-Check',
-			'Backup | Back·up | das | Wird erst vermisst, wenn es fehlt. | Viele Sicherungen scheitern erst im Ernstfall – an fehlenden Dateien oder an der Zeit, die das Zurückspielen dauert. | backup-check | Zum Backup-Check',
+			'Drucker | Dru·cker | der | Gerät, das genau dann streikt, wenn’s pressiert. | Drucker und Plotter: Beratung, Verkauf und Einrichtung, dazu die Reparatur von HP-DesignJet-Plottern. | drucker-plotter-service-hallein-salzburg | Drucker- & Plotter-Service',
+			'Passwort | Pass·wort | das | Geheimes Wort, das auf einem Zettel am Bildschirm klebt. | Wie lange bräuchte ein Angreifer für Ihr Passwort? Der Passwort-Check zeigt es, samt Generator für sichere Passphrasen. | passwort-check | Zum Passwort-Check',
+			'Backup | Back·up | das | Wird erst vermisst, wenn es fehlt. | Viele Sicherungen scheitern erst im Ernstfall: an fehlenden Dateien oder an der Zeit, die das Zurückspielen dauert. | backup-check | Zum Backup-Check',
 			'Update | Up·date | das | Die Meldung, die seit drei Wochen auf „Später“ wartet. | Bekannte Sicherheitslücken werden oft schon wenige Tage nach ihrer Veröffentlichung ausgenutzt. | support-ende-check | Zum Support-Ende-Check',
-			'WLAN | W·LAN | das | Funktioniert überall – nur nicht im Besprechungszimmer. | Wie sicher sind Router, Firewall und WLAN? Zwölf Fragen zu Werkspasswort, Updates, WPA3, Gäste-WLAN und Fernzugriff. | netzwerk-check | Zum Netzwerk-Check',
+			'WLAN | W·LAN | das | Funktioniert überall. Nur nicht im Besprechungszimmer. | Wie sicher sind Router, Firewall und WLAN? Zwölf Fragen zu Werkspasswort, Updates, WPA3, Gäste-WLAN und Fernzugriff. | netzwerk-check | Zum Netzwerk-Check',
 			'Phishing | Phi·shing | das | Mail vom „Chef“, der ganz dringend Gutscheinkarten braucht. | Gefälschte Rechnungen und angebliche „Chef-Mails“ gehören zu den häufigsten Betrugsmaschen gegen Betriebe. | phishing-test | Zum Phishing-Test',
 			'Cloud | Cloud | die | Der Computer von jemand anderem. | Ist Ihr Microsoft 365 richtig eingestellt? Zwölf Fragen zu Zwei-Faktor-Anmeldung, Admin-Konten, Weiterleitungen, Freigaben und Sicherung. | microsoft-365-check | Zum Microsoft-365-Check',
 			'Neustart | Neu·start | der | Das Erste, was jeder IT-Profi fragt. Und meistens hilft er. | Klemmt es öfter? Vieles lösen wir sofort per Fernwartung, die Sie selbst freigeben. | contact | Kontakt aufnehmen',
@@ -189,7 +189,7 @@ add_action(
 			'meit/wegweiser',
 			$base + array(
 				'attributes'      => array(
-					'eyebrow' => $str( 'Schneller Weg' ),
+					'eyebrow' => $str( '' ),
 					'title'   => $str( 'Wobei dürfen wir helfen?' ),
 					'align'   => $str( 'wide' ),
 				),
@@ -200,9 +200,9 @@ add_action(
 			'meit/schutzschichten',
 			$base + array(
 				'attributes'      => array(
-					'eyebrow' => $str( 'IT-Sicherheit in Schichten' ),
+					'eyebrow' => $str( '' ),
 					'title'   => $str( 'Fünf Schichten zwischen Angreifern und Ihren Daten' ),
-					'intro'   => $str( 'Kein einzelnes Produkt schützt alles. Sicher wird es, wenn mehrere Schichten zusammenspielen – fällt eine aus, hält die nächste. Tippen Sie auf eine Schicht.' ),
+					'intro'   => $str( 'Kein einzelnes Produkt schützt alles. Sicher wird es erst, wenn mehrere Schichten zusammenspielen: Fällt eine aus, hält die nächste. Tippen Sie auf eine Schicht.' ),
 					'layers'  => $str( '' ),
 					'align'   => $str( 'wide' ),
 				),
@@ -213,8 +213,8 @@ add_action(
 			'meit/rundum',
 			$base + array(
 				'attributes'      => array(
-					'eyebrow' => $str( 'Unsere Leistungen' ),
-					'title'   => $str( 'Alles, was Ihre IT braucht – aus einer Hand' ),
+					'eyebrow' => $str( '' ),
+					'title'   => $str( 'Was ME-IT für Sie übernimmt' ),
 					'intro'   => $str( 'Von Microsoft 365 und IT-Sicherheit über Backup, Server und Netzwerk bis zur Telefonanlage und der passenden Hardware.' ),
 					'center'  => $str( 'Ein Ansprechpartner' ),
 					'items'   => $str( '' ),

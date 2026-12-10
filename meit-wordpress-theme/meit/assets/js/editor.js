@@ -713,7 +713,7 @@
 	dynamicBlock('meit/wegweiser', 'Satz-Wegweiser', 'location',
 		'Ein Satz zum Ausfüllen: „Ich suche IT-Hilfe für … und brauche …“. Darunter erscheint sofort die passende Seite (bzw. die Telefonnummer bei „schneller Hilfe“). Ziele kommen automatisch aus den Seiten.',
 		{
-			eyebrow: { type: 'string', default: 'Schneller Weg' },
+			eyebrow: { type: 'string', default: '' },
 			title: { type: 'string', default: 'Wobei dürfen wir helfen?' },
 			align: { type: 'string', default: 'wide' }
 		},
@@ -728,9 +728,9 @@
 	dynamicBlock('meit/schutzschichten', 'Schutzschichten-Ring', 'shield',
 		'Ringe um „Ihre Daten“: Menschen, Netzwerk, Konten, Geräte, Datensicherung. Ein Klick auf eine Schicht zeigt Gefahr, Abhilfe und passende Seiten. Die Ringe zeichnen sich beim Scrollen.',
 		{
-			eyebrow: { type: 'string', default: 'IT-Sicherheit in Schichten' },
+			eyebrow: { type: 'string', default: '' },
 			title: { type: 'string', default: 'Fünf Schichten zwischen Angreifern und Ihren Daten' },
-			intro: { type: 'string', default: 'Kein einzelnes Produkt schützt alles. Sicher wird es, wenn mehrere Schichten zusammenspielen – fällt eine aus, hält die nächste. Tippen Sie auf eine Schicht.' },
+			intro: { type: 'string', default: 'Kein einzelnes Produkt schützt alles. Sicher wird es erst, wenn mehrere Schichten zusammenspielen: Fällt eine aus, hält die nächste. Tippen Sie auf eine Schicht.' },
 			layers: { type: 'string', default: '' },
 			align: { type: 'string', default: 'wide' }
 		},
@@ -751,8 +751,8 @@
 	dynamicBlock('meit/rundum', 'Rundum-Kreis (alles aus einer Hand)', 'admin-site',
 		'Leistungen kreisen langsam um das ME-IT-Logo – jede Blase führt zur passenden Seite. Hält bei Maus oder Fokus an, am Handy als Raster.',
 		{
-			eyebrow: { type: 'string', default: 'Unsere Leistungen' },
-			title: { type: 'string', default: 'Alles, was Ihre IT braucht – aus einer Hand' },
+			eyebrow: { type: 'string', default: '' },
+			title: { type: 'string', default: 'Was ME-IT für Sie übernimmt' },
 			intro: { type: 'string', default: 'Von Microsoft 365 und IT-Sicherheit über Backup, Server und Netzwerk bis zur Telefonanlage und der passenden Hardware.' },
 			center: { type: 'string', default: 'Ein Ansprechpartner' },
 			items: { type: 'string', default: '' },

@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'title'   => 'Startseite',
-	'excerpt' => 'Wir betreuen die IT von Betrieben, Ordinationen und Privatkunden in Hallein, Salzburg und im Tennengau – vom Microsoft-365-Postfach bis zur Firewall. Mit einem Ansprechpartner, der Ihre IT kennt und den Sie direkt anrufen können.',
+	'excerpt' => 'Wir betreuen die IT von Betrieben, Ordinationen und Privatkunden in Hallein, Salzburg und im Tennengau, vom Microsoft-365-Postfach bis zur Firewall. Mit einem Ansprechpartner, der Ihre IT kennt und den Sie direkt anrufen können.',
 	'meta'    => array(
 		'_meit_hero_style' => 'home',
 		'_meit_kicker'     => meit_home_hero_defaults()['kicker'],
@@ -25,15 +25,15 @@ return array(
 		// Kurz gesagt. Die Problem-Karten („IT-Probleme kosten mehr, als man denkt“) stehen seit 2.26.5 auf „Dienstleistungen“.
 		meit_b_section(
 			array(
-				meit_b_answer( 'ME-IT ist ein IT-Dienstleister aus Hallein. Wir übernehmen für kleine und mittlere Betriebe, Ordinationen und Privatkunden in Salzburg und im Tennengau die laufende IT-Betreuung: Updates, Backups, IT-Sicherheit, Microsoft 365, Server, Netzwerk und Telefonie – mit einem festen Ansprechpartner statt einer Hotline.' ),
+				meit_b_answer( 'ME-IT ist ein IT-Dienstleister aus Hallein. Wir übernehmen für kleine und mittlere Betriebe, Ordinationen und Privatkunden in Salzburg und im Tennengau die laufende IT-Betreuung: Updates, Backups, IT-Sicherheit, Microsoft 365, Server, Netzwerk und Telefonie. Sie haben dabei einen festen Ansprechpartner statt einer Hotline.' ),
 			)
 		),
 		// Satz-Wegweiser: „Ich suche IT-Hilfe für … und brauche …“ (neu in 2.37).
 		meit_b_section( meit_b_dynamic( 'meit/wegweiser', array( 'align' => 'wide' ) ) ),
 		// Statement: wird dunkel, bleibt stehen, Text füllt sich.
 		meit_b_statement(
-			'Unser Versprechen',
-			'Server, Backup, Microsoft 365 – Sie müssen sich damit nicht auskennen. <em>Wir schon.</em> Und wenn doch einmal etwas klemmt, haben Sie einen Namen und eine Nummer statt einer Hotline.'
+			'',
+			'Mit Servern, Backup und Microsoft 365 müssen Sie sich nicht auskennen. <em>Wir schon.</em> Und wenn doch einmal etwas klemmt, rufen Sie direkt bei uns an statt bei einer Hotline.'
 		),
 		// Leistungen als große Liste.
 		meit_b_section(
@@ -102,16 +102,15 @@ return array(
 		// Für wen wir arbeiten: Horizontal-Scroll.
 		meit_b_hscroll(
 			array(
-				meit_b_p( 'Für wen wir arbeiten', 'eyebrow' ),
-				meit_b_h( 'Betriebe, Praxen, Gründer – und Sie zuhause.' ),
+				meit_b_h( 'Für Betriebe, Praxen, Gründer und für zuhause' ),
 				meit_b_p( 'Jeder Betrieb tickt anders. Deshalb gibt es bei uns keine Pakete von der Stange, sondern IT, die zu Ihrem Alltag passt.' ),
 				meit_b_buttons( array( array( 'Gespräch vereinbaren', meit_c_url( 'contact' ) ) ) ),
 			),
 			array(
-				meit_b_spot( 'hero-services', 'Unternehmen & KMU', 'Ihre externe IT-Abteilung', 'Monitoring, Updates, Support und Dokumentation – mit festen Leistungen und planbaren Kosten.', 'Laufende IT-Betreuung', meit_c_url( 'services' ) ),
+				meit_b_spot( 'hero-services', 'Unternehmen & KMU', 'Ihre externe IT-Abteilung', 'Monitoring, Updates, Support und Dokumentation, mit festen Leistungen und planbaren Kosten.', 'Laufende IT-Betreuung', meit_c_url( 'services' ) ),
 				meit_b_spot( 'hero-ordination', 'Ordinationen & Praxen', 'Praxis-IT ohne Stillstand', 'Wartung außerhalb der Sprechstunde, geprüfte Backups und Datenschutz, der zu Gesundheitsdaten passt.', 'IT für Ordinationen', meit_c_url( 'it-fuer-ordinationen' ), 90 ),
-				meit_b_spot( 'hero-neugruender', 'Neugründer & Start-ups', 'Vom ersten Tag an professionell', 'E-Mail, Microsoft 365, Laptops und Sicherheit – so eingerichtet, dass es mitwächst.', 'IT für Neugründer', meit_c_url( 'neugruender' ) ),
-				meit_b_spot( 'hero-hardware', 'Hardware', 'Geräte, die sofort funktionieren', 'PCs, Laptops, Server und Netzwerktechnik – ausgewählt, eingerichtet und betreut aus einer Hand.', 'Hardware-Verkauf', meit_c_url( 'hardware-verkauf' ), 30 ),
+				meit_b_spot( 'hero-neugruender', 'Neugründer & Start-ups', 'Vom ersten Tag an professionell', 'E-Mail, Microsoft 365, Laptops und Sicherheit, so eingerichtet, dass es mitwächst.', 'IT für Neugründer', meit_c_url( 'neugruender' ) ),
+				meit_b_spot( 'hero-hardware', 'Hardware', 'Geräte, die sofort funktionieren', 'PCs, Laptops, Server und Netzwerktechnik: ausgewählt, eingerichtet und danach betreut.', 'Hardware-Verkauf', meit_c_url( 'hardware-verkauf' ), 30 ),
 				meit_b_spot( 'hero-privat', 'Privatkunden', 'Hilfe für zuhause', 'PC- und Laptop-Service, WLAN im ganzen Haus, Backups für Fotos und Videoüberwachung.', 'Für Privatkunden', meit_c_url( 'privatkunden' ), 60 ),
 			),
 			'fuer-wen'
@@ -119,7 +118,7 @@ return array(
 		// Der Mensch dahinter. (Die Logo-Szene steht seit 2.26.5 auf „Über uns“.)
 		meit_b_section(
 			array(
-				meit_b_dynamic( 'meit/ansprechpartner', array( 'align' => 'wide', 'text' => 'Bei ME-IT sprechen Sie nicht mit einer Hotline, sondern mit mir. Ich kenne Ihre IT, weil ich sie selbst eingerichtet habe – und ich sage Ihnen ehrlich, wenn etwas nicht nötig ist.' ) ),
+				meit_b_dynamic( 'meit/ansprechpartner', array( 'align' => 'wide', 'text' => 'Bei ME-IT sprechen Sie nicht mit einer Hotline, sondern mit mir. Ich kenne Ihre IT, weil ich sie selbst eingerichtet habe. Und ich sage Ihnen ehrlich, wenn etwas nicht nötig ist.' ) ),
 			),
 			'mist'
 		),
@@ -127,13 +126,13 @@ return array(
 		meit_b_section(
 			array(
 				meit_b_head(
-					'Warum ME-IT',
-					'Ihre externe IT-Abteilung – mit Namen und Gesicht',
-					'Wir kümmern uns laufend um Ihre IT, statt nur zu kommen, wenn es brennt. Vor Ort in Hallein, im Tennengau und in der Stadt Salzburg – vieles erledigen wir per sicherer Fernwartung.'
+					'',
+					'Was Sie von ME-IT erwarten können',
+					'Wir kümmern uns laufend um Ihre IT, nicht erst, wenn es brennt. Vor Ort sind wir in Hallein, im Tennengau und in der Stadt Salzburg. Vieles erledigen wir per sicherer Fernwartung.'
 				),
 				meit_b_grid(
 					array(
-						meit_b_card( 'user', 'Ein Ansprechpartner', 'Sie rufen direkt an und erklären Ihr Problem einmal – nicht dreimal in einer Warteschleife.' ),
+						meit_b_card( 'user', 'Ein Ansprechpartner', 'Sie rufen direkt an und erklären Ihr Problem einmal, nicht dreimal in einer Warteschleife.' ),
 						meit_b_card( 'refresh', 'Wartung mit Plan', 'Server, Arbeitsplätze, Backups und Netzwerk werden laufend überwacht. Updates und Umstellungen legen wir in Randzeiten, abgestimmt mit Ihnen.' ),
 						meit_b_card( 'users', 'Entlastung', 'Sie telefonieren nicht mehr mit vier Firmen. Wir koordinieren Provider, Softwarehersteller und Lieferanten.' ),
 						meit_b_card( 'check-circle', 'Ehrlich und planbar', 'Wir sagen, was bleiben kann und was ersetzt gehört. Leistungen und monatliche Kosten stehen vorher schriftlich fest.' ),
@@ -161,12 +160,12 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'So starten wir', 'In vier Schritten zu einer betreuten IT' ),
+				meit_b_head( '', 'So starten wir' ),
 				meit_b_steps(
 					array(
 						array( 'Kennenlernen', 'Ein kurzes Gespräch, telefonisch oder bei Ihnen: Was läuft, was nervt, was ist geplant?' ),
-						array( 'IT-Check vor Ort', 'Wir sehen uns Geräte, Netzwerk, Sicherung und Lizenzen an – unverbindlich.' ),
-						array( 'Klares Angebot', 'Was übernommen wird, was ersetzt gehört und was es monatlich kostet – schriftlich.' ),
+						array( 'IT-Check vor Ort', 'Wir sehen uns Geräte, Netzwerk, Sicherung und Lizenzen an. Unverbindlich.' ),
+						array( 'Klares Angebot', 'Schriftlich: was wir übernehmen, was ersetzt gehört und was es monatlich kostet.' ),
 						array( 'Laufende Betreuung', 'Monitoring, Updates, Support und ein Ansprechpartner, der Ihre IT kennt.' ),
 					)
 				),
@@ -181,21 +180,21 @@ return array(
 			array(
 				'align'   => 'wide',
 				'count'   => 3,
-				'eyebrow' => 'IT-Ratgeber',
-				'title'   => 'Wissen aus der Praxis – <em>verständlich erklärt</em>',
+				'eyebrow' => '',
+				'title'   => 'Aus dem Ratgeber',
 			)
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'Häufige Fragen', 'Was Unternehmen uns oft fragen', '', 'center' ),
+				meit_b_head( '', 'Häufige Fragen', '', 'center' ),
 				meit_b_faq(
 					array(
-						array( 'Für welche Unternehmen ist ME-IT der richtige Partner?', 'Für kleine und mittlere Betriebe, Ordinationen, Kanzleien, Handwerks- und Gewerbebetriebe sowie Gründer in Hallein, Salzburg und im Tennengau, die keine eigene IT-Abteilung haben – oder ihre IT-Abteilung entlasten wollen. Privatkunden helfen wir ebenso: mit PC- und Laptop-Service, WLAN, Backups und Videoüberwachung.' ),
-						array( 'Woran erkenne ich einen guten IT-Dienstleister?', 'Er ist erreichbar, wenn etwas steht. Er hält schriftlich fest, was betreut wird und welche Reaktionszeiten gelten. Er prüft Backups, indem er etwas zurückspielt. Und er erklärt Ihnen verständlich, was er tut und warum. Diese Punkte können Sie bei jedem Anbieter abfragen – auch bei uns.' ),
+						array( 'Für welche Unternehmen ist ME-IT der richtige Partner?', 'Für kleine und mittlere Betriebe, Ordinationen, Kanzleien, Handwerks- und Gewerbebetriebe sowie Gründer in Hallein, Salzburg und im Tennengau, die keine eigene IT-Abteilung haben oder ihre IT-Abteilung entlasten wollen. Privatkunden helfen wir ebenso: mit PC- und Laptop-Service, WLAN, Backups und Videoüberwachung.' ),
+						array( 'Woran erkenne ich einen guten IT-Dienstleister?', 'Er ist erreichbar, wenn etwas steht. Er hält schriftlich fest, was betreut wird und welche Reaktionszeiten gelten. Er prüft Backups, indem er etwas zurückspielt. Und er erklärt Ihnen verständlich, was er tut und warum. Diese Punkte können Sie bei jedem Anbieter abfragen, auch bei uns.' ),
 						array( 'Was kostet IT-Betreuung in Salzburg?', 'Laufende Betreuung wird meist als monatliche Pauschale pro Arbeitsplatz und Server abgerechnet, Projekte nach Aufwand. Bei uns erhalten Sie nach einem kurzen IT-Check ein schriftliches Angebot mit klar definierten Leistungen. So wissen Sie vorher, was es kostet.' ),
-						array( 'In welchen Orten sind Sie vor Ort?', 'Unser Sitz ist in Hallein. Wir betreuen Kunden im ganzen Tennengau – etwa in Oberalm, Puch, Adnet, Bad Vigaun, Kuchl, Golling und Abtenau – sowie in der Stadt Salzburg und Umgebung. Vieles erledigen wir zusätzlich per sicherer Fernwartung. Alle Orte finden Sie auf der Seite <a href="' . meit_c_url( 'it-betreuung-tennengau' ) . '">Einsatzgebiet</a>.' ),
+						array( 'In welchen Orten sind Sie vor Ort?', 'Unser Sitz ist in Hallein. Wir betreuen Kunden im ganzen Tennengau, etwa in Oberalm, Puch, Adnet, Bad Vigaun, Kuchl, Golling und Abtenau, und in der Stadt Salzburg und Umgebung. Vieles erledigen wir zusätzlich per sicherer Fernwartung. Alle Orte finden Sie auf der Seite <a href="' . meit_c_url( 'it-betreuung-tennengau' ) . '">Einsatzgebiet</a>.' ),
 						array( 'Wie schnell helfen Sie bei einer Störung?', 'Sie erreichen uns direkt telefonisch. Viele Störungen lösen wir sofort per Fernwartung; für Einsätze vor Ort sind die Wege im Tennengau kurz. Verbindliche Reaktionszeiten legen wir im Wartungsvertrag fest.' ),
-						array( 'Verkaufen Sie auch Hardware?', 'Ja. Wir beraten, besorgen und richten PCs, Laptops, Server, NAS und Netzwerktechnik ein – so, dass sie zu Ihrer bestehenden IT passen und vom ersten Tag an betreut werden.' ),
+						array( 'Verkaufen Sie auch Hardware?', 'Ja. Wir beraten, besorgen und richten PCs, Laptops, Server, NAS und Netzwerktechnik ein, und zwar so, dass sie zu Ihrer bestehenden IT passen und vom ersten Tag an betreut werden.' ),
 					)
 				),
 			)

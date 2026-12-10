@@ -64,7 +64,6 @@ defined( 'ABSPATH' ) || exit;
 		<?php if ( function_exists( 'meit_hero_card' ) && 'check' === meit_hero_card() ) : ?>
 		<div class="hero__visual hero__visual--check">
 			<?php meit_herocheck_html(); ?>
-			<div class="float-chip float-chip--b" aria-hidden="true"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Ohne Anmeldung, Ergebnis sofort', 'meit' ); ?></div>
 		</div>
 		<?php else : ?>
 		<div class="hero__visual" aria-hidden="true">

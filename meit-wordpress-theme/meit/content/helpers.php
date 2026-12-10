@@ -674,7 +674,7 @@ function meit_b_statement( $eyebrow, $html, $note = '', $buttons = '', $anchor =
 			meit_b_group(
 				array_filter(
 					array(
-						meit_b_p( $eyebrow, 'eyebrow' ),
+						$eyebrow ? meit_b_p( $eyebrow, 'eyebrow' ) : '',
 						meit_b_p( $html, 'is-style-statement-text' ),
 						$note ? meit_b_p( $note, 'lead meit-statement-note' ) : '',
 						$buttons,
