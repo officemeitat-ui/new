@@ -17,8 +17,7 @@ if ( ! $meit_guides ) {
 ?>
 <section class="section post-related page-guides" aria-labelledby="ratgeber-passend">
 	<div class="meit-ratgeber__head">
-		<p class="eyebrow"><?php esc_html_e( 'Aus dem Ratgeber', 'meit' ); ?></p>
-		<h2 class="meit-ratgeber__title" id="ratgeber-passend"><?php esc_html_e( 'Passend dazu zum Nachlesen', 'meit' ); ?></h2>
+		<h2 class="meit-ratgeber__title" id="ratgeber-passend"><?php esc_html_e( 'Passend dazu aus dem Ratgeber', 'meit' ); ?></h2>
 		<a class="meit-ratgeber__all" href="<?php echo esc_url( meit_blog_url() ); ?>"><?php esc_html_e( 'Alle Artikel', 'meit' ); ?><?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 	</div>
 	<div class="post-grid">

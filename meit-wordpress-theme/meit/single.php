@@ -100,8 +100,7 @@ get_header();
 			?>
 			<section class="section post-related" aria-labelledby="weiterlesen">
 				<div class="meit-ratgeber__head">
-					<p class="eyebrow"><?php esc_html_e( 'Ratgeber', 'meit' ); ?></p>
-					<h2 class="meit-ratgeber__title" id="weiterlesen"><?php esc_html_e( 'Das könnte Sie auch interessieren', 'meit' ); ?></h2>
+					<h2 class="meit-ratgeber__title" id="weiterlesen"><?php esc_html_e( 'Weiterlesen im Ratgeber', 'meit' ); ?></h2>
 					<a class="meit-ratgeber__all" href="<?php echo esc_url( meit_blog_url() ); ?>"><?php esc_html_e( 'Alle Artikel', 'meit' ); ?><?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 				</div>
 				<div class="post-grid">

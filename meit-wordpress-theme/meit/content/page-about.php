@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'title'   => 'Über uns',
-	'excerpt' => 'ME-IT wurde 2024 von Michael Esterbauer in Hallein gegründet. Wir betreuen Unternehmen, Ordinationen und Privatkunden im Tennengau und in Salzburg – persönlich, verständlich und verlässlich.',
+	'excerpt' => 'ME-IT wurde 2024 von Michael Esterbauer in Hallein gegründet. Wir betreuen Unternehmen, Ordinationen und Privatkunden im Tennengau und in Salzburg: persönlich, verständlich und verlässlich.',
 	'meta'    => array(
 		'_meit_kicker'     => 'Über ME-IT',
 		'_meit_hero_title' => 'Hinter ME-IT steht ein Mensch, kein Callcenter',
@@ -20,7 +20,7 @@ return array(
 	'content' => meit_b_join(
 		meit_b_section(
 			array(
-				meit_b_answer( 'ME-IT ist ein IT-Dienstleister aus Hallein im Tennengau, gegründet 2024 von Michael Esterbauer. Wir betreuen kleine und mittlere Unternehmen, Ordinationen und Privatkunden in Hallein, im Tennengau und in der Stadt Salzburg – von der IT-Einrichtung über die laufende Wartung bis zur IT-Sicherheit.' ),
+				meit_b_answer( 'ME-IT ist ein IT-Dienstleister aus Hallein im Tennengau, gegründet 2024 von Michael Esterbauer. Wir betreuen kleine und mittlere Unternehmen, Ordinationen und Privatkunden in Hallein, im Tennengau und in der Stadt Salzburg. Das reicht von der IT-Einrichtung über die laufende Wartung bis zur IT-Sicherheit.' ),
 				meit_b_dynamic( 'meit/ansprechpartner', array( 'align' => 'wide', 'text' => 'Ich habe ME-IT gegründet, weil gute IT für kleine Betriebe nicht kompliziert sein muss. Was es braucht, ist jemand, der zuhört, mitdenkt und erreichbar ist, wenn es darauf ankommt.' ) ),
 			)
 		),
@@ -29,10 +29,9 @@ return array(
 				array(
 					array(
 						array(
-							meit_b_p( 'Wie ich arbeite', 'eyebrow' ),
 							meit_b_h( 'Zuhören, ehrlich sagen, sauber umsetzen' ),
-							meit_b_p( 'Bevor ich etwas empfehle, sehe ich mir an, was schon da ist. Vieles kann bleiben. Was ersetzt gehört, erkläre ich so, dass man es auch ohne IT-Studium versteht – und schriftlich, mit Preis.' ),
-							meit_b_p( 'Als jemand, der selbst gegründet hat, weiß ich, wie wichtig klare Entscheidungen und planbare Kosten sind. Deshalb gibt es bei ME-IT nachvollziehbare Angebote, Wartung außerhalb Ihrer Kernzeiten und einen Ansprechpartner, der Ihre IT wirklich kennt.' ),
+							meit_b_p( 'Bevor wir etwas empfehlen, sehen wir uns an, was schon da ist. Vieles kann bleiben. Was ersetzt gehört, erklären wir so, dass man es auch ohne IT-Studium versteht, schriftlich und mit Preis.' ),
+							meit_b_p( 'Weil wir selbst gegründet haben, wissen wir, wie wichtig klare Entscheidungen und planbare Kosten sind. Deshalb gibt es bei ME-IT nachvollziehbare Angebote, Wartung außerhalb Ihrer Kernzeiten und einen Ansprechpartner, der Ihre IT wirklich kennt.' ),
 						),
 						'55%',
 					),
@@ -70,10 +69,10 @@ return array(
 		meit_b_dynamic( 'meit/logo-szene', array( 'align' => 'full' ) ),
 		meit_b_section(
 			array(
-				meit_b_head( 'Unsere Werte', 'Worauf Sie sich verlassen können' ),
+				meit_b_head( '', 'Worauf Sie sich verlassen können' ),
 				meit_b_grid(
 					array(
-						meit_b_card( 'user', 'Persönliche Betreuung', 'Direkter Kontakt und Lösungen, die zu Ihrem Betrieb passen – nicht zu einem Prospekt.' ),
+						meit_b_card( 'user', 'Persönliche Betreuung', 'Direkter Kontakt und Lösungen, die zu Ihrem Betrieb passen, nicht zu einem Prospekt.' ),
 						meit_b_card( 'graduation', 'Kompetenz & Weiterbildung', 'IT ändert sich ständig. Laufende Weiterbildung gehört deshalb zum Handwerk.' ),
 						meit_b_card( 'file-check', 'Transparenz', 'Klare Angebote, nachvollziehbare Rechnungen, keine versteckten Kosten.' ),
 						meit_b_card( 'rocket', 'Ihr Erfolg zählt', 'Gute IT merkt man daran, dass man sie im Alltag nicht bemerkt.' ),
@@ -86,10 +85,10 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'Wo wir arbeiten', 'Aus Hallein für den Tennengau und die Stadt Salzburg', 'Kurze Wege, wenn es vor Ort sein muss – und sichere Fernwartung für alles andere.', 'center' ),
+				meit_b_head( '', 'Aus Hallein für den Tennengau und die Stadt Salzburg', 'Kurze Wege, wenn es vor Ort sein muss, und sichere Fernwartung für alles andere.', 'center' ),
 				meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ),
 				meit_b_p( '<a href="{{home}}/it-betreuung-tennengau/">Alle Orte und was wir vor Ort erledigen</a>', 'card-link', 'center' ),
-				meit_b_head( 'Technik, mit der wir arbeiten', 'Bewährte Hersteller statt Experimente', '', 'center' ),
+				meit_b_head( '', 'Bewährte Hersteller statt Experimente', '', 'center' ),
 				meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Securepoint', 'ESET', 'Hornetsecurity', 'Veeam', 'Entra ID', 'Microsoft Teams', 'HP DesignJet' ), 'meit-marquee' ),
 			),
 			'mist'

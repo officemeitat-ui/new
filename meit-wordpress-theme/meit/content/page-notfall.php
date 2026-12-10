@@ -16,28 +16,28 @@ $meit_todo = function ( $items ) {
 
 return array(
 	'title'   => 'IT-Notfall',
-	'excerpt' => 'Verdacht auf Hackerangriff, Erpressungstrojaner, geklickter Phishing-Link oder Serverausfall? Die wichtigsten Sofortmaßnahmen als Checkliste – und der direkte Draht zu ME-IT in Hallein.',
+	'excerpt' => 'Verdacht auf Hackerangriff, Erpressungstrojaner, geklickter Phishing-Link oder Serverausfall? Die wichtigsten Sofortmaßnahmen als Checkliste und der direkte Draht zu ME-IT in Hallein.',
 	'meta'    => array(
 		'_meit_hero_style' => 'security',
 		'_meit_kicker'     => 'IT-Notfall · Sofort-Hilfe',
 		'_meit_hero_title' => 'IT-Notfall? <em>Ruhe bewahren.</em> Wir helfen.',
-		'_meit_hero_lead'  => 'Die ersten Minuten entscheiden, wie groß der Schaden wird. Hier stehen die wichtigsten Schritte zum Abhaken – und am schnellsten geht es mit einem Anruf.',
+		'_meit_hero_lead'  => 'Die ersten Minuten entscheiden, wie groß der Schaden wird. Hier stehen die wichtigsten Schritte zum Abhaken. Am schnellsten geht es aber mit einem Anruf.',
 		'_meit_cta1_text'  => 'Sofortmaßnahmen',
 		'_meit_cta1_url'   => '#sofort',
 		'_meit_seo_title'  => 'IT-Notfall in Hallein & Salzburg: Sofortmaßnahmen | ME-IT',
-		'_meit_meta_desc'  => 'IT-Notfall im Betrieb? Sofortmaßnahmen bei Hackerangriff, Erpressungstrojaner, Phishing oder Serverausfall als Checkliste – Hilfe von ME-IT aus Hallein.',
+		'_meit_meta_desc'  => 'IT-Notfall im Betrieb? Sofortmaßnahmen bei Hackerangriff, Erpressungstrojaner, Phishing oder Serverausfall als Checkliste, dazu Hilfe von ME-IT aus Hallein.',
 		'_meit_service_name' => 'IT-Notfallhilfe',
 	),
 	'content' => meit_b_join(
 		meit_b_section(
 			array(
-				meit_b_answer( 'Bei einem IT-Notfall gilt: <strong>betroffene Geräte vom Netzwerk trennen, aber nicht ausschalten</strong>, nichts löschen, kein Lösegeld zahlen und sofort Hilfe holen. ME-IT unterstützt Betriebe in Hallein, Salzburg und im Tennengau bei Hackerangriffen, Erpressungstrojanern, Phishing und Ausfällen – telefonisch, per Fernwartung oder vor Ort.' ),
-				meit_b_head( 'Die ersten Minuten', 'Drei Dinge, die Sie sofort tun sollten', 'Egal, was genau passiert ist: Diese drei Schritte begrenzen fast immer den Schaden.' ),
+				meit_b_answer( 'Bei einem IT-Notfall gilt: <strong>betroffene Geräte vom Netzwerk trennen, aber nicht ausschalten</strong>, nichts löschen, kein Lösegeld zahlen und sofort Hilfe holen. ME-IT unterstützt Betriebe in Hallein, Salzburg und im Tennengau bei Hackerangriffen, Erpressungstrojanern, Phishing und Ausfällen: telefonisch, per Fernwartung oder vor Ort.' ),
+				meit_b_head( '', 'Drei Dinge, die Sie sofort tun sollten', 'Egal, was genau passiert ist: Diese drei Schritte begrenzen fast immer den Schaden.' ),
 				meit_b_stack(
 					array(
-						array( '01', 'Vom Netz trennen – nicht ausschalten', 'Netzwerkkabel ziehen und WLAN abschalten. So kann sich Schadsoftware nicht weiter ausbreiten. Das Gerät eingeschaltet lassen: Im Arbeitsspeicher stecken oft wichtige Spuren.' ),
+						array( '01', 'Vom Netz trennen, nicht ausschalten', 'Netzwerkkabel ziehen und WLAN abschalten. So kann sich Schadsoftware nicht weiter ausbreiten. Das Gerät eingeschaltet lassen: Im Arbeitsspeicher stecken oft wichtige Spuren.' ),
 						array( '02', 'Nichts löschen, nichts bezahlen', 'Keine Dateien löschen, keine „Reparatur-Tools“ aus dem Internet starten und kein Lösegeld zahlen. Notieren Sie stattdessen, was Sie gesehen haben, und machen Sie Fotos vom Bildschirm.' ),
-						array( '03', 'Hilfe holen – sofort', 'Rufen Sie uns an. Je früher jemand mit Erfahrung draufschaut, desto mehr lässt sich retten. Informieren Sie intern die Geschäftsführung und halten Sie andere vom betroffenen Gerät fern.' ),
+						array( '03', 'Sofort Hilfe holen', 'Rufen Sie uns an. Je früher jemand mit Erfahrung draufschaut, desto mehr lässt sich retten. Informieren Sie intern die Geschäftsführung und halten Sie andere vom betroffenen Gerät fern.' ),
 					)
 				),
 			),
@@ -47,7 +47,7 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'Schritt für Schritt', 'Was ist passiert?', 'Wählen Sie Ihre Situation und haken Sie die Punkte ab. Ihr Fortschritt bleibt erhalten, solange der Tab offen ist.' ),
+				meit_b_head( '', 'Was ist passiert?', 'Wählen Sie Ihre Situation und haken Sie die Punkte ab. Ihr Fortschritt bleibt erhalten, solange der Tab offen ist.' ),
 				meit_b_tabs(
 					array(
 						array(
@@ -56,13 +56,13 @@ return array(
 								meit_b_p( '<strong>Anzeichen:</strong> Dateien lassen sich nicht mehr öffnen, haben seltsame Endungen, oder auf dem Bildschirm steht eine Lösegeldforderung.' ),
 								$meit_todo(
 									array(
-										'Betroffene Geräte vom Netzwerk trennen (Kabel ziehen, WLAN aus) – nicht ausschalten',
+										'Betroffene Geräte vom Netzwerk trennen (Kabel ziehen, WLAN aus), aber nicht ausschalten',
 										'Netzlaufwerke und angeschlossene Sicherungsfestplatten abstecken',
 										'Lösegeldforderung fotografieren, nicht darauf antworten und nicht zahlen',
 										'ME-IT anrufen und schildern, welche Geräte betroffen sind',
 										'Mitarbeitende informieren: keine Geräte neu starten, nichts löschen',
 										'Anzeige bei der Polizei erstatten (jede Dienststelle nimmt sie auf)',
-										'Prüfen, ob personenbezogene Daten betroffen sind – Meldefrist an die Datenschutzbehörde: 72 Stunden',
+										'Prüfen, ob personenbezogene Daten betroffen sind (Meldefrist an die Datenschutzbehörde: 72 Stunden)',
 									)
 								),
 							),
@@ -74,9 +74,9 @@ return array(
 								$meit_todo(
 									array(
 										'Die Seite schließen und nichts weiter eingeben',
-										'Wenn Sie Zugangsdaten eingegeben haben: das Passwort sofort ändern – von einem anderen, sauberen Gerät aus',
+										'Wenn Sie Zugangsdaten eingegeben haben: das Passwort sofort von einem anderen, sauberen Gerät aus ändern',
 										'Wenn Sie eine Datei geöffnet haben: das Gerät vom Netzwerk trennen',
-										'Die verdächtige E-Mail nicht löschen – sie hilft bei der Analyse',
+										'Die verdächtige E-Mail nicht löschen, denn sie hilft bei der Analyse',
 										'ME-IT informieren, damit Postfach und Anmeldungen geprüft werden',
 										'Kolleginnen und Kollegen warnen: Oft bekommen mehrere dieselbe Mail',
 									)
@@ -102,14 +102,14 @@ return array(
 						array(
 							'Gerät verloren oder gestohlen',
 							array(
-								meit_b_p( '<strong>Anzeichen:</strong> Laptop oder Handy mit Firmendaten ist weg – im Zug, im Auto oder nach einem Einbruch.' ),
+								meit_b_p( '<strong>Anzeichen:</strong> Laptop oder Handy mit Firmendaten ist weg, ob im Zug, im Auto oder nach einem Einbruch.' ),
 								$meit_todo(
 									array(
 										'ME-IT informieren: Wenn möglich, wird das Gerät gesperrt oder aus der Ferne gelöscht',
 										'Passwörter für E-Mail, Microsoft 365 und VPN ändern',
 										'Prüfen, ob das Gerät verschlüsselt war (BitLocker bzw. Geräteverschlüsselung)',
 										'Bei Diebstahl: Anzeige bei der Polizei',
-										'Prüfen, ob personenbezogene Daten betroffen sind – unverschlüsselte Geräte sind meist meldepflichtig',
+										'Prüfen, ob personenbezogene Daten betroffen sind: Unverschlüsselte Geräte sind meist meldepflichtig',
 									)
 								),
 							),
@@ -117,13 +117,13 @@ return array(
 						array(
 							'Server oder Netzwerk fällt aus',
 							array(
-								meit_b_p( '<strong>Anzeichen:</strong> Niemand kommt auf Laufwerke, Programme oder ins Internet – oder der Server meldet Fehler.' ),
+								meit_b_p( '<strong>Anzeichen:</strong> Niemand kommt auf Laufwerke, Programme oder ins Internet, oder der Server meldet Fehler.' ),
 								$meit_todo(
 									array(
 										'Prüfen, ob Strom da ist und alle Geräte (Router, Switch, Server) leuchten',
-										'Router bzw. Firewall einmal aus- und wieder einschalten – den Server nicht',
+										'Router bzw. Firewall einmal aus- und wieder einschalten, den Server aber nicht',
 										'Notieren, seit wann der Fehler besteht und was zuletzt geändert wurde',
-										'ME-IT anrufen – viele Ausfälle lassen sich per Fernwartung klären',
+										'ME-IT anrufen: Viele Ausfälle lassen sich per Fernwartung klären',
 										'Wichtige Termine und Kunden informieren, falls die Störung länger dauert',
 									)
 								),
@@ -136,22 +136,22 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'Wichtige Stellen', 'Wen Sie außerdem informieren sollten' ),
+				meit_b_head( '', 'Wen Sie außerdem informieren sollten' ),
 				meit_b_grid(
 					array(
 						meit_b_card( 'phone', 'ME-IT', array( 'Ihr erster Anruf: Wir sagen Ihnen, was sofort zu tun ist, und kümmern uns um Eindämmung, Bereinigung und Wiederherstellung.' ), meit_opt( 'phone' ), meit_phone_href() ),
 						meit_b_card( 'shield-alert', 'Polizei', array( 'Cyberangriffe und Betrug sind Straftaten. Eine Anzeige nimmt jede Polizeidienststelle auf. Bei akuter Gefahr: Notruf 133.' ) ),
 						meit_b_card( 'file-check', 'Datenschutzbehörde', array( 'Sind personenbezogene Daten betroffen, muss die Verletzung in der Regel binnen 72 Stunden gemeldet werden (Art. 33 DSGVO).' ), 'dsb.gv.at', 'https://www.dsb.gv.at/' ),
-						meit_b_card( 'key', 'Bank und Versicherung', array( 'Bei verdächtigen Zahlungen sofort die Bank anrufen. Haben Sie eine Cyberversicherung, melden Sie den Vorfall dort früh – oft gibt es Fristen.' ) ),
+						meit_b_card( 'key', 'Bank und Versicherung', array( 'Bei verdächtigen Zahlungen sofort die Bank anrufen. Haben Sie eine Cyberversicherung, melden Sie den Vorfall dort früh, denn oft gibt es Fristen.' ) ),
 					),
 					'15rem'
 				),
-				meit_b_note( 'Diese Seite ersetzt keine Rechtsberatung. Ob und wann ein Vorfall meldepflichtig ist, hängt vom Einzelfall ab – wir helfen bei der Einschätzung und Dokumentation.' ),
+				meit_b_note( 'Diese Seite ersetzt keine Rechtsberatung. Ob und wann ein Vorfall meldepflichtig ist, hängt vom Einzelfall ab. Wir helfen bei der Einschätzung und Dokumentation.' ),
 			)
 		),
 		meit_b_statement(
-			'Besser vorher als nachher',
-			'Der beste Notfall ist der, der nie passiert. <em>EDR, geprüfte Backups und Zwei-Faktor-Anmeldung</em> verhindern die meisten Vorfälle – und machen den Rest beherrschbar.',
+			'',
+			'Der beste Notfall ist der, der nie passiert. <em>EDR, geprüfte Backups und Zwei-Faktor-Anmeldung</em> verhindern die meisten Vorfälle und machen den Rest beherrschbar.',
 			'',
 			meit_b_buttons(
 				array(
@@ -164,13 +164,13 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'Häufige Fragen', 'Im Ernstfall gefragt', '', 'center' ),
+				meit_b_head( '', 'Häufige Fragen im Ernstfall', '', 'center' ),
 				meit_b_faq(
 					array(
 						array( 'Soll ich das Lösegeld zahlen?', 'Nein. Es gibt keine Garantie, dass Sie Ihre Daten zurückbekommen, Sie finanzieren damit weitere Angriffe, und oft wird später erneut gefordert. Mit funktionierenden Backups lässt sich ein Betrieb in den meisten Fällen ohne Zahlung wiederherstellen.' ),
-						array( 'Warum soll ich das Gerät nicht ausschalten?', 'Im Arbeitsspeicher eines laufenden Geräts stecken oft Spuren, die helfen, den Angriff zu verstehen und manchmal sogar Daten zu retten. Vom Netzwerk getrennt kann sich die Schadsoftware nicht weiter ausbreiten – das reicht für den Moment.' ),
+						array( 'Warum soll ich das Gerät nicht ausschalten?', 'Im Arbeitsspeicher eines laufenden Geräts stecken oft Spuren, die helfen, den Angriff zu verstehen und manchmal sogar Daten zu retten. Vom Netzwerk getrennt kann sich die Schadsoftware nicht weiter ausbreiten. Das reicht für den Moment.' ),
 						array( 'Hilft ME-IT auch, wenn wir noch kein Kunde sind?', 'Ja. Rufen Sie an und schildern Sie, was passiert ist. Wir sagen Ihnen offen, was wir tun können und was es voraussichtlich kostet, bevor wir loslegen.' ),
-						array( 'Muss ich einen Vorfall melden?', 'Sind personenbezogene Daten betroffen, ist meist eine Meldung an die Datenschutzbehörde binnen 72 Stunden nötig. Unternehmen, die unter das NISG 2026 fallen, haben zusätzliche Meldepflichten – Frühwarnung binnen 24 Stunden; ob das für Sie gilt, zeigt der <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>. Wir helfen bei der Einschätzung und Dokumentation.' ),
+						array( 'Muss ich einen Vorfall melden?', 'Sind personenbezogene Daten betroffen, ist meist eine Meldung an die Datenschutzbehörde binnen 72 Stunden nötig. Unternehmen, die unter das NISG 2026 fallen, haben zusätzliche Meldepflichten (Frühwarnung binnen 24 Stunden). Ob das für Sie gilt, zeigt der <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>. Wir helfen bei der Einschätzung und Dokumentation.' ),
 					)
 				),
 			),

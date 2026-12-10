@@ -47,19 +47,19 @@ function meit_content_extras() {
 		'hardware-verkauf'                         => array(
 			'hero'   => 'hero-hardware',
 			'img'    => 'hardware-geraete',
-			'answer' => 'ME-IT verkauft PCs, Laptops, Monitore, Server, NAS-Speicher und Netzwerktechnik für Betriebe und Privatkunden in Hallein, Salzburg und im Tennengau – passend ausgewählt, geliefert, eingerichtet und auf Wunsch laufend betreut. So kommt alles aus einer Hand, ohne separate Bestellung beim Diskonter.',
+			'answer' => 'ME-IT verkauft PCs, Laptops, Monitore, Server, NAS-Speicher und Netzwerktechnik für Betriebe und Privatkunden in Hallein, Salzburg und im Tennengau: passend ausgewählt, geliefert, eingerichtet und auf Wunsch laufend betreut. Sie bekommen Gerät, Einrichtung und Betreuung bei uns und brauchen keine separate Bestellung beim Diskonter.',
 			'tip'    => 'Kaufen Sie für den Betrieb lieber Business-Geräte als Angebote aus dem Prospekt: Sie lassen sich zentral verwalten, Ersatzteile gibt es länger, und der Aufpreis rechnet sich oft schon beim ersten Defekt.',
 		),
 		'it-risikoanalyse-fuer-unternehmen'        => array(
 			'hero'   => 'hero-risikoanalyse',
 			'img'    => 'risikoanalyse-matrix',
-			'answer' => 'Die IT-Risikoanalyse von ME-IT zeigt kleinen und mittleren Unternehmen in Salzburg und im Tennengau, wo ihre IT verwundbar ist: bei Microsoft-365-Konten, Firewall und Netzwerk, Backup und Server sowie beim E-Mail-Schutz. Sie erhalten eine verständliche Einschätzung und klare Prioritäten – in einem persönlichen Gespräch.',
+			'answer' => 'Die IT-Risikoanalyse von ME-IT zeigt kleinen und mittleren Unternehmen in Salzburg und im Tennengau, wo ihre IT verwundbar ist: bei Microsoft-365-Konten, Firewall und Netzwerk, Backup und Server sowie beim E-Mail-Schutz. In einem persönlichen Gespräch erhalten Sie eine verständliche Einschätzung und klare Prioritäten.',
 			'tip'    => 'Fangen Sie bei den Konten an: Ein einziges Microsoft-365-Konto ohne Zwei-Faktor-Anmeldung reicht Angreifern oft als Einstieg. Das zu schließen dauert meist nur Minuten.',
 		),
 		'drucker-plotter-service-hallein-salzburg' => array(
 			'hero'   => 'hero-drucker',
 			'img'    => 'drucker-geraete',
-			'answer' => 'ME-IT berät beim Kauf von Druckern, Multifunktionsgeräten und Plottern, liefert und richtet sie im Netzwerk ein – unabhängig vom Hersteller. Reparatur und Wartung übernehmen wir speziell für HP-DesignJet- und andere HP-Großformatplotter, in Hallein, Salzburg und Umgebung.',
+			'answer' => 'ME-IT berät beim Kauf von Druckern, Multifunktionsgeräten und Plottern, liefert und richtet sie im Netzwerk ein, unabhängig vom Hersteller. Reparatur und Wartung übernehmen wir speziell für HP-DesignJet- und andere HP-Großformatplotter, in Hallein, Salzburg und Umgebung.',
 			'tip'    => 'Rechnen Sie beim Druckerkauf nicht nur den Gerätepreis, sondern die Kosten pro Seite über drei bis fünf Jahre. Ein billiges Gerät mit teuren Patronen ist am Ende fast immer die teuerste Lösung.',
 		),
 		'securepoint-firewall-it-security'         => array(
@@ -77,14 +77,14 @@ function meit_content_extras() {
 		'voip-video-kommunikation'                 => array(
 			'hero'   => 'hero-voip',
 			'img'    => 'voip-telefon',
-			'answer' => 'ME-IT richtet VoIP-Telefonanlagen und Videokonferenzen für Betriebe in Hallein und Salzburg ein. Ihre Firmennummer läuft über das Internet und klingelt am Tischtelefon, am PC oder am Handy – im Büro, im Homeoffice oder unterwegs. Auf Wunsch auch mit Microsoft Teams.',
+			'answer' => 'ME-IT richtet VoIP-Telefonanlagen und Videokonferenzen für Betriebe in Hallein und Salzburg ein. Ihre Firmennummer läuft über das Internet und klingelt am Tischtelefon, am PC oder am Handy, ob im Büro, im Homeoffice oder unterwegs. Auf Wunsch auch mit Microsoft Teams.',
 			'tip'    => 'Telefonie braucht ein stabiles Netzwerk. Wenn Gespräche abgehackt klingen, liegt das meist nicht an der Telefonanlage, sondern an fehlender Priorisierung im Netzwerk. Das lässt sich am Router oder Switch einstellen.',
 		),
 		'pc-laptop-service'                        => array(
 			'hero'   => 'hero-pc',
 			'img'    => 'hero-privat',
 			'answer' => 'ME-IT repariert, reinigt und rüstet PCs und Laptops für Privatkunden und kleine Betriebe in Hallein, Salzburg und im Tennengau auf: Fehlersuche, Virenentfernung, Windows-Neuinstallation, SSD- und Speicher-Aufrüstung, Datenrettung. Vor Ort, in der Werkstatt oder per Fernwartung.',
-			'tip'    => 'Ein langsamer Laptop ist oft kein Fall für einen Neukauf. Eine SSD statt der alten Festplatte macht viele Geräte wieder schnell – zu einem Bruchteil des Preises eines neuen Geräts.',
+			'tip'    => 'Ein langsamer Laptop ist oft kein Fall für einen Neukauf. Eine SSD statt der alten Festplatte macht viele Geräte wieder schnell, und das zu einem Bruchteil des Preises eines neuen Geräts.',
 		),
 		'wlan-heimnetzwerke'                       => array(
 			'hero'   => 'hero-wlan-heim',
@@ -96,13 +96,13 @@ function meit_content_extras() {
 			'hero'   => 'hero-backup-privat',
 			'img'    => 'backup-privat-cloud',
 			'answer' => 'ME-IT richtet für Privatkunden automatische Backups ein, damit Fotos und Dokumente einen Festplattendefekt, Diebstahl oder Virenbefall überstehen: auf externe Festplatte oder NAS und zusätzlich verschlüsselt in die Cloud.',
-			'tip'    => 'Eine externe Festplatte, die ständig am Laptop hängt, ist kein Schutz vor Erpressungs-Software – sie wird mitverschlüsselt. Stecken Sie die Sicherung nach dem Backup ab, oder nutzen Sie zusätzlich ein Cloud-Backup.',
+			'tip'    => 'Eine externe Festplatte, die ständig am Laptop hängt, ist kein Schutz vor Erpressungs-Software, denn sie wird mitverschlüsselt. Stecken Sie die Sicherung nach dem Backup ab, oder nutzen Sie zusätzlich ein Cloud-Backup.',
 		),
 		'videoueberwachung-zuhause'                => array(
 			'hero'   => 'hero-video',
 			'img'    => 'video-app',
-			'answer' => 'ME-IT plant, montiert und richtet Videoüberwachung für Häuser und Wohnungen in Hallein und Salzburg ein – mit Live-Bild am Handy und Aufzeichnung lokal oder in der Cloud. Wir beraten auch dazu, was Kameras filmen dürfen und was nicht.',
-			'tip'    => 'Richten Sie Kameras nur auf Ihr eigenes Grundstück. Öffentlicher Gehsteig oder Nachbars Garten haben im Bild nichts verloren – und ändern Sie das Standardpasswort der Kamera, bevor sie ins Internet geht.',
+			'answer' => 'ME-IT plant, montiert und richtet Videoüberwachung für Häuser und Wohnungen in Hallein und Salzburg ein, mit Live-Bild am Handy und Aufzeichnung lokal oder in der Cloud. Wir beraten auch dazu, was Kameras filmen dürfen und was nicht.',
+			'tip'    => 'Richten Sie Kameras nur auf Ihr eigenes Grundstück. Öffentlicher Gehsteig oder Nachbars Garten haben im Bild nichts verloren. Und ändern Sie das Standardpasswort der Kamera, bevor sie ins Internet geht.',
 		),
 	);
 }

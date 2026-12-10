@@ -23,12 +23,12 @@ require_once __DIR__ . '/helpers.php';
 function meit_tpl_steps( $title = 'In vier Schritten zu einer betreuten IT' ) {
 	return meit_b_section(
 		array(
-			meit_b_head( 'So starten wir', $title ),
+			meit_b_head( '', $title ),
 			meit_b_steps(
 				array(
 					array( 'Kennenlernen', 'Ein kurzes Gespräch, telefonisch oder bei Ihnen: Was läuft, was nervt, was ist geplant?' ),
-					array( 'IT-Check vor Ort', 'Wir sehen uns Geräte, Netzwerk, Sicherung und Lizenzen an – unverbindlich.' ),
-					array( 'Klares Angebot', 'Was übernommen wird, was ersetzt gehört und was es monatlich kostet – schriftlich.' ),
+					array( 'IT-Check vor Ort', 'Wir sehen uns Geräte, Netzwerk, Sicherung und Lizenzen an. Unverbindlich.' ),
+					array( 'Klares Angebot', 'Schriftlich: was wir übernehmen, was ersetzt gehört und was es monatlich kostet.' ),
 					array( 'Laufende Betreuung', 'Monitoring, Updates, Support und ein Ansprechpartner, der Ihre IT kennt.' ),
 				)
 			),
@@ -46,13 +46,13 @@ function meit_tpl_faq( $count = 3 ) {
 	$faq = array();
 	for ( $i = 1; $i <= $count; $i++ ) {
 		$faq[] = array(
-			1 === $i ? '[Hier: Eine Frage, so wie Kunden sie am Telefon stellen – z. B. „Was kostet …?“ oder „Wie lange dauert …?“]' : '[Hier: Frage ' . $i . ']',
-			1 === $i ? '[Hier: Antwort in zwei, drei Sätzen. Ehrlich und konkret – wenn es „kommt darauf an“, dann sagen, worauf.]' : '[Hier: Antwort auf Frage ' . $i . ']',
+			1 === $i ? '[Hier: Eine Frage, so wie Kunden sie am Telefon stellen, z. B. „Was kostet …?“ oder „Wie lange dauert …?“]' : '[Hier: Frage ' . $i . ']',
+			1 === $i ? '[Hier: Antwort in zwei, drei Sätzen. Ehrlich und konkret: Wenn es „kommt darauf an“, dann sagen, worauf.]' : '[Hier: Antwort auf Frage ' . $i . ']',
 		);
 	}
 	return meit_b_section(
 		array(
-			meit_b_head( 'Häufige Fragen', 'Gut zu wissen', '', 'center' ),
+			meit_b_head( '', 'Häufige Fragen', '', 'center' ),
 			meit_b_faq( $faq ),
 		)
 	);
@@ -77,9 +77,9 @@ function meit_page_templates() {
 			'_meit_hero_style'   => 'default',
 			'_meit_kicker'       => '[Hier: Dachzeile, z. B. „IT-Infrastruktur“]',
 			'_meit_hero_title'   => '[Hier: Leistung] für Betriebe in Salzburg & Tennengau',
-			'_meit_hero_lead'    => '[Hier: Ein Satz, der das Ergebnis für den Kunden beschreibt – nicht die Technik.]',
+			'_meit_hero_lead'    => '[Hier: Ein Satz, der das Ergebnis für den Kunden beschreibt, nicht die Technik.]',
 			'_meit_seo_title'    => '[Hier: Leistung] in Salzburg & Tennengau | ME-IT',
-			'_meit_meta_desc'    => '[Hier: 140–160 Zeichen: Was, für wen, wo – und eine Einladung, z. B. „Jetzt Beratung anfragen“.]',
+			'_meit_meta_desc'    => '[Hier: 140–160 Zeichen: Was, für wen, wo, dazu eine Einladung, z. B. „Jetzt Beratung anfragen“.]',
 			'_meit_service_name' => '[Hier: Name der Leistung, z. B. „Managed Printing“]',
 		),
 		'content'     => meit_b_join(
@@ -90,10 +90,9 @@ function meit_page_templates() {
 						array(
 							array(
 								array(
-									meit_b_p( '[Hier: Dachzeile]', 'eyebrow' ),
-									meit_b_h( '[Hier: Worum es geht – als Satz, z. B. „Das Netzwerk ist die Grundlage für alles andere“]' ),
+									meit_b_h( '[Hier: Worum es geht (als Satz), z. B. „Das Netzwerk ist die Grundlage für alles andere“]' ),
 									meit_b_p( '[Hier: Die Ausgangslage aus Sicht des Kunden: Was nervt, was kostet Zeit, was ist riskant?]' ),
-									meit_b_p( '[Hier: Wie ME-IT das löst – konkret, in der Sprache des Kunden, ohne Fachchinesisch.]' ),
+									meit_b_p( '[Hier: Wie ME-IT das löst: konkret, in der Sprache des Kunden, ohne Fachchinesisch.]' ),
 								),
 								'55%',
 							),
@@ -121,7 +120,7 @@ function meit_page_templates() {
 			),
 			meit_b_section(
 				array(
-					meit_b_head( 'Ihre Vorteile', '[Hier: Was sich für Sie ändert]' ),
+					meit_b_head( '', '[Hier: Was sich für Sie ändert]' ),
 					meit_b_grid(
 						array(
 							meit_b_card( 'shield', '[Hier: Vorteil 1]', '[Hier: Ein, zwei Sätze, was der Kunde davon hat.]' ),
@@ -130,7 +129,7 @@ function meit_page_templates() {
 						),
 						'15rem'
 					),
-					meit_b_tip( '[Hier: Ein praktischer Rat von Michael, der auch ohne Auftrag hilft – so etwas teilen Leser und zitieren KI-Assistenten.]' ),
+					meit_b_tip( '[Hier: Ein praktischer Rat von Michael, der auch ohne Auftrag hilft. So etwas teilen Leser und zitieren KI-Assistenten.]' ),
 				),
 				'mist'
 			),
@@ -159,7 +158,7 @@ function meit_page_templates() {
 			meit_b_section(
 				array(
 					meit_b_answer( '[Hier: In zwei, drei Sätzen: Welche IT braucht diese Branche, was übernimmt ME-IT dafür und in welcher Gegend (Hallein, Tennengau, Salzburg)?]' ),
-					meit_b_head( 'Ausgangslage', '[Hier: Die typische Situation als Satz, z. B. „Wenn der Server steht, steht die Kanzlei“]', '[Hier: Zwei Sätze zum Alltag der Branche: Programme, Geräte, Datenschutz, Termine.]' ),
+					meit_b_head( '', '[Hier: Die typische Situation als Satz, z. B. „Wenn der Server steht, steht die Kanzlei“]', '[Hier: Zwei Sätze zum Alltag der Branche: Programme, Geräte, Datenschutz, Termine.]' ),
 					meit_b_grid(
 						array(
 							meit_b_card( 'alert', '[Hier: Problem 1]', '[Hier: Was in der Branche oft schiefgeht.]' ),
@@ -175,9 +174,8 @@ function meit_page_templates() {
 					array(
 						array(
 							array(
-								meit_b_p( 'Was wir übernehmen', 'eyebrow' ),
 								meit_b_h( '[Hier: Lösung als Satz, z. B. „Sie arbeiten, wir kümmern uns um die Technik“]' ),
-								meit_b_p( '[Hier: Wie die Betreuung für diese Branche konkret aussieht – mit den Programmen und Geräten, die dort üblich sind.]' ),
+								meit_b_p( '[Hier: Wie die Betreuung für diese Branche konkret aussieht, mit den Programmen und Geräten, die dort üblich sind.]' ),
 							),
 							'50%',
 						),
@@ -191,9 +189,9 @@ function meit_page_templates() {
 				'dark'
 			),
 			meit_tpl_steps(),
-			meit_b_section( meit_b_tip( '[Hier: Ein praktischer Rat für diese Branche – z. B. was man selbst sofort prüfen kann.]' ), 'mist' ),
+			meit_b_section( meit_b_tip( '[Hier: Ein praktischer Rat für diese Branche, z. B. was man selbst sofort prüfen kann.]' ), 'mist' ),
 			meit_tpl_faq( 3 ),
-			meit_b_section( array( meit_b_head( 'Einzugsgebiet', 'Vor Ort im Tennengau und in Salzburg', '', 'center' ), meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ) ), 'mist' )
+			meit_b_section( array( meit_b_head( '', 'Vor Ort im Tennengau und in Salzburg', '', 'center' ), meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ) ), 'mist' )
 		),
 	);
 
@@ -208,7 +206,7 @@ function meit_page_templates() {
 			'_meit_hero_style' => 'default',
 			'_meit_kicker'     => '[Hier: Kurzer Aufhänger, z. B. „Nur für Betriebe im Tennengau“]',
 			'_meit_hero_title' => '[Hier: Das Angebot als klare Überschrift]',
-			'_meit_hero_lead'  => '[Hier: Für wen, was genau, bis wann – ohne Marktschreierei.]',
+			'_meit_hero_lead'  => '[Hier: Für wen, was genau, bis wann (ohne Marktschreierei).]',
 			'_meit_cta1_text'  => '[Hier: Button-Text, z. B. „Termin anfragen“]',
 			'_meit_cta1_url'   => '#anfrage',
 			'_meit_seo_title'  => '[Hier: Angebot] | ME-IT Hallein',
@@ -231,10 +229,10 @@ function meit_page_templates() {
 			),
 			meit_b_section(
 				array(
-					meit_b_head( 'Ablauf', 'So einfach geht’s' ),
+					meit_b_head( '', 'So einfach geht’s' ),
 					meit_b_steps(
 						array(
-							array( 'Anfrage', '[Hier: Was der Kunde tun muss – z. B. Formular unten ausfüllen.]' ),
+							array( 'Anfrage', '[Hier: Was der Kunde tun muss, z. B. Formular unten ausfüllen.]' ),
 							array( '[Hier: Schritt 2]', '[Hier: Kurze Beschreibung.]' ),
 							array( '[Hier: Ergebnis]', '[Hier: Was der Kunde am Ende in der Hand hat.]' ),
 						),

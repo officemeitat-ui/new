@@ -711,7 +711,7 @@ function meit_b_spot( $img, $eyebrow, $title, $text, $link_text = '', $url = '',
 		array_filter(
 			array(
 				meit_b_image( $img, $opts ),
-				meit_b_p( $eyebrow, 'eyebrow' ),
+				$eyebrow ? meit_b_p( $eyebrow, 'eyebrow' ) : '',
 				meit_b_h( $title, 3 ),
 				meit_b_p( $text ),
 				$link_text ? meit_b_p( '<a href="' . esc_attr( $url ) . '">' . $link_text . ' →</a>', 'meit-spot__link' ) : '',

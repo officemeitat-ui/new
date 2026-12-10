@@ -124,7 +124,7 @@ function meit_render_passwort_check( $a ) {
 							' ' => __( 'Leerzeichen', 'meit' ),
 						) as $val => $label ) :
 							?>
-							<label><input type="radio" name="<?php echo esc_attr( $uid ); ?>-sep" value="<?php echo esc_attr( $val ); ?>" <?php checked( '-', $val ); ?> data-pw-sep><span><?php echo esc_html( $label ); ?></span></label>
+							<label><input type="radio" name="<?php echo esc_attr( $uid ); ?>-sep" value="<?php echo esc_attr( $val ); ?>" <?php checked( '-', $val ); ?> data-pw-sep><span><?php echo '-' === $label ? '&#45;' : esc_html( $label ); // Als Entität, sonst macht WordPress daraus einen Gedankenstrich. ?></span></label>
 						<?php endforeach; ?>
 					</fieldset>
 					<label class="meit-pw__num"><input type="checkbox" checked data-pw-num> <span><?php esc_html_e( 'Zahl am Ende anhängen', 'meit' ); ?></span></label>

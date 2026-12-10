@@ -40,7 +40,7 @@ foreach ( $meit_sources as $meit_n => $meit_s ) {
 
 return array(
 	'title'   => 'EDR, MDR & SOC',
-	'excerpt' => 'Moderner Endpunktschutz mit Rund-um-die-Uhr-Überwachung durch Security-Analysten – eingerichtet und betreut von ME-IT aus Hallein. Für Unternehmen und Ordinationen in Salzburg und im Tennengau.',
+	'excerpt' => 'Moderner Endpunktschutz mit Rund-um-die-Uhr-Überwachung durch Security-Analysten, eingerichtet und betreut von ME-IT aus Hallein. Für Unternehmen und Ordinationen in Salzburg und im Tennengau.',
 	'meta'    => array(
 		'_meit_hero_style'   => 'security',
 		'_meit_kicker'       => 'Managed Security · 24/7',
@@ -63,10 +63,9 @@ return array(
 				array(
 					array(
 						array(
-							meit_b_p( 'Die Ausgangslage', 'eyebrow' ),
 							meit_b_h( 'Virenschutz allein reicht heute nicht mehr' ),
-							meit_b_p( 'Klassischer Virenschutz vergleicht Dateien mit bekannten Mustern. Viele Angriffe kommen aber ganz ohne „Virus“ aus: Angreifer melden sich mit gestohlenen Zugangsdaten an, nutzen Bordmittel von Windows wie PowerShell oder legitime Fernwartungs-Tools – und bleiben so unter dem Radar.' ),
-							meit_b_p( 'Bis jemand etwas bemerkt, sind Daten oft schon abgeflossen oder verschlüsselt. Genau hier setzen <strong>EDR</strong>, <strong>MDR</strong> und ein <strong>Security Operations Center (SOC)</strong> an: Sie achten auf <em>Verhalten</em> statt nur auf bekannte Schadsoftware – und reagieren sofort.' ),
+							meit_b_p( 'Klassischer Virenschutz vergleicht Dateien mit bekannten Mustern. Viele Angriffe kommen aber ganz ohne „Virus“ aus: Angreifer melden sich mit gestohlenen Zugangsdaten an, nutzen Bordmittel von Windows wie PowerShell oder legitime Fernwartungs-Tools und bleiben so unter dem Radar.' ),
+							meit_b_p( 'Bis jemand etwas bemerkt, sind Daten oft schon abgeflossen oder verschlüsselt. Genau hier setzen <strong>EDR</strong>, <strong>MDR</strong> und ein <strong>Security Operations Center (SOC)</strong> an: Sie achten auf <em>Verhalten</em> statt nur auf bekannte Schadsoftware. Und sie reagieren sofort.' ),
 						),
 						'56%',
 					),
@@ -100,13 +99,12 @@ return array(
 		// 1b. Gefahrenlage in Zahlen.
 		meit_b_section(
 			array(
-				meit_b_head( 'Gefahrenlage 2026', 'Zahlen statt Panikmache', 'Was offizielle Stellen und große Sicherheitsstudien zur aktuellen Lage sagen – mit Quellen zum Nachlesen.' ),
-				meit_b_text( meit_b_p( 'Österreich', 'eyebrow' ) ),
+				meit_b_head( '', 'Zahlen statt Panikmache', 'Was offizielle Stellen und große Sicherheitsstudien zur aktuellen Lage sagen, mit Quellen zum Nachlesen.' ),
 				meit_b_stats(
 					array(
-						array( '63.459', 'Anzeigen wegen Cybercrime in Österreich im Jahr 2025 – 1,8 % mehr als im Vorjahr.', false, 'Bundeskriminalamt ' . $meit_src( 1 ) ),
+						array( '63.459', 'Anzeigen wegen Cybercrime in Österreich im Jahr 2025, 1,8 % mehr als im Vorjahr.', false, 'Bundeskriminalamt ' . $meit_src( 1 ) ),
 						array( 'Jeder 8.', 'Cyberangriff auf österreichische Unternehmen war erfolgreich und kam an der Abwehr vorbei.', false, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
-						array( '22 %', 'der Unternehmen wurden über einen Lieferanten oder Dienstleister angegriffen – mehr als doppelt so viele wie im Vorjahr.', true, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
+						array( '22 %', 'der österreichischen Unternehmen wurden über einen Lieferanten oder Dienstleister angegriffen, mehr als doppelt so viele wie im Vorjahr.', true, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
 						array( '1.704', 'Meldungen von Datenschutzverletzungen gingen 2025 bei der Datenschutzbehörde ein.', false, 'Datenschutzbehörde ' . $meit_src( 4 ) ),
 					),
 					'12rem'
@@ -144,19 +142,19 @@ return array(
 		// 1c. Die häufigsten Gefahren – und was dagegen hilft.
 		meit_b_section(
 			array(
-				meit_b_head( 'Die häufigsten Gefahren', 'Wie Angreifer in kleine Betriebe kommen – und was hilft' ),
+				meit_b_head( '', 'Wie Angreifer in kleine Betriebe kommen und was hilft' ),
 				meit_b_grid(
 					array(
 						meit_b_card( 'mail', 'Phishing & gestohlene Passwörter', array( 'Gefälschte Anmeldeseiten für Microsoft 365 sehen täuschend echt aus. Moderne Phishing-Kits schalten sich sogar zwischen Sie und Microsoft und fangen den zweiten Faktor mit ab.', '<strong>Was hilft:</strong> phishing-resistente Anmeldung, Schulung des Teams und Überwachung ungewöhnlicher Anmeldungen.' ) ),
 						meit_b_card( 'lock', 'Ransomware & Erpressung', array( 'Daten werden verschlüsselt und vorher kopiert. Gedroht wird dann zweifach: mit Stillstand und mit Veröffentlichung.', '<strong>Was hilft:</strong> EDR, das Verschlüsselung in Sekunden stoppt, und ein Backup, das der Angreifer nicht erreicht.' ) ),
 						meit_b_card( 'shield-alert', 'Lücken in Firewall, VPN & Servern', array( 'Das Ausnutzen von Schwachstellen ist erstmals der häufigste Einstiegsweg bei Datenpannen (31 %) ' . $meit_src( 5 ) . '.', '<strong>Was hilft:</strong> konsequentes Patchmanagement und regelmäßige Schwachstellen-Scans.' ) ),
-						meit_b_card( 'users', 'Angriffe über Lieferanten', array( 'Fernwartungszugänge von Dienstleistern und Software-Updates werden als Hintertür genutzt – 22 % der österreichischen Unternehmen waren betroffen ' . $meit_src( 3 ) . '.', '<strong>Was hilft:</strong> Zugänge beschränken, Zwei-Faktor-Anmeldung und Protokollierung.' ) ),
+						meit_b_card( 'users', 'Angriffe über Lieferanten', array( 'Fernwartungszugänge von Dienstleistern und Software-Updates werden als Hintertür genutzt. Betroffen waren 22 % der österreichischen Unternehmen ' . $meit_src( 3 ) . '.', '<strong>Was hilft:</strong> Zugänge beschränken, Zwei-Faktor-Anmeldung und Protokollierung.' ) ),
 						meit_b_card( 'clock', 'Angriffe in der Nacht', array( 'Angreifer wählen Zeiten, in denen niemand reagiert: Nächte, Wochenenden, Feiertage ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> MDR mit Security-Analysten, die rund um die Uhr eingreifen.' ) ),
 						meit_b_card( 'eye', 'Unentdeckte Eindringlinge', array( 'Viele Angreifer sehen sich wochenlang um, bevor sie zuschlagen. Im Schnitt dauert es 247 Tage, bis eine Datenpanne erkannt und eingedämmt ist ' . $meit_src( 6 ) . '.', '<strong>Was hilft:</strong> EDR-Aufzeichnung und aktive Suche nach Angreifern (Threat Hunting).' ) ),
 					),
 					'17rem'
 				),
-				meit_b_tip( 'Prüfen Sie heute noch, ob für jedes Konto mit Administratorrechten, für Microsoft 365 und für den Fernzugang die Zwei-Faktor-Anmeldung aktiv ist. Die meisten Ransomware-Angriffe beginnen mit einem gestohlenen Zugang ' . $meit_src( 7 ) . ' – und genau da lässt sich am schnellsten etwas tun.' ),
+				meit_b_tip( 'Prüfen Sie heute noch, ob für jedes Konto mit Administratorrechten, für Microsoft 365 und für den Fernzugang die Zwei-Faktor-Anmeldung aktiv ist. Die meisten Ransomware-Angriffe beginnen mit einem gestohlenen Zugang ' . $meit_src( 7 ) . '. Genau da lässt sich am schnellsten etwas tun.' ),
 			),
 			'mist'
 		),
@@ -164,31 +162,31 @@ return array(
 		// 2. Begriffe.
 		meit_b_section(
 			array(
-				meit_b_head( 'Kurz erklärt', 'EDR, MDR und SOC – was ist was?', 'Drei Begriffe, die aufeinander aufbauen: Technik, die erkennt. Menschen, die bewerten. Und ein Team, das rund um die Uhr reagiert.' ),
+				meit_b_head( '', 'Was ist was bei EDR, MDR und SOC?', 'Drei Begriffe, die aufeinander aufbauen: Technik, die erkennt. Menschen, die bewerten. Und ein Team, das rund um die Uhr reagiert.' ),
 				meit_b_grid(
 					array(
 						meit_b_card(
 							'radar',
-							'EDR – Endpoint Detection & Response',
+							'EDR (Endpoint Detection & Response)',
 							array(
-								'Ein Sensor auf jedem Rechner und Server zeichnet auf, was passiert: Prozesse, Anmeldungen, Netzwerkverbindungen. Verdächtiges Verhalten wird erkannt – etwa wenn ein Programm in Sekunden hunderte Dateien verschlüsselt.',
+								'Ein Sensor auf jedem Rechner und Server zeichnet auf, was passiert: Prozesse, Anmeldungen, Netzwerkverbindungen. Verdächtiges Verhalten wird erkannt, etwa wenn ein Programm in Sekunden hunderte Dateien verschlüsselt.',
 								'<strong>Reagiert automatisch:</strong> Prozess stoppen, Datei in Quarantäne, Gerät vom Netz isolieren.',
 							)
 						),
 						meit_b_card(
 							'eye',
-							'MDR – Managed Detection & Response',
+							'MDR (Managed Detection & Response)',
 							array(
-								'EDR liefert Alarme – MDR sorgt dafür, dass sich jemand darum kümmert. Security-Analysten prüfen jeden Alarm, unterscheiden echte Angriffe von Fehlalarmen und greifen ein.',
+								'EDR liefert Alarme. MDR sorgt dafür, dass sich jemand darum kümmert. Security-Analysten prüfen jeden Alarm, unterscheiden echte Angriffe von Fehlalarmen und greifen ein.',
 								'<strong>Rund um die Uhr:</strong> auch nachts, am Wochenende und an Feiertagen.',
 							)
 						),
 						meit_b_card(
 							'building',
-							'SOC – Security Operations Center',
+							'SOC (Security Operations Center)',
 							array(
-								'Das Team und die Plattform dahinter: Ein SOC überwacht viele Datenquellen gleichzeitig – Endgeräte, Microsoft 365, Firewall, E-Mail – und erkennt Zusammenhänge, die ein einzelnes System übersieht.',
-								'<strong>Für Sie:</strong> Enterprise-Sicherheit, ohne eigenes Security-Team aufbauen zu müssen.',
+								'Das Team und die Plattform dahinter: Ein SOC überwacht viele Datenquellen gleichzeitig (Endgeräte, Microsoft 365, Firewall, E-Mail) und erkennt Zusammenhänge, die ein einzelnes System übersieht.',
+								'<strong>Für Sie:</strong> Überwachung durch Security-Analysten, ohne eigenes Security-Team aufbauen zu müssen.',
 							)
 						),
 					),
@@ -200,7 +198,7 @@ return array(
 		// 3. Vergleich.
 		meit_b_section(
 			array(
-				meit_b_head( 'Im Vergleich', 'Was leistet welcher Schutz?' ),
+				meit_b_head( '', 'Was leistet welcher Schutz?' ),
 				meit_b_table(
 					array( 'Fähigkeit', 'Virenschutz', 'EDR', 'MDR', 'SOC / XDR' ),
 					array(
@@ -223,7 +221,7 @@ return array(
 		// 4. Zoom-Statement.
 		meit_b_zoom(
 			'Ransomware schläft nicht. <em>Ihr Schutz auch nicht.</em>',
-			'Angreifer wählen bewusst Nächte, Wochenenden und Feiertage – dann, wenn niemand hinsieht. Mit MDR sieht jemand hin.'
+			'Angreifer wählen bewusst Nächte, Wochenenden und Feiertage: dann, wenn niemand hinsieht. Mit MDR sieht jemand hin.'
 		),
 
 		// 5. Ablauf bei einem Angriff: Scroll-Story mit Nacht-Konsole.
@@ -233,7 +231,7 @@ return array(
 					'meit/scroll-story',
 					array(
 						'align' => 'wide',
-						'note'  => 'Welche Sofortmaßnahmen ohne Rückfrage erlaubt sind – etwa ein Gerät isolieren oder ein Konto sperren –, legen wir vorab schriftlich fest. Unsere AGB für Unternehmen sehen solche Schutzmaßnahmen bei akuten Sicherheitsvorfällen ausdrücklich vor (Punkt 8.5).',
+						'note'  => 'Welche Sofortmaßnahmen ohne Rückfrage erlaubt sind (etwa ein Gerät isolieren oder ein Konto sperren), legen wir vorab schriftlich fest. Unsere AGB für Unternehmen sehen solche Schutzmaßnahmen bei akuten Sicherheitsvorfällen ausdrücklich vor (Punkt 8.5).',
 					)
 				),
 			),
@@ -243,7 +241,7 @@ return array(
 		// 6. Pakete.
 		meit_b_section(
 			array(
-				meit_b_head( 'Pakete', 'Drei Stufen – passend zu Ihrem Risiko', 'Abgerechnet wird pro geschütztem Gerät und Monat. Den genauen Preis erhalten Sie nach dem kostenlosen Security-Check – schriftlich und ohne versteckte Kosten.' ),
+				meit_b_head( '', 'Drei Pakete, passend zu Ihrem Risiko', 'Abgerechnet wird pro geschütztem Gerät und Monat. Den genauen Preis erhalten Sie nach dem kostenlosen Security-Check, schriftlich und ohne versteckte Kosten.' ),
 				meit_b_grid(
 					array(
 						meit_b_group(
@@ -326,13 +324,13 @@ return array(
 		// 7. Warum ME-IT.
 		meit_b_section(
 			array(
-				meit_b_head( 'Warum mit ME-IT', 'Weltklasse-Erkennung. Hilfe aus Hallein.', 'Das Security Operations Center überwacht rund um die Uhr. ME-IT ist Ihr Ansprechpartner vor Ort: richtet ein, stimmt ab, räumt auf und stellt wieder her.' ),
+				meit_b_head( '', 'Erkennung rund um die Uhr. Hilfe aus Hallein.', 'Das Security Operations Center überwacht rund um die Uhr. ME-IT ist Ihr Ansprechpartner vor Ort: richtet ein, stimmt ab, räumt auf und stellt wieder her.' ),
 				meit_b_grid(
 					array(
 						meit_b_card( 'map-pin', 'Vor Ort, wenn es zählt', 'Nach einem Vorfall reicht ein Alarm nicht. Wir kommen vorbei, bereinigen Geräte und bringen Ihren Betrieb wieder zum Laufen.' ),
-						meit_b_card( 'user', 'Ein Ansprechpartner', 'Kein Ticket-Pingpong zwischen Hersteller, SOC und IT-Betreuer – wir koordinieren alles für Sie.' ),
-						meit_b_card( 'file-check', 'Klare Spielregeln', 'Welche Maßnahmen sofort erlaubt sind und wer wann informiert wird, steht vorher fest – schriftlich.' ),
-						meit_b_card( 'backup', 'Backup aus einer Hand', 'EDR und Backup ergänzen sich: Was gestoppt wurde, stellen wir aus geprüften Sicherungen wieder her.' ),
+						meit_b_card( 'user', 'Ein Ansprechpartner', 'Kein Ticket-Pingpong zwischen Hersteller, SOC und IT-Betreuer. Wir koordinieren alles für Sie.' ),
+						meit_b_card( 'file-check', 'Klare Spielregeln', 'Welche Maßnahmen sofort erlaubt sind und wer wann informiert wird, steht vorher schriftlich fest.' ),
+						meit_b_card( 'backup', 'EDR und Backup von uns', 'EDR und Backup ergänzen sich: Was gestoppt wurde, stellen wir aus geprüften Sicherungen wieder her.' ),
 					),
 					'14rem'
 				),
@@ -342,11 +340,11 @@ return array(
 		// 8. Pflichten & Versicherung.
 		meit_b_section(
 			array(
-				meit_b_head( 'Pflichten & Versicherung', 'Wenn es passiert, zählt jede Stunde', 'Bei einem Sicherheitsvorfall laufen Fristen. Wer früh erkennt, kann sauber dokumentieren und rechtzeitig melden.' ),
+				meit_b_head( '', 'Wenn es passiert, zählt jede Stunde', 'Bei einem Sicherheitsvorfall laufen Fristen. Wer früh erkennt, kann sauber dokumentieren und rechtzeitig melden.' ),
 				meit_b_stats(
 					array(
-						array( '24 h', 'für die Frühwarnung an das Computer-Notfallteam bei erheblichen Sicherheitsvorfällen – für Einrichtungen, die unter das NISG 2026 fallen.', true, 'NIS2 Art. 23, NISG 2026 ' . $meit_src( 9 ) . $meit_src( 10 ) ),
-						array( '72 h', 'für die Meldung einer Datenschutzverletzung an die Datenschutzbehörde – für jedes Unternehmen.', true, 'Art. 33 DSGVO ' . $meit_src( 11 ) ),
+						array( '24 h', 'für die Frühwarnung an das Computer-Notfallteam bei erheblichen Sicherheitsvorfällen (für Einrichtungen, die unter das NISG 2026 fallen).', true, 'NIS2 Art. 23, NISG 2026 ' . $meit_src( 9 ) . $meit_src( 10 ) ),
+						array( '72 h', 'für die Meldung einer Datenschutzverletzung an die Datenschutzbehörde (für jedes Unternehmen).', true, 'Art. 33 DSGVO ' . $meit_src( 11 ) ),
 						array( '1 Monat', 'bis zum Abschlussbericht nach einem meldepflichtigen NIS2-Vorfall.', false, 'NIS2 Art. 23 ' . $meit_src( 9 ) ),
 					),
 					'14rem'
@@ -359,7 +357,7 @@ return array(
 		// 8b. Selbsttest.
 		meit_b_section(
 			array(
-				meit_b_head( 'Selbsttest', 'Wo steht Ihr Betrieb?', 'Bevor Sie über EDR oder MDR entscheiden: Zehn Fragen zeigen, wo die größten Lücken sind. Die Antworten bleiben in Ihrem Browser.', 'center' ),
+				meit_b_head( '', 'Wo steht Ihr Betrieb?', 'Bevor Sie über EDR oder MDR entscheiden: Zehn Fragen zeigen, wo die größten Lücken sind. Die Antworten bleiben in Ihrem Browser.', 'center' ),
 				meit_b_dynamic( 'meit/sicherheitscheck', array( 'level' => 3 ) ),
 			),
 			'',
@@ -370,12 +368,12 @@ return array(
 		// 9. Einführung.
 		meit_b_section(
 			array(
-				meit_b_head( 'Einführung', 'In vier Schritten geschützt' ),
+				meit_b_head( '', 'In vier Schritten geschützt' ),
 				meit_b_steps(
 					array(
-						array( 'Security-Check', 'Kostenlos und unverbindlich: Geräte, Konten, Firewall, Backup und Microsoft 365 – wo stehen Sie?' ),
+						array( 'Security-Check', 'Kostenlos und unverbindlich: Wo stehen Sie bei Geräten, Konten, Firewall, Backup und Microsoft 365?' ),
 						array( 'Rollout', 'Die Sensoren werden zentral verteilt, in der Randzeit und ohne Unterbrechung Ihres Betriebs.' ),
-						array( 'Feinabstimmung', 'In der Lernphase stimmen wir Ausnahmen für Ihre Branchensoftware ab – damit Alarme echt sind.' ),
+						array( 'Feinabstimmung', 'In der Lernphase stimmen wir Ausnahmen für Ihre Branchensoftware ab, damit Alarme echt sind.' ),
 						array( 'Laufender Schutz', 'Überwachung, Reaktion, Berichte und regelmäßige Reviews mit konkreten Empfehlungen.' ),
 					)
 				),
@@ -387,18 +385,18 @@ return array(
 		// 10. FAQ.
 		meit_b_section(
 			array(
-				meit_b_head( 'Häufige Fragen', 'EDR, MDR & SOC – Fragen und Antworten', '', 'center' ),
+				meit_b_head( '', 'Häufige Fragen zu EDR, MDR und SOC', '', 'center' ),
 				meit_b_faq(
 					array(
 						array( 'Was ist der Unterschied zwischen EDR und Virenschutz?', 'Virenschutz erkennt vor allem bekannte Schadsoftware anhand von Mustern. EDR beobachtet zusätzlich das Verhalten von Programmen und Benutzern, zeichnet Ereignisse auf und kann ein Gerät bei einem Angriff automatisch isolieren. EDR erkennt damit auch Angriffe ohne klassische Schadsoftware.' ),
-						array( 'Brauchen kleine Unternehmen wirklich MDR?', 'Gerade kleine Unternehmen haben selten jemanden, der nachts oder am Wochenende Alarme bearbeitet – und genau dann schlagen viele Angreifer zu. MDR schließt diese Lücke, ohne dass Sie ein eigenes Security-Team brauchen.' ),
+						array( 'Brauchen kleine Unternehmen wirklich MDR?', 'Gerade kleine Unternehmen haben selten jemanden, der nachts oder am Wochenende Alarme bearbeitet. Genau dann schlagen aber viele Angreifer zu. MDR schließt diese Lücke, ohne dass Sie ein eigenes Security-Team brauchen.' ),
 						array( 'Was passiert nachts, wenn ein Alarm ausgelöst wird?', 'Security-Analysten prüfen den Alarm. Ist es ein echter Angriff, wird er nach dem vereinbarten Ablauf eingedämmt, zum Beispiel durch Isolation des Geräts. Sie und ME-IT werden informiert; Bereinigung und Wiederherstellung übernehmen wir.' ),
 						array( 'Darf ein Gerät ohne Rückfrage isoliert werden?', 'Das legen wir vorab gemeinsam fest. Üblich ist, dass Arbeitsplätze bei eindeutigen Angriffen sofort isoliert werden dürfen, während bei kritischen Servern zuerst eine Ansprechperson angerufen wird.' ),
 						array( 'Macht EDR die Computer langsamer?', 'Moderne EDR-Sensoren sind auf geringen Ressourcenverbrauch ausgelegt. In der Lernphase stimmen wir Ausnahmen für Ihre Branchensoftware ab, damit nichts ausgebremst oder fälschlich blockiert wird.' ),
-						array( 'Welche Geräte werden geschützt?', 'Windows-Arbeitsplätze und Windows-Server sind der Kern. Je nach eingesetzter Lösung lassen sich auch macOS, Linux und Cloud-Dienste wie Microsoft 365 einbinden – das klären wir beim Security-Check.' ),
-						array( 'Gilt NIS2 auch für meinen kleinen Betrieb?', 'Das österreichische NISG 2026 ist seit 1. Oktober 2026 in Kraft und gilt grundsätzlich für mittlere und große Unternehmen (ab 50 Beschäftigten oder mehr als 10 Mio. Euro Umsatz und Bilanzsumme) in bestimmten Sektoren. Kleine Betriebe sind meist nicht direkt betroffen, aber oft indirekt – über Verträge mit Kunden, die darunterfallen. Einen schnellen Überblick gibt unser <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>; im Zweifel klären wir es beim Security-Check.' ),
+						array( 'Welche Geräte werden geschützt?', 'Windows-Arbeitsplätze und Windows-Server sind der Kern. Je nach eingesetzter Lösung lassen sich auch macOS, Linux und Cloud-Dienste wie Microsoft 365 einbinden. Das klären wir beim Security-Check.' ),
+						array( 'Gilt NIS2 auch für meinen kleinen Betrieb?', 'Das österreichische NISG 2026 ist seit 1. Oktober 2026 in Kraft und gilt grundsätzlich für mittlere und große Unternehmen (ab 50 Beschäftigten oder mehr als 10 Mio. Euro Umsatz und Bilanzsumme) in bestimmten Sektoren. Kleine Betriebe sind meist nicht direkt betroffen, aber oft indirekt über Verträge mit Kunden, die darunterfallen. Einen schnellen Überblick gibt unser <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>; im Zweifel klären wir es beim Security-Check.' ),
 						array( 'Hilft MDR bei NIS2 oder der Cyberversicherung?', 'MDR deckt wichtige Anforderungen ab: Erkennung von Vorfällen, rasche Reaktion und Dokumentation. Es ersetzt aber kein vollständiges Sicherheitskonzept. Wir helfen Ihnen, die Nachweise für Versicherung oder Kunden zusammenzustellen. Welche Schutzmaßnahmen Versicherer vor dem Abschluss typischerweise abfragen, zeigt unser <a href="' . esc_attr( meit_c_url( 'cyberversicherung' ) ) . '">Cyberversicherungs-Check</a>.' ),
-						array( 'Ersetzt MDR das Backup?', 'Nein. MDR soll Angriffe stoppen, bevor Schaden entsteht. Gelingt einem Angreifer trotzdem etwas, brauchen Sie ein geprüftes Backup – idealerweise mit einer Kopie, die nicht mitverschlüsselt werden kann.' ),
+						array( 'Ersetzt MDR das Backup?', 'Nein. MDR soll Angriffe stoppen, bevor Schaden entsteht. Gelingt einem Angreifer trotzdem etwas, brauchen Sie ein geprüftes Backup, idealerweise mit einer Kopie, die nicht mitverschlüsselt werden kann.' ),
 						array( 'Was kostet EDR bzw. MDR?', 'Abgerechnet wird pro geschütztem Gerät und Monat; die Höhe hängt von der Stufe und der Zahl der Geräte ab. Nach dem kostenlosen Security-Check erhalten Sie ein schriftliches Angebot.' ),
 						array( 'Wie schnell ist das eingerichtet?', 'Bei den meisten kleinen und mittleren Betrieben ist der Schutz nach wenigen Tagen aktiv. Danach folgt eine kurze Lernphase, in der wir die Erkennung auf Ihre Umgebung abstimmen.' ),
 					)
@@ -410,7 +408,6 @@ return array(
 		meit_b_section(
 			meit_b_text(
 				array(
-					meit_b_p( 'Quellen', 'eyebrow' ),
 					meit_b_h( 'Woher die Zahlen stammen', 3 ),
 					meit_b_list( $meit_source_items, 'meit-sources', true ),
 					meit_b_p( 'Stand: Dezember 2026. Zahlen aus den jeweils neuesten verfügbaren Ausgaben; Umfragen und Vorfallsstatistiken messen Unterschiedliches und sind nicht direkt vergleichbar.', 'meit-cite' ),

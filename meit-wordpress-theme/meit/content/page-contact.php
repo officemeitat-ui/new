@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 	'title'   => 'Kontakt',
-	'excerpt' => 'Am schnellsten erreichen Sie uns telefonisch. Für Anfragen und Angebote nutzen Sie gerne das Formular – wir melden uns innerhalb der Öffnungszeiten zurück.',
+	'excerpt' => 'Am schnellsten erreichen Sie uns telefonisch. Für Anfragen und Angebote nutzen Sie gerne das Formular. Wir melden uns innerhalb der Öffnungszeiten zurück.',
 	'meta'    => array(
 		'_meit_kicker'     => 'Kontakt',
 		'_meit_hero_title' => 'Wir helfen Ihnen gerne!',
@@ -18,7 +18,7 @@ return array(
 		'_meit_cta1_url'   => '#anfrage',
 		'_meit_hide_cta'   => '1',
 		'_meit_seo_title'  => 'Kontakt | ME-IT IT-Dienstleister Hallein',
-		'_meit_meta_desc'  => 'Fragen zur IT-Betreuung? ME-IT in Hallein erreichen Sie unter +43 6245 21911 oder per Formular – Mo bis Do 7:30 bis 16:30, Fr bis 13:30 Uhr.',
+		'_meit_meta_desc'  => 'Fragen zur IT-Betreuung? ME-IT in Hallein erreichen Sie unter +43 6245 21911 (Mo bis Do 7:30 bis 16:30, Fr bis 13:30 Uhr) oder per Formular.',
 	),
 	'content' => meit_b_join(
 		meit_b_section(
@@ -28,9 +28,8 @@ return array(
 					array(
 						array(
 							array(
-								meit_b_p( 'Schreiben Sie uns', 'eyebrow' ),
 								meit_b_h( 'Ihre Anfrage' ),
-								meit_b_p( 'Beschreiben Sie kurz, worum es geht – zum Beispiel „Server zu langsam“, „Angebot für Microsoft 365“ oder „Laptop startet nicht“. Wir melden uns innerhalb der Öffnungszeiten zurück.' ),
+								meit_b_p( 'Beschreiben Sie kurz, worum es geht, zum Beispiel „Server zu langsam“, „Angebot für Microsoft 365“ oder „Laptop startet nicht“. Wir melden uns innerhalb der Öffnungszeiten zurück.' ),
 								meit_b_dynamic( 'meit/formular' ),
 							),
 							'58%',
@@ -54,7 +53,7 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'Anfahrt', 'So finden Sie uns', 'Unser Büro liegt in der Wiestal Landesstraße 45 in Hallein. Die Karte wird erst geladen, wenn Sie sie anklicken.', 'center' ),
+				meit_b_head( '', 'So finden Sie uns', 'Unser Büro liegt in der Wiestal Landesstraße 45 in Hallein. Die Karte wird erst geladen, wenn Sie sie anklicken.', 'center' ),
 				meit_b_dynamic( 'meit/karte', array( 'align' => 'wide' ) ),
 			),
 			'mist',
@@ -64,7 +63,7 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( 'So geht es weiter', 'Nach Ihrer Anfrage' ),
+				meit_b_head( '', 'So geht es nach Ihrer Anfrage weiter' ),
 				meit_b_steps(
 					array(
 						array( 'Rückmeldung', 'Wir melden uns telefonisch oder per E-Mail und klären die wichtigsten Fragen.' ),
