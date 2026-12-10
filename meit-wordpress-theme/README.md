@@ -216,7 +216,7 @@ Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne 
 **Update auf 2.35.0:** ZIP hochladen („Aktuelle Version ersetzen“), Seiten-Cache leeren. Sofort da: der Block „Netzwerk- & WLAN-Check“ im
 Editor, die Kachel-Vorschau und alle Änderungen an der Technik. **Für die neue Seite und die geänderten Texte: Design → ME-IT Inhalte**,
 oben „keine“ wählen, dann anhaken: **Netzwerk- & WLAN-Check** (fehlt – wird angelegt), **IT-Sicherheit selbst testen** (neue Kachel in der
-Vitrine), **Netzwerk & WLAN** und **Securepoint Firewall** (Selbsttest-Reihe). Dazu „Vorhandene Seiten … überschreiben“ – betrifft nur die
+Vitrine), **Netzwerk- & WLAN-Lösungen** und **Securepoint Firewall & IT-Security** (Selbsttest-Reihe). Dazu „Vorhandene Seiten … überschreiben“ – betrifft nur die
 drei vorhandenen Seiten und nur, wenn dort nichts selbst geändert wurde (der alte Stand bleibt als Revision). Weiter: „Ratgeber-Artikel“
 mit „Vorhandene Ratgeber-Artikel … überschreiben“ (betrifft „IT-Jahrescheck“) und „IT-Lexikon … anlegen“ (die vier neuen Begriffe kommen
 dazu). **Nicht** anhaken: Menüs, Startseite, Bilder, Impressum. Per WP-CLI:
