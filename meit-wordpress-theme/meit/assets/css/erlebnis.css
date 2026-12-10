@@ -795,6 +795,11 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 	cursor: pointer;
 	transition: border-color 0.2s, color 0.2s;
 }
+/* „Noch eins“ und der Link sind mit hidden angelegt (ohne JavaScript bzw. ohne Ziel unsichtbar).
+   Die display-Regeln oben dürfen das nicht aufheben. */
+.meit-wort [hidden] {
+	display: none;
+}
 .meit-wort__next:hover {
 	border-color: var(--x-acc-mid);
 	color: var(--x-acc);
