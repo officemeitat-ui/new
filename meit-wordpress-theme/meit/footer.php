@@ -60,8 +60,8 @@ if ( meit_show_cta_band() ) {
 			</address>
 			<p class="site-footer__hours"><?php echo meit_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 			<?php echo meit_open_status( 'meit-open--card site-footer__open-status' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<?php if ( meit_opt( 'maps_url' ) ) : ?>
-				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Route planen', 'meit' ); ?></a><br>
+			<?php if ( meit_maps_href() ) : ?>
+				<a class="site-footer__maps" href="<?php echo esc_url( meit_maps_href() ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Route planen', 'meit' ); ?></a><br>
 			<?php endif; ?>
 			<?php if ( meit_opt( 'google_profile' ) ) : ?>
 				<a class="site-footer__maps" href="<?php echo esc_url( meit_opt( 'google_profile' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'sparkles' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Bewertungen auf Google', 'meit' ); ?></a>
@@ -91,7 +91,9 @@ if ( meit_show_cta_band() ) {
 
 <?php
 if ( meit_opt( 'quick_contact' ) && ! is_page( 'contact' ) ) {
-	get_template_part( 'template-parts/quick-contact' );
+	get_template_part( 'template-parts/quick-contact' ); // bringt das Assistenz-Fenster mit.
+} elseif ( meit_assistant_needed() ) {
+	get_template_part( 'template-parts/assistant' ); // Rückruf-Fenster für Kontaktband und Kontakt-Grafik.
 }
 wp_footer();
 ?>

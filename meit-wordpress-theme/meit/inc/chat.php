@@ -1088,11 +1088,16 @@ add_action(
 
 /**
  * Wird das Assistenz-Fenster auf dieser Seite gebraucht?
+ * Über den schwebenden Kontakt-Button (nicht auf der Kontaktseite) – und für den Rückruf überall,
+ * weil Kontaktband und Kontakt-Grafik eigene „Rückruf“-Knöpfe haben, auch auf der Kontaktseite.
  *
  * @return bool
  */
 function meit_assistant_needed() {
-	return meit_opt( 'quick_contact' ) && ! is_page( 'contact' ) && ( meit_chat_active() || meit_callback_active() );
+	if ( meit_callback_active() ) {
+		return true;
+	}
+	return meit_opt( 'quick_contact' ) && ! is_page( 'contact' ) && meit_chat_active();
 }
 
 add_action(

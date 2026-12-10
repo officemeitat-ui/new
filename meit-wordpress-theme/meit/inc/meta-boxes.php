@@ -43,8 +43,9 @@ function meit_meta_fields() {
 			'type'  => 'text',
 		),
 		'_meit_hero_title'   => array(
-			'label' => __( 'Überschrift H1 (leer = Seitentitel)', 'meit' ),
-			'type'  => 'text',
+			'label'  => __( 'Überschrift H1 (leer = Seitentitel; <em>…</em> färbt Wörter ein)', 'meit' ),
+			'type'   => 'text',
+			'inline' => true,
 		),
 		'_meit_hero_lead'    => array(
 			'label' => __( 'Einleitung im Seitenkopf (leer = Textauszug)', 'meit' ),
@@ -96,6 +97,9 @@ function meit_meta_fields() {
  * @return callable|null
  */
 function meit_meta_sanitizer( array $field ) {
+	if ( ! empty( $field['inline'] ) ) {
+		return 'meit_sanitize_inline_title';
+	}
 	switch ( $field['type'] ) {
 		case 'textarea':
 			return 'sanitize_textarea_field';
@@ -112,6 +116,25 @@ function meit_meta_sanitizer( array $field ) {
 			};
 	}
 	return null;
+}
+
+/**
+ * Überschrift bereinigen, aber <em> (eingefärbte Wörter) und <br> behalten.
+ * sanitize_text_field() würde die Hervorhebung bei jedem Speichern entfernen.
+ *
+ * @param mixed $value Eingabe.
+ * @return string
+ */
+function meit_sanitize_inline_title( $value ) {
+	$value = is_scalar( $value ) ? (string) $value : '';
+	$value = wp_kses(
+		$value,
+		array(
+			'em' => array(),
+			'br' => array(),
+		)
+	);
+	return trim( (string) preg_replace( '/\s+/u', ' ', $value ) );
 }
 
 add_action(
@@ -153,6 +176,8 @@ function meit_render_meta_box( $post ) {
 	foreach ( meit_meta_fields() as $key => $field ) {
 		$value = get_post_meta( $post->ID, $key, true );
 		$id    = esc_attr( ltrim( $key, '_' ) );
+		// Stand beim Öffnen: Beim Speichern werden nur Felder geschrieben, die sich seither geändert haben.
+		printf( '<input type="hidden" name="meit_meta_orig[%1$s]" value="%2$s">', esc_attr( $key ), esc_attr( (string) $value ) );
 		$wide  = in_array( $field['type'], array( 'textarea' ), true ) ? 'grid-column:1/-1;' : '';
 		echo '<p style="margin:0;' . esc_attr( $wide ) . '">';
 		if ( 'checkbox' === $field['type'] ) {
@@ -192,8 +217,31 @@ add_action(
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || ! current_user_can( 'edit_page', $post_id ) ) {
 			return;
 		}
+		$orig = isset( $_POST['meit_meta_orig'] ) && is_array( $_POST['meit_meta_orig'] ) ? wp_unslash( $_POST['meit_meta_orig'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
 		foreach ( meit_meta_fields() as $key => $field ) {
 			$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput
+			// Unverändert seit dem Öffnen: nicht anfassen. So überschreibt ein länger offenes
+			// Editor-Fenster keine Felder, die inzwischen anders gesetzt wurden (z. B. vom Import).
+			if ( isset( $orig[ $key ] ) && is_scalar( $orig[ $key ] ) && is_scalar( $raw ) ) {
+				$before = (string) $orig[ $key ];
+				$now    = (string) $raw;
+				if ( 'checkbox' === $field['type'] ) {
+					$before = $before ? '1' : '';
+					$now    = $now ? '1' : '';
+				}
+				if ( $before === $now ) {
+					continue;
+				}
+			}
+			if ( ! empty( $field['inline'] ) ) {
+				$val = meit_sanitize_inline_title( $raw );
+				if ( '' === $val ) {
+					delete_post_meta( $post_id, $key );
+				} else {
+					update_post_meta( $post_id, $key, $val );
+				}
+				continue;
+			}
 			switch ( $field['type'] ) {
 				case 'checkbox':
 					$val = $raw ? '1' : '';

@@ -439,6 +439,34 @@ function meit_hero_visual_part( $post, $context = 'security' ) {
 }
 
 /**
+ * Überschrift und Dachzeile der Startseite, wie sie der Import setzt.
+ * Fehlen die Felder auf der Startseite (z. B. weil sie leer gespeichert wurden), springt der
+ * Seitenkopf darauf zurück, statt den Seitennamen „Startseite“ als große Überschrift zu zeigen.
+ *
+ * @return array title, kicker
+ */
+function meit_home_hero_defaults() {
+	return (array) apply_filters(
+		'meit_home_hero_defaults',
+		array(
+			'title'  => __( 'IT-Betreuung für Salzburg & Tennengau, die <em>einfach funktioniert</em>.', 'meit' ),
+			'kicker' => __( 'IT-Dienstleister aus Hallein', 'meit' ),
+		)
+	);
+}
+
+/**
+ * Ist der Seitentitel nur ein Name für die Startseite („Startseite“, „Home“ …)?
+ *
+ * @param string $title Seitentitel.
+ * @return bool
+ */
+function meit_is_generic_home_title( $title ) {
+	$t = strtolower( trim( wp_strip_all_tags( (string) $title ) ) );
+	return in_array( $t, array( '', 'startseite', 'home', 'start', 'homepage', 'willkommen' ), true );
+}
+
+/**
  * Seitenkopf (Hero) ausgeben.
  *
  * @param array $args Überschreibungen: title, lead, kicker, style, buttons, post_id (Felder/Bild einer anderen Seite).
@@ -455,7 +483,15 @@ function meit_hero( $args = array() ) {
 	$lead   = isset( $args['lead'] ) ? $args['lead'] : '';
 	$kicker = isset( $args['kicker'] ) ? $args['kicker'] : '';
 	if ( $post ) {
-		$title  = $title ? $title : (string) get_post_meta( $post_id, '_meit_hero_title', true );
+		$title = $title ? $title : (string) get_post_meta( $post_id, '_meit_hero_title', true );
+		// Startseite ohne eigene Überschrift/Dachzeile: nicht „Startseite“ groß hinschreiben,
+		// sondern die Standard-Überschrift und -Dachzeile zeigen.
+		if ( (int) get_option( 'page_on_front' ) === $post_id && meit_is_generic_home_title( get_the_title( $post ) ) ) {
+			$home   = meit_home_hero_defaults();
+			$title  = $title ? $title : ( isset( $home['title'] ) ? (string) $home['title'] : '' );
+			$kicker = $kicker ? $kicker : (string) get_post_meta( $post_id, '_meit_kicker', true );
+			$kicker = $kicker ? $kicker : ( isset( $home['kicker'] ) ? (string) $home['kicker'] : '' );
+		}
 		$title  = $title ? $title : get_the_title( $post );
 		$lead   = $lead ? $lead : (string) get_post_meta( $post_id, '_meit_hero_lead', true );
 		$lead   = $lead ? $lead : ( has_excerpt( $post ) ? get_the_excerpt( $post ) : '' );
@@ -619,6 +655,21 @@ function meit_hours_html() {
  */
 function meit_address_line() {
 	return trim( meit_opt( 'street' ) . ', ' . meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) );
+}
+
+/**
+ * Link zur Adresse in Google Maps: der eingetragene Link (Customizer) oder – wenn leer –
+ * eine Suche nach der Adresse, damit die Adresse überall anklickbar ist.
+ *
+ * @return string
+ */
+function meit_maps_href() {
+	$url = trim( (string) meit_opt( 'maps_url' ) );
+	if ( '' === $url ) {
+		$addr = meit_address_line();
+		$url  = ( '' !== $addr && ',' !== $addr ) ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $addr ) : '';
+	}
+	return $url;
 }
 
 /**

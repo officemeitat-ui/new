@@ -551,6 +551,49 @@ function meit_import_page_state( $page, $content ) {
 	return 'old';
 }
 
+/**
+ * Einmalige Reparatur (ab 2.35.1): Bis 2.35.0 hat WordPress beim Import die Hervorhebung
+ * (<em>…</em>) aus den Überschriften im Seitenkopf entfernt. Steht in einer Seite noch genau
+ * dieser bereinigte Text, kommt die Fassung mit Hervorhebung zurück. Selbst geänderte
+ * Überschriften bleiben unberührt.
+ *
+ * @return int Anzahl reparierter Seiten.
+ */
+function meit_import_repair_hero_titles() {
+	$fixed = 0;
+	$plain = function ( $s ) {
+		$s = html_entity_decode( wp_strip_all_tags( (string) $s ), ENT_QUOTES, 'UTF-8' );
+		return trim( (string) preg_replace( '/\s+/u', ' ', $s ) );
+	};
+	foreach ( meit_import_definitions() as $key => $def ) {
+		$want = isset( $def['meta']['_meit_hero_title'] ) ? (string) $def['meta']['_meit_hero_title'] : '';
+		if ( '' === $want || $want === wp_strip_all_tags( $want ) ) {
+			continue;
+		}
+		$page = meit_import_find_page( $key );
+		if ( ! $page ) {
+			continue;
+		}
+		$have = (string) get_post_meta( $page->ID, '_meit_hero_title', true );
+		if ( '' !== $have && $have === wp_strip_all_tags( $have ) && $plain( $have ) === $plain( $want ) ) {
+			update_post_meta( $page->ID, '_meit_hero_title', $want );
+			++$fixed;
+		}
+	}
+	return $fixed;
+}
+
+add_action(
+	'admin_init',
+	function () {
+		if ( get_option( 'meit_repair_hero_em' ) || ! current_user_can( 'edit_pages' ) || wp_doing_ajax() ) {
+			return;
+		}
+		update_option( 'meit_repair_hero_em', MEIT_VERSION, false );
+		meit_import_repair_hero_titles();
+	}
+);
+
 /* ---------- Admin-Seite ---------- */
 
 add_action(

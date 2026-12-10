@@ -1324,25 +1324,48 @@ ul.meit-timeline::before {
 	margin-right: auto !important;
 }
 
-/* Schmale Inhalte (FAQ, Absätze, Hinweise) in Abschnitten mit breiter Überschrift beginnen
-   an derselben linken Kante wie die Überschrift, statt mittig darunter zu stehen. */
-.entry-content .is-layout-constrained:has(> .meit-head.alignwide) > :where(p, .meit-faq, .meit-note, .wp-block-list, .wp-block-details, .meit-check-tool):not(.alignwide):not(.alignfull):not(.aligncenter):not(.has-text-align-center) {
+/* Schmale Inhalte (FAQ, Absätze, Hinweise, schmale Tabellen) in Abschnitten mit breiter, linksbündiger Überschrift
+   beginnen an derselben linken Kante wie die Überschrift. Bei mittiger Überschrift bleiben sie
+   mittig darunter (Standard des Layouts). */
+.entry-content .is-layout-constrained:has(> .meit-head.alignwide:not(.is-content-justification-center)) > :where(p, .meit-faq, .meit-note, .wp-block-list, .wp-block-details, .wp-block-table, .meit-check-tool):not(.alignwide):not(.alignfull):not(.aligncenter):not(.has-text-align-center) {
 	margin-left: max(0px, calc((100% - var(--wp--style--global--wide-size, 1240px)) / 2)) !important;
 	margin-right: auto !important;
 }
 
-/* Raster mit 5 oder 7 Karten: letzte Reihe mittig statt Lücke rechts (3 Spalten am Desktop) */
-@media (min-width: 1100px) {
-	.entry-content .is-layout-grid:is(:has(> :nth-child(5):last-child), :has(> :nth-child(7):last-child)) {
-		grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+/* Raster-Anordnung ohne einzelne Nachzügler-Karte.
+   Gezählt werden nur echte Karten: die Ablauf-Linie (.meit-steps__line), die motion.js an
+   Schritt-Raster anhängt, ist kein Raster-Element im Sinne der Anordnung.
+   - 4 Karten: am Desktop 4 nebeneinander, dazwischen 2 × 2 – nie 3 + 1.
+   - 5 oder 7 Karten: 3 Spalten, letzte Reihe mittig statt Lücke rechts.
+   - Tablet (2 Spalten): bei ungerader Anzahl (3, 5, 7 …) steht die letzte Karte mittig. */
+@media (min-width: 700px) and (max-width: 1099.98px) {
+	.entry-content .is-layout-grid:has(> :nth-child(4 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	}
-	.entry-content .is-layout-grid:is(:has(> :nth-child(5):last-child), :has(> :nth-child(7):last-child)) > * {
+	.entry-content .is-layout-grid:has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :not(.meit-steps__line) {
 		grid-column: span 2;
 	}
-	.entry-content .is-layout-grid:has(> :nth-child(5):last-child) > :nth-child(4) {
+	.entry-content .is-layout-grid:has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-last-child(1 of :not(.meit-steps__line)) {
 		grid-column: 2 / span 2;
 	}
-	.entry-content .is-layout-grid:has(> :nth-child(7):last-child) > :nth-child(7) {
+}
+@media (min-width: 1100px) {
+	.entry-content .is-layout-grid:has(> :nth-child(4 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:is(:has(> :nth-child(5 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))), :has(> :nth-child(7 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line)))) {
+		grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:is(:has(> :nth-child(5 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))), :has(> :nth-child(7 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line)))) > :not(.meit-steps__line) {
+		grid-column: span 2;
+	}
+	.entry-content .is-layout-grid:has(> :nth-child(5 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-child(4 of :not(.meit-steps__line)) {
+		grid-column: 2 / span 2;
+	}
+	.entry-content .is-layout-grid:has(> :nth-child(7 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-child(7 of :not(.meit-steps__line)) {
 		grid-column: 3 / span 2;
 	}
 }

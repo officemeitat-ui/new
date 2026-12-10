@@ -12,8 +12,8 @@ return array(
 	'excerpt' => 'Wir betreuen die IT von Betrieben, Ordinationen und Privatkunden in Hallein, Salzburg und im Tennengau – vom Microsoft-365-Postfach bis zur Firewall. Mit einem Ansprechpartner, der Ihre IT kennt und den Sie direkt anrufen können.',
 	'meta'    => array(
 		'_meit_hero_style' => 'home',
-		'_meit_kicker'     => 'IT-Dienstleister aus Hallein',
-		'_meit_hero_title' => 'IT-Betreuung für Salzburg & Tennengau, die <em>einfach funktioniert</em>.',
+		'_meit_kicker'     => meit_home_hero_defaults()['kicker'],
+		'_meit_hero_title' => meit_home_hero_defaults()['title'],
 		'_meit_cta1_text'  => 'Beratung vereinbaren',
 		'_meit_cta1_url'   => meit_c_url( 'contact' ),
 		'_meit_seo_title'  => 'IT-Betreuung Salzburg, Hallein & Tennengau | ME-IT',

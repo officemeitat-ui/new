@@ -289,6 +289,17 @@
 .meit-light .float-chip .meit-svg {
 	color: #0f9f6e;
 }
+.meit-light .hv-facts__link:hover {
+	background: var(--tint);
+}
+.meit-light .hv-chip--link:hover {
+	border-color: var(--tq);
+	box-shadow: 0 20px 40px -18px rgba(0, 98, 110, 0.55);
+}
+.meit-light .hv-facts__link:focus-visible,
+.meit-light .hv-chip--link:focus-visible {
+	outline-color: var(--tq-deep);
+}
 
 /* Radar und SOC-Protokoll (EDR, MDR & SOC und Sicherheits-Seiten) */
 .meit-light .radar {
@@ -697,15 +708,44 @@
 .meit-light .cta-band__facts {
 	border-color: rgba(0, 131, 143, 0.18);
 }
-.meit-light .cta-band__facts li > span {
+.meit-light .cta-fact {
+	border-color: rgba(10, 18, 32, 0.1);
+	background: rgba(255, 255, 255, 0.72);
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.04);
+}
+.meit-light .cta-fact--static {
+	background: rgba(255, 255, 255, 0.35);
+}
+.meit-light .cta-fact__icon {
+	background: var(--tint);
 	color: var(--tq-deep);
 }
-.meit-light .cta-band__facts a,
-.meit-light .cta-band__facts p {
+.meit-light .cta-fact__label {
+	color: var(--tq-deep);
+}
+.meit-light .cta-fact__value {
 	color: var(--ink);
 }
-.meit-light .cta-band__facts a:hover {
+.meit-light .cta-fact__go {
 	color: var(--tq-deep);
+}
+.meit-light a.cta-fact:hover,
+.meit-light button.cta-fact:hover {
+	border-color: rgba(0, 151, 167, 0.45);
+	background: #fff;
+	box-shadow: 0 20px 40px -22px rgba(0, 98, 110, 0.45);
+}
+.meit-light .cta-fact:focus-visible {
+	outline-color: var(--tq-deep);
+}
+.meit-light .cta-band__person figcaption strong {
+	color: var(--ink);
+}
+.meit-light .cta-band__person figcaption span {
+	color: var(--tq-deep);
+}
+.meit-light .cta-band__photo {
+	box-shadow: 0 40px 70px -36px rgba(0, 60, 70, 0.45);
 }
 body.meit-light.has-footer-reveal .cta-band {
 	box-shadow: 0 40px 80px -40px rgba(0, 98, 110, 0.35);

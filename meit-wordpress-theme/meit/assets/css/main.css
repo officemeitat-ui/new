@@ -2062,6 +2062,43 @@ meit-nw {
 	color: #8d9bb0;
 	font-size: 0.76rem;
 }
+/* Kontakt-Grafik: Telefon, E-Mail, Adresse und Rückruf sind klickbar */
+.status-panel__rows .hv-facts__item {
+	padding: 0;
+}
+.hv-facts__link {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 0.75rem;
+	min-width: 0;
+	padding: 0.75rem 0.85rem;
+	border-radius: inherit;
+	color: inherit;
+	text-decoration: none;
+	transition: background-color 0.2s ease;
+}
+.hv-facts__link:hover {
+	background: rgba(255, 255, 255, 0.07);
+}
+.hv-chip--link {
+	margin: 0;
+	font-family: inherit;
+	line-height: inherit;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.hv-chip--link:hover {
+	border-color: var(--cyan-2);
+}
+.hv-facts__link:focus-visible,
+.hv-chip--link:focus-visible {
+	outline: 2px solid var(--cyan-2);
+	outline-offset: 2px;
+}
 .hv-quote {
 	margin: 1rem 0 0;
 	padding-left: 0.85rem;
@@ -2424,6 +2461,8 @@ meit-nw {
 	animation: meit-spin 80s linear infinite;
 }
 .cta-band__inner {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	max-width: 1240px;
 	margin: 0 auto;
 }
@@ -2443,14 +2482,6 @@ meit-nw {
 	font-style: normal;
 	color: var(--cyan-2);
 }
-.cta-band__grid {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	gap: clamp(2rem, 5vw, 4rem);
-	align-items: center;
-	padding-bottom: clamp(2.5rem, 5vw, 4rem);
-	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-}
 .cta-band__copy p {
 	max-width: 36rem;
 	margin: 0;
@@ -2459,6 +2490,58 @@ meit-nw {
 }
 .cta-band .hero-actions {
 	margin-top: 1.8rem;
+}
+
+/* Rechte Spalte: Foto des Ansprechpartners, darauf der runde Anruf-Knopf */
+.cta-band__aside {
+	position: relative;
+}
+.cta-band__person {
+	position: relative;
+	width: clamp(16rem, 21vw, 19rem);
+	margin: 0;
+}
+.cta-band__frame {
+	position: relative;
+	isolation: isolate;
+}
+.cta-band__frame::before {
+	content: "";
+	position: absolute;
+	inset: 7% -7% -5% 9%;
+	z-index: -1;
+	border-radius: 30px;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	opacity: 0.22;
+}
+.cta-band__photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 50% 18%;
+	border-radius: 26px;
+	box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+}
+.cta-band__person figcaption {
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	margin-top: 1rem;
+	padding-left: 0.2rem;
+	line-height: 1.3;
+}
+.cta-band__person figcaption strong {
+	color: #fff;
+	font-family: var(--font-display);
+	font-size: 1.12rem;
+	font-weight: 650;
+}
+.cta-band__person figcaption span {
+	color: var(--cyan-2);
+	font-size: 0.86rem;
+	font-weight: 600;
 }
 .cta-band__circle {
 	position: relative;
@@ -2496,44 +2579,176 @@ meit-nw {
 .cta-band__circle:hover .meit-svg {
 	transform: rotate(-12deg) scale(1.1);
 }
+
+/* Kontaktdaten als Karten: E-Mail, Route, Erreichbarkeit, Rückruf */
 .cta-band__facts {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 1.5rem;
-	margin: clamp(2rem, 4vw, 3rem) 0 0;
-	padding: 0;
+	gap: 1rem;
+	margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+	padding: clamp(2rem, 4vw, 3rem) 0 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
 	list-style: none;
 }
-.cta-band__facts li > span {
-	display: block;
-	margin-bottom: 0.4rem;
-	color: rgba(195, 205, 219, 0.6);
-	font-size: 0.78rem;
-	font-weight: 600;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
+.cta-band__facts:has(> li:nth-child(4)) {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.cta-band__facts a,
-.cta-band__facts p {
+.cta-band__facts:not(:has(> li:nth-child(3))) {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cta-band__facts > li {
+	display: flex;
+	min-width: 0;
+}
+.cta-fact {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: 100%;
 	margin: 0;
-	color: #fff;
-	font-size: clamp(1rem, 1.4vw, 1.15rem);
-	line-height: 1.5;
+	padding: 1.15rem 1.2rem;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	border-radius: 18px;
+	background: rgba(255, 255, 255, 0.04);
+	color: inherit;
+	font: inherit;
+	text-align: left;
 	text-decoration: none;
+	transition:
+		transform 0.4s var(--ease-expo),
+		border-color 0.25s ease,
+		background-color 0.25s ease,
+		box-shadow 0.4s ease;
 }
-.cta-band__facts a:hover {
+button.cta-fact {
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.cta-fact__icon {
+	display: grid;
+	flex: none;
+	margin-bottom: 0.95rem;
+	place-items: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	border-radius: 12px;
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.14);
 	color: var(--cyan-2);
 }
-@media (max-width: 760px) {
-	.cta-band__grid {
-		grid-template-columns: minmax(0, 1fr);
+.cta-fact__icon .meit-svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.cta-fact__label {
+	color: rgba(195, 205, 219, 0.7);
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	line-height: 1.4;
+	text-transform: uppercase;
+}
+.cta-fact__value {
+	margin-top: 0.3rem;
+	color: #fff;
+	font-size: clamp(0.95rem, 1.2vw, 1.08rem);
+	line-height: 1.45;
+	overflow-wrap: anywhere;
+}
+.cta-fact__go {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: auto;
+	padding-top: 0.8rem;
+	color: var(--cyan-2);
+	font-size: 0.88rem;
+	font-weight: 600;
+}
+.cta-fact__go .meit-svg {
+	width: 0.95rem;
+	height: 0.95rem;
+	transition: transform 0.4s var(--ease-expo);
+}
+a.cta-fact:hover,
+button.cta-fact:hover {
+	transform: translateY(-3px);
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.5);
+	background: rgba(255, 255, 255, 0.07);
+}
+a.cta-fact:hover .cta-fact__go .meit-svg,
+button.cta-fact:hover .cta-fact__go .meit-svg {
+	transform: translateX(4px);
+}
+.cta-fact:focus-visible {
+	outline: 2px solid var(--cyan-2);
+	outline-offset: 3px;
+}
+.cta-fact--static {
+	background: transparent;
+}
+
+/* Desktop: Text links, Foto mit Anruf-Knopf rechts */
+@media (min-width: 900px) {
+	.cta-band__inner {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: clamp(3rem, 6vw, 6rem);
 	}
-	/* Einspaltig ist Platz: Kreis etwas größer, damit der umlaufende Text lesbar bleibt (ca. 12,5 px) */
-	.cta-band__circle {
-		justify-self: start;
-		width: 11.5rem;
+	.cta-band__aside {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: center;
+	}
+	.cta-band--photo .cta-band__aside {
+		align-self: end;
 	}
 	.cta-band__facts {
+		grid-column: 1 / -1;
+	}
+	.cta-band--photo .cta-band__circle {
+		--c: clamp(10.5rem, 12vw, 12rem);
+		position: absolute;
+		z-index: 2;
+		left: calc(var(--c) * -0.55);
+		bottom: clamp(5rem, 7vw, 6.5rem);
+		width: var(--c);
+	}
+}
+@media (max-width: 1079.98px) {
+	.cta-band__facts:has(> li:nth-child(4)) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+/* Unter 900 px kein Foto (der Ansprechpartner steht auf „Über uns“), nur der runde Knopf */
+@media (max-width: 899.98px) {
+	.cta-band__person {
+		display: none;
+	}
+}
+@media (min-width: 761px) and (max-width: 899.98px) {
+	.cta-band__inner {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: clamp(2rem, 5vw, 4rem);
+	}
+	.cta-band__aside {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: end;
+	}
+	.cta-band__facts {
+		grid-column: 1 / -1;
+	}
+}
+@media (max-width: 760px) {
+	/* Einspaltig ist Platz: Kreis etwas größer, damit der umlaufende Text lesbar bleibt (ca. 12,5 px) */
+	.cta-band__aside {
+		margin-top: 2.5rem;
+	}
+	.cta-band__circle {
+		width: 11.5rem;
+	}
+	.cta-band__facts,
+	.cta-band__facts:has(> li:nth-child(4)) {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
@@ -2547,11 +2762,7 @@ meit-nw {
 	.cta-band__title {
 		margin-bottom: 1.5rem;
 	}
-	.cta-band__grid {
-		padding-bottom: 0;
-		border-bottom: 0;
-	}
-	.cta-band__circle,
+	.cta-band__aside,
 	.cta-band__facts {
 		display: none;
 	}

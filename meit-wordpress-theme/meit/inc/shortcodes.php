@@ -46,8 +46,8 @@ add_shortcode(
 				<li><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo esc_html( meit_opt( 'company' ) ); ?><br><?php echo esc_html( meit_opt( 'street' ) ); ?><br><?php echo esc_html( meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) ); ?></span></li>
 				<li><?php echo meit_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php echo meit_hours_html(); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo meit_open_status( 'meit-open--card' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span></li>
 			</ul>
-			<?php if ( meit_opt( 'maps_url' ) ) : ?>
-				<a class="btn btn--ghost" href="<?php echo esc_url( meit_opt( 'maps_url' ) ); ?>" target="_blank" rel="noopener"><span><?php esc_html_e( 'Route in Google Maps', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
+			<?php if ( meit_maps_href() ) : ?>
+				<a class="btn btn--ghost" href="<?php echo esc_url( meit_maps_href() ); ?>" target="_blank" rel="noopener"><span><?php esc_html_e( 'Route in Google Maps', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			<?php endif; ?>
 		</div>
 		<?php
