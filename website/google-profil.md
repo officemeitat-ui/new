@@ -112,12 +112,14 @@ Ein Beitrag alle zwei bis vier Wochen hält das Profil aktiv. Im Profil „Updat
 ## 7. Um Bewertungen bitten
 
 Bewertungen zählen bei Suchen mit Ort am meisten. Der einfachste Weg ist die feste Adresse
-**www.cleanos.at/bewertung**:
+**www.cleanos.at/bewertung**. Sie leitet sofort zu Google weiter, eine eigene Bewertung auf der Website gibt
+es nicht. Solange kein Link eingetragen ist, landet man beim Eintrag in Google Maps (dort unter
+„Rezensionen“).
 
 1. Im Profil „Rezensionen anfordern“ bzw. „Bewertungen erhalten“ wählen und den Link kopieren
    (beginnt meist mit `https://g.page/r/`).
 2. Den Link in `website/firma.json` unter `bewertung` eintragen und die Website hochladen. Ab dann führt
-   www.cleanos.at/bewertung direkt zum Bewertungsfenster von Google.
+   www.cleanos.at/bewertung ohne Umweg ins Bewertungsfenster von Google.
 3. Die **Bewertungskarte** (`website/druck/bewertungskarte.pdf`, vier Karten auf A4) ausdrucken und nach
    einem Auftrag übergeben oder der Rechnung beilegen. Den QR-Code gibt es auch einzeln
    (`bewertung-qr.svg` für Druckerei und Fahrzeug, `bewertung-qr.png` für Rechnung und E-Mail-Signatur).
@@ -126,7 +128,7 @@ Bewertungen zählen bei Suchen mit Ort am meisten. Der einfachste Weg ist die fe
 
 > Guten Tag Frau/Herr …, danke für die gute Zusammenarbeit! Wenn Sie zwei Minuten Zeit haben: Wir freuen
 > uns über Ihre ehrliche Bewertung auf Google. Sie hilft uns, besser zu werden, und anderen bei der Suche
-> nach einer Reinigungsfirma: www.cleanos.at/bewertung
+> nach einem Reinigungsunternehmen: www.cleanos.at/bewertung
 > Liebe Grüße, Ihr Cleanos-Team
 
 **Regeln von Google (und UWG):**

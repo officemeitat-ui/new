@@ -188,6 +188,13 @@ export function bewertungsLink(firma) {
   return link
 }
 
+/** Ziel von /bewertung/ (QR-Code der Bewertungskarte): immer Google, nie eine eigene Bewertung. Mit dem Link aus
+ *  firma.json → bewertung direkt das Bewertungsfenster, sonst der Eintrag in Google Maps (dort „Rezensionen“) */
+export function googleBewertung(firma) {
+  const suche = `${firma.name} ${firma.adresse.plz} ${firma.adresse.ort}`.replace(/[^A-Za-z0-9 ]/g, '').trim().replace(/ +/g, '+')
+  return bewertungsLink(firma) || `https://www.google.com/maps/search/?api=1&query=${suche}`
+}
+
 export function profilName(url) {
   const host = new URL(url).host.replace(/^www\./, '')
   if (/(^|\.)google\.|goo\.gl$|g\.page$/.test(host)) return 'Google'
@@ -331,12 +338,11 @@ function bausteine(ctx, seite) {
     },
     fussRegionen: () => `<ul>${regionen.map((r) => `<li><a href="${r.pfad}">Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul>`,
     fussProfile: () => (firma.profile?.length ? `<p class="profile">${firma.profile.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(profilName(u))}</a>`).join(' · ')}</p>` : ''),
-    // /bewertung/: Knopf zu Google; ohne Link (noch nicht eingetragen) Telefon und E-Mail
-    bewertung: () => {
-      const link = bewertungsLink(firma)
-      if (!link) return `<p>Die Bewertung auf Google ist hier bald möglich. Bis dahin freuen wir uns über Ihre Rückmeldung per Telefon unter <a href="tel:${firma.telefonLink}">${esc(firma.telefon)}</a> oder per E-Mail an <a href="mailto:${esc(firma.email)}">${esc(firma.email)}</a>.</p>`
-      return `<div class="knoepfe"><a class="knopf" href="${esc(link)}" rel="noopener">Bewertung auf Google schreiben</a></div><p>Der Knopf öffnet das Bewertungsfenster von Google. Zum Schreiben brauchen Sie ein Google-Konto.</p>`
-    },
+    // /bewertung/: Knopf zu Google – direkt ins Bewertungsfenster oder (ohne eingetragenen Link) zum Eintrag in Google Maps
+    bewertung: () =>
+      `<div class="knoepfe"><a class="knopf" href="${esc(googleBewertung(firma))}" rel="noopener">Bewertung auf Google schreiben</a></div><p>${
+        bewertungsLink(firma) ? 'Der Knopf öffnet das Bewertungsfenster von Google.' : 'Der Knopf öffnet unseren Eintrag in Google Maps. Dort vergeben Sie unter „Rezensionen“ Ihre Sterne.'
+      } Zum Schreiben brauchen Sie ein Google-Konto.</p>`,
     fussLeistungen: () => `<ul>${leistungen.map((l) => `<li><a href="${l.pfad}">${esc(l.titel)}</a></li>`).join('')}</ul>`,
     jahr: () => String(jahr()),
     meisterZeile: () => (firma.meisterbetrieb ? '<br>Meisterbetrieb' : ''),
@@ -767,7 +773,7 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
   for (const [von, nach] of Object.entries(schriften)) copyFileSync(join(quelle, 'schrift', von), join(ziel, ...nach.split('/')))
   copyFileSync(join(quelle, 'schrift', 'OFL.txt'), join(ziel, 'schrift', 'OFL.txt'))
 
-  schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain, bewertung: q.firma.bewertung }))
+  schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain, bewertung: googleBewertung(q.firma) }))
   schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum))
   const llms = llmsTxt(q, datum)
   for (const m of llms.matchAll(PLATZHALTER)) offen.set(m[0], [...(offen.get(m[0]) || []), '/llms.txt'])
@@ -786,7 +792,7 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
       console.log('\nNoch offen (in website/firma.json eintragen):')
       for (const o of ergebnis.offen) console.log(`  ${o.text}  auf ${o.seiten.join(', ')}`)
     }
-    if (!bewertungsLink(q.firma)) console.log('\nHinweis: firma.json → bewertung ist leer. /bewertung/ (QR-Code der Bewertungskarte) zeigt bis dahin Telefon und E-Mail.')
+    if (!bewertungsLink(q.firma)) console.log('\nHinweis: firma.json → bewertung ist leer. /bewertung/ (QR-Code der Bewertungskarte) führt bis dahin zum Eintrag in Google Maps; mit dem Link „Rezensionen anfordern“ aus dem Google-Profil öffnet sich gleich das Bewertungsfenster.')
   }
   if (streng && ergebnis.offen.length) throw new Error(`Noch ${ergebnis.offen.length} offene Angabe(n) ⟨…⟩ auf den Seiten – vor dem Hochladen in website/firma.json eintragen.`)
   return ergebnis

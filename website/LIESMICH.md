@@ -95,10 +95,12 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   (die Ortsseiten mit Kurztext für Startseite, Menü und Fußzeile). Neue Ortsseite, z. B. für Hallwang:
   `seiten/gebaeudereinigung-hallwang.html` anlegen (Vorlage: die Salzburg-Seite) und unter `regionen` eintragen.
 - **Alte Adresse weiterleiten:** in `firma.json` unter `weiterleitungen`.
-- **Bewertungen:** den Link „Rezensionen anfordern“ aus dem Google-Profil in `firma.json` → `bewertung`
-  eintragen. Dann leitet www.cleanos.at/bewertung dorthin weiter (diese Adresse steht im QR-Code; gedruckte
-  Karten bleiben gültig, auch wenn sich der Google-Link ändert). Ohne Link zeigt die Seite Telefon und
-  E-Mail. Karte und QR-Code neu erzeugen (z. B. nach neuer Telefonnummer): `npm run website:bewertungskarte`.
+- **Bewertungen:** Bewertet wird nur auf Google, es gibt keine eigene Bewertung. www.cleanos.at/bewertung
+  (diese Adresse steht im QR-Code) leitet sofort zu Google weiter: ohne eingetragenen Link zum Eintrag in
+  Google Maps (dort unter „Rezensionen“), mit dem Link „Rezensionen anfordern“ aus dem Google-Profil in
+  `firma.json` → `bewertung` direkt ins Bewertungsfenster. Gedruckte Karten bleiben gültig, auch wenn sich
+  der Google-Link ändert. Karte und QR-Code neu erzeugen (z. B. nach neuer Telefonnummer):
+  `npm run website:bewertungskarte`.
 
 ```bash
 npm run website            # bauen; offene Angaben ⟨…⟩ werden aufgelistet
@@ -166,7 +168,7 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
 
 - **Ratgeber** (`/ratgeber/`): vier Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
   Streupflicht nach § 93 StVO (mit Strafe, Haftung, Checkliste), Unterhalts-, Grund- und Sonderreinigung im
-  Vergleich, wovon die Kosten abhängen und worauf man bei der Wahl einer Reinigungsfirma achtet (persönlich
+  Vergleich, wovon die Kosten abhängen und worauf man bei der Wahl eines Reinigungsunternehmens achtet (persönlich
   geschrieben: erstes Gespräch, Besichtigung, Ansprechperson, Vertrauen; das Gewerberecht nur kurz –
   Gebäudereinigung ist ein Handwerk nach § 94 Z 13 GewO, die Hausbetreuung laut Ampelkarte der
   Wirtschaftskammer enger gefasst).
@@ -201,8 +203,8 @@ zitieren, was klar und belegt dasteht. Dafür:
    Danach regelmäßig echte Fotos (Team, Fahrzeuge, Objekte) und ab und zu einen Beitrag veröffentlichen.
    **Alle Texte dafür (Beschreibung, Kategorien, Leistungen, Beiträge) stehen fertig in `google-profil.md`.**
 2. **Bewertungen:** Nach jedem Auftrag Kunden und Hausverwaltungen um eine Google-Bewertung bitten und auf
-   jede Bewertung antworten. Dafür gibt es die feste Adresse www.cleanos.at/bewertung (Link aus dem Profil
-   in `firma.json` → `bewertung` eintragen) und die Bewertungskarte mit QR-Code in `druck/` zum Ausdrucken
+   jede Bewertung antworten. Dafür gibt es die feste Adresse www.cleanos.at/bewertung, die direkt zu Google
+   führt (Link aus dem Profil in `firma.json` → `bewertung` eintragen, dann ohne Umweg ins Bewertungsfenster), und die Bewertungskarte mit QR-Code in `druck/` zum Ausdrucken
    oder für die Rechnung; Vorlagen für Anfrage und Antworten in `google-profil.md`. Alle fragen, nicht nur
    die Zufriedenen. Keine gekauften, getauschten oder selbst geschriebenen Bewertungen: Google löscht sie,
    und sie sind nach dem UWG verboten.

@@ -87,7 +87,7 @@ export function karteHtml({ firma, qr, logo, schrift }) {
   const karte = `<section class="karte">
   <img class="logo" src="${logo}" alt="${esc(firma.kurzname)} – ${esc(firma.slogan)}">
   <h1>Wie zufrieden waren Sie mit uns?</h1>
-  <p>Wir freuen uns über Ihre ehrliche Bewertung auf Google. Sie hilft uns, besser zu werden – und anderen bei der Suche nach einer verlässlichen Reinigungsfirma.</p>
+  <p>Wir freuen uns über Ihre ehrliche Bewertung auf Google. Sie hilft uns, besser zu werden – und anderen bei der Suche nach einem verlässlichen Reinigungsunternehmen.</p>
   <div class="qr">${qr}</div>
   <p class="hinweis">Mit der Handykamera scannen<br>oder <b>${esc(kurz)}</b> aufrufen</p>
   <p class="fuss">${esc(firma.name)} · ${esc(firma.telefon).replace(/ /g, '&nbsp;')}<br>${esc(firma.adresse.strasse)}, ${esc(firma.adresse.plz)}&nbsp;${esc(firma.adresse.ort)}</p>
@@ -153,7 +153,7 @@ export async function erzeuge({ quelle = QUELLE, ziel = DRUCK, leise = false } =
   if (!leise) {
     console.log(`QR-Code für ${adresse} (${raster.length} × ${raster.length} Module) und Bewertungskarte nach ${relative(root, ziel)}/:`)
     for (const d of ['bewertung-qr.svg', 'bewertung-qr.png', 'bewertungskarte.pdf']) console.log(`  ${d}`)
-    if (!String(firma.bewertung || '').trim()) console.log('\nHinweis: firma.json → bewertung ist noch leer. Erst eintragen und die Website hochladen, dann führt der Code zu Google.')
+    if (!String(firma.bewertung || '').trim()) console.log('\nHinweis: firma.json → bewertung ist noch leer. Der Code führt bis dahin zum Eintrag in Google Maps; mit dem Link „Rezensionen anfordern“ aus dem Google-Profil öffnet sich gleich das Bewertungsfenster.')
   }
   return { adresse, raster }
 }

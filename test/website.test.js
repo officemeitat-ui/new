@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { adresseVon, baue, bewertungsLink, dateiVon, einstellungenPhp, feinsatz, fragenAus, htaccessFuer, leseSeite, nurText, QUELLE, vorschauServer } from '../scripts/website.js'
+import { adresseVon, baue, bewertungsLink, dateiVon, googleBewertung, einstellungenPhp, feinsatz, fragenAus, htaccessFuer, leseSeite, nurText, QUELLE, vorschauServer } from '../scripts/website.js'
 import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
 import { karteHtml, qrPng, qrRaster, qrSvg } from '../scripts/website-bewertung.js'
 import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
@@ -37,7 +37,7 @@ test('Website: Adressen aus Dateinamen', () => {
 
 test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
   const urls = ergebnis.seiten.map((s) => s.url)
-  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/', '/ratgeber/', '/ratgeber/raeum-und-streupflicht/', '/ratgeber/reinigungsarten/', '/ratgeber/kosten-gebaeudereinigung/', '/ratgeber/reinigungsfirma-auswaehlen/'])
+  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/', '/ratgeber/', '/ratgeber/raeum-und-streupflicht/', '/ratgeber/reinigungsarten/', '/ratgeber/kosten-gebaeudereinigung/', '/ratgeber/reinigungsunternehmen-auswaehlen/'])
     assert.ok(urls.includes(u), `fehlt: ${u}`)
   // sichtbarer Text ohne Auszeichnung (Feinsatz setzt z. B. <span class="zus"> um Wörter mit Bindestrich)
   const text = urls.map(html).join(' ').replace(/<span class="zus">|<\/span>/g, '')
@@ -290,7 +290,7 @@ test('Website: Anfrageformular auf jeder Leistungsseite, Leistung schon angehakt
   assert.ok(kontakt.includes('<input type="hidden" name="seite" value="/kontakt/">'))
 })
 
-test('Website: /bewertung/ (QR-Code der Bewertungskarte) leitet zu Google, sobald der Link eingetragen ist', () => {
+test('Website: /bewertung/ (QR-Code der Bewertungskarte) führt immer zu Google, nie zu einer eigenen Bewertung', () => {
   const link = 'https://g.page/r/CQxYz-12_ab/review'
   const ht = htaccessFuer({ cssHash: 'sha256-x', weiterleitungen: {}, domain: 'https://www.cleanos.at', bewertung: link })
   assert.match(ht, /RewriteRule \^bewertung\/\?\$ https:\/\/g\.page\/r\/CQxYz-12_ab\/review \[R=302,L,NE\]/)
@@ -305,9 +305,17 @@ test('Website: /bewertung/ (QR-Code der Bewertungskarte) leitet zu Google, sobal
   for (const falsch of ['http://g.page/r/x/review', 'https://g.page/r/x y', 'https://g.page/r/%{HTTP_HOST}', 'https://g.page/r/$1', 'https://g.page/"x', 'javascript:alert(1)', 'https://g.page'])
     assert.throws(() => bewertungsLink({ bewertung: falsch }), /bewertung/, falsch)
   assert.equal(bewertungsLink({ bewertung: ` ${link} ` }), link)
-  // Seite: ohne Link Telefon und E-Mail, nicht in der Sitemap, nicht im Index
+  // ohne eingetragenen Link: Eintrag in Google Maps (nur sichere Zeichen für die .htaccess)
+  const ohne = { name: 'Cleanos GmbH', adresse: { plz: '5400', ort: 'Hallein' }, bewertung: '' }
+  assert.equal(googleBewertung(ohne), 'https://www.google.com/maps/search/?api=1&query=Cleanos+GmbH+5400+Hallein')
+  assert.equal(googleBewertung({ ...ohne, bewertung: link }), link)
+  assert.equal(bewertungsLink({ bewertung: googleBewertung(ohne) }), googleBewertung(ohne))
+  // gebaute Seite und .htaccess: Knopf und Weiterleitung zu Google, nicht in der Sitemap, nicht im Index
+  const google = googleBewertung(JSON.parse(readFileSync(join(QUELLE, 'firma.json'), 'utf8')))
   const h = html('/bewertung/')
-  if (!bewertungsLink(JSON.parse(readFileSync(join(QUELLE, 'firma.json'), 'utf8')))) assert.match(h, /href="tel:\+43624521901"/)
+  assert.ok(h.includes(`<a class="knopf" href="${google.replace(/&/g, '&amp;')}" rel="noopener">Bewertung auf Google schreiben</a>`))
+  assert.doesNotMatch(h, /bald möglich|Rückmeldung per Telefon/)
+  assert.ok(readFileSync(join(ziel, '.htaccess'), 'utf8').includes(`RewriteRule ^bewertung/?$ ${google} [R=302,L,NE]`))
   assert.match(h, /<meta name="robots" content="noindex, follow">/)
 })
 
@@ -359,7 +367,7 @@ test('Website: für KI-Suchen lesbar – Fragen, Artikel, Fakten und llms.txt', 
   assert.equal(art.publisher.name, 'Cleanos GmbH')
   assert.match(html('/ratgeber/raeum-und-streupflicht/'), /Stand: <time datetime="2026-12-08">8\.(&nbsp;|\u00a0| )Dezember 2026<\/time>/)
   for (const url of ['/', '/kontakt/']) assert.match(html(url), /href="\/ratgeber\/"/, url)
-  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsfirma-auswaehlen']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
+  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsunternehmen-auswaehlen']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
   assert.match(html('/'), /href="\/ratgeber\/raeum-und-streupflicht\/"/)
   // Firma: Fakten auf einen Blick und in den Daten für Google
   const ld = daten('/').find((j) => j['@type'] === 'LocalBusiness')
