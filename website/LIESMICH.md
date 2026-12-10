@@ -164,10 +164,14 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
 - **Technik, die Google mitbewertet:** schnell (Lighthouse 100 in allen vier Bereichen), gut auf dem Handy,
   HTTPS, Sitemap, saubere Weiterleitungen von den alten Adressen.
 
-- **Ratgeber** (`/ratgeber/`): drei Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
+- **Ratgeber** (`/ratgeber/`): vier Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
   Streupflicht nach § 93 StVO (mit Strafe, Haftung, Checkliste), Unterhalts-, Grund- und Sonderreinigung im
-  Vergleich, und wovon die Kosten abhängen. Gesetze nachgelesen im RIS (Dezember 2026). Verlinkt aus Menü,
-  Fußzeile, Startseite und den passenden Leistungsseiten.
+  Vergleich, wovon die Kosten abhängen und worauf man bei der Wahl einer Reinigungsfirma achtet (persönlich
+  geschrieben: erstes Gespräch, Besichtigung, Ansprechperson, Vertrauen; das Gewerberecht nur kurz –
+  Gebäudereinigung ist ein Handwerk nach § 94 Z 13 GewO, die Hausbetreuung laut Ampelkarte der
+  Wirtschaftskammer enger gefasst).
+  Gesetze nachgelesen im RIS (Dezember 2026). Verlinkt aus Menü, Fußzeile, Startseite und den passenden
+  Leistungsseiten.
 
 **Für KI-Suchen (ChatGPT, Google-KI-Übersichten, Perplexity, Copilot):** Diese Dienste lesen Seiten und
 zitieren, was klar und belegt dasteht. Dafür:

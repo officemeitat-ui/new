@@ -37,7 +37,7 @@ test('Website: Adressen aus Dateinamen', () => {
 
 test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
   const urls = ergebnis.seiten.map((s) => s.url)
-  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/', '/ratgeber/', '/ratgeber/raeum-und-streupflicht/', '/ratgeber/reinigungsarten/', '/ratgeber/kosten-gebaeudereinigung/'])
+  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/', '/ratgeber/', '/ratgeber/raeum-und-streupflicht/', '/ratgeber/reinigungsarten/', '/ratgeber/kosten-gebaeudereinigung/', '/ratgeber/reinigungsfirma-auswaehlen/'])
     assert.ok(urls.includes(u), `fehlt: ${u}`)
   // sichtbarer Text ohne Auszeichnung (Feinsatz setzt z. B. <span class="zus"> um Wörter mit Bindestrich)
   const text = urls.map(html).join(' ').replace(/<span class="zus">|<\/span>/g, '')
@@ -359,7 +359,7 @@ test('Website: für KI-Suchen lesbar – Fragen, Artikel, Fakten und llms.txt', 
   assert.equal(art.publisher.name, 'Cleanos GmbH')
   assert.match(html('/ratgeber/raeum-und-streupflicht/'), /Stand: <time datetime="2026-12-08">8\.(&nbsp;|\u00a0| )Dezember 2026<\/time>/)
   for (const url of ['/', '/kontakt/']) assert.match(html(url), /href="\/ratgeber\/"/, url)
-  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
+  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsfirma-auswaehlen']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
   assert.match(html('/'), /href="\/ratgeber\/raeum-und-streupflicht\/"/)
   // Firma: Fakten auf einen Blick und in den Daten für Google
   const ld = daten('/').find((j) => j['@type'] === 'LocalBusiness')
