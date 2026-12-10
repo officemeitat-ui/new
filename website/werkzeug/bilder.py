@@ -39,7 +39,8 @@ BILDER = {
     # Winterdienst oben: blauer Traktor mit Schneepflug nur vorne (Räumschild Cleanos-grün) auf einer verschneiten
     # Waldstraße bei Schneefall. Mit KI erzeugt (RealVisXL V5.0 auf Basis von Stable Diffusion XL, Seed 77; Lizenz
     # CreativeML Open RAIL++-M: gewerbliche Nutzung erlaubt, keine Namensnennung nötig). Danach Räumschild von
-    # Orange umgefärbt, Auto im Hintergrund, Aufkleber und Fantasie-Emblem entfernt, auf 1920 px vergrößert.
+    # Orange umgefärbt, Auto im Hintergrund, Aufkleber und Fantasie-Emblem entfernt, zweiten Scheinwerfer ergänzt
+    # (gespiegelt) und auf 1920 px vergrößert.
     'held-winter': ('ki-winterdienst.png', [768, 1280, 1920], 16 / 9, 0.5, 42),
     'unterhaltsreinigung': ('Design-ohne-Titel-9-1.png', [480, 800, 1200], 3 / 2, 0.5),
     'glasreinigung': ('Design-ohne-Titel-22.png', [480, 800, 1200], 3 / 2, 0.4),
