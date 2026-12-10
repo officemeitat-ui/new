@@ -360,7 +360,7 @@ function bausteine(ctx, seite) {
     einsatzgebiet: () => {
       if (!leistung || !regionen.length) return ''
       const beispiele = [...(orte.salzburg || []).slice(1, 3), ...(orte.tennengau || []).filter((o) => ['Kuchl', 'Golling an der Salzach', 'Abtenau'].includes(o))]
-      return `<section class="abschnitt salbei einsatz"><div class="huelle"><div class="kopfzeile"><h2>${esc(leistung.titel)} in ${esc(firma.einsatzgebiet)}</h2><p>Von unserem Firmensitz in ${esc(firma.adresse.ort)} aus sind wir in der Stadt Salzburg und im ganzen Tennengau im Einsatz${beispiele.length ? ` – zum Beispiel in ${esc(beispiele.slice(0, -1).join(', '))} und ${esc(beispiele.at(-1))}` : ''}.</p></div><ul class="gebiete">${regionen.map((r) => `<li><a href="${r.pfad}">${symbol('ort')}Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul></div></section>`
+      return `<section class="abschnitt salbei einsatz"><div class="huelle"><div class="kopfzeile"><h2>${esc(leistung.titel)} in ${esc(firma.einsatzgebiet)}</h2><p>Von unserem Firmensitz in ${esc(firma.adresse.ort)} aus sind wir in der Stadt Salzburg und im ganzen Tennengau im Einsatz${beispiele.length ? `, zum Beispiel in ${esc(beispiele.slice(0, -1).join(', '))} und ${esc(beispiele.at(-1))}` : ''}.</p></div><ul class="gebiete">${regionen.map((r) => `<li><a href="${r.pfad}">${symbol('ort')}Gebäudereinigung ${esc(r.name)}</a></li>`).join('')}</ul></div></section>`
     },
     // Ratgeber: alle Artikel als Kacheln (Seiten mit "artikel" im Kopf, Reihenfolge nach artikel.nr)
     ratgeberKarten: () =>

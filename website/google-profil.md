@@ -49,8 +49,8 @@ genaueste wählen.
 > Büroreinigung, Hausbetreuung mit Stiegenhausreinigung, Glas- und Fassadenreinigung, Sonder- und
 > Grundreinigung, Bauendreinigung, Winterdienst mit Übernahme der Räum- und Streupflicht sowie
 > Schmutzmatten im Mietservice. Unser Team wird in der eigenen Mitarbeiterakademie geschult, und Sie haben
-> eine feste Ansprechperson. Wir sehen uns Ihr Objekt kostenlos an und schicken Ihnen ein Angebot ohne
-> versteckte Kosten.
+> eine feste Ansprechperson. Wir sehen uns Ihr Objekt kostenlos an und schicken Ihnen ein Angebot, in dem
+> jede Leistung einzeln steht.
 
 (716 Zeichen)
 
@@ -87,7 +87,7 @@ Ein Beitrag alle zwei bis vier Wochen hält das Profil aktiv. Im Profil „Updat
 **Winterdienst** (November bis Februar) – Link https://www.cleanos.at/leistungen/winterdienst/
 
 > Winterdienst in Hallein, Salzburg und im Tennengau: Wir räumen und streuen Gehsteige, Zugänge,
-> Einfahrten und Parkplätze – rechtzeitig, bevor die ersten Menschen unterwegs sind. Auf Wunsch übernehmen
+> Einfahrten und Parkplätze, bevor in der Früh die ersten Leute unterwegs sind. Auf Wunsch übernehmen
 > wir die Räum- und Streupflicht per Vertrag (§ 93 Abs. 5 StVO). Ein automatischer Schnee- und Glätte-Alarm
 > weckt das zuständige Team, auch um drei Uhr früh. Jetzt unverbindlich anfragen.
 
@@ -99,8 +99,8 @@ Ein Beitrag alle zwei bis vier Wochen hält das Profil aktiv. Im Profil „Updat
 
 **Bauendreinigung** (Frühjahr) – Link https://www.cleanos.at/leistungen/sonderreinigung/
 
-> Neubau oder Umbau fertig? Wir machen Ihr Objekt bezugsfertig – von der Grobreinigung bis zur
-> Feinreinigung, termingerecht und gründlich. Auf Wunsch reinigen wir auch während des Baus. Wir sehen uns
+> Neubau oder Umbau fertig? Wir machen Ihr Objekt bezugsfertig, von der Grobreinigung bis zur
+> Feinreinigung, und halten den vereinbarten Termin. Auf Wunsch reinigen wir auch während des Baus. Wir sehen uns
 > das Objekt kostenlos an und schicken Ihnen ein Angebot.
 
 **Karriere** – Link https://www.cleanos.at/karriere/

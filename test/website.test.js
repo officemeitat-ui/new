@@ -362,7 +362,7 @@ test('Website: für KI-Suchen lesbar – Fragen, Artikel, Fakten und llms.txt', 
   assert.equal(nurText('A&nbsp;B &#8211; C (<b>x</b>)'), 'A B – C (x)')
   // Ratgeber: Artikel mit Datum und Herausgeber, verlinkt aus Menü, Fußzeile, Startseite
   const art = daten('/ratgeber/raeum-und-streupflicht/').find((j) => j['@type'] === 'Article')
-  assert.equal(art.headline, 'Räum- und Streupflicht: Was Eigentümer wissen müssen')
+  assert.equal(art.headline, 'Räum- und Streupflicht für Hauseigentümer')
   assert.match(art.datePublished, /^\d{4}-\d{2}-\d{2}$/)
   assert.equal(art.publisher.name, 'Cleanos GmbH')
   assert.match(html('/ratgeber/raeum-und-streupflicht/'), /Stand: <time datetime="2026-12-08">8\.(&nbsp;|\u00a0| )Dezember 2026<\/time>/)

@@ -17,7 +17,7 @@
   "regionen": [
     { "pfad": "/gebaeudereinigung-salzburg/", "name": "Salzburg", "kurz": "Büros, Ordinationen, Geschäftslokale und Wohnhäuser in der Stadt Salzburg, in Anif, Grödig und Elsbethen." },
     { "pfad": "/gebaeudereinigung-hallein/", "name": "Hallein", "kurz": "Unser Firmensitz: kurze Wege für Reinigung, Hausbetreuung und Winterdienst in der Bezirkshauptstadt." },
-    { "pfad": "/gebaeudereinigung-tennengau/", "name": "Tennengau", "kurz": "Von Oberalm und Kuchl bis Golling, Abtenau und Annaberg-Lungötz – im ganzen Bezirk Hallein." }
+    { "pfad": "/gebaeudereinigung-tennengau/", "name": "Tennengau", "kurz": "Von Oberalm und Kuchl bis Golling, Abtenau und Annaberg-Lungötz: im ganzen Bezirk Hallein." }
   ],
   "_profile": "Adressen der Firmenprofile (Google-Unternehmensprofil, Facebook, Instagram, LinkedIn): kommen als sameAs in die strukturierten Daten und in die Fußzeile. Schreibweise von Name, Adresse und Telefon überall genau wie hier.",
   "profile": [],

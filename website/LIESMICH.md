@@ -175,11 +175,23 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
   Gesetze nachgelesen im RIS (Dezember 2026). Verlinkt aus Menü, Fußzeile, Startseite und den passenden
   Leistungsseiten.
 
+**So schreiben wir (damit es nicht nach KI oder Werbeagentur klingt):**
+
+- Konkret statt Floskel: nicht „zuverlässiger Partner“, „maßgeschneiderte Lösungen“, „transparentes Angebot
+  ohne versteckte Kosten“, „professionell und effizient“, sondern was wir wirklich tun („Im Angebot steht jede
+  Leistung einzeln, mit Häufigkeit“).
+- Kurze Sätze. Gedankenstriche nur ausnahmsweise; meist passt ein Punkt oder ein Komma.
+- Überschriften ohne das Schema „Begriff: Erklärung“ und ohne „auf einen Blick“. Kein „Kurz gesagt:“.
+- Fettdruck nur in Listen, nicht im Fließtext.
+- Gleiche Fragen auf verschiedenen Seiten nicht mit demselben Satz beantworten.
+- Ruhig österreichisch: Stiege, Ordination, Mistkübel, in der Früh, untertags.
+- Über Cleanos nur, was stimmt. Lieber eine Angabe weglassen als etwas versprechen.
+
 **Für KI-Suchen (ChatGPT, Google-KI-Übersichten, Perplexity, Copilot):** Diese Dienste lesen Seiten und
 zitieren, was klar und belegt dasteht. Dafür:
 
-- Jede Seite beginnt mit einem Satz, der die Frage direkt beantwortet („Kurz gesagt: …“ in den Ratgebern,
-  „Die Cleanos GmbH ist ein Meisterbetrieb …“ auf der Startseite).
+- Jede Seite beginnt mit einem Satz, der die Frage direkt beantwortet (in den Ratgebern der erste Satz,
+  auf der Startseite „Die Cleanos GmbH ist ein Meisterbetrieb …“).
 - Häufige Fragen stehen sichtbar auf der Seite und zusätzlich als Daten (`FAQPage`), automatisch aus dem
   sichtbaren Text erzeugt. Google zeigt dafür seit 2023 nur noch selten eigene Suchergebnisse, die Daten
   helfen aber Programmen, Frage und Antwort zuzuordnen.
