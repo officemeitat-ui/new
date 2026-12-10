@@ -2492,62 +2492,60 @@ meit-nw {
 	margin-top: 1.8rem;
 }
 
-/* Rechte Spalte: Foto des Ansprechpartners, darauf der runde Anruf-Knopf */
+/* Rechte Spalte: runder Anruf-Knopf mit Klingel-Wellen */
 .cta-band__aside {
+	--cw: clamp(10rem, 16vw, 13rem);
 	position: relative;
+	display: grid;
+	place-items: center;
+	justify-self: start;
 }
-.cta-band__person {
-	position: relative;
-	width: clamp(16rem, 21vw, 19rem);
-	margin: 0;
-}
-.cta-band__frame {
-	position: relative;
-	isolation: isolate;
-}
-.cta-band__frame::before {
-	content: "";
+.cta-band__waves {
 	position: absolute;
-	inset: 7% -7% -5% 9%;
+	top: 50%;
+	left: 50%;
 	z-index: -1;
-	border-radius: 30px;
-	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
-	opacity: 0.22;
+	width: var(--cw);
+	aspect-ratio: 1;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
 }
-.cta-band__photo {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 4 / 5;
-	object-fit: cover;
-	object-position: 50% 18%;
-	border-radius: 26px;
-	box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.6);
+.cta-band__waves i {
+	position: absolute;
+	inset: 0;
+	border: 2px solid rgba(var(--tq-rgb, 0, 188, 212), 0.45);
+	border-radius: 50%;
+	opacity: 0;
 }
-.cta-band__person figcaption {
-	display: flex;
-	flex-direction: column;
-	gap: 0.15rem;
-	margin-top: 1rem;
-	padding-left: 0.2rem;
-	line-height: 1.3;
+.fx .cta-band__waves i {
+	animation: meit-cta-wave 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
 }
-.cta-band__person figcaption strong {
-	color: #fff;
-	font-family: var(--font-display);
-	font-size: 1.12rem;
-	font-weight: 650;
+.fx .cta-band__waves i:nth-child(2) {
+	animation-delay: 1.2s;
 }
-.cta-band__person figcaption span {
-	color: var(--cyan-2);
-	font-size: 0.86rem;
-	font-weight: 600;
+.fx .cta-band__waves i:nth-child(3) {
+	animation-delay: 2.4s;
+}
+@keyframes meit-cta-wave {
+	0% {
+		opacity: 0.6;
+		transform: scale(1);
+	}
+	100% {
+		opacity: 0;
+		transform: scale(1.75);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.fx .cta-band__waves i {
+		animation: none;
+	}
 }
 .cta-band__circle {
 	position: relative;
 	display: grid;
 	place-items: center;
-	width: clamp(10rem, 16vw, 13rem);
+	width: var(--cw);
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background: var(--cyan);
@@ -2688,41 +2686,27 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	background: transparent;
 }
 
-/* Desktop: Text links, Foto mit Anruf-Knopf rechts */
+/* Desktop: Text links, Anruf-Knopf rechts (größer, mittig zur Überschrift und zum Text) */
 @media (min-width: 900px) {
 	.cta-band__inner {
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: clamp(3rem, 6vw, 6rem);
 	}
 	.cta-band__aside {
+		--cw: clamp(12rem, 16vw, 15rem);
 		grid-column: 2;
 		grid-row: 1;
 		align-self: center;
-	}
-	.cta-band--photo .cta-band__aside {
-		align-self: end;
+		justify-self: center;
+		margin-right: clamp(0rem, 3vw, 3rem);
 	}
 	.cta-band__facts {
 		grid-column: 1 / -1;
-	}
-	.cta-band--photo .cta-band__circle {
-		--c: clamp(10.5rem, 12vw, 12rem);
-		position: absolute;
-		z-index: 2;
-		left: calc(var(--c) * -0.55);
-		bottom: clamp(5rem, 7vw, 6.5rem);
-		width: var(--c);
 	}
 }
 @media (max-width: 1079.98px) {
 	.cta-band__facts:has(> li:nth-child(4)) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-/* Unter 900 px kein Foto (der Ansprechpartner steht auf „Über uns“), nur der runde Knopf */
-@media (max-width: 899.98px) {
-	.cta-band__person {
-		display: none;
 	}
 }
 @media (min-width: 761px) and (max-width: 899.98px) {
@@ -2744,8 +2728,8 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	.cta-band__aside {
 		margin-top: 2.5rem;
 	}
-	.cta-band__circle {
-		width: 11.5rem;
+	.cta-band__aside {
+		--cw: 11.5rem;
 	}
 	.cta-band__facts,
 	.cta-band__facts:has(> li:nth-child(4)) {

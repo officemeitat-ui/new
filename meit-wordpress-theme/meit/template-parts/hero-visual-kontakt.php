@@ -77,7 +77,7 @@ $meit_maps  = meit_maps_href();
 		<a class="float-chip float-chip--a hv-chip--info hv-chip--link" href="<?php echo esc_url( $meit_maps ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: Adresse */ __( '%s – in Google Maps öffnen (neues Fenster)', 'meit' ), $meit_addr ) ); ?>"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( $meit_addr ); ?></a>
 	<?php endif; ?>
 	<?php if ( meit_callback_active() ) : ?>
-		<button type="button" class="float-chip float-chip--b hv-chip--info hv-chip--link" data-callback-open><?php echo meit_icon( 'phone-callback' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Rückruf auf Wunsch', 'meit' ); ?></button>
+		<a class="float-chip float-chip--b hv-chip--info hv-chip--link" href="<?php echo esc_url( meit_callback_fallback_href() ); ?>" data-callback-open><?php echo meit_icon( 'phone-callback' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Rückruf auf Wunsch', 'meit' ); ?></a>
 	<?php elseif ( meit_opt( 'remote_support_url' ) ) : ?>
 		<a class="float-chip float-chip--b hv-chip--info hv-chip--link" href="<?php echo esc_url( meit_opt( 'remote_support_url' ) ); ?>" target="_blank" rel="noopener"><?php echo meit_icon( 'monitor' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Sichere Fernwartung', 'meit' ); ?></a>
 	<?php else : ?>

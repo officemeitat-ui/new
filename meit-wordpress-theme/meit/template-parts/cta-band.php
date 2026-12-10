@@ -1,40 +1,24 @@
 <?php
 /**
  * Großer Abschluss über der Fußzeile: „Reden wir über Ihre IT.“
- * Riesige Überschrift, Foto des Ansprechpartners mit rundem Anruf-Button (umlaufende Schrift)
- * und Kontaktdaten als anklickbare Karten: E-Mail öffnet das Mailprogramm, die Adresse
- * Google Maps (neues Fenster), „Rückruf“ das Rückruf-Formular.
+ * Riesige Überschrift, runder Anruf-Button mit umlaufender Schrift und Klingel-Wellen,
+ * Kontaktdaten als anklickbare Karten: E-Mail öffnet das Mailprogramm, die Adresse
+ * Google Maps (neues Fenster), „Rückruf“ das Rückruf-Formular (ohne JavaScript: das Anfrage-Formular
+ * auf der Kontaktseite, siehe meit_callback_fallback_href()).
  *
  * @package meit
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$contact   = meit_page_by_slug( 'contact' );
-$phone     = meit_opt( 'phone' );
-$mail      = antispambot( sanitize_email( (string) meit_opt( 'email' ) ) );
-$addr      = meit_address_line();
-$maps      = meit_maps_href();
-$callback  = function_exists( 'meit_callback_active' ) && meit_callback_active();
-$photo_id  = meit_opt( 'cta_photo' ) ? meit_media_id( 'michael' ) : 0;
-// Auf Seiten, die den Ansprechpartner schon groß zeigen, nicht noch einmal.
-if ( $photo_id && is_singular() && has_block( 'meit/ansprechpartner', get_queried_object_id() ) ) {
-	$photo_id = 0;
-}
-$photo = $photo_id ? wp_get_attachment_image(
-	$photo_id,
-	'medium_large',
-	false,
-	array(
-		'class'    => 'cta-band__photo',
-		'loading'  => 'lazy',
-		'decoding' => 'async',
-		'sizes'    => '(min-width: 900px) 20rem, 1px',
-		'alt'      => sprintf( /* translators: %s: Name */ __( '%s, Ihr Ansprechpartner', 'meit' ), meit_opt( 'founder' ) ),
-	)
-) : '';
+$contact  = meit_page_by_slug( 'contact' );
+$phone    = meit_opt( 'phone' );
+$mail     = antispambot( sanitize_email( (string) meit_opt( 'email' ) ) );
+$addr     = meit_address_line();
+$maps     = meit_maps_href();
+$callback = function_exists( 'meit_callback_active' ) && meit_callback_active();
 ?>
-<section class="cta-band<?php echo $photo ? ' cta-band--photo' : ''; ?>" id="kontakt" aria-labelledby="cta-band-title">
+<section class="cta-band" id="kontakt" aria-labelledby="cta-band-title">
 	<div class="cta-band__glow" aria-hidden="true"></div>
 	<div class="cta-band__ring" aria-hidden="true"><?php echo meit_logo_mark( 'cta-band__ring-svg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 	<div class="cta-band__inner">
@@ -53,12 +37,7 @@ $photo = $photo_id ? wp_get_attachment_image(
 			</div>
 		</div>
 		<div class="cta-band__aside">
-			<?php if ( $photo ) : ?>
-				<figure class="cta-band__person">
-					<div class="cta-band__frame"><?php echo $photo; // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-					<figcaption><strong><?php echo esc_html( meit_opt( 'founder' ) ); ?></strong><span><?php esc_html_e( 'Ihr Ansprechpartner', 'meit' ); ?></span></figcaption>
-				</figure>
-			<?php endif; ?>
+			<span class="cta-band__waves" aria-hidden="true"><i></i><i></i><i></i></span>
 			<a class="cta-band__circle" href="<?php echo esc_url( meit_phone_href() ); ?>">
 				<span class="screen-reader-text"><?php echo esc_html( sprintf( __( 'Jetzt anrufen: %s', 'meit' ), $phone ) ); ?></span>
 				<svg class="cta-band__circle-text" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
@@ -106,12 +85,12 @@ $photo = $photo_id ? wp_get_attachment_image(
 			</li>
 			<?php if ( $callback ) : ?>
 				<li>
-					<button type="button" class="cta-fact" data-callback-open>
+					<a class="cta-fact" href="<?php echo esc_url( meit_callback_fallback_href() ); ?>" data-callback-open>
 						<span class="cta-fact__icon" aria-hidden="true"><?php echo meit_icon( 'phone-callback' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 						<span class="cta-fact__label"><?php esc_html_e( 'Rückruf', 'meit' ); ?></span>
 						<span class="cta-fact__value"><?php esc_html_e( 'Wir melden uns bei Ihnen', 'meit' ); ?></span>
 						<span class="cta-fact__go"><?php esc_html_e( 'Rückruf anfordern', 'meit' ); ?><?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-					</button>
+					</a>
 				</li>
 			<?php endif; ?>
 		</ul>

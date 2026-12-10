@@ -738,14 +738,8 @@
 .meit-light .cta-fact:focus-visible {
 	outline-color: var(--tq-deep);
 }
-.meit-light .cta-band__person figcaption strong {
-	color: var(--ink);
-}
-.meit-light .cta-band__person figcaption span {
-	color: var(--tq-deep);
-}
-.meit-light .cta-band__photo {
-	box-shadow: 0 40px 70px -36px rgba(0, 60, 70, 0.45);
+.meit-light .cta-band__waves i {
+	border-color: rgba(0, 151, 167, 0.4);
 }
 body.meit-light.has-footer-reveal .cta-band {
 	box-shadow: 0 40px 80px -40px rgba(0, 98, 110, 0.35);

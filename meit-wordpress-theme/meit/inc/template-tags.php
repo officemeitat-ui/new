@@ -673,6 +673,21 @@ function meit_maps_href() {
 }
 
 /**
+ * Ziel für „Rückruf anfordern“, wenn das Rückruf-Fenster nicht aufgehen kann (ohne JavaScript oder
+ * wenn das Skript nicht lädt): das Anfrage-Formular auf der Kontaktseite, sonst ein Anruf.
+ * Mit JavaScript fangen main.js/chat.js den Klick ab (data-callback-open) und öffnen das Rückruf-Formular.
+ *
+ * @return string
+ */
+function meit_callback_fallback_href() {
+	$page = function_exists( 'meit_page_by_slug' ) ? meit_page_by_slug( 'contact' ) : null;
+	if ( $page ) {
+		return get_permalink( $page ) . '#anfrage';
+	}
+	return meit_opt( 'phone' ) ? meit_phone_href() : '#kontakt';
+}
+
+/**
  * Datum eines Beitrags auf Deutsch („4. Dezember 2026“, österreichisch mit „Jänner“) –
  * unabhängig davon, auf welche Sprache WordPress selbst eingestellt ist.
  * Monatsnamen lassen sich über den Filter „meit_month_names“ ändern (z. B. „Januar“).
