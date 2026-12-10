@@ -1,0 +1,126 @@
+/*! ME-IT – Dunkle Ansicht für erlebnis.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter erlebnis.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-weg,
+:where(html[data-scheme="dark"]) .meit-sch,
+:where(html[data-scheme="dark"]) .meit-rund,
+:where(html[data-scheme="dark"]) .meit-wort,
+:where(html[data-scheme="dark"]) .meit-case {
+	--x-ink: #dde1e8;
+	--x-text: #a2acbe;
+	--x-line: rgba(255, 255, 255, 0.12);
+	--x-card: #161e2a;
+	--x-tint: #1a2e32;
+	--x-tint-2: #1e363b;
+	--x-acc: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-weg__pick select {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-weg__pick select option {
+	color: #dde1e8;
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-weg__pick .meit-svg {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-weg__icon {
+	background: #161e2a;
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-weg__more {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-weg__list a {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-sch__ring.is-active .meit-sch__track {
+	stroke: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-sch__label {
+	fill: #b1bdc9;
+}
+:where(html[data-scheme="dark"]) .meit-sch__core {
+	stroke: rgba(95, 228, 242, 0.35);
+}
+:where(html[data-scheme="dark"]) .meit-sch__core-text {
+	fill: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-sch__tab {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-sch__num {
+	background: #1d3a41;
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-sch__tab[aria-expanded="true"] .meit-sch__num {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-sch__panel {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-sch__link {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-rund__orbit {
+	stroke: rgba(95, 228, 242, 0.35);
+}
+:where(html[data-scheme="dark"]) .meit-rund__orbit--in {
+	stroke: rgba(95, 228, 242, 0.18);
+}
+:where(html[data-scheme="dark"]) .meit-rund__center {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-rund__center-text {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-rund__bubble {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-rund__icon {
+	background: #161e2a;
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-rund__label {
+	background: rgba(22, 30, 42, 0.85);
+}
+:where(html[data-scheme="dark"]) a.meit-rund__bubble:hover .meit-rund__label {
+	color: #5fe5f2;
+}
+@media (max-width: 600px) {
+:where(html[data-scheme="dark"]) .meit-rund__bubble {
+	background: #161e2a;
+}
+}
+:where(html[data-scheme="dark"]) .meit-wort {
+	background: linear-gradient(90deg, rgba(0, 151, 167, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+		linear-gradient(rgba(0, 151, 167, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+		#161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-wort::after {
+	color: rgba(95, 228, 242, 0.1);
+}
+:where(html[data-scheme="dark"]) .meit-wort__next {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-wort__next:hover {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-wort__meta em {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-wort__link {
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-case {
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-case__icon {
+	background: #161e2a;
+	color: #5fe5f2;
+}
+:where(html[data-scheme="dark"]) .meit-case__more a {
+	color: #5fe5f2;
+}
+}

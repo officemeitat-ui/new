@@ -122,6 +122,32 @@
 		background: #5fe4f2;
 	}
 
+	/* Schutzschichten-Ring (erlebnis.css): Ringe als nachtblaue Bänder, gewählte Schicht türkis mit dunkler Schrift */
+	html[data-scheme="dark"] .meit-sch__track {
+		stroke: #12304a;
+	}
+	html[data-scheme="dark"] .meit-sch__ring:nth-child(odd) .meit-sch__track {
+		stroke: #163a52;
+	}
+	html[data-scheme="dark"] .meit-sch__ring:hover .meit-sch__track {
+		stroke: #1d4c66;
+	}
+	html[data-scheme="dark"] .meit-sch__ring.is-active .meit-sch__track {
+		stroke: #00a3b5;
+	}
+	html[data-scheme="dark"] .meit-sch__label {
+		fill: #c5d2df;
+	}
+	html[data-scheme="dark"] .meit-sch__ring.is-active .meit-sch__label {
+		fill: #04141c;
+	}
+	html[data-scheme="dark"] .meit-sch__core {
+		fill: #0f1d2e;
+	}
+	html[data-scheme="dark"] .meit-sch__core-text {
+		fill: #eef3f8;
+	}
+
 	/* Markierter Text */
 	html[data-scheme="dark"] ::selection {
 		background: rgba(0, 188, 212, 0.4);

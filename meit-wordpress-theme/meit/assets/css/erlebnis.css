@@ -1,0 +1,1062 @@
+/*!
+ * ME-IT Theme – Erlebnis-Bausteine (inc/erlebnis.php)
+ * Satz-Wegweiser, Schutzschichten-Ring, Rundum-Kreis, Wort der Woche, Kundengeschichte.
+ * - Hell gestaltet; die dunkle Ansicht entsteht mit qa-werkzeuge/dark_css.py (dark/erlebnis.css).
+ * - Bewegung nur mit .fx (Effekte erlaubt, keine reduzierte Bewegung, „Animationen aus“ nicht gesetzt).
+ * - Ohne JavaScript stehen alle Inhalte lesbar da (Listen statt Auswahl).
+ */
+
+.meit-weg,
+.meit-sch,
+.meit-rund,
+.meit-wort,
+.meit-case {
+	--x-ink: var(--ink, #0a1220);
+	--x-text: var(--slate, #46536a);
+	--x-line: rgba(10, 18, 32, 0.1);
+	--x-card: #fff;
+	--x-tint: var(--tint-soft, #f5fafb);
+	--x-tint-2: var(--tint, #ebf5f7);
+	--x-acc: var(--tq-deep, #00727d);
+	--x-acc-mid: var(--tq-mid, #0097a7);
+	--x-shadow: 0 24px 60px -30px rgba(0, 98, 110, 0.35), 0 2px 6px rgba(10, 18, 32, 0.05);
+	position: relative;
+}
+
+/* ======================================================================
+ * 1. Satz-Wegweiser
+ * ==================================================================== */
+
+.meit-weg {
+	padding: clamp(1.6rem, 4vw, 3rem);
+	border: 1px solid var(--x-line);
+	border-radius: calc(var(--radius, 20px) + 6px);
+	background:
+		radial-gradient(70% 90% at 100% 0%, rgba(0, 188, 212, 0.09), transparent 70%),
+		var(--x-card);
+	box-shadow: var(--x-shadow);
+}
+.meit-weg__title {
+	margin: 0.3em 0 0;
+	font-size: clamp(1.15rem, 2vw, 1.35rem);
+	color: var(--x-text);
+	font-weight: 600;
+	letter-spacing: 0;
+}
+.meit-weg__sentence {
+	margin: 0.6rem 0 0;
+	color: var(--x-ink);
+	font-family: var(--font-display);
+	font-size: clamp(1.55rem, 3.6vw, 2.6rem);
+	font-weight: 600;
+	line-height: 1.45;
+	letter-spacing: -0.02em;
+}
+.meit-weg__pick {
+	position: relative;
+	display: inline-block;
+	white-space: nowrap;
+}
+.meit-weg__pick select {
+	appearance: none;
+	-webkit-appearance: none;
+	margin: 0;
+	padding: 0 1.1em 0.04em 0.12em;
+	border: 0;
+	border-bottom: 3px solid rgba(0, 151, 167, 0.45);
+	border-radius: 0;
+	background: transparent;
+	color: var(--x-acc);
+	font: inherit;
+	letter-spacing: inherit;
+	line-height: 1.25;
+	cursor: pointer;
+	transition: border-color 0.2s, color 0.2s;
+}
+.meit-weg__pick select:hover {
+	border-bottom-color: var(--x-acc);
+}
+.meit-weg__pick select:focus-visible {
+	outline: 3px solid rgba(0, 151, 167, 0.5);
+	outline-offset: 4px;
+	border-radius: 6px;
+}
+.meit-weg__pick select option {
+	color: #0a1220;
+	background: #fff;
+	font-size: 1rem;
+	font-weight: 500;
+}
+.meit-weg__pick .meit-svg {
+	position: absolute;
+	right: 0.1em;
+	top: 50%;
+	width: 0.75em;
+	height: 0.75em;
+	color: var(--x-acc);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+.meit-weg__sizer {
+	position: absolute;
+	visibility: hidden;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.meit-weg__result {
+	margin-top: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+.meit-weg__card {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 1.1rem;
+	align-items: start;
+	padding: clamp(1.1rem, 2.4vw, 1.5rem);
+	border: 1px solid rgba(0, 151, 167, 0.18);
+	border-radius: var(--radius, 20px);
+	background: var(--x-tint);
+}
+.meit-weg__card.is-swap {
+	animation: meit-weg-in 0.45s var(--ease-expo, ease) both;
+}
+@keyframes meit-weg-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+.meit-weg__icon {
+	display: grid;
+	place-items: center;
+	width: 3.1rem;
+	height: 3.1rem;
+	border-radius: 14px;
+	background: #fff;
+	box-shadow: 0 6px 16px -8px rgba(0, 98, 110, 0.45);
+	color: var(--x-acc);
+}
+.meit-weg__icon .meit-svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+.meit-weg__body {
+	min-width: 0;
+}
+.meit-weg__rtitle {
+	margin: 0;
+	color: var(--x-ink);
+	font-family: var(--font-display);
+	font-size: 1.25rem;
+	font-weight: 700;
+	line-height: 1.25;
+}
+.meit-weg__rtext {
+	margin: 0.35rem 0 0;
+	color: var(--x-text);
+	line-height: 1.55;
+	max-width: 62ch;
+}
+.meit-weg__acts {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.6rem 1.25rem;
+	margin: 1rem 0 0;
+}
+.meit-weg__more {
+	display: inline;
+	color: var(--x-acc);
+	font-weight: 600;
+	text-decoration: none;
+}
+.meit-weg__more:hover {
+	text-decoration: underline;
+}
+.meit-weg__more .meit-svg {
+	width: 1em;
+	height: 1em;
+	vertical-align: -0.15em;
+}
+/* Ohne JavaScript: Liste aller Ziele statt Satz und Karte. */
+.meit-weg__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 1.25rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-weg__list a {
+	display: inline-block;
+	padding: 0.45rem 0.9rem;
+	border: 1px solid var(--x-line);
+	border-radius: 999px;
+	color: var(--x-acc);
+	font-weight: 600;
+	text-decoration: none;
+}
+.js .meit-weg__list,
+html:not(.js) .meit-weg__sentence,
+html:not(.js) .meit-weg__result {
+	display: none;
+}
+@media (max-width: 600px) {
+	.meit-weg__card {
+		grid-template-columns: 1fr;
+	}
+	.meit-weg__pick {
+		white-space: normal;
+	}
+}
+
+/* ======================================================================
+ * 2. Schutzschichten-Ring
+ * ==================================================================== */
+
+.meit-sch__head {
+	max-width: 760px;
+	margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+.meit-sch__title {
+	margin: 0.3em 0 0.4em;
+}
+.meit-sch__intro {
+	margin: 0;
+	color: var(--x-text);
+	font-size: clamp(1.02rem, 1.5vw, 1.12rem);
+	line-height: 1.6;
+}
+.meit-sch__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+	gap: clamp(1.5rem, 4vw, 4rem);
+	align-items: center;
+}
+.meit-sch__visual {
+	position: relative;
+	max-width: 470px;
+	width: 100%;
+	margin: 0 auto;
+}
+.meit-sch__visual::before {
+	content: "";
+	position: absolute;
+	inset: 8%;
+	border-radius: 50%;
+	background: radial-gradient(circle, rgba(0, 188, 212, 0.16), transparent 68%);
+	filter: blur(18px);
+}
+.meit-sch__svg {
+	position: relative;
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.meit-sch__ring {
+	cursor: pointer;
+}
+.meit-sch__track {
+	fill: none;
+	stroke: #d9eef2;
+	transform: rotate(-90deg);
+	transform-origin: 200px 200px;
+	transition: stroke 0.35s, stroke-width 0.35s var(--ease-expo, ease), opacity 0.35s;
+}
+.meit-sch__ring:nth-child(odd) .meit-sch__track {
+	stroke: #e6f4f7;
+}
+.meit-sch__ring:hover .meit-sch__track {
+	stroke: #b7e1e8;
+}
+.meit-sch__ring.is-active .meit-sch__track {
+	stroke: #00727d;
+}
+.meit-sch__label {
+	fill: #33475b;
+	font-family: var(--font-display);
+	font-size: 11.5px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	pointer-events: none;
+	transition: fill 0.3s;
+}
+.meit-sch__ring.is-active .meit-sch__label {
+	fill: #fff;
+}
+.meit-sch__core {
+	fill: #fff;
+	stroke: rgba(0, 151, 167, 0.35);
+	stroke-width: 1.5;
+	filter: drop-shadow(0 8px 16px rgba(0, 98, 110, 0.25));
+}
+.meit-sch__core-text {
+	fill: #0a1220;
+	font-family: var(--font-display);
+	font-size: 15px;
+	font-weight: 700;
+}
+/* Ringe zeichnen sich beim ersten Erscheinen von außen nach innen. */
+.fx .meit-sch:not(.is-in) .meit-sch__track {
+	stroke-dasharray: 100;
+	stroke-dashoffset: 100;
+}
+.fx .meit-sch:not(.is-in) .meit-sch__label,
+.fx .meit-sch:not(.is-in) .meit-sch__core-text {
+	opacity: 0;
+}
+.fx .meit-sch.is-in .meit-sch__track {
+	stroke-dasharray: 100;
+	animation: meit-sch-draw 1.1s var(--ease-expo, ease) calc(var(--d, 0) * 0.12s) both;
+}
+.fx .meit-sch.is-in .meit-sch__label {
+	animation: meit-sch-fade 0.6s ease calc(0.5s + var(--d, 0) * 0.12s) both;
+}
+@keyframes meit-sch-draw {
+	from {
+		stroke-dashoffset: 100;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes meit-sch-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.fx .meit-sch.is-in .meit-sch__core {
+	animation: meit-sch-pulse 3.2s ease-in-out 1.2s infinite;
+	transform-origin: 200px 200px;
+}
+@keyframes meit-sch-pulse {
+	50% {
+		transform: scale(1.05);
+	}
+}
+
+.meit-sch__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	margin: 0 0 1.1rem;
+	padding: 0;
+	list-style: none;
+}
+.meit-sch__tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 2.6rem;
+	padding: 0.35rem 1rem 0.35rem 0.4rem;
+	border: 1.5px solid var(--x-line);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--x-ink);
+	font: 600 0.93rem/1.2 Inter, system-ui, sans-serif;
+	cursor: pointer;
+	transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.3s var(--ease-expo, ease);
+}
+.meit-sch__tab:hover {
+	border-color: var(--x-acc-mid);
+	transform: translateY(-1px);
+}
+.meit-sch__tab[aria-expanded="true"] {
+	border-color: #00727d;
+	background: #00727d;
+	color: #fff;
+}
+.meit-sch__tab:focus-visible {
+	outline: 3px solid rgba(0, 151, 167, 0.5);
+	outline-offset: 3px;
+}
+.meit-sch__num {
+	display: inline-grid;
+	place-items: center;
+	flex: none;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 50%;
+	background: #e6f4f7;
+	color: #00727d;
+	font-family: var(--font-display);
+	font-size: 0.85rem;
+	font-weight: 700;
+}
+.meit-sch__tab[aria-expanded="true"] .meit-sch__num {
+	background: #fff;
+}
+.meit-sch__panel {
+	padding: clamp(1.2rem, 2.6vw, 1.7rem);
+	border: 1px solid var(--x-line);
+	border-radius: var(--radius, 20px);
+	background: #fff;
+	box-shadow: var(--x-shadow);
+}
+.meit-sch__panel + .meit-sch__panel {
+	margin-top: 1rem;
+}
+.js .meit-sch__panel:not(.is-active) {
+	display: none;
+}
+.js .meit-sch__panel.is-swap {
+	animation: meit-weg-in 0.4s var(--ease-expo, ease) both;
+}
+html:not(.js) .meit-sch__tabs {
+	display: none;
+}
+.meit-sch__ptitle {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	margin: 0 0 0.6rem;
+	font-size: 1.3rem;
+}
+.meit-sch__risk,
+.meit-sch__fix {
+	margin: 0 0 0.6rem;
+	color: var(--x-text);
+	line-height: 1.6;
+}
+.meit-sch__risk strong,
+.meit-sch__fix strong {
+	color: var(--x-ink);
+}
+.meit-sch__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	margin: 0.9rem 0 0;
+}
+.meit-sch__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	color: var(--x-acc);
+	font-weight: 600;
+	text-decoration: none;
+}
+.meit-sch__link:hover {
+	text-decoration: underline;
+}
+.meit-sch__link .meit-svg {
+	width: 1.1em;
+	height: 1.1em;
+}
+@media (max-width: 600px) {
+	.meit-sch__label {
+		font-size: 13.5px;
+		letter-spacing: 0.06em;
+	}
+}
+@media (max-width: 860px) {
+	.meit-sch__grid {
+		grid-template-columns: 1fr;
+	}
+	.meit-sch__visual {
+		max-width: 340px;
+	}
+}
+
+/* ======================================================================
+ * 3. Rundum-Kreis
+ * ==================================================================== */
+
+.meit-rund {
+	display: grid;
+	grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+	gap: clamp(1.5rem, 4vw, 4rem);
+	align-items: center;
+}
+.meit-rund__title {
+	margin: 0.3em 0 0.4em;
+}
+.meit-rund__intro {
+	margin: 0;
+	color: var(--x-text);
+	font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+	line-height: 1.6;
+	max-width: 52ch;
+}
+.meit-rund__btn {
+	margin: 1.5rem 0 0;
+}
+.meit-rund__btn .btn .meit-svg {
+	width: 1.05em;
+	height: 1.05em;
+}
+.meit-rund__stage {
+	--rad: 40cqw;
+	position: relative;
+	width: 100%;
+	max-width: 560px;
+	margin: 0 auto;
+	aspect-ratio: 1;
+	container-type: inline-size;
+}
+.meit-rund__lines {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+.meit-rund__orbit {
+	fill: none;
+	stroke: rgba(0, 151, 167, 0.35);
+	stroke-width: 0.6;
+	stroke-dasharray: 2 3;
+}
+.meit-rund__orbit--in {
+	stroke: rgba(0, 151, 167, 0.18);
+	stroke-dasharray: none;
+}
+.meit-rund__center {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	display: grid;
+	place-items: center;
+	align-content: center;
+	gap: 0.35rem;
+	width: 38cqw;
+	height: 38cqw;
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 20px 50px -20px rgba(0, 98, 110, 0.45), 0 0 0 10px rgba(0, 188, 212, 0.07);
+	text-align: center;
+	translate: -50% -50%;
+}
+.meit-rund__logo {
+	width: 44%;
+	height: auto;
+	color: #00bcd4;
+}
+.meit-rund__center-text {
+	max-width: 80%;
+	color: #0a1220;
+	font-family: var(--font-display);
+	font-size: clamp(0.8rem, 3.1cqw, 1rem);
+	font-weight: 700;
+	line-height: 1.2;
+}
+.fx .meit-rund__center::before,
+.fx .meit-rund__center::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border: 1.5px solid rgba(0, 188, 212, 0.4);
+	border-radius: 50%;
+	animation: meit-rund-ping 4s ease-out infinite;
+	pointer-events: none;
+}
+.fx .meit-rund__center::after {
+	animation-delay: 2s;
+}
+@keyframes meit-rund-ping {
+	from {
+		opacity: 0.9;
+		transform: scale(1);
+	}
+	to {
+		opacity: 0;
+		transform: scale(1.55);
+	}
+}
+.meit-rund__ring {
+	position: absolute;
+	inset: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-rund__item {
+	--a: calc(var(--i) * 360deg / var(--n) - 90deg);
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 0;
+	height: 0;
+	transform: rotate(var(--a)) translateX(var(--rad)) rotate(calc(-1 * var(--a)));
+}
+.meit-rund__bubble {
+	position: absolute;
+	display: grid;
+	justify-items: center;
+	gap: 0.4rem;
+	width: max-content;
+	max-width: 24cqw;
+	translate: -50% -50%;
+	color: #0a1220;
+	text-align: center;
+	text-decoration: none;
+}
+.meit-rund__icon {
+	display: grid;
+	place-items: center;
+	width: clamp(2.6rem, 10.5cqw, 3.5rem);
+	height: clamp(2.6rem, 10.5cqw, 3.5rem);
+	border: 1.5px solid rgba(0, 151, 167, 0.22);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 10px 24px -12px rgba(0, 98, 110, 0.5);
+	color: #00727d;
+	transition: transform 0.35s var(--ease-expo, ease), background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.meit-rund__icon .meit-svg {
+	width: 45%;
+	height: 45%;
+}
+.meit-rund__label {
+	padding: 0.15rem 0.5rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.85);
+	font-size: clamp(0.78rem, 2.6cqw, 0.92rem);
+	font-weight: 600;
+	line-height: 1.25;
+}
+a.meit-rund__bubble:hover .meit-rund__icon,
+a.meit-rund__bubble:focus-visible .meit-rund__icon {
+	border-color: #00727d;
+	background: #00727d;
+	color: #fff;
+	transform: scale(1.1);
+}
+a.meit-rund__bubble:hover .meit-rund__label {
+	color: #00727d;
+}
+a.meit-rund__bubble:focus-visible {
+	outline: none;
+}
+a.meit-rund__bubble:focus-visible .meit-rund__label {
+	outline: 3px solid rgba(0, 151, 167, 0.5);
+	outline-offset: 2px;
+}
+/* Langsame Umlaufbahn: der Ring dreht sich, die Blasen bleiben aufrecht. Hält bei Maus oder Fokus an. */
+.fx .meit-rund__ring {
+	animation: meit-rund-spin 110s linear infinite;
+}
+.fx .meit-rund__bubble {
+	animation: meit-rund-spin-back 110s linear infinite;
+}
+.fx .meit-rund__lines .meit-rund__orbit:first-child {
+	transform-origin: 100px 100px;
+	animation: meit-rund-spin-back 160s linear infinite;
+}
+.meit-rund__stage:hover .meit-rund__ring,
+.meit-rund__stage:hover .meit-rund__bubble,
+.meit-rund__stage:focus-within .meit-rund__ring,
+.meit-rund__stage:focus-within .meit-rund__bubble,
+.meit-rund.is-off .meit-rund__ring,
+.meit-rund.is-off .meit-rund__bubble,
+.meit-rund.is-off .meit-rund__orbit,
+.meit-rund.is-off .meit-rund__center::before,
+.meit-rund.is-off .meit-rund__center::after {
+	animation-play-state: paused;
+}
+@keyframes meit-rund-spin {
+	to {
+		rotate: 360deg;
+	}
+}
+@keyframes meit-rund-spin-back {
+	to {
+		rotate: -360deg;
+	}
+}
+@media (max-width: 860px) {
+	.meit-rund {
+		grid-template-columns: 1fr;
+	}
+}
+/* Schmale Bildschirme: Logo oben, Leistungen als Raster darunter – ohne Umlauf. */
+@media (max-width: 600px) {
+	.meit-rund__stage {
+		aspect-ratio: auto;
+		container-type: normal;
+	}
+	.meit-rund__lines {
+		display: none;
+	}
+	.meit-rund__center {
+		position: relative;
+		left: auto;
+		top: auto;
+		width: 9.5rem;
+		height: 9.5rem;
+		margin: 0 auto 1.5rem;
+		translate: none;
+	}
+	.meit-rund__center-text {
+		font-size: 0.85rem;
+	}
+	.meit-rund__ring {
+		position: static;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.6rem;
+		animation: none !important;
+	}
+	.meit-rund__item {
+		position: static;
+		width: auto;
+		height: auto;
+		transform: none;
+	}
+	.meit-rund__bubble {
+		position: static;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		width: 100%;
+		max-width: none;
+		height: 100%;
+		padding: 0.55rem 0.7rem;
+		border: 1px solid var(--x-line);
+		border-radius: 14px;
+		background: #fff;
+		text-align: left;
+		translate: none;
+		animation: none !important;
+	}
+	.meit-rund__icon {
+		flex: none;
+		width: 2.5rem;
+		height: 2.5rem;
+		box-shadow: none;
+	}
+	.meit-rund__label {
+		padding: 0;
+		background: none;
+		font-size: 0.9rem;
+	}
+}
+
+/* ======================================================================
+ * 4. Wort der Woche
+ * ==================================================================== */
+
+.meit-wort {
+	margin: 0;
+	padding: clamp(1.5rem, 4vw, 2.8rem) clamp(1.4rem, 4.5vw, 3.2rem);
+	border: 1px solid var(--x-line);
+	border-radius: calc(var(--radius, 20px) + 6px);
+	background:
+		linear-gradient(90deg, rgba(0, 151, 167, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+		linear-gradient(rgba(0, 151, 167, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+		#fff;
+	box-shadow: var(--x-shadow);
+	overflow: hidden;
+}
+.meit-wort::after {
+	content: "„";
+	position: absolute;
+	right: clamp(0.5rem, 3vw, 2rem);
+	bottom: -0.55em;
+	color: rgba(0, 151, 167, 0.1);
+	font-family: Georgia, serif;
+	font-size: clamp(9rem, 22vw, 16rem);
+	line-height: 1;
+	pointer-events: none;
+}
+.meit-wort__top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+.meit-wort__eyebrow {
+	margin: 0 !important;
+}
+.meit-wort__kw {
+	color: var(--x-text);
+	letter-spacing: 0.08em;
+}
+.meit-wort__next {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 2.4rem;
+	padding: 0.35rem 0.95rem;
+	border: 1.5px solid var(--x-line);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--x-ink);
+	font: 600 0.88rem/1 Inter, system-ui, sans-serif;
+	cursor: pointer;
+	transition: border-color 0.2s, color 0.2s;
+}
+.meit-wort__next:hover {
+	border-color: var(--x-acc-mid);
+	color: var(--x-acc);
+}
+.meit-wort__next .meit-svg {
+	width: 1em;
+	height: 1em;
+	transition: transform 0.5s var(--ease-expo, ease);
+}
+.meit-wort__next:hover .meit-svg {
+	transform: rotate(180deg);
+}
+.meit-wort__body {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+	grid-template-areas:
+		"word def"
+		"meta def"
+		"meta serious";
+	gap: 0 clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+	margin-top: clamp(1rem, 2.5vw, 1.75rem);
+}
+.meit-wort__word {
+	grid-area: word;
+	margin: 0;
+	color: var(--x-ink);
+	font-family: var(--font-display);
+	font-size: clamp(2.3rem, 6vw, 4.3rem);
+	font-weight: 700;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+	overflow-wrap: anywhere;
+	hyphens: manual;
+}
+.meit-wort__meta {
+	grid-area: meta;
+	margin: 0.5rem 0 0;
+	color: var(--x-text);
+	font-size: 1.05rem;
+}
+.meit-wort__meta em {
+	color: var(--x-acc);
+}
+.meit-wort__def {
+	grid-area: def;
+	margin: 0;
+	padding: 0 0 0 1.1rem;
+	border-left: 3px solid #00bcd4;
+}
+.meit-wort__def p {
+	margin: 0;
+	color: var(--x-ink);
+	font-family: var(--font-display);
+	font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+	font-weight: 600;
+	line-height: 1.35;
+	letter-spacing: -0.01em;
+}
+.meit-wort__serious {
+	grid-area: serious;
+	margin: 1.2rem 0 0;
+	padding: 0.95rem 1.1rem;
+	border-radius: 14px;
+	background: var(--x-tint-2);
+	color: var(--x-text);
+	font-size: 0.98rem;
+	line-height: 1.55;
+}
+.meit-wort__serious strong {
+	color: var(--x-ink);
+}
+.meit-wort__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	margin-left: 0.25em;
+	color: var(--x-acc);
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.meit-wort__link:hover {
+	text-decoration: underline;
+}
+.meit-wort__link .meit-svg {
+	width: 1em;
+	height: 1em;
+}
+.meit-wort.is-swap .meit-wort__word,
+.meit-wort.is-swap .meit-wort__def,
+.meit-wort.is-swap .meit-wort__serious {
+	animation: meit-weg-in 0.5s var(--ease-expo, ease) both;
+}
+.meit-wort.is-swap .meit-wort__def {
+	animation-delay: 0.06s;
+}
+.meit-wort.is-swap .meit-wort__serious {
+	animation-delay: 0.12s;
+}
+@media (max-width: 760px) {
+	.meit-wort__body {
+		grid-template-columns: 1fr;
+		grid-template-areas:
+			"word"
+			"meta"
+			"def"
+			"serious";
+	}
+	.meit-wort__def {
+		margin-top: 1.1rem;
+	}
+}
+
+/* ======================================================================
+ * 5. Kundengeschichte
+ * ==================================================================== */
+
+.meit-case {
+	padding: clamp(1.5rem, 4vw, 3rem);
+	border: 1px solid var(--x-line);
+	border-radius: calc(var(--radius, 20px) + 6px);
+	background: #fff;
+	box-shadow: var(--x-shadow);
+}
+.meit-case__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem 2rem;
+}
+.meit-case__title {
+	margin: 0.3em 0 0.2em;
+}
+.meit-case__who {
+	margin: 0;
+	color: var(--x-text);
+	font-weight: 600;
+}
+.meit-case__logo {
+	max-width: 160px;
+	max-height: 72px;
+	width: auto;
+	height: auto;
+	object-fit: contain;
+}
+.meit-case__steps {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(1rem, 3vw, 2.5rem);
+	margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: case;
+}
+.meit-case__step {
+	position: relative;
+	padding: 1.25rem;
+	border-radius: var(--radius, 20px);
+	background: var(--x-tint);
+}
+.meit-case__step:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 2.3rem;
+	right: calc(-1 * clamp(1rem, 3vw, 2.5rem) + 0.15rem);
+	width: calc(clamp(1rem, 3vw, 2.5rem) - 0.3rem);
+	height: 2px;
+	background: linear-gradient(90deg, rgba(0, 151, 167, 0.15), rgba(0, 151, 167, 0.6));
+}
+.meit-case__icon {
+	display: grid;
+	place-items: center;
+	width: 2.6rem;
+	height: 2.6rem;
+	border-radius: 12px;
+	background: #fff;
+	color: #00727d;
+	box-shadow: 0 6px 14px -8px rgba(0, 98, 110, 0.45);
+}
+.meit-case__step:last-child .meit-case__icon {
+	background: #00727d;
+	color: #fff;
+}
+.meit-case__icon .meit-svg {
+	width: 1.3rem;
+	height: 1.3rem;
+}
+.meit-case__step h3 {
+	margin: 0.8rem 0 0.35rem;
+	font-size: 1.1rem;
+}
+.meit-case__step p {
+	margin: 0;
+	color: var(--x-text);
+	line-height: 1.55;
+}
+.meit-case__quote {
+	margin: clamp(1.5rem, 3vw, 2.25rem) 0 0;
+	padding: 0 0 0 1.2rem;
+	border-left: 3px solid #00bcd4;
+}
+.meit-case__quote blockquote {
+	margin: 0;
+}
+.meit-case__quote p {
+	margin: 0;
+	color: var(--x-ink);
+	font-family: var(--font-display);
+	font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+	font-weight: 600;
+	line-height: 1.4;
+}
+.meit-case__quote figcaption {
+	margin-top: 0.6rem;
+	color: var(--x-text);
+	font-size: 0.95rem;
+}
+.meit-case__more {
+	margin: 1.25rem 0 0;
+}
+.meit-case__more a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	color: var(--x-acc);
+	font-weight: 600;
+}
+.meit-case__more .meit-svg {
+	width: 1em;
+	height: 1em;
+}
+@media (max-width: 760px) {
+	.meit-case__steps {
+		grid-template-columns: 1fr;
+	}
+	.meit-case__step:not(:last-child)::after {
+		top: auto;
+		right: auto;
+		left: 2.3rem;
+		bottom: calc(-1 * clamp(1rem, 3vw, 2.5rem) + 0.15rem);
+		width: 2px;
+		height: calc(clamp(1rem, 3vw, 2.5rem) - 0.3rem);
+		background: linear-gradient(180deg, rgba(0, 151, 167, 0.15), rgba(0, 151, 167, 0.6));
+	}
+}
+
+/* Sanft einblenden, wenn der Block ins Bild kommt (nur mit Effekten). */
+.fx .meit-weg:not(.is-in),
+.fx .meit-wort:not(.is-in),
+.fx .meit-case:not(.is-in) .meit-case__step {
+	opacity: 0;
+	transform: translateY(18px);
+}
+.fx .meit-weg,
+.fx .meit-wort,
+.fx .meit-case .meit-case__step {
+	transition: opacity 0.7s ease, transform 0.9s var(--ease-expo, ease);
+}
+.fx .meit-case .meit-case__step {
+	transition-delay: calc(var(--d, 0) * 0.12s);
+}

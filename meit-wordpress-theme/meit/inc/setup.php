@@ -242,6 +242,7 @@ add_filter(
 			'meit-anfrage'   => array( 'anfrage' ),
 			'meit-chat'      => array( 'chat' ),
 			'meit-logo3d'    => array( 'logo3d' ),
+			'meit-erlebnis'  => array( 'erlebnis' ),
 		);
 		if ( is_admin() || ! isset( $map[ $handle ] ) || 'off' === meit_scheme_mode() ) {
 			return $tag;

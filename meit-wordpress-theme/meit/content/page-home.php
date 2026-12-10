@@ -28,6 +28,8 @@ return array(
 				meit_b_answer( 'ME-IT ist ein IT-Dienstleister aus Hallein. Wir übernehmen für kleine und mittlere Betriebe, Ordinationen und Privatkunden in Salzburg und im Tennengau die laufende IT-Betreuung: Updates, Backups, IT-Sicherheit, Microsoft 365, Server, Netzwerk und Telefonie – mit einem festen Ansprechpartner statt einer Hotline.' ),
 			)
 		),
+		// Satz-Wegweiser: „Ich suche IT-Hilfe für … und brauche …“ (neu in 2.37).
+		meit_b_section( meit_b_dynamic( 'meit/wegweiser', array( 'align' => 'wide' ) ) ),
 		// Statement: wird dunkel, bleibt stehen, Text füllt sich.
 		meit_b_statement(
 			'Unser Versprechen',
@@ -36,7 +38,14 @@ return array(
 		// Leistungen als große Liste.
 		meit_b_section(
 			array(
-				meit_b_head( 'Unsere Leistungen', 'Alles, was Ihre IT braucht – aus einer Hand', 'Von Microsoft 365 und IT-Sicherheit über Backup, Server und Netzwerk bis zur Telefonanlage und der passenden Hardware.' ),
+				// Kopf als Rundum-Kreis: Leistungen kreisen um das Logo (neu in 2.37).
+				meit_b_dynamic(
+					'meit/rundum',
+					array(
+						'align'   => 'wide',
+						'btnText' => '',
+					)
+				),
 				meit_b_biglist(),
 				meit_b_buttons(
 					array(
@@ -88,6 +97,8 @@ return array(
 			),
 			'dark'
 		),
+		// Schutzschichten-Ring (neu in 2.37).
+		meit_b_section( meit_b_dynamic( 'meit/schutzschichten', array( 'align' => 'wide' ) ) ),
 		// Für wen wir arbeiten: Horizontal-Scroll.
 		meit_b_hscroll(
 			array(
@@ -162,6 +173,8 @@ return array(
 			),
 			'mist'
 		),
+		// IT-Wort der Woche (neu in 2.37).
+		meit_b_section( meit_b_dynamic( 'meit/wort-der-woche', array( 'align' => 'wide' ) ) ),
 		// Erscheint erst, wenn Ratgeber-Artikel veröffentlicht sind.
 		meit_b_dynamic(
 			'meit/ratgeber',

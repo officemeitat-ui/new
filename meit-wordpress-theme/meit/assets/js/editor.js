@@ -706,6 +706,133 @@
 		},
 		{ html: false, align: ['full'] });
 
+	/* ---------- Erlebnis-Bausteine (inc/erlebnis.php) ---------- */
+
+	var setter = function (props) { return function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; }; };
+
+	dynamicBlock('meit/wegweiser', 'Satz-Wegweiser', 'location',
+		'Ein Satz zum Ausfüllen: „Ich suche IT-Hilfe für … und brauche …“. Darunter erscheint sofort die passende Seite (bzw. die Telefonnummer bei „schneller Hilfe“). Ziele kommen automatisch aus den Seiten.',
+		{
+			eyebrow: { type: 'string', default: 'Schneller Weg' },
+			title: { type: 'string', default: 'Wobei dürfen wir helfen?' },
+			align: { type: 'string', default: 'wide' }
+		},
+		function (props) {
+			var a = props.attributes, set = setter(props);
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') })
+			);
+		});
+
+	dynamicBlock('meit/schutzschichten', 'Schutzschichten-Ring', 'shield',
+		'Ringe um „Ihre Daten“: Menschen, Netzwerk, Konten, Geräte, Datensicherung. Ein Klick auf eine Schicht zeigt Gefahr, Abhilfe und passende Seiten. Die Ringe zeichnen sich beim Scrollen.',
+		{
+			eyebrow: { type: 'string', default: 'IT-Sicherheit in Schichten' },
+			title: { type: 'string', default: 'Fünf Schichten zwischen Angreifern und Ihren Daten' },
+			intro: { type: 'string', default: 'Kein einzelnes Produkt schützt alles. Sicher wird es, wenn mehrere Schichten zusammenspielen – fällt eine aus, hält die nächste. Tippen Sie auf eine Schicht.' },
+			layers: { type: 'string', default: '' },
+			align: { type: 'string', default: 'wide' }
+		},
+		function (props) {
+			var a = props.attributes, set = setter(props);
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.TextareaControl, {
+					label: 'Schichten (optional)', rows: 8, value: a.layers,
+					help: 'Leer = Standard aus dem IT-Sicherheits-Check. Eine Zeile pro Ring, von außen nach innen: Titel | Gefahr | Was hilft | Leistungsseite (Slug) | Selbsttest (Slug). Höchstens 6.',
+					onChange: set('layers')
+				})
+			);
+		});
+
+	dynamicBlock('meit/rundum', 'Rundum-Kreis (alles aus einer Hand)', 'admin-site',
+		'Leistungen kreisen langsam um das ME-IT-Logo – jede Blase führt zur passenden Seite. Hält bei Maus oder Fokus an, am Handy als Raster.',
+		{
+			eyebrow: { type: 'string', default: 'Unsere Leistungen' },
+			title: { type: 'string', default: 'Alles, was Ihre IT braucht – aus einer Hand' },
+			intro: { type: 'string', default: 'Von Microsoft 365 und IT-Sicherheit über Backup, Server und Netzwerk bis zur Telefonanlage und der passenden Hardware.' },
+			center: { type: 'string', default: 'Ein Ansprechpartner' },
+			items: { type: 'string', default: '' },
+			btnText: { type: 'string', default: 'Alle Dienstleistungen' },
+			btnUrl: { type: 'string', default: '' },
+			align: { type: 'string', default: 'wide' }
+		},
+		function (props) {
+			var a = props.attributes, set = setter(props);
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Einleitung', value: a.intro, onChange: set('intro') }),
+				el(c.TextControl, { label: 'Text in der Mitte', value: a.center, onChange: set('center') }),
+				el(c.TextareaControl, {
+					label: 'Blasen (optional)', rows: 8, value: a.items,
+					help: 'Leer = Standard. Eine Zeile pro Blase: Beschriftung | Seite (Slug oder Adresse) | Symbol (z. B. shield, backup, cloud, network, phone, laptop, printer, radar). Höchstens 10.',
+					onChange: set('items')
+				}),
+				el(c.TextControl, { label: 'Knopf-Text', value: a.btnText, onChange: set('btnText') }),
+				el(c.TextControl, { label: 'Knopf-Link (leer = Dienstleistungen)', value: a.btnUrl, onChange: set('btnUrl') })
+			);
+		});
+
+	dynamicBlock('meit/wort-der-woche', 'IT-Wort der Woche', 'format-quote',
+		'Jede Kalenderwoche ein anderes IT-Wort – mit Augenzwinkern erklärt und einem ernsten Tipp samt Link. Besucher können mit „Noch eins“ weiterblättern.',
+		{
+			eyebrow: { type: 'string', default: 'IT-Wort der Woche' },
+			words: { type: 'string', default: '' },
+			align: { type: 'string', default: 'wide' }
+		},
+		function (props) {
+			var a = props.attributes, set = setter(props);
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextareaControl, {
+					label: 'Wörter (optional)', rows: 10, value: a.words,
+					help: 'Leer = Standardliste. Eine Zeile pro Wort: Wort | Silben | Artikel | Augenzwinkern | Im Ernst | Seite (Slug oder Adresse) | Linktext. Die Reihenfolge wechselt jede Woche automatisch.',
+					onChange: set('words')
+				})
+			);
+		});
+
+	dynamicBlock('meit/kundengeschichte', 'Kundengeschichte', 'testimonial',
+		'Ein echter Fall: Ausgangslage → was wir gemacht haben → Ergebnis, dazu ein Zitat. Erscheint erst, wenn Kunde, Ausgangslage, Lösung und Ergebnis ausgefüllt sind und der Kunde zugestimmt hat.',
+		{
+			eyebrow: { type: 'string', default: 'Aus der Praxis' },
+			title: { type: 'string', default: '' },
+			kunde: { type: 'string', default: '' },
+			branche: { type: 'string', default: '' },
+			vorher: { type: 'string', default: '' },
+			loesung: { type: 'string', default: '' },
+			ergebnis: { type: 'string', default: '' },
+			zitat: { type: 'string', default: '' },
+			zitatName: { type: 'string', default: '' },
+			logoUrl: { type: 'string', default: '' },
+			linkText: { type: 'string', default: '' },
+			linkUrl: { type: 'string', default: '' },
+			freigabe: { type: 'boolean', default: false },
+			align: { type: 'string', default: 'wide' }
+		},
+		function (props) {
+			var a = props.attributes, set = setter(props);
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Dachzeile', value: a.eyebrow, onChange: set('eyebrow') }),
+				el(c.TextControl, { label: 'Überschrift (leer = Name des Kunden)', value: a.title, onChange: set('title') }),
+				el(c.TextControl, { label: 'Kunde *', value: a.kunde, onChange: set('kunde') }),
+				el(c.TextControl, { label: 'Branche und Ort', value: a.branche, onChange: set('branche') }),
+				el(c.TextareaControl, { label: 'Ausgangslage *', value: a.vorher, onChange: set('vorher') }),
+				el(c.TextareaControl, { label: 'Was wir gemacht haben *', value: a.loesung, onChange: set('loesung') }),
+				el(c.TextareaControl, { label: 'Ergebnis *', help: 'Nur belegbare Angaben – keine geschätzten Zahlen.', value: a.ergebnis, onChange: set('ergebnis') }),
+				el(c.TextareaControl, { label: 'Zitat (wörtlich, vom Kunden freigegeben)', value: a.zitat, onChange: set('zitat') }),
+				el(c.TextControl, { label: 'Zitat von (Name, Funktion)', value: a.zitatName, onChange: set('zitatName') }),
+				el(c.TextControl, { label: 'Logo-Adresse (optional, nur mit Erlaubnis)', value: a.logoUrl, onChange: set('logoUrl') }),
+				el(c.TextControl, { label: 'Link-Text (optional)', value: a.linkText, onChange: set('linkText') }),
+				el(c.TextControl, { label: 'Link-Adresse', value: a.linkUrl, onChange: set('linkUrl') }),
+				el(c.ToggleControl, { label: 'Kunde hat der Veröffentlichung zugestimmt *', checked: !!a.freigabe, onChange: set('freigabe') })
+			);
+		});
+
 	dynamicBlock('meit/werkzeuge', 'Werkzeug-Vitrine (alle Selbsttests)', 'screenoptions',
 		'Alle kostenlosen Selbsttests als Kachel-Raster mit kleinen Live-Vorschauen: Sicherheits-Check, E-Mail-, Website-, NIS2-, Backup-, Passwort- und Support-Ende-Check, Phishing-Test, Ausfallkosten-Rechner, Lexikon, Sicherheitsprofil und IT-Notfall. Mit „Nur diese Werkzeuge“ und Anordnung „Reihe“ auch als kurze, passende Auswahl auf einer Leistungsseite. Adressen kommen automatisch aus den Seiten.',
 		{
