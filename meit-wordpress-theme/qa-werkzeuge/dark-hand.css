@@ -148,6 +148,11 @@
 		fill: #eef3f8;
 	}
 
+	/* Leuchtende Karten (motion.css): auf dunklen Karten hellere Lichtkante */
+	html[data-scheme="dark"].fx .meit-glow > :is(.is-style-card, .is-style-card-glass, .post-card)::after {
+		background: radial-gradient(300px circle at var(--gx, -999px) var(--gy, -999px), rgba(95, 228, 242, 0.85), rgba(0, 188, 212, 0.3) 40%, transparent 70%);
+	}
+
 	/* Markierter Text */
 	html[data-scheme="dark"] ::selection {
 		background: rgba(0, 188, 212, 0.4);

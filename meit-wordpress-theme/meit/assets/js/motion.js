@@ -771,6 +771,42 @@
 		});
 	}
 
+	/* ------------------------------------------------------------------ Leuchtende Karten */
+	// Am Computer folgt eine Lichtkante der Maus über ein ganzes Karten-Raster: Die Karte unter
+	// dem Zeiger leuchtet am Rand am stärksten, Nachbarkarten an der zugewandten Kante.
+
+	if (FINE) {
+		var glowSel = '.is-style-card, .is-style-card-glass, .post-card';
+		var glowGroups = [];
+		$$(glowSel).forEach(function (card) {
+			var g = card.parentElement;
+			if (!g || glowGroups.indexOf(g) >= 0) { return; }
+			if (g.classList.contains('meit-steps') || g.closest('.is-style-stack, .is-style-hscroll')) { return; }
+			glowGroups.push(g);
+		});
+		glowGroups.forEach(function (g) {
+			var cards = Array.prototype.filter.call(g.children, function (c) { return c.matches(glowSel); });
+			if (!cards.length) { return; }
+			g.classList.add('meit-glow');
+			var frame = 0;
+			var last = null;
+			g.addEventListener('pointermove', function (e) {
+				last = e;
+				if (frame) { return; }
+				frame = requestAnimationFrame(function () {
+					frame = 0;
+					cards.forEach(function (c) {
+						var r = c.getBoundingClientRect();
+						c.style.setProperty('--gx', Math.round(last.clientX - r.left) + 'px');
+						c.style.setProperty('--gy', Math.round(last.clientY - r.top) + 'px');
+					});
+				});
+			}, { passive: true });
+			g.addEventListener('pointerenter', function () { g.classList.add('is-glowing'); });
+			g.addEventListener('pointerleave', function () { g.classList.remove('is-glowing'); });
+		});
+	}
+
 	/* ------------------------------------------------------------------ Werkzeug-Vitrine */
 	// Vorschauen laufen nur, solange das Raster im Bild ist (spart Akku); am Computer folgt
 	// eine Lichtkante der Maus über alle Kacheln.

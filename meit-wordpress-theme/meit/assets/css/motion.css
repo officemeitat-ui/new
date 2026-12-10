@@ -1054,6 +1054,39 @@ html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
 	will-change: transform;
 }
 
+/* ---------- Leuchtende Karten: Lichtkante folgt der Maus über das Raster ---------- */
+/* --gx/--gy setzt motion.js je Karte (Abstand zum Zeiger); nur am Computer und mit Effekten.
+   Bei Karten wird der vorhandene Lichtkegel (::after aus content.css) zur Lichtkante mit sanfter
+   Füllung: Maske = Rand voll, Innenfläche zu knapp einem Fünftel. ::before bleibt frei (Symbol-Kachel). */
+
+.fx .meit-glow > :is(.is-style-card, .is-style-card-glass)::after,
+.fx .meit-glow > .post-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	padding: 1.5px;
+	border-radius: inherit;
+	background: radial-gradient(300px circle at var(--gx, -999px) var(--gy, -999px), rgba(0, 151, 167, 0.8), rgba(0, 188, 212, 0.28) 40%, transparent 70%);
+	-webkit-mask: linear-gradient(rgba(0, 0, 0, 0.82) 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity 0.45s;
+	pointer-events: none;
+}
+/* Beitragskarten: Lichtkante über dem Bild, ohne Füllung */
+.fx .meit-glow > .post-card::after {
+	z-index: 3;
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+}
+.fx .meit-glow.is-glowing > :is(.is-style-card, .is-style-card-glass, .post-card)::after {
+	opacity: 1;
+}
+.fx .is-style-section-dark .meit-glow > :is(.is-style-card, .is-style-card-glass, .post-card)::after,
+.fx .meit-glow > .is-style-card-glass::after {
+	background: radial-gradient(300px circle at var(--gx, -999px) var(--gy, -999px), rgba(95, 228, 242, 0.85), rgba(0, 188, 212, 0.3) 40%, transparent 70%);
+}
+
 /* ---------- Fußzeile als Vorhang ---------- */
 
 body.has-footer-reveal .site-main,
