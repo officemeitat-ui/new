@@ -166,14 +166,23 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
 - **Technik, die Google mitbewertet:** schnell (Lighthouse 100 in allen vier Bereichen), gut auf dem Handy,
   HTTPS, Sitemap, saubere Weiterleitungen von den alten Adressen.
 
-- **Ratgeber** (`/ratgeber/`): vier Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
+- **Ratgeber** (`/ratgeber/`): fünf Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
   Streupflicht nach § 93 StVO (mit Strafe, Haftung, Checkliste), Unterhalts-, Grund- und Sonderreinigung im
-  Vergleich, wovon die Kosten abhängen und worauf man bei der Wahl eines Reinigungsunternehmens achtet (persönlich
+  Vergleich, wovon die Kosten abhängen, worauf man bei der Wahl eines Reinigungsunternehmens achtet (persönlich
   geschrieben: erstes Gespräch, Besichtigung, Ansprechperson, Vertrauen; das Gewerberecht nur kurz –
   Gebäudereinigung ist ein Handwerk nach § 94 Z 13 GewO, die Hausbetreuung laut Ampelkarte der
-  Wirtschaftskammer enger gefasst).
+  Wirtschaftskammer enger gefasst) und was man von einer guten Reinigung erwarten darf (Voll-, Teil- und
+  Sichtreinigung, was extra vereinbart wird, wie man Qualität prüft).
   Gesetze nachgelesen im RIS (Dezember 2026). Verlinkt aus Menü, Fußzeile, Startseite und den passenden
   Leistungsseiten.
+- **Zahlen in den Ratgebern** (Stand 10. 12. 2026, alles auf wko.at nachgelesen): KV-Stundenlöhne 2026
+  (Lohngruppe 6 Unterhaltsreinigung 12,37 €, Lohngruppe 1 Facharbeiter 15,12 €), ab 1. 1. 2027 neue
+  Lohngruppe 4 Unterhaltsreinigung mit mindestens 12,73 € (höher, wenn die Inflation über 2,8 % lag);
+  Urlaubszuschuss und Weihnachtsremuneration je ein Monatsentgelt (§ 13 Rahmen-KV), Nachtzuschlag 50 %
+  von 21 bis 6 Uhr (§ 10); m²-Höchstwerte aus der ÖNORM D 2050:2017, Anhang C zum Rahmen-KV (Büro
+  Vollreinigung 180, Sichtreinigung 450, Nassräume Vollreinigung 60 m²/h); Arbeitskosten über 75 % des
+  Umsatzes laut WKO-Leitfaden für Auftraggeber. **Jedes Jahr im Jänner** die Löhne im Kosten-Ratgeber
+  prüfen und `"geaendert"` setzen.
 
 **So schreiben wir (damit es nicht nach KI oder Werbeagentur klingt):**
 

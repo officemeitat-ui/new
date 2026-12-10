@@ -244,6 +244,7 @@ test('Website: Feinsatz – keine Zeile beginnt mit Strich, Nummern und Abkürzu
   const roh = '<head><title>A – B</title></head><body id="x" data-t="a – b"><p>Cleanos GmbH – Ihr Partner, z. B. in St. Koloman: +43 6245 21 901, 5400 Hallein, 350 m², 3 m breit, ab 1. März, § 14 UGB, Art. 6 Abs. 1 lit. f, FN 637211a, so geht\'s, HACCP-Standard und 24/7-Notrufnummer von 6–22 Uhr, Glas- und Fassaden.</p><script>x = "a – b"</script><textarea>a – b</textarea></body>'
   const aus = feinsatz(roh)
   assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², 3${nb}m breit, ab 1.${nb}März, §${nb}14 UGB, Art.${nb}6 Abs.${nb}1 lit.${nb}f, FN${nb}637211a, so geht’s, <span class="zus">HACCP-Standard</span> und <span class="zus">24/7-Notrufnummer</span> von <span class="zus">6–22</span>${nb}Uhr, Glas- und Fassaden.</p>`), aus)
+  assert.ok(feinsatz('<body><p>laut ÖNORM D 2050, EN 13549 und ISO 9001</p></body>').includes(`laut ÖNORM${nb}D${nb}2050, EN${nb}13549 und ISO${nb}9001`))
   // Kopf, Attribute, Skripte und Formularfelder bleiben unverändert
   assert.ok(aus.startsWith('<head><title>A – B</title></head><body id="x" data-t="a – b">'))
   assert.ok(aus.includes('<script>x = "a – b"</script><textarea>a – b</textarea>'))
@@ -367,7 +368,7 @@ test('Website: für KI-Suchen lesbar – Fragen, Artikel, Fakten und llms.txt', 
   assert.equal(art.publisher.name, 'Cleanos GmbH')
   assert.match(html('/ratgeber/raeum-und-streupflicht/'), /Stand: <time datetime="2026-12-08">8\.(&nbsp;|\u00a0| )Dezember 2026<\/time>/)
   for (const url of ['/', '/kontakt/']) assert.match(html(url), /href="\/ratgeber\/"/, url)
-  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsunternehmen-auswaehlen']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
+  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsunternehmen-auswaehlen', 'reinigungsqualitaet']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
   assert.match(html('/'), /href="\/ratgeber\/raeum-und-streupflicht\/"/)
   // Firma: Fakten auf einen Blick und in den Daten für Google
   const ld = daten('/').find((j) => j['@type'] === 'LocalBusiness')

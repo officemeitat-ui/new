@@ -449,8 +449,8 @@ function teileEinsetzen(html, teile, tiefe = 0) {
 // ---------- Feinsatz: geschützte Leerzeichen und typografische Zeichen ----------
 // Nur sichtbarer Text im <body> (nie Attribute, Skripte, Formularfelder), damit
 // – kein Gedankenstrich eine Zeile beginnt („Mehrwert – Ihr …“ bricht vor dem Wort danach),
-// – Telefonnummer, „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „350 m²“, „5400 Hallein“, „1. März“
-//   und „Cleanos GmbH“ nicht auseinandergerissen werden,
+// – Telefonnummer, „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „ÖNORM D 2050“, „350 m²“, „5400 Hallein“,
+//   „1. März“ und „Cleanos GmbH“ nicht auseinandergerissen werden,
 // – ein gerader Apostroph zum typografischen wird (geht’s),
 // – kein Wort je über zwei Zeilen geht: Wörter mit Binde-, Gedanken- oder Schrägstrich kommen in
 //   <span class="zus"> (nowrap), Silbentrennung gibt es im CSS nicht.
@@ -462,6 +462,8 @@ const FEINSATZ = [
   [/\b(z\.|u\.|d\.|o\.) (B\.|a\.|h\.|ä\.)/g, `$1${NB}$2`],
   [/\b(Art\.|Abs\.|lit\.|Nr\.|FN) (?=[\da-z])/g, `$1${NB}`],
   [/\bSt\. (?=[A-ZÄÖÜ])/g, `St.${NB}`],
+  // Normen: „ÖNORM D 2050“, „EN 13549“, „ISO 9001“
+  [/(ÖNORM|\bEN|\bISO)(?: ([A-Z]{1,2}))? (?=\d)/g, (_, n, b) => (b ? `${n}${NB}${b}${NB}` : `${n}${NB}`)],
   [/\+\d{2}(?: \d+)+/g, (t) => t.replace(/ /g, NB)],
   [/(\d) (?=(?:m²|m2|m|cm|mm|km|kg|Uhr|%|€|Minuten|Stunden|Tage|Jahre|Jahren)(?![\wäöüß]))/g, `$1${NB}`],
   [/\b(\d{4}) (?=[A-ZÄÖÜ][a-zäöüß])/g, `$1${NB}`],
