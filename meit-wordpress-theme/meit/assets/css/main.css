@@ -1316,6 +1316,321 @@ meit-nw {
 	color: var(--amber);
 }
 
+/* Mini-Check im Startbild (inc/herocheck.php, assets/js/herocheck.js): sechs Fragen, Ergebnis sofort.
+   Die Karte nutzt den Rahmen der Status-Karte, steht aber gerade (zum Lesen und Antippen). */
+.hero-check {
+	transform: none;
+	padding: 1.35rem 1.4rem 1.15rem;
+}
+.hero-check .status-panel__head {
+	margin-bottom: 0.85rem;
+}
+.hero__visual--check .float-chip--b .meit-svg {
+	color: #4ee0ad;
+}
+.hero-check__title {
+	margin: 0 0 0.9rem;
+	color: #fff;
+	font-family: var(--font-display);
+	font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+	font-weight: 650;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+.hero-check__nojs {
+	margin: 0;
+	color: #c7d3e0;
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+.hero-check__nojs a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	margin-top: 0.5rem;
+	color: var(--cyan-2);
+	font-weight: 650;
+}
+.hero-check__nojs .meit-svg {
+	width: 1em;
+	height: 1em;
+}
+html:not(.js) .hero-check__pill,
+.js .hero-check__nojs,
+html:not(.js) .hero-check__form,
+html:not(.js) .hero-check__note {
+	display: none;
+}
+.hero-check__q {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.hero-check__q[hidden] {
+	display: none;
+}
+.hero-check__q legend {
+	display: block;
+	min-height: 2.9em;
+	margin: 0 0 0.85rem;
+	padding: 0;
+	color: #fff;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.45;
+}
+.hero-check__answers {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.hero-check__a {
+	position: relative;
+	cursor: pointer;
+}
+.hero-check__a input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.hero-check__a span {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.6rem;
+	padding: 0.5rem 1.15rem;
+	border: 1.5px solid rgba(255, 255, 255, 0.2);
+	border-radius: 999px;
+	color: #fff;
+	font-size: 0.95rem;
+	font-weight: 600;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.3s var(--ease-expo);
+}
+.hero-check__a:hover span {
+	border-color: var(--cyan-2);
+	transform: translateY(-1px);
+}
+.hero-check__a input:checked + span {
+	border-color: var(--cyan-2);
+	background: var(--cyan-2);
+	color: var(--ink);
+}
+.hero-check__a input:focus-visible + span {
+	outline: 2px solid var(--cyan-2);
+	outline-offset: 3px;
+}
+.hero-check__foot {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	margin-top: 1.1rem;
+}
+.hero-check__bar {
+	display: flex;
+	flex: 1;
+	gap: 4px;
+}
+.hero-check__bar i {
+	flex: 1;
+	height: 5px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.12);
+	transition: background-color 0.3s;
+}
+.hero-check__bar i.is-cur {
+	background: rgba(3, 205, 212, 0.45);
+}
+.hero-check__bar i.is-done {
+	background: var(--cyan-2);
+}
+.hero-check__count {
+	color: #a8b5c7;
+	font-size: 0.78rem;
+	white-space: nowrap;
+}
+.hero-check__next,
+.hero-check__back,
+.hero-check__again {
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	border-radius: 999px;
+	background: transparent;
+	color: #fff;
+	font: inherit;
+	cursor: pointer;
+	transition: border-color 0.2s, opacity 0.2s;
+}
+.hero-check__next {
+	padding: 0.4rem 0.95rem;
+	font-size: 0.85rem;
+	font-weight: 650;
+}
+.hero-check__next:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.hero-check__next:not(:disabled):hover,
+.hero-check__back:hover,
+.hero-check__again:hover {
+	border-color: var(--cyan-2);
+}
+.hero-check__back {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2rem;
+	height: 2rem;
+	padding: 0;
+}
+.hero-check__back[hidden] {
+	display: none;
+}
+.hero-check__back .meit-svg {
+	width: 0.95rem;
+	height: 0.95rem;
+	transform: rotate(180deg);
+}
+.hero-check__note {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0.95rem 0 0;
+	color: #8d9bb0;
+	font-size: 0.78rem;
+}
+.hero-check__note .meit-svg {
+	width: 0.95rem;
+	height: 0.95rem;
+	color: var(--cyan-2);
+}
+.hero-check__result {
+	--c: #4ee0ad;
+	display: grid;
+	grid-template-columns: 84px minmax(0, 1fr);
+	gap: 0.6rem 1rem;
+	align-items: start;
+	outline: none;
+}
+.hero-check__result[hidden] {
+	display: none;
+}
+.hero-check__result.is-mid {
+	--c: #fbbf4a;
+}
+.hero-check__result.is-bad {
+	--c: #fb7a7e;
+}
+.hero-check__ring {
+	position: relative;
+	width: 84px;
+	height: 84px;
+}
+.hero-check__ring svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+}
+.hero-check__ring circle {
+	fill: none;
+	stroke-width: 9;
+}
+.hero-check__ring .track {
+	stroke: rgba(255, 255, 255, 0.1);
+}
+.hero-check__ring .value {
+	stroke: var(--c);
+	stroke-linecap: round;
+	transition: stroke-dashoffset 1.2s var(--ease-expo);
+}
+.hero-check__num {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	color: #fff;
+	font-family: var(--font-display);
+	font-size: 1.45rem;
+	font-weight: 700;
+	line-height: 1;
+	text-align: center;
+}
+.hero-check__num small {
+	display: block;
+	margin-top: 0.15rem;
+	color: #8d9bb0;
+	font-family: Inter, system-ui, sans-serif;
+	font-size: 0.62rem;
+	font-weight: 500;
+}
+.hero-check__level {
+	margin: 0.1rem 0 0.25rem;
+	color: var(--c);
+	font-family: var(--font-display);
+	font-size: 1.1rem;
+	font-weight: 700;
+}
+.hero-check__result p {
+	margin: 0;
+	color: #c7d3e0;
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+.hero-check__recs {
+	grid-column: 1 / -1;
+	margin: 0.15rem 0 0;
+	padding-left: 1.2rem;
+	color: #fff;
+	font-size: 0.9rem;
+	line-height: 1.45;
+}
+.hero-check__recs li + li {
+	margin-top: 0.3rem;
+}
+.hero-check__acts {
+	display: flex;
+	grid-column: 1 / -1;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem;
+	margin-top: 0.45rem;
+}
+.hero-check__acts .btn {
+	min-height: 2.6rem;
+	padding: 0.6rem 1.1rem;
+	font-size: 0.9rem;
+}
+.hero-check__again {
+	padding: 0.45rem 0.9rem;
+	font-size: 0.82rem;
+}
+@media (max-width: 420px) {
+	.hero-check__opt {
+		display: none;
+	}
+	.hero-check {
+		padding: 1.15rem 1.05rem 1rem;
+	}
+	.hero-check__a {
+		flex: 1 1 auto;
+	}
+	.hero-check__a span {
+		justify-content: center;
+		width: 100%;
+		padding-inline: 0.8rem;
+	}
+	.hero-check__result {
+		grid-template-columns: 68px minmax(0, 1fr);
+	}
+	.hero-check__ring {
+		width: 68px;
+		height: 68px;
+	}
+}
+
 /* Symbol-Kachel (Standard-Kopf) */
 .hero__icon-tile {
 	position: relative;

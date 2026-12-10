@@ -68,6 +68,7 @@ function meit_defaults() {
 		'tdm_reserve'    => false,
 		'closed_dates'   => '',
 		'hero_video'     => 0,
+		'hero_card'      => 'check',
 		'og_image'       => '',
 	);
 }

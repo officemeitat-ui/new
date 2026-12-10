@@ -289,6 +289,80 @@
 .meit-light .float-chip .meit-svg {
 	color: #0f9f6e;
 }
+
+/* Mini-Check im Startbild */
+.meit-light .hero-check__title,
+.meit-light .hero-check__q legend,
+.meit-light .hero-check__num,
+.meit-light .hero-check__recs {
+	color: var(--ink);
+}
+.meit-light .hero-check__nojs,
+.meit-light .hero-check__result p {
+	color: var(--slate);
+}
+.meit-light .hero-check__nojs a {
+	color: var(--tq-deep);
+}
+.meit-light .hero-check__a span {
+	border-color: rgba(10, 18, 32, 0.16);
+	background: #fff;
+	color: var(--ink);
+}
+.meit-light .hero-check__a:hover span {
+	border-color: var(--tq-mid);
+}
+.meit-light .hero-check__a input:checked + span {
+	border-color: var(--tq-deep);
+	background: var(--tq-deep);
+	color: #fff;
+}
+.meit-light .hero-check__a input:focus-visible + span {
+	outline-color: var(--tq-deep);
+}
+.meit-light .hero-check__bar i {
+	background: rgba(10, 18, 32, 0.09);
+}
+.meit-light .hero-check__bar i.is-cur {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.45);
+}
+.meit-light .hero-check__bar i.is-done {
+	background: var(--tq-mid);
+}
+.meit-light .hero-check__count,
+.meit-light .hero-check__note,
+.meit-light .hero-check__num small {
+	color: var(--slate);
+}
+.meit-light .hero-check__note .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hero-check__next,
+.meit-light .hero-check__back,
+.meit-light .hero-check__again {
+	border-color: rgba(10, 18, 32, 0.18);
+	color: var(--ink);
+}
+.meit-light .hero-check__next:not(:disabled):hover,
+.meit-light .hero-check__back:hover,
+.meit-light .hero-check__again:hover {
+	border-color: var(--tq-deep);
+}
+.meit-light .hero-check__ring .track {
+	stroke: rgba(10, 18, 32, 0.08);
+}
+.meit-light .hero-check__result {
+	--c: #08724f;
+}
+.meit-light .hero-check__result.is-mid {
+	--c: #8a4b05;
+}
+.meit-light .hero-check__result.is-bad {
+	--c: #b4262c;
+}
+.meit-light .hero-check__result .hero-check__ring .value {
+	stroke: var(--c);
+}
 .meit-light .hv-facts__link:hover {
 	background: var(--tint);
 }

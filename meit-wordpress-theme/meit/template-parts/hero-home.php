@@ -1,7 +1,7 @@
 <?php
 /**
- * Seitenkopf der Startseite: großes Statement, Status-Panel und Netzwerk-Animation,
- * die beim Scrollen heranzoomt.
+ * Seitenkopf der Startseite: großes Statement, Mini-Check (oder Status-Karte, Customizer) und
+ * Netzwerk-Animation, die beim Scrollen heranzoomt.
  *
  * @package meit
  * @var array $hero
@@ -61,6 +61,12 @@ defined( 'ABSPATH' ) || exit;
 			</ul>
 		</div>
 
+		<?php if ( function_exists( 'meit_hero_card' ) && 'check' === meit_hero_card() ) : ?>
+		<div class="hero__visual hero__visual--check">
+			<?php meit_herocheck_html(); ?>
+			<div class="float-chip float-chip--b" aria-hidden="true"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Ohne Anmeldung, Ergebnis sofort', 'meit' ); ?></div>
+		</div>
+		<?php else : ?>
 		<div class="hero__visual" aria-hidden="true">
 			<div class="status-panel" data-tilt>
 				<div class="status-panel__head">
@@ -84,6 +90,7 @@ defined( 'ABSPATH' ) || exit;
 			<div class="float-chip float-chip--a"><?php echo meit_icon( 'check-circle' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Wiederherstellung getestet', 'meit' ); ?></div>
 			<div class="float-chip float-chip--b"><?php echo meit_icon( 'zap' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Bedrohung isoliert', 'meit' ); ?></div>
 		</div>
+		<?php endif; ?>
 	</div>
 
 	<a class="hero__scroll" href="#inhalt" aria-label="<?php esc_attr_e( 'Zum Inhalt scrollen', 'meit' ); ?>"><span></span></a>

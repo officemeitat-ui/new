@@ -14,6 +14,7 @@
  * - inc/builder.php      Baukasten: eigene Blöcke, Animations- und Sichtbarkeits-Optionen
  * - inc/chat.php         KI-Assistent (Claude) und Rückruf-Service, Einstellungen → KI-Assistent
  * - inc/check.php        Interaktiver IT-Sicherheits-Check (Block)
+ * - inc/herocheck.php    Mini-Check im Seitenkopf der Startseite: sechs Fragen aus dem Sicherheits-Check
  * - inc/area-map.php     Einzugsgebiet-Karte (Block)
  * - assets/js/motion.js  Motion 2.0: weiches Scrollen, Wort-Animationen, Laufschrift, Horizontal-Scroll …
  * - inc/lexikon.php      IT-Lexikon: Begriffe (Admin), Lexikon-Block, Erklärungen im Text
@@ -65,6 +66,7 @@ require MEIT_DIR . '/inc/blocks.php';
 require MEIT_DIR . '/inc/builder.php';
 require MEIT_DIR . '/inc/chat.php';
 require MEIT_DIR . '/inc/check.php';
+require MEIT_DIR . '/inc/herocheck.php';
 require MEIT_DIR . '/inc/area-map.php';
 require MEIT_DIR . '/inc/search.php';
 require MEIT_DIR . '/inc/blog.php';
