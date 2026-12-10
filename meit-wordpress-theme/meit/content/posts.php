@@ -170,7 +170,7 @@ function meit_content_posts() {
 				)
 			),
 			meit_b_h( '10. Wissen im Team' ),
-			meit_b_p( 'Die beste Technik hilft wenig, wenn jemand auf den falschen Link klickt. Eine kurze Auffrischung einmal im Jahr bringt viel: Woran erkenne ich eine <a href="{{post:phishing-erkennen}}">gefälschte E-Mail</a>? Was mache ich, wenn mir etwas komisch vorkommt? Wichtig ist, dass sich niemand genieren muss, einen Fehler zu melden.' ),
+			meit_b_p( 'Die beste Technik hilft wenig, wenn jemand auf den falschen Link klickt. Kurze, regelmäßige Auffrischungen wirken besser als eine lange Schulung im Jahr. Beim Jahrescheck sehen Sie nach, ob alle im letzten Jahr dabei waren und ob die Grundfragen sitzen: Woran erkenne ich eine <a href="{{post:phishing-erkennen}}">gefälschte E-Mail</a>? Was mache ich, wenn mir etwas komisch vorkommt? Wichtig ist, dass sich niemand genieren muss, einen Fehler zu melden.' ),
 			$todo(
 				array(
 					'Den <a href="' . $home . '/phishing-test/">Phishing-Test</a> gemeinsam im Team machen',
@@ -341,7 +341,7 @@ function meit_content_posts() {
 				array(
 					array( 'Läuft mein Server nach dem 12. Jänner 2027 noch?', 'Ja, technisch ändert sich nichts. Der Server bekommt aber keine Sicherheitsupdates mehr und wird mit jeder neu entdeckten Lücke angreifbarer. Weil auf dem Server die wichtigsten Daten des Betriebs liegen, sollte das kein Dauerzustand sein.' ),
 					array( 'Kann ich direkt von Windows Server 2016 auf 2025 aktualisieren?', 'Laut Microsoft ja: Seit Windows Server 2025 lassen sich bis zu vier Versionen auf einmal überspringen, sofern der Server nicht Teil eines Clusters ist. Für Domänencontroller empfiehlt Microsoft aber eine frische Installation auf einem neuen Server. Und jedes Upgrade braucht eine eigene Lizenz.' ),
-					array( 'Was kosten die Zusatz-Updates (ESU)?', 'Das hängt vom Lizenzvertrag und vom Server ab, deshalb nennen wir hier keine Zahlen. Fest steht: ESU wird laufend über Azure abgerechnet und ist als Überbrückung für höchstens drei Jahre gedacht. Ob Ihr Betrieb die Voraussetzungen erfüllt, klären wir mit dem Lizenzpartner.' ),
+					array( 'Was kosten die Zusatz-Updates (ESU)?', 'Das hängt vom Lizenzvertrag und vom Server ab, deshalb nennen wir hier keine Zahlen. Fest steht: Abgerechnet wird laufend über Azure oder jährlich über einen Volumenlizenzvertrag, und ESU ist als Überbrückung für höchstens drei Jahre gedacht. Ob Ihr Betrieb die Voraussetzungen erfüllt, klären wir mit dem Lizenzpartner.' ),
 					array( 'Gilt das auch für Windows Server 2016 Essentials?', 'Ja. Das Support-Ende am 12. Jänner 2027 gilt für alle Ausgaben, auch für Essentials. Ob für Essentials Zusatz-Updates möglich sind, muss im Einzelfall geklärt werden.' ),
 					array( 'Brauche ich für den neuen Server neue Zugriffslizenzen (CALs)?', 'Ja. CALs gelten laut Microsoft nur für dieselbe oder eine ältere Version der Serversoftware. Für den Zugriff auf Windows Server 2025 brauchen Sie also passende CALs für 2025.' ),
 					array( 'Was ist mit Windows Server 2019?', 'Dessen Support läuft noch bis 9. Jänner 2029. Neue Funktionen gibt es seit Jänner 2024 nicht mehr, Sicherheitsupdates schon. Eile ist nicht nötig. Planen Sie den Umstieg am besten zusammen mit der nächsten Hardware-Erneuerung ein.' ),

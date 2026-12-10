@@ -142,7 +142,7 @@ function meit_render_passwort_check( $a ) {
 	<ul class="meit-pw__rules">
 		<li>
 			<strong><?php esc_html_e( 'Länge schlägt Komplexität', 'meit' ); ?></strong>
-			<span><?php esc_html_e( 'Ab 12 Zeichen, besser 16 und mehr. Vier bis sechs zufällige Wörter sind stärker als ein kurzes Passwort mit Sonderzeichen.', 'meit' ); ?></span>
+			<span><?php esc_html_e( 'Ab 12 Zeichen, besser 16 und mehr. Fünf oder sechs zufällige Wörter sind stärker als ein kurzes Passwort mit Sonderzeichen.', 'meit' ); ?></span>
 		</li>
 		<li>
 			<strong><?php esc_html_e( 'Für jeden Dienst ein eigenes', 'meit' ); ?></strong>

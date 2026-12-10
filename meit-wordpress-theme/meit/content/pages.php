@@ -147,6 +147,31 @@ function meit_c_tools_row( $tools, $title, $variant = '' ) {
 }
 
 /**
+ * Sektion „Quellen zum Nachlesen“ (wie auf den Seiten Cyberversicherung, Netzwerk- und Microsoft-365-Check).
+ *
+ * @param array  $sources [ [ Titel, URL ], … ]
+ * @param string $note    Stand-Hinweis unter der Liste.
+ */
+function meit_c_sources_section( $sources, $note ) {
+	$items = array();
+	foreach ( $sources as $s ) {
+		$items[] = $s[0] . ': <a href="' . esc_attr( $s[1] ) . '" target="_blank" rel="noopener">' . esc_html( preg_replace( '#^https?://(www\.)?#', '', $s[1] ) ) . '</a>';
+	}
+	return meit_b_section(
+		meit_b_text(
+			array(
+				meit_b_h( 'Quellen zum Nachlesen', 3 ),
+				meit_b_list( $items, 'meit-sources', true ),
+				meit_b_p( $note, 'meit-cite' ),
+			)
+		),
+		'',
+		'',
+		'quellen'
+	);
+}
+
+/**
  * Standard-Leistungsseite: Einleitung + Leistungsliste, Vorteile, optional Ablauf/FAQ, Querverweise.
  *
  * @param array $p intro_eyebrow, intro_title, intro (Absätze), list_title, list, benefits_title, benefits (Karten), extra (Blöcke), faq, related.

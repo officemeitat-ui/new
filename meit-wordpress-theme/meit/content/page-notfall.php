@@ -176,6 +176,14 @@ return array(
 			),
 			'mist'
 		),
+		meit_c_sources_section(
+			array(
+				array( 'Datenschutz-Grundverordnung (EU) 2016/679, Art. 33: Meldung an die Aufsichtsbehörde (72 Stunden)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
+				array( 'Österreichische Datenschutzbehörde', 'https://www.dsb.gv.at/' ),
+				array( 'Netz- und Informationssystemsicherheitsgesetz 2026 (NISG 2026), BGBl. I Nr. 94/2025: Meldepflichten', 'https://www.ris.bka.gv.at/eli/bgbl/i/2025/94/P0/NOR40277627' ),
+			),
+			'Stand: Dezember 2026. Erste Hilfe im Notfall, keine Rechtsberatung. Ob und wie gemeldet werden muss, hängt vom Einzelfall ab.'
+		),
 		meit_c_related( array( 'edr-mdr-soc', 'cloud-backup-disaster-recovery', 'it-sicherheitscheck' ) )
 	),
 );

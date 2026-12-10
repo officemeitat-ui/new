@@ -45,7 +45,7 @@ return array(
 					array(
 						meit_b_p( 'Nach dem Support-Ende startet Windows wie immer, Office öffnet jede Datei, der Server liefert weiter Mails aus. Nur kommen keine Sicherheitsupdates mehr. Jede Lücke, die danach bekannt wird, bleibt offen. Angreifer suchen gezielt nach solchen Systemen, weil eine bekannte Lücke dort dauerhaft funktioniert.' ),
 						meit_b_p( 'Besonders heikel ist alles, was aus dem Internet erreichbar ist: ein eigener Mailserver, ein Fernzugang oder ein Server mit Freigaben nach außen. Bei Exchange Server 2016 und 2019 ist im Oktober 2026 auch das bezahlte Zusatzprogramm ausgelaufen.' ),
-						meit_b_p( 'Für Windows 10, Windows Server 2016 und SQL Server 2016 bietet Microsoft bezahlte Extended Security Updates (ESU) an. Sie verschaffen Zeit, kosten aber pro Gerät und Jahr. Bei Windows 10 verdoppelt sich der Preis mit jedem Jahr. Als Brücke sinnvoll, als Dauerlösung zu teuer.' ),
+						meit_b_p( 'Für Windows 10, Windows Server 2016 und SQL Server 2016 bietet Microsoft bezahlte Extended Security Updates (ESU) an. Sie verschaffen Zeit, kosten aber laufend Geld. Bei Windows 10 verdoppelt sich der Preis mit jedem Jahr. Als Brücke sinnvoll, als Dauerlösung zu teuer.' ),
 						meit_b_p( 'Wer personenbezogene Daten verarbeitet, muss sie nach Art. 32 DSGVO dem Stand der Technik entsprechend schützen. Mit Software, die keine Sicherheitsupdates mehr bekommt, lässt sich das kaum begründen.' ),
 					)
 				),

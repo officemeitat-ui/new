@@ -204,7 +204,7 @@ function meit_content_glossary() {
 			'title' => 'ESU',
 			'also'  => 'Extended Security Updates, erweiterte Sicherheitsupdates',
 			'short' => 'Bezahlte Sicherheitsupdates, die Microsoft nach dem Support-Ende für einige Produkte noch eine begrenzte Zeit als Überbrückung bis zum Umstieg anbietet.',
-			'text'  => "ESU gibt es nur für ausgewählte Produkte und nur für begrenzte Zeit, etwa für Windows 10 (für Firmen jahresweise bis Oktober 2028) sowie für Windows Server 2016 und SQL Server 2016 (jeweils bis zu drei Jahre). Geliefert werden nur Updates für kritische und wichtige Sicherheitslücken, keine neuen Funktionen und keine sonstigen Fehlerbehebungen.\n\nFür Firmen sind die Zusatz-Updates kostenpflichtig: bei Windows 10 pro Gerät und Jahr, wobei sich der Preis mit jedem Jahr verdoppelt; bei Windows Server 2016 wird laufend über Azure abgerechnet. ESU ist deshalb eine Brücke, um den Umstieg in Ruhe zu planen, aber keine Dauerlösung.",
+			'text'  => "ESU gibt es nur für ausgewählte Produkte und nur für begrenzte Zeit, etwa für Windows 10 (für Firmen jahresweise bis Oktober 2028) sowie für Windows Server 2016 und SQL Server 2016 (jeweils bis zu drei Jahre). Geliefert werden nur Updates für kritische und wichtige Sicherheitslücken, keine neuen Funktionen und keine sonstigen Fehlerbehebungen.\n\nFür Firmen sind die Zusatz-Updates kostenpflichtig: bei Windows 10 pro Gerät und Jahr, wobei sich der Preis mit jedem Jahr verdoppelt; bei Windows Server 2016 wird laufend über Azure oder jährlich über einen Volumenlizenzvertrag abgerechnet. ESU ist deshalb eine Brücke, um den Umstieg in Ruhe zu planen, aber keine Dauerlösung.",
 			'link'  => 'support-ende-check',
 		),
 		'exchange-online'              => array(
@@ -246,7 +246,7 @@ function meit_content_glossary() {
 			'title' => 'HTTPS',
 			'also'  => 'SSL-Zertifikat, TLS-Zertifikat, SSL/TLS',
 			'short' => 'Verschlüsselte Verbindung zwischen Browser und Website, erkennbar am Schloss in der Adresszeile. Ein Zertifikat bestätigt dabei, dass die Website wirklich zu der Adresse gehört.',
-			'text'  => "HTTPS ist HTTP mit Verschlüsselung durch TLS, früher SSL genannt. Was zwischen Browser und Server hin- und hergeht (Formulareingaben, Passwörter, Cookies), kann unterwegs niemand mitlesen oder verändern. Das Zertifikat stellt eine anerkannte Stelle aus, etwa Let’s Encrypt; es gilt nur für bestimmte Adressen und nur für eine begrenzte Zeit.\n\nSeit 15. März 2026 dürfen öffentliche Zertifikate höchstens 200 Tage gelten, ab März 2029 nur noch 47 Tage. Die Verlängerung sollte deshalb automatisch laufen. Läuft ein Zertifikat ab, zeigen Browser eine ganzseitige Warnung.",
+			'text'  => "HTTPS ist HTTP mit Verschlüsselung durch TLS, früher SSL genannt. Was zwischen Browser und Server hin- und hergeht (Formulareingaben, Passwörter, Cookies), kann unterwegs niemand mitlesen oder verändern. Das Zertifikat stellt eine anerkannte Stelle aus, etwa Let’s Encrypt; es gilt nur für bestimmte Adressen und nur für eine begrenzte Zeit.\n\nSeit 15. März 2026 dürfen öffentliche Zertifikate höchstens 200 Tage gelten, ab März 2027 höchstens 100 und ab März 2029 nur noch 47 Tage. Die Verlängerung sollte deshalb automatisch laufen. Läuft ein Zertifikat ab, zeigen Browser eine ganzseitige Warnung.",
 			'link'  => 'website-check',
 		),
 		'hyper-v'                      => array(
