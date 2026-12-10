@@ -39,12 +39,12 @@
   });
 
   function updateHeader(y) {
-    const solidFrom = hero ? hero.offsetHeight - header.offsetHeight - 10 : 40;
-    header.classList.toggle('is-solid', y > solidFrom);
+    header.classList.toggle('is-solid', y > 24);
+    const hideFrom = hero ? hero.offsetHeight * 0.75 : 240;
     const delta = y - lastY;
     if (!document.body.classList.contains('menu-open')) {
-      if (y > solidFrom + 200 && delta > 6) header.classList.add('is-hidden');
-      else if (delta < -6 || y < solidFrom) header.classList.remove('is-hidden');
+      if (y > hideFrom && delta > 6) header.classList.add('is-hidden');
+      else if (delta < -6 || y < hideFrom) header.classList.remove('is-hidden');
     }
     lastY = y;
     const max = doc.scrollHeight - innerHeight;
