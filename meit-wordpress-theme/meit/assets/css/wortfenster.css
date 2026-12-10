@@ -1,0 +1,287 @@
+/*
+ * ME-IT Wort-Fenster (Block meit/wortfenster): Foto im Riesenwort, beim Scrollen Flug durch einen Buchstaben.
+ *
+ * Zwei Fassungen:
+ *   statisch (Grundzustand)  Foto als großes Bild, Text unten links – ohne JavaScript, bei
+ *                            „Bewegung reduzieren“ oder ausgeschalteten Animationen
+ *   .is-wf-live              Abschnitt ist höher, die Bühne bleibt stehen, assets/js/wortfenster.js
+ *                            setzt --wf-bar, --wf-photo und --wf-in (0 … 1)
+ * Farben über Variablen: dunkel ist der Grundstil, .meit-light hell, Besucher-Schalter wieder dunkel.
+ */
+
+.meit-wf {
+	--wf-bg: #0a1220;
+	--wf-ink: #ffffff;
+	--wf-muted: #93a7bd;
+	--wf-mark: #22d3e2;
+	--wf-boost: 0.55;
+	--wf-pad: max(1.25rem, calc((100% - 1240px) / 2));
+	position: relative;
+	/* „clip“ statt „hidden“: schneidet ab, ohne das Stehenbleiben (sticky) der Bühne zu verhindern */
+	overflow: clip;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	background: var(--wf-bg);
+	color: #ffffff;
+}
+.meit-light .meit-wf {
+	--wf-bg: #ffffff;
+	--wf-ink: #0a1220;
+	--wf-muted: #46536a;
+	--wf-mark: #00838f;
+	--wf-boost: 0;
+}
+html[data-scheme="dark"] .meit-light .meit-wf {
+	--wf-bg: #0a1220;
+	--wf-ink: #ffffff;
+	--wf-muted: #93a7bd;
+	--wf-mark: #22d3e2;
+	--wf-boost: 0.55;
+}
+
+/* ---------- Bühne ---------- */
+
+.meit-wf__stage {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: min(88vh, 760px);
+	padding: clamp(5rem, 12vh, 8rem) var(--wf-pad) clamp(3rem, 9vh, 5.5rem);
+	box-sizing: border-box;
+	isolation: isolate;
+}
+
+.meit-wf__photo {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	background: #0a1220;
+}
+.meit-wf__img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+.meit-wf__svg {
+	display: none;
+}
+
+/* Abdunklung unten links, damit der weiße Text auf jedem Foto lesbar bleibt */
+.meit-wf__shade {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background:
+		linear-gradient(to top, rgba(5, 12, 24, 0.9) 0%, rgba(5, 12, 24, 0.62) 38%, rgba(5, 12, 24, 0.18) 70%, rgba(5, 12, 24, 0.3) 100%),
+		linear-gradient(to right, rgba(5, 12, 24, 0.55) 0%, rgba(5, 12, 24, 0) 65%);
+}
+
+/* ---------- Zeile oben: Bereich links, Leitsatz rechts ---------- */
+
+.meit-wf__bar {
+	position: absolute;
+	z-index: 2;
+	top: clamp(1.25rem, 4vh, 2.25rem);
+	right: var(--wf-pad);
+	left: var(--wf-pad);
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+	pointer-events: none;
+	color: #ffffff;
+}
+.meit-wf__label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6em;
+	font-family: var(--font-display);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+}
+.meit-wf__label::before {
+	content: "";
+	flex: none;
+	width: 0.6em;
+	height: 0.6em;
+	border-radius: 2px;
+	background: var(--cyan, #00bcd4);
+}
+.meit-wf__tagline {
+	font-family: var(--font-display);
+	font-size: clamp(0.95rem, 1.4vw, 1.1rem);
+	font-weight: 400;
+	letter-spacing: -0.01em;
+	opacity: 0.85;
+}
+
+/* ---------- Inhalt ---------- */
+
+.meit-wf__content {
+	position: relative;
+	z-index: 3;
+	max-width: 40rem;
+}
+.meit-wf .meit-wf__stage .meit-wf__eyebrow {
+	margin: 0 0 0.9rem !important;
+	color: #7fe6ef;
+}
+.meit-wf .meit-wf__stage .meit-wf__title {
+	margin: 0 0 1rem;
+	font-family: var(--font-display);
+	font-size: clamp(2.1rem, 5vw, 4rem);
+	font-weight: 600;
+	line-height: 1.04;
+	letter-spacing: -0.035em;
+	color: #ffffff;
+	text-wrap: balance;
+}
+.meit-wf .meit-wf__stage .meit-wf__title em {
+	display: inline;
+	font-style: normal;
+	background: none;
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	color: #5fe3ef;
+	-webkit-text-fill-color: currentColor;
+}
+.meit-wf .meit-wf__stage .meit-wf__text {
+	max-width: 36rem;
+	margin: 0;
+	font-size: clamp(1.02rem, 1.4vw, 1.18rem);
+	line-height: 1.65;
+	color: rgba(255, 255, 255, 0.88);
+}
+.meit-wf .meit-wf__stage .meit-wf__actions {
+	margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+}
+.meit-wf .meit-wf__actions .btn {
+	text-decoration: none;
+}
+
+@media (max-width: 600px) {
+	.meit-wf__stage {
+		min-height: min(92vh, 720px);
+		padding-bottom: 2.5rem;
+	}
+	.meit-wf__tagline {
+		display: none;
+	}
+	.meit-wf .meit-wf__actions .btn {
+		width: 100%;
+	}
+}
+
+/* ---------- Bewegte Fassung ---------- */
+
+.meit-wf.is-wf-live {
+	height: 280vh;
+}
+.is-wf-live .meit-wf__stage {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	min-height: 0;
+	background: var(--wf-bg);
+}
+.is-wf-live .meit-wf__photo {
+	opacity: var(--wf-photo, 0);
+}
+.is-wf-live .meit-wf__svg {
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+.meit-wf__word {
+	font-family: var(--font-display);
+	font-weight: 700;
+}
+.is-wf-live .meit-wf__photo,
+.is-wf-live .meit-wf__shade,
+.is-wf-live .meit-wf__content {
+	will-change: opacity;
+}
+.is-wf-live .meit-wf__shade {
+	opacity: var(--wf-in, 0);
+}
+.is-wf-live .meit-wf__bar {
+	opacity: var(--wf-bar, 1);
+	color: var(--wf-ink);
+}
+.is-wf-live .meit-wf__label::before {
+	background: var(--wf-mark);
+}
+.is-wf-live .meit-wf__tagline {
+	color: var(--wf-muted);
+	opacity: 1;
+}
+.is-wf-live .meit-wf__content {
+	opacity: var(--wf-in, 0);
+	transform: translateY(calc((1 - var(--wf-in, 0)) * 40px));
+	pointer-events: none;
+}
+.is-wf-live.is-wf-open .meit-wf__content {
+	pointer-events: auto;
+}
+/* Tastatur: Wer mit Tab auf den Knopf springt, sieht Foto und Text sofort */
+.is-wf-live:focus-within .meit-wf__photo,
+.is-wf-live:focus-within .meit-wf__shade,
+.is-wf-live .meit-wf__content:focus-within {
+	opacity: 1;
+	transform: none;
+}
+.is-wf-live:focus-within .meit-wf__svg,
+.is-wf-live:focus-within .meit-wf__bar {
+	visibility: hidden;
+}
+
+@media (max-width: 700px) {
+	.meit-wf.is-wf-live {
+		height: 230vh;
+	}
+}
+
+@media print {
+	.meit-wf {
+		height: auto !important;
+		background: none;
+		color: #000000;
+	}
+	.meit-wf__photo,
+	.meit-wf__svg,
+	.meit-wf__shade,
+	.meit-wf__bar {
+		display: none !important;
+	}
+	.meit-wf__stage {
+		position: static !important;
+		height: auto !important;
+		min-height: 0 !important;
+		padding: 1rem 0;
+	}
+	.meit-wf__content {
+		opacity: 1 !important;
+		transform: none !important;
+		visibility: visible !important;
+	}
+	.meit-wf .meit-wf__stage .meit-wf__title,
+	.meit-wf .meit-wf__stage .meit-wf__text,
+	.meit-wf .meit-wf__stage .meit-wf__title em {
+		color: #000000;
+		-webkit-text-fill-color: #000000;
+	}
+}

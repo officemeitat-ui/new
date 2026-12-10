@@ -176,6 +176,7 @@ add_action(
 			array(
 				'icons'    => array_values( array_diff( meit_icon_names(), array( 'menu', 'close', 'chevron-down', 'plus', 'arrow-right', 'check', 'linkedin', 'facebook', 'instagram' ) ) ),
 				'iconBase' => MEIT_URI . '/assets/icons/',
+				'wfImages' => function_exists( 'meit_wortfenster_images' ) ? meit_wortfenster_images() : array(),
 			)
 		);
 	}

@@ -50,6 +50,8 @@ return array(
 			'',
 			'wave-top'
 		),
+		// Wort-Fenster: Foto im Riesenwort „Betreut.“, beim Scrollen Flug hinein (seit 2.36.0).
+		meit_b_dynamic( 'meit/wortfenster', array( 'align' => 'full' ) ),
 		// Managed Security.
 		meit_b_section(
 			array(
