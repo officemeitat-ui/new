@@ -10,6 +10,7 @@
  *
  * Lesbarkeit (WCAG AA, gemessen auf Weiß / Hellgrau / Helltürkis):
  * - Überschriften in Türkis #0097a7: 3,5 / 3,3 / 3,1 : 1, nur für große Schrift (ab 24 px) verwendet.
+ *   Kleinere Überschriften (Rechtstexte, „Wobei dürfen wir helfen?“, CERT-Kasten) in #007c89: 5,0 / 4,6 : 1.
  * - Hervorhebungen in Orange #c96f00: 3,6 / 3,4 / 3,3 : 1, ebenfalls nur große Schrift.
  * - Dachzeilen (kleine Schrift) in dunklem Orange #a85a00: 5,1 / 4,7 / 4,6 : 1.
  * - Auf Türkis-Flächen steht dunkle Schrift (8 : 1), nie weiße (2,3 : 1).
@@ -22,6 +23,7 @@
 	--wp--preset--color--cyan: var(--cyan);
 	--tq-rgb: 0, 188, 212;
 	--brand-head: #0097a7;
+	--brand-head-small: #007c89;
 }
 
 /* ---------- Seitenkopf: Hervorhebung heller, näher am Logo-Türkis ---------- */
@@ -35,6 +37,12 @@
 
 .meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-spot, .meit-zoom-statement, .cta-band, .meit-l3d, .story, .meit-story, .hero) h2) {
 	color: var(--brand-head);
+}
+/* Diese Überschriften sind am Handy (teils auch am PC) kleiner als 24 px und nicht fett.
+   Dafür reicht #0097a7 nicht; #007c89 schafft 5,0 : 1 auf Weiß und 4,6 : 1 auf Hellgrau. */
+body.meit-light.meit-brand .entry-content :is(h2.meit-weg__title, h2.meit-cw__title),
+body.meit-light.meit-brand .entry--legal .entry-content h2 {
+	color: var(--brand-head-small);
 }
 /* Hervorgehobene Wörter in diesen Überschriften: Orange statt Türkis-Verlauf. */
 .meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-zoom-statement, .cta-band) h2) em {
