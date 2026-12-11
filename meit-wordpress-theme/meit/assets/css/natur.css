@@ -8,7 +8,8 @@
  * - Dachzeilen und kleine Beschriftungen in normaler Schreibweise statt gesperrter Großbuchstaben.
  * - Knöpfe mit kleinen Ecken statt Pillenform, Karten weniger rund.
  * - Symbole als schlichte Linienzeichnung statt in gefärbten Kacheln.
- * - Keine Rasterlinien im Hintergrund, kein türkises Leuchten unter Knöpfen.
+ * - Keine Rasterlinien im Hintergrund.
+ * Alle Effekte (Bewegung, Leuchten beim Darüberfahren, Kippen der Symbole) bleiben.
  *
  * Alle Regeln hängen an .meit-natur (Klasse am <body>). Im Block-Editor wird .meit-natur durch
  * .editor-styles-wrapper ersetzt.
@@ -122,11 +123,6 @@ html[data-scheme="dark"] body.meit-natur,
 	border-radius: 8px;
 }
 
-/* Kein türkises Leuchten unter Knöpfen; ein schlichter Schatten genügt. */
-.meit-natur :is(.btn, .wp-block-button__link):hover {
-	box-shadow: 0 8px 18px -10px rgba(10, 18, 32, 0.45);
-}
-
 /* ---------- Symbole: Linienzeichnung ohne Kachel ---------- */
 
 @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
@@ -137,9 +133,6 @@ html[data-scheme="dark"] body.meit-natur,
 		background-image: linear-gradient(var(--natur-mark), var(--natur-mark));
 		-webkit-mask: var(--icon) center / contain no-repeat;
 		mask: var(--icon) center / contain no-repeat;
-	}
-	.meit-natur .is-style-card:hover[class*="meit-icon-"]::before {
-		transform: none;
 	}
 }
 
