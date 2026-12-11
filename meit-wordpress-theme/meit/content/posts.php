@@ -155,7 +155,7 @@ function meit_content_posts() {
 				array(
 					'Telefonnummern aktualisieren: IT-Betreuer, Bank, Versicherung, Internetanbieter',
 					'Das Blatt ausdrucken und dort aufhängen, wo es jeder findet',
-					'Mit dem Team durchsprechen: betroffene Geräte vom Netzwerk trennen (nicht ausschalten) und sofort melden',
+					'Mit dem Team durchsprechen: betroffene Geräte vom Netzwerk trennen, bei verschlüsselten Dateien alle Computer, Server und Backups ausschalten (Server geordnet herunterfahren) und sofort melden',
 					'Festhalten, welche Programme und Daten der Betrieb als Erstes wieder braucht',
 				)
 			),
@@ -218,6 +218,7 @@ function meit_content_posts() {
 					array( 'Microsoft Support: End of support for Office 2016 and Office 2019', 'https://support.microsoft.com/KB/5002369' ),
 					array( 'Microsoft Learn: Windows Server 2016 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/windows-server-2016' ),
 					array( 'CERT.at: Warnungen', 'https://www.cert.at/de/meldungen/warnungen/' ),
+					array( 'WKO: Cyber-Security-Hotline (Sofortmaßnahmen bei Verschlüsselungstrojanern)', 'https://www.wko.at/it-sicherheit/cyber-security-hotline' ),
 				)
 			)
 		),
@@ -1065,7 +1066,7 @@ function meit_content_posts() {
 				)
 			),
 			meit_b_h( 'Sie haben einen Anhang geöffnet oder etwas installiert', 3 ),
-			meit_b_p( 'Trennen Sie das Gerät vom Netzwerk (Kabel ziehen, WLAN aus), aber schalten Sie es nicht aus. Rufen Sie dann sofort Ihre IT an. Die weiteren Schritte finden Sie als Checkliste auf unserer Seite <a href="' . $home . '/it-notfall/">IT-Notfall</a>.' ),
+			meit_b_p( 'Trennen Sie das Gerät vom Netzwerk (Kabel ziehen, WLAN aus) und rufen Sie sofort Ihre IT an. Sind schon Dateien verschlüsselt, rät die Cyber-Security-Hotline der WKO, den betroffenen und alle anderen Computer, Server und Backups auszuschalten, Server geordnet herunterzufahren und nicht einfach den Stecker zu ziehen. Die weiteren Schritte finden Sie als Checkliste auf unserer Seite <a href="' . $home . '/it-notfall/">IT-Notfall</a>.' ),
 			meit_b_h( 'Sie haben Bank- oder Kartendaten eingegeben', 3 ),
 			meit_b_p( 'Rufen Sie sofort Ihre Bank an und lassen Sie Karte oder Online-Banking-Zugang sperren. Kontrollieren Sie in den nächsten Wochen Ihre Kontoauszüge genau. Anzeige erstatten können Sie bei jeder Polizeiinspektion.' ),
 			meit_b_h( 'Wo und warum Sie Phishing melden sollten' ),
@@ -1105,6 +1106,7 @@ function meit_content_posts() {
 					array( 'Österreichische Datenschutzbehörde', 'https://www.dsb.gv.at/' ),
 					array( 'Watchlist Internet: aktuelle Betrugsmaschen in Österreich', 'https://www.watchlist-internet.at/' ),
 					array( 'FIDO Alliance: Passkeys', 'https://fidoalliance.org/passkeys/' ),
+					array( 'WKO: Cyber-Security-Hotline (Sofortmaßnahmen bei Verschlüsselungstrojanern)', 'https://www.wko.at/it-sicherheit/cyber-security-hotline' ),
 				)
 			)
 		),

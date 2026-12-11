@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 			<span class="hv-badge hv-badge--alert"><?php echo meit_icon( 'alert' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Jetzt', 'meit' ); ?></span>
 		</div>
 		<ol class="status-panel__rows hv-steps">
-			<li style="--d:0"><span class="hv-steps__num">1</span><span><?php esc_html_e( 'Vom Netz trennen, nicht ausschalten', 'meit' ); ?></span><b class="ok"><?php echo meit_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></b></li>
+			<li style="--d:0"><span class="hv-steps__num">1</span><span><?php esc_html_e( 'Vom Netz trennen', 'meit' ); ?></span><b class="ok"><?php echo meit_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></b></li>
 			<li style="--d:1"><span class="hv-steps__num">2</span><span><?php esc_html_e( 'Nichts löschen, nichts bezahlen', 'meit' ); ?></span><b class="ok"><?php echo meit_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></b></li>
 			<li style="--d:2" class="is-current"><span class="hv-steps__num">3</span><span><?php esc_html_e( 'Sofort Hilfe holen', 'meit' ); ?></span><b class="info"><?php esc_html_e( 'jetzt', 'meit' ); ?></b></li>
 		</ol>

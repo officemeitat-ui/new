@@ -31,11 +31,11 @@ return array(
 	'content' => meit_b_join(
 		meit_b_section(
 			array(
-				meit_b_answer( 'Bei einem IT-Notfall gilt: <strong>betroffene Geräte vom Netzwerk trennen, aber nicht ausschalten</strong>, nichts löschen, kein Lösegeld zahlen und sofort Hilfe holen. ME-IT unterstützt Betriebe in Hallein, Salzburg und im Tennengau bei Hackerangriffen, Erpressungstrojanern, Phishing und Ausfällen: telefonisch, per Fernwartung oder vor Ort.' ),
+				meit_b_answer( 'Bei einem IT-Notfall gilt: <strong>betroffene Geräte vom Netzwerk trennen</strong>, bei verschlüsselten Dateien <strong>alle Computer, Server und Backups ausschalten</strong>, nichts löschen, kein Lösegeld zahlen und sofort Hilfe holen. ME-IT unterstützt Betriebe in Hallein, Salzburg und im Tennengau bei Hackerangriffen, Erpressungstrojanern, Phishing und Ausfällen: telefonisch, per Fernwartung oder vor Ort.' ),
 				meit_b_head( '', 'Drei Dinge, die Sie sofort tun sollten', 'Egal, was genau passiert ist: Diese drei Schritte begrenzen fast immer den Schaden.' ),
 				meit_b_stack(
 					array(
-						array( '01', 'Vom Netz trennen, nicht ausschalten', 'Netzwerkkabel ziehen und WLAN abschalten. So kann sich Schadsoftware nicht weiter ausbreiten. Das Gerät eingeschaltet lassen: Im Arbeitsspeicher stecken oft wichtige Spuren.' ),
+						array( '01', 'Vom Netz trennen, bei Verschlüsselung ausschalten', 'Netzwerkkabel ziehen und WLAN abschalten, damit sich Schadsoftware nicht weiter ausbreitet. Sind schon Dateien verschlüsselt, etwa an ungewohnten Endungen wie „.crypt“ zu erkennen, rät die Cyber-Security-Hotline der WKO: den betroffenen und alle anderen Computer, Server und Backups sofort ausschalten. Server geordnet herunterfahren und nicht einfach den Stecker ziehen, das kann Folgeschäden verursachen.' ),
 						array( '02', 'Nichts löschen, nichts bezahlen', 'Keine Dateien löschen, keine „Reparatur-Tools“ aus dem Internet starten und kein Lösegeld zahlen. Notieren Sie stattdessen, was Sie gesehen haben, und machen Sie Fotos vom Bildschirm.' ),
 						array( '03', 'Sofort Hilfe holen', 'Rufen Sie uns an. Je früher jemand mit Erfahrung draufschaut, desto mehr lässt sich retten. Informieren Sie intern die Geschäftsführung und halten Sie andere vom betroffenen Gerät fern.' ),
 					)
@@ -56,11 +56,12 @@ return array(
 								meit_b_p( '<strong>Anzeichen:</strong> Dateien lassen sich nicht mehr öffnen, haben seltsame Endungen, oder auf dem Bildschirm steht eine Lösegeldforderung.' ),
 								$meit_todo(
 									array(
-										'Betroffene Geräte vom Netzwerk trennen (Kabel ziehen, WLAN aus), aber nicht ausschalten',
+										'Betroffene Geräte vom Netzwerk trennen (Kabel ziehen, WLAN aus)',
+										'Den betroffenen und alle anderen Computer, Server und Backups ausschalten, Server geordnet herunterfahren statt den Stecker zu ziehen (Empfehlung der WKO-Hotline)',
 										'Netzlaufwerke und angeschlossene Sicherungsfestplatten abstecken',
 										'Lösegeldforderung fotografieren, nicht darauf antworten und nicht zahlen',
 										'ME-IT anrufen und schildern, welche Geräte betroffen sind',
-										'Mitarbeitende informieren: keine Geräte neu starten, nichts löschen',
+										'Mitarbeitende informieren: ausgeschaltete Geräte nicht wieder einschalten, nichts löschen',
 										'Anzeige bei der Polizei erstatten (jede Dienststelle nimmt sie auf)',
 										'Prüfen, ob personenbezogene Daten betroffen sind (Meldung an die Datenschutzbehörde unverzüglich, möglichst binnen 72 Stunden ab Kenntnis)',
 									)
@@ -168,7 +169,7 @@ return array(
 				meit_b_faq(
 					array(
 						array( 'Soll ich das Lösegeld zahlen?', 'Nein. Es gibt keine Garantie, dass Sie Ihre Daten zurückbekommen, Sie finanzieren damit weitere Angriffe, und oft wird später erneut gefordert. Mit funktionierenden Backups, die der Angreifer nicht erreicht hat, lässt sich ein Betrieb ohne Zahlung wiederherstellen.' ),
-						array( 'Warum soll ich das Gerät nicht ausschalten?', 'Im Arbeitsspeicher eines laufenden Geräts stecken oft Spuren, die helfen, den Angriff zu verstehen und manchmal sogar Daten zu retten. Vom Netzwerk getrennt kann sich die Schadsoftware nicht weiter ausbreiten. Das reicht für den Moment.' ),
+						array( 'Soll ich die Geräte ausschalten?', 'Wenn schon Dateien verschlüsselt sind: ja. Die Cyber-Security-Hotline der WKO rät dann, den betroffenen und alle anderen Computer, Server und Backups sofort auszuschalten. Server bitte geordnet herunterfahren, denn einfach den Stecker zu ziehen kann Folgeschäden verursachen. Ist noch nichts verschlüsselt, trennen Sie das betroffene Gerät vom Netzwerk und rufen Sie uns an.' ),
 						array( 'Hilft ME-IT auch, wenn wir noch kein Kunde sind?', 'Ja. Rufen Sie an und schildern Sie, was passiert ist. Wir sagen Ihnen offen, was wir tun können und was es voraussichtlich kostet, bevor wir loslegen.' ),
 						array( 'Muss ich einen Vorfall melden?', 'Sind personenbezogene Daten betroffen, ist meist eine Meldung an die Datenschutzbehörde nötig, unverzüglich und möglichst binnen 72 Stunden ab Kenntnis. Unternehmen, die unter das NISG 2026 fallen, haben zusätzliche Meldepflichten (Frühwarnung binnen 24 Stunden). Ob das für Sie gilt, zeigt der <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>. Wir helfen bei der Einschätzung und Dokumentation.' ),
 					)
@@ -180,6 +181,7 @@ return array(
 			array(
 				array( 'Datenschutz-Grundverordnung (EU) 2016/679, Art. 33: Meldung an die Aufsichtsbehörde (72 Stunden)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
 				array( 'Österreichische Datenschutzbehörde', 'https://www.dsb.gv.at/' ),
+				array( 'WKO: Cyber-Security-Hotline (Sofortmaßnahmen bei Verschlüsselungstrojanern)', 'https://www.wko.at/it-sicherheit/cyber-security-hotline' ),
 				array( 'Österreichische Datenschutzbehörde: Tätigkeitsbericht 2025 (Art. 33 DSGVO: unverzüglich und möglichst binnen 72 Stunden)', 'https://dsb.gv.at/sites/site0344/media/downloads/taetigkeitsbericht_2025_v4.pdf' ),
 				array( 'WKO: EU-Datenschutz-Grundverordnung – FAQ für IT-Dienstleister (gestohlener Laptop, Verschlüsselung)', 'https://www.wko.at/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/eu-datenschutz-grundverordnung-faq-fuer-it-dienstleister' ),
 				array( 'Netz- und Informationssystemsicherheitsgesetz 2026 (NISG 2026), BGBl. I Nr. 94/2025: Meldepflichten', 'https://www.ris.bka.gv.at/eli/bgbl/i/2025/94/P0/NOR40277627' ),
