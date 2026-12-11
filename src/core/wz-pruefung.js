@@ -140,3 +140,26 @@ export function openReadings(list, { restored = null, quartale = QUARTALE, mitGr
 
 /** Zusammenfassung je Art: { fehlt, zurueck, grund, gesamt }. */
 export const openSummary = (rows = []) => ({ fehlt: rows.filter((r) => r.art === 'fehlt').length, zurueck: rows.filter((r) => r.art === 'zurueck').length, grund: rows.filter((r) => r.art === 'grund').length, gesamt: rows.length })
+
+// ---------------------------------------------------------------- Wächter (Alarm, wenn Stände verschwinden)
+
+/** Stand je Datei: { [path]: { ort, jahr, gesamt } } (nur Listen der Wasserzähler-Ablesung). */
+export function watchSnapshot(files = []) {
+  const out = {}
+  for (const f of files) if (istListe(f.list)) out[f.path] = { ort: String(f.list.ort || ''), jahr: String(f.list.jahr || ''), gesamt: listStats(f.list).gesamt }
+  return out
+}
+
+/**
+ * Was ist seit dem letzten Stand weniger geworden oder verschwunden? prev/now wie watchSnapshot.
+ * → [{ path, ort, jahr, vorher, jetzt }] (jetzt 0 und weg: Datei fehlt).
+ */
+export function watchDrops(prev = {}, now = {}) {
+  const out = []
+  for (const [path, p] of Object.entries(prev || {})) {
+    const n = now[path]
+    const jetzt = n ? n.gesamt : 0
+    if (jetzt < p.gesamt) out.push({ path, ort: p.ort, jahr: p.jahr, vorher: p.gesamt, jetzt, weg: !n })
+  }
+  return out.sort((a, b) => b.jahr.localeCompare(a.jahr) || a.ort.localeCompare(b.ort, 'de'))
+}

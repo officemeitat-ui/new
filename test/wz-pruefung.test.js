@@ -76,3 +76,19 @@ test('Offene Ablesungen: fehlt, kommt mit Zurückholen, Grund statt Stand; Abris
   assert.deepEqual(openReadings(l, { quartale: ['Q1', 'Q2'], mitGrund: false }).map(key), ['Q2 S2 fehlt', 'Q1 S4 fehlt'])
   assert.deepEqual(openReadings({ ort: 'kaputt' }), [])
 })
+
+test('Wächter: weniger Stände oder Datei weg seit dem letzten Stand', async () => {
+  const { watchDrops, watchSnapshot } = await import('../src/core/wz-pruefung.js')
+  const a = { path: 'W/EBG/Musterort/Ablesung_Musterort_2026.json', list: VOLL }
+  const b = { path: 'W/EBG/Beispiel/Ablesung_Beispiel_2026.json', list: { ...VOLL, id: 'L-b', ort: 'Beispiel' } }
+  const prev = watchSnapshot([a, b, { path: 'x.json', list: { kaputt: true } }])
+  assert.deepEqual(prev[a.path], { ort: 'Musterort', jahr: '2026', gesamt: 5 })
+  assert.equal(Object.keys(prev).length, 2)
+  const now = watchSnapshot([{ ...a, list: liste({ Q1: { werte: { S1: w(1) } } }) }])
+  assert.deepEqual(watchDrops(prev, now), [
+    { path: b.path, ort: 'Beispiel', jahr: '2026', vorher: 5, jetzt: 0, weg: true },
+    { path: a.path, ort: 'Musterort', jahr: '2026', vorher: 5, jetzt: 1, weg: false },
+  ])
+  assert.deepEqual(watchDrops(now, prev), [], 'mehr Stände: kein Alarm')
+  assert.deepEqual(watchDrops(undefined, now), [])
+})

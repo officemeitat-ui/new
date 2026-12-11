@@ -5,9 +5,10 @@
 // überschrieben, jede Änderung bleibt im Versionsverlauf umkehrbar. Danach im Werkzeug „Jetzt abgleichen“.
 
 import { formatDate } from '../../core/dates.js'
-import { groupFiles, istListe, listStats, mainFile, OFFEN_ART, openReadings, openSummary, QUARTALE, restorePlan } from '../../core/wz-pruefung.js'
+import { groupFiles, istListe, listStats, mainFile, OFFEN_ART, openReadings, openSummary, QUARTALE, restorePlan, watchDrops, watchSnapshot } from '../../core/wz-pruefung.js'
 import { openReadingsDocument, openReadingsPdfName } from '../../export/wz-offen-pdf.js'
 import { app, canEdit, confirmStep, registerActions, registerView, renderNow, toast } from '../context.js'
+import { registerTodo } from '../modals/todo.js'
 import { loadLogo, pdfBlob } from '../pdf.js'
 import { download, esc, options, val } from '../shared.js'
 
@@ -98,6 +99,9 @@ async function scan() {
       Object.assign(f, await olderVersions(drive, f))
     }
     s.result = { at: new Date().toISOString(), files, groups: groupFiles(files) }
+    // geprüft: Hinweise des Wächters sind gesehen, neuer Vergleichsstand
+    remember(WATCH_KEY, { at: s.result.at, files: watchSnapshot(files) })
+    remember(ALARM_KEY, null)
   } catch (err) {
     s.error = err.status === 404 ? `Den Ordner „${WZ_BASIS}“ gibt es in der Bibliothek nicht (oder dein Konto sieht ihn nicht).` : err.status === 403 ? `Dein Konto darf den Ordner „${WZ_BASIS}“ nicht lesen.` : err.message
   } finally {
@@ -312,6 +316,85 @@ function view() {
     ${offenSection(r)}`
 }
 
+// ---------------------------------------------------------------- Wächter
+// Einmal am Tag je Gerät (Büro mit Vollzugriff, nicht im Testbetrieb): Listen in SharePoint zählen und
+// mit dem letzten Stand vergleichen. Weniger Stände, eine verschwundene Datei oder eine doppelte Liste → „Zu
+// erledigen“, bis jemand „Wasserzähler prüfen“ laufen lässt. Gemerkt im Gerät (localStorage).
+
+const WATCH_KEY = 'cleanos-app.wz-stand'
+const ALARM_KEY = 'cleanos-app.wz-alarm'
+const recall = (k) => {
+  try {
+    return JSON.parse(localStorage.getItem(k) || 'null')
+  } catch {
+    return null
+  }
+}
+const remember = (k, v) => {
+  try {
+    if (v === null) localStorage.removeItem(k)
+    else localStorage.setItem(k, JSON.stringify(v))
+  } catch {
+    /* privat / voll: dann eben ohne Wächter */
+  }
+}
+// nur Vollzugriff (Büro): der Lauf liest alle Listen samt Vorschaubildern (einige MB) – nicht auf den Handys vor Ort
+const mayWatch = () => app.store?.kind === 'sharepoint' && !!sp()?.getToken && !app.testMode && (!app.access || !!app.access.all) && !(typeof navigator !== 'undefined' && navigator.connection?.saveData)
+let watching = false
+
+/** Listen zählen und vergleichen; force: auch wenn heute schon geprüft (für „Jetzt prüfen“ und Tests). */
+export async function watch({ force = false } = {}) {
+  if (watching || !mayWatch() || (typeof navigator !== 'undefined' && navigator.onLine === false)) return null
+  const last = recall(WATCH_KEY)
+  if (!force && last?.at && Date.now() - new Date(last.at).getTime() < 20 * 3600e3) return null
+  watching = true
+  try {
+    if (!sp().driveId) await app.store.init()
+    const files = await listFiles(sp().driveId)
+    for (const f of files) f.list = await (f.url ? (sp().fetch || fetch)(f.url) : gq(`/drives/${sp().driveId}/items/${f.id}/content`, { raw: true })).then(asJson).catch(() => null)
+    const now = watchSnapshot(files)
+    const at = new Date().toISOString()
+    const drops = last?.files ? watchDrops(last.files, now) : []
+    const doppelt = groupFiles(files)
+      .filter((g) => g.doppelt)
+      .map((g) => ({ ort: g.ort, jahr: g.jahr, n: g.dateien.length }))
+    const alt = recall(ALARM_KEY)
+    // offene Hinweise bleiben, bis „Wasserzähler prüfen“ läuft (sonst wären sie am nächsten Tag schon „normal“)
+    const byPath = new Map([...(alt?.drops || []), ...drops.map((d) => ({ ...d, seit: at }))].map((d) => [d.path, d]))
+    const alarm = { at, drops: [...byPath.values()], doppelt }
+    remember(ALARM_KEY, alarm.drops.length || doppelt.length ? alarm : null)
+    remember(WATCH_KEY, { at, files: now })
+    renderNow()
+    return alarm
+  } catch {
+    return null
+  } finally {
+    watching = false
+  }
+}
+
+registerTodo({
+  id: 'wz-waechter',
+  module: 'zaehler',
+  title: 'Wasserzähler',
+  compute: () => {
+    const a = mayWatch() ? recall(ALARM_KEY) : null
+    if (!a) return []
+    return [...(a.drops || []).map((d) => ({ id: `drop:${d.path}:${d.jetzt}`, kind: 'drop', ...d })), ...(a.doppelt || []).map((d) => ({ id: `dup:${d.ort}:${d.jahr}`, kind: 'dup', ...d }))]
+  },
+  render: (items) =>
+    items
+      .map((x) =>
+        x.kind === 'drop'
+          ? `<div class="todo-item"><span class="flag error">!</span><div class="todo-text"><strong>Wasserzähler ${esc(x.ort)} ${esc(x.jahr)}:</strong> ${x.weg ? `Liste nicht mehr in SharePoint (vorher ${x.vorher} Stände)` : `vorher ${x.vorher} Stände, jetzt ${x.jetzt}`}${x.seit ? ` <span class="muted">(bemerkt ${esc(when(x.seit))})</span>` : ''}</div><button class="btn small primary" data-action="view" data-view="wz-pruefen">Prüfen</button></div>`
+          : `<div class="todo-item"><span class="flag warning">!</span><div class="todo-text"><strong>Wasserzähler ${esc(x.ort)} ${esc(x.jahr)}</strong> liegt doppelt in SharePoint (${x.n} Dateien)</div><button class="btn small" data-action="view" data-view="wz-pruefen">Prüfen</button></div>`,
+      )
+      .join(''),
+})
+
+// nach dem Start im Hintergrund (einmal am Tag je Gerät)
+if (typeof window !== 'undefined') setTimeout(() => watch().catch(() => null), 60_000)
+
 registerView({
   id: 'wz-pruefen',
   order: 74,
@@ -328,6 +411,7 @@ registerView({
 
 registerActions({
   'wzp-scan': () => scan(),
+  'wzp-watch': () => watch({ force: true }),
   'wzp-all': () => {
     if (!mayRepair() || !S().result || S().running) return
     if (!confirmStep('wzp:all')) return

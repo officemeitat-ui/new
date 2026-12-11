@@ -1,5 +1,6 @@
 // Wasserzähler prüfen (ui/views/wz-pruefung.js) gegen eine nachgebildete Ablage in SharePoint (Graph-Attrappe plus
 // eigene Antworten für „Wasserzähler - Ablesung“: Ordner, Listen, Versionsverlauf, Speichern mit If-Match). Erfundene Daten.
+//  0. Wächter: gestern mehr Stände bzw. eine Liste mehr → „Zu erledigen“ (weniger, verschwunden, doppelt).
 //  1. „Prüfen“: Musterort 2026 hat jetzt nur Q1, früher (Fassung 2) Q1–Q3 → „früher mehr da“; doppelte Liste erkannt.
 //     Verlauf je Liste (Fassungen, wer, Stände je Quartal); Bericht als CSV ohne Anschriften.
 //  2. „Alles zurückholen“ (zweimal, Bestätigung) → PUT mit If-Match; Stände ergänzt, vorhandener (korrigierter) Stand
@@ -71,6 +72,20 @@ try {
     return json(route, { error: { message: 'unbekannt' } }, 404)
   })
 
+  // ------------------------------------------------ 0. Wächter: gestern mehr Stände bzw. eine Liste mehr
+  await O.page.waitForSelector('main [data-action="wzp-scan"]', { timeout: 30000 })
+  await O.page.evaluate(() => {
+    const B = 'Wasserzähler - Ablesung/'
+    localStorage.setItem('cleanos-app.wz-stand', JSON.stringify({ at: new Date(Date.now() - 86400e3).toISOString(), files: { [`${B}EBG/Musterort/Ablesung_Musterort_2026.json`]: { ort: 'Musterort', jahr: '2026', gesamt: 12 }, [`${B}EBG/Musterort/Ablesung_Musterort_2025.json`]: { ort: 'Musterort', jahr: '2025', gesamt: 1 }, [`${B}EBG/Verschwunden/Ablesung_Verschwunden_2026.json`]: { ort: 'Verschwunden', jahr: '2026', gesamt: 20 } } }))
+  })
+  await O.act('wzp-watch')
+  await O.waitFor(() => O.page.evaluate(() => !!localStorage.getItem('cleanos-app.wz-alarm')), 15000)
+  await O.act('open-todo')
+  await O.waitFor(async () => /Wasserzähler Musterort 2026/.test(await O.text('#modal-root')), 15000)
+  const todo = await O.text('#modal-root')
+  check('Wächter: weniger Stände, verschwundene Liste, doppelte Liste in „Zu erledigen“', /Wasserzähler Musterort 2026: vorher 12 Stände, jetzt 4/.test(todo) && /Wasserzähler Verschwunden 2026: Liste nicht mehr in SharePoint \(vorher 20 Stände\)/.test(todo) && /Musterort 2026 liegt doppelt in SharePoint \(2 Dateien\)/.test(todo) && !/Musterort 2025/.test(todo), todo.slice(0, 500))
+  await O.closeModals()
+
   // ------------------------------------------------ 1. Prüfen
   const ROW = 'main .wzp-table > tbody > tr'
   await O.page.waitForSelector('main [data-action="wzp-scan"]', { timeout: 30000 })
@@ -79,6 +94,7 @@ try {
   const row = await O.text(`${ROW}:first-child`)
   check('Musterort 2026: doppelt, jetzt Q1 = 4, früher mehr da', /Musterort/.test(row) && /doppelt: 2 Dateien/.test(row) && /8 Stände/.test(row) && /doppelte Liste: \d+ Stände ergänzen/.test(row), row.slice(0, 400))
   check('Ordner „Fotos“ nicht gelesen', !reads.some((u) => /items\/wzFotos/.test(u)))
+  check('nach „Prüfen“: Hinweise des Wächters erledigt', await O.page.evaluate(() => !localStorage.getItem('cleanos-app.wz-alarm') && !!JSON.parse(localStorage.getItem('cleanos-app.wz-stand')).files['Wasserzähler - Ablesung/EBG/Musterort/Ablesung_Musterort_2026.json']))
   check('Kacheln: Listen mit Lücken 1, doppelte Listen 1', /Listen mit Lücken 1/.test(await O.text('main .impact-stats')) && /Doppelte Listen 1/.test(await O.text('main .impact-stats')))
   await O.page.click(`${ROW}:first-child .wzp-hist summary`)
   const hist = await O.text(`${ROW}:first-child .wzp-hist`)
