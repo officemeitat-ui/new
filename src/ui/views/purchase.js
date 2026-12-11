@@ -61,7 +61,7 @@ import {
 import { balanceAt } from '../../core/cashbook.js'
 import { openRecharges } from '../../core/recharge.js'
 import { sepaFileName, sepaTransfer } from '../../core/sepa-transfer.js'
-import { ACTIONS, app, canEdit, closeModal, confirmStep, dataStamp, openModal, persist, registerActions, registerModal, registerView, renderModal, renderNow, toast } from '../context.js'
+import { ACTIONS, app, canEdit, closeModal, confirmStep, dataStamp, keepModalInput, openModal, persist, registerActions, registerModal, registerView, renderModal, renderNow, toast } from '../context.js'
 import { registerTodo } from '../modals/todo.js'
 import { checked, dayAt, download, esc, ICON, menu, modalFrame, options, tabBar, val } from '../shared.js'
 import { kixBox, kixButton, kixConsent, kixFailed, kixFile, kixOurs, kixSet } from '../kix.js'
@@ -656,10 +656,11 @@ function ibanResolve(take) {
   const how = val('ei-iban-how').trim()
   if (how.length < 5) return toast(take ? 'Bitte eintragen, wie die neue IBAN bestätigt wurde (Rückruf bei wem?).' : 'Bitte eintragen, wie geklärt wurde.')
   const at = nowIso()
-  if (take) Object.assign(sup, confirmIbanChange(noteIbanChange(sup, { ...sup, iban: inv.ibanOnDoc }, { by: by(), at }), { by: by(), at, how }))
+  // BIC und Bank gehören zur alten IBAN: leeren (Überweisung geht innerhalb SEPA auch ohne BIC), bitte nachtragen
+  if (take) Object.assign(sup, confirmIbanChange(noteIbanChange(sup, { ...sup, iban: inv.ibanOnDoc, bic: '', bank: '' }, { by: by(), at }), { by: by(), at, how }))
   inv.ibanOk = { by: by(), at, how, ...(take ? { taken: true } : { kept: true }) }
   if (!m.draft) (inv.history ||= []).push({ at, by: by(), text: take ? 'Neue IBAN vom Beleg übernommen (telefonisch bestätigt)' : 'Abweichende IBAN geklärt: gespeicherte gilt' })
-  if (take || !m.draft) commit(take ? 'Neue IBAN beim Lieferanten übernommen (bestätigt).' : 'IBAN geklärt: Es gilt die gespeicherte.')
+  if (take || !m.draft) commit(take ? 'Neue IBAN beim Lieferanten übernommen (bestätigt). BIC und Bank der neuen Bankverbindung bitte beim Lieferanten nachtragen.' : 'IBAN geklärt: Es gilt die gespeicherte.')
   else toast('Geklärt: Es gilt die gespeicherte IBAN. Speichern nicht vergessen.')
   renderModal()
 }
@@ -1297,8 +1298,11 @@ registerActions(
       const how = val('es-iban-how').trim()
       if (how.length < 5) return toast('Bitte eintragen, wie bestätigt wurde (z. B. „Rückruf bei Frau Muster, Nummer aus dem Vertrag“).')
       Object.assign(s, confirmIbanChange(s, { by: by(), at: nowIso(), how }))
-      commit('IBAN-Wechsel bestätigt.')
-      renderModal()
+      // noch nicht gespeicherte Eingaben im Lieferanten-Dialog behalten
+      keepModalInput(() => {
+        commit('IBAN-Wechsel bestätigt.')
+        renderModal()
+      }, /^es-iban-how$/)
     },
     'ek-iban-keep': () => ibanResolve(false),
     'ek-iban-take': () => ibanResolve(true),

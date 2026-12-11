@@ -122,7 +122,7 @@ function meterCard(year, ed) {
       const unit = meterUnit(m)
       return `<tr class="clickable" data-action="nh-meter-open" data-id="${esc(m.id)}"><td><strong>${esc(meterLabel(m))}</strong>${m.active === false ? ' <span class="pill">außer Betrieb</span>' : due.has(m.id) ? ' <span class="pill warning">ablesen</span>' : ''}${m.number ? `<br><span class="muted">Nr. ${esc(m.number)}</span>` : ''}</td><td>${esc(meterKind(m).label)}</td>
         <td>${last ? `${nf(meterNum(last.value), 3)} ${esc(unit)}<br><span class="muted">${esc(short(last.date))}</span>` : '<span class="muted">noch keine</span>'}</td>
-        <td class="num">${c ? `${nf(c.amount, unit === 'm³' ? 1 : 0)} ${esc(unit)}${c.estimated ? '<br><span class="muted">hochgerechnet</span>' : ''}` : '–'}</td>
+        <td class="num">${c && c.coverage > 0 ? `${nf(c.amount, unit === 'm³' ? 1 : 0)} ${esc(unit)}${c.estimated ? '<br><span class="muted">hochgerechnet</span>' : ''}` : '–'}</td>
         <td>${ed && m.active !== false ? `<button class="btn small" data-action="nh-read-open" data-id="${esc(m.id)}">Ablesen</button>` : ''}</td></tr>`
     })
     .join('')

@@ -73,11 +73,14 @@ function cumAt(pts, day) {
  * Verbrauch vom Tag from bis to (je einschließlich) in der Einheit des Zählers: { amount, estimated (teils hochgerechnet),
  * coverage (0–1: Anteil durch Ablesungen belegt) } oder null (weniger als zwei Ablesungen bzw. unter 14 Tage Abstand).
  */
-export function consumption(m, from, to) {
+export function consumption(m, from, to, { noForward = m?.active === false, noBackward = false } = {}) {
   const pts = meterPoints(m)
   if (pts.length < 2 || pts.at(-1).day - pts[0].day < 14) return null
-  const a = dayIndex(from) - 1
-  const b = dayIndex(to)
+  let a = dayIndex(from) - 1
+  let b = dayIndex(to)
+  // Zähler außer Betrieb: nach der letzten Ablesung nichts mehr; Nachfolger eines Zählers: vor der ersten nichts
+  if (noForward) b = Math.min(b, pts.at(-1).day)
+  if (noBackward) a = Math.max(a, pts[0].day)
   if (b <= a) return null
   const covered = Math.max(0, Math.min(b, pts.at(-1).day) - Math.max(a, pts[0].day))
   const coverage = covered / (b - a)
@@ -100,8 +103,15 @@ export function monthly(m, year) {
  */
 export function yearTotals(meters = [], year) {
   const out = { water: null, power: null, heat: null }
+  const span = (m) => {
+    const p = meterPoints(m)
+    return p.length ? { first: p[0].day, last: p.at(-1).day } : null
+  }
   for (const m of meters) {
-    const c = consumption(m, `${year}-01-01`, `${year}-12-31`)
+    // Nachfolger eines Zählers außer Betrieb (gleicher Bereich, beginnt nach dessen letzter Ablesung): nicht zurückrechnen
+    const s = span(m)
+    const follows = !!s && meters.some((o) => o !== m && o.active === false && meterKind(o).site === meterKind(m).site && span(o) && span(o).last <= s.first + 31)
+    const c = consumption(m, `${year}-01-01`, `${year}-12-31`, { noBackward: follows })
     if (!c || c.coverage < 0.3) continue
     const site = meterKind(m).site
     const t = (out[site] ||= { amount: 0, estimated: false, coverage: 1, meters: 0 })
@@ -129,12 +139,18 @@ export function readingProblems(m = {}, reading = {}, today) {
   if (!Number.isFinite(v) || v < 0) out.push({ level: 'error', text: 'Bitte den Zählerstand als Zahl eintragen.' })
   if (out.length) return out
   if (today && reading.date > today) out.push({ level: 'error', text: 'Das Datum liegt in der Zukunft.' })
+  const list = sorted(m).filter((x) => x.id !== reading.id)
   if (reading.swap) {
     const old = num(reading.old)
     if (!Number.isFinite(old)) out.push({ level: 'error', text: 'Beim Zählertausch bitte den Endstand des alten Zählers eintragen.' })
+    // Endstand des alten Zählers wie ein normaler Stand gegen den Stand davor prüfen (vertippte Stelle)
+    const prev = [...list].reverse().find((x) => x.date <= reading.date)
+    if (Number.isFinite(old) && prev && old < num(prev.value)) {
+      const de = (d) => `${d.slice(8, 10)}.${d.slice(5, 7)}.${d.slice(0, 4)}`
+      out.push({ level: 'error', text: `Endstand des alten Zählers ist kleiner als der Stand vom ${de(prev.date)} (${Number(num(prev.value)).toLocaleString('de-AT', { maximumFractionDigits: 3 })} ${meterUnit(m)}).` })
+    }
     return out
   }
-  const list = sorted(m).filter((x) => x.id !== reading.id)
   const before = [...list].reverse().find((x) => x.date <= reading.date)
   const after = list.find((x) => x.date > reading.date)
   const unit = meterUnit(m)

@@ -19,21 +19,38 @@ test('Stände zählen: Stand oder Grund zählt, leere nicht', () => {
 test('Lücken füllen: fehlende Stände und Zählstellen zurück, Vorhandenes bleibt', () => {
   const jetzt = liste({ Q1: { werte: { S1: w(101, { zeit: '2026-12-02T09:00:00.000Z' }) } }, Q3: { werte: { S1: { stand: '', grund: '', fotos: [{ id: 'F1' }] } } } }, { stellen: [{ id: 'S1', anschrift: 'Musterstraße 1' }] })
   const r = mergeGaps(jetzt, VOLL, { herkunft: 'Fassung vom 2026-11-30' })
-  assert.deepEqual(r.added, { Q1: 1, Q2: 2, Q3: 1, Q4: 0 })
+  assert.deepEqual(r.added, { Q1: 1, Q2: 2, Q3: 0, Q4: 0 })
   assert.equal(r.stellen, 1)
-  assert.equal(r.summe, 4)
+  assert.equal(r.summe, 3)
   assert.equal(r.list.runden.Q1.werte.S1.stand, '101', 'korrigierter Stand bleibt')
   assert.equal(r.list.runden.Q1.werte.S2.stand, '200')
   assert.equal(r.list.runden.Q1.werte.S2.wiederhergestellt, 'Fassung vom 2026-11-30')
   assert.equal(r.list.runden.Q2.werte.S2.grund, 'kein_zutritt')
-  assert.deepEqual(r.list.runden.Q3.werte.S1.fotos, [{ id: 'F1' }], 'Foto der jetzigen Fassung bleibt')
-  assert.equal(r.list.runden.Q3.werte.S1.stand, '120')
+  assert.deepEqual(r.list.runden.Q3.werte.S1, { stand: '', grund: '', fotos: [{ id: 'F1' }] }, 'Zeile mit Foto gilt im Werkzeug als belegt: bleibt')
   assert.deepEqual([r.list.runden.Q2.datum, r.list.runden.Q2.ableser], ['2026-06-30', 'A'])
   assert.equal(r.list.stellen.length, 2)
   assert.equal(jetzt.runden.Q2, undefined, 'Eingabe unverändert')
   // nichts zu tun
   assert.equal(mergeGaps(VOLL, VOLL).summe, 0)
   assert.equal(mergeGaps(VOLL, { ort: 'kaputt' }).summe, 0)
+})
+
+test('Zurückholen achtet auf Marken des Werkzeugs: geleert, korrigiert, gelöschte Zählstellen', () => {
+  // Ablesung Q2 wurde im Werkzeug nach Q3 verschoben: Q2 bewusst geleert, Kopf korrigiert
+  const jetzt = liste({ Q2: { korrigiert: '2026-10-20T10:00:00Z', datum: '', ableser: '', werte: { S1: { stand: '', grund: '', fotos: [], zeit: '2026-10-20T10:00:00Z', geleert: true, fotoWeg: ['F9'] } } }, Q3: { werte: { S1: w(130) } } })
+  const alt = liste({ Q2: { datum: '2026-10-05', ableser: 'B', werte: { S1: w(130) } } })
+  const r = mergeGaps(jetzt, alt)
+  assert.equal(r.summe, 0, 'geleerte Zeile kommt nicht zurück')
+  assert.equal(r.list.runden.Q2.werte.S1.geleert, true)
+  assert.deepEqual([r.list.runden.Q2.datum, r.list.runden.Q2.ableser], ['', ''], 'Kopf eines korrigierten Quartals bleibt')
+  // Zählstellen: nur mit Ständen und ohne gleiche Anschrift/Zähler-Nr.
+  const cur = liste({ Q1: { werte: {} } }, { stellen: [{ id: 'S1', anschrift: 'Musterstraße 1', zaehlerNr: 'A1' }] })
+  const old = liste({ Q1: { werte: { S2: w(5), S3: w(6) } } }, { stellen: [{ id: 'S1', anschrift: 'Musterstraße 1', zaehlerNr: 'A1' }, { id: 'S2', anschrift: 'Musterstraße 2', zaehlerNr: 'A2' }, { id: 'S3', anschrift: 'Musterstraße 1', zaehlerNr: 'A1' }, { id: 'S4', anschrift: 'Gelöscht 4' }] })
+  const r2 = mergeGaps(cur, old)
+  assert.deepEqual(r2.list.stellen.map((x) => x.id), ['S1', 'S2'], 'S3 doppelt (gleiche Anschrift/Nr.), S4 ohne Stände: bleiben weg')
+  assert.deepEqual(Object.keys(r2.list.runden.Q1.werte), ['S2'], 'kein Stand ohne Zählstelle')
+  // Stand muss eine Zahl sein
+  assert.equal(listStats(liste({ Q1: { werte: { S1: { stand: 'abc' }, S2: { stand: '1.234,5' } } } })).gesamt, 1)
 })
 
 test('Plan aus mehreren Fassungen: neueste zuerst, jede Lücke nur einmal', () => {

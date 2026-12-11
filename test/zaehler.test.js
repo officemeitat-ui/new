@@ -105,3 +105,22 @@ test('Ablesen vom Foto: Anfrage ohne Namen, Antwort geprüft', () => {
   assert.ok(other.problems.some((p) => /nicht sicher/.test(p)))
   assert.equal(checkMeterKi({ stand: '', zaehlernummer: '', einheit: '', sicher: false, hinweis: '' }, WATER).value, null)
 })
+
+test('Zähler außer Betrieb und Nachfolger: keine Hochrechnung über den Wechsel hinaus', () => {
+  // Umzug Ende Mai: alter Zähler bis 31.05. (10 je Tag), neuer ab 01.06. (10 je Tag)
+  const alt = { id: 'a', kind: 'water', active: false, readings: [rd('2025-12-31', 0), rd('2026-05-31', 1510)] }
+  const neu = { id: 'n', kind: 'water', readings: [rd('2026-06-01', 0), rd('2026-12-31', 2130)] }
+  const altJahr = consumption(alt, '2026-01-01', '2026-12-31')
+  assert.equal(Math.round(altJahr.amount), 1510, 'nicht bis Jahresende hochgerechnet')
+  assert.equal(altJahr.estimated, false)
+  assert.equal(consumption(alt, '2027-01-01', '2027-12-31'), null, 'außer Betrieb: im Folgejahr nichts')
+  const t = yearTotals([alt, neu], 2026)
+  assert.equal(Math.round(t.water.amount), 1510 + 2130, 'Summe ohne Doppelzählung')
+  assert.equal(t.water.meters, 2)
+})
+
+test('Zählertausch: Endstand des alten Zählers wird gegen den Stand davor geprüft', () => {
+  const m = { kind: 'water', readings: [rd('2026-03-31', 1500)] }
+  assert.match(readingProblems(m, { date: '2026-06-30', value: 0, swap: true, old: 150 }, '2026-12-01')[0].text, /Endstand des alten Zählers ist kleiner als der Stand vom 31\.03\.2026/)
+  assert.deepEqual(readingProblems(m, { date: '2026-06-30', value: 0, swap: true, old: 1620 }, '2026-12-01'), [])
+})

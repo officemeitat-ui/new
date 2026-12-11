@@ -100,7 +100,7 @@ async function scan() {
     }
     s.result = { at: new Date().toISOString(), files, groups: groupFiles(files) }
     // geprüft: Hinweise des Wächters sind gesehen, neuer Vergleichsstand
-    remember(WATCH_KEY, { at: s.result.at, files: watchSnapshot(files) })
+    remember(WATCH_KEY, { at: s.result.at, files: snapshotKeeping(files, recall(WATCH_KEY)?.files) })
     remember(ALARM_KEY, null)
   } catch (err) {
     s.error = err.status === 404 ? `Den Ordner „${WZ_BASIS}“ gibt es in der Bibliothek nicht (oder dein Konto sieht ihn nicht).` : err.status === 403 ? `Dein Konto darf den Ordner „${WZ_BASIS}“ nicht lesen.` : err.message
@@ -311,6 +311,7 @@ function view() {
   return `${head}
     <div class="impact-stats tc-stats">${years.slice(0, 3).map((y) => `<div class="stat"><div class="label">Stände ${esc(y)}</div><div class="value">${sumYear(y)}</div><small class="muted">${r.groups.filter((g) => g.jahr === y).length} Listen</small></div>`).join('')}<div class="stat ${missing.length ? 'warn' : 'ok'}"><div class="label">Listen mit Lücken</div><div class="value">${missing.length}</div><small class="muted">in früheren Fassungen mehr da</small></div><div class="stat ${doubles.length ? 'warn' : 'ok'}"><div class="label">Doppelte Listen</div><div class="value">${doubles.length}</div></div></div>
     ${app.testMode ? '<div class="banner warn-banner"><p>Im Testbetrieb wird nur geprüft. Zurückholen geht nur im normalen Betrieb, weil die Wasserzähler-Listen echte Daten sind.</p></div>' : ''}
+    ${r.files.some((f) => !f.stats) ? `<div class="banner warn-banner"><p>${r.files.filter((f) => !f.stats).length} Dateien ließen sich nicht lesen (Netz oder SharePoint ausgelastet) und fehlen in der Tabelle: ${esc(r.files.filter((f) => !f.stats).map((f) => f.path.replace(`${WZ_BASIS}/`, '')).slice(0, 5).join(', '))}. Bitte „Neu prüfen“.</p></div>` : ''}
     <p class="muted">Geprüft ${esc(when(r.at))}: ${r.files.length} Dateien. Zurückholen speichert eine neue Fassung in SharePoint (im Versionsverlauf umkehrbar). Danach im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.${doubles.length ? ' Doppelte Listen werden gegenseitig vervollständigt, beide bleiben liegen.' : ''} Unter „Verlauf“ steht je Fassung, wann und von wem sie gespeichert wurde.</p>
     <div class="table-wrap"><table class="data wzp-table"><thead><tr><th>Ort</th><th>Jahr</th>${QUARTALE.map((q) => `<th class="num">${q}</th>`).join('')}<th>früher mehr da</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     ${offenSection(r)}`
@@ -339,6 +340,13 @@ const remember = (k, v) => {
   }
 }
 // nur Vollzugriff (Büro): der Lauf liest alle Listen samt Vorschaubildern (einige MB) – nicht auf den Handys vor Ort
+/** Stand je Datei; Dateien, die gelistet, aber nicht lesbar sind, behalten ihren letzten Stand. */
+function snapshotKeeping(files, prev = {}) {
+  const now = watchSnapshot(files)
+  for (const f of files) if (!istListe(f.list) && prev?.[f.path]) now[f.path] = prev[f.path]
+  return now
+}
+
 const mayWatch = () => app.store?.kind === 'sharepoint' && !!sp()?.getToken && !app.testMode && (!app.access || !!app.access.all) && !(typeof navigator !== 'undefined' && navigator.connection?.saveData)
 let watching = false
 
@@ -352,7 +360,8 @@ export async function watch({ force = false } = {}) {
     if (!sp().driveId) await app.store.init()
     const files = await listFiles(sp().driveId)
     for (const f of files) f.list = await (f.url ? (sp().fetch || fetch)(f.url) : gq(`/drives/${sp().driveId}/items/${f.id}/content`, { raw: true })).then(asJson).catch(() => null)
-    const now = watchSnapshot(files)
+    // gerade nicht lesbar (Netz, 429/503): letzter Stand gilt weiter, kein „verschwunden“
+    const now = snapshotKeeping(files, last?.files)
     const at = new Date().toISOString()
     const drops = last?.files ? watchDrops(last.files, now) : []
     const doppelt = groupFiles(files)

@@ -8,7 +8,17 @@
 
 export const QUARTALE = ['Q1', 'Q2', 'Q3', 'Q4']
 
-const hatWert = (w) => !!w && (String(w.stand ?? '').trim() !== '' || !!w.grund)
+// Stand als Zahl wie im Werkzeug (zahl): Komma, Tausenderpunkte, Leerzeichen
+const zahlOk = (v) => {
+  const t = String(v ?? '').trim().replace(/\s/g, '')
+  if (!t) return false
+  return Number.isFinite(parseFloat(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t))
+}
+/** Eine Ablesung: Stand (Zahl) oder Grund (Kein Zutritt …). */
+const hatWert = (w) => !!w && (!!w.grund || zahlOk(w.stand))
+/** Belegt wie im Werkzeug (wertGefuellt bzw. bewusst geleert): solche Zeilen werden nie überschrieben. */
+const belegt = (w) => !!w && (hatWert(w) || !!(w.fotos || []).length || !!w.bem || !!w.tausch || !!w.geleert)
+const stelleKey = (s) => `${String(s?.anschrift || '').toLowerCase().replace(/\s+/g, '')}|${String(s?.zaehlerNr || '').replace(/\s+/g, '')}`
 const kopie = (x) => JSON.parse(JSON.stringify(x))
 
 /** Ist das eine Liste der Wasserzähler-Ablesung? */
@@ -21,8 +31,11 @@ export function listStats(l) {
 }
 
 /**
- * Lücken in current aus older füllen: Stände (je Quartal und Zählstelle), die current nicht hat; Zählstellen, die
- * current nicht kennt; Ablesedatum und Ableser eines Quartals, wenn leer. Vorhandenes bleibt unverändert.
+ * Lücken in current aus older füllen: Stände (je Quartal und Zählstelle), die current nicht hat; Ablesedatum und
+ * Ableser eines Quartals, wenn leer und das Quartal nicht korrigiert wurde. Nie überschrieben wird eine Zeile, die im
+ * Werkzeug als belegt gilt – auch nicht eine bewusst geleerte (geleert: Ablesung ins richtige Quartal verschoben).
+ * Zählstellen, die current nicht kennt, kommen nur zurück, wenn sie in older Stände haben und es keine Zählstelle mit
+ * gleicher Anschrift und Zähler-Nr. gibt (eine bewusst gelöschte, leere Zählstelle bleibt weg).
  * Liefert { list (neue Kopie), added { Q1: n, … }, stellen (neu), summe }. herkunft: Text für den Vermerk am Stand.
  */
 export function mergeGaps(current, older, { herkunft = '' } = {}) {
@@ -32,8 +45,10 @@ export function mergeGaps(current, older, { herkunft = '' } = {}) {
   if (!istListe(older)) return { list, added, stellen, summe: 0 }
   list.stellen ||= []
   const ids = new Set(list.stellen.map((s) => s.id))
+  const keys = new Set(list.stellen.map(stelleKey).filter((k) => k !== '|'))
+  const mitStand = (sid) => QUARTALE.some((q) => hatWert(older.runden?.[q]?.werte?.[sid]))
   for (const s of older.stellen || []) {
-    if (!s?.id || ids.has(s.id)) continue
+    if (!s?.id || ids.has(s.id) || !mitStand(s.id) || keys.has(stelleKey(s))) continue
     list.stellen.push(kopie(s))
     ids.add(s.id)
     stellen++
@@ -45,12 +60,12 @@ export function mergeGaps(current, older, { herkunft = '' } = {}) {
     const r = (list.runden[q] ||= { werte: {} })
     r.werte ||= {}
     for (const [sid, w] of Object.entries(alt.werte || {})) {
-      if (!hatWert(w) || hatWert(r.werte[sid])) continue
-      // Fotos der jetzigen Fassung behalten (z. B. Foto da, Stand verloren)
-      r.werte[sid] = { ...kopie(w), ...(r.werte[sid]?.fotos?.length ? { fotos: r.werte[sid].fotos } : {}), ...(herkunft ? { wiederhergestellt: herkunft } : {}) }
+      if (!ids.has(sid) || !hatWert(w) || belegt(r.werte[sid])) continue
+      r.werte[sid] = { ...kopie(w), ...(herkunft ? { wiederhergestellt: herkunft } : {}) }
       added[q]++
     }
-    for (const f of ['datum', 'ableser', 'bemerkung']) if (!r[f] && alt[f]) r[f] = alt[f]
+    // nach einer Korrektur im Werkzeug gilt der Kopf der korrigierten Fassung
+    if (!r.korrigiert) for (const f of ['datum', 'ableser', 'bemerkung']) if (!r[f] && alt[f]) r[f] = alt[f]
   }
   const summe = Object.values(added).reduce((a, b) => a + b, 0)
   return { list, added, stellen, summe }

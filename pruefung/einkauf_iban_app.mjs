@@ -19,7 +19,7 @@ try {
   const data = createDemoData(mondayOf(today))
   const SUP = { id: 'sup1', supplierNo: '70001', name: 'Hygiene-Großhandel Beispiel GmbH', street: 'Industriestraße 4', zip: '5020', city: 'Salzburg', country: 'AT', uid: 'ATU12345675', iban: 'AT611904300234573201', bic: 'BKAUATWW', paymentDays: 30 }
   const inv = (id, number, extra = {}) => ({ id, no: `ER-2026-00${id.slice(-1)}`, supplierId: 'sup1', supplier: { name: SUP.name, address: 'Industriestraße 4\n5020 Salzburg', uid: SUP.uid }, number, date: addDays(today, -5), serviceFrom: addDays(today, -6), text: '20 Kanister Allzweckreiniger', groups: [{ rate: 20, net: 100, vat: 20 }], dueDate: addDays(today, 10), checks: { recipient: true }, payments: [], history: [], ...extra })
-  data.einkauf = { suppliers: [SUP], invoices: [inv('inv1', 'RE-4711'), inv('inv2', 'RE-4712', { ibanOnDoc: 'DE89370400440532013000' })], bankIgnored: {}, sepaRuns: [], settings: {} }
+  data.einkauf = { suppliers: [SUP], invoices: [inv('inv1', 'RE-4711'), inv('inv2', 'RE-4712', { ibanOnDoc: 'DE89370400440532013000' }), inv('inv3', 'RE-4713', { ibanOnDoc: 'DE02120300000000202051' })], bankIgnored: {}, sepaRuns: [], settings: {} }
   const SP = sharepoint({ access: { planners: ['office@cleanos.at'] } })
   SP.seed(splitData(data, []))
   const O = await SP.open(browser, APP, { email: 'office@cleanos.at', name: 'Petra Leitner', errors, hash: '#einkauf' })
@@ -63,9 +63,11 @@ try {
   check('Dialog: Hinweis „noch nicht bestätigt“', /noch nicht bestätigt/.test(await O.text('.modal')))
   await O.page.click('.modal [data-action="ek-iban-ok"]')
   await O.toastWait(/eintragen, wie bestätigt/)
+  await O.page.fill('#es-phone', '+43 662 99 88 77')
   await O.page.fill('#es-iban-how', 'Rückruf bei Frau Muster, Nummer aus dem Vertrag')
   await O.page.click('.modal [data-action="ek-iban-ok"]')
   await O.toastWait(/IBAN-Wechsel bestätigt/)
+  check('Bestätigen: ungespeicherte Eingabe im Dialog bleibt', (await O.page.inputValue('#es-phone')) === '+43 662 99 88 77')
   await O.waitFor(async () => /bestätigt von Petra Leitner/.test(await O.text('.modal')), 5000)
   check('Dialog: „bestätigt von …“', /bestätigt von Petra Leitner: Rückruf bei Frau Muster/.test(await O.text('.modal')))
   await flush()
@@ -97,6 +99,18 @@ try {
     return transferPayments(['inv1', 'inv2'], c.app.data.einkauf, new Date().toISOString().slice(0, 10))
   })
   check('danach Überweisung an die bestätigte IBAN', run2.payments.length === 2 && run2.payments.every((p) => p.iban === 'AT483200000012345864'), JSON.stringify(run2.problems))
+
+  // ------------------------------------------------ 4c. Rechnung mit neuer IBAN: übernehmen → BIC und Bank leer
+  await O.page.evaluate(async () => (await import('/src/ui/context.js')).openModal({ type: 'ek-inv', id: 'inv3' }))
+  await O.page.waitForSelector('.modal .ek-iban #ei-iban-how')
+  await O.page.fill('#ei-iban-how', 'Rückruf beim Lieferanten: neue Bank bestätigt')
+  await O.page.click('.modal [data-action="ek-iban-take"]')
+  await O.toastWait(/BIC und Bank der neuen Bankverbindung bitte/)
+  await flush()
+  await O.waitFor(() => einkauf().suppliers?.[0]?.iban === 'DE02120300000000202051', 15000)
+  const sup = einkauf().suppliers[0]
+  check('Neue IBAN übernommen: BIC und Bank geleert, Wechsel bestätigt vermerkt', sup.iban === 'DE02120300000000202051' && sup.bic === '' && sup.bank === '' && sup.ibanChanges.at(-1).confirmed?.how === 'Rückruf beim Lieferanten: neue Bank bestätigt', JSON.stringify({ iban: sup.iban, bic: sup.bic, bank: sup.bank }))
+  await O.closeModals()
   check('Startseite ohne IBAN-Warnung', !/IBAN prüfen/.test(await O.text('main')))
 
   // ------------------------------------------------ 5. Handy
