@@ -65,8 +65,9 @@ try {
   check('Systemcheck: „Testbetrieb beenden“', /Testbetrieb beenden/.test(await O.text('main [data-action="system-test"]')))
   await O.waitFor(async () => /Testbetrieb\s*aktiv: Ordner Plattform-Test/.test(await O.text('main')), 20000)
   check('Systemcheck: Testbetrieb aktiv', /Testbetrieb\s*aktiv: Ordner Plattform-Test/.test(await O.text('main')))
-  // Beenden speichert erst und lädt dann neu: auf das Neuladen warten, nicht im Klick selbst (sonst Zeitlimit des Klicks)
-  await Promise.all([O.page.waitForNavigation({ timeout: 60000 }), O.page.click('main [data-action="system-test"]', { noWaitAfter: true })])
+  // Beenden speichert erst und lädt dann neu. Die App öffnet nach dem Start von selbst „Zu erledigen“, wenn es neue
+  // Punkte gibt – der Dialog kann genau jetzt über dem Knopf liegen: Aktion direkt auslösen statt klicken
+  await Promise.all([O.page.waitForNavigation({ timeout: 60000 }), O.act('system-test')])
   await O.page.waitForFunction(() => (document.body.innerText || '').includes('Woche planen') || !!document.querySelector('main .section-head'), null, { timeout: 30000 })
   await O.view('week')
   await O.waitFor(async () => /Echt Person 1/.test(await O.text('main')), 20000)
