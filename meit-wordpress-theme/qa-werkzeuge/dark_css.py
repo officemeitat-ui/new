@@ -37,7 +37,7 @@ PROTECTED = {'--cyan', '--cyan-2', '--brand-accent', '--tq-rgb', '--wp--preset--
 TONE_VARS = {'--c', '--tone'}
 # Regeln, deren Bereich ohnehin dunkel gestaltet ist, nicht anfassen.
 # Wellen-Übergänge (meit-shape) stehen als Hand-Regeln in dark-hand.css; kleine Logo-Kacheln bleiben weiß.
-SKIP_SEL = re.compile(r'is-style-section-dark|meit-search|site-nav\.is-open|story-|meit-story|sz--night|meit-chat__head|meit-shape|net-nodes|meit-area__dot|status-panel__mark|radar__mark|meit-cursor')
+SKIP_SEL = re.compile(r'is-style-section-dark|meit-search|site-nav\.is-open|story-|meit-story|sz--night|meit-chat__head|meit-shape|net-nodes|meit-area__dot|status-panel__mark|radar__mark|meit-cursor|meit-brandbox|meit-logovideo|meit-tagline')
 
 TEXT = {'color', 'fill', 'stroke', 'caret-color', 'text-decoration-color', '-webkit-text-fill-color',
         '-webkit-text-stroke-color', 'outline-color', 'text-emphasis-color', 'column-rule-color', 'accent-color'}

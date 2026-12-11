@@ -23,6 +23,10 @@
 	--slate: #46536a;
 	--mist: #f3f7fa;
 	--amber: #f59e0b;
+	/* ME-IT-Orange der bisherigen meit.at; für Schrift die dunkleren Töne (große Schrift 3,6 : 1, kleine 5 : 1 auf Weiß). */
+	--orange: #f79007;
+	--orange-text: #c96f00;
+	--orange-deep: #a85a00;
 	--green: #10b981;
 	--line: rgba(10, 18, 32, 0.09);
 	--line-dark: rgba(255, 255, 255, 0.09);
@@ -2972,3 +2976,218 @@ ul.is-style-todo > li::before {
 .meit-fokus-80 img { object-position: 80% 50%; }
 .meit-fokus-90 img { object-position: 90% 50%; }
 .meit-fokus-100 img { object-position: 100% 50%; }
+
+/* ---------- Logo-Video und ME-IT-Kasten (Startseite, seit 2.40) ----------
+   Wie auf der bisherigen meit.at: links das animierte Logo, rechts ein Kasten in ME-IT-Türkis.
+   Auf Türkis steht dunkle Schrift (8 : 1), weiße Schrift hätte nur 2,3 : 1. */
+
+.meit-brandintro.wp-block-columns {
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: center !important;
+}
+
+.meit-logovideo {
+	position: relative;
+	margin: 0;
+	aspect-ratio: 1112 / 834;
+	border-radius: var(--radius);
+	background: #fbfafd;
+	isolation: isolate;
+}
+.meit-logovideo__still,
+.meit-logovideo__video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	object-fit: contain;
+}
+.meit-logovideo__still {
+	padding: 12% 10%;
+	box-sizing: border-box;
+	background: #fbfafd;
+}
+.meit-logovideo__video {
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity 0.5s var(--ease);
+}
+.meit-logovideo.is-playing .meit-logovideo__video {
+	opacity: 1;
+}
+/* Türkiser, versetzter Rahmen wie bei den Bildern der bisherigen meit.at. */
+.meit-logovideo--frame::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 3px solid var(--cyan);
+	border-radius: var(--radius);
+	transform: translate(14px, 14px);
+	pointer-events: none;
+}
+.meit-logovideo--frame {
+	margin: 0 14px 14px 0;
+	box-shadow: 0 24px 50px -30px rgba(0, 98, 110, 0.45);
+}
+.meit-logovideo__toggle {
+	position: absolute;
+	right: 0.75rem;
+	bottom: 0.75rem;
+	padding: 0.35rem 0.8rem;
+	border: 1px solid rgba(10, 18, 32, 0.18);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.9);
+	color: #0a1220;
+	font: 600 0.8rem/1.2 var(--font-display);
+	cursor: pointer;
+}
+.meit-logovideo__toggle:focus-visible {
+	outline: 3px solid #007a87;
+	outline-offset: 2px;
+}
+
+.meit-brandbox {
+	position: relative;
+	padding: clamp(1.6rem, 4vw, 2.75rem) !important;
+	border-radius: var(--radius);
+	/* Volles Logo-Türkis als Fläche, wie der Kasten „Unsere Leistungen“ der bisherigen meit.at. */
+	background: #00bcd4;
+	color: #0a1220;
+	overflow: hidden;
+}
+/* Das Power-Zeichen aus dem Logo, groß und hell im Hintergrund. */
+.meit-brandbox::after {
+	content: "";
+	position: absolute;
+	right: -3.5rem;
+	bottom: -3.5rem;
+	width: 13rem;
+	height: 13rem;
+	border: 1.1rem solid rgba(255, 255, 255, 0.22);
+	border-top-color: transparent;
+	border-radius: 50%;
+	transform: rotate(-20deg);
+	pointer-events: none;
+}
+.meit-brandbox > * {
+	position: relative;
+	z-index: 1;
+	margin: 0 !important;
+}
+.meit-brandbox > * + * {
+	margin-top: 0.7rem !important;
+}
+.meit-brandbox h2 {
+	color: #0a1220 !important;
+	-webkit-text-fill-color: currentColor;
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	line-height: 1.15;
+}
+.meit-brandbox h2::after {
+	content: none !important;
+}
+.meit-brandbox .meit-answer__label {
+	margin-top: 1.1rem !important;
+	color: #0a1220;
+	opacity: 0.8;
+}
+.meit-brandbox p:not(.meit-answer__label):not(.meit-tagline) {
+	font-size: clamp(1.02rem, 1.35vw, 1.15rem);
+	line-height: 1.65;
+	color: #0a1220;
+}
+.meit-brandbox a {
+	color: #0a1220;
+}
+/* Leistungen: fette Link-Liste wie auf der bisherigen meit.at, am breiten Bildschirm zweispaltig. */
+.meit-brandbox .meit-brandbox__sub {
+	margin-top: 1.4rem !important;
+	padding-top: 1.1rem;
+	border-top: 1px solid rgba(10, 18, 32, 0.2);
+	color: #0a1220 !important;
+	-webkit-text-fill-color: currentColor;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.meit-brandbox .meit-brandbox__sub::after {
+	content: none !important;
+}
+.meit-brandbox__list.wp-block-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.15rem 1.5rem;
+	margin-top: 0.6rem !important;
+	padding: 0;
+	list-style: none;
+}
+.meit-brandbox__list li {
+	margin: 0;
+	padding: 0;
+}
+.meit-brandbox__list li::before,
+.meit-brandbox__list li::marker {
+	content: none;
+}
+.meit-brandbox__list a {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.45rem;
+	padding: 0.28rem 0;
+	color: #0a1220;
+	font-family: var(--font-display);
+	font-size: clamp(1rem, 1.25vw, 1.1rem);
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: none;
+}
+.meit-brandbox__list a::after {
+	content: "→";
+	font-weight: 600;
+	opacity: 0;
+	transform: translateX(-0.3rem);
+	transition: opacity 0.2s, transform 0.2s;
+}
+.meit-brandbox__list a:hover,
+.meit-brandbox__list a:focus-visible {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+.meit-brandbox__list a:hover::after,
+.meit-brandbox__list a:focus-visible::after {
+	opacity: 1;
+	transform: none;
+}
+.meit-brandbox a:focus-visible {
+	outline: 3px solid #0a1220;
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+.meit-tagline {
+	margin-top: 1.2rem !important;
+	padding-top: 1rem;
+	border-top: 1px solid rgba(10, 18, 32, 0.18);
+	font-family: var(--font-display);
+	font-size: clamp(1rem, 1.6vw, 1.2rem) !important;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: #0a1220;
+}
+
+@media (max-width: 560px) {
+	.meit-brandbox__list.wp-block-list {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 781px) {
+	.meit-logovideo--frame {
+		margin: 0 10px 10px 0;
+	}
+	.meit-logovideo--frame::before {
+		transform: translate(10px, 10px);
+	}
+}

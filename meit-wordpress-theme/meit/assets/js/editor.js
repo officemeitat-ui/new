@@ -706,6 +706,28 @@
 		},
 		{ html: false, align: ['full'] });
 
+	dynamicBlock('meit/logo-video', 'Logo-Video (animiertes ME-IT-Logo)', 'format-video',
+		'Das animierte ME-IT-Logo der bisherigen Startseite. Welches Video, legen Sie im Customizer unter „ME-IT SEO & Effekte“ → „Logo-Video“ fest (leer: das neueste Video der Mediathek mit „logo“ im Titel). Spielt ohne Ton, sobald es ins Bild kommt; im Editor und bei „Animationen aus“ steht das Logo als Bild da.',
+		{
+			loop: { type: 'boolean', default: false },
+			frame: { type: 'boolean', default: true }
+		},
+		function (props) {
+			var a = props.attributes;
+			return el(Fragment, null,
+				el(c.ToggleControl, {
+					label: 'Endlos wiederholen', checked: !!a.loop,
+					help: a.loop ? 'Läuft in Schleife, mit Knopf zum Anhalten.' : 'Spielt einmal und bleibt auf dem fertigen Logo stehen. Kommt es wieder ins Bild, spielt es noch einmal.',
+					onChange: function (v) { props.setAttributes({ loop: v }); }
+				}),
+				el(c.ToggleControl, {
+					label: 'Türkiser Rahmen (wie auf der bisherigen meit.at)', checked: a.frame !== false,
+					onChange: function (v) { props.setAttributes({ frame: v }); }
+				})
+			);
+		},
+		{ html: false });
+
 	/* ---------- Erlebnis-Bausteine (inc/erlebnis.php) ---------- */
 
 	var setter = function (props) { return function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; }; };

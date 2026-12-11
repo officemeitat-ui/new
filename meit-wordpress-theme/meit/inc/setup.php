@@ -72,6 +72,10 @@ add_action(
 		// Heller Stil, oder Besucher dürfen umschalten (dann braucht es beide Stile).
 		if ( meit_is_light() || 'off' !== meit_scheme_mode() ) {
 			wp_enqueue_style( 'meit-light', MEIT_URI . '/assets/css/light.css', array( 'meit-main' ), meit_asset_version( 'assets/css/light.css' ) );
+			// ME-IT-Farben kräftig (seit 2.40): Türkis und Orange wie die bisherige meit.at.
+			if ( meit_brand_strong() ) {
+				wp_enqueue_style( 'meit-brand', MEIT_URI . '/assets/css/brand.css', array( 'meit-light' ), meit_asset_version( 'assets/css/brand.css' ) );
+			}
 		}
 
 		wp_enqueue_script(
@@ -284,6 +288,9 @@ add_filter(
 	function ( $classes ) {
 		if ( meit_is_light() ) {
 			$classes[] = 'meit-light';
+		}
+		if ( meit_brand_strong() ) {
+			$classes[] = 'meit-brand';
 		}
 		if ( is_singular() ) {
 			$style     = meit_hero_style( get_queried_object_id() );

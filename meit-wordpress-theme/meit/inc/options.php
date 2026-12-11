@@ -58,6 +58,7 @@ function meit_defaults() {
 		'schema'         => true,
 		'cta_band'       => true,
 		'color_style'    => 'light',
+		'brand_colors'   => 'strong',
 		'color_switch'   => 'switch',
 		'effects'        => true,
 		'smooth_scroll'  => true,
@@ -68,6 +69,7 @@ function meit_defaults() {
 		'tdm_reserve'    => false,
 		'closed_dates'   => '',
 		'hero_video'     => 0,
+		'logo_video'     => 0,
 		'hero_card'      => 'check',
 		'og_image'       => '',
 	);
@@ -92,6 +94,16 @@ function meit_opt( $key ) {
  */
 function meit_is_light() {
 	return (bool) apply_filters( 'meit_light_style', 'dark' !== meit_opt( 'color_style' ) );
+}
+
+/**
+ * ME-IT-Farben kräftig (Türkis, Orange wie die bisherige meit.at)? Nur im hellen Farbstil.
+ * Filter `meit_brand_colors` (true/false) für Sonderfälle.
+ *
+ * @return bool
+ */
+function meit_brand_strong() {
+	return (bool) apply_filters( 'meit_brand_colors', 'soft' !== meit_opt( 'brand_colors' ) );
 }
 
 /**
@@ -222,6 +234,26 @@ add_action(
 		);
 
 		$wp_customize->add_setting(
+			'meit_logo_video',
+			array(
+				'default'           => 0,
+				'sanitize_callback' => 'absint',
+			)
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Media_Control(
+				$wp_customize,
+				'meit_logo_video',
+				array(
+					'label'       => __( 'Logo-Video (Block „Logo-Video“, Startseite)', 'meit' ),
+					'description' => __( 'Das animierte ME-IT-Logo neben „Kurz gesagt“ auf der Startseite. Leer lassen: Dann nimmt die Website das neueste Video aus der Mediathek, dessen Titel „logo“ enthält (das Logo-Video der bisherigen Startseite). Spielt ohne Ton, erst wenn es ins Bild kommt; bei „Animationen aus“ steht das Logo als Bild da.', 'meit' ),
+					'section'     => 'meit_features',
+					'mime_type'   => 'video',
+				)
+			)
+		);
+
+		$wp_customize->add_setting(
 			'meit_hours_text',
 			array(
 				'default'           => $defaults['hours_text'],
@@ -329,6 +361,29 @@ add_action(
 				'choices'     => array(
 					'light' => __( 'Hell (empfohlen)', 'meit' ),
 					'dark'  => __( 'Dunkel', 'meit' ),
+				),
+			)
+		);
+
+		$wp_customize->add_setting(
+			'meit_brand_colors',
+			array(
+				'default'           => $defaults['brand_colors'],
+				'sanitize_callback' => static function ( $value ) {
+					return 'soft' === $value ? 'soft' : 'strong';
+				},
+			)
+		);
+		$wp_customize->add_control(
+			'meit_brand_colors',
+			array(
+				'label'       => __( 'Farbstärke (heller Farbstil)', 'meit' ),
+				'description' => __( 'Kräftig: ME-IT-Türkis und Orange wie auf der bisherigen meit.at, türkise Überschriften, runde türkise Symbole, türkise Rahmen um Fotos. Sanft: ruhiger, mit weniger Farbe (so wie bis Version 2.39). Alle Schriften bleiben in beiden Fällen gut lesbar.', 'meit' ),
+				'section'     => 'meit_features',
+				'type'        => 'radio',
+				'choices'     => array(
+					'strong' => __( 'ME-IT-Farben kräftig (empfohlen)', 'meit' ),
+					'soft'   => __( 'Sanft', 'meit' ),
 				),
 			)
 		);

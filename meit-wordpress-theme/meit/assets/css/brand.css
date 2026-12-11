@@ -1,0 +1,219 @@
+/*
+ * ME-IT – „ME-IT-Farben kräftig“ (Standard ab 2.40, Customizer → „ME-IT SEO & Effekte“ → „Farbstärke“).
+ * Liegt über dem hellen Farbstil und bringt die Farben der bisherigen meit.at zurück:
+ * volles ME-IT-Türkis, türkise Abschnitts-Überschriften, Orange als Akzent, runde türkise Symbole
+ * und versetzte türkise Rahmen um Fotos.
+ *
+ * Alle Regeln hängen an .meit-light.meit-brand (beides Klassen am <body>). In der dunklen Ansicht
+ * und bei „Sanft“ greift nichts davon. Im Block-Editor wird .meit-light.meit-brand durch
+ * .editor-styles-wrapper ersetzt.
+ *
+ * Lesbarkeit (WCAG AA, gemessen auf Weiß / Hellgrau / Helltürkis):
+ * - Überschriften in Türkis #0097a7: 3,5 / 3,3 / 3,1 : 1, nur für große Schrift (ab 24 px) verwendet.
+ * - Hervorhebungen in Orange #c96f00: 3,6 / 3,4 / 3,3 : 1, ebenfalls nur große Schrift.
+ * - Dachzeilen (kleine Schrift) in dunklem Orange #a85a00: 5,1 / 4,7 / 4,6 : 1.
+ * - Auf Türkis-Flächen steht dunkle Schrift (8 : 1), nie weiße (2,3 : 1).
+ * - Seitenkopf-Hervorhebung: Verlauf #00818f → #0097a7, mindestens 3,1 : 1 (große Schrift).
+ */
+
+.meit-light.meit-brand {
+	--cyan: var(--brand-accent, #00bcd4);
+	--cyan-2: #00ced4;
+	--wp--preset--color--cyan: var(--cyan);
+	--tq-rgb: 0, 188, 212;
+	--brand-head: #0097a7;
+}
+
+/* ---------- Seitenkopf: Hervorhebung heller, näher am Logo-Türkis ---------- */
+
+.meit-light.meit-brand .hero__title em .wi,
+.meit-light.meit-brand .hero__title .hl {
+	background-image: linear-gradient(100deg, #00818f 10%, #0097a7 50%, #00818f 90%);
+}
+
+/* ---------- Überschriften: Türkis wie auf der bisherigen meit.at ---------- */
+
+.meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-spot, .meit-zoom-statement, .cta-band, .meit-l3d, .story, .meit-story, .hero) h2) {
+	color: var(--brand-head);
+}
+/* Hervorgehobene Wörter in diesen Überschriften: Orange statt Türkis-Verlauf. */
+.meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-zoom-statement, .cta-band) h2) em {
+	background: none;
+	color: var(--orange-text);
+	-webkit-text-fill-color: currentColor;
+}
+
+/* ---------- Dachzeilen: dunkles ME-IT-Orange ---------- */
+
+.meit-light.meit-brand .entry-content .eyebrow:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-spot, .cta-band) .eyebrow),
+.meit-light.meit-brand .article .eyebrow {
+	color: var(--orange-deep);
+}
+
+/* ---------- Symbole: runde Kacheln in vollem Türkis ---------- */
+
+.meit-light.meit-brand [class*="meit-icon-"]::before {
+	border-radius: 50%;
+}
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+	.meit-light.meit-brand [class*="meit-icon-"]::before {
+		background-image: linear-gradient(135deg, #00c9dc, #00a9be);
+	}
+}
+
+/* ---------- Nummern (Ablauf, Leistungsliste): Orange ---------- */
+
+.meit-light.meit-brand .meit-steps > .is-style-card::before {
+	background: linear-gradient(135deg, var(--orange-text), #e08a1e);
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+.meit-light.meit-brand .meit-biglist__num {
+	color: var(--orange-deep);
+}
+
+/* ---------- Fotos: versetzter türkiser Rahmen wie auf der bisherigen meit.at ---------- */
+
+.meit-light.meit-brand .entry-content .meit-photo {
+	position: relative;
+	isolation: isolate;
+}
+.meit-light.meit-brand .entry-content .meit-photo img {
+	position: relative;
+	border-radius: var(--radius);
+}
+.meit-light.meit-brand .entry-content .meit-photo::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 3px solid var(--cyan);
+	border-radius: var(--radius);
+	transform: translate(14px, 14px);
+	pointer-events: none;
+}
+/* Mit Bild-Bühne (Fotos mit Vergrößern-Knopf und Effekten): Der Rahmen sitzt an der Bühne, bewegt sich
+   mit dem Bild und gleitet beim Erscheinen hinter dem Foto hervor. Die Sucher-Ecken entfallen,
+   damit es nicht doppelt wirkt. Ohne Effekte steht der Rahmen gleich da. */
+.meit-light.meit-brand .entry-content .meit-photo.meit-shot::before {
+	content: none;
+}
+.meit-light.meit-brand .meit-photo .meit-shot__corners {
+	display: none;
+}
+.meit-light.meit-brand .meit-photo .meit-shot__stage {
+	isolation: isolate;
+}
+.meit-light.meit-brand .meit-photo .meit-shot__stage::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 3px solid var(--cyan);
+	border-radius: var(--radius);
+	opacity: 0;
+	transform: none;
+	transition: opacity 0.4s ease 0.6s, transform 0.9s var(--ease-expo, ease) 0.6s;
+	pointer-events: none;
+}
+.meit-light.meit-brand .meit-photo.is-shot-in .meit-shot__stage::before,
+html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
+	opacity: 1;
+	transform: translate(14px, 14px);
+}
+.meit-light.meit-brand .meit-person__media::before {
+	inset: 0;
+	background: none;
+	border: 3px solid var(--cyan);
+	opacity: 1;
+	transform: translate(16px, 16px);
+}
+
+/* ---------- Helle Abschnitte: ein Hauch mehr Türkis ---------- */
+
+.meit-light.meit-brand .is-style-section-mist {
+	background-color: #eef8fa;
+}
+.meit-light.meit-brand .meit-answer {
+	border-color: rgba(0, 188, 212, 0.45);
+	border-left: 5px solid var(--cyan);
+}
+.meit-light.meit-brand .meit-answer .meit-answer__label {
+	color: var(--orange-deep);
+}
+
+/* ---------- Abschluss „Reden wir über Ihre IT.“: volles Logo-Türkis ----------
+   Wie die türkisen Kästen der bisherigen meit.at. Schrift und Knöpfe dunkel, Kontaktkarten weiß. */
+
+.meit-light.meit-brand .cta-band {
+	--calm-mark: linear-gradient(transparent 62%, rgba(255, 255, 255, 0.62) 62%, rgba(255, 255, 255, 0.62) 92%, transparent 92%);
+	background: #00bcd4;
+	color: #0a1220;
+}
+.meit-light.meit-brand .cta-band__glow {
+	background:
+		radial-gradient(45% 60% at 85% 8%, rgba(255, 255, 255, 0.3), transparent 70%),
+		radial-gradient(40% 55% at 0% 100%, rgba(0, 120, 135, 0.2), transparent 70%);
+}
+.meit-light.meit-brand .cta-band__ring {
+	color: rgba(255, 255, 255, 0.38);
+}
+.meit-light.meit-brand .cta-band .eyebrow,
+.meit-light.meit-brand .cta-band__title,
+.meit-light.meit-brand .cta-band__title em,
+.meit-light.meit-brand .cta-band p {
+	color: #0a1220;
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light.meit-brand .cta-band :focus-visible {
+	outline-color: #0a1220;
+}
+.meit-light.meit-brand .cta-band__circle:hover {
+	background: #fff;
+	color: #0a1220;
+}
+.meit-light.meit-brand .cta-band .btn--ghost,
+.meit-light.meit-brand .cta-band .btn--ghost-dark {
+	border-color: rgba(10, 18, 32, 0.45);
+}
+.meit-light.meit-brand .cta-band .btn--ghost:hover,
+.meit-light.meit-brand .cta-band .btn--ghost-dark:hover {
+	border-color: #0a1220;
+	background: rgba(255, 255, 255, 0.3);
+}
+.meit-light.meit-brand .cta-band__facts {
+	border-color: rgba(10, 18, 32, 0.18);
+}
+.meit-light.meit-brand .cta-fact {
+	border-color: transparent;
+	background: rgba(255, 255, 255, 0.94);
+	box-shadow: 0 12px 30px -20px rgba(0, 60, 70, 0.55);
+}
+.meit-light.meit-brand .cta-fact--static {
+	background: rgba(255, 255, 255, 0.82);
+}
+.meit-light.meit-brand a.cta-fact:hover,
+.meit-light.meit-brand button.cta-fact:hover {
+	border-color: #fff;
+	background: #fff;
+}
+.meit-light.meit-brand .cta-band__waves i {
+	border-color: rgba(10, 18, 32, 0.35);
+}
+.meit-light.meit-brand .meit-open--cta {
+	border-color: rgba(10, 18, 32, 0.18);
+	background: rgba(255, 255, 255, 0.55);
+}
+
+@media (max-width: 781px) {
+	.meit-light.meit-brand .entry-content .meit-photo::before {
+		transform: translate(10px, 10px);
+	}
+	.meit-light.meit-brand .entry-content .meit-photo {
+		margin-right: 10px;
+	}
+	.meit-light.meit-brand .meit-photo.is-shot-in .meit-shot__stage::before,
+	html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
+		transform: translate(10px, 10px);
+	}
+}

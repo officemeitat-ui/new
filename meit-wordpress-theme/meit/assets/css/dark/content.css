@@ -3,6 +3,7 @@
  * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
 @media screen {
 html[data-scheme="dark"] {
+	--orange-text: #f2b05f;
 	--shadow-soft: 0 10px 40px -12px rgba(255, 255, 255, 0.198);
 }
 :where(html[data-scheme="dark"]) .eyebrow {

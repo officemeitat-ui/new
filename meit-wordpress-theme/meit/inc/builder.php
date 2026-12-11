@@ -222,6 +222,11 @@ add_filter(
 			$light = (string) file_get_contents( MEIT_DIR . '/assets/css/light.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			$light = str_replace( array( '.fx .meit-light', '.meit-light.fx', '.meit-light' ), array( '.editor-styles-wrapper', '.editor-styles-wrapper', '.editor-styles-wrapper' ), $light );
 			$settings['styles'][] = array( 'css' => $light );
+			if ( meit_brand_strong() && is_readable( MEIT_DIR . '/assets/css/brand.css' ) ) {
+				$brand                = (string) file_get_contents( MEIT_DIR . '/assets/css/brand.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				// Im Editor gibt es kein .entry-content: Überschriften, Fotos usw. direkt im Editor-Bereich färben.
+				$settings['styles'][] = array( 'css' => str_replace( array( '.meit-light.meit-brand .entry-content ', '.meit-light.meit-brand' ), array( '.editor-styles-wrapper ', '.editor-styles-wrapper' ), $brand ) );
+			}
 		}
 		return $settings;
 	}

@@ -459,6 +459,36 @@ function meit_b_answer( $html ) {
 }
 
 /**
+ * ME-IT-Kasten in Türkis (wie der Leistungskasten der bisherigen meit.at): Überschrift,
+ * „Kurz gesagt“-Antwort (für Leser, Google, KI-Suchen und den Chat), darunter die Leistungen
+ * als fette Link-Liste und optional der Logo-Slogan.
+ * $links = [ [ Text, URL ], … ]. Das Label „Kurz gesagt“ muss direkt vor der Antwort stehen
+ * (inc/chat.php liest den Absatz nach meit-answer__label).
+ */
+function meit_b_brandbox( $title, $answer, $links = array(), $tagline = '' ) {
+	$items = array();
+	foreach ( (array) $links as $l ) {
+		$items[] = '<a href="' . $l[1] . '">' . $l[0] . '</a>';
+	}
+	return meit_b_group(
+		array_filter(
+			array(
+				meit_b_h( $title, 2 ),
+				meit_b_p( 'Kurz gesagt', 'meit-answer__label' ),
+				meit_b_p( $answer ),
+				$items ? meit_b_h( 'Unsere Leistungen', 3, 'meit-brandbox__sub' ) : '',
+				$items ? meit_b_list( $items, 'meit-brandbox__list' ) : '',
+				$tagline ? meit_b_p( $tagline, 'meit-tagline' ) : '',
+			)
+		),
+		array(
+			'layout' => 'flow',
+			'class'  => 'meit-brandbox',
+		)
+	);
+}
+
+/**
  * Tipp von Michael: persönlicher, praktischer Rat mit Porträt.
  */
 function meit_b_tip( $html, $title = 'Mein Tipp' ) {

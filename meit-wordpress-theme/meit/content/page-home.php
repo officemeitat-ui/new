@@ -22,11 +22,40 @@ return array(
 	'content' => meit_b_join(
 		// Laufschrift direkt unter dem Seitenkopf.
 		meit_b_ticker( 'IT-Betreuung · Cyber Security · Backup & Recovery · Microsoft 365 · Netzwerk & WLAN · Telefonie · Hallein · Tennengau · Salzburg' ),
-		// Kurz gesagt. Die Problem-Karten („IT-Probleme kosten mehr, als man denkt“) stehen seit 2.26.5 auf „Dienstleistungen“.
+		// Logo-Video der bisherigen meit.at neben dem türkisen ME-IT-Kasten mit „Kurz gesagt“ und den Leistungen (seit 2.40).
+		// Die Problem-Karten („IT-Probleme kosten mehr, als man denkt“) stehen seit 2.26.5 auf „Dienstleistungen“.
 		meit_b_section(
 			array(
-				meit_b_answer( 'ME-IT ist ein IT-Dienstleister aus Hallein. Wir übernehmen für kleine und mittlere Betriebe, Ordinationen und Privatkunden in Salzburg und im Tennengau die laufende IT-Betreuung: Updates, Backups, IT-Sicherheit, Microsoft 365, Server, Netzwerk und Telefonie. Sie haben dabei einen festen Ansprechpartner statt einer Hotline.' ),
-			)
+				meit_b_columns(
+					array(
+						array( meit_b_dynamic( 'meit/logo-video' ), '48%' ),
+						array(
+							meit_b_brandbox(
+								'Ihr IT-Dienstleister aus Hallein',
+								'ME-IT ist ein IT-Dienstleister aus Hallein. Wir betreuen die IT von kleinen und mittleren Betrieben, Ordinationen und Privatkunden in Salzburg und im Tennengau, mit einem festen Ansprechpartner statt einer Hotline.',
+								// Die Leistungen wie im Kasten der bisherigen meit.at, jeweils mit Link zur Seite.
+								array(
+									array( 'IT-Betreuung & IT-Support', meit_c_url( 'services' ) ),
+									array( 'IT-Sicherheit & Firewall', meit_c_url( 'securepoint-firewall-it-security' ) ),
+									array( 'EDR, MDR & SOC', meit_c_url( 'edr-mdr-soc' ) ),
+									array( 'Microsoft 365 & Cloud', meit_c_url( 'windows-server-office-365' ) ),
+									array( 'Backup & Datensicherung', meit_c_url( 'cloud-backup-disaster-recovery' ) ),
+									array( 'Server & Virtualisierung', meit_c_url( 'virtualisierung' ) ),
+									array( 'Netzwerk & WLAN', meit_c_url( 'netzwerk-wlan-loesungen' ) ),
+									array( 'Telefonanlagen & VoIP', meit_c_url( 'voip-video-kommunikation' ) ),
+									array( 'Drucker & Plotter', meit_c_url( 'drucker-plotter-service-hallein-salzburg' ) ),
+									array( 'Videoüberwachung', meit_c_url( 'videoueberwachung-zuhause' ) ),
+								)
+							),
+							'52%',
+						),
+					),
+					'meit-brandintro'
+				),
+			),
+			'',
+			'',
+			'kurz-gesagt'
 		),
 		// Satz-Wegweiser: „Ich suche IT-Hilfe für … und brauche …“ (neu in 2.37).
 		meit_b_section( meit_b_dynamic( 'meit/wegweiser', array( 'align' => 'wide' ) ) ),
