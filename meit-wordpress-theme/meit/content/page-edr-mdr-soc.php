@@ -19,7 +19,7 @@ $meit_contact = meit_c_url( 'contact' );
  */
 $meit_sources = array(
 	1  => array( 'Bundeskriminalamt: Cybercrime Report 2025 (veröffentlicht 2026)', 'https://www.bundeskriminalamt.at/306/files/307-2026-ccr-2025-a4-v20260812-bf.pdf' ),
-	2  => array( 'Bundesministerium für Inneres: Bericht Cybersicherheit für das Jahr 2025', 'https://www.bmi.gv.at/504/berichte/139_2026_cybersicherheitsbericht_2025_v20260527_bf.pdf' ),
+	2  => array( 'Bundesministerium für Inneres: Bericht Cybersicherheit für das Jahr 2025', 'https://www.bundesamt-cybersicherheit.gv.at/401/files/139-2026-cybersicherheitsbericht-2025-v20260527-bf.pdf' ),
 	3  => array( 'KPMG Österreich / Kuratorium Sicheres Österreich: Cybersecurity in Österreich 2026', 'https://kpmg.com/at/de/media/press-releases/2026/kpmg-cybersecurity-studie-2026.html' ),
 	4  => array( 'Österreichische Datenschutzbehörde: Tätigkeitsbericht 2025', 'https://dsb.gv.at/sites/site0344/media/downloads/taetigkeitsbericht_2025_v4.pdf' ),
 	5  => array( 'Verizon: 2026 Data Breach Investigations Report (DBIR)', 'https://www.verizon.com/business/resources/reports/dbir/' ),

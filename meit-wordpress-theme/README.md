@@ -652,6 +652,11 @@ E-Mail an die Firmenadresse. Bitte einmal testen – wenn WordPress keine Mails 
 
 ## Vor dem Livegang bitte prüfen
 
+- **Logo-Video ohne Wasserzeichen (offen)**: Die Datei ME-IT_Log_Animation.mp4 zeigt unten rechts blass „MiniMax | Hailuo AI“.
+  Eine Fassung ohne Wasserzeichen liegt bereits in der WordPress-Mediathek und muss noch gesucht werden. Danach im Customizer →
+  „ME-IT SEO & Effekte“ → „Logo-Video“ genau diese Datei auswählen. Ohne Auswahl nimmt der Block automatisch das neueste Video,
+  dessen Titel oder Dateiname „logo“ oder „Log-Animation“ enthält, und das kann die Fassung mit Wasserzeichen sein.
+  Zur Kontrolle auf der Startseite das Video bis zum Ende laufen lassen und die rechte untere Ecke ansehen.
 - **EDR/MDR/SOC**: Der Text ist herstellerneutral. Bitte ergänzen bzw. bestätigen:
   - welcher Partner das 24/7-SOC stellt
   - welche Systeme abgedeckt sind
