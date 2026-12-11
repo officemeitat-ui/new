@@ -115,7 +115,23 @@ html[data-scheme="dark"] body.meit-natur,
 	.post-topics a,
 	.nav-links .page-numbers,
 	.meit-tabs__list,
-	.meit-tabs__tab
+	.meit-tabs__tab,
+	/* Knöpfe und Auswahl-Felder in den Selbsttests und Abschnitten */
+	.meit-anfrage__urgent-links .meit-anfrage__call,
+	.meit-cyb__btn,
+	.meit-wort__next,
+	.meit-pf-offer__btn,
+	.meit-pf__chip,
+	.meit-phish__next,
+	.meit-pw__btn,
+	.meit-nis2__next,
+	.meit-mc__copy,
+	.meit-lc__opt,
+	.meit-cw__chip,
+	.meit-cw__chip span,
+	.meit-bk__chip span,
+	.meit-ausfall__chip span,
+	.meit-sch__tab
 ) {
 	border-radius: 6px;
 }
