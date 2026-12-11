@@ -4,6 +4,7 @@
 //     Verlauf je Liste (Fassungen, wer, Stände je Quartal); Bericht als CSV ohne Anschriften.
 //  2. „Alles zurückholen“ (zweimal, Bestätigung) → PUT mit If-Match; Stände ergänzt, vorhandener (korrigierter) Stand
 //     unverändert, Vermerk „wiederhergestellt“; doppelte Liste ebenfalls vervollständigt; danach keine Lücke mehr.
+//  2b. Offene Ablesungen je Jahr/Quartal: vorher 4 fehlen + 8 zurückholbar, danach nur Q4; Filter, PDF und CSV.
 //  3. Liste ohne Lücke (2025): kein Knopf. Ordner „Fotos“ wird nicht gelesen.
 //  4. Handy 390 px ohne Querscrollen.
 // Port 19917.
@@ -86,6 +87,15 @@ try {
   const csv = await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8')
   check('Bericht (CSV): je Datei und Fassung, ohne Anschriften', /Ort;"?Jahr/.test(csv.replace(/"/g, '')) && /Musterort;2026;EBG\/Musterort\/Ablesung_Musterort_2026\.json;2\.0/.test(csv.replace(/"/g, '')) && !/Musterweg/.test(csv), csv.slice(0, 200))
 
+  // ------------------------------------------------ 1b. Offene Ablesungen 2026 (vor dem Zurückholen)
+  await O.page.selectOption('#wzp-offen-jahr', '2026')
+  await O.waitFor(async () => /Offene Ablesungen/.test(await O.text('main .wzp-offen-sec')), 5000)
+  const off1 = await O.text('main .wzp-offen-sec .impact-stats')
+  check('Offen 2026: 4 fehlen (Q4), 8 zurückholbar (Q2, Q3)', /Fehlen 4/.test(off1) && /Zurückholbar 8/.test(off1), off1)
+  await O.page.click('main .wzp-offen summary')
+  const det = await O.text('main .wzp-offen')
+  check('je Zählstelle: Quartal, Objekt-Nr., Anschrift, Zähler-Nr., Grund', /Q4 900001 Musterweg 1 X1000 fehlt/.test(det) && /Q2 900001 Musterweg 1 X1000 zurückholen/.test(det), det.slice(0, 300))
+
   // ------------------------------------------------ 2. Alles zurückholen
   await O.page.click('main [data-action="wzp-all"]')
   await O.waitFor(async () => /Wirklich alles zurückholen/.test(await O.text('main .section-head')), 5000)
@@ -102,6 +112,21 @@ try {
   check('Meldung mit Hinweis auf „Jetzt abgleichen“', /Jetzt abgleichen/.test(await O.text('#toast')), await O.text('#toast'))
   const row2 = await O.text(`${ROW}:first-child`)
   check('danach: keine Lücke mehr, „zurückgeholt“, kein Knopf', /\d+ zurückgeholt/.test(row2) && !(await O.page.$(`${ROW}:first-child [data-action="wzp-repair"]`)) && !(await O.page.$('main [data-action="wzp-all"]')), row2.slice(0, 300))
+
+  // ------------------------------------------------ 2b. Offene danach, nur Q4, PDF und CSV für die Ableser
+  const off2 = await O.text('main .wzp-offen-sec .impact-stats')
+  check('nach dem Zurückholen: nur noch Q4 fehlt (4), nichts zurückholbar', /Fehlen 4/.test(off2) && /Zurückholbar 0/.test(off2), off2)
+  await O.page.selectOption('#wzp-offen-q', 'Q2')
+  await O.waitFor(async () => /fehlt kein Stand/.test(await O.text('main .wzp-offen-sec')), 5000)
+  check('Filter Q2: vollständig', /Für 2026 Q2 fehlt kein Stand/.test(await O.text('main .wzp-offen-sec')))
+  await O.page.selectOption('#wzp-offen-q', '')
+  await O.page.waitForSelector('main [data-action="wzp-offen-pdf"]')
+  const [pdf] = await Promise.all([O.page.waitForEvent('download', { timeout: 20000 }), O.page.click('main [data-action="wzp-offen-pdf"]')])
+  const pdfBuf = await (await import('node:fs/promises')).readFile(await pdf.path())
+  check('Liste als PDF', pdf.suggestedFilename() === 'Wasserzaehler_offen_2026.pdf' && pdfBuf.slice(0, 5).toString() === '%PDF-' && pdfBuf.length > 2000, `${pdf.suggestedFilename()} ${pdfBuf.length}`)
+  const [c2] = await Promise.all([O.page.waitForEvent('download', { timeout: 10000 }), O.page.click('main [data-action="wzp-offen-csv"]')])
+  const offCsv = (await (await import('node:fs/promises')).readFile(await c2.path(), 'utf8')).replace(/"/g, '')
+  check('Liste als CSV mit Anschrift und Zähler-Nr.', /Musterort;;Q4;900001;Musterweg 1;X1000;;fehlt/.test(offCsv) && offCsv.split('\n').length === 5, offCsv.slice(0, 200))
 
   // ------------------------------------------------ 3. 2025 ohne Lücke
   const r2025 = await O.text(`${ROW}:last-child`)

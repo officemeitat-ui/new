@@ -427,7 +427,7 @@ lazy(BUERO, {
       text: 'Listen der Wasserzähler-Ablesung in SharePoint prüfen, Fehlendes aus früheren Fassungen zurückholen',
     },
   ],
-  actions: 'wzp-scan wzp-repair wzp-all wzp-csv',
+  actions: 'wzp-scan wzp-repair wzp-all wzp-csv wzp-offen wzp-offen-csv wzp-offen-pdf',
 })
 
 // aenderungen.js: Änderungsprotokoll (Löhne, Rechnungen, Verträge, Kunden, Mitarbeitende, Regeln, Einkauf, Kasse). Kürzel aud-

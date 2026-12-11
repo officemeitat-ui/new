@@ -5,9 +5,11 @@
 // überschrieben, jede Änderung bleibt im Versionsverlauf umkehrbar. Danach im Werkzeug „Jetzt abgleichen“.
 
 import { formatDate } from '../../core/dates.js'
-import { groupFiles, istListe, listStats, mainFile, QUARTALE, restorePlan } from '../../core/wz-pruefung.js'
+import { groupFiles, istListe, listStats, mainFile, OFFEN_ART, openReadings, openSummary, QUARTALE, restorePlan } from '../../core/wz-pruefung.js'
+import { openReadingsDocument, openReadingsPdfName } from '../../export/wz-offen-pdf.js'
 import { app, canEdit, confirmStep, registerActions, registerView, renderNow, toast } from '../context.js'
-import { download, esc } from '../shared.js'
+import { loadLogo, pdfBlob } from '../pdf.js'
+import { download, esc, options, val } from '../shared.js'
 
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`
 
@@ -216,6 +218,64 @@ function q4(stats) {
   return QUARTALE.map((q) => `<td class="num">${stats ? stats.quartale[q] : '–'}</td>`).join('')
 }
 
+// ---------------------------------------------------------------- Offene Ablesungen (je Jahr und Quartal)
+
+const offenJahr = (r) => {
+  const years = [...new Set(r.groups.map((g) => g.jahr))].sort().reverse()
+  const now = String(new Date().getFullYear())
+  return S().offenJahr && years.includes(S().offenJahr) ? S().offenJahr : years.includes(now) ? now : years[0] || now
+}
+const offenQ = () => (QUARTALE.includes(S().offenQ) ? [S().offenQ] : QUARTALE)
+
+/** Offene Ablesungen des gewählten Jahres je Ort: [{ ort, bereich, rows }]. */
+function openByOrt(r) {
+  const jahr = offenJahr(r)
+  return r.groups
+    .filter((g) => g.jahr === jahr)
+    .map((g) => {
+      const p = planFor(g)
+      const rows = openReadings(p.main.list, { restored: p.list, quartale: offenQ(), mitGrund: S().offenGrund !== false })
+      // wie beim Ablesen: Quartal, dann Objekt-Nr. (Zahlen der Größe nach), dann Anschrift
+      rows.sort((a, b) => a.q.localeCompare(b.q) || String(a.stelle.objektNr).localeCompare(String(b.stelle.objektNr), 'de', { numeric: true }) || a.stelle.anschrift.localeCompare(b.stelle.anschrift, 'de', { numeric: true }))
+      return { ort: g.ort, bereich: g.bereich, rows }
+    })
+    .sort((a, b) => a.ort.localeCompare(b.ort, 'de'))
+}
+
+function offenCsv(orte) {
+  const rows = [['Ort', 'Bereich', 'Quartal', 'Objekt-Nr.', 'Anschrift', 'Zähler-Nr.', 'Hinweis', 'offen, weil']]
+  for (const o of orte) for (const x of o.rows) rows.push([o.ort, o.bereich || '', x.q, x.stelle.objektNr, x.stelle.anschrift, x.stelle.zaehlerNr, x.stelle.hinweis, x.art === 'grund' ? x.grund : OFFEN_ART[x.art]])
+  return `\uFEFF${rows.map((x) => x.map((c) => `"${String(c ?? '').replace(/"/g, '""')}"`).join(';')).join('\r\n')}`
+}
+
+function offenSection(r) {
+  const s = S()
+  const jahr = offenJahr(r)
+  const years = [...new Set(r.groups.map((g) => g.jahr))].sort().reverse()
+  const orte = openByOrt(r)
+  const all = orte.flatMap((o) => o.rows)
+  const sum = openSummary(all)
+  const LABEL = { fehlt: 'fehlt', zurueck: 'zurückholen', grund: 'nur Grund' }
+  const PILL = { fehlt: 'error', zurueck: 'info', grund: 'warning' }
+  const list = orte
+    .filter((o) => o.rows.length)
+    .map((o) => {
+      const os = openSummary(o.rows)
+      return `<details class="wzp-offen"><summary><strong>${esc(o.ort)}</strong>${o.bereich ? ` <span class="muted">(${esc(o.bereich)})</span>` : ''} · ${os.fehlt ? `<span class="pill error">${os.fehlt} fehlen</span>` : ''} ${os.zurueck ? `<span class="pill info">${os.zurueck} zurückholbar</span>` : ''} ${os.grund ? `<span class="pill warning">${os.grund} nur Grund</span>` : ''}</summary>
+        <div class="table-wrap"><table class="data"><thead><tr><th>Q</th><th>Objekt-Nr.</th><th>Anschrift</th><th>Zähler-Nr.</th><th>offen, weil</th></tr></thead><tbody>${o.rows.map((x) => `<tr><td>${x.q}</td><td>${esc(x.stelle.objektNr || '–')}</td><td>${esc(x.stelle.anschrift || '–')}${x.stelle.hinweis ? `<br><span class="muted small">${esc(x.stelle.hinweis)}</span>` : ''}</td><td>${esc(x.stelle.zaehlerNr || '–')}</td><td><span class="pill ${PILL[x.art]}">${esc(x.art === 'grund' ? x.grund : LABEL[x.art])}</span></td></tr>`).join('')}</tbody></table></div></details>`
+    })
+    .join('')
+  return `<section class="wzp-offen-sec"><h3>Offene Ablesungen</h3>
+    <div class="filters"><label class="field inline"><span>Jahr</span><select id="wzp-offen-jahr" data-change="wzp-offen">${options(years.map((y) => [y, y]), jahr)}</select></label>
+      <label class="field inline"><span>Quartal</span><select id="wzp-offen-q" data-change="wzp-offen">${options([['', 'Q1–Q4'], ...QUARTALE.map((q) => [q, q])], QUARTALE.includes(s.offenQ) ? s.offenQ : '')}</select></label>
+      <label class="check"><input type="checkbox" id="wzp-offen-grund" data-change="wzp-offen" ${s.offenGrund !== false ? 'checked' : ''}><span>auch „Kein Zutritt“ u. Ä.</span></label>
+      <span class="spacer"></span>${all.length ? '<button class="btn small" data-action="wzp-offen-pdf">Liste (PDF)</button><button class="btn small" data-action="wzp-offen-csv">Liste (CSV)</button>' : ''}</div>
+    <div class="impact-stats tc-stats"><div class="stat ${sum.fehlt ? 'warn' : 'ok'}"><div class="label">Fehlen</div><div class="value">${sum.fehlt}</div><small class="muted">ablesen bzw. eintragen</small></div><div class="stat"><div class="label">Zurückholbar</div><div class="value">${sum.zurueck}</div><small class="muted">stehen in früheren Fassungen</small></div><div class="stat"><div class="label">Nur Grund</div><div class="value">${sum.grund}</div><small class="muted">z. B. Kein Zutritt</small></div></div>
+    ${sum.zurueck ? '<p class="note">Zuerst „Alles zurückholen“: dann bleiben nur die Stände, die wirklich niemand erfasst hat.</p>' : ''}
+    ${list || `<p class="ek-ok"><span class="pill ok">vollständig</span> Für ${esc(jahr)}${offenQ().length < 4 ? ` ${offenQ()[0]}` : ''} fehlt kein Stand.</p>`}
+    <p class="muted small">Ohne Zählstellen mit Zustand „Abriss“. Stände, die nur auf einem Handy liegen und noch nicht in SharePoint sind, kennt diese Liste nicht: vorher auf den Handys der Ableser „Jetzt abgleichen“.</p></section>`
+}
+
 function view() {
   const s = S()
   const r = s.result
@@ -248,7 +308,8 @@ function view() {
     <div class="impact-stats tc-stats">${years.slice(0, 3).map((y) => `<div class="stat"><div class="label">Stände ${esc(y)}</div><div class="value">${sumYear(y)}</div><small class="muted">${r.groups.filter((g) => g.jahr === y).length} Listen</small></div>`).join('')}<div class="stat ${missing.length ? 'warn' : 'ok'}"><div class="label">Listen mit Lücken</div><div class="value">${missing.length}</div><small class="muted">in früheren Fassungen mehr da</small></div><div class="stat ${doubles.length ? 'warn' : 'ok'}"><div class="label">Doppelte Listen</div><div class="value">${doubles.length}</div></div></div>
     ${app.testMode ? '<div class="banner warn-banner"><p>Im Testbetrieb wird nur geprüft. Zurückholen geht nur im normalen Betrieb, weil die Wasserzähler-Listen echte Daten sind.</p></div>' : ''}
     <p class="muted">Geprüft ${esc(when(r.at))}: ${r.files.length} Dateien. Zurückholen speichert eine neue Fassung in SharePoint (im Versionsverlauf umkehrbar). Danach im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.${doubles.length ? ' Doppelte Listen werden gegenseitig vervollständigt, beide bleiben liegen.' : ''} Unter „Verlauf“ steht je Fassung, wann und von wem sie gespeichert wurde.</p>
-    <div class="table-wrap"><table class="data wzp-table"><thead><tr><th>Ort</th><th>Jahr</th>${QUARTALE.map((q) => `<th class="num">${q}</th>`).join('')}<th>früher mehr da</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+    <div class="table-wrap"><table class="data wzp-table"><thead><tr><th>Ort</th><th>Jahr</th>${QUARTALE.map((q) => `<th class="num">${q}</th>`).join('')}<th>früher mehr da</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${offenSection(r)}`
 }
 
 registerView({
@@ -271,6 +332,25 @@ registerActions({
     if (!mayRepair() || !S().result || S().running) return
     if (!confirmStep('wzp:all')) return
     repairAll()
+  },
+  'wzp-offen': () => {
+    const s = S()
+    s.offenJahr = val('wzp-offen-jahr')
+    s.offenQ = val('wzp-offen-q')
+    s.offenGrund = !!document.getElementById('wzp-offen-grund')?.checked
+    renderNow()
+  },
+  'wzp-offen-csv': () => {
+    const r = S().result
+    if (!r) return
+    download(`Wasserzaehler_offen_${offenJahr(r)}${offenQ().length < 4 ? `_${offenQ()[0]}` : ''}.csv`, new Blob([offenCsv(openByOrt(r))], { type: 'text/csv;charset=utf-8' }))
+  },
+  'wzp-offen-pdf': async () => {
+    const r = S().result
+    if (!r) return
+    toast('PDF wird erstellt …')
+    const company = app.data?.fakturierung?.settings?.sender?.name || app.config?.brand?.name || ''
+    download(openReadingsPdfName(offenJahr(r), offenQ()), await pdfBlob(openReadingsDocument({ jahr: offenJahr(r), quartale: offenQ(), orte: openByOrt(r), company, brand: app.config?.brand || {}, logo: await loadLogo().catch(() => null) })))
   },
   'wzp-csv': () => {
     const r = S().result

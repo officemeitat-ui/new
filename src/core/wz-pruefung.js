@@ -105,3 +105,38 @@ export function groupFiles(files = []) {
 
 /** Hauptdatei einer Gruppe: die mit den meisten Ständen (bei Gleichstand die zuletzt geänderte). */
 export const mainFile = (g) => [...g.dateien].sort((a, b) => listStats(b.list).gesamt - listStats(a.list).gesamt || String(b.modified || '').localeCompare(String(a.modified || '')))[0]
+
+// ---------------------------------------------------------------- Offene Ablesungen
+
+export const GRUENDE = { kein_zutritt: 'Kein Zutritt', nicht_lesbar: 'Zähler nicht ablesbar', nicht_gefunden: 'Zähler nicht gefunden', abriss: 'Abriss / stillgelegt' }
+export const OFFEN_ART = { fehlt: 'fehlt – ablesen bzw. eintragen', zurueck: 'kommt mit „Zurückholen“', grund: 'nur Grund, kein Stand' }
+
+/**
+ * Offene Ablesungen einer Liste: [{ q, stelle { id, objektNr, anschrift, zaehlerNr, hinweis }, art, grund }].
+ * art: 'fehlt' (kein Stand, kein Grund), 'zurueck' (fehlt jetzt, steht aber in einer früheren Fassung bzw. der
+ * doppelten Liste: restored = Liste nach dem Zurückholen), 'grund' (statt Stand ein Grund wie „Kein Zutritt“).
+ * Zählstellen mit Zustand „Abriss“ zählen nicht; nach einem Quartal mit Grund „Abriss“ auch die späteren nicht.
+ */
+export function openReadings(list, { restored = null, quartale = QUARTALE, mitGrund = true } = {}) {
+  const out = []
+  if (!istListe(list)) return out
+  for (const s of list.stellen || []) {
+    if (!s?.id || s.zustand === 'abriss') continue
+    const stelle = { id: s.id, objektNr: s.objektNr || '', anschrift: s.anschrift || '', zaehlerNr: s.zaehlerNr || '', hinweis: s.hinweis || '' }
+    for (const q of QUARTALE) {
+      const w = list.runden?.[q]?.werte?.[s.id]
+      const r = restored?.runden?.[q]?.werte?.[s.id]
+      if ((w?.grund || r?.grund) === 'abriss') break
+      if (!quartale.includes(q)) continue
+      if (hatWert(w)) {
+        if (w.grund && mitGrund) out.push({ q, stelle, art: 'grund', grund: GRUENDE[w.grund] || w.grund })
+        continue
+      }
+      out.push({ q, stelle, art: hatWert(r) ? 'zurueck' : 'fehlt', grund: '' })
+    }
+  }
+  return out
+}
+
+/** Zusammenfassung je Art: { fehlt, zurueck, grund, gesamt }. */
+export const openSummary = (rows = []) => ({ fehlt: rows.filter((r) => r.art === 'fehlt').length, zurueck: rows.filter((r) => r.art === 'zurueck').length, grund: rows.filter((r) => r.art === 'grund').length, gesamt: rows.length })

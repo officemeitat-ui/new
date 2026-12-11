@@ -57,3 +57,22 @@ test('Doppelte Listen: gleicher Ort und gleiches Jahr in zwei Dateien; Hauptdate
   // gleiche Schreibweise egal: „musterort“ = „Musterort“
   assert.equal(groupFiles([a, { ...b, list: { ...b.list, ort: 'musterort' } }])[0].dateien.length, 2)
 })
+
+test('Offene Ablesungen: fehlt, kommt mit Zurückholen, Grund statt Stand; Abriss zählt nicht', async () => {
+  const { openReadings, openSummary } = await import('../src/core/wz-pruefung.js')
+  const l = liste(
+    { Q1: { werte: { S1: w(100), S2: { stand: '', grund: 'kein_zutritt' } } }, Q2: { werte: { S1: w(110) } }, Q3: { werte: {} } },
+    { stellen: [{ id: 'S1', objektNr: '900001', anschrift: 'Musterweg 1', zaehlerNr: 'X1' }, { id: 'S2', objektNr: '900002', anschrift: 'Musterweg 2', zaehlerNr: 'X2' }, { id: 'S3', anschrift: 'Musterweg 3', zustand: 'abriss' }, { id: 'S4', anschrift: 'Musterweg 4' }] },
+  )
+  l.runden.Q2.werte.S4 = { stand: '', grund: 'abriss' }
+  const restored = { ...l, runden: { ...l.runden, Q3: { werte: { S1: w(120) } } } }
+  const rows = openReadings(l, { restored })
+  const key = (r) => `${r.q} ${r.stelle.id} ${r.art}`
+  assert.deepEqual(rows.map(key), ['Q3 S1 zurueck', 'Q4 S1 fehlt', 'Q1 S2 grund', 'Q2 S2 fehlt', 'Q3 S2 fehlt', 'Q4 S2 fehlt', 'Q1 S4 fehlt'])
+  assert.equal(rows.find((r) => r.art === 'grund').grund, 'Kein Zutritt')
+  assert.deepEqual(rows[0].stelle, { id: 'S1', objektNr: '900001', anschrift: 'Musterweg 1', zaehlerNr: 'X1', hinweis: '' })
+  assert.deepEqual(openSummary(rows), { fehlt: 5, zurueck: 1, grund: 1, gesamt: 7 })
+  // nur bestimmte Quartale, ohne Gründe
+  assert.deepEqual(openReadings(l, { quartale: ['Q1', 'Q2'], mitGrund: false }).map(key), ['Q2 S2 fehlt', 'Q1 S4 fehlt'])
+  assert.deepEqual(openReadings({ ort: 'kaputt' }), [])
+})
