@@ -1,5 +1,6 @@
 /*
- * ME-IT – „ME-IT-Farben kräftig“ (Standard ab 2.40, Customizer → „ME-IT SEO & Effekte“ → „Farbstärke“).
+ * ME-IT – „ME-IT-Farben kräftig“ (Customizer → „ME-IT SEO & Effekte“ → „Farbstärke“ → „Kräftig“).
+ * In 2.40.0 Standard, seit 2.40.1 nur auf Wunsch; Standard ist „Dezent“ (Akzente am Ende von light.css).
  * Liegt über dem hellen Farbstil und bringt die Farben der bisherigen meit.at zurück:
  * volles ME-IT-Türkis, türkise Abschnitts-Überschriften, Orange als Akzent, runde türkise Symbole
  * und versetzte türkise Rahmen um Fotos.

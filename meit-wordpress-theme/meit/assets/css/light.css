@@ -1396,3 +1396,21 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .hv-week__now {
 	background: #d97706;
 }
+
+/* ---------- Dezente ME-IT-Akzente (Standard seit 2.40.1, „Farbstärke: Dezent“) ----------
+   Das volle Logo-Türkis #00bcd4 nur in kleinen Abschnitten: „Kurz gesagt“, Hinweisbox, Tipp von Michael.
+   Große Flächen, Überschriften, Fotos und der Abschluss „Reden wir über Ihre IT.“ bleiben ruhig.
+   Der türkise ME-IT-Kasten neben dem Logo-Video steht in content.css und gilt immer.
+   Schrift bleibt dunkel; Türkis nur als Strich, Ring und zarte Tönung. */
+.meit-light .meit-answer,
+.meit-light .meit-note,
+.meit-light .meit-tip {
+	--tq-rgb: 0, 188, 212;
+}
+.meit-light .meit-answer {
+	border-color: rgba(0, 188, 212, 0.4);
+	border-left: 4px solid #00bcd4;
+}
+.meit-light .meit-note {
+	border-left-color: #00bcd4;
+}

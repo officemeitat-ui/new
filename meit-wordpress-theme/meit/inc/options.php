@@ -58,7 +58,7 @@ function meit_defaults() {
 		'schema'         => true,
 		'cta_band'       => true,
 		'color_style'    => 'light',
-		'brand_colors'   => 'strong',
+		'brand_colors'   => 'soft',
 		'color_switch'   => 'switch',
 		'effects'        => true,
 		'smooth_scroll'  => true,
@@ -98,12 +98,13 @@ function meit_is_light() {
 
 /**
  * ME-IT-Farben kräftig (Türkis, Orange wie die bisherige meit.at)? Nur im hellen Farbstil.
+ * Seit 2.40.1 nur noch auf Wunsch; Standard ist „Dezent“ (kräftiges Türkis nur in kleinen Kästen).
  * Filter `meit_brand_colors` (true/false) für Sonderfälle.
  *
  * @return bool
  */
 function meit_brand_strong() {
-	return (bool) apply_filters( 'meit_brand_colors', 'soft' !== meit_opt( 'brand_colors' ) );
+	return (bool) apply_filters( 'meit_brand_colors', 'strong' === meit_opt( 'brand_colors' ) );
 }
 
 /**
@@ -370,7 +371,7 @@ add_action(
 			array(
 				'default'           => $defaults['brand_colors'],
 				'sanitize_callback' => static function ( $value ) {
-					return 'soft' === $value ? 'soft' : 'strong';
+					return 'strong' === $value ? 'strong' : 'soft';
 				},
 			)
 		);
@@ -378,12 +379,12 @@ add_action(
 			'meit_brand_colors',
 			array(
 				'label'       => __( 'Farbstärke (heller Farbstil)', 'meit' ),
-				'description' => __( 'Kräftig: ME-IT-Türkis und Orange wie auf der bisherigen meit.at, türkise Überschriften, runde türkise Symbole, türkise Rahmen um Fotos. Sanft: ruhiger, mit weniger Farbe (so wie bis Version 2.39). Alle Schriften bleiben in beiden Fällen gut lesbar.', 'meit' ),
+				'description' => __( 'Dezent: ruhige Seiten, das kräftige ME-IT-Türkis nur in kleinen Abschnitten (ME-IT-Kasten neben dem Logo-Video, „Kurz gesagt“, Hinweise, Tipp). Kräftig: Türkis und Orange auf allen Seiten, türkise Überschriften, türkiser Abschluss „Reden wir über Ihre IT.“, türkise Rahmen um Fotos. Alle Schriften bleiben in beiden Fällen gut lesbar.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
-					'strong' => __( 'ME-IT-Farben kräftig (empfohlen)', 'meit' ),
-					'soft'   => __( 'Sanft', 'meit' ),
+					'soft'   => __( 'Dezent (empfohlen)', 'meit' ),
+					'strong' => __( 'Kräftig', 'meit' ),
 				),
 			)
 		);
