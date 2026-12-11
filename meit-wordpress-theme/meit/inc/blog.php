@@ -284,6 +284,7 @@ function meit_page_guides_map() {
 		'privatkunden'                      => array( 'windows-10-support-ende', 'phishing-erkennen', 'zwei-faktor-anmeldung' ),
 		'pc-laptop-service'                 => array( 'windows-10-support-ende', 'phishing-erkennen' ),
 		'backup-datensicherheit'            => array( 'backup-3-2-1-regel', 'windows-10-support-ende' ),
+		'videoueberwachung-zuhause'         => array( 'videoueberwachung-erlaubt', 'zwei-faktor-anmeldung' ),
 		// Selbsttests: der Artikel zum Thema als nächster Schritt.
 		'it-sicherheitscheck'               => array( 'it-jahrescheck', 'zwei-faktor-anmeldung', 'backup-3-2-1-regel' ),
 		'support-ende-check'                => array( 'windows-server-2016-support-ende', 'windows-10-support-ende' ),

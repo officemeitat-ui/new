@@ -41,6 +41,122 @@ function meit_content_posts() {
 		);
 	};
 
+	/* ------------------------------------------------------------------ Videoüberwachung: was erlaubt ist */
+
+	$posts['videoueberwachung-erlaubt'] = array(
+		'title'    => 'Videoüberwachung in Österreich: Was ist erlaubt, zuhause und im Betrieb?',
+		'category' => array( 'IT-Sicherheit', 'it-sicherheit' ),
+		'image'    => 'hero-video',
+		'excerpt'  => 'Eine Kamera über der Haustür ist schnell montiert. Was sie filmen darf, ist eine andere Frage: Gehsteig, Nachbargarten, Mitarbeiter, Speicherdauer, Hinweisschild. Was das Datenschutzgesetz und die Datenschutzbehörde dazu sagen und wie Sie die Kamera selbst gegen fremde Zugriffe absichern.',
+		'meta'     => array(
+			'_meit_seo_title' => 'Videoüberwachung in Österreich: Was ist erlaubt? | ME-IT',
+			'_meit_meta_desc' => 'Kamera am Haus oder im Betrieb: was sie filmen darf, wie lange Aufnahmen bleiben, welches Schild nötig ist und warum Mitarbeiterkontrolle verboten ist.',
+		),
+		'content'  => meit_b_join(
+			meit_b_answer( 'In Österreich dürfen Sie mit einer Kamera <strong>Ihr eigenes Haus und Grundstück</strong> schützen. Straße, Gehsteig und Nachbargrund gehören grundsätzlich nicht ins Bild, vom Gehsteig höchstens ein Streifen von 50 Zentimetern, wenn sich Fassade oder Zaun anders nicht schützen lassen. Die Kamera braucht ein <strong>Hinweisschild</strong>, als Richtwert für die Speicherdauer nennt die Datenschutzbehörde <strong>72 Stunden</strong>, und im Betrieb darf eine Kamera <strong>nie der Kontrolle der Mitarbeiter</strong> dienen. Eine Genehmigung brauchen Sie nicht. Ob Ihre Kamera erlaubt ist, müssen Sie aber selbst prüfen, bevor sie läuft.' ),
+			meit_b_p( 'WLAN-Kamera kaufen, App installieren, an die Hauswand schrauben: Mehr braucht es heute nicht. Gerade deshalb fragt kaum jemand vorher, was die Kamera eigentlich filmen darf. Dabei verarbeitet jede Kamera, die Menschen erkennbar aufnimmt, personenbezogene Daten. Damit gelten die Datenschutz-Grundverordnung (DSGVO) und das österreichische Datenschutzgesetz (DSG), das für Bildaufnahmen eigene Regeln enthält (§§ 12 und 13 DSG).' ),
+			meit_b_p( 'Melden oder genehmigen lassen müssen Sie eine Kamera nicht. Mit der DSGVO ist am 25. Mai 2018 das frühere Datenverarbeitungsregister weggefallen, und die Datenschutzbehörde prüft oder genehmigt Videoüberwachungen nicht vorab. Ob eine Kamera zulässig ist, beurteilen Sie als Betreiber selbst, und zwar vor der Inbetriebnahme. Dasselbe gilt laut Datenschutzbehörde für die Frage, ob vorher eine Datenschutz-Folgenabschätzung nötig ist.' ),
+			meit_b_h( 'Wann eine Kamera überhaupt erlaubt ist' ),
+			meit_b_p( 'Das Datenschutzgesetz nennt vier Gründe, aus denen eine Bildaufnahme zulässig sein kann: ein lebenswichtiges Interesse einer Person, die Einwilligung der Gefilmten, eine besondere gesetzliche Grundlage oder überwiegende berechtigte Interessen im Einzelfall, wenn die Überwachung verhältnismäßig ist (§ 12 Abs. 2 DSG). Für Hausbesitzer und Betriebe kommt es fast immer auf den letzten Punkt an.' ),
+			meit_b_p( 'Ein berechtigtes Interesse kann laut Datenschutzbehörde bestehen, wenn die Kamera Leben, Gesundheit oder Eigentum schützt, etwa das Eigenheim oder die Waren in einem Lagerraum. Eine Einwilligung aller Gefilmten ist zwar denkbar, in der Praxis aber oft schwer umzusetzen. Zwei Bedingungen gelten in jedem Fall:' ),
+			meit_b_list(
+				array(
+					'<strong>Nur so viel wie nötig:</strong> Die Kamera darf nur erfassen, was örtlich und zeitlich unbedingt erforderlich ist.',
+					'<strong>Nur, wenn Milderes nicht reicht:</strong> Würden Schlösser und Sicherungen, Bewegungsmelder oder Wachpersonal genügen, ist eine Kamera nicht erlaubt.',
+				)
+			),
+			meit_b_h( 'Zuhause: das eigene Grundstück, und nur das' ),
+			meit_b_p( 'Für den Fall, der die meisten Hausbesitzer betrifft, wird das Gesetz konkret: Eine Kamera ist insbesondere dann zulässig, wenn sie vorbeugend Personen oder Sachen auf einem privaten Grundstück schützt, das nur Sie selbst nutzen, und nicht über dieses Grundstück hinausreicht. Öffentliche Verkehrsflächen dürfen nur so weit mit ins Bild, wie es für den Schutz unvermeidbar ist (§ 12 Abs. 3 Z 1 DSG).' ),
+			meit_b_p( 'Was das heißt, beschreibt die Datenschutzbehörde genau:' ),
+			meit_b_list(
+				array(
+					'Straßen und Gehsteige dürfen grundsätzlich nicht mitgefilmt werden.',
+					'Ausnahmsweise darf die Kamera höchstens 50 Zentimeter der öffentlichen Fläche erfassen, wenn sich Hausfassade oder Zaun anders nicht vor Beschädigungen schützen lassen.',
+					'Nachbargrundstücke dürfen ohne Zustimmung der Nachbarn auf keinen Fall gefilmt werden.',
+				)
+			),
+			meit_b_p( 'Wohnen Sie in einem Mehrparteienhaus, wird es enger. Die Regel oben gilt für Grundstücke, die nur Sie selbst nutzen. Stiegenhaus, Hof oder Tiefgarage teilen Sie mit anderen. Ob eine Kamera dort zulässig ist, hängt vom Einzelfall ab und muss genau abgewogen werden.' ),
+			meit_b_h( 'Video-Türklingel und digitaler Türspion', 3 ),
+			meit_b_p( 'Auch die Kamera in der Türklingel nimmt Menschen auf. Die Datenschutzbehörde hält sie unter diesen Bedingungen für zulässig: Die Kamera schaltet sich nur aus Anlass ein, etwa wenn jemand läutet, und nach kurzer Zeit wieder aus. Sie erfasst nur den Bereich unmittelbar vor der Tür, hat keine dauerhaft aktive Bewegungs- oder Personenerkennung und speichert nichts, sondern zeigt nur das Live-Bild. Die Behörde fasst es so zusammen: Kann der digitale Türspion nicht mehr als ein herkömmlicher, ist er in der Regel in Ordnung.' ),
+			meit_b_tip( 'Viele Kameras können Bereiche im Bild schwärzen oder verpixeln, oft unter Namen wie „Datenschutzmodus“ oder „Privatzone“. Damit blenden Sie den Gehsteig oder das Fenster des Nachbarn aus, ohne den Blickwinkel zu verlieren. Die Datenschutzbehörde nennt das ausdrücklich, ebenso eine Blende vor der Linse oder feste Betriebszeiten in den Kameraeinstellungen. Richten Sie das gleich bei der Montage ein und nicht erst, wenn sich jemand beschwert.' ),
+			meit_b_h( 'Im Betrieb: Eigentum schützen ja, Mitarbeiter kontrollieren nie' ),
+			meit_b_p( 'In Geschäften, Werkstätten, Lagern oder Lokalen kann eine Kamera zum Schutz vor Diebstahl und Vandalismus zulässig sein, auch in Räumen, die Kunden regelmäßig betreten. Die Datenschutzbehörde mahnt aber zu besonderer Vorsicht und nennt diese Punkte:' ),
+			meit_b_list(
+				array(
+					'<strong>Zuerst prüfen, ob es außerhalb der Öffnungszeiten reicht.</strong> Dann sind weder Mitarbeiter noch Kunden im Bild.',
+					'<strong>Muss die Kamera tagsüber laufen,</strong> den Bildausschnitt so wählen, dass niemand dauerhaft bei der Arbeit gefilmt wird.',
+					'<strong>Pausenräume, Küchen, Umkleiden und WC-Zugänge</strong> während der Arbeitszeit nie überwachen.',
+					'<strong>Alle informieren:</strong> Mitarbeiter, Kunden, Lieferanten und externe Dienstleister wie Reinigungs- oder Wachpersonal.',
+				)
+			),
+			meit_b_p( 'Eine Grenze ist absolut: Eine Bildaufnahme zur Kontrolle von Arbeitnehmern ist unzulässig (§ 12 Abs. 4 Z 2 DSG). Die Datenschutzbehörde nennt als Beispiel einen Supermarkt, dessen Kameras zum Schutz des Eigentums gedacht waren und dann genutzt wurden, um Arbeitsleistung und Pausen der Mitarbeiter zu kontrollieren. Ebenso verbietet das Gesetz: Aufnahmen im höchstpersönlichen Lebensbereich ohne ausdrückliche Einwilligung, einen automatischen Abgleich der Bilder ohne ausdrückliche Einwilligung und für das Erstellen von Persönlichkeitsprofilen sowie eine Auswertung nach besonders geschützten Merkmalen wie Herkunft, Religion oder Gesundheit (§ 12 Abs. 4 DSG, Art. 9 DSGVO).' ),
+			meit_b_h( 'Warum die Unterschrift der Mitarbeiter nicht reicht', 3 ),
+			meit_b_p( 'Naheliegend wäre, alle Mitarbeiter unterschreiben zu lassen. Die Datenschutzbehörde hält eine solche Einwilligung im Regelfall für ungeeignet, aus drei Gründen: Im Arbeitsverhältnis ist eine Zustimmung kaum wirklich freiwillig. Eine Einwilligung lässt sich jederzeit widerrufen, und dann dürfte die Kamera nicht mehr laufen. Und Kunden, Lieferanten oder Reinigungskräfte, die ebenfalls ins Bild kommen, haben gar nichts unterschrieben.' ),
+			meit_b_p( 'Dazu kommt das Arbeitsrecht, und zwar zusätzlich zum Datenschutz. Kontrollmaßnahmen und technische Systeme, welche die Menschenwürde berühren, brauchen in Betrieben mit Betriebsrat dessen Zustimmung in Form einer Betriebsvereinbarung (§ 96 Abs. 1 Z 3 ArbVG, § 10 AVRAG). In Betrieben ohne Betriebsrat braucht es die Zustimmung der betroffenen Arbeitnehmer (§ 10 AVRAG). Ob das auf Ihre Kamera zutrifft, klären Sie am besten vorher mit dem Betriebsrat, der Wirtschaftskammer oder einer Anwältin oder einem Anwalt.' ),
+			meit_b_h( 'Schild, Speicherdauer, Zugriff: was im Alltag gilt' ),
+			meit_b_h( 'Das Hinweisschild', 3 ),
+			meit_b_p( 'Jede Videoüberwachung muss gekennzeichnet sein, etwa mit einem Schild oder Aufkleber. Aus dem Hinweis muss hervorgehen, wer die Kamera betreibt, außer das ist den Betroffenen ohnehin klar (§ 13 Abs. 5 DSG). Die Datenschutzbehörde empfiehlt, das Schild so anzubringen, dass man es sieht, bevor man den überwachten Bereich betritt, zum Beispiel in Augenhöhe.' ),
+			meit_b_h( 'Wie lange Aufnahmen bleiben dürfen', 3 ),
+			meit_b_p( 'Aufnahmen dürfen nur so lange gespeichert bleiben, wie es für den Zweck nötig ist. Eine feste Frist steht weder in der DSGVO noch im DSG. Als Richtwert nennt die Datenschutzbehörde 72 Stunden, und je länger die Speicherdauer, desto besser muss sie begründet sein. Das Datenschutzgesetz verlangt für eine Aufbewahrung über 72 Stunden, dass sie verhältnismäßig ist und gesondert protokolliert und begründet wird (§ 13 Abs. 3 DSG).' ),
+			meit_b_p( 'In der Praxis heißt das: Kamera oder Rekorder so einstellen, dass ältere Aufnahmen automatisch überschrieben werden. Ist tatsächlich etwas passiert, sichern Sie nur die betreffende Aufnahme, etwa für eine Anzeige, und halten Sie fest, warum Sie sie länger aufheben.' ),
+			meit_b_h( 'Ansehen nur bei Anlass, veröffentlichen nie', 3 ),
+			meit_b_p( 'Auswerten dürfen Sie die Aufnahmen nur im Anlassfall, zum Beispiel um festzustellen, wer etwas beschädigt oder gestohlen hat, und nur für den Zweck, den Sie vorher festgelegt haben. Das Bild eines Diebes auf Facebook zu stellen oder als Fahndungsfoto auszuhängen, ist nicht erlaubt: Nach Personen zu fahnden, ist laut Datenschutzbehörde allein Sache der Sicherheitsbehörden. Und dass eine Kamera zulässig ist, heißt noch nicht, dass Sie die Aufnahmen weitergeben oder veröffentlichen dürfen.' ),
+			meit_b_p( 'Legen Sie außerdem fest, wer die Aufnahmen ansehen darf. Das Datenschutzgesetz verlangt, jeden Verarbeitungsvorgang zu protokollieren, ausgenommen die reine Echtzeitüberwachung (§ 13 Abs. 2 DSG).' ),
+			meit_b_h( 'Auch das Live-Bild zählt', 3 ),
+			meit_b_p( 'Eine Kamera, die nur ein Live-Bild aufs Handy schickt und nichts speichert, verarbeitet ebenfalls personenbezogene Daten. Die Datenschutzbehörde sieht darin ein milderes Mittel als eine Aufzeichnung. Die übrigen Anforderungen gelten aber auch hier: ein berechtigter Grund, nur das Nötige im Bild und ein Hinweisschild.' ),
+			meit_b_h( 'Die Kamera selbst absichern' ),
+			meit_b_p( 'Eine Kamera, die über das Internet erreichbar ist, kann auch für Fremde ein Fenster in Ihr Haus sein. Das Datenschutzgesetz verlangt deshalb Sicherheitsmaßnahmen, die dem Risiko angepasst sind: Unbefugte dürfen weder an die Aufnahmen herankommen noch sie nachträglich verändern können (§ 13 Abs. 1 DSG). Wenn wir Kameras einrichten, achten wir auf diese Punkte:' ),
+			$todo(
+				array(
+					'Ein eigenes, langes Passwort für Kamera, Rekorder und App statt des Passworts ab Werk',
+					'Zwei-Faktor-Anmeldung für das Konto in der Hersteller-App, wenn es sie gibt',
+					'Updates für Kamera und Rekorder einspielen, solange der Hersteller welche liefert',
+					'Keine offenen Ports im Router, nur damit das Live-Bild von unterwegs geht, und UPnP am Router aus',
+					'Kameras nach Möglichkeit in ein eigenes WLAN oder Netz, getrennt von PCs und Handys',
+					'In der App nur die Personen freischalten, die das Bild wirklich sehen sollen',
+				)
+			),
+			meit_b_p( 'Wie stark Ihr Passwort ist, zeigt unser <a href="' . $home . '/passwort-check/">Passwort-Check</a>. Wie die Zwei-Faktor-Anmeldung funktioniert, steht im Artikel <a href="{{post:zwei-faktor-anmeldung}}">Zwei-Faktor-Anmeldung einrichten</a>. Und wie ein Heimnetz mit eigenem WLAN für Kameras und Smart-Home-Geräte aussieht, zeigen wir auf der Seite <a href="' . $home . '/wlan-heimnetzwerke/">WLAN &amp; Heimnetzwerke</a>.' ),
+			meit_b_h( 'Und Kamera-Attrappen?' ),
+			meit_b_p( 'Eine Attrappe nimmt nichts auf, deshalb gelten DSGVO und DSG für sie nicht. Beschwert sich jemand bei der Datenschutzbehörde, müssen Sie aber nachweisen, dass es wirklich eine Attrappe ist. Die Behörde empfiehlt, dafür zum Beispiel die Rechnung aufzuheben.' ),
+			meit_b_p( 'Ganz ohne Regeln ist auch die Attrappe nicht. Nach der Rechtsprechung des Obersten Gerichtshofs, auf die die Datenschutzbehörde verweist, darf sie zur Abschreckung nur das eigene Grundstück oder Eigentum schützen (OGH 6 Ob 6/06k). Fühlt sich ein Nachbar dadurch beobachtet, ist das keine Sache für die Datenschutzbehörde, sondern für die Zivilgerichte.' ),
+			meit_b_h( 'Wenn Sie selbst gefilmt werden' ),
+			meit_b_p( 'Zeigt die Kamera eines Nachbarn in Ihren Garten und nennt kein Schild den Betreiber, können Sie vom Eigentümer oder Nutzungsberechtigten des Grundstücks, von dem die Kamera augenscheinlich ausgeht, Auskunft verlangen, wer sie betreibt (§ 13 Abs. 7 DSG).' ),
+			meit_b_p( 'Halten Sie eine Kamera für unzulässig, können Sie bei der Datenschutzbehörde anregen, ein Prüfverfahren von Amts wegen einzuleiten. Wurden Sie tatsächlich aufgezeichnet, können Sie dort Beschwerde wegen Verletzung Ihres Rechts auf Geheimhaltung einbringen (§ 1 DSG).' ),
+			meit_b_h( 'Häufige Fragen zur Videoüberwachung' ),
+			meit_b_faq(
+				array(
+					array( 'Muss ich meine Kamera anmelden oder genehmigen lassen?', 'Nein. Seit 25. Mai 2018 gibt es keine Meldepflicht mehr, und die Datenschutzbehörde genehmigt Videoüberwachungen nicht vorab. Ob die Kamera zulässig ist, müssen Sie selbst vor der Inbetriebnahme beurteilen.' ),
+					array( 'Wie lange darf ich Aufnahmen speichern?', 'Nur so lange, wie es für den Zweck nötig ist. Als Richtwert nennt die Datenschutzbehörde 72 Stunden. Wer länger speichert, muss das als verhältnismäßig begründen und gesondert protokollieren (§ 13 Abs. 3 DSG).' ),
+					array( 'Darf die Kamera den Gehsteig zeigen?', 'Grundsätzlich nicht. Nur wenn sich Fassade oder Zaun anders nicht schützen lassen, darf laut Datenschutzbehörde ein Streifen von höchstens 50 Zentimetern mit im Bild sein. Den Rest blenden Sie über die Ausrichtung der Kamera oder eine Privatzone aus.' ),
+					array( 'Darf die Kamera auch Ton aufnehmen?', 'Das Datenschutzgesetz zählt mitaufgenommenen Ton zur Bildaufnahme (§ 12 Abs. 1 DSG). Für ihn gelten also dieselben Regeln. Brauchen Sie den Ton nicht, schalten Sie das Mikrofon in der App ab.' ),
+					array( 'Darf ich das Video eines Einbrechers online stellen?', 'Nein. Nach Personen zu fahnden, ist laut Datenschutzbehörde allein Sache der Sicherheitsbehörden, und auch eine zulässige Aufnahme berechtigt nicht zur Veröffentlichung. Erstatten Sie Anzeige und fragen Sie die Polizei, ob sie die Aufnahme braucht.' ),
+					array( 'Reicht im Betrieb die Zustimmung aller Mitarbeiter?', 'Im Regelfall nicht. Die Datenschutzbehörde hält sie für ungeeignet, weil sie im Arbeitsverhältnis kaum freiwillig ist, jederzeit widerrufen werden kann und Kunden oder Lieferanten nicht erfasst. Zur Kontrolle der Mitarbeiter darf eine Kamera ohnehin nie dienen. Dazu kommen die Regeln des Arbeitsrechts (§ 96 ArbVG, § 10 AVRAG).' ),
+					array( 'Ist eine Video-Türklingel erlaubt?', 'In der Regel ja, wenn sie sich nur beim Läuten einschaltet, nach kurzer Zeit wieder ausgeht, nur den Bereich direkt vor der Tür zeigt, keine dauerhafte Bewegungs- oder Personenerkennung hat und nichts speichert. So beschreibt es die Datenschutzbehörde.' ),
+					array( 'Wie kann ME-IT helfen?', 'Wir planen und montieren Kameras für Häuser und Wohnungen in Hallein und Salzburg und richten sie so ein, dass sie nur zeigen, was sie zeigen sollen: Bildausschnitt und Privatzonen, Speicherdauer, Zugriffsrechte, eigene Passwörter und Updates. Was Gesetz und Datenschutzbehörde vorgeben, sagen wir Ihnen dabei. Eine Rechtsberatung im Einzelfall ist das nicht, dafür sind Anwältinnen und Anwälte die richtige Adresse.' ),
+				)
+			),
+			meit_b_note( 'Dieser Artikel gibt wieder, was im Datenschutzgesetz steht und was die Datenschutzbehörde dazu veröffentlicht hat. Eine Rechtsberatung im Einzelfall ersetzt er nicht.' ),
+			meit_b_p( 'Planen Sie Kameras für Ihr Haus? Wir schauen uns die Stellen vor Ort an und richten alles so ein, dass Sie das Live-Bild am Handy haben und der Garten des Nachbarn nicht im Bild ist.' ),
+			meit_b_buttons(
+				array(
+					array( 'Videoüberwachung zuhause', $home . '/videoueberwachung-zuhause/' ),
+					array( 'Kontakt aufnehmen', $home . '/contact/', true ),
+				),
+				'',
+				''
+			),
+			$sources(
+				array(
+					array( 'Datenschutzbehörde: FAQ Foto & Video (Videoüberwachung, Türspion, Attrappen)', 'https://dsb.gv.at/faqs/foto-video' ),
+					array( 'RIS: Datenschutzgesetz, §§ 1, 12 und 13', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001597' ),
+					array( 'RIS: Arbeitsverfassungsgesetz, § 96', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008329&Paragraf=96' ),
+					array( 'RIS: Arbeitsvertragsrechts-Anpassungsgesetz, § 10', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008872&Paragraf=10' ),
+				)
+			)
+		),
+	);
+
 	/* ------------------------------------------------------------------ IT-Jahrescheck */
 
 	$posts['it-jahrescheck'] = array(
