@@ -228,6 +228,11 @@ add_filter(
 				$settings['styles'][] = array( 'css' => str_replace( array( '.meit-light.meit-brand .entry-content ', '.meit-light.meit-brand' ), array( '.editor-styles-wrapper ', '.editor-styles-wrapper' ), $brand ) );
 			}
 		}
+		// Optik „Natürlich“: dieselbe Schrift und dieselben Formen im Editor.
+		if ( meit_look_natural() && is_readable( MEIT_DIR . '/assets/css/natur.css' ) ) {
+			$natur                = (string) file_get_contents( MEIT_DIR . '/assets/css/natur.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$settings['styles'][] = array( 'css' => str_replace( array( 'body.meit-natur', '.meit-natur' ), array( '.editor-styles-wrapper', '.editor-styles-wrapper' ), $natur ) );
+		}
 		return $settings;
 	}
 );

@@ -59,6 +59,7 @@ function meit_defaults() {
 		'cta_band'       => true,
 		'color_style'    => 'light',
 		'brand_colors'   => 'soft',
+		'look'           => 'natural',
 		'color_switch'   => 'switch',
 		'effects'        => true,
 		'smooth_scroll'  => true,
@@ -105,6 +106,16 @@ function meit_is_light() {
  */
 function meit_brand_strong() {
 	return (bool) apply_filters( 'meit_brand_colors', 'strong' === meit_opt( 'brand_colors' ) );
+}
+
+/**
+ * Optik „Natürlich“ (seit 2.41.0 Standard): ruhigere Schrift und Formen, weniger Baukasten-Merkmale
+ * (assets/css/natur.css, Body-Klasse meit-natur). Filter `meit_look_natural` (true/false) für Sonderfälle.
+ *
+ * @return bool
+ */
+function meit_look_natural() {
+	return (bool) apply_filters( 'meit_look_natural', 'classic' !== meit_opt( 'look' ) );
 }
 
 /**
@@ -385,6 +396,29 @@ add_action(
 				'choices'     => array(
 					'soft'   => __( 'Dezent (empfohlen)', 'meit' ),
 					'strong' => __( 'Kräftig', 'meit' ),
+				),
+			)
+		);
+
+		$wp_customize->add_setting(
+			'meit_look',
+			array(
+				'default'           => $defaults['look'],
+				'sanitize_callback' => static function ( $value ) {
+					return 'classic' === $value ? 'classic' : 'natural';
+				},
+			)
+		);
+		$wp_customize->add_control(
+			'meit_look',
+			array(
+				'label'       => __( 'Optik', 'meit' ),
+				'description' => __( 'Natürlich: Überschriften in Libre Franklin, Beschriftungen in normaler Schreibweise statt Großbuchstaben, Knöpfe mit kleinen Ecken, Symbole ohne Kacheln, keine Rasterlinien. Wirkt weniger nach Baukasten oder KI. Verspielt: so wie bis Version 2.40 (Space Grotesk, Pillen-Knöpfe, Symbol-Kacheln). Inhalte, Bilder und Effekte bleiben in beiden Fällen gleich.', 'meit' ),
+				'section'     => 'meit_features',
+				'type'        => 'radio',
+				'choices'     => array(
+					'natural' => __( 'Natürlich (empfohlen)', 'meit' ),
+					'classic' => __( 'Verspielt (wie bis 2.40)', 'meit' ),
 				),
 			)
 		);

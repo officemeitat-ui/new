@@ -77,6 +77,17 @@ add_action(
 				wp_enqueue_style( 'meit-brand', MEIT_URI . '/assets/css/brand.css', array( 'meit-light' ), meit_asset_version( 'assets/css/brand.css' ) );
 			}
 		}
+		// Optik „Natürlich“ (seit 2.41): ruhigere Schrift und Formen, nach allen Farbstilen geladen.
+		if ( meit_look_natural() ) {
+			$deps = array( 'meit-motion' );
+			if ( wp_style_is( 'meit-light', 'enqueued' ) ) {
+				$deps[] = 'meit-light';
+			}
+			if ( wp_style_is( 'meit-brand', 'enqueued' ) ) {
+				$deps[] = 'meit-brand';
+			}
+			wp_enqueue_style( 'meit-natur', MEIT_URI . '/assets/css/natur.css', $deps, meit_asset_version( 'assets/css/natur.css' ) );
+		}
 
 		wp_enqueue_script(
 			'meit-main',
@@ -150,7 +161,7 @@ add_action(
 			echo "<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>\n";
 			echo "<script>addEventListener('pagereveal',function(v){var t=v.viewTransition,h=document.documentElement;if(!t){return}if(!h.classList.contains('fx')){t.skipTransition();return}var p=null;try{p=JSON.parse(sessionStorage.getItem('meitVt'));sessionStorage.removeItem('meitVt')}catch(x){}if(p&&Date.now()-p.t<10000){h.style.setProperty('--vt-x',p.x+'%');h.style.setProperty('--vt-y',p.y+'%')}var a=window.navigation&&navigation.activation;if(a&&a.navigationType==='traverse'){h.classList.add('vt-back')}var hd=document.querySelector('[data-header]');if(hd){hd.style.viewTransitionName='meit-header'}t.finished.finally(function(){h.classList.remove('vt-back');h.style.removeProperty('--vt-x');h.style.removeProperty('--vt-y');if(hd){hd.style.viewTransitionName=''}})});</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
-		$fonts = array( 'inter-var-latin.woff2', 'space-grotesk-var-latin.woff2' );
+		$fonts = array( 'inter-var-latin.woff2', meit_look_natural() ? 'libre-franklin-var-latin.woff2' : 'space-grotesk-var-latin.woff2' );
 		foreach ( $fonts as $font ) {
 			printf(
 				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
@@ -291,6 +302,9 @@ add_filter(
 		}
 		if ( meit_brand_strong() ) {
 			$classes[] = 'meit-brand';
+		}
+		if ( meit_look_natural() ) {
+			$classes[] = 'meit-natur';
 		}
 		if ( is_singular() ) {
 			$style     = meit_hero_style( get_queried_object_id() );

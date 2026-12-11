@@ -1,0 +1,156 @@
+/*
+ * ME-IT – Optik „Natürlich“ (Standard seit 2.41.0; Customizer → „ME-IT SEO & Effekte“ → „Optik“).
+ *
+ * Nimmt Merkmale heraus, an denen man Baukasten- und KI-Webseiten oft erkennt. Inhalte, Bilder,
+ * Farben und Bewegung bleiben, wie sie sind:
+ * - Überschriften in Libre Franklin statt Space Grotesk (Space Grotesk mit Inter ist bei generierten
+ *   Seiten die häufigste Paarung). Fließtext bleibt Inter.
+ * - Dachzeilen und kleine Beschriftungen in normaler Schreibweise statt gesperrter Großbuchstaben.
+ * - Knöpfe mit kleinen Ecken statt Pillenform, Karten weniger rund.
+ * - Symbole als schlichte Linienzeichnung statt in gefärbten Kacheln.
+ * - Keine Rasterlinien im Hintergrund, kein türkises Leuchten unter Knöpfen.
+ *
+ * Alle Regeln hängen an .meit-natur (Klasse am <body>). Im Block-Editor wird .meit-natur durch
+ * .editor-styles-wrapper ersetzt.
+ */
+
+.meit-natur {
+	--font-display: "Libre Franklin", "Inter", system-ui, sans-serif;
+	--wp--preset--font-family--display: "Libre Franklin", "Inter", system-ui, sans-serif;
+	--radius: 10px;
+	--radius-sm: 6px;
+	--natur-mark: #00727d;
+}
+html[data-scheme="dark"] body.meit-natur,
+.meit-natur :is(.is-style-section-dark, .is-style-switch-dark) {
+	--natur-mark: #5fd3df;
+}
+
+/* ---------- Überschriften: ruhiger gesetzt ---------- */
+
+.meit-natur :is(h1, h2, h3, h4, .hero__title, .cta-band__title) {
+	letter-spacing: -0.01em;
+}
+/* Halbfett statt 650: Libre Franklin wirkt sonst schwer. Bewusst schwach gewichtet, damit
+   Überschriften mit eigener Stärke (700 und mehr) so bleiben, wie sie sind. */
+:where(.meit-natur) :is(h1, h2, h3, h4) {
+	font-weight: 600;
+}
+
+/* ---------- Dachzeilen und Beschriftungen: normale Schreibweise ---------- */
+
+.meit-natur :is(
+	.eyebrow,
+	.hero__kicker,
+	.meit-answer__label,
+	.meit-brandbox .meit-brandbox__sub,
+	.meit-ask__label,
+	.meit-check-tool__eyebrow,
+	.meit-ausfall__eyebrow,
+	.meit-phish__eyebrow,
+	.meit-pw__eyebrow,
+	.meit-nis2__eyebrow,
+	.meit-mc__eyebrow,
+	.meit-lc__eyebrow,
+	.meit-cw__eyebrow,
+	.meit-bk__eyebrow,
+	.meit-cyb__eyebrow,
+	.meit-pf__eyebrow
+) {
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font-size: 0.95rem !important;
+	font-weight: 600 !important;
+}
+.meit-natur :is(
+	.cta-fact__label,
+	.meit-tools__meta,
+	.post-card__cat,
+	.article-author .article-author__label,
+	.article__toc summary,
+	.menu-heading,
+	.search-term__kicker,
+	.meit-search__group,
+	.meit-term-pop__kicker,
+	.meit-cyb__plabel,
+	.meit-ausfall .meit-ausfall__label
+) {
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font-size: 0.86rem !important;
+	font-weight: 600 !important;
+}
+
+/* Seitenkopf-Dachzeile: kein Abzeichen mit Leuchtpunkt, einfach eine Zeile über dem Titel. */
+.meit-natur .hero__kicker {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+.meit-natur .hero__kicker .pulse-dot {
+	display: none;
+}
+
+/* ---------- Knöpfe: kleine Ecken statt Pillenform ---------- */
+
+.meit-natur :is(
+	.btn,
+	.wp-block-button__link,
+	.wp-element-button,
+	.entry-content input[type="submit"],
+	.wpcf7-submit,
+	.site-header__phone,
+	.site-nav .menu > li > .menu-link,
+	.site-nav .menu > .menu-cta > .menu-link,
+	.hero-check__a span,
+	.hero-check__next,
+	.hero-check__back,
+	.hero-check__again,
+	.meit-check-tool__back,
+	.meit-check-tool__next,
+	.meit-check-tool__restart,
+	.quick-contact__item,
+	.post-topics a,
+	.nav-links .page-numbers,
+	.meit-tabs__list,
+	.meit-tabs__tab
+) {
+	border-radius: 6px;
+}
+.meit-natur .meit-tabs__list {
+	border-radius: 8px;
+}
+
+/* Kein türkises Leuchten unter Knöpfen; ein schlichter Schatten genügt. */
+.meit-natur :is(.btn, .wp-block-button__link):hover {
+	box-shadow: 0 8px 18px -10px rgba(10, 18, 32, 0.45);
+}
+
+/* ---------- Symbole: Linienzeichnung ohne Kachel ---------- */
+
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+	.meit-natur [class*="meit-icon-"]::before {
+		width: 2.1rem;
+		height: 2.1rem;
+		border-radius: 0;
+		background-image: linear-gradient(var(--natur-mark), var(--natur-mark));
+		-webkit-mask: var(--icon) center / contain no-repeat;
+		mask: var(--icon) center / contain no-repeat;
+	}
+	.meit-natur .is-style-card:hover[class*="meit-icon-"]::before {
+		transform: none;
+	}
+}
+
+/* ---------- Hintergrund: keine Rasterlinien ---------- */
+
+.meit-natur .hero__grid {
+	display: none;
+}
+.meit-natur .is-style-section-dark::before {
+	background-image: none;
+}
+.fx .meit-natur .meit-zoom-statement .zoom-stage::after {
+	background-image: none;
+}
