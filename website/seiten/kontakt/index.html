@@ -1,0 +1,49 @@
+<!--seite {
+  "titel": "Kontakt",
+  "heldKnopf": ["Zum Anfrageformular", "/kontakt/#anfrage"],
+  "held": "held-kontakt",
+  "vollerTitel": "Kontakt: Gebäudereinigung in Hallein & Salzburg | Cleanos GmbH",
+  "beschreibung": "Cleanos GmbH, Wiestal Landesstraße 45, 5400 Hallein. Telefon +43 6245 21 901, office@cleanos.at. Fordern Sie ein unverbindliches Angebot für Ihre Gebäudereinigung an.",
+  "nav": "kontakt",
+  "pfad": [],
+  "prioritaet": "0.9",
+  "firmendaten": true
+} -->
+<section class="seitenkopf">
+  {{baustein:heldBild}}
+  <div class="huelle">
+    {{baustein:pfad}}
+    <h1>Kontaktieren Sie uns!</h1>
+    {{baustein:heldKnopf}}
+  </div>
+</section>
+<div class="einleitung">
+  <div class="huelle">
+    <p class="lead">Eine Frage, ein Besichtigungstermin oder ein Angebot: Schreiben Sie uns oder rufen Sie an. Wir melden uns so rasch wie möglich.</p>
+  </div>
+</div>
+<section class="abschnitt" id="anfrage">
+  <div class="huelle">
+    <div class="kontakt-raster">
+      <div class="kasten">
+        <h2>Angebot anfordern</h2>
+        <p class="leise">Kostenlos und unverbindlich. Name und Telefonnummer genügen, wir rufen zurück. Wenn Sie schon mehr über Ihr Objekt schreiben, können wir besser planen.</p>
+        {{> formular-angebot}}
+      </div>
+      <div class="kontakt-daten">
+        <h2>{{firma.name}}</h2>
+        <a href="tel:{{firma.telefonLink}}">{{symbol:telefon}}<span>{{firma.telefon}}</span></a>
+        <a href="mailto:{{firma.email}}">{{symbol:mail}}<span>{{firma.email}}</span></a>
+        <a href="{{firma.adresse.karte}}" rel="noopener">{{symbol:ort}}<span>{{firma.adresse.strasse}}<br>{{firma.adresse.plz}} {{firma.adresse.ort}}<br><span class="leise">In Google Maps öffnen</span></span></a>
+        {{baustein:oeffnungszeiten}}
+        <p class="leise">Wir sind in {{firma.einsatzgebiet}} für Sie im Einsatz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="abschnitt grau">
+  <div class="huelle">
+    <div class="kopfzeile"><h2>Ihre Ansprechpersonen</h2></div>
+    {{baustein:team}}
+  </div>
+</section>

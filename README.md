@@ -9,6 +9,7 @@ Einsatzplanung für die Gebäudereinigung: Stammplan pflegen, Wochen automatisch
 - **Prüfung nach österreichischem Recht (AZG, ARG, KJBG, KV Reinigung):** [docs/RECHTSPRUEFUNG.md](docs/RECHTSPRUEFUNG.md)
 - **Einrichtung** (SharePoint, Entra ID, Domain): [docs/EINRICHTUNG.md](docs/EINRICHTUNG.md)
 - **Erweitern** (Regeln, Ansichten, Ablage, Design): [docs/ERWEITERN.md](docs/ERWEITERN.md)
+- **Website www.cleanos.at** (statisch, ersetzt WordPress; `npm run website`, `npm run website:hochladen`): [website/LIESMICH.md](website/LIESMICH.md)
 
 ## Schnellstart
 

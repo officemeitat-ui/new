@@ -1,0 +1,54 @@
+<!--seite {
+  "titel": "Karriere",
+  "held": "held-karriere",
+  "heldKnopf": ["Jetzt bewerben", "/karriere/#bewerbung"],
+  "vollerTitel": "Jobs in der Reinigung: Salzburg, Hallein & Tennengau | Cleanos GmbH",
+  "beschreibung": "Arbeiten bei Cleanos: Reinigung, Hausbetreuung und mehr in Salzburg, Hallein und im Tennengau. Einschulung in der eigenen Akademie, feste Objekte. Jetzt in 2 Minuten bewerben.",
+  "nav": "karriere",
+  "pfad": [],
+  "prioritaet": "0.8"
+} -->
+<section class="seitenkopf">
+  {{baustein:heldBild}}
+  <div class="huelle">
+    {{baustein:pfad}}
+    <h1>Arbeiten bei Cleanos</h1>
+    {{baustein:heldKnopf}}
+  </div>
+</section>
+<div class="einleitung">
+  <div class="huelle">
+    <p class="lead">Wir suchen Leute, die gerne anpacken. Bei uns arbeiten Menschen aus vielen Ländern, in Büros, Wohnhäusern und Betrieben in {{firma.einsatzgebiet}}. Die Bewerbung dauert zwei Minuten, einen Lebenslauf brauchen Sie nicht.</p>
+  </div>
+</div>
+<section class="abschnitt">
+  <div class="huelle">
+    <div class="kopfzeile"><h2>Was Sie bei uns erwartet</h2></div>
+    <div class="raster drei">
+      <div class="kachel"><h3>{{symbol:euro}}Fair bezahlt</h3><p class="leise">Anstellung nach dem Kollektivvertrag für Denkmal-, Fassaden- und Gebäudereinigung.</p></div>
+      <div class="kachel"><h3>{{symbol:stern}}Gute Einschulung</h3><p class="leise">Sie lernen alle Abläufe in unserer Mitarbeiterakademie, mit Sicherheitsvideo in mehreren Sprachen.</p></div>
+      <div class="kachel"><h3>{{symbol:haus}}Feste Objekte</h3><p class="leise">Sie arbeiten in Ihren Objekten und kennen Ihre Kundschaft. Kein ständiges Hin und Her.</p></div>
+      <div class="kachel"><h3>{{symbol:handy}}Dienstplan aufs Handy</h3><p class="leise">Ihren Wochenplan bekommen Sie rechtzeitig per E-Mail oder WhatsApp, Änderungen sehen Sie sofort.</p></div>
+      <div class="kachel"><h3>{{symbol:uhr}}Zeiten, die passen</h3><p class="leise">Geringfügig, Teilzeit oder Vollzeit. Früh, tagsüber, abends oder am Wochenende.</p></div>
+      <div class="kachel"><h3>{{symbol:team}}Ansprechperson im Büro</h3><p class="leise">Bei Fragen zu Plan, Urlaub oder Arbeit hilft Ihnen unser Büro persönlich weiter.</p></div>
+    </div>
+    <div class="abstand-oben">{{baustein:stellen}}</div>
+  </div>
+</section>
+<section class="abschnitt grau" id="bewerbung">
+  <div class="huelle">
+    <div class="kontakt-raster">
+      <div class="kasten">
+        <h2>Jetzt bewerben</h2>
+        <p class="leise">Ein paar Angaben genügen. Wir melden uns telefonisch bei Ihnen.</p>
+        {{> formular-bewerbung}}
+      </div>
+      <div class="kontakt-daten">
+        <h2>Lieber anrufen?</h2>
+        <a href="tel:{{firma.telefonLink}}">{{symbol:telefon}}<span>{{firma.telefon}}</span></a>
+        <a href="mailto:{{firma.email}}">{{symbol:mail}}<span>{{firma.email}}</span></a>
+        <p>{{symbol:ort}}<span>{{firma.name}}<br>{{baustein:adresseZeile}}</span></p>
+      </div>
+    </div>
+  </div>
+</section>
