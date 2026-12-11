@@ -5,12 +5,18 @@
  * Fakten und Quellen (Stand Dezember 2026):
  * - Bausteine einer Cyberversicherung (Cyber-Haftpflicht, Eigenschäden, Betriebsunterbrechung,
  *   Cyber-Erpressung, Cyber-Crime und Social Engineering), Risikofragen im Antrag und der Satz
- *   „Die Versicherung ergänzt Ihren IT-Dienstleister, ersetzt ihn aber nicht“: WKO, Cyberversicherung.
+ *   „Die Versicherung ergänzt Ihren IT-Dienstleister, ersetzt ihn aber nicht“: WKO, Bundesinnung der
+ *   Mechatroniker, Rahmenvereinbarung Cyberversicherung (ein Beispiel, nicht der ganze Markt).
  * - Anzeigepflicht bei Vertragsabschluss (§ 16 Abs. 1 VersVG), ausdrücklich und schriftlich erfragte
  *   Umstände gelten im Zweifel als erheblich (§ 16 Abs. 1), Rücktritt bei Verletzung (§ 16 Abs. 2,
- *   § 17 Abs. 1), Rücktritt nur binnen eines Monats ab Kenntnis (§ 20 Abs. 1): RIS, VersVG.
- * - ME-IT nennt auf Nachfrage nur einen Kontakt und vermittelt nicht (WKO: Tippgeber sind keine
- *   Versicherungsvermittler; weitergegeben werden dürfen nur allgemeine Kontaktdaten).
+ *   § 17 Abs. 1), kein Rücktritt ohne Verschulden oder bei Kenntnis des Versicherers (§ 16 Abs. 3,
+ *   § 17 Abs. 2), Rücktritt nur binnen eines Monats ab Kenntnis (§ 20 Abs. 1), Leistung bleibt nach
+ *   Schadenfall, wenn der Umstand keinen Einfluss hatte (§ 21): RIS, VersVG.
+ * - 72 Stunden (Art. 33 DSGVO): Datenschutzbehörde, Tätigkeitsbericht 2025.
+ * - 40 Prozent der Angriffe über ineffektives Patch-Management: KPMG Cybersecurity-Studie 2026.
+ * - ME-IT nennt auf Nachfrage nur einen Kontakt, gibt keine Kundendaten weiter und vermittelt nicht.
+ *   WKO: Tippgeber sind keine Versicherungsvermittler, dürfen nur allgemeine Kontaktdaten weiterleiten
+ *   und brauchen dafür die freie Gewerbeberechtigung „Tippgeber“ (siehe README).
  *
  * @package meit
  */
@@ -18,9 +24,11 @@
 defined( 'ABSPATH' ) || exit;
 
 $meit_sources = array(
-	array( 'WKO: Cyberversicherung – Bausteine, Risikofragen, Zusammenspiel mit dem IT-Dienstleister', 'https://www.wko.at/gewerbe-handwerk/mechatroniker/cyberversicherung' ),
-	array( 'RIS: Versicherungsvertragsgesetz (VersVG), §§ 16, 17 und 20 – Anzeigepflicht und Rücktritt', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001979' ),
-	array( 'WKO: Tippgeber – was ohne Vermittlerberechtigung erlaubt ist', 'https://www.wko.at/handel/versicherungsagenten/tippgeber' ),
+	array( 'WKO, Bundesinnung der Mechatroniker: Cyberversicherung für Mechatroniker:innen (Rahmenvereinbarung mit Bausteinen und Risikofragen)', 'https://www.wko.at/gewerbe-handwerk/mechatroniker/cyberversicherung' ),
+	array( 'RIS: Versicherungsvertragsgesetz (VersVG), §§ 16, 17, 20 und 21 – Anzeigepflicht und Rücktritt', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001979' ),
+	array( 'WKO: Gewerbeumfang Tippgeber im Bereich der Versicherungsagenten', 'https://www.wko.at/handel/versicherungsagenten/tippgeber' ),
+	array( 'Österreichische Datenschutzbehörde: Tätigkeitsbericht 2025 (Meldung binnen 72 Stunden nach Art. 33 DSGVO)', 'https://dsb.gv.at/sites/site0344/media/downloads/taetigkeitsbericht_2025_v4.pdf' ),
+	array( 'KPMG Österreich: Cybersecurity-Studie 2026', 'https://kpmg.com/at/de/media/press-releases/2026/kpmg-cybersecurity-studie-2026.html' ),
 );
 $meit_source_items = array();
 foreach ( $meit_sources as $meit_s ) {
@@ -44,7 +52,7 @@ return array(
 	),
 	'content' => meit_b_join(
 		meit_b_section(
-			meit_b_answer( 'Eine <strong>Cyberversicherung</strong> übernimmt je nach Vertrag Kosten nach einem Cyberangriff, etwa für IT-Forensik und Datenwiederherstellung, den Ausfall während einer Betriebsunterbrechung oder Ansprüche Dritter nach einer Datenschutzverletzung. Vor dem Abschluss stellt der Versicherer <strong>Risikofragen</strong>: zu Zwei-Faktor-Anmeldung, Datensicherung, Updates, Virenschutz und Notfallplan. Diese Fragen müssen Sie <strong>wahrheitsgemäß</strong> beantworten, sonst kann der Versicherer vom Vertrag zurücktreten (§§ 16 und 17 VersVG). Unser kostenloser Check zeigt in drei Minuten, welche Punkte Sie vorher klären sollten. Und: Wir kennen eine gute Cyberversicherung. Fragen Sie nach, wir nennen Ihnen den Kontakt.' )
+			meit_b_answer( 'Eine <strong>Cyberversicherung</strong> übernimmt je nach Vertrag Kosten nach einem Cyberangriff, etwa für IT-Forensik und Datenwiederherstellung, den Ausfall während einer Betriebsunterbrechung oder Ansprüche Dritter nach einer Datenschutzverletzung. Vor dem Abschluss stellt der Versicherer <strong>Risikofragen</strong> zur IT-Sicherheit, etwa zu Zwei-Faktor-Anmeldung, Datensicherung und Updates. Diese Fragen müssen Sie <strong>wahrheitsgemäß</strong> beantworten, sonst kann der Versicherer vom Vertrag zurücktreten (§§ 16 und 17 VersVG). Unser kostenloser Check zeigt in drei Minuten, welche Punkte Sie vorher klären sollten. Und: Wir kennen eine gute Cyberversicherung. Fragen Sie nach, wir nennen Ihnen den Kontakt.' )
 		),
 		meit_b_section(
 			array(
@@ -57,7 +65,7 @@ return array(
 		meit_c_scene_section( 'cyber' ),
 		meit_b_section(
 			array(
-				meit_b_head( '', 'Die typischen Bausteine einer Cyberversicherung', 'Welche Bausteine ein Vertrag enthält und bis zu welcher Summe, unterscheidet sich von Versicherer zu Versicherer. Diese Bereiche nennt die Wirtschaftskammer.' ),
+				meit_b_head( '', 'Die typischen Bausteine einer Cyberversicherung', 'Welche Bausteine ein Vertrag enthält und bis zu welcher Summe, unterscheidet sich von Versicherer zu Versicherer. Diese Bereiche nennt zum Beispiel die Rahmenvereinbarung, die die Wirtschaftskammer für die Bundesinnung der Mechatroniker anbietet.' ),
 				meit_b_grid(
 					array(
 						meit_b_card( 'search', 'Eigenschäden', array( 'Kosten, die Ihnen selbst entstehen: IT-Forensik, Wiederherstellung der Daten, Rechtsberatung, Krisenkommunikation und die Benachrichtigung Betroffener.' ) ),
@@ -77,7 +85,7 @@ return array(
 				meit_b_text(
 					array(
 						meit_b_p( 'Bei Vertragsabschluss müssen Sie dem Versicherer alle Ihnen bekannten Umstände mitteilen, die für die Übernahme des Risikos erheblich sind. Fragt er ausdrücklich und schriftlich nach einem Punkt, gilt dieser im Zweifel als erheblich (<strong>§ 16 Abs. 1 VersVG</strong>). Bei einer Cyberversicherung sind das genau die Fragen nach Zwei-Faktor-Anmeldung, Backup und Updates.' ),
-						meit_b_p( 'Wird ein erheblicher Umstand verschwiegen oder falsch angegeben, kann der Versicherer vom Vertrag <strong>zurücktreten</strong> (§ 16 Abs. 2 und § 17 Abs. 1 VersVG). Das muss er binnen eines Monats tun, nachdem er davon erfahren hat (§ 20 Abs. 1). Im schlimmsten Fall fehlt der Schutz also genau dann, wenn Sie ihn brauchen.' ),
+						meit_b_p( 'Wird ein erheblicher Umstand verschwiegen oder falsch angegeben, kann der Versicherer vom Vertrag <strong>zurücktreten</strong> (§ 16 Abs. 2 und § 17 Abs. 1 VersVG). Das muss er binnen eines Monats tun, nachdem er davon erfahren hat (§ 20 Abs. 1). Ausgeschlossen ist der Rücktritt, wenn Sie kein Verschulden trifft oder der Versicherer den Umstand ohnehin kannte (§ 16 Abs. 3, § 17 Abs. 2). Tritt er erst nach einem Schaden zurück, muss er trotzdem zahlen, wenn der falsch angegebene Umstand keinen Einfluss auf den Schaden hatte (§ 21). Im schlimmsten Fall fehlt der Schutz aber genau dann, wenn Sie ihn brauchen.' ),
 						meit_b_p( 'Deshalb gibt es in unserem Check die Antwort <strong>„Weiß nicht“</strong>. Wer bei einer Frage unsicher ist, sollte das vor dem Antrag klären, statt zu raten. Genau dabei helfen wir: Wir sehen nach, was eingerichtet ist, schließen Lücken und halten fest, was Sie im Fragebogen angeben können.' ),
 						meit_b_p( 'Achten Sie im Vertrag außerdem auf Pflichten während der Laufzeit, etwa zu Datensicherung oder Updates, und darauf, dass Ihre IT sie auch dauerhaft erfüllt. Diese Hinweise ersetzen keine Rechts- oder Versicherungsberatung.', 'meit-cite' ),
 					)
@@ -144,7 +152,7 @@ return array(
 							'',
 							'center'
 						),
-						meit_b_p( 'ME-IT ist IT-Dienstleister, kein Versicherungsvermittler: Wir vermitteln keine Versicherungen, beraten nicht zu Tarifen und geben Ihre Daten nicht ohne Ihren Auftrag weiter.', 'meit-ask__note' ),
+						meit_b_p( 'ME-IT ist IT-Dienstleister, kein Versicherungsvermittler: Wir vermitteln keine Versicherungen, beraten nicht zu Tarifen und geben keine Daten von Ihnen an Versicherungen weiter.', 'meit-ask__note' ),
 					),
 					array(
 						'align'  => 'wide',
@@ -164,8 +172,8 @@ return array(
 					array(
 						array( 'Was ist eine Cyberversicherung?', 'Eine Versicherung für Schäden durch Cyberangriffe und IT-Sicherheitsvorfälle. Je nach Vertrag übernimmt sie Kosten, die Ihnen selbst entstehen (zum Beispiel IT-Forensik und Datenwiederherstellung), den Ertragsausfall während einer Betriebsunterbrechung und Ansprüche Dritter nach einer Datenschutzverletzung. Viele Verträge bieten außerdem Hilfe im Ernstfall, etwa bei Krisenkommunikation und Rechtsfragen.' ),
 						array( 'Welche Fragen stellt der Versicherer vor dem Abschluss?', 'Das ist von Versicherer zu Versicherer verschieden. Häufig gefragt wird nach Zwei-Faktor-Anmeldung für E-Mail und Fernzugänge, nach täglichen Backups mit einer Kopie offline oder mit Löschschutz, nach zeitnahen Updates, Virenschutz oder EDR auf allen Geräten, Schulungen der Mitarbeitenden und einem Notfallplan. Unser Check stellt zwölf solche Fragen als Vorbereitung.' ),
-						array( 'Was passiert, wenn ich im Fragebogen falsch antworte?', 'Bei Vertragsabschluss müssen Sie alle Ihnen bekannten erheblichen Umstände angeben. Was der Versicherer ausdrücklich und schriftlich fragt, gilt im Zweifel als erheblich (§ 16 Abs. 1 VersVG). Wird ein solcher Umstand verschwiegen oder falsch angegeben, kann der Versicherer vom Vertrag zurücktreten (§ 16 Abs. 2, § 17 Abs. 1 VersVG). Darum: lieber vorher klären als raten. Das ist keine Rechtsberatung. Im Einzelfall hilft Ihre Versicherung oder eine Rechtsberatung weiter.' ),
-						array( 'Ersetzt eine Cyberversicherung die IT-Sicherheit?', 'Nein. Die Versicherung zahlt nach einem Schaden, sie verhindert ihn nicht. Ohne grundlegende Schutzmaßnahmen bekommen Sie meist gar keinen Vertrag. Die Wirtschaftskammer formuliert es so: Die Versicherung ergänzt Ihren IT-Dienstleister, ersetzt ihn aber nicht.' ),
+						array( 'Was passiert, wenn ich im Fragebogen falsch antworte?', 'Bei Vertragsabschluss müssen Sie alle Ihnen bekannten erheblichen Umstände angeben. Was der Versicherer ausdrücklich und schriftlich fragt, gilt im Zweifel als erheblich (§ 16 Abs. 1 VersVG). Wird ein solcher Umstand verschwiegen oder falsch angegeben, kann der Versicherer vom Vertrag zurücktreten (§ 16 Abs. 2, § 17 Abs. 1 VersVG), außer Sie trifft kein Verschulden (§ 16 Abs. 3, § 17 Abs. 2). Darum: lieber vorher klären als raten. Das ist keine Rechtsberatung. Im Einzelfall hilft Ihre Versicherung oder eine Rechtsberatung weiter.' ),
+						array( 'Ersetzt eine Cyberversicherung die IT-Sicherheit?', 'Nein. Die Versicherung zahlt nach einem Schaden, sie verhindert ihn nicht. Die Wirtschaftskammer formuliert es so: Die Versicherung ergänzt Ihren IT-Dienstleister, ersetzt ihn aber nicht.' ),
 						array( 'Vermittelt ME-IT Versicherungen?', 'Nein. Wir sind IT-Dienstleister, keine Versicherungsvermittler. Auf Ihren Wunsch nennen wir Ihnen den Kontakt zu einer Cyberversicherung, die wir für gut halten. Angebot, Beratung und Vertrag laufen direkt zwischen Ihnen und der Versicherung. Wir sorgen dafür, dass Ihre IT die Fragen im Antrag ehrlich mit „Ja“ beantworten kann.' ),
 						array( 'Hilft mir ME-IT beim Ausfüllen des Fragebogens?', 'Wir helfen bei den technischen Fragen: Wir sehen nach, was in Ihrer IT eingerichtet ist, schließen Lücken und geben Ihnen schriftlich, was umgesetzt ist. Die Angaben im Antrag machen Sie selbst, damit sie stimmen und Sie sie belegen können.' ),
 						array( 'Werden meine Antworten im Check gespeichert?', 'Nein. Der Check läuft vollständig in Ihrem Browser, an uns wird nichts übertragen. Nur wenn Sie „Im Profil merken“ wählen, bleibt das Ergebnis im Sicherheitsprofil (ebenfalls nur in Ihrem Browser).' ),

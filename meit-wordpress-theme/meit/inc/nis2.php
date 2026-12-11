@@ -468,7 +468,7 @@ function meit_render_nis2_check( $a ) {
 
 			<ul class="meit-nis2__notes">
 				<li data-note="dora" hidden><?php esc_html_e( 'Finanzsektor: Hier gehen die Regeln der EU-Verordnung DORA vor. Registrieren und eine Selbstdeklaration abgeben müssen Sie laut WKO trotzdem auch nach dem NISG 2026.', 'meit' ); ?></li>
-				<li data-note="health" hidden><?php esc_html_e( 'Gesundheitswesen: Gemeint sind laut WKO unter anderem Krankenanstalten, Sonderkrankenanstalten, Kuranstalten und selbständige Ambulatorien; die Langzeitpflege ist ausgenommen. Erhebliche Vorfälle gehen an das Austrian HealthCERT.', 'meit' ); ?></li>
+				<li data-note="health" hidden><?php esc_html_e( 'Gesundheitswesen: Gemeint sind laut WKO unter anderem Krankenanstalten, Sonderkrankenanstalten, Kuranstalten und selbständige Ambulatorien; die Langzeitpflege ist ausgenommen. Erhebliche Vorfälle gehen an das HealthCERT.', 'meit' ); ?></li>
 				<li data-note="main" hidden><?php esc_html_e( 'In diesem Sektor zählt laut WKO die Haupttätigkeit. Beispiel: Wer mit der eigenen Photovoltaik-Anlage nur Überschüsse ins Netz einspeist, fällt grundsätzlich nicht darunter.', 'meit' ); ?></li>
 				<li data-note="research" hidden><?php esc_html_e( 'Schulen, Universitäten und Hochschulen gelten nach § 24 Abs. 6 NISG 2026 nicht als wesentliche oder wichtige Einrichtungen.', 'meit' ); ?></li>
 				<li data-note="finance" hidden><?php esc_html_e( 'Sie kennen Umsatz und Bilanzsumme nicht? Dann ist das Ergebnis nur nach der Mitarbeiterzahl berechnet. Liegen beide Werte über 10 Mio. €, gilt Ihr Betrieb als mittleres Unternehmen. Bitte nachprüfen.', 'meit' ); ?></li>

@@ -37,5 +37,5 @@ $meit_cy_rows = array(
 		</div>
 	</div>
 	<div class="float-chip float-chip--a hv-chip--info"><?php echo meit_icon( 'shield' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Ehrlich antworten zahlt sich aus', 'meit' ); ?></div>
-	<div class="float-chip float-chip--b hv-chip--warn"><?php echo meit_icon( 'alert' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Falsche Angaben kosten den Schutz', 'meit' ); ?></div>
+	<div class="float-chip float-chip--b hv-chip--warn"><?php echo meit_icon( 'alert' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Falsche Angaben können den Schutz kosten', 'meit' ); ?></div>
 </div>

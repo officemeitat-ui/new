@@ -62,7 +62,7 @@ return array(
 										'ME-IT anrufen und schildern, welche Geräte betroffen sind',
 										'Mitarbeitende informieren: keine Geräte neu starten, nichts löschen',
 										'Anzeige bei der Polizei erstatten (jede Dienststelle nimmt sie auf)',
-										'Prüfen, ob personenbezogene Daten betroffen sind (Meldefrist an die Datenschutzbehörde: 72 Stunden)',
+										'Prüfen, ob personenbezogene Daten betroffen sind (Meldung an die Datenschutzbehörde unverzüglich, möglichst binnen 72 Stunden ab Kenntnis)',
 									)
 								),
 							),
@@ -109,7 +109,7 @@ return array(
 										'Passwörter für E-Mail, Microsoft 365 und VPN ändern',
 										'Prüfen, ob das Gerät verschlüsselt war (BitLocker bzw. Geräteverschlüsselung)',
 										'Bei Diebstahl: Anzeige bei der Polizei',
-										'Prüfen, ob personenbezogene Daten betroffen sind: Unverschlüsselte Geräte sind meist meldepflichtig',
+										'Prüfen, ob personenbezogene Daten betroffen sind: War das Gerät verschlüsselt, ist laut WKO in der Regel keine Meldung nötig',
 									)
 								),
 							),
@@ -141,7 +141,7 @@ return array(
 					array(
 						meit_b_card( 'phone', 'ME-IT', array( 'Ihr erster Anruf: Wir sagen Ihnen, was sofort zu tun ist, und kümmern uns um Eindämmung, Bereinigung und Wiederherstellung.' ), meit_opt( 'phone' ), meit_phone_href() ),
 						meit_b_card( 'shield-alert', 'Polizei', array( 'Cyberangriffe und Betrug sind Straftaten. Eine Anzeige nimmt jede Polizeidienststelle auf. Bei akuter Gefahr: Notruf 133.' ) ),
-						meit_b_card( 'file-check', 'Datenschutzbehörde', array( 'Sind personenbezogene Daten betroffen, muss die Verletzung in der Regel binnen 72 Stunden gemeldet werden (Art. 33 DSGVO).' ), 'dsb.gv.at', 'https://www.dsb.gv.at/' ),
+						meit_b_card( 'file-check', 'Datenschutzbehörde', array( 'Sind personenbezogene Daten betroffen, muss die Verletzung in der Regel unverzüglich, möglichst binnen 72 Stunden ab Kenntnis gemeldet werden (Art. 33 DSGVO).' ), 'dsb.gv.at', 'https://www.dsb.gv.at/' ),
 						meit_b_card( 'key', 'Bank und Versicherung', array( 'Bei verdächtigen Zahlungen sofort die Bank anrufen. Haben Sie eine Cyberversicherung, melden Sie den Vorfall dort früh, denn oft gibt es Fristen.' ) ),
 					),
 					'15rem'
@@ -151,7 +151,7 @@ return array(
 		),
 		meit_b_statement(
 			'',
-			'Der beste Notfall ist der, der nie passiert. <em>EDR, geprüfte Backups und Zwei-Faktor-Anmeldung</em> verhindern die meisten Vorfälle und machen den Rest beherrschbar.',
+			'Der beste Notfall ist der, der nie passiert. <em>EDR, geprüfte Backups und Zwei-Faktor-Anmeldung</em> verhindern viele Vorfälle und machen den Rest beherrschbar.',
 			'',
 			meit_b_buttons(
 				array(
@@ -167,10 +167,10 @@ return array(
 				meit_b_head( '', 'Häufige Fragen im Ernstfall', '', 'center' ),
 				meit_b_faq(
 					array(
-						array( 'Soll ich das Lösegeld zahlen?', 'Nein. Es gibt keine Garantie, dass Sie Ihre Daten zurückbekommen, Sie finanzieren damit weitere Angriffe, und oft wird später erneut gefordert. Mit funktionierenden Backups lässt sich ein Betrieb in den meisten Fällen ohne Zahlung wiederherstellen.' ),
+						array( 'Soll ich das Lösegeld zahlen?', 'Nein. Es gibt keine Garantie, dass Sie Ihre Daten zurückbekommen, Sie finanzieren damit weitere Angriffe, und oft wird später erneut gefordert. Mit funktionierenden Backups, die der Angreifer nicht erreicht hat, lässt sich ein Betrieb ohne Zahlung wiederherstellen.' ),
 						array( 'Warum soll ich das Gerät nicht ausschalten?', 'Im Arbeitsspeicher eines laufenden Geräts stecken oft Spuren, die helfen, den Angriff zu verstehen und manchmal sogar Daten zu retten. Vom Netzwerk getrennt kann sich die Schadsoftware nicht weiter ausbreiten. Das reicht für den Moment.' ),
 						array( 'Hilft ME-IT auch, wenn wir noch kein Kunde sind?', 'Ja. Rufen Sie an und schildern Sie, was passiert ist. Wir sagen Ihnen offen, was wir tun können und was es voraussichtlich kostet, bevor wir loslegen.' ),
-						array( 'Muss ich einen Vorfall melden?', 'Sind personenbezogene Daten betroffen, ist meist eine Meldung an die Datenschutzbehörde binnen 72 Stunden nötig. Unternehmen, die unter das NISG 2026 fallen, haben zusätzliche Meldepflichten (Frühwarnung binnen 24 Stunden). Ob das für Sie gilt, zeigt der <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>. Wir helfen bei der Einschätzung und Dokumentation.' ),
+						array( 'Muss ich einen Vorfall melden?', 'Sind personenbezogene Daten betroffen, ist meist eine Meldung an die Datenschutzbehörde nötig, unverzüglich und möglichst binnen 72 Stunden ab Kenntnis. Unternehmen, die unter das NISG 2026 fallen, haben zusätzliche Meldepflichten (Frühwarnung binnen 24 Stunden). Ob das für Sie gilt, zeigt der <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>. Wir helfen bei der Einschätzung und Dokumentation.' ),
 					)
 				),
 			),
@@ -180,6 +180,8 @@ return array(
 			array(
 				array( 'Datenschutz-Grundverordnung (EU) 2016/679, Art. 33: Meldung an die Aufsichtsbehörde (72 Stunden)', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
 				array( 'Österreichische Datenschutzbehörde', 'https://www.dsb.gv.at/' ),
+				array( 'Österreichische Datenschutzbehörde: Tätigkeitsbericht 2025 (Art. 33 DSGVO: unverzüglich und möglichst binnen 72 Stunden)', 'https://dsb.gv.at/sites/site0344/media/downloads/taetigkeitsbericht_2025_v4.pdf' ),
+				array( 'WKO: EU-Datenschutz-Grundverordnung – FAQ für IT-Dienstleister (gestohlener Laptop, Verschlüsselung)', 'https://www.wko.at/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/eu-datenschutz-grundverordnung-faq-fuer-it-dienstleister' ),
 				array( 'Netz- und Informationssystemsicherheitsgesetz 2026 (NISG 2026), BGBl. I Nr. 94/2025: Meldepflichten', 'https://www.ris.bka.gv.at/eli/bgbl/i/2025/94/P0/NOR40277627' ),
 			),
 			'Stand: Dezember 2026. Erste Hilfe im Notfall, keine Rechtsberatung. Ob und wie gemeldet werden muss, hängt vom Einzelfall ab.'

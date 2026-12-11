@@ -9,11 +9,13 @@
  * - Weniger als fünf globale Administratoren (Best Practices für Entra-Rollen).
  * - Zwei Notfall-Zugänge (reine Cloud-Konten), von blockierenden Regeln ausgenommen, Prüfung mindestens
  *   alle 90 Tage.
- * - Externe Weiterleitung: „Automatisch – systemgesteuert“ entspricht heute „Aus“; Microsoft empfiehlt,
- *   die Einstellung ausdrücklich zu setzen. Weiterleitungen über Power Automate deckt sie nicht ab.
+ * - Externe Weiterleitung: „Automatisch – systemgesteuert“ entspricht seit 2021 meist „Aus“, in manchen
+ *   älteren Umgebungen aber weiter „Ein“; Microsoft empfiehlt, die Einstellung ausdrücklich zu setzen. Weiterleitungen über Power Automate deckt sie nicht ab.
  * - Benutzerzustimmung: empfohlen „Apps verifizierter Herausgeber, ausgewählte Berechtigungen“.
  * - „Jeder“-Links laufen ohne eigene Einstellung nicht ab; ein Ablauf in Tagen lässt sich vorschreiben.
- * - Secure Score im Defender-Portal; empfohlene Maßnahmen nach Wirkung sortiert.
+ * - Secure Score im Defender-Portal zeigt empfohlene Maßnahmen.
+ * - App-Zustimmung: Passwort zurücksetzen oder MFA wirkt nicht gegen eine erteilte Zustimmung (Microsoft Learn,
+ *   unzulässige Zustimmungserteilungen).
  * - MFA-Pflicht für Admin-Portale: Azure-Portal, Entra- und Intune-Admin-Center ab Oktober 2024,
  *   Microsoft-365-Admin-Center ab Februar 2025 (schrittweise je Mandant).
  * - Fristen: endgültig gelöschte Mails 14 Tage (bis 30), OneDrive/SharePoint 93 Tage.
@@ -29,11 +31,14 @@ $meit_sources = array(
 	array( 'Microsoft Learn: Konten für den Notfallzugriff verwalten', 'https://learn.microsoft.com/entra/identity/role-based-access-control/security-emergency-access' ),
 	array( 'Microsoft Learn: Automatische externe Weiterleitung steuern', 'https://learn.microsoft.com/defender-office-365/outbound-spam-policies-external-email-forwarding' ),
 	array( 'Microsoft Learn: Benutzerzustimmung für Apps konfigurieren', 'https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent' ),
+	array( 'Microsoft Learn: Unzulässige Zustimmungserteilungen erkennen und beheben', 'https://learn.microsoft.com/defender-office-365/detect-and-remediate-illicit-consent-grants' ),
 	array( 'Microsoft Learn: Best Practices für das Teilen ohne Anmeldung („Jeder“-Links)', 'https://learn.microsoft.com/microsoft-365/solutions/best-practices-anonymous-sharing' ),
 	array( 'Microsoft Learn: Microsoft Secure Score', 'https://learn.microsoft.com/defender-xdr/microsoft-secure-score' ),
+	array( 'Microsoft Learn: Übersicht über die Sicherheit von Microsoft 365 Business', 'https://learn.microsoft.com/microsoft-365/admin/security-and-compliance/m365b-security-overview' ),
 	array( 'Microsoft Learn: Verpflichtende MFA für Azure und die Admin-Portale', 'https://learn.microsoft.com/entra/identity/authentication/concept-mandatory-multifactor-authentication' ),
 	array( 'Microsoft Learn: Ordner „Wiederherstellbare Elemente“ in Exchange Online (14 Tage)', 'https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder' ),
-	array( 'Microsoft Learn: Löschen von Daten in SharePoint und OneDrive (93 Tage)', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+	array( 'Microsoft Learn: Löschen von Daten in SharePoint (93 Tage)', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+	array( 'Microsoft Support: Wiederherstellen gelöschter Dateien oder Ordner in OneDrive (93 Tage bei Geschäftskonten)', 'https://support.microsoft.com/onedrive/restore-deleted-files-or-folders-in-onedrive' ),
 );
 $meit_source_items = array();
 foreach ( $meit_sources as $meit_s ) {
@@ -79,7 +84,7 @@ return array(
 						array( 'Feinsteuerung', 'keine: gleiche Regeln für alle', 'etwa nur betreute Geräte oder Anmeldungen aus bestimmten Ländern zulassen' ),
 						array( 'Passt für', 'die meisten kleinen Betriebe als solider Grundschutz', 'Betriebe mit mobilen Teams, eigenen Geräten oder höheren Anforderungen' ),
 					),
-					'Beides gleichzeitig geht nicht: Wer bedingten Zugriff einsetzt, schaltet die Sicherheitsstandards ab und muss deren Schutz mit eigenen Regeln vollständig abbilden.',
+					'Beides gleichzeitig geht nicht: Wer bedingten Zugriff einsetzt, schaltet die Sicherheitsstandards ab und muss deren Schutz mit Regeln für den bedingten Zugriff abbilden. Microsoft stellt dafür auch fertige, von Microsoft verwaltete Regeln bereit.',
 					'meit-compare meit-compare--plain',
 					''
 				),

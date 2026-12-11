@@ -100,7 +100,8 @@ return array(
 		meit_c_sources_section(
 			array(
 				array( 'Microsoft Learn: Ordner „Wiederherstellbare Elemente“ in Exchange Online (14 Tage, bis 30 Tage einstellbar)', 'https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder' ),
-				array( 'Microsoft Learn: Löschen von Daten in SharePoint und OneDrive (93 Tage)', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+				array( 'Microsoft Learn: Löschen von Daten in SharePoint (93 Tage)', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+				array( 'Microsoft Support: Wiederherstellen gelöschter Dateien oder Ordner in OneDrive (93 Tage bei Geschäftskonten)', 'https://support.microsoft.com/onedrive/restore-deleted-files-or-folders-in-onedrive' ),
 				array( 'Datenschutz-Grundverordnung (EU) 2016/679, Art. 32: Sicherheit der Verarbeitung', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
 				array( 'Bundesabgabenordnung (BAO), § 132: Aufbewahrung von Büchern, Aufzeichnungen und Belegen', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940' ),
 			),

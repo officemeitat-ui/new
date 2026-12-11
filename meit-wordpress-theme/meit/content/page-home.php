@@ -97,7 +97,7 @@ return array(
 							array(
 								meit_b_p( 'Neu bei ME-IT', 'eyebrow' ),
 								meit_b_h( 'EDR, MDR &amp; SOC für kleine und mittlere Unternehmen' ),
-								meit_b_p( 'Angriffe passieren nachts: 88 Prozent der Ransomware-Angriffe starten außerhalb der Geschäftszeiten (Sophos, Active Adversary Report 2026).' ),
+								meit_b_p( 'Angriffe kommen, wenn niemand hinsieht: 88 Prozent der Ransomware wurde außerhalb der Geschäftszeiten ausgelöst (Sophos, Active Adversary Report 2026).' ),
 								meit_b_p( 'Klassischer Virenschutz erkennt bekannte Schadsoftware. Moderne Angriffe nutzen aber gestohlene Passwörter und Bordmittel von Windows. Endpoint Detection &amp; Response erkennt verdächtiges Verhalten, Managed Detection &amp; Response sorgt dafür, dass rund um die Uhr jemand reagiert.' ),
 								meit_b_buttons(
 									array(
@@ -113,7 +113,7 @@ return array(
 								array(
 									'<strong>EDR</strong> auf allen Rechnern und Servern',
 									'<strong>24/7-Überwachung</strong> durch Security-Analysten',
-									'<strong>Isolation</strong> befallener Geräte in Minuten',
+									'<strong>Isolation</strong> befallener Geräte aus der Ferne',
 									'<strong>Wiederherstellung</strong> und Bericht durch ME-IT',
 								),
 								'meit-checklist'

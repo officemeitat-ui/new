@@ -142,12 +142,12 @@ function meit_ex_default_words() {
 			'Drucker | Dru·cker | der | Gerät, das genau dann streikt, wenn’s pressiert. | Drucker und Plotter: Beratung, Verkauf und Einrichtung, dazu die Reparatur von HP-DesignJet-Plottern. | drucker-plotter-service-hallein-salzburg | Drucker- & Plotter-Service',
 			'Passwort | Pass·wort | das | Geheimes Wort, das auf einem Zettel am Bildschirm klebt. | Wie lange bräuchte ein Angreifer für Ihr Passwort? Der Passwort-Check zeigt es, samt Generator für sichere Passphrasen. | passwort-check | Zum Passwort-Check',
 			'Backup | Back·up | das | Wird erst vermisst, wenn es fehlt. | Viele Sicherungen scheitern erst im Ernstfall: an fehlenden Dateien oder an der Zeit, die das Zurückspielen dauert. | backup-check | Zum Backup-Check',
-			'Update | Up·date | das | Die Meldung, die seit drei Wochen auf „Später“ wartet. | Bekannte Sicherheitslücken werden oft schon wenige Tage nach ihrer Veröffentlichung ausgenutzt. | support-ende-check | Zum Support-Ende-Check',
+			'Update | Up·date | das | Die Meldung, die seit drei Wochen auf „Später“ wartet. | Zwischen dem Auffinden einer Lücke und ihrer Ausnutzung können laut KPMG heute wenige Stunden liegen. | support-ende-check | Zum Support-Ende-Check',
 			'WLAN | W·LAN | das | Funktioniert überall. Nur nicht im Besprechungszimmer. | Wie sicher sind Router, Firewall und WLAN? Zwölf Fragen zu Werkspasswort, Updates, WPA3, Gäste-WLAN und Fernzugriff. | netzwerk-check | Zum Netzwerk-Check',
 			'Phishing | Phi·shing | das | Mail vom „Chef“, der ganz dringend Gutscheinkarten braucht. | Gefälschte Rechnungen und angebliche „Chef-Mails“ gehören zu den häufigsten Betrugsmaschen gegen Betriebe. | phishing-test | Zum Phishing-Test',
 			'Cloud | Cloud | die | Der Computer von jemand anderem. | Ist Ihr Microsoft 365 richtig eingestellt? Zwölf Fragen zu Zwei-Faktor-Anmeldung, Admin-Konten, Weiterleitungen, Freigaben und Sicherung. | microsoft-365-check | Zum Microsoft-365-Check',
 			'Neustart | Neu·start | der | Das Erste, was jeder IT-Profi fragt. Und meistens hilft er. | Klemmt es öfter? Vieles lösen wir sofort per Fernwartung, die Sie selbst freigeben. | contact | Kontakt aufnehmen',
-			'Zwei-Faktor-Anmeldung | Zwei-Fak·tor-An·mel·dung | die | Der zweite Schlüssel, den Diebe nicht haben. | Gestohlene Passwörter sind einer der häufigsten Einstiege. MFA macht sie für Angreifer fast wertlos. | microsoft-365-check | Zum Microsoft-365-Check',
+			'Zwei-Faktor-Anmeldung | Zwei-Fak·tor-An·mel·dung | die | Der zweite Schlüssel, den Diebe nicht haben. | Gestohlene Passwörter sind einer der häufigsten Einstiege. Laut einer Studie senkt MFA das Risiko einer Kontoübernahme um über 99 Prozent. | microsoft-365-check | Zum Microsoft-365-Check',
 		)
 	);
 }

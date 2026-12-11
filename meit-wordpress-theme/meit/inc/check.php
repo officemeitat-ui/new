@@ -37,7 +37,7 @@ function meit_check_questions() {
 		array(
 			'id'     => 'mfa',
 			'q'      => 'Ist für E-Mail, Microsoft 365 und Fernzugänge eine Zwei-Faktor-Anmeldung (MFA) aktiv?',
-			'hint'   => 'Gestohlene Passwörter sind einer der häufigsten Einstiege. MFA macht sie für Angreifer fast wertlos.',
+			'hint'   => 'Gestohlene Passwörter sind einer der häufigsten Einstiege. Laut einer Studie mit Microsoft-Konten senkt MFA das Risiko einer Kontoübernahme um über 99 Prozent.',
 			'weight' => 3,
 			'rec'    => 'Zwei-Faktor-Anmeldung für alle Konten einschalten, zuerst für E-Mail, Microsoft 365 und VPN.',
 			'slug'   => 'windows-server-office-365',
@@ -45,7 +45,7 @@ function meit_check_questions() {
 		array(
 			'id'     => 'updates',
 			'q'      => 'Werden Windows, Programme, Server und Firewall mindestens monatlich aktualisiert?',
-			'hint'   => 'Bekannte Sicherheitslücken werden oft schon wenige Tage nach ihrer Veröffentlichung ausgenutzt.',
+			'hint'   => 'Zwischen dem Auffinden einer Lücke und ihrer Ausnutzung können laut KPMG-Cybersecurity-Studie 2026 heute wenige Stunden liegen.',
 			'weight' => 2,
 			'rec'    => 'Updates zentral und automatisch einspielen lassen, inklusive Server, Firewall und Fachprogrammen.',
 			'slug'   => 'services',
@@ -69,7 +69,7 @@ function meit_check_questions() {
 		array(
 			'id'     => 'monitoring',
 			'q'      => 'Schaut jemand auch nachts und am Wochenende auf Sicherheitsalarme und greift sofort ein?',
-			'hint'   => 'Viele Angriffe starten am Freitagabend oder in der Nacht, wenn niemand hinsieht.',
+			'hint'   => 'Ransomware wird meist außerhalb der Geschäftszeiten ausgelöst, wenn niemand hinsieht.',
 			'weight' => 2,
 			'rec'    => 'Alarme rund um die Uhr überwachen lassen (MDR), damit ein Angriff gestoppt wird, bevor er Schaden anrichtet.',
 			'slug'   => 'edr-mdr-soc',

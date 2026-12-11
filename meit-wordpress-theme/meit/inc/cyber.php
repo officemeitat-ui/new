@@ -99,7 +99,7 @@ function meit_cyber_groups() {
 					'id'    => 'updates',
 					'short' => 'Updates zeitnah',
 					'q'     => 'Werden Sicherheitsupdates für Windows, Server, Firewall und Programme zeitnah eingespielt?',
-					'why'   => 'Bekannte Lücken werden oft wenige Tage nach ihrer Veröffentlichung ausgenutzt. Fragebögen fragen deshalb nach dem Update-Rhythmus.',
+					'why'   => 'Laut KPMG-Cybersecurity-Studie 2026 war in 40 Prozent der Angriffsfälle ineffektives Patch-Management das Einfallstor. Zeitnahe Updates schließen genau diese Lücken.',
 					'rec'   => 'Updates zentral und automatisch einspielen, inklusive Server, Firewall und Fachprogrammen.',
 					'slug'  => 'services',
 					'core'  => true,

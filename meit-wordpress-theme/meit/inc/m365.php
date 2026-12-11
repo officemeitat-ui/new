@@ -170,7 +170,7 @@ function meit_m365_groups() {
 					'id'    => 'review',
 					'short' => 'Secure Score und Anmeldungen im Blick',
 					'q'     => 'Sieht jemand regelmäßig in die Sicherheitsbewertung (Microsoft Secure Score) und die Anmeldeprotokolle?',
-					'why'   => 'Die Sicherheitsbewertung im Defender-Portal listet fehlende Einstellungen, sortiert nach Wirkung. Anmeldungen aus ungewöhnlichen Ländern fallen nur auf, wenn jemand hinsieht.',
+					'why'   => 'Die Sicherheitsbewertung im Defender-Portal listet fehlende Einstellungen. Anmeldungen aus ungewöhnlichen Ländern fallen nur auf, wenn jemand hinsieht.',
 					'rec'   => 'Einmal im Monat Secure Score und Anmeldungen ansehen oder diese Kontrolle Ihrer IT-Betreuung übergeben.',
 					'slug'  => 'windows-server-office-365',
 					'core'  => false,

@@ -264,12 +264,12 @@ function meit_content_posts() {
 			),
 			meit_b_p( 'Schauen Sie bei der Gelegenheit auch, was sonst noch auf dem Server läuft. Für einige Programme aus derselben Zeit ist der Support schon vorbei: für SQL Server 2016 sowie SharePoint Server 2016 und 2019 seit 14. Juli 2026, für Exchange Server 2016 und 2019 seit 14. Oktober 2025. Welche Fristen für Ihre Produkte gelten, zeigt unser <a href="' . $home . '/support-ende-check/">Support-Ende-Check</a>.' ),
 			meit_b_h( 'Möglichkeit 1: Auf Windows Server 2025 aktualisieren' ),
-			meit_b_p( 'Beim sogenannten In-Place-Upgrade wird das neue Betriebssystem über das alte installiert. Rollen, Einstellungen und Daten bleiben dabei erhalten. Laut Microsoft lassen sich seit Windows Server 2025 bis zu vier Versionen auf einmal überspringen. Der direkte Weg von 2016 auf 2025 ist also möglich, sofern der Server nicht Teil eines Clusters ist.' ),
+			meit_b_p( 'Beim sogenannten In-Place-Upgrade wird das neue Betriebssystem über das alte installiert. Rollen, Einstellungen und Daten bleiben dabei erhalten. Laut Microsoft kann ein Server seit Windows Server 2025 bis zu vier Versionen auf einmal aufsteigen, direkt ab Windows Server 2012 R2. Der direkte Weg von 2016 auf 2025 ist also möglich, sofern der Server nicht Teil eines Clusters ist.' ),
 			meit_b_p( 'Das klingt einfach, hat aber Grenzen:' ),
 			meit_b_list(
 				array(
 					'<strong>Es braucht eine neue Lizenz.</strong> Anders als beim Umstieg von Windows 10 auf Windows 11 ist ein Server-Upgrade nicht kostenlos: Laut Microsoft erfordert jedes Upgrade von Windows Server eine eigene Lizenz.',
-					'<strong>Nicht für den Domänencontroller.</strong> Für Server, die die Anmeldungen im Betrieb verwalten (Active Directory), rät Microsoft vom In-Place-Upgrade ab. Empfohlen wird, einen neuen Server frisch zu installieren, ihm die Aufgabe zu übertragen und den alten danach außer Dienst zu stellen.',
+					'<strong>Nicht für den Domänencontroller.</strong> Für Server, die die Anmeldungen im Betrieb verwalten (Active Directory), empfiehlt Microsoft statt des In-Place-Upgrades eine Neuinstallation: einen neuen Server frisch aufsetzen, ihm die Aufgabe übertragen und den alten danach außer Dienst stellen.',
 					'<strong>Die Hardware wird nicht jünger.</strong> Ein Server, der seit 2016 oder 2017 läuft, hat seine besten Jahre hinter sich. Ein neues Betriebssystem ändert daran nichts.',
 					'<strong>Die Programme müssen mitspielen.</strong> Ob Ihre Branchensoftware unter Windows Server 2025 läuft, sagt Ihnen der Hersteller.',
 				)
@@ -285,7 +285,7 @@ function meit_content_posts() {
 			meit_b_p( 'ESU steht für „Extended Security Updates“, auf Deutsch erweiterte Sicherheitsupdates. Microsoft hat das Programm für Windows Server 2016 am 25. Februar 2026 angekündigt. ' . meit_b_wechsel( '2027-01-12', 'Es beginnt am 12. Jänner 2027', 'Es hat am 12. Jänner 2027 begonnen' ) . ' und läuft höchstens drei Jahre, also bis Jänner 2030.' ),
 			meit_b_list(
 				array(
-					'Der Server wird dafür über <strong>Azure Arc</strong> mit Microsofts Cloud verbunden. Die Sicherheitsupdates werden über das Azure-Portal bereitgestellt.',
+					'Microsoft bietet zwei Wege: Der Server wird über <strong>Azure Arc</strong> mit Microsofts Cloud verbunden, oder die ESU-Lizenzen werden über ein Volumenlizenzprogramm gekauft und mit einem Aktivierungsschlüssel eingespielt. Microsoft empfiehlt den Weg über Azure Arc.',
 					'Abgerechnet wird laufend über ein Azure-Abo. Daneben gibt es laut Microsoft eine jährliche Abrechnung über Volumenlizenzverträge.',
 					'Als Zielgruppe nennt Microsoft berechtigte Kunden mit <strong>Software Assurance</strong>. Ob Ihre Lizenz dafür infrage kommt, muss vorab geklärt werden, denn bei Servern, deren Lizenz zusammen mit dem Gerät gekauft wurde, ist das nicht selbstverständlich.',
 					'Es kommen nur Sicherheitsupdates, keine neuen Funktionen.',
@@ -295,7 +295,7 @@ function meit_content_posts() {
 			meit_b_note( 'ESU ist eine Überbrückung, keine Lösung. Die Zusatz-Updates kosten laufend Geld, die Hardware wird dabei älter, und spätestens 2030 stehen Sie vor derselben Entscheidung. Sinnvoll ist ESU, wenn der Umstieg nicht rechtzeitig machbar ist, etwa weil die Branchensoftware noch nicht für den neuen Server freigegeben ist.' ),
 			meit_b_h( 'Lizenzen: Woran viele nicht denken' ),
 			meit_b_p( 'Ein neuer Windows Server braucht nicht nur eine neue Serverlizenz. Die Ausgaben Standard und Datacenter werden nach Prozessorkernen lizenziert. Pro physischem Server sind es mindestens 16 Kernlizenzen. Dazu kommen die Zugriffslizenzen, kurz CALs, für jede Person oder jedes Gerät, das auf den Server zugreift.' ),
-			meit_b_p( 'Der Haken: CALs gelten laut Microsoft für dieselbe oder eine ältere Version der Serversoftware. Mit CALs für Windows Server 2016 dürfen Sie also nicht auf einen Windows Server 2025 zugreifen. Sie müssen ebenfalls erneuert werden. Dasselbe gilt für die Lizenzen für den Remotedesktop (RDS-CALs).' ),
+			meit_b_p( 'Der Haken: CALs gelten laut Microsoft für dieselbe oder eine ältere Version der Serversoftware. Mit CALs für Windows Server 2016 dürfen Sie also nicht auf einen Windows Server 2025 zugreifen. Sie müssen ebenfalls erneuert werden. Auch Lizenzen für den Remotedesktop (RDS-CALs) einer älteren Version dürfen laut Microsoft nicht für den Zugriff auf eine neuere Serverversion verwendet werden.' ),
 			meit_b_p( 'Rechnen Sie diese Posten von Anfang an mit ein, dann gibt es beim Angebot keine Überraschung.' ),
 			meit_b_h( 'Wie lange hält der Nachfolger?' ),
 			meit_b_table(
@@ -340,9 +340,9 @@ function meit_content_posts() {
 			meit_b_faq(
 				array(
 					array( 'Läuft mein Server nach dem 12. Jänner 2027 noch?', 'Ja, technisch ändert sich nichts. Der Server bekommt aber keine Sicherheitsupdates mehr und wird mit jeder neu entdeckten Lücke angreifbarer. Weil auf dem Server die wichtigsten Daten des Betriebs liegen, sollte das kein Dauerzustand sein.' ),
-					array( 'Kann ich direkt von Windows Server 2016 auf 2025 aktualisieren?', 'Laut Microsoft ja: Seit Windows Server 2025 lassen sich bis zu vier Versionen auf einmal überspringen, sofern der Server nicht Teil eines Clusters ist. Für Domänencontroller empfiehlt Microsoft aber eine frische Installation auf einem neuen Server. Und jedes Upgrade braucht eine eigene Lizenz.' ),
+					array( 'Kann ich direkt von Windows Server 2016 auf 2025 aktualisieren?', 'Laut Microsoft ja: Seit Windows Server 2025 kann ein Server bis zu vier Versionen auf einmal aufsteigen, sofern er nicht Teil eines Clusters ist. Für Domänencontroller empfiehlt Microsoft aber eine frische Installation auf einem neuen Server. Und jedes Upgrade braucht eine eigene Lizenz.' ),
 					array( 'Was kosten die Zusatz-Updates (ESU)?', 'Das hängt vom Lizenzvertrag und vom Server ab, deshalb nennen wir hier keine Zahlen. Fest steht: Abgerechnet wird laufend über Azure oder jährlich über einen Volumenlizenzvertrag, und ESU ist als Überbrückung für höchstens drei Jahre gedacht. Ob Ihr Betrieb die Voraussetzungen erfüllt, klären wir mit dem Lizenzpartner.' ),
-					array( 'Gilt das auch für Windows Server 2016 Essentials?', 'Ja. Das Support-Ende am 12. Jänner 2027 gilt für alle Ausgaben, auch für Essentials. Ob für Essentials Zusatz-Updates möglich sind, muss im Einzelfall geklärt werden.' ),
+					array( 'Gilt das auch für Windows Server 2016 Essentials?', 'Ja. Das Support-Ende am 12. Jänner 2027 gilt für alle Ausgaben, auch für Essentials. Zusatz-Updates (ESU) nennt Microsoft aber nur für die Ausgaben Standard und Datacenter. Für einen Essentials-Server sollten Sie den Umstieg deshalb rechtzeitig planen.' ),
 					array( 'Brauche ich für den neuen Server neue Zugriffslizenzen (CALs)?', 'Ja. CALs gelten laut Microsoft nur für dieselbe oder eine ältere Version der Serversoftware. Für den Zugriff auf Windows Server 2025 brauchen Sie also passende CALs für 2025.' ),
 					array( 'Was ist mit Windows Server 2019?', 'Dessen Support läuft noch bis 9. Jänner 2029. Neue Funktionen gibt es seit Jänner 2024 nicht mehr, Sicherheitsupdates schon. Eile ist nicht nötig. Planen Sie den Umstieg am besten zusammen mit der nächsten Hardware-Erneuerung ein.' ),
 					array( 'Kann ME-IT den Umstieg übernehmen?', 'Ja, für Betriebe und Ordinationen in Hallein, Salzburg und im Tennengau. Wir machen die Bestandsaufnahme, klären Lizenzen und Hardware, stellen in einer Randzeit um und betreuen den neuen Server danach weiter.' ),
@@ -363,10 +363,19 @@ function meit_content_posts() {
 					array( 'Microsoft: Extended Security Updates for SQL Server and Windows Server', 'https://www.microsoft.com/en-us/windows-server/extended-security-updates' ),
 					array( 'Microsoft Learn: Windows Server 2016 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/windows-server-2016' ),
 					array( 'Microsoft Learn: Product Lifecycle FAQ – Extended Security Updates', 'https://learn.microsoft.com/lifecycle/faq/extended-security-updates' ),
+					array( 'Microsoft Learn: Domänencontroller auf eine neuere Version von Windows Server aktualisieren', 'https://learn.microsoft.com/windows-server/identity/ad-ds/deploy/upgrade-domain-controllers' ),
+					array( 'Microsoft Learn: Remotedesktopdienste mit Clientzugriffslizenzen (RDS-CALs) lizenzieren', 'https://learn.microsoft.com/windows-server/remote/remote-desktop-services/rds-client-access-license' ),
+					array( 'Microsoft Learn: Windows Server 2019 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/windows-server-2019' ),
+					array( 'Microsoft Learn: SQL Server 2016 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/sql-server-2016' ),
+					array( 'Microsoft Learn: SharePoint Server 2016 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/sharepoint-server-2016' ),
+					array( 'Microsoft Learn: SharePoint Server 2019 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/sharepoint-server-2019' ),
+					array( 'Microsoft Learn: Exchange Server 2016 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/exchange-server-2016' ),
+					array( 'Microsoft Learn: Exchange Server 2019 – Lifecycle', 'https://learn.microsoft.com/lifecycle/products/exchange-server-2019' ),
 					array( 'Microsoft Learn: Plan your Windows Server upgrade path', 'https://learn.microsoft.com/windows-server/get-started/install-upgrade-migrate' ),
 					array( 'Microsoft Learn: Windows Server release information', 'https://learn.microsoft.com/windows/release-health/windows-server-release-info' ),
 					array( 'Microsoft Licensing: Windows Server 2025 Licensing Guidance', 'https://www.microsoft.com/licensing/guidance/Windows-Server-2025' ),
 					array( 'Microsoft Licensing: Windows Server', 'https://www.microsoft.com/en-us/licensing/product-licensing/windows-server' ),
+					array( 'Datenschutz-Grundverordnung (DSGVO), Art. 32: Sicherheit der Verarbeitung', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
 				)
 			)
 		),
@@ -378,20 +387,20 @@ function meit_content_posts() {
 		'title'    => 'CEO-Fraud und gefälschte Rechnungen: So schützen Sie Ihren Betrieb vor Überweisungsbetrug',
 		'category' => array( 'IT-Sicherheit', 'it-sicherheit' ),
 		'image'    => 'ratgeber-ceo-fraud',
-		'excerpt'  => 'Eine E-Mail vom Chef mit einer dringenden Überweisung, eine Rechnung mit neuer Bankverbindung: Für diese Betrugsmasche braucht es keinen Virus, nur einen glaubwürdigen Text. Woran Sie sie erkennen, welche Regeln schützen und was zu tun ist, wenn das Geld schon überwiesen wurde.',
+		'excerpt'  => 'Eine E-Mail vom Chef mit einer dringenden Überweisung, eine Rechnung mit neuer Bankverbindung: Für diese Betrugsmasche braucht es meist keinen Virus, nur einen glaubwürdigen Text. Woran Sie sie erkennen, welche Regeln schützen und was zu tun ist, wenn das Geld schon überwiesen wurde.',
 		'meta'     => array(
 			'_meit_seo_title' => 'CEO-Fraud & Rechnungsbetrug erkennen und verhindern | ME-IT',
 			'_meit_meta_desc' => 'Gefälschte Chef-Mails und Rechnungen mit neuer IBAN: So erkennen Sie CEO-Fraud, diese Regeln schützen Ihren Betrieb, und das tun Sie im Ernstfall.',
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Beim CEO-Fraud und beim Rechnungsbetrug geben sich Betrüger als Chef oder als Lieferant mit „neuer Bankverbindung“ aus und bringen Mitarbeiter per E-Mail dazu, Geld auf ein fremdes Konto zu überweisen. Der wirksamste Schutz kostet nichts: <strong>Jede geänderte Bankverbindung und jede dringende Zahlungsanweisung wird telefonisch geprüft, und zwar unter einer Nummer, die Sie schon kennen.</strong> Dazu kommt das Vier-Augen-Prinzip bei Überweisungen.' ),
-			meit_b_p( 'Für diese Masche braucht es keine Schadsoftware und keinen technischen Trick. Es reicht eine gut gemachte E-Mail zum richtigen Zeitpunkt. Fachleute sprechen von „Business Email Compromise“, kurz BEC. CERT.at, das österreichische Computer-Notfallteam, hat im August 2026 vor einer Häufung solcher Betrugsversuche gewarnt.' ),
-			meit_b_p( 'Wie verbreitet Betrug im Internet ist, zeigt der Sicherheitsbericht des Innenministeriums: 2023 wurden in Österreich 34.069 Fälle von Internetbetrug angezeigt, um 23,3 Prozent mehr als im Jahr davor. Wie viele davon auf CEO-Fraud und Rechnungsbetrug entfallen, geht aus dieser Zahl nicht hervor.' ),
-			meit_b_h( 'Die drei häufigsten Maschen' ),
+			meit_b_p( 'Für diese Masche braucht es meist keine Schadsoftware und keinen technischen Trick. Es reicht eine glaubwürdige Geschichte in einer gut gemachten E-Mail zum richtigen Zeitpunkt. Fachleute sprechen von „Business Email Compromise“, kurz BEC. CERT.at, das österreichische Computer-Notfallteam, hat im August 2026 vor einer Häufung solcher Betrugsversuche gewarnt.' ),
+			meit_b_p( 'Wie verbreitet Betrug im Internet ist, zeigt der Cybercrime Report des Bundeskriminalamts: 2025 erfasste die Polizei in Österreich 31.001 Fälle von Internetbetrug, um 2,4 Prozent weniger als im Jahr davor, aber weiterhin auf hohem Niveau. Wie viele davon auf CEO-Fraud und Rechnungsbetrug entfallen, geht aus dieser Zahl nicht hervor.' ),
+			meit_b_h( 'Drei typische Maschen' ),
 			meit_b_h( '1. Der falsche Chef (CEO-Fraud)', 3 ),
 			meit_b_p( 'Die Buchhaltung bekommt eine E-Mail, scheinbar von der Geschäftsführung: Es geht um eine vertrauliche, eilige Überweisung, und der Chef ist gerade „im Termin“ und nicht erreichbar. Angeschrieben werden gezielt jene Personen, die Zahlungen anweisen dürfen oder Zugang zu vertraulichen Informationen haben.' ),
 			meit_b_h( '2. Die Rechnung mit neuer Bankverbindung', 3 ),
-			meit_b_p( 'Ein bekannter Lieferant teilt mit, dass sich seine Kontonummer geändert hat. Offene und künftige Zahlungen sollen auf das neue Konto gehen. Die Nachricht stammt aber von Betrügern. Das Bundeskriminalamt beschreibt es so: Die Täter treten im Namen des echten Geschäftspartners auf und ersuchen, Zahlungen auf ein anderes Bankkonto als üblich zu überweisen. Oft werden auch echte Rechnungen abgefangen, meist PDF-Dateien, und nur die Kontodaten (IBAN) darin geändert.' ),
+			meit_b_p( 'Ein bekannter Lieferant teilt mit, dass sich seine Kontonummer geändert hat. Offene und künftige Zahlungen sollen auf das neue Konto gehen. Die Nachricht stammt aber von Betrügern. Das Bundeskriminalamt beschreibt es so: Die Täter treten im Namen des echten Geschäftspartners auf und ersuchen, Zahlungen auf ein anderes Bankkonto als üblich zu überweisen. Oft werden auch echte Rechnungen abgefangen, oft PDF-Dateien, und nur die Kontodaten (IBAN) darin geändert.' ),
 			meit_b_h( '3. Das gekaperte Postfach', 3 ),
 			meit_b_p( 'Am schwersten zu erkennen ist der Betrug, wenn die Nachricht wirklich aus dem Postfach des Geschäftspartners oder aus Ihrem eigenen kommt. Haben Angreifer ein Postfach übernommen, lesen sie laut CERT.at unbemerkt mit, warten auf eine echte Rechnung und schleusen dann falsche Zahlungsanweisungen in die laufende Unterhaltung ein. Absender, Anrede, Verlauf: alles stimmt. Nur die Kontonummer nicht.' ),
 			meit_b_h( 'Woran Sie den Betrug erkennen' ),
@@ -480,7 +489,7 @@ function meit_content_posts() {
 					array( 'WKO Oberösterreich: Elektronischer Betrug', 'https://www.wko.at/ooe/news/elektronischer-betrug' ),
 					array( 'WKO: EU-Instant-Payment-Verordnung und Empfängerüberprüfung', 'https://www.wko.at/oe/bank-versicherung/eu-instant-payment-verordnung' ),
 					array( 'Wiener Wirtschaft vom 19. Februar 2026: Interview mit dem Bundeskriminalamt', 'https://www.wko.at/wien/news/wiener-wirtschaft-2026-19-02-2026-4.pdf' ),
-					array( 'Bundesministerium für Inneres: Sicherheitsbericht 2023', 'https://www.ris.bka.gv.at/Dokumente/Mrp/MRP_20250618_15/007_002.pdf' ),
+					array( 'Bundeskriminalamt: Cybercrime Report 2025 (Internetbetrug, Meldestelle against-cybercrime@bmi.gv.at)', 'https://www.bundeskriminalamt.at/306/files/307-2026-ccr-2025-a4-v20260812-bf.pdf' ),
 					array( 'WKO: Cyber-Security-Hotline', 'https://www.wko.at/it-sicherheit/cyber-security-hotline' ),
 				)
 			)
@@ -600,6 +609,8 @@ function meit_content_posts() {
 					array( 'Microsoft: Windows 11 – Spezifikationen und Systemanforderungen', 'https://www.microsoft.com/de-at/windows/windows-11-specifications' ),
 					array( 'Microsoft: So erhalten Sie Windows 11', 'https://www.microsoft.com/de-at/windows/get-windows-11' ),
 					array( 'Microsoft Learn: Extended Security Updates (ESU) program for Windows 10', 'https://learn.microsoft.com/windows/whats-new/extended-security-updates' ),
+					array( 'Microsoft Support: Aktivieren von TPM 2.0 auf Ihrem PC', 'https://support.microsoft.com/windows/enable-tpm-2-0-on-your-pc-1fd5a332-360d-4f46-a1e7-ae6b0c90645c' ),
+					array( 'Datenschutz-Grundverordnung (DSGVO), Art. 32: Sicherheit der Verarbeitung', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu' ),
 				)
 			)
 		),
@@ -742,7 +753,7 @@ function meit_content_posts() {
 			meit_b_h( '10. Laufen Lizenzen und Konten auf meinen Betrieb?', 3 ),
 			meit_b_p( 'Microsoft 365, Domain, Firewall-Lizenzen und Hersteller-Portale sollten auf Ihren Betrieb registriert sein. Der Betreuer bekommt eigene, persönliche Zugänge, aber nicht das einzige Hauptkonto.' ),
 			meit_b_h( '11. Gibt es einen Auftragsverarbeitungsvertrag?', 3 ),
-			meit_b_p( 'Sobald ein IT-Dienstleister vor Ort oder per Fernwartung auf Systeme mit personenbezogenen Daten zugreift, verarbeitet er Daten in Ihrem Auftrag. Dafür schreibt Art. 28 DSGVO einen Vertrag vor; die Wirtschaftskammer stellt dazu Muster bereit. Ein seriöser Betreuer spricht das von sich aus an.' ),
+			meit_b_p( 'Verarbeitet ein IT-Dienstleister bei Wartung oder Support, vor Ort oder per Fernwartung, personenbezogene Daten für Sie, ist er Auftragsverarbeiter. Dafür schreibt Art. 28 DSGVO einen Vertrag vor; die Wirtschaftskammer stellt dazu Muster bereit. Eine bloß theoretische Zugriffsmöglichkeit reicht dafür laut WKO noch nicht. Ein seriöser Betreuer spricht das von sich aus an.' ),
 			meit_b_h( '12. Wie komme ich wieder raus?', 3 ),
 			meit_b_p( 'Klingt unromantisch, ist aber ein gutes Zeichen, wenn es geregelt ist: Kündigungsfrist, Übergabe von Dokumentation und Zugängen, Unterstützung beim Wechsel. Lange Bindungen ohne Grund oder unklare Übergaberegeln sind ein Warnsignal.' ),
 			meit_b_tip( 'Bitten Sie im Erstgespräch darum, dass Ihnen jemand nach der Bestandsaufnahme Ihre eigene IT in drei Sätzen erklärt. Wer das verständlich kann, hat sie verstanden und wird Ihnen auch später erklären können, warum er etwas empfiehlt.' ),
@@ -796,7 +807,7 @@ function meit_content_posts() {
 			$sources(
 				array(
 					array( 'WKO: EU-Datenschutz-Grundverordnung – FAQ für IT-Dienstleister', 'https://www.wko.at/information-consulting/unternehmensberatung-buchhaltung-informationstechnologie/it-dienstleistung/eu-datenschutz-grundverordnung-faq-fuer-it-dienstleister' ),
-					array( 'WKO: Pflichten des Auftragsverarbeiters', 'https://www.wko.at/datenschutz/eu-dsgvo-pflichten-auftragsverarbeiter' ),
+					array( 'WKO: Verantwortlicher und Auftragsverarbeiter – Unterschied und Pflichten', 'https://www.wko.at/datenschutz/eu-dsgvo-pflichten-auftragsverarbeiter' ),
 					array( 'Datenschutz-Grundverordnung (EU) 2016/679, Art. 28', 'https://eur-lex.europa.eu/eli/reg/2016/679/oj' ),
 				)
 			)
@@ -828,7 +839,7 @@ function meit_content_posts() {
 					'Ein Synchronisations- oder Migrationswerkzeug überschreibt Daten im großen Stil.',
 				)
 			),
-			meit_b_p( 'Dass eine zusätzliche Sicherung sinnvoll ist, sieht übrigens auch Microsoft so: Seit Juli 2024 gibt es mit „Microsoft 365 Backup“ ein eigenes, kostenpflichtiges Zusatzprodukt.' ),
+			meit_b_p( 'Dass eine zusätzliche Sicherung sinnvoll ist, sieht übrigens auch Microsoft so: Mit „Microsoft 365 Backup“ bietet Microsoft dafür inzwischen ein eigenes, kostenpflichtiges Zusatzprodukt an.' ),
 			meit_b_h( 'Die Fristen im Überblick' ),
 			meit_b_table(
 				array( 'Was', 'Wie lange zurückholbar', 'Gut zu wissen' ),
@@ -892,6 +903,7 @@ function meit_content_posts() {
 				array(
 					array( 'Microsoft Learn: Recoverable Items folder in Exchange Online', 'https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder' ),
 					array( 'Microsoft Learn: SharePoint data deletion in Microsoft 365', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+					array( 'Microsoft Support: Wiederherstellen gelöschter Dateien oder Ordner in OneDrive (93 Tage bei Geschäftskonten)', 'https://support.microsoft.com/onedrive/restore-deleted-files-or-folders-in-onedrive' ),
 					array( 'Microsoft Support: Restore your OneDrive', 'https://support.microsoft.com/onedrive/restore-your-onedrive' ),
 					array( 'Microsoft Learn: Restore a user in Microsoft 365', 'https://learn.microsoft.com/microsoft-365/admin/add-users/restore-user' ),
 					array( 'Microsoft Learn: Overview of Microsoft 365 Backup', 'https://learn.microsoft.com/microsoft-365/backup/backup-overview' ),
@@ -915,7 +927,7 @@ function meit_content_posts() {
 			meit_b_answer( 'Die Zwei-Faktor-Anmeldung (2FA oder MFA) verlangt neben dem Passwort einen zweiten Nachweis, meist eine Bestätigung am Handy. Am sichersten sind <strong>Passkeys und Sicherheitsschlüssel</strong>, weil sie auf gefälschten Seiten gar nicht funktionieren. Sehr gut ist eine <strong>Authenticator-App mit Zahlenabgleich</strong>. SMS ist die schwächste Variante, aber immer noch viel besser als gar kein zweiter Faktor. Beginnen Sie mit E-Mail, Microsoft 365, Administrator-Konten, Fernzugang und Passwort-Manager.' ),
 			meit_b_p( 'Passwörter werden gestohlen: durch Phishing, durch Datenlecks bei Online-Diensten oder weil dasselbe Passwort an mehreren Stellen verwendet wird. Die Zwei-Faktor-Anmeldung sorgt dafür, dass ein gestohlenes Passwort allein nicht mehr reicht. Sie ist die Schutzmaßnahme mit dem besten Verhältnis von Aufwand zu Wirkung, vorausgesetzt, man wählt die passende Methode und denkt an den Fall, dass das Handy einmal weg ist.' ),
 			meit_b_h( 'Wie viel bringt der zweite Faktor?' ),
-			meit_b_p( 'Sehr viel. Microsoft hat 2023 Anmeldungen von Geschäftskunden ausgewertet: Bei Konten mit mehrstufiger Anmeldung sank das Risiko einer Übernahme um gut 99 Prozent gegenüber Konten, die nur mit Passwort geschützt waren. Selbst bei Konten, deren Passwort bereits in einem Datenleck aufgetaucht war, lag der Rückgang noch bei rund 98,6 Prozent.' ),
+			meit_b_p( 'Sehr viel. Eine Studie aus dem Jahr 2023 hat Anmeldungen von Geschäftskunden in Microsoft Azure Active Directory (heute Entra ID) ausgewertet: Bei Konten mit mehrstufiger Anmeldung sank das Risiko einer Übernahme um gut 99 Prozent gegenüber Konten, die nur mit Passwort geschützt waren. Selbst bei Konten, deren Passwort bereits in einem Datenleck aufgetaucht war, lag der Rückgang noch bei rund 98,6 Prozent.' ),
 			meit_b_p( 'Zweiter Faktor ist aber nicht gleich zweiter Faktor. Angreifer haben sich angepasst. Genau hier trennen sich gute und weniger gute Methoden.' ),
 			meit_b_h( 'Die Methoden im Vergleich' ),
 			meit_b_table(
@@ -934,7 +946,7 @@ function meit_content_posts() {
 			meit_b_h( 'Warum SMS die schwächste Variante ist', 3 ),
 			meit_b_p( 'Ein SMS-Code ist besser als nichts, hat aber zwei Schwächen. Wer auf einer gefälschten Anmeldeseite landet, tippt den Code dort genauso ein wie das Passwort, und die Angreifer verwenden ihn sofort selbst. Außerdem versuchen Betrüger immer wieder, sich beim Mobilfunkanbieter eine Ersatz-SIM für eine fremde Nummer zu erschleichen („SIM-Swapping“). Nutzen Sie SMS deshalb nur dort, wo ein Dienst nichts anderes anbietet.' ),
 			meit_b_h( 'Wenn das Handy ständig fragt: Bestätigungs-Bombardement', 3 ),
-			meit_b_p( 'Kennen Angreifer das Passwort, lösen sie manchmal Dutzende Anmeldungen hintereinander aus, in der Hoffnung, dass jemand genervt oder aus Versehen auf „Genehmigen“ tippt. Fachleute nennen das MFA-Fatigue. Dagegen hilft der Zahlenabgleich: Die App fragt nach einer Zahl, die nur auf dem echten Anmeldebildschirm steht. Im Microsoft Authenticator ist dieser Abgleich seit Mai 2023 für alle Push-Bestätigungen Pflicht.' ),
+			meit_b_p( 'Kennen Angreifer das Passwort, lösen sie manchmal Dutzende Anmeldungen hintereinander aus, in der Hoffnung, dass jemand genervt oder aus Versehen auf „Genehmigen“ tippt. Fachleute nennen das MFA-Fatigue. Dagegen hilft der Zahlenabgleich: Die App fragt nach einer Zahl, die nur auf dem echten Anmeldebildschirm steht. Im Microsoft Authenticator ist dieser Abgleich laut Microsoft für alle Push-Benachrichtigungen eingeschaltet.' ),
 			meit_b_note( '<strong>Für Ihr Team:</strong> Eine Anmeldeanfrage, die man nicht selbst ausgelöst hat, wird abgelehnt und sofort gemeldet. Sie bedeutet, dass jemand anderer das Passwort kennt.' ),
 			meit_b_h( 'Warum Passkeys und Sicherheitsschlüssel Phishing ins Leere laufen lassen', 3 ),
 			meit_b_p( 'Bei Passkeys und FIDO2-Schlüsseln gibt es nichts abzutippen. Das Gerät meldet sich mit einem kryptografischen Schlüssel an, der fest an die Adresse des echten Dienstes gebunden ist. Auf einer gefälschten Seite funktioniert er schlicht nicht. Damit gehören sie zu den wenigen Methoden, die auch gegen modernes Echtzeit-Phishing schützen, bei dem eine Fälschung jeden eingegebenen Code sofort an den echten Dienst weiterreicht.' ),
@@ -948,7 +960,7 @@ function meit_content_posts() {
 					'<strong>Administrator-Konten</strong> für Microsoft 365, Firewall, Server, Domain und Website (hier möglichst mit Passkey oder Sicherheitsschlüssel).',
 					'<strong>Fernzugänge:</strong> VPN, Remotedesktop und Fernwartungs-Werkzeuge.',
 					'<strong>Passwort-Manager:</strong> Er bewacht alle anderen Zugänge.',
-					'<strong>Online-Banking und Zahlungsdienste:</strong> Hier ist eine starke Anmeldung wegen der EU-Zahlungsdiensterichtlinie (PSD2) meist ohnehin vorgeschrieben.',
+					'<strong>Online-Banking und Zahlungsdienste:</strong> Hier ist eine starke Anmeldung wegen der EU-Zahlungsdiensterichtlinie (PSD2), in Österreich umgesetzt in § 87 Zahlungsdienstegesetz 2018, meist ohnehin vorgeschrieben.',
 					'<strong>Cloud-Buchhaltung, Lohnverrechnung, Branchensoftware</strong>, Domain-Verwaltung und die Social-Media-Konten des Betriebs.',
 				),
 				'',
@@ -990,10 +1002,12 @@ function meit_content_posts() {
 			),
 			$sources(
 				array(
-					array( 'Microsoft Research (2023): How effective is multifactor authentication at deterring cyberattacks?', 'https://arxiv.org/abs/2305.00945' ),
+					array( 'Meyer u. a. (2023), Auswertung von Konten in Microsoft Azure Active Directory: How effective is multifactor authentication at deterring cyberattacks?', 'https://arxiv.org/abs/2305.00945' ),
 					array( 'Microsoft Learn: Number matching in MFA push notifications', 'https://learn.microsoft.com/entra/identity/authentication/how-to-mfa-number-match' ),
 					array( 'CISA: Implementing Number Matching in MFA Applications', 'https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf' ),
 					array( 'FIDO Alliance: Passkeys', 'https://fidoalliance.org/passkeys/' ),
+					array( 'Microsoft Learn: Passkeys (FIDO2) in Microsoft Entra ID aktivieren', 'https://learn.microsoft.com/entra/identity/authentication/how-to-authentication-passkeys-fido2' ),
+					array( 'RIS: Zahlungsdienstegesetz 2018 (ZaDiG 2018), § 87 – starke Kundenauthentifizierung', 'https://www.ris.bka.gv.at/eli/bgbl/i/2018/17/P87/NOR40201230' ),
 				)
 			)
 		),
@@ -1013,7 +1027,7 @@ function meit_content_posts() {
 		),
 		'content'  => meit_b_join(
 			meit_b_answer( 'Phishing erkennen Sie vor allem an <strong>Zeitdruck, ungewöhnlichen Bitten und Absendern oder Links, die nicht zur angeblichen Firma passen</strong>. Rechtschreibfehler sind kein verlässliches Zeichen mehr. Haben Sie schon geklickt: nichts mehr eingeben, das Passwort von einem anderen Gerät aus ändern, Bank bzw. IT informieren und nach einem geöffneten Anhang das Gerät vom Netz trennen.' ),
-			meit_b_p( 'Fast jeder Angriff auf einen kleinen Betrieb beginnt gleich: mit einer Nachricht, die echt aussieht. Eine Rechnung vom Lieferanten, eine Paketbenachrichtigung, eine Warnung, dass das Postfach voll ist. Ein Klick, ein eingegebenes Passwort, und die Angreifer sind drin. Die gute Nachricht: Mit ein paar Handgriffen entlarven Sie die meisten Fälschungen in wenigen Sekunden.' ),
+			meit_b_p( 'Viele Angriffe auf kleine Betriebe beginnen gleich: mit einer Nachricht, die echt aussieht. Eine Rechnung vom Lieferanten, eine Paketbenachrichtigung, eine Warnung, dass das Postfach voll ist. Ein Klick, ein eingegebenes Passwort, und die Angreifer sind drin. Die gute Nachricht: Mit ein paar Handgriffen entlarven Sie die meisten Fälschungen in wenigen Sekunden.' ),
 			meit_b_h( 'Was ist Phishing überhaupt?' ),
 			meit_b_p( 'Beim Phishing geben sich Betrüger als vertrauenswürdige Absender aus (Bank, Paketdienst, Microsoft, ein Kunde oder sogar die eigene Chefin). Ziel ist fast immer eines von drei Dingen: Zugangsdaten abgreifen, eine Überweisung auslösen oder Schadsoftware auf den Rechner bringen. Das funktioniert per E-Mail, genauso aber per SMS („Smishing“), über QR-Codes („Quishing“) oder am Telefon („Vishing“).' ),
 			meit_b_h( '8 Warnzeichen, auf die Sie achten sollten' ),
@@ -1026,7 +1040,7 @@ function meit_content_posts() {
 			meit_b_h( '4. Der Link führt woanders hin', 3 ),
 			meit_b_p( 'Fahren Sie am PC mit der Maus über den Link, ohne zu klicken: Unten im Fenster erscheint die echte Adresse. Am Handy halten Sie den Link lange gedrückt. Entscheidend ist der Teil direkt vor dem ersten Schrägstrich: Bei <code>microsoft.com.login-pruefung.info</code> gehört die Seite zu login-pruefung.info und nicht zu Microsoft.' ),
 			meit_b_h( '5. Nach dem Klick wird ein Passwort verlangt', 3 ),
-			meit_b_p( 'Sie klicken auf „Dokument ansehen“ und landen auf einer Anmeldeseite, die genau wie Microsoft 365 aussieht? Das ist eine der häufigsten Maschen überhaupt. Melden Sie sich lieber direkt über die bekannte Adresse oder die App an. Ein Passwort-Manager hilft zusätzlich: Er füllt Zugangsdaten auf einer gefälschten Adresse gar nicht erst aus.' ),
+			meit_b_p( 'Sie klicken auf „Dokument ansehen“ und landen auf einer Anmeldeseite, die genau wie Microsoft 365 aussieht? Das ist eine verbreitete Masche. Melden Sie sich lieber direkt über die bekannte Adresse oder die App an. Ein Passwort-Manager hilft zusätzlich: Er füllt Zugangsdaten auf einer gefälschten Adresse gar nicht erst aus.' ),
 			meit_b_h( '6. Ein Anhang, mit dem Sie nicht gerechnet haben', 3 ),
 			meit_b_p( 'Vorsicht bei ZIP-Dateien, HTML-Anhängen, Office-Dokumenten, die verlangen, dass Sie „Inhalte aktivieren“, und PDFs, die nur aus einem großen Link bestehen. Haben Sie keine Datei erwartet, fragen Sie beim Absender nach, und zwar telefonisch, nicht per Antwort auf die Mail.' ),
 			meit_b_h( '7. Ein QR-Code statt eines Links', 3 ),
@@ -1055,7 +1069,7 @@ function meit_content_posts() {
 			meit_b_h( 'Sie haben Bank- oder Kartendaten eingegeben', 3 ),
 			meit_b_p( 'Rufen Sie sofort Ihre Bank an und lassen Sie Karte oder Online-Banking-Zugang sperren. Kontrollieren Sie in den nächsten Wochen Ihre Kontoauszüge genau. Anzeige erstatten können Sie bei jeder Polizeiinspektion.' ),
 			meit_b_h( 'Wo und warum Sie Phishing melden sollten' ),
-			meit_b_p( 'Melden hilft auch anderen. Leiten Sie Phishing-Mails im Betrieb an die IT weiter, damit Filter angepasst werden können. In Österreich sammelt die <a href="https://www.watchlist-internet.at/">Watchlist Internet</a> aktuelle Betrugsmaschen und warnt davor. Wurde tatsächlich Geld überwiesen oder ein Konto übernommen, erstatten Sie Anzeige bei der Polizei. Und sind in einem Unternehmen personenbezogene Daten betroffen, kann eine Meldung an die Datenschutzbehörde innerhalb von 72 Stunden nötig sein (Art. 33 DSGVO).' ),
+			meit_b_p( 'Melden hilft auch anderen. Leiten Sie Phishing-Mails im Betrieb an die IT weiter, damit Filter angepasst werden können. In Österreich sammelt die <a href="https://www.watchlist-internet.at/">Watchlist Internet</a> aktuelle Betrugsmaschen und warnt davor. Wurde tatsächlich Geld überwiesen oder ein Konto übernommen, erstatten Sie Anzeige bei der Polizei. Und sind in einem Unternehmen personenbezogene Daten betroffen, kann eine Meldung an die Datenschutzbehörde nötig sein, unverzüglich und möglichst binnen 72 Stunden (Art. 33 DSGVO).' ),
 			meit_b_h( 'So schützen Sie Ihren Betrieb dauerhaft' ),
 			meit_b_list(
 				array(
@@ -1200,6 +1214,7 @@ function meit_content_posts() {
 					array( 'Unternehmensserviceportal (USP): Aufbewahrungspflicht', 'https://www.usp.gv.at/steuern-finanzen/steuerliche-gewinnermittlung/weitere-informationen-zur-steuerlichen-gewinnermittlung/betriebliches-rechnungswesen/aufbewahrungspflicht.html' ),
 					array( 'Ärztegesetz 1998, § 51: Dokumentationspflicht und Auskunftserteilung', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10011138' ),
 					array( 'Microsoft Learn: SharePoint data deletion in Microsoft 365 (93 Tage)', 'https://learn.microsoft.com/sharepoint/sharepoint-data-deletion' ),
+					array( 'Microsoft Support: Wiederherstellen gelöschter Dateien oder Ordner in OneDrive (93 Tage bei Geschäftskonten)', 'https://support.microsoft.com/onedrive/restore-deleted-files-or-folders-in-onedrive' ),
 					array( 'Microsoft Learn: Recoverable Items folder in Exchange Online (14 Tage)', 'https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder' ),
 					array( 'Microsoft Learn: Shared responsibility in the cloud', 'https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility' ),
 				)
@@ -1226,11 +1241,11 @@ function meit_content_posts() {
 			meit_b_p( 'Die mehrstufige Authentifizierung (MFA) ist die wirksamste einzelne Maßnahme: Selbst wenn ein Passwort per Phishing gestohlen wird, fehlt den Angreifern der zweite Faktor (meist eine Bestätigung in der Microsoft-Authenticator-App). Wichtig ist das „für alle“: Ein einziges Konto ohne MFA, etwa ein altes Sammelpostfach oder der Zugang einer Aushilfe, reicht als Einfallstor. Welche zweite Methode am besten schützt, vergleicht der Artikel <a href="{{post:zwei-faktor-anmeldung}}">Zwei-Faktor-Anmeldung</a>.' ),
 			meit_b_h( '2. Sicherheitsstandards oder bedingter Zugriff' ),
 			meit_b_p( 'Microsoft bietet zwei Wege, MFA und weitere Grundregeln durchzusetzen. Die <strong>Sicherheitsstandards</strong> (Security Defaults) sind kostenlos und in neueren Umgebungen meist schon aktiv: Sie verlangen MFA, blockieren veraltete Anmeldeverfahren und schützen Administrator-Konten besonders.' ),
-			meit_b_p( 'Wer mehr Feinsteuerung braucht, etwa um Anmeldungen nur aus bestimmten Ländern oder nur von betreuten Geräten zuzulassen, verwendet den <strong>bedingten Zugriff</strong> (Conditional Access). Dafür ist Microsoft Entra ID P1 nötig, das zum Beispiel in Microsoft 365 Business Premium enthalten ist. Beides gleichzeitig geht nicht: Wer bedingten Zugriff nutzt, schaltet die Sicherheitsstandards ab und muss deren Schutz mit eigenen Regeln vollständig abbilden.' ),
+			meit_b_p( 'Wer mehr Feinsteuerung braucht, etwa um Anmeldungen nur aus bestimmten Ländern oder nur von betreuten Geräten zuzulassen, verwendet den <strong>bedingten Zugriff</strong> (Conditional Access). Dafür ist Microsoft Entra ID P1 nötig, das zum Beispiel in Microsoft 365 Business Premium enthalten ist. Beides gleichzeitig geht nicht: Wer bedingten Zugriff nutzt, schaltet die Sicherheitsstandards ab und muss deren Schutz mit Regeln für den bedingten Zugriff abbilden. Microsoft stellt dafür auch fertige, von Microsoft verwaltete Regeln bereit.' ),
 			meit_b_h( '3. Eigene Konten für die Verwaltung' ),
 			meit_b_p( 'Das Konto, mit dem Sie täglich Mails lesen, sollte keine globalen Administratorrechte haben. Legen Sie für die Verwaltung ein eigenes Admin-Konto an, das nur dafür verwendet und besonders gut geschützt wird. Microsoft empfiehlt weniger als fünf globale Administratoren; in kleinen Betrieben reichen meist zwei. Dazu gehört ein Notfallzugang für den Fall, dass ein Admin-Konto gesperrt ist oder die zuständige Person ausfällt. Er wird sicher verwahrt und nur im Ernstfall verwendet. Microsoft empfiehlt dafür zwei Konten und eine Prüfung mindestens alle 90 Tage, ob die Anmeldung noch funktioniert.' ),
 			meit_b_h( '4. Keine automatischen Weiterleitungen nach außen' ),
-			meit_b_p( 'Eine beliebte Masche nach einer Kontoübernahme: Die Angreifer richten heimlich eine Regel ein, die alle Mails (oder nur solche mit „Rechnung“ im Betreff) an eine fremde Adresse weiterleitet. So lesen sie wochenlang mit, auch wenn das Passwort längst geändert ist. Stellen Sie sicher, dass automatische Weiterleitungen an externe Adressen blockiert sind. Die automatische Vorgabe von Microsoft blockiert sie inzwischen. Trotzdem empfiehlt Microsoft, die Einstellung in der Richtlinie für ausgehenden Spam ausdrücklich auf „Aus“ zu setzen. Kontrollieren Sie außerdem nach einem Verdachtsfall die Posteingangsregeln des betroffenen Postfachs.' ),
+			meit_b_p( 'Eine beliebte Masche nach einer Kontoübernahme: Die Angreifer richten heimlich eine Regel ein, die alle Mails (oder nur solche mit „Rechnung“ im Betreff) an eine fremde Adresse weiterleitet. So lesen sie wochenlang mit, auch wenn das Passwort längst geändert ist. Stellen Sie sicher, dass automatische Weiterleitungen an externe Adressen blockiert sind. Die Microsoft-Vorgabe „Automatisch – Systemgesteuert“ blockiert sie seit 2021 in den meisten Umgebungen, in manchen älteren aber nicht. Microsoft empfiehlt deshalb, die Einstellung in der Richtlinie für ausgehenden Spam ausdrücklich festzulegen, zum Schutz also auf „Aus“. Kontrollieren Sie außerdem nach einem Verdachtsfall die Posteingangsregeln des betroffenen Postfachs.' ),
 			meit_b_h( '5. Freigabe-Links mit Bedacht' ),
 			meit_b_p( 'In OneDrive und SharePoint lassen sich Dateien mit Links teilen, die jeder öffnen kann, der den Link kennt. Praktisch, aber riskant: Solche Links werden weitergeleitet und bleiben oft jahrelang gültig. Besser ist es, standardmäßig Links für bestimmte Personen oder nur innerhalb des Betriebs zu verwenden und für „Jeder“-Links ein Ablaufdatum festzulegen oder sie ganz abzuschalten.' ),
 			meit_b_h( '6. Apps von Drittanbietern kontrollieren' ),
@@ -1238,7 +1253,7 @@ function meit_content_posts() {
 			meit_b_h( '7. Microsoft-365-Daten zusätzlich sichern' ),
 			meit_b_p( 'Microsoft hält den Dienst am Laufen, eine Datensicherung im klassischen Sinn ist aber nicht enthalten: Gelöschte Dateien und Mails lassen sich nur innerhalb bestimmter Fristen zurückholen. Gegen versehentliches Löschen, einen übernommenen Account oder einen Erpressungstrojaner, der synchronisierte Dateien verschlüsselt, hilft eine eigene Sicherung von Exchange, OneDrive, SharePoint und Teams mit eigener Aufbewahrungsdauer. Welche Fristen genau gelten und was eine gute Sicherung können muss, steht im Artikel <a href="{{post:microsoft-365-backup}}">Microsoft 365 sichern</a>.' ),
 			meit_b_h( '8. Regelmäßig nachsehen' ),
-			meit_b_p( 'Im Microsoft-Defender-Portal zeigt die <strong>Sicherheitsbewertung</strong> (Microsoft Secure Score), welche empfohlenen Einstellungen noch fehlen, sortiert nach Wirkung. Ein Blick einmal im Monat lohnt sich. Ebenso auf die Anmeldeprotokolle: Anmeldungen aus ungewöhnlichen Ländern oder viele fehlgeschlagene Versuche sind Warnzeichen. Mit Business Premium kommen Microsoft Defender for Business für die Geräte und Defender for Office 365 (Plan 1) für E-Mails dazu, der verdächtige Links und Anhänge prüft.' ),
+			meit_b_p( 'Im Microsoft-Defender-Portal zeigt die <strong>Sicherheitsbewertung</strong> (Microsoft Secure Score), welche empfohlenen Einstellungen noch fehlen. Ein Blick einmal im Monat lohnt sich. Ebenso auf die Anmeldeprotokolle: Anmeldungen aus ungewöhnlichen Ländern oder viele fehlgeschlagene Versuche sind Warnzeichen. Mit Business Premium kommen Microsoft Defender for Business für die Geräte und Defender for Office 365 (Plan 1) für E-Mails dazu, der verdächtige Links und Anhänge prüft.' ),
 			meit_b_tip( 'Wenn Sie nur eine Sache aus diesem Artikel umsetzen, dann die Zwei-Faktor-Anmeldung für wirklich alle Konten. Sie bringt den größten Gewinn an Sicherheit und ist in kleinen Betrieben meist an einem Nachmittag erledigt, inklusive kurzer Einschulung des Teams.' ),
 			meit_b_h( 'Checkliste zum Abhaken' ),
 			$todo(
@@ -1281,7 +1296,9 @@ function meit_content_posts() {
 					array( 'Microsoft Learn: Automatische externe Weiterleitung steuern', 'https://learn.microsoft.com/defender-office-365/outbound-spam-policies-external-email-forwarding' ),
 					array( 'Microsoft Learn: Best Practices für das Teilen ohne Anmeldung', 'https://learn.microsoft.com/microsoft-365/solutions/best-practices-anonymous-sharing' ),
 					array( 'Microsoft Learn: Benutzerzustimmung für Apps konfigurieren', 'https://learn.microsoft.com/entra/identity/enterprise-apps/configure-user-consent' ),
+					array( 'Microsoft Learn: Unzulässige Zustimmungserteilungen erkennen und beheben', 'https://learn.microsoft.com/defender-office-365/detect-and-remediate-illicit-consent-grants' ),
 					array( 'Microsoft Learn: Microsoft Secure Score', 'https://learn.microsoft.com/defender-xdr/microsoft-secure-score' ),
+					array( 'Microsoft Learn: Übersicht über die Sicherheit von Microsoft 365 Business', 'https://learn.microsoft.com/microsoft-365/admin/security-and-compliance/m365b-security-overview' ),
 				)
 			)
 		),

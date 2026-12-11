@@ -20,7 +20,7 @@ $meit_contact = meit_c_url( 'contact' );
 $meit_sources = array(
 	1  => array( 'Bundeskriminalamt: Cybercrime Report 2025 (veröffentlicht 2026)', 'https://www.bundeskriminalamt.at/306/files/307-2026-ccr-2025-a4-v20260812-bf.pdf' ),
 	2  => array( 'Bundesministerium für Inneres: Bericht Cybersicherheit für das Jahr 2025', 'https://www.bundesamt-cybersicherheit.gv.at/401/files/139-2026-cybersicherheitsbericht-2025-v20260527-bf.pdf' ),
-	3  => array( 'KPMG Österreich / Kuratorium Sicheres Österreich: Cybersecurity in Österreich 2026', 'https://kpmg.com/at/de/media/press-releases/2026/kpmg-cybersecurity-studie-2026.html' ),
+	3  => array( 'KPMG Österreich / Kompetenzzentrum Sicheres Österreich (KSÖ): Cybersecurity in Österreich 2026', 'https://kpmg.com/at/de/media/press-releases/2026/kpmg-cybersecurity-studie-2026.html' ),
 	4  => array( 'Österreichische Datenschutzbehörde: Tätigkeitsbericht 2025', 'https://dsb.gv.at/sites/site0344/media/downloads/taetigkeitsbericht_2025_v4.pdf' ),
 	5  => array( 'Verizon: 2026 Data Breach Investigations Report (DBIR)', 'https://www.verizon.com/business/resources/reports/dbir/' ),
 	6  => array( 'IBM / Ponemon Institute: Cost of a Data Breach Report 2026', 'https://www.ibm.com/reports/data-breach' ),
@@ -104,7 +104,7 @@ return array(
 					array(
 						array( '63.459', 'Anzeigen wegen Cybercrime in Österreich im Jahr 2025, 1,8 % mehr als im Vorjahr.', false, 'Bundeskriminalamt ' . $meit_src( 1 ) ),
 						array( 'Jeder 8.', 'Cyberangriff auf österreichische Unternehmen war erfolgreich und kam an der Abwehr vorbei.', false, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
-						array( '22 %', 'der österreichischen Unternehmen wurden über einen Lieferanten oder Dienstleister angegriffen, mehr als doppelt so viele wie im Vorjahr.', true, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
+						array( '22 %', 'der befragten Unternehmen in Österreich wurden im Zuge eines Angriffs auf einen Dienstleister oder Lieferanten selbst angegriffen, mehr als doppelt so viele wie im Vorjahr.', true, 'KPMG/KSÖ 2026 ' . $meit_src( 3 ) ),
 						array( '1.704', 'Meldungen von Datenschutzverletzungen gingen 2025 bei der Datenschutzbehörde ein.', false, 'Datenschutzbehörde ' . $meit_src( 4 ) ),
 					),
 					'12rem'
@@ -112,8 +112,8 @@ return array(
 				meit_b_text( meit_b_p( 'International', 'eyebrow' ) ),
 				meit_b_stats(
 					array(
-						array( '88 %', 'der Ransomware-Angriffe wurden außerhalb der Geschäftszeiten gestartet.', true, 'Sophos 2026 ' . $meit_src( 8 ) ),
-						array( '79 %', 'der Ransomware-Angriffe beginnen mit kompromittierten Zugangsdaten.', true, 'Sophos 2026 ' . $meit_src( 7 ) ),
+						array( '88 %', 'der Ransomware wurde außerhalb der Geschäftszeiten ausgelöst.', true, 'Sophos 2026 ' . $meit_src( 8 ) ),
+						array( '79 %', 'der Ransomware-Angriffe begannen mit einem Angriff auf Benutzerkonten und Identitäten.', true, 'Sophos 2026 ' . $meit_src( 7 ) ),
 						array( '96 %', 'der Ransomware-Opfer mit bekannter Firmengröße waren kleine und mittlere Unternehmen.', true, 'Verizon DBIR 2026 ' . $meit_src( 5 ) ),
 						array( '247 Tage', 'dauert es im Schnitt, bis eine Datenpanne erkannt und eingedämmt ist.', true, 'IBM 2026 ' . $meit_src( 6 ) ),
 					),
@@ -146,15 +146,15 @@ return array(
 				meit_b_grid(
 					array(
 						meit_b_card( 'mail', 'Phishing & gestohlene Passwörter', array( 'Gefälschte Anmeldeseiten für Microsoft 365 sehen täuschend echt aus. Moderne Phishing-Kits schalten sich sogar zwischen Sie und Microsoft und fangen den zweiten Faktor mit ab.', '<strong>Was hilft:</strong> phishing-resistente Anmeldung, Schulung des Teams und Überwachung ungewöhnlicher Anmeldungen.' ) ),
-						meit_b_card( 'lock', 'Ransomware & Erpressung', array( 'Daten werden verschlüsselt und vorher kopiert. Gedroht wird dann zweifach: mit Stillstand und mit Veröffentlichung.', '<strong>Was hilft:</strong> EDR, das Verschlüsselung in Sekunden stoppt, und ein Backup, das der Angreifer nicht erreicht.' ) ),
-						meit_b_card( 'shield-alert', 'Lücken in Firewall, VPN & Servern', array( 'Das Ausnutzen von Schwachstellen ist erstmals der häufigste Einstiegsweg bei Datenpannen (31 %) ' . $meit_src( 5 ) . '. Diese Zahl gilt für Datenpannen insgesamt. Bei Ransomware beginnen laut einer anderen Studie die meisten Angriffe mit gestohlenen Zugangsdaten ' . $meit_src( 7 ) . '.', '<strong>Was hilft:</strong> konsequentes Patchmanagement und regelmäßige Schwachstellen-Scans.' ) ),
-						meit_b_card( 'users', 'Angriffe über Lieferanten', array( 'Fernwartungszugänge von Dienstleistern und Software-Updates werden als Hintertür genutzt. Betroffen waren 22 % der österreichischen Unternehmen ' . $meit_src( 3 ) . '.', '<strong>Was hilft:</strong> Zugänge beschränken, Zwei-Faktor-Anmeldung und Protokollierung.' ) ),
-						meit_b_card( 'clock', 'Angriffe in der Nacht', array( 'Angreifer wählen Zeiten, in denen niemand reagiert: Nächte, Wochenenden, Feiertage ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> MDR mit Security-Analysten, die rund um die Uhr eingreifen.' ) ),
-						meit_b_card( 'eye', 'Unentdeckte Eindringlinge', array( 'Viele Angreifer sehen sich wochenlang um, bevor sie zuschlagen. Im Schnitt dauert es 247 Tage, bis eine Datenpanne erkannt und eingedämmt ist ' . $meit_src( 6 ) . '.', '<strong>Was hilft:</strong> EDR-Aufzeichnung und aktive Suche nach Angreifern (Threat Hunting).' ) ),
+						meit_b_card( 'lock', 'Ransomware & Erpressung', array( 'Daten werden verschlüsselt und vorher kopiert. Gedroht wird dann zweifach: mit Stillstand und mit Veröffentlichung.', '<strong>Was hilft:</strong> EDR, das massenhaftes Verschlüsseln erkennt und stoppt, und ein Backup, das der Angreifer nicht erreicht.' ) ),
+						meit_b_card( 'shield-alert', 'Lücken in Firewall, VPN & Servern', array( 'Das Ausnutzen von Schwachstellen ist der häufigste Einstiegsweg bei Datenpannen (31 %) ' . $meit_src( 5 ) . '. Diese Zahl gilt für Datenpannen insgesamt. Bei Ransomware lagen laut einer anderen Studie verseuchte E-Mails und Phishing vorn, ausgenutzte Schwachstellen kamen auf 18 % ' . $meit_src( 7 ) . '.', '<strong>Was hilft:</strong> konsequentes Patchmanagement und regelmäßige Schwachstellen-Scans.' ) ),
+						meit_b_card( 'users', 'Angriffe über Lieferanten', array( 'Angreifer nutzen das schwächste Glied in der Kette: Wird ein Dienstleister oder Lieferant angegriffen, trifft es oft auch seine Kunden. 22 % der befragten Unternehmen in Österreich wurden auf diesem Weg angegriffen ' . $meit_src( 3 ) . '.', '<strong>Was hilft:</strong> Zugänge beschränken, Zwei-Faktor-Anmeldung und Protokollierung.' ) ),
+						meit_b_card( 'clock', 'Angriffe außerhalb der Arbeitszeit', array( 'Angreifer wählen Zeiten, in denen niemand reagiert: 88 % der Ransomware wurde außerhalb der Geschäftszeiten ausgelöst, verteilt über alle Wochentage ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> MDR mit Security-Analysten, die rund um die Uhr eingreifen.' ) ),
+						meit_b_card( 'eye', 'Unentdeckte Eindringlinge', array( 'Im Schnitt dauert es 247 Tage, bis eine Datenpanne erkannt und eingedämmt ist ' . $meit_src( 6 ) . '. Angriffe laufen heute aber oft schneller ab: In den von Sophos untersuchten Fällen blieben Angreifer im Mittel drei Tage unentdeckt, die Server mit den Benutzerkonten (Active Directory) nahmen sie im Mittel schon nach 3,4 Stunden ins Visier ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> EDR-Aufzeichnung und aktive Suche nach Angreifern (Threat Hunting).' ) ),
 					),
 					'17rem'
 				),
-				meit_b_tip( 'Prüfen Sie heute noch, ob für jedes Konto mit Administratorrechten, für Microsoft 365 und für den Fernzugang die Zwei-Faktor-Anmeldung aktiv ist. Die meisten Ransomware-Angriffe beginnen mit einem gestohlenen Zugang ' . $meit_src( 7 ) . '. Genau da lässt sich am schnellsten etwas tun.' ),
+				meit_b_tip( 'Prüfen Sie heute noch, ob für jedes Konto mit Administratorrechten, für Microsoft 365 und für den Fernzugang die Zwei-Faktor-Anmeldung aktiv ist. 79 % der Ransomware-Angriffe begannen mit einem Angriff auf Benutzerkonten, und wo gestohlene Zugangsdaten der Einstieg waren, war die Zwei-Faktor-Anmeldung meist eingerichtet, aber nicht überall, etwa nicht beim VPN oder an der Firewall ' . $meit_src( 7 ) . '. Da lässt sich am schnellsten etwas tun.' ),
 			),
 			'mist'
 		),
@@ -221,7 +221,7 @@ return array(
 		// 4. Zoom-Statement.
 		meit_b_zoom(
 			'Ransomware schläft nicht. <em>Ihr Schutz auch nicht.</em>',
-			'Angreifer wählen bewusst Nächte, Wochenenden und Feiertage: dann, wenn niemand hinsieht. Mit MDR sieht jemand hin.'
+			'Ransomware wird meist außerhalb der Geschäftszeiten ausgelöst: dann, wenn niemand hinsieht. Mit MDR sieht jemand hin.'
 		),
 
 		// 5. Ablauf bei einem Angriff: Scroll-Story mit Nacht-Konsole.
@@ -344,8 +344,8 @@ return array(
 				meit_b_stats(
 					array(
 						array( '24 h', 'für die Frühwarnung an das Computer-Notfallteam bei erheblichen Sicherheitsvorfällen (für Einrichtungen, die unter das NISG 2026 fallen).', true, 'NIS2 Art. 23, NISG 2026 ' . $meit_src( 9 ) . $meit_src( 10 ) ),
-						array( '72 h', 'für die Meldung einer Datenschutzverletzung an die Datenschutzbehörde (für jedes Unternehmen).', true, 'Art. 33 DSGVO ' . $meit_src( 11 ) ),
-						array( '1 Monat', 'bis zum Abschlussbericht nach einem meldepflichtigen NIS2-Vorfall.', false, 'NIS2 Art. 23 ' . $meit_src( 9 ) ),
+						array( '72 h', 'für die Meldung einer Datenschutzverletzung an die Datenschutzbehörde: unverzüglich, möglichst in dieser Frist (gilt für jedes Unternehmen).', true, 'Art. 33 DSGVO ' . $meit_src( 11 ) ),
+						array( '1 Monat', 'nach der Meldung eines erheblichen Sicherheitsvorfalls bis zum Abschlussbericht (NIS2).', false, 'NIS2 Art. 23 ' . $meit_src( 9 ) ),
 					),
 					'14rem'
 				),
