@@ -164,8 +164,8 @@ function meit_post_card( $post, $o = array() ) {
 			'post-card__media',
 			array(
 				'size'       => $o['featured'] ? 'meit-hero' : 'meit-card',
-				'sizes'      => $o['featured'] ? '(min-width: 900px) 60vw, 100vw' : ( $o['compact'] ? '(min-width: 900px) 33vw, (max-width: 560px) 112px, 100vw' : '(min-width: 900px) 33vw, 100vw' ),
-				'sizes_zoom' => $o['featured'] ? '(min-width: 900px) 100vw, 180vw' : ( $o['compact'] ? '(min-width: 900px) 60vw, (max-width: 560px) 420px, 180vw' : '(min-width: 900px) 60vw, 180vw' ),
+				'sizes'      => $o['featured'] ? '(min-width: 56.25em) 60vw, 100vw' : ( $o['compact'] ? '(min-width: 56.25em) 33vw, (max-width: 35em) 112px, 100vw' : '(min-width: 56.25em) 33vw, 100vw' ),
+				'sizes_zoom' => $o['featured'] ? '(min-width: 56.25em) 100vw, 180vw' : ( $o['compact'] ? '(min-width: 56.25em) 60vw, (max-width: 35em) 420px, 180vw' : '(min-width: 56.25em) 60vw, 180vw' ),
 				'loading'    => $o['eager'] ? 'eager' : 'lazy',
 			)
 		);

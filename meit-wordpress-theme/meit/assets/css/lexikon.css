@@ -313,7 +313,7 @@ body.admin-bar:has(.site-header.is-hidden) .meit-lex {
 	font-size: 0.8rem;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 45em) {
 	.meit-lex__bar {
 		flex-wrap: nowrap;
 		flex-direction: column;

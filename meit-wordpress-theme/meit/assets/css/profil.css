@@ -534,7 +534,7 @@
 	white-space: nowrap;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	.meit-pf-offer {
 		display: grid;
 		grid-template-columns: auto minmax(0, 1fr);

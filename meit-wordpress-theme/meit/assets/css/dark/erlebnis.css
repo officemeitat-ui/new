@@ -88,7 +88,7 @@
 :where(html[data-scheme="dark"]) a.meit-rund__bubble:hover .meit-rund__label {
 	color: #5fe5f2;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 :where(html[data-scheme="dark"]) .meit-rund__bubble {
 	background: #161e2a;
 }

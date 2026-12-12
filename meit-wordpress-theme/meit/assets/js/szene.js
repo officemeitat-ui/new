@@ -50,7 +50,7 @@
 	};
 	if (doc.fonts && doc.fonts.ready) { doc.fonts.ready.then(fitPills); } else { fitPills(); }
 	if (window.matchMedia) {
-		var mq = window.matchMedia('(max-width: 600px)');
+		var mq = window.matchMedia('(max-width: 37.5em)');
 		if (mq.addEventListener) { mq.addEventListener('change', fitPills); }
 	}
 

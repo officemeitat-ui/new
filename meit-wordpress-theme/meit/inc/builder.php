@@ -462,7 +462,7 @@ function meit_render_karte( $atts ) {
 	ob_start();
 	?>
 	<div <?php echo get_block_wrapper_attributes( array( 'class' => 'meit-map' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> data-meit-map data-src="<?php echo esc_url( $src ); ?>" data-title="<?php echo esc_attr( sprintf( /* translators: %s: Ort */ __( 'Karte: %s', 'meit' ), $query ) ); ?>">
-		<div class="meit-map__frame" style="height:<?php echo (int) $height; ?>px">
+		<div class="meit-map__frame" style="--map-h:<?php echo (int) $height; ?>px">
 			<div class="meit-map__consent">
 				<span class="meit-map__pin"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 				<p class="meit-map__address"><strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br><?php echo esc_html( meit_address_line() ); ?></p>

@@ -502,12 +502,12 @@
 	margin-top: 1.1rem;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-cw__stats {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.meit-cw__item {
 		padding: 0.95rem 1rem 1rem 1.2rem;
 	}
@@ -543,7 +543,7 @@
 		min-height: 2.5rem;
 	}
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	/* Handy: Filter-Chips mit 40 px Tipphöhe */
 	.meit-cw__chip {
 		min-height: 2.5rem;

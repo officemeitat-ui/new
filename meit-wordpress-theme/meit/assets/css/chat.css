@@ -38,7 +38,8 @@
 	display: flex;
 	flex-direction: column;
 	width: min(400px, calc(100vw - 2rem));
-	height: min(640px, calc(100dvh - 7.5rem));
+	/* Oben bleibt die Kopfleiste frei, sonst liegt „Schließen“ auf niedrigen Laptop-Bildschirmen darunter. */
+	height: min(640px, calc(100dvh - var(--header-space, 92px) - 6.2rem));
 	border-radius: 22px;
 	background: #fff;
 	color: var(--ink);
@@ -59,7 +60,7 @@
 .meit-assistant[data-mode="intro"],
 .meit-assistant[data-mode="callback"] {
 	height: auto;
-	max-height: min(720px, calc(100dvh - 7.5rem));
+	max-height: min(720px, calc(100dvh - var(--header-space, 92px) - 6.2rem));
 }
 
 /* Kopf */
@@ -499,12 +500,12 @@
 }
 
 /* Telefon: Fenster als Blatt von unten */
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	.meit-assistant {
 		right: 0;
 		bottom: 0;
 		width: 100%;
-		height: 88dvh;
+		height: min(88dvh, calc(100dvh - var(--header-space, 74px) - 0.5rem));
 		border-radius: 22px 22px 0 0;
 		transform: translateY(40px);
 		transform-origin: bottom center;
@@ -520,6 +521,21 @@
 	.assistant-open,
 	.assistant-open body {
 		overflow: hidden;
+	}
+	.assistant-open .quick-contact {
+		display: none;
+	}
+}
+/* Sehr niedrige Fenster (Handy quer, starker Zoom): Fenster über die ganze Höhe, auch über der Kopfleiste. */
+@media (max-height: 34em) {
+	.meit-assistant,
+	.meit-assistant[data-mode="intro"],
+	.meit-assistant[data-mode="callback"] {
+		top: max(0.5rem, env(safe-area-inset-top));
+		bottom: max(0.5rem, env(safe-area-inset-bottom));
+		z-index: 101;
+		height: auto;
+		max-height: none;
 	}
 	.assistant-open .quick-contact {
 		display: none;

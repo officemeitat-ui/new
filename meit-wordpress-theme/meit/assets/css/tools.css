@@ -1436,13 +1436,13 @@ html.js .meit-pw__nojs {
 	font-weight: 650;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-pw__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-phish__stage {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1454,7 +1454,7 @@ html.js .meit-pw__nojs {
 		padding-inline: 1rem;
 	}
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
 	.meit-phish,
 	.meit-pw,
 	.meit-nis2 {
@@ -2260,14 +2260,14 @@ html.js .meit-nis2__nojs {
 	color: var(--slate);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
 	.meit-nis2__measures,
 	.meit-nis2__facts,
 	.meit-nis2__sizes {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	.meit-nis2__report {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -3043,7 +3043,7 @@ html.js .meit-nis2__nojs {
 	line-height: 1.3;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-mc__verdict {
 		grid-template-columns: auto minmax(0, 1fr);
 	}
@@ -3055,7 +3055,7 @@ html.js .meit-nis2__nojs {
 		grid-template-columns: minmax(0, 1fr);
 	}
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	.meit-mc .meit-mc__field input {
 		height: 3.6rem;
 		padding-right: 1.2rem;
@@ -3841,7 +3841,7 @@ html.js .meit-nis2__nojs {
 	font-size: 0.84rem;
 	line-height: 1.5;
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	/* Handy: jede Zeile als Karte – Produkt, darunter Datum und Status, nichts zum Wischen */
 	.meit-lc__table-wrap {
 		overflow: visible;
@@ -3901,7 +3901,7 @@ html.js .meit-nis2__nojs {
 	}
 }
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-lc__verdict {
 		grid-template-columns: auto minmax(0, 1fr);
 	}
@@ -3912,7 +3912,7 @@ html.js .meit-nis2__nojs {
 		flex: 1 1 0;
 	}
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.meit-lc__tl {
 		--name: 0px;
 		padding-inline: 1rem;
@@ -3962,7 +3962,7 @@ html.js .meit-nis2__nojs {
 	}
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	/* Handy: Auswahl-Kärtchen mit 40 px Tipphöhe */
 	.meit-lc__opt {
 		min-height: 2.5rem;
@@ -4890,7 +4890,7 @@ html.js .meit-nis2__nojs {
 	font-size: 0.84rem;
 	line-height: 1.5;
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	/* Handy: je Datenmenge eine Karte mit allen Leitungen untereinander statt sechs Spalten zum Wischen */
 	.meit-bk__table-wrap {
 		overflow: visible;
@@ -4943,7 +4943,7 @@ html.js .meit-nis2__nojs {
 	}
 }
 
-@media (max-width: 980px) {
+@media (max-width: 61.25em) {
 	.meit-bk__app {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -4957,7 +4957,7 @@ html.js .meit-nis2__nojs {
 		font-size: 0.72rem;
 	}
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.meit-bk__tiles {
 		grid-template-columns: minmax(0, 1fr);
 	}

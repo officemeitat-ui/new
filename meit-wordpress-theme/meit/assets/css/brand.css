@@ -214,7 +214,7 @@ html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
 	background: rgba(255, 255, 255, 0.55);
 }
 
-@media (max-width: 781px) {
+@media (max-width: 48.8125em) {
 	.meit-light.meit-brand .entry-content .meit-photo::before {
 		transform: translate(10px, 10px);
 	}

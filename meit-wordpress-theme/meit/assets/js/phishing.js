@@ -117,7 +117,7 @@
 			var inner = item.querySelector('.meit-phish__solution-inner');
 			if (inner) {
 				// Auf kleinen Bildschirmen zur Auflösung scrollen, Fokus für Screenreader dorthin.
-				if (window.innerWidth < 900) { bringIntoView(inner); }
+				if (!window.matchMedia('(min-width: 56.25em)').matches) { bringIntoView(inner); }
 				inner.focus({ preventScroll: true });
 			}
 		}

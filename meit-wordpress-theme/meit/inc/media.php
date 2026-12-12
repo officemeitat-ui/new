@@ -119,8 +119,8 @@ function meit_post_thumb( $post, $class, $o = array() ) {
 		$o,
 		array(
 			'size'       => 'meit-card',
-			'sizes'      => '(min-width: 900px) 33vw, 100vw',
-			'sizes_zoom' => '(min-width: 900px) 60vw, 180vw',
+			'sizes'      => '(min-width: 56.25em) 33vw, 100vw',
+			'sizes_zoom' => '(min-width: 56.25em) 60vw, 180vw',
 			'loading'    => 'lazy',
 			'tag'        => 'div',
 		)

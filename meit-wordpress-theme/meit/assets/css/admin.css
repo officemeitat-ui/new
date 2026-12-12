@@ -250,7 +250,7 @@
 	font-size: 12px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 60em) {
 	.meit-bk__hero,
 	.meit-bk__cols,
 	.meit-bk__lib {

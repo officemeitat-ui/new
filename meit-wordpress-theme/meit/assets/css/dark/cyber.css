@@ -42,7 +42,7 @@
 :where(html[data-scheme="dark"]) .meit-cyb__a--u input:checked + span {
 	color: #bbc2d0;
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 :where(html[data-scheme="dark"]) .meit-cyb.is-js .meit-cyb__mini {
 	background: rgba(22, 30, 42, 0.94);
 }

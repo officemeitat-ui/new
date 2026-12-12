@@ -209,7 +209,7 @@ html:not(.js) .meit-weg__sentence,
 html:not(.js) .meit-weg__result {
 	display: none;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	.meit-weg__card {
 		grid-template-columns: 1fr;
 	}
@@ -456,13 +456,13 @@ html:not(.js) .meit-sch__tabs {
 	width: 1.1em;
 	height: 1.1em;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	.meit-sch__label {
 		font-size: 13.5px;
 		letter-spacing: 0.06em;
 	}
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-sch__grid {
 		grid-template-columns: 1fr;
 	}
@@ -677,13 +677,13 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 		rotate: -360deg;
 	}
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-rund {
 		grid-template-columns: 1fr;
 	}
 }
 /* Schmale Bildschirme: Logo oben, Leistungen als Raster darunter – ohne Umlauf. */
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	.meit-rund__stage {
 		aspect-ratio: auto;
 		container-type: normal;
@@ -745,7 +745,7 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 	}
 }
 /* Kleine Handys (360–375 px): Kachel etwas kompakter, damit „Microsoft 365“ (bricht nicht um) Platz hat. */
-@media (max-width: 385px) {
+@media (max-width: 24.0625em) {
 	.meit-rund__bubble {
 		gap: 0.5rem;
 		padding: 0.5rem;
@@ -756,7 +756,7 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 	}
 }
 /* Sehr schmale Handys (320 px): Symbol über dem Text, sonst ragt das Etikett über den Bildschirmrand. */
-@media (max-width: 340px) {
+@media (max-width: 21.25em) {
 	.meit-rund__bubble {
 		flex-direction: column;
 		justify-content: center;
@@ -927,7 +927,7 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 .meit-wort.is-swap .meit-wort__serious {
 	animation-delay: 0.12s;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
 	.meit-wort__body {
 		grid-template-columns: 1fr;
 		grid-template-areas:
@@ -1060,7 +1060,7 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 	width: 1em;
 	height: 1em;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
 	.meit-case__steps {
 		grid-template-columns: 1fr;
 	}

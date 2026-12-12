@@ -61,7 +61,7 @@
 .has-text-align-center .eyebrow {
 	justify-content: center;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	/* lange Dachzeilen am Handy: etwas enger gesetzt, sauber umbrechend statt über den Rand */
 	.eyebrow {
 		align-items: baseline;
@@ -425,7 +425,7 @@
 	text-align: left;
 }
 /* Drei Kennzahlen nebeneinander statt 2 + 1 (auch in der schmaleren Artikelspalte) */
-@media (min-width: 700px) {
+@media (min-width: 43.75em) {
 	.entry-content .meit-stats.is-layout-grid:has(> :nth-child(3):last-child) {
 		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
 	}
@@ -455,7 +455,7 @@
 	margin-top: 0.6rem !important;
 	font-size: 0.95rem;
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	/* Handy: Kennzahlen zu zweit nebeneinander statt jede einzeln über die ganze Breite */
 	.entry-content .meit-stats.is-layout-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -767,7 +767,7 @@ ul.meit-timeline::before {
 	background: var(--mist);
 	color: var(--ink);
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	/* Am Handy: jede Zeile als Karte, Spaltenköpfe als kleine Beschriftung (main.js setzt data-label).
 	   Gilt für alle Vergleichstabellen – breite Tabellen würden sonst rechts abgeschnitten. */
 	.meit-compare {
@@ -993,7 +993,7 @@ ul.meit-timeline::before {
 .meit-split > .wp-block-column:has(> .wp-block-buttons:only-child) .wp-block-buttons {
 	justify-content: flex-end;
 }
-@media (max-width: 781px) {
+@media (max-width: 48.8125em) {
 	.meit-split > .wp-block-column:has(> .wp-block-buttons:only-child) .wp-block-buttons {
 		justify-content: flex-start;
 	}
@@ -1335,7 +1335,7 @@ ul.meit-timeline::before {
    - 4 Karten: am Desktop 4 nebeneinander, dazwischen 2 × 2 – nie 3 + 1.
    - 5 oder 7 Karten: 3 Spalten, letzte Reihe mittig statt Lücke rechts.
    - Tablet (2 Spalten): bei ungerader Anzahl (3, 5, 7 …) steht die letzte Karte mittig. */
-@media (min-width: 700px) and (max-width: 1099.98px) {
+@media (min-width: 43.75em) and (max-width: 68.7488em) {
 	.entry-content .is-layout-grid:has(> :nth-child(4 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
 		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	}
@@ -1349,7 +1349,7 @@ ul.meit-timeline::before {
 		grid-column: 2 / span 2;
 	}
 }
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
 	.entry-content .is-layout-grid:has(> :nth-child(4 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
 		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
 	}
@@ -1425,7 +1425,7 @@ ul.meit-timeline::before {
 .is-style-section-dark .meit-tip::after {
 	color: rgba(255, 255, 255, 0.08);
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 	.meit-tip::after {
 		display: none;
 	}
@@ -1448,7 +1448,7 @@ ul.meit-timeline::before {
 .is-style-section-dark .meit-tip__label {
 	color: #fff;
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	.meit-tip {
 		flex-direction: column;
 	}
@@ -1517,7 +1517,7 @@ ul.meit-timeline::before {
 .is-style-section-dark .meit-person__quote {
 	color: #c3cddb;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
 	.meit-person {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1525,7 +1525,7 @@ ul.meit-timeline::before {
 		max-width: 320px;
 	}
 }
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
 	/* Bei 320 px füllt das Foto die Breite – die Fläche dahinter ragte sonst 1 px über den Bildschirmrand */
 	.meit-person__media::before {
 		inset: 8% -5% -5% 8%;
@@ -1633,7 +1633,7 @@ dl.meit-legal-data dt {
 	font-weight: 600;
 	color: var(--ink);
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	dl.meit-legal-data {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1663,7 +1663,7 @@ dl.meit-legal-data dt {
 	max-width: 1080px;
 	margin-inline: auto !important;
 }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
 	.meit-person {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -1673,6 +1673,7 @@ dl.meit-legal-data dt {
 
 .meit-map__frame {
 	position: relative;
+	height: var(--map-h, 450px);
 	overflow: hidden;
 	border-radius: var(--radius);
 	border: 1px solid var(--line);
@@ -1688,9 +1689,14 @@ dl.meit-legal-data dt {
 	height: 100%;
 	border: 0;
 }
+/* Vor dem Laden wächst der Rahmen mit dem Hinweis mit (große Schrift, schmale Handys). */
+.meit-map:not(.is-loaded) .meit-map__frame {
+	height: auto;
+	min-height: var(--map-h, 450px);
+}
 .meit-map__consent {
-	position: absolute;
-	inset: 0;
+	position: relative;
+	min-height: inherit;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
@@ -2090,7 +2096,7 @@ dl.meit-legal-data dt {
 	color: #56657a;
 	cursor: not-allowed;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	/* Antworten am Handy untereinander in voller Breite – gleich groß statt 2 + 1 */
 	.meit-check-q__answers {
 		grid-template-columns: minmax(0, 1fr);
@@ -2243,7 +2249,7 @@ dl.meit-legal-data dt {
 	gap: 0.7rem;
 	align-items: center;
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 	.meit-check-q__hint,
 	.meit-check-q__answers,
 	.meit-check-tool__nav {
@@ -2470,7 +2476,7 @@ dl.meit-legal-data dt {
 	70% { opacity: 0.15; }
 	100% { transform: scale(1); opacity: 0; }
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-area {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -2482,7 +2488,7 @@ dl.meit-legal-data dt {
 		font-size: 0.86rem;
 	}
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	.meit-area {
 		padding: 0.75rem;
 	}
@@ -2493,6 +2499,8 @@ dl.meit-legal-data dt {
 	.meit-area__km {
 		font-size: 21px;
 		stroke-width: 6px;
+		/* Größere Schrift am Handy: Zweitzeile („Unser Sitz“, „ca. 5 km“) etwas tiefer, sonst berührt sie den Ortsnamen. */
+		transform: translateY(9px);
 	}
 	.meit-area__ring-label,
 	.meit-area__river-label,
@@ -2509,7 +2517,7 @@ dl.meit-legal-data dt {
 		r: 10px;
 	}
 }
-@media (max-width: 420px) {
+@media (max-width: 26.25em) {
 	.meit-area__list {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -2631,7 +2639,7 @@ ul.is-style-todo > li::before {
 }
 
 /* Tabs am Handy/Tablet: eine wischbare Zeile statt mehrerer umbrochener Reihen */
-@media (max-width: 1100px) {
+@media (max-width: 68.75em) {
 	.meit-tabs__list {
 		flex-wrap: nowrap;
 		width: auto;
@@ -2933,7 +2941,7 @@ ul.is-style-todo > li::before {
 .meit-ausfall__mini {
 	display: none;
 }
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-ausfall__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -3190,12 +3198,12 @@ ul.is-style-todo > li::before {
 	color: #0a1220;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	.meit-brandbox__list.wp-block-list {
 		grid-template-columns: 1fr;
 	}
 }
-@media (max-width: 781px) {
+@media (max-width: 48.8125em) {
 	.meit-logovideo--frame {
 		margin: 0 10px 10px 0;
 	}

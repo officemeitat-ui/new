@@ -368,12 +368,12 @@
 :where(html[data-scheme="dark"]) .meit-nis2__sizes dd {
 	color: #a2acbe;
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 :where(html[data-scheme="dark"]) .meit-nis2__table tr {
 	background: #161e2a;
 }
 }
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 :where(html[data-scheme="dark"]) .meit-nis2__table td::after {
 	color: #a2acbe;
 }
@@ -663,17 +663,17 @@
 :where(html[data-scheme="dark"]) .meit-lc__source {
 	color: #a2acbe;
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 :where(html[data-scheme="dark"]) .meit-lc__table td[data-label] {
 	color: #a2acbe;
 }
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 :where(html[data-scheme="dark"]) .meit-lc__table td[data-label] time {
 	color: #dde1e8;
 }
 }
-@media (max-width: 640px) {
+@media (max-width: 40em) {
 :where(html[data-scheme="dark"]) .meit-lc__tl-name {
 	background: #1b2934;
 }
@@ -823,7 +823,7 @@
 :where(html[data-scheme="dark"]) .meit-bk__source {
 	color: #a2acbe;
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 :where(html[data-scheme="dark"]) .meit-bk__table td::before {
 	color: #a2acbe;
 }

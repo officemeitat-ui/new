@@ -61,7 +61,7 @@
 	gap: clamp(1.5rem, 3.5vw, 3rem);
 	align-items: start;
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 	.meit-cyb__grid {
 		grid-template-columns: minmax(0, 1fr);
 	}
@@ -180,7 +180,7 @@
 	gap: 0.5rem;
 	margin-left: 2.8rem;
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	.meit-cyb__why,
 	.meit-cyb__ans {
 		margin-left: 0;
@@ -242,7 +242,7 @@
 .meit-cyb__mini {
 	display: none;
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 	.meit-cyb.is-js .meit-cyb__mini {
 		position: sticky;
 		top: calc(var(--header-space, 80px) + 0.25rem);
@@ -293,7 +293,7 @@
 	gap: 1rem;
 	outline: none;
 }
-@media (min-width: 901px) {
+@media (min-width: 56.3125em) {
 	.meit-cyb__panel {
 		position: sticky;
 		top: calc(var(--header-space, 92px) + 1rem);
@@ -379,7 +379,7 @@
 	list-style: none;
 	overscroll-behavior: contain;
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 	.meit-cyb__gaps ol {
 		max-height: none;
 		overflow: visible;

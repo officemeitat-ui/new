@@ -21,7 +21,7 @@ $modified  = get_the_modified_date( 'U', $hero['post'] );
 				<?php
 				// Schaubild: am Handy ist es ausgeblendet – dort lädt der Browser statt der Datei nur einen leeren Bildpunkt.
 				if ( $is_graphic ) {
-					echo '<picture><source media="(max-width: 960px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />';
+					echo '<picture><source media="(max-width: 60em)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />';
 				}
 				echo get_the_post_thumbnail(
 					$hero['post'],
@@ -30,7 +30,7 @@ $modified  = get_the_modified_date( 'U', $hero['post'] );
 						'loading'       => 'eager',
 						'fetchpriority' => 'high',
 						'alt'           => '',
-						'sizes'         => $is_graphic ? '(max-width: 960px) 1px, 78vw' : '100vw',
+						'sizes'         => $is_graphic ? '(max-width: 60em) 1px, 78vw' : '100vw',
 					)
 				);
 				if ( $is_graphic ) {

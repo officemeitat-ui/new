@@ -289,7 +289,7 @@
 		if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { return; }
 		gl.useProgram(prog);
 
-		var small = window.matchMedia('(max-width: 900px)').matches;
+		var small = window.matchMedia('(max-width: 56.25em)').matches;
 		var cores = navigator.hardwareConcurrency || 4;
 		var N = small ? (cores >= 6 ? 6500 : 4500) : 13000;
 		var rand = rng(20240611);

@@ -330,7 +330,7 @@ body:has(.site-header.is-hidden:not(.is-menu-open):not(:focus-within)) .meit-sto
 
 /* ---------- Tablet und Handy: Bühne bleibt oben stehen, Schritte ziehen darunter vorbei ---------- */
 
-@media (max-width: 860px) {
+@media (max-width: 53.75em) {
 	.meit-story__grid {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.5rem;

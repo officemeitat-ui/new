@@ -655,7 +655,7 @@
 
 /* ---------- Handy ---------- */
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
 	.meit-anfrage {
 		border-radius: 16px;
 	}

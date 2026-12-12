@@ -45,7 +45,7 @@
 .sz__steps {
 	grid-area: steps;
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
 	.sz {
 		grid-template-columns: minmax(0, 1fr);
 		grid-template-areas:
@@ -774,7 +774,7 @@
    wie möglich bleibt (ca. 86 % der Originalgröße). Beschriftungen etwas größer setzen, damit sie
    gut lesbar bleiben (mind. ca. 10,5 px), und dem Anhalten-Knopf einen eigenen Streifen unter der
    Grafik geben, damit er nichts verdeckt. Pillen verbreitert szene.js passend zur größeren Schrift. */
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
 	.sz__stage {
 		margin-inline: max(-1rem, calc((100% - 100vw) / 2 + 8px));
 		padding: 6px 4px;

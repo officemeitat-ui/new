@@ -217,7 +217,7 @@
 	});
 
 	window.addEventListener('resize', function () {
-		if (window.innerWidth >= 1100 && nav && nav.classList.contains('is-open')) { setNav(false); }
+		if (window.matchMedia('(min-width: 68.75em)').matches && nav && nav.classList.contains('is-open')) { setNav(false); }
 	});
 
 	/* ---------- Schwebender Kontakt-Button ---------- */
@@ -585,7 +585,7 @@
 			ui = null;
 			el.classList.remove('has-row');
 		};
-		var want = function () { return !FX || window.innerWidth < 1000; };
+		var want = function () { return !FX || !window.matchMedia('(min-width: 62.5em)').matches; };
 		el._meitRow = function () { if (want()) { up(); } };
 		el._meitUnrow = down;
 		el._meitRow();
@@ -623,7 +623,7 @@
 		var body = $('.article__body', article);
 		var bar = $('[data-article-progress]', article);
 		var toc = $('[data-toc]', article);
-		var wide = window.matchMedia('(min-width: 1100px)');
+		var wide = window.matchMedia('(min-width: 68.75em)');
 		var links = toc ? $$('a[href^="#"]', toc) : [];
 		var idOf = function (a) { return decodeURIComponent(a.getAttribute('href').slice(1)); };
 		var heads = links.map(function (a) { return doc.getElementById(idOf(a)); });
@@ -789,7 +789,7 @@
 	(function () {
 		var folds = $$('.site-footer__fold');
 		if (!folds.length || !window.matchMedia) { return; }
-		var mq = window.matchMedia('(max-width: 560px)');
+		var mq = window.matchMedia('(max-width: 35em)');
 		var apply = function () {
 			folds.forEach(function (d) {
 				d.open = !mq.matches;
