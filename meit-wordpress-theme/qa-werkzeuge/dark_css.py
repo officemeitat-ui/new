@@ -25,7 +25,7 @@ CSS_DIR = os.path.join(HERE, '..', 'meit', 'assets', 'css')
 OUT_DIR = os.path.join(CSS_DIR, 'dark')
 HAND = os.path.join(HERE, 'dark-hand.css')
 # Reihenfolge wie auf der Website geladen. light.css gilt nur im hellen Stil, admin/editor/print nie.
-FILES = ['content.css', 'main.css', 'motion.css', 'tools.css', 'werkzeuge.css', 'szene.css', 'story.css',
+FILES = ['content.css', 'main.css', 'motion.css', 'tools.css', 'warnungen.css', 'werkzeuge.css', 'szene.css', 'story.css',
          'cyber.css', 'lexikon.css', 'profil.css', 'anfrage.css', 'chat.css', 'logo3d.css',
          'erlebnis.css']
 P = ':where(html[data-scheme="dark"])'

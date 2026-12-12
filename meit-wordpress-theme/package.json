@@ -1,0 +1,11 @@
+{
+  "name": "meit-theme-build",
+  "private": true,
+  "description": "Auslieferung des ME-IT-Themes: verkleinerte Stylesheets und Skripte (build-assets.mjs, läuft in build-zip.sh)",
+  "scripts": {
+    "build": "node build-assets.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

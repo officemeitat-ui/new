@@ -1,0 +1,564 @@
+/*
+ * ME-IT – Block „Aktuelle Sicherheitswarnungen“ (CERT.at).
+ * Eigene Datei seit 2.43: Die Startseite zeigt die Warnungen und braucht dafür nicht mehr
+ * die Stile aller Werkzeuge (tools.css). Wird nur auf Seiten mit diesem Block geladen.
+ */
+
+/* ---------- Rahmen (wie bei den Werkzeugen) ---------- */
+
+.meit-cw {
+	--bad: #e5484d;
+	--bad-soft: rgba(229, 72, 77, 0.1);
+	--good: #0f9f6e;
+	--good-soft: rgba(16, 185, 129, 0.12);
+	position: relative;
+	max-width: 860px;
+	margin-inline: auto;
+	padding: clamp(1.3rem, 4vw, 2.6rem);
+	border-radius: var(--radius);
+	background: #fff;
+	color: var(--ink);
+	box-shadow: var(--shadow-lift), 0 0 0 1px var(--line);
+}
+.meit-cw.alignwide {
+	max-width: 1120px;
+}
+.meit-cw__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0 0 0.6rem;
+	color: var(--cyan-dark);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.meit-cw__title {
+	margin: 0 0 0.4rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3vw, 2.1rem);
+	line-height: 1.15;
+}
+.meit-cw__intro {
+	max-width: 44rem;
+	margin: 0;
+	color: var(--slate);
+}
+.meit-cw__note {
+	display: flex;
+	gap: 0.55rem;
+	align-items: flex-start;
+	margin: 1.6rem 0 0;
+	color: var(--slate);
+	font-size: 0.86rem;
+	line-height: 1.5;
+}
+.meit-cw__note .meit-svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	margin-top: 0.1rem;
+}
+.meit-btn-line {
+	--btn-bg: transparent;
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.2);
+}
+.meit-btn-line:hover {
+	border-color: var(--ink);
+	box-shadow: none;
+}
+
+/* ==========================================================================
+   Aktuelle Sicherheitswarnungen (CERT.at)
+   ========================================================================== */
+
+.meit-cw {
+	--warn: #b45309;
+	--warn-soft: rgba(245, 158, 11, 0.14);
+	--info: var(--cyan-dark);
+}
+.meit-cw__head {
+	margin-bottom: 1.5rem;
+}
+.meit-cw__pulse {
+	flex: none;
+	width: 0.55rem;
+	height: 0.55rem;
+	border-radius: 50%;
+	background: var(--bad);
+}
+.fx .meit-cw__pulse {
+	animation: meit-cw-pulse 2s ease-out infinite;
+}
+@keyframes meit-cw-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(229, 72, 77, 0.5);
+	}
+	70%,
+	100% {
+		box-shadow: 0 0 0 9px rgba(229, 72, 77, 0);
+	}
+}
+
+/* Lagebild */
+.meit-cw__stats {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0.6rem;
+	margin: 0 0 1.4rem;
+	padding: 0;
+	list-style: none;
+}
+.meit-cw__stats li {
+	--c: var(--ink);
+	display: grid;
+	align-content: start;
+	gap: 0.25rem;
+	margin: 0;
+	padding: 0.9rem 1rem 0.95rem;
+	border-radius: 14px;
+	background: var(--mist);
+	color: var(--slate);
+	font-size: 0.8rem;
+	line-height: 1.35;
+}
+.meit-cw__stats strong {
+	color: var(--c);
+	font-family: var(--font-display);
+	font-size: 1.8rem;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+.meit-cw__stats .meit-cw__stat-text {
+	font-size: 1.2rem;
+	line-height: 1.55;
+}
+.meit-cw__stats .is-bad {
+	--c: var(--bad);
+	background: var(--bad-soft);
+}
+.meit-cw__stats .is-warn {
+	--c: var(--warn);
+	background: var(--warn-soft);
+}
+
+/* Themen-Filter */
+.meit-cw__filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.45rem;
+	margin: 0 0 1.1rem;
+}
+.meit-cw__filter[hidden] {
+	display: none;
+}
+.meit-cw__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.42rem 0.55rem 0.42rem 0.85rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--ink);
+	font: inherit;
+	font-size: 0.85rem;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.meit-cw__chip span {
+	min-width: 1.45rem;
+	padding: 0.08rem 0.4rem;
+	border-radius: 999px;
+	background: var(--mist);
+	color: var(--slate);
+	font-size: 0.76rem;
+	font-weight: 700;
+	text-align: center;
+}
+.meit-cw__chip:hover {
+	border-color: var(--cyan-dark);
+}
+.meit-cw__chip[aria-pressed="true"] {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: #fff;
+}
+.meit-cw__chip[aria-pressed="true"] span {
+	background: rgba(255, 255, 255, 0.18);
+	color: #fff;
+}
+.meit-cw__chip:focus-visible {
+	outline: 2px solid var(--cyan-dark);
+	outline-offset: 2px;
+}
+
+/* Liste */
+.meit-cw__list {
+	display: grid;
+	gap: 0.7rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-cw__item {
+	--c: var(--info);
+	position: relative;
+	min-width: 0;
+	margin: 0;
+	padding: 1rem 1.25rem 1.05rem 1.45rem;
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	background: #fff;
+	transition: border-color 0.2s, box-shadow 0.25s;
+}
+.meit-cw__item[hidden] {
+	display: none;
+}
+.meit-cw__item::before {
+	content: "";
+	position: absolute;
+	inset: 0.9rem auto 0.9rem 0;
+	width: 4px;
+	border-radius: 0 4px 4px 0;
+	background: var(--c);
+}
+.meit-cw__item.is-warn {
+	--c: var(--warn);
+}
+.meit-cw__item.is-bad {
+	--c: var(--bad);
+}
+.meit-cw__item:hover,
+.meit-cw__item:focus-within {
+	border-color: rgba(10, 18, 32, 0.18);
+	box-shadow: 0 14px 30px -22px rgba(10, 18, 32, 0.45);
+}
+.fx .meit-cw__item.is-enter {
+	animation: meit-phish-in 0.5s var(--ease-expo) both;
+	animation-delay: calc(var(--i, 0) * 0.05s);
+}
+.meit-cw__meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.55rem;
+	margin: 0 0 0.35rem;
+	color: var(--slate);
+	font-size: 0.78rem;
+	font-weight: 600;
+	line-height: 1.4;
+}
+.meit-cw__meta time {
+	color: var(--ink);
+}
+.meit-cw__rel::before {
+	content: "·";
+	margin-right: 0.55rem;
+	opacity: 0.6;
+}
+.meit-cw__type,
+.meit-cw__new {
+	padding: 0.1rem 0.5rem;
+	border-radius: 6px;
+	background: var(--mist);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.07em;
+	text-transform: uppercase;
+}
+.meit-cw__new {
+	display: none;
+	align-items: center;
+	gap: 0.35rem;
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.13);
+	color: var(--cyan-dark);
+}
+.meit-cw__item.is-new .meit-cw__new {
+	display: inline-flex;
+}
+.meit-cw__new::before {
+	content: "";
+	width: 0.4rem;
+	height: 0.4rem;
+	border-radius: 50%;
+	background: currentColor;
+}
+.fx .meit-cw__new::before {
+	animation: meit-mc-blink 1.4s ease-in-out infinite;
+}
+.meit-cw__item-title {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.38;
+	overflow-wrap: anywhere;
+}
+.meit-cw__item-title a {
+	color: var(--ink);
+	text-decoration: none;
+	background-image: linear-gradient(currentColor, currentColor);
+	background-position: 0 100%;
+	background-repeat: no-repeat;
+	background-size: 0 1.5px;
+	transition: background-size 0.3s var(--ease-expo), color 0.2s;
+}
+/* Die ganze Karte ist klickbar. */
+.meit-cw__item-title a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+.meit-cw__item-title a:hover,
+.meit-cw__item-title a:focus-visible {
+	color: var(--cyan-dark);
+	background-size: 100% 1.5px;
+}
+.meit-cw__item-title a:focus-visible {
+	outline: none;
+}
+.meit-cw__item:has(a:focus-visible) {
+	outline: 2px solid var(--cyan-dark);
+	outline-offset: 2px;
+}
+.meit-cw__ext {
+	width: 0.85em;
+	height: 0.85em;
+	margin-left: 0.3rem;
+	vertical-align: -0.08em;
+	opacity: 0.5;
+	transform: rotate(-45deg);
+	transition: transform 0.25s var(--ease-expo), opacity 0.2s;
+}
+.meit-cw__item-title a:hover .meit-cw__ext {
+	opacity: 1;
+	transform: rotate(-45deg) translateX(3px);
+}
+.meit-cw__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: 0.6rem 0 0;
+}
+.meit-cw__tag {
+	--c-soft: var(--mist);
+	--c-text: var(--slate);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+	background: var(--c-soft);
+	color: var(--c-text);
+	font-size: 0.8rem;
+	font-weight: 700;
+	line-height: 1.3;
+	white-space: nowrap;
+}
+.meit-cw__tag .meit-svg {
+	width: 0.85rem;
+	height: 0.85rem;
+	stroke-width: 2.6;
+}
+.meit-cw__tag.is-bad {
+	--c-soft: var(--bad-soft);
+	--c-text: #b4262c;
+}
+.meit-cw__tag.is-crit {
+	--c-soft: var(--warn-soft);
+	--c-text: #8a4b05;
+}
+.meit-cw__tag.is-high {
+	--c-soft: rgba(245, 158, 11, 0.08);
+	--c-text: #8a4b05;
+}
+.meit-cw__tag.is-ok {
+	--c-soft: var(--good-soft);
+	--c-text: #08724f;
+}
+.meit-cw__affected,
+.meit-cw__teaser,
+.meit-cw__cves {
+	max-width: 70ch;
+	margin: 0.55rem 0 0;
+	font-size: 0.9rem;
+	line-height: 1.55;
+}
+.meit-cw__affected strong {
+	font-weight: 650;
+}
+.meit-cw__teaser {
+	color: var(--slate);
+}
+.meit-cw__cves {
+	color: var(--slate);
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.8rem;
+	letter-spacing: 0.01em;
+}
+.meit-cw__empty {
+	margin: 0.8rem 0 0;
+	padding: 1rem 1.2rem;
+	border-radius: 14px;
+	background: var(--mist);
+	color: var(--slate);
+	text-align: center;
+}
+.meit-cw__empty[hidden],
+.meit-cw__actions [hidden] {
+	display: none;
+}
+.meit-cw__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.8rem 1.2rem;
+	margin-top: 1.1rem;
+}
+.meit-cw__actions .meit-svg {
+	width: 1rem;
+	height: 1rem;
+}
+.meit-cw__all {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.15rem;
+	margin-left: auto;
+	color: var(--cyan-dark);
+	font-size: 0.9rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+.meit-cw__all:hover {
+	text-decoration: underline;
+}
+.meit-cw__cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem 1.6rem;
+	margin-top: 1.6rem;
+	padding: 1.3rem 1.5rem;
+	border-radius: 18px;
+	background: linear-gradient(120deg, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(var(--tq-rgb, 0, 188, 212), 0.04));
+	box-shadow: inset 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.25);
+}
+.meit-cw__cta > div {
+	flex: 1 1 22rem;
+}
+.meit-cw__cta strong {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-family: var(--font-display);
+	font-size: 1.15rem;
+	line-height: 1.3;
+}
+.meit-cw__cta p {
+	margin: 0;
+	color: var(--slate);
+	font-size: 0.92rem;
+	line-height: 1.5;
+}
+.meit-cw__fallback {
+	display: grid;
+	justify-items: start;
+	gap: 0.8rem;
+	padding: 1.3rem 1.4rem;
+	border-radius: 16px;
+	background: var(--mist);
+}
+.meit-cw__fallback > .meit-svg {
+	width: 1.7rem;
+	height: 1.7rem;
+	color: var(--cyan-dark);
+}
+.meit-cw__fallback p {
+	margin: 0;
+	color: var(--slate);
+}
+
+/* Kompakt: drei, vier Meldungen nebeneinander, etwa auf Leistungsseiten */
+.meit-cw.is-compact .meit-cw__head {
+	margin-bottom: 1.1rem;
+}
+.meit-cw.is-compact .meit-cw__title {
+	font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+}
+.meit-cw.is-compact .meit-cw__list {
+	grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+}
+.meit-cw.is-compact .meit-cw__item-title {
+	font-size: 0.98rem;
+}
+.meit-cw.is-compact .meit-cw__note {
+	margin-top: 1.1rem;
+}
+
+@media (max-width: 860px) {
+	.meit-cw__stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (max-width: 640px) {
+	.meit-cw__item {
+		padding: 0.95rem 1rem 1rem 1.2rem;
+	}
+	.meit-cw__stats strong {
+		font-size: 1.55rem;
+	}
+	.meit-cw__stats .meit-cw__stat-text {
+		font-size: 1.05rem;
+	}
+	/* Themen als wischbare Leiste statt fünf Zeilen */
+	.meit-cw__filter {
+		flex-wrap: nowrap;
+		margin-right: calc(-1 * clamp(1.3rem, 4vw, 2.6rem));
+		padding: 2px clamp(1.3rem, 4vw, 2.6rem) 6px 2px;
+		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scrollbar-width: none;
+	}
+	.meit-cw__filter::-webkit-scrollbar {
+		display: none;
+	}
+	.meit-cw__chip {
+		flex: none;
+		font-size: 0.82rem;
+		scroll-snap-align: start;
+	}
+	.meit-cw__cta .btn,
+	.meit-cw__fallback .btn {
+		width: 100%;
+	}
+	.meit-cw__all {
+		margin-left: 0;
+		min-height: 2.5rem;
+	}
+}
+@media (max-width: 560px) {
+	/* Handy: Filter-Chips mit 40 px Tipphöhe */
+	.meit-cw__chip {
+		min-height: 2.5rem;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.meit-cw__pulse,
+	.meit-cw__new::before,
+	.meit-cw__item.is-enter {
+		animation: none;
+	}
+}
+.meit-cw__versions {
+	display: block;
+	margin-top: 0.15rem;
+	color: var(--slate);
+	font-size: 0.86rem;
+}

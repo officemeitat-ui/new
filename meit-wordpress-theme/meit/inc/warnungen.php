@@ -672,9 +672,7 @@ function meit_render_warnungen( $a ) {
 
 	if ( ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		wp_enqueue_script( 'meit-warnungen' );
-		if ( ! wp_style_is( 'meit-tools', 'enqueued' ) ) {
-			wp_enqueue_style( 'meit-tools' );
-		}
+		wp_enqueue_style( 'meit-warnungen' ); // eigene, kleine Datei (seit 2.43; vorher die ganze tools.css)
 	}
 
 	// Auswahl: Quelle, dann Themen (findet sich zu den Themen nichts, alle zeigen).
@@ -929,6 +927,7 @@ function meit_render_warnungen( $a ) {
 add_action(
 	'init',
 	function () {
+		wp_register_style( 'meit-warnungen', MEIT_URI . '/assets/css/warnungen.css', array( 'meit-main' ), meit_asset_version( 'assets/css/warnungen.css' ) );
 		wp_register_script(
 			'meit-warnungen',
 			MEIT_URI . '/assets/js/warnungen.js',
@@ -999,10 +998,17 @@ add_action(
 	}
 );
 
-add_filter(
-	'meit_tools_blocks',
-	function ( $blocks ) {
-		$blocks[] = 'meit/warnungen';
-		return $blocks;
-	}
+/**
+ * Stil im Kopf laden, wenn die Seite den Block enthält (kein Springen beim Aufbau).
+ * Seit 2.43 die eigene kleine warnungen.css statt der ganzen tools.css aller Werkzeuge.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		$post = is_singular() ? get_queried_object() : null;
+		if ( $post instanceof WP_Post && has_block( 'meit/warnungen', $post ) ) {
+			wp_enqueue_style( 'meit-warnungen' );
+		}
+	},
+	30
 );

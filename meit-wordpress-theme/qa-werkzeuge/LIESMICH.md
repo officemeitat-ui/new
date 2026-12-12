@@ -46,6 +46,7 @@ add_filter( 'pre_wp_mail', function ( $null, $atts ) {
 | `seoaudit.py` | Titel, Beschreibung (Länge, abgeschnitten?), genau eine H1, Überschriften-Reihenfolge, Alt-Texte, Canonical, JSON-LD gültig, interne Links (404), Sprungziele | `no_proxy=localhost python3 -I seoaudit.py pfade.txt` |
 | `imgscale.js` + `imgscale_report.py` | Bildschärfe (Bildpunkte je Anzeigepunkt × Pixeldichte), Verzerrung, Zuschnitt, geladene Größe, kleinste Schrift in SVG-Grafiken | `node imgscale.js pfade.txt bilder.json both` → `python3 imgscale_report.py bilder.json` |
 | `overflow.js` | Seitliches Scrollen am Handy (360 und 390 px), welche Elemente über den Rand ragen | `node overflow.js / /kontakt/ …` |
+| `ueberstand.js` | Angeschnittene Inhalte am Handy (320 und 390 px, hell und dunkel): Elemente über dem Bildschirmrand, auch wenn kein seitliches Scrollen entsteht; dazu herausgezoomte Seiten | `node ueberstand.js seiten.txt` |
 | `pageshots.js` | Scrollt die Seite durch (Effekte auslösen) und fotografiert sie in Bildschirm-Abschnitten; meldet JS-Fehler | `node pageshots.js <url> <ordner> mobile\|desktop` |
 | `validate.js` | Öffnet Beiträge im Block-Editor und meldet ungültige Blöcke („Dieser Block enthält unerwarteten Inhalt“) | `node validate.js "" 12 15 18` (Beitrags-IDs) |
 | `lighthouse.sh` | Lighthouse Mobil: Performance, Barrierefreiheit, Best Practices, SEO, LCP, CLS, TBT | `./lighthouse.sh pfade.txt lh-ergebnis` |

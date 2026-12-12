@@ -31,7 +31,7 @@ add_action(
 		// Kein Block-Verzeichnis und keine Remote-Vorlagen: weniger Anfragen an Dritte.
 		remove_theme_support( 'core-block-patterns' );
 
-		add_editor_style( array( 'assets/css/content.css', 'assets/css/main.css', 'assets/css/motion.css', 'assets/css/lexikon.css', 'assets/css/tools.css', 'assets/css/editor.css' ) );
+		add_editor_style( array( 'assets/css/content.css', 'assets/css/main.css', 'assets/css/motion.css', 'assets/css/lexikon.css', 'assets/css/tools.css', 'assets/css/warnungen.css', 'assets/css/editor.css' ) );
 
 		register_nav_menus(
 			array(
@@ -62,6 +62,73 @@ function meit_asset_version( $rel ) {
 	$file = MEIT_DIR . '/' . ltrim( $rel, '/' );
 	return file_exists( $file ) ? MEIT_VERSION . '.' . filemtime( $file ) : MEIT_VERSION;
 }
+
+/**
+ * Verkleinerte Fassung einer Theme-Datei (assets/dist/, entsteht beim ZIP-Bau mit build-assets.mjs).
+ *
+ * Gibt es zur Quelle (z. B. 'assets/css/main.css') eine verkleinerte Datei, lädt das Frontend diese.
+ * Bedingungen: Die Quellen haben noch genau die Größe, aus der die Datei gebaut wurde – wer eine
+ * Quelle direkt am Server ändert, sieht die Änderung also sofort –, kein Admin-Bereich, SCRIPT_DEBUG
+ * aus. Ganz abschalten: add_filter( 'meit_use_dist', '__return_false' ).
+ * Stylesheets mit dunkler Ergänzung (assets/css/dark/) gibt es als eine gemeinsame Datei; die nimmt
+ * die Website, solange die dunkle Ansicht eingeschaltet ist (Variante 'dark').
+ *
+ * @param string $rel Pfad relativ zum Theme-Ordner.
+ * @return array|null array( 'file', 'hash', 'parts', 'variant' ) oder null für „lesbare Quelle laden“.
+ */
+function meit_dist_use( $rel ) {
+	static $manifest = null;
+	static $memo     = array();
+	if ( array_key_exists( $rel, $memo ) ) {
+		return $memo[ $rel ];
+	}
+	$memo[ $rel ] = null;
+	if ( is_admin() || ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) || ! apply_filters( 'meit_use_dist', true ) ) {
+		return null;
+	}
+	if ( null === $manifest ) {
+		$file     = MEIT_DIR . '/assets/dist/manifest.php';
+		$manifest = is_readable( $file ) ? (array) include $file : array();
+	}
+	if ( empty( $manifest[ $rel ]['min'] ) ) {
+		return null;
+	}
+	$variant = ( isset( $manifest[ $rel ]['dark'] ) && 'off' !== meit_scheme_mode() ) ? 'dark' : 'min';
+	$entry   = $manifest[ $rel ][ $variant ];
+	foreach ( (array) $entry['parts'] as $part => $bytes ) {
+		$path = MEIT_DIR . '/' . $part;
+		if ( ! is_readable( $path ) || filesize( $path ) !== (int) $bytes ) {
+			return null;
+		}
+	}
+	if ( ! is_readable( MEIT_DIR . '/' . $entry['file'] ) ) {
+		return null;
+	}
+	$entry['variant'] = $variant;
+	$memo[ $rel ]     = $entry;
+	return $entry;
+}
+
+/**
+ * Adresse einer Theme-Datei auf die verkleinerte Fassung umstellen (Stylesheets und Skripte).
+ *
+ * @param string $src Adresse, wie WordPress sie ausgeben würde.
+ * @return string
+ */
+function meit_dist_src( $src ) {
+	$base = MEIT_URI . '/';
+	if ( ! is_string( $src ) || 0 !== strpos( $src, $base . 'assets/' ) ) {
+		return $src;
+	}
+	$parts = explode( '?', substr( $src, strlen( $base ) ), 2 );
+	$use   = meit_dist_use( $parts[0] );
+	if ( ! $use ) {
+		return $src;
+	}
+	return add_query_arg( 'ver', MEIT_VERSION . '.' . $use['hash'], $base . $use['file'] );
+}
+add_filter( 'style_loader_src', 'meit_dist_src', 20 );
+add_filter( 'script_loader_src', 'meit_dist_src', 20 );
 
 add_action(
 	'wp_enqueue_scripts',
@@ -239,6 +306,7 @@ add_filter(
  * Dunkle Ansicht: Hinter jedes Stylesheet des Themes kommt direkt seine dunkle Ergänzung
  * (assets/css/dark/<datei>.css, erzeugt mit qa-werkzeuge/dark_css.py). So bleibt die Rangfolge
  * der Regeln wie im Original. Die Regeln greifen nur mit <html data-scheme="dark">.
+ * In der verkleinerten Auslieferung (assets/dist/) steckt die Ergänzung schon in derselben Datei.
  */
 add_filter(
 	'style_loader_tag',
@@ -258,9 +326,18 @@ add_filter(
 			'meit-chat'      => array( 'chat' ),
 			'meit-logo3d'    => array( 'logo3d' ),
 			'meit-erlebnis'  => array( 'erlebnis' ),
+			'meit-warnungen' => array( 'warnungen' ),
 		);
 		if ( is_admin() || ! isset( $map[ $handle ] ) || 'off' === meit_scheme_mode() ) {
 			return $tag;
+		}
+		// Verkleinerte Fassung mit eingebauter dunkler Ergänzung: keine zweite Datei nötig.
+		$registered = wp_styles()->query( $handle, 'registered' );
+		if ( $registered && is_string( $registered->src ) ) {
+			$use = meit_dist_use( ltrim( str_replace( MEIT_URI, '', $registered->src ), '/' ) );
+			if ( $use && 'dark' === $use['variant'] ) {
+				return $tag;
+			}
 		}
 		foreach ( $map[ $handle ] as $name ) {
 			$rel = 'assets/css/dark/' . $name . '.css';

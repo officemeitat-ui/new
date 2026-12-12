@@ -1,0 +1,119 @@
+/*! ME-IT – Dunkle Ansicht für warnungen.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter warnungen.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-cw {
+	--bad: #e9676b;
+	--good: #61f0bf;
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-cw__eyebrow {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__intro {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__note {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-btn-line {
+	--btn-fg: #dde1e8;
+	border-color: rgba(255, 255, 255, 0.22);
+}
+:where(html[data-scheme="dark"]) .meit-btn-line:hover {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-cw {
+	--warn: #f29e5f;
+	--info: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__stats li {
+	--c: #dde1e8;
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__chip {
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-cw__chip span {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__chip[aria-pressed="true"] {
+	border-color: #3e495b;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item {
+	--c: #5fe4f2;
+	background: #161e2a;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item:hover,
+:where(html[data-scheme="dark"]) .meit-cw__item:focus-within {
+	border-color: rgba(255, 255, 255, 0.216);
+}
+:where(html[data-scheme="dark"]) .meit-cw__meta {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__meta time {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-cw__type,
+:where(html[data-scheme="dark"]) .meit-cw__new {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-cw__new {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item-title a {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-cw__item-title a:hover,
+:where(html[data-scheme="dark"]) .meit-cw__item-title a:focus-visible {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag {
+	--c-soft: #1b2934;
+	--c-text: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-bad {
+	--c-text: #e17075;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-crit {
+	--c-text: #f2ac5f;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-high {
+	--c-text: #f2ac5f;
+}
+:where(html[data-scheme="dark"]) .meit-cw__tag.is-ok {
+	--c-text: #5ff2c1;
+}
+:where(html[data-scheme="dark"]) .meit-cw__teaser {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__cves {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__empty {
+	background: #1b2934;
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__all {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__cta p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__fallback {
+	background: #1b2934;
+}
+:where(html[data-scheme="dark"]) .meit-cw__fallback > .meit-svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-cw__fallback p {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .meit-cw__versions {
+	color: #a2acbe;
+}
+}

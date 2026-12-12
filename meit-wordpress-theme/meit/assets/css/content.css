@@ -1525,6 +1525,12 @@ ul.meit-timeline::before {
 		max-width: 320px;
 	}
 }
+@media (max-width: 360px) {
+	/* Bei 320 px füllt das Foto die Breite – die Fläche dahinter ragte sonst 1 px über den Bildschirmrand */
+	.meit-person__media::before {
+		inset: 8% -5% -5% 8%;
+	}
+}
 
 /* ---------- Referenzen (Logos) ---------- */
 
@@ -2513,6 +2519,8 @@ dl.meit-legal-data dt {
 
 ul.is-style-todo {
 	display: grid;
+	/* Spalte nie breiter als die Liste – sonst schiebt ein langes Wort („Auftragsverarbeitungsvertrag“) die Karten bei 320 px über den Rand */
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.5rem;
 	margin: 1rem 0 0 !important;
 	padding: 0 !important;
@@ -2526,6 +2534,10 @@ ul.is-style-todo > li {
 	border-radius: 14px;
 	background: #fff;
 	line-height: 1.5;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	hyphenate-limit-chars: 14 6 6;
+	-webkit-hyphenate-limit-before: 6;
 	transition: background 0.25s, border-color 0.25s, color 0.25s;
 }
 ul.is-style-todo > li::before {

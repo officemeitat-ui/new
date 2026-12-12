@@ -244,7 +244,8 @@ Die Werkzeuge liegen in `meit-wordpress-theme/qa-werkzeuge/` (Anleitung: `LIESMI
 1. Version in `style.css` und `functions.php` erhöhen (z. B. 1.4.2).
 2. README: Zeile „Neu in 1.4.2“ (was, wo, warum) und Abschnitt **„Update auf 1.4.2“** (was der Kunde klicken muss –
    oft nur „ZIP hochladen“). **Erst-Installation und Update getrennt beschreiben.**
-3. ZIP bauen (`build-zip.sh`), committen, pushen.
+3. ZIP bauen (`build-zip.sh`; mit Node.js entstehen dabei die verkleinerten CSS- und JS-Dateien in `assets/dist/`), committen,
+   pushen. `assets/dist/` kommt nur ins ZIP, nicht ins Repository.
 4. **Immer zuerst auf Staging** (WP Staging oder Subdomain):
    - Backup (z. B. Duplicator) – Archiv **und** Installer auf den eigenen PC laden.
    - Staging-Kopie anlegen, dort Theme hochladen, Firmendaten im Customizer, Inhalte importieren, alte Builder-Plugins
