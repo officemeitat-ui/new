@@ -68,15 +68,24 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 - **Schreibweise:** Texte ganz normal schreiben (Gedankenstrich „–“, Anführungszeichen „…“). Beim Bau
   kommen automatisch geschützte Leerzeichen dazu, damit nichts unschön umbricht: vor dem Gedankenstrich,
   in der Telefonnummer, bei „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „350 m²“, „5400 Hallein“,
-  „1. März“ und „Cleanos GmbH“; aus „geht's“ wird „geht’s“. **Wörter werden nie getrennt** (am Handy und
+  „1. März“, „von 6 bis 22 Uhr“, „§ 21 Abs. 1 Z 8 MRG“ und „Cleanos GmbH“; aus „geht's“ wird „geht’s“.
+  Nach einem Ergänzungsstrich („Glas- und Fassadenreinigung“) endet keine Zeile. **Wörter werden nie getrennt** (am Handy und
   am PC): keine Silbentrennung, und Wörter mit Binde-, Gedanken- oder Schrägstrich („HACCP-Standard“,
   „24/7-Notrufnummer“, „6–22 Uhr“) kommen automatisch in `<span class="zus">…</span>`. Ein Ausdruck aus
   mehreren Wörtern, der nie umbrechen soll, kommt ebenfalls in `<span class="zus">…</span>`. Kein `&shy;`
   verwenden. Ein neues sehr langes Wort in einer großen Überschrift auf dem Handy (320 px) ansehen.
 - **Foto oben auf einer Seite:** im Kopf der Seite `"held": "held-team"` (Name aus `bilder/bilder.json`,
   ohne Angabe das Wasserfoto `held-wasser`). Der Knopf im blauen Band: `"heldKnopf": ["Text", "/adresse/"]`
-  oder `false` für keinen. Steht das Wichtige rechts im Foto, zeigt `"heldFokus": "rechts"` am Handy
-  (dort ist nur ein schmaler Streifen zu sehen) einen Ausschnitt rechts der Mitte.
+  oder `false` für keinen. Am Handy und am Tablet hochkant ist nur ein schmaler Streifen des Fotos zu
+  sehen. Wo das Motiv nicht in der Mitte liegt, steht der Ausschnitt in `scripts/website.js` unter
+  `HELD_FOKUS` (Prozent von links, z. B. `'held-kontakt': 85`; dazu die Klasse `.fokus-85` in `stil.css`).
+  Für eine einzelne Seite geht auch `"heldFokus": "rechts"` im Kopf der Seite. Neues Foto oben: am Handy
+  (390 px) ansehen, ob Gesicht oder Motiv im Bild bleiben.
+- **Brotkrumen (Start › Ratgeber › …):** zeigen den `"titel"`. Ist er lang, kürzt `"pfadTitel"` nur die
+  Brotkrumen (der Titel im Browser bleibt).
+- **Kurze Seiten mit mittigem Text** (Danke, Bewertung): `<div class="huelle text mitte">`. Auf Seiten mit
+  breiten und schmalen Abschnitten (Orte, Unternehmen) steht der schmale Text mit `buendig` an derselben
+  Kante wie die übrigen Abschnitte.
 - **Firmendaten, Team, Empfänger der Formulare:** `firma.json`. Werte in `⟨…⟩` sind noch offen.
 - **Stellenanzeige:** in `firma.json` unter `stellen` eintragen (Vorlage `_stellen_beispiel`). Der Bau
   verlangt das Feld `gehalt`: In Österreich muss ein Inserat das KV-Mindestentgelt und die Bereitschaft

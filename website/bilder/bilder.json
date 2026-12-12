@@ -14,7 +14,8 @@
     "breiten": [
       640,
       1024,
-      1600
+      1600,
+      1920
     ],
     "verhaeltnis": [
       2560,
@@ -210,7 +211,8 @@
   "matten": {
     "breiten": [
       480,
-      800
+      800,
+      1000
     ],
     "verhaeltnis": [
       1023,
@@ -242,7 +244,8 @@
   "raphael-wodnar": {
     "breiten": [
       240,
-      480
+      480,
+      680
     ],
     "verhaeltnis": [
       683,
@@ -252,7 +255,8 @@
   "eva-sturm": {
     "breiten": [
       240,
-      480
+      480,
+      680
     ],
     "verhaeltnis": [
       939,
@@ -262,7 +266,9 @@
   "meisterbetrieb": {
     "breiten": [
       140,
-      280
+      280,
+      420,
+      560
     ],
     "verhaeltnis": [
       813,
@@ -272,7 +278,9 @@
   "innung": {
     "breiten": [
       140,
-      280
+      280,
+      420,
+      560
     ],
     "verhaeltnis": [
       813,

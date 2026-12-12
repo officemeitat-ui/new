@@ -76,6 +76,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .knopf.zweit:hover { background: var(--blau-hell); color: var(--blau-dunkel); }
 .knopf svg { width: 1.15em; height: 1.15em; }
 .knoepfe { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.knoepfe:not(:last-child) { margin-bottom: 1.25rem; }
 
 /* Kopf: Logo rechts auf der weißen Schräge, darunter „Kontaktieren Sie uns!“ und das grüne Menü */
 .kopf { position: absolute; top: 0; left: 0; right: 0; z-index: 20; }
@@ -86,6 +87,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .marke { display: block; }
 .marke img { width: 240px; height: auto; }
 @media (min-width: 761px) and (max-width: 1100px) { .marke img { width: 200px; } }
+/* Schräge so tief, dass der Schriftzug unter dem Logo ganz auf Weiß steht (Form gleich, nur größer) */
+@media (min-width: 761px) and (max-width: 1100px) { .kopf::before { height: 13.5rem; } .kopf::after { height: 20.5rem; } }
+@media (min-width: 1101px) { .kopf::before { height: 16rem; } .kopf::after { height: 24.3rem; } }
 .kopf .kontakt { font-size: 0.875rem; letter-spacing: 0.05em; min-height: 2.75rem; padding: 0.55rem 1.2rem; }
 .menue summary { list-style: none; }
 .menue > summary { display: grid; place-items: center; width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--gruen); color: var(--nacht); cursor: pointer; box-shadow: 0 4px 14px rgb(0 0 0 / 0.22); }
@@ -104,7 +108,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .gruppe > summary::after { content: ''; width: 0.5rem; height: 0.5rem; margin: 0 0.4rem 0.3rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
 .gruppe[open] > summary::after { transform: rotate(225deg); margin-bottom: -0.2rem; }
 .gruppe a { padding: 0.6rem 0 0.6rem 1rem; font-weight: 400; font-size: 0.98rem; }
-.menue nav .knopf { margin-top: 1.25rem; width: 100%; }
+.menue nav .knopf { margin-top: 1.25rem; width: 100%; padding-inline: 0.5rem; }
 .menue nav p { margin: 1.25rem 0 0; display: grid; gap: 0.6rem; }
 .menue nav p a { display: flex; gap: 0.6rem; align-items: center; font-weight: 600; text-decoration: none; }
 .menue nav p svg { width: 1.2rem; height: 1.2rem; }
@@ -114,6 +118,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .held > picture, .seitenkopf > picture { position: absolute; inset: 0; z-index: -2; }
 .held > picture img, .seitenkopf > picture img, .aufruf > picture img { width: 100%; height: 100%; object-fit: cover; }
 .fokus-rechts { object-position: 57% 50%; }
+.fokus-70 { object-position: 70% 50%; }
+.fokus-80 { object-position: 80% 50%; }
+.fokus-85 { object-position: 85% 50%; }
+.fokus-100 { object-position: 100% 50%; }
 .held::after, .seitenkopf::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(255 255 255 / 0.1); }
 .held { min-height: clamp(40rem, calc(100vh + 7rem), 68rem); padding: 15rem 0 9.5rem; }
 .seitenkopf { min-height: clamp(32rem, 86vh, 50rem); padding: 15rem 0 0; }
@@ -127,7 +135,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .held .lead:last-child, .seitenkopf .lead:last-child { margin-bottom: 0; }
 .pfad { font-size: 0.9rem; margin-bottom: 0.75rem; }
 .pfad ol { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; margin: 0; padding: 0; }
-.pfad li:not(:last-child)::after { content: '›'; margin-left: 0.35rem; }
+.pfad li + li::before { content: '›'; margin-right: 0.35rem; }
 .pfad a { color: #fff; }
 
 /* Einleitung unter dem Foto */
@@ -169,7 +177,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 @media (max-width: 860px) {
   .ueber-karte { grid-template-columns: 1fr; }
   .text-karte, .ueber-karte > picture { grid-column: 1; grid-row: auto; }
-  .text-karte { padding-right: clamp(1.5rem, 1rem + 2vw, 3rem); }
+  .text-karte { padding-right: clamp(1.5rem, 1rem + 2vw, 3rem); padding-bottom: calc(clamp(2rem, 1rem + 4vw, 4.5rem) + 1.5rem); }
   .ueber-karte > picture { margin: -1.5rem 1.25rem 0; }
   .ueber-karte > picture img { aspect-ratio: 3 / 2; }
 }
@@ -186,9 +194,12 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .raster { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
 .raster.drei { grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 .raster.paar { grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); }
+/* zwei Spalten (Tablet) und eine Karte bleibt übrig: die steht mittig darunter, nicht allein links */
+@media (min-width: 672px) and (max-width: 999px) { .raster.drei > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.75rem); } }
+@media (min-width: 544px) and (max-width: 807px) { .team > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.75rem); } }
 .karte { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--karte); overflow: hidden; box-shadow: 0 3px 12px rgb(0 0 0 / 0.14); transition: box-shadow 0.15s; }
 .karte:hover { box-shadow: 0 10px 28px rgb(0 0 0 / 0.22); }
-.karte img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.karte img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; background: var(--grau); }
 .karte .inhalt { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
 .karte h3 { margin-bottom: 0.5rem; color: var(--blau); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .karte p { color: var(--leise); }
@@ -208,9 +219,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; }
 .zwei + .zwei { margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
 .zwei.umgekehrt > :first-child { order: 2; }
-.zwei h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: 0.05em; text-transform: uppercase; }
+.zwei h2 { font-size: min(clamp(1.5rem, 1.2rem + 1vw, 2rem), 6.1vw); letter-spacing: 0.05em; text-transform: uppercase; }
 .zwei h2::after { content: ''; display: block; width: 6rem; height: 2px; margin-top: 0.8rem; background: var(--gruen); }
-.zwei picture img { border-radius: var(--karte); aspect-ratio: 3 / 2; object-fit: cover; width: 100%; box-shadow: var(--schatten); }
+.zwei picture img { border-radius: var(--karte); aspect-ratio: 3 / 2; object-fit: cover; width: 100%; box-shadow: var(--schatten); background: var(--grau); }
 @media (max-width: 860px) { .zwei { grid-template-columns: 1fr; } .zwei.umgekehrt > :first-child { order: 0; } .zwei > div { max-width: 42rem; } }
 
 /* Ablauf */
@@ -227,12 +238,14 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 
 /* Leistungsliste */
 .liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+/* genau vier Punkte: zwei mal zwei statt drei und einer allein */
+@media (min-width: 700px) { .liste:has(> li:last-child:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .liste li { background: #fff; border-left: 4px solid var(--gruen); border-radius: var(--karte); padding: 1.1rem 1.25rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
 .liste strong { display: block; margin-bottom: 0.2rem; color: var(--blau); }
-.liste span { color: var(--leise); }
-.liste a { display: block; color: inherit; text-decoration: none; }
-.liste a:hover strong { text-decoration: underline; }
-.liste li:has(a:hover) { box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); }
+.liste strong + span { color: var(--leise); }
+.liste li > a { display: block; color: inherit; text-decoration: none; }
+.liste li > a:hover strong { text-decoration: underline; }
+.liste li:has(> a:hover) { box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); }
 /* Orte und Gebiete */
 .orte { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .orte li { background: #fff; border: 1px solid var(--linie); border-left: 4px solid var(--gruen); border-radius: var(--rand); padding: 0.45rem 0.85rem; font-weight: 600; }
@@ -254,6 +267,12 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .fragen details[open] summary::after { content: '–'; }
 .fragen details p { margin: 0; padding: 0 1.25rem 1.1rem; }
 .text { max-width: 46rem; }
+.huelle.text.buendig { max-width: var(--breite); }
+.buendig > * { max-width: 43.5rem; }
+.buendig h2 { font-size: clamp(min(1.75rem, 7.8vw), 1.25rem + 1.6vw, 2.6rem); }
+.text.mitte { text-align: center; }
+.text.mitte .knoepfe { justify-content: center; }
+.knopf.adresse { text-transform: none; letter-spacing: 0.02em; }
 .text > :first-child { margin-top: 0; }
 .text h2 { margin-top: 2.5rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .text h3 { margin-top: 1.5rem; }
@@ -281,9 +300,12 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .feld label, .feld legend { display: block; font-weight: 600; margin-bottom: 0.35rem; }
 .feld .opt { font-weight: 400; color: var(--leise); }
 .feld input, .feld select, .feld textarea { width: 100%; font: inherit; color: var(--text); background: #fff; border: 1px solid #8a9ea8; border-radius: var(--rand); padding: 0.7rem 0.85rem; min-height: 3rem; }
+.feld input:not([type=checkbox], [type=radio]), .feld select { height: 3.25rem; line-height: 1.3; }
+.feld select { padding-left: 0.6rem; }
 .feld textarea { min-height: 8rem; resize: vertical; }
 .feld input:focus, .feld select:focus, .feld textarea:focus { outline: 3px solid rgb(15 111 183 / 0.35); border-color: var(--blau); }
 fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
+.feld legend { padding: 0; }
 .wahl { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .wahl label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 400; border: 1px solid var(--linie); border-radius: var(--rand); padding: 0.55rem 0.8rem; background: #fff; cursor: pointer; margin: 0; }
 .wahl input { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; accent-color: var(--blau); }
@@ -298,15 +320,16 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 @media (max-width: 860px) { .formular { grid-template-columns: 1fr; } .kontakt-raster { grid-template-columns: 1fr; } }
 
 /* Ende jeder Seite: Rasenfoto, gelbe Linien, Adresse, Telefon und E-Mail wie bisher */
-.aufruf { position: relative; isolation: isolate; color: #fff; text-align: center; padding: clamp(4.5rem, 3rem + 4vw, 6.5rem) 0 clamp(3.5rem, 2.5rem + 4vw, 6rem); background: #1f2e14; }
+.aufruf { position: relative; isolation: isolate; color: #fff; text-align: center; padding: clamp(4.5rem, 3rem + 4vw, 6.5rem) 0 clamp(3.5rem, 2.5rem + 4vw, 6rem); background: #4a6a33; }
 .aufruf > picture { position: absolute; inset: 0; z-index: -2; }
 .aufruf::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(10 20 6 / 0.48), rgb(10 20 6 / 0.62)); }
-.aufruf h2 { color: #fff; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); max-width: 20ch; margin: 0 auto 2.25rem; }
+.aufruf h2 { color: #fff; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem); max-width: 20ch; margin: 0 auto 2.25rem; text-shadow: 0 2px 14px rgb(0 0 0 / 0.45); }
 .linien { border-top: 4px solid var(--gelb); border-bottom: 4px solid var(--gelb); padding: 2.25rem 0; }
 .kontakt-zeile { list-style: none; margin: 2.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem 3rem; }
 .kontakt-zeile a { display: inline-flex; align-items: center; gap: 1rem; color: #fff; text-decoration: none; font-size: 1.05rem; text-align: left; }
 .kontakt-zeile a:hover { color: #fff; text-decoration: underline; }
 .kontakt-zeile svg { width: 3rem; height: 3rem; color: var(--gelb-rand); stroke-width: 1.4; }
+@media (max-width: 1000px) { .kontakt-zeile { flex-direction: column; align-items: flex-start; width: max-content; max-width: 100%; margin-inline: auto; } }
 .nach-oben { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--blau); color: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / 0.2); }
 .nach-oben:hover { background: var(--blau-dunkel); color: #fff; }
 .nach-oben svg { width: 1.6rem; height: 1.6rem; }
@@ -337,11 +360,11 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
   .seitenkopf { min-height: min(34rem, 78vh); padding: 9.5rem 0 0; }
   .held > .huelle, .seitenkopf > .huelle { padding-top: 1.75rem; padding-bottom: 1.75rem; }
   h1 { letter-spacing: 0.03em; }
+  .einleitung .lead { text-wrap: pretty; }
   .held h1 { letter-spacing: 0.05em; }
   .gruenbox { margin-top: -5rem; }
-  .kontakt-zeile { flex-direction: column; align-items: center; }
   .kontakt-zeile svg { width: 2.25rem; height: 2.25rem; }
-  .schnell { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); background: rgb(255 255 255 / 0.97); border-top: 1px solid var(--linie); box-shadow: 0 -6px 20px rgb(19 35 47 / 0.08); }
+  .schnell { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--linie); box-shadow: 0 -6px 20px rgb(19 35 47 / 0.08); }
   .schnell .knopf { min-height: 2.9rem; padding: 0.5rem; }
   body:has(.menue[open]) .schnell { display: none; }
   .fuss-leiste { padding-bottom: calc(1.25rem + 4.5rem + env(safe-area-inset-bottom)); }
@@ -366,3 +389,5 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 .bildersatz svg { width: 34%; height: auto; opacity: 0.9; }
 .zus { white-space: nowrap; }
 .abstand-oben { margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+/* Der letzte Block eines Abschnitts bringt keinen eigenen Abstand mit: oben und unten gleich viel Luft */
+.huelle > :last-child, .text > :last-child, .zwei > div > :last-child, .fragen > :last-child { margin-bottom: 0; }

@@ -126,6 +126,13 @@ function bildPfad(ctx, datei) {
   return `/${p}`
 }
 
+/** Fotos über die ganze Breite (oben und am Seitenende): auf dem Handy hochkant mit object-fit: cover beschnitten,
+ *  dort ist das Foto etwa 2½-mal so breit wie der Bildschirm. Mit 100vw wäre es auf Handys unscharf. */
+// Bildausschnitt der Kopffotos, wenn nur ein schmaler Streifen zu sehen ist (Handy, Tablet hochkant):
+// Prozent von links (Klasse .fokus-70 usw. in stil.css), damit Gesicht oder Motiv im Bild bleiben
+const HELD_FOKUS = { 'held-wasser': 100, 'held-kontakt': 85, 'held-hausbetreuung': 80, 'held-leistungen': 70 }
+export const GROESSEN_KOPF = '(max-width: 760px) 250vw, (max-width: 1100px) and (orientation: portrait) 200vw, 100vw'
+
 /** <bild name="team" alt="…" groessen="(min-width: 900px) 50vw, 100vw"> → <picture> mit AVIF und WebP */
 export function bildHtml(ctx, attr) {
   const info = ctx.bilder[attr.name]
@@ -212,7 +219,8 @@ function bausteine(ctx, seite) {
   }
   const breadcrumb = () => {
     if (!seite.meta.pfad) return []
-    return [['Start', '/'], ...seite.meta.pfad, [seite.meta.titel, seite.url]]
+    // "pfadTitel": kürzerer Name für die Brotkrumen, wenn der Titel lang ist (am Handy sonst drei Zeilen)
+    return [['Start', '/'], ...seite.meta.pfad, [seite.meta.pfadTitel ?? seite.meta.titel, seite.url]]
   }
   const regionen = firma.regionen || []
   const orte = firma.einsatzorte || {}
@@ -313,8 +321,9 @@ function bausteine(ctx, seite) {
     heldBild: () => {
       const name = seite.meta.held ?? 'held-wasser'
       // "heldFokus": "rechts" – am Handy (schmaler Ausschnitt) den rechten Teil des Fotos zeigen
-      const klasse = seite.meta.heldFokus ? `fokus-${seite.meta.heldFokus}` : ''
-      return name ? bildHtml(ctx, { name, alt: '', groessen: '100vw', sofort: '', klasse }) : ''
+      const fokus = seite.meta.heldFokus ?? HELD_FOKUS[name]
+      const klasse = fokus ? `fokus-${fokus}` : ''
+      return name ? bildHtml(ctx, { name, alt: '', groessen: GROESSEN_KOPF, sofort: '', klasse }) : ''
     },
     heldKnopf: () => {
       if (seite.meta.heldKnopf === false) return ''
@@ -340,7 +349,7 @@ function bausteine(ctx, seite) {
     fussProfile: () => (firma.profile?.length ? `<p class="profile">${firma.profile.map((u) => `<a href="${esc(u)}" rel="noopener">${esc(profilName(u))}</a>`).join(' · ')}</p>` : ''),
     // /bewertung/: Knopf zu Google – direkt ins Bewertungsfenster oder (ohne eingetragenen Link) zum Eintrag in Google Maps
     bewertung: () =>
-      `<div class="knoepfe"><a class="knopf" href="${esc(googleBewertung(firma))}" rel="noopener">Bewertung auf Google schreiben</a></div><p>${
+      `<div class="knoepfe"><a class="knopf" href="${esc(googleBewertung(firma))}" rel="noopener">Auf Google bewerten</a></div><p>${
         bewertungsLink(firma) ? 'Der Knopf öffnet das Bewertungsfenster von Google.' : 'Der Knopf öffnet unseren Eintrag in Google Maps. Dort vergeben Sie unter „Rezensionen“ Ihre Sterne.'
       } Zum Schreiben brauchen Sie ein Google-Konto.</p>`,
     fussLeistungen: () => `<ul>${leistungen.map((l) => `<li><a href="${l.pfad}">${esc(l.titel)}</a></li>`).join('')}</ul>`,
@@ -407,7 +416,7 @@ function bausteine(ctx, seite) {
       `<div class="team">${firma.team
         .map((p) => {
           const bild = p.bild
-            ? bildHtml(ctx, { name: p.bild, alt: `Porträt ${p.name}`, groessen: '(min-width: 760px) 240px, 50vw' })
+            ? bildHtml(ctx, { name: p.bild, alt: `Porträt ${p.name}`, groessen: '(min-width: 1100px) 280px, (min-width: 540px) 50vw, 100vw' })
             : `<div class="initialen" aria-hidden="true">${esc(
                 p.name
                   .split(/[\s-]+/)
@@ -422,9 +431,9 @@ function bausteine(ctx, seite) {
       const stellen = firma.stellen || []
       if (!stellen.length) return ''
       for (const s of stellen) if (!s.gehalt) throw new Error(`Stelle „${s.titel}“: gehalt fehlt (KV-Mindestentgelt und Überzahlungsbereitschaft, § 9 Abs. 2 GlBG)`)
-      return `<h2>Offene Stellen</h2><div class="raster">${stellen
+      return `<div class="abstand-oben"><h2>Offene Stellen</h2><div class="raster">${stellen
         .map((s) => `<article class="kachel"><h3>${symbol('team')}${esc(s.titel)}</h3><p class="leise">${esc([s.ort, s.umfang].filter(Boolean).join(' · '))}</p><p>${esc(s.text)}</p><p class="klein leise">${esc(s.gehalt)}</p></article>`)
-        .join('')}</div>`
+        .join('')}</div></div>`
     },
     // auf einer Leistungsseite ist diese Leistung schon angehakt
     leistungAuswahl: () => `<div class="wahl">${leistungen.map((l) => `<label><input type="checkbox" name="leistungen[]" value="${esc(l.titel)}"${l.pfad === leistung?.pfad ? ' checked' : ''}>${esc(l.titel)}</label>`).join('')}</div>`,
@@ -464,12 +473,19 @@ const FEINSATZ = [
   [/\bSt\. (?=[A-ZÄÖÜ])/g, `St.${NB}`],
   // Normen: „ÖNORM D 2050“, „EN 13549“, „ISO 9001“
   [/(ÖNORM|\bEN|\bISO)(?: ([A-Z]{1,2}))? (?=\d)/g, (_, n, b) => (b ? `${n}${NB}${b}${NB}` : `${n}${NB}`)],
+  // Gesetzesstellen: „§ 93 Abs. 1 StVO“, „§ 21 Abs. 1 Z 8 MRG“, „§ 365e GewO“ bleiben in einer Zeile
+  [/(\d[a-z]?) (?=(?:Abs\.|Z \d|lit\.|MRG|WEG|ABGB|StVO|GewO|UGB|ECG|MedienG|DSGVO|DSG|ASchG|AZG|KSchG|ArbVG)(?![\wäöüß]))/g, `$1${NB}`],
+  [/\bZ (?=\d)/g, `Z${NB}`],
+  // Zeitspannen: „von 6 bis 22 Uhr“
+  [/(\d) bis (?=\d)/g, `$1${NB}bis${NB}`],
   [/\+\d{2}(?: \d+)+/g, (t) => t.replace(/ /g, NB)],
   [/(\d) (?=(?:m²|m2|m|cm|mm|km|kg|Uhr|%|€|Minuten|Stunden|Tage|Jahre|Jahren)(?![\wäöüß]))/g, `$1${NB}`],
   [/\b(\d{4}) (?=[A-ZÄÖÜ][a-zäöüß])/g, `$1${NB}`],
   [new RegExp(`\\b(\\d{1,2})\\. (?=(?:${MONATE})\\b)`, 'g'), `$1.${NB}`],
   [/ GmbH\b/g, `${NB}GmbH`],
   [/([A-Za-zÄÖÜäöüß])(?:'|&#39;)(?=[a-z])/g, '$1’'],
+  // „Glas- und Fassaden…“: nach dem Ergänzungsstrich endet keine Zeile (der Browser bricht dort sonst sogar vor einem festen Leerzeichen)
+  [/\p{L}+- (?:und|oder|bis) /gu, (t) => `<span class="zus">${t.trimEnd()}</span> `],
   // Wörter mit Binde-, Gedanken- oder Schrägstrich (HACCP-Standard, 24/7-Notrufnummer, 6–22) bleiben ganz
   [/[^\s<>]*[\p{L}\p{N}][-–/][\p{L}\p{N}][^\s<>]*/gu, '<span class="zus">$&</span>'],
 ]

@@ -131,7 +131,8 @@ test('Website: bei Google für Salzburg, Hallein und Tennengau aufgestellt', () 
     assert.equal(dienst?.name, l.titel, `${l.pfad}: Service`)
     assert.equal(dienst.provider['@id'], `${firma.domain}/#firma`)
     assert.ok(dienst.areaServed.length > 10, `${l.pfad}: areaServed`)
-    assert.match(h, new RegExp(`<h2>${l.titel} in Salzburg, Hallein und im Tennengau</h2>`), `${l.pfad}: Einsatzgebiet`)
+    const ohneZus = h.replace(/<span class="zus">([^<]*)<\/span>/g, '$1')
+    assert.match(ohneZus, new RegExp(`<h2>${l.titel} in Salzburg, Hallein und im Tennengau</h2>`), `${l.pfad}: Einsatzgebiet`)
     assert.match(h.match(/<meta name="description" content="([^"]+)"/)[1], /Salzburg/, `${l.pfad}: Beschreibung ohne Ort`)
   }
 })
@@ -162,7 +163,7 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
 })
 
 test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komprimiert)', () => {
-  assert.ok(ergebnis.cssBytes < 24000, `CSS ${ergebnis.cssBytes} B`)
+  assert.ok(ergebnis.cssBytes < 26000, `CSS ${ergebnis.cssBytes} B`)
   for (const s of ergebnis.seiten) assert.ok(s.gzip < 15000, `${s.url}: ${s.gzip} B komprimiert`)
   // Bild im sichtbaren Bereich: sofort und mit Vorrang, die übrigen erst beim Scrollen
   const start = html('/')
@@ -243,8 +244,10 @@ test('Website: Feinsatz – keine Zeile beginnt mit Strich, Nummern und Abkürzu
   const nb = '\u00a0'
   const roh = '<head><title>A – B</title></head><body id="x" data-t="a – b"><p>Cleanos GmbH – Ihr Partner, z. B. in St. Koloman: +43 6245 21 901, 5400 Hallein, 350 m², 3 m breit, ab 1. März, § 14 UGB, Art. 6 Abs. 1 lit. f, FN 637211a, so geht\'s, HACCP-Standard und 24/7-Notrufnummer von 6–22 Uhr, Glas- und Fassaden.</p><script>x = "a – b"</script><textarea>a – b</textarea></body>'
   const aus = feinsatz(roh)
-  assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², 3${nb}m breit, ab 1.${nb}März, §${nb}14 UGB, Art.${nb}6 Abs.${nb}1 lit.${nb}f, FN${nb}637211a, so geht’s, <span class="zus">HACCP-Standard</span> und <span class="zus">24/7-Notrufnummer</span> von <span class="zus">6–22</span>${nb}Uhr, Glas- und Fassaden.</p>`), aus)
+  assert.ok(aus.includes(`<p>Cleanos${nb}GmbH${nb}– Ihr Partner, z.${nb}B. in St.${nb}Koloman: +43${nb}6245${nb}21${nb}901, 5400${nb}Hallein, 350${nb}m², 3${nb}m breit, ab 1.${nb}März, §${nb}14${nb}UGB, Art.${nb}6${nb}Abs.${nb}1${nb}lit.${nb}f, FN${nb}637211a, so geht’s, <span class="zus">HACCP-Standard</span> und <span class="zus">24/7-Notrufnummer</span> von <span class="zus">6–22</span>${nb}Uhr, <span class="zus">Glas- und</span> Fassaden.</p>`), aus)
   assert.ok(feinsatz('<body><p>laut ÖNORM D 2050, EN 13549 und ISO 9001</p></body>').includes(`laut ÖNORM${nb}D${nb}2050, EN${nb}13549 und ISO${nb}9001`))
+  // Gesetzesstellen bleiben in einer Zeile
+  assert.ok(feinsatz('<body><p>(§ 21 Abs. 1 Z 8 MRG, § 93 Abs. 1 StVO, § 365e GewO)</p></body>').includes(`(§${nb}21${nb}Abs.${nb}1${nb}Z${nb}8${nb}MRG, §${nb}93${nb}Abs.${nb}1${nb}StVO, §${nb}365e${nb}GewO)`))
   // Kopf, Attribute, Skripte und Formularfelder bleiben unverändert
   assert.ok(aus.startsWith('<head><title>A – B</title></head><body id="x" data-t="a – b">'))
   assert.ok(aus.includes('<script>x = "a – b"</script><textarea>a – b</textarea>'))
@@ -314,7 +317,7 @@ test('Website: /bewertung/ (QR-Code der Bewertungskarte) führt immer zu Google,
   // gebaute Seite und .htaccess: Knopf und Weiterleitung zu Google, nicht in der Sitemap, nicht im Index
   const google = googleBewertung(JSON.parse(readFileSync(join(QUELLE, 'firma.json'), 'utf8')))
   const h = html('/bewertung/')
-  assert.ok(h.includes(`<a class="knopf" href="${google.replace(/&/g, '&amp;')}" rel="noopener">Bewertung auf Google schreiben</a>`))
+  assert.ok(h.includes(`<a class="knopf" href="${google.replace(/&/g, '&amp;')}" rel="noopener">Auf Google bewerten</a>`))
   assert.doesNotMatch(h, /bald möglich|Rückmeldung per Telefon/)
   assert.ok(readFileSync(join(ziel, '.htaccess'), 'utf8').includes(`RewriteRule ^bewertung/?$ ${google} [R=302,L,NE]`))
   assert.match(h, /<meta name="robots" content="noindex, follow">/)

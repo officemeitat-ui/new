@@ -25,7 +25,7 @@ ZIEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'bilder')
 BILDER = {
     # Original hat einen grauen Rahmen und unten links ein Stück Logo: vorher abschneiden
     'held-start': ('Design-ohne-Titel-3.png', [768, 1280, 1920], 16 / 9, 0.3, 42, (100, 50, 3340, 1800)),
-    'held-wischen': ('iStock-1191081847-scaled.jpg', [640, 1024, 1600], 16 / 10, 0.55, 46),
+    'held-wischen': ('iStock-1191081847-scaled.jpg', [640, 1024, 1600, 1920], 16 / 10, 0.55, 46),
     'held-leistungen': ('Design-ohne-Titel-10.png', [768, 1280, 1920], 16 / 9, 0.4, 42),
     'held-team': ('Design-ohne-Titel-11.png', [768, 1280, 1920], 16 / 9, 0.3, 42),
     'held-kontakt': ('cropped-Kontaktieren-Sie-uns-gerne.png', [768, 1280, 1920], 16 / 9, 0.35, 42),
@@ -48,15 +48,15 @@ BILDER = {
     'gruenflaechen': ('iStock-1264145990-scaled.jpg', [480, 800, 1200], 3 / 2, 0.6),
     'sonderreinigung': ('Kein-Titel-A5-Querformat-2.png', [480, 800, 1200], 3 / 2, 0.5),
     'fenster': ('Kein-Titel-A5-Querformat-1.png', [480, 800, 1200], 3 / 2, 0.45),
-    'matten': ('cropped-b392720d-5a28-44e6-b18b-8d469657dd11.png', [480, 800], 3 / 2, 0.6),
+    'matten': ('cropped-b392720d-5a28-44e6-b18b-8d469657dd11.png', [480, 800, 1000], 3 / 2, 0.6),
     'team': ('Design-ohne-Titel-11.png', [480, 800, 1200], 3 / 2, 0.35),
     # Winterdienst Karte und Abschnitt: frei von Pexels (Pexels-Lizenz: gewerbliche Nutzung erlaubt, ohne Namensnennung)
     # https://www.pexels.com/photo/man-removing-snow-with-snow-blower-4325328/ (Александр Коновалов)
     'winterdienst': ('pexels-4325328-schneefraese.jpg', [480, 800, 1200], 3 / 2, 0.5),
-    'raphael-wodnar': ('WhatsApp-Image-2021-08-23-at-13.32.51-1.jpeg', [240, 480], 4 / 5, 0.25),
-    'eva-sturm': ('cropped-Eva_Sturm_Cleanos_GmbH.png', [240, 480], 4 / 5, 0.25),
-    'meisterbetrieb': ('cropped-Design-ohne-Titel-6.png', [140, 280], None, 0),
-    'innung': ('cropped-Design-ohne-Titel-5.png', [140, 280], None, 0),
+    'raphael-wodnar': ('WhatsApp-Image-2021-08-23-at-13.32.51-1.jpeg', [240, 480, 680], 4 / 5, 0.25),
+    'eva-sturm': ('cropped-Eva_Sturm_Cleanos_GmbH.png', [240, 480, 680], 4 / 5, 0.25),
+    'meisterbetrieb': ('cropped-Design-ohne-Titel-6.png', [140, 280, 420, 560], None, 0),
+    'innung': ('cropped-Design-ohne-Titel-5.png', [140, 280, 420, 560], None, 0),
 }
 
 
