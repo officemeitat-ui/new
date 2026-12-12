@@ -909,6 +909,8 @@ ul.meit-timeline::before {
 
 .meit-faq {
 	display: grid;
+	/* minmax(0, …): ein langes Wort in Riesenschrift darf die Spalte nicht über den Bildschirm hinaus verbreitern */
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.75rem;
 }
 .meit-faq .wp-block-details {
@@ -929,6 +931,7 @@ ul.meit-timeline::before {
 	font-weight: 600;
 	font-size: 1.05rem;
 	color: var(--ink);
+	overflow-wrap: break-word;
 	cursor: pointer;
 	list-style: none;
 }
