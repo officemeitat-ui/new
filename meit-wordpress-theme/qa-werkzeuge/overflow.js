@@ -18,9 +18,10 @@ const pages = process.argv.slice(2);
           const R = el.getBoundingClientRect();
           out.push(el.className.split(' ')[0] + ' ' + Math.round(R.left) + '…' + Math.round(R.right));
         });
-        return { W, sw: document.documentElement.scrollWidth, els: out.slice(0, 3) };
+        return { W, iw: innerWidth, sw: document.documentElement.scrollWidth, els: out.slice(0, 3) };
       });
-      console.log(w, u, r.sw > r.W ? 'ÜBERLAUF ' + r.sw : 'ok', JSON.stringify(r.els));
+      // iw > w: Das Handy zoomt die ganze Seite heraus (Layout breiter als das Gerät).
+      console.log(w, u, r.sw > r.W ? 'ÜBERLAUF ' + r.sw : (r.iw > w ? 'HERAUSGEZOOMT ' + r.iw : 'ok'), JSON.stringify(r.els));
     }
     await ctx.close();
   }

@@ -217,7 +217,8 @@ body.admin-bar .site-header {
 	top: var(--wp-admin--admin-bar--height, 32px);
 }
 .site-header.is-hidden:not(.is-menu-open):not(:focus-within) {
-	transform: translateY(-115%);
+	/* Weit genug nach oben, dass auch der weiche Schatten der Leiste nicht mehr als Streifen hereinragt. */
+	transform: translateY(calc(-100% - 72px));
 }
 .site-header__bar {
 	position: relative;

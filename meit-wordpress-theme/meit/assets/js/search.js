@@ -83,6 +83,7 @@
 		var q = norm(raw);
 		var terms = q.split(/\s+/).filter(Boolean);
 		var acts = actions();
+		var hits = 0;
 		if (!q) {
 			results = acts.concat((index || []).filter(function (x) { return x.k === 'Seite'; }).slice(0, 6));
 		} else {
@@ -92,6 +93,7 @@
 				.sort(function (a, b) { return b.s - a.s; })
 				.slice(0, 9)
 				.map(function (r) { return r.x; });
+			hits = results.length;
 			if (cfg.chat) {
 				results.push({ t: 'KI-Assistent fragen: „' + raw + '“', d: 'Die Frage wird im Chat vorbereitet', u: '#ki-assistent', k: 'KI', i: 'sparkles', draft: raw });
 			}
@@ -112,12 +114,13 @@
 				+ (r.d ? '<span class="meit-search__desc">' + (r.p ? esc(r.p) + ' · ' : '') + highlight(r.d, terms) + '</span>' : '')
 				+ '</span><span class="meit-search__kind">' + esc(r.k) + '</span></li>';
 		});
-		if (q && results.length <= 2) {
+		if (q && !hits) {
 			html = '<li class="meit-search__empty" role="presentation">Keine direkten Treffer. Versuchen Sie ein anderes Wort oder fragen Sie den KI-Assistenten.</li>' + html;
 		}
 		list.innerHTML = html;
 		input.setAttribute('aria-activedescendant', results.length ? 'meit-sr-0' : '');
-		status.textContent = q ? results.length + ' Ergebnisse' : '';
+		// Gezählt werden nur echte Treffer, nicht die Einträge „KI fragen“ und „Im gesamten Text suchen“.
+		status.textContent = q ? (hits ? hits + ' Treffer' : 'Keine direkten Treffer') : '';
 	};
 
 	var setActive = function (i) {

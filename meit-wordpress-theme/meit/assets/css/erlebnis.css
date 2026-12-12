@@ -44,6 +44,7 @@
 	letter-spacing: 0;
 }
 .meit-weg__sentence {
+	position: relative;
 	margin: 0.6rem 0 0;
 	color: var(--x-ink);
 	font-family: var(--font-display);
@@ -97,8 +98,12 @@
 	transform: translateY(-50%);
 	pointer-events: none;
 }
+/* Messhilfe für die Breite der Auswahlfelder. Rechts oben verankert: Ein langer Text ragt so nur nach
+   links hinaus und macht die Seite nie breiter (sonst zoomt das Handy die ganze Seite heraus). */
 .meit-weg__sizer {
 	position: absolute;
+	top: 0;
+	right: 0;
 	visibility: hidden;
 	white-space: nowrap;
 	pointer-events: none;

@@ -735,11 +735,14 @@
 			}
 			html.classList.add('vt-scheme');
 			var t = document.startViewTransition(function () { apply(dark); });
-			t.finished.finally(function () {
+			// then(fertig, fertig) statt finally: Ein abgebrochener Übergang (etwa beim Drehen des Handys)
+			// hinterlässt so keinen unbehandelten Fehler in der Konsole.
+			var fertig = function () {
 				html.classList.remove('vt-scheme');
 				html.style.removeProperty('--vt-x');
 				html.style.removeProperty('--vt-y');
-			});
+			};
+			t.finished.then(fertig, fertig);
 		}
 
 		toggles.forEach(function (b) {

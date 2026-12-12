@@ -108,7 +108,8 @@ const VPS = { mobile: { width: 390, height: 844, isMobile: true, hasTouch: true 
           if (cs.visibility === 'hidden' || cs.display === 'inline') return false;
           return r.width < 24 || r.height < 24;
         }).slice(0, 8).map((e) => ({ at: path(e), w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height), txt: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 30) })) : [];
-        return { overflow: document.documentElement.scrollWidth - innerWidth, low, hidden, ghost, taps };
+        // innerWidth > screen.width heißt: Das Handy hat die ganze Seite herausgezoomt, weil etwas zu breit ist.
+        return { overflow: Math.max(document.documentElement.scrollWidth - innerWidth, innerWidth - screen.width), low, hidden, ghost, taps };
       }, !!vp.isMobile);
       res.push({ u, vp: name, ...r, errs });
       process.stdout.write(`${name} ${u} low:${r.low.length} hidden:${r.hidden.length} ghost:${r.ghost.length} taps:${r.taps.length} ovf:${r.overflow} err:${errs.length}\n`);

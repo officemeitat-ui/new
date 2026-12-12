@@ -4,7 +4,7 @@
  * gemeinsame Ausgabe in inc/fragebogen.php.
  * Wertet die Antworten beim Ausfüllen aus – nur im Browser, nichts wird übertragen.
  * Offene Punkte: „Nein“, „Weiß nicht“ und „Teilweise“; besonders wichtige Punkte (data-core) stehen
- * oben. Vollständig ausgefüllt meldet der Check sein Ergebnis ans Sicherheitsprofil (nur auf Wunsch,
+ * oben. Ist ein solcher Punkt offen, auch nur „teilweise“, lautet das Ergebnis „Lücken beim Grundschutz“. Vollständig ausgefüllt meldet der Check sein Ergebnis ans Sicherheitsprofil (nur auf Wunsch,
  * siehe profil.js) – unter dem Schlüssel aus data-config „pf“, sonst „cyber“.
  */
 (function () {
@@ -91,7 +91,8 @@
 				level = 'start';
 			} else if (answered < total) {
 				level = 'run';
-			} else if (gaps.some(function (g) { return g.core && g.v !== '1'; })) {
+			} else if (gaps.some(function (g) { return g.core; })) {
+				// Auch „teilweise“ bei einem Grundschutz-Punkt ist eine Lücke (etwa MFA nur für manche Konten).
 				level = 'bad';
 			} else {
 				level = gaps.length ? 'mid' : 'good';
