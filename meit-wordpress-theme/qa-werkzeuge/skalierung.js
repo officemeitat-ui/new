@@ -7,7 +7,8 @@
 // Konsolen- und Seitenfehler, fehlgeschlagene Anfragen, PHP-Meldungen. Auf der Startseite zusätzlich Menü, Suche,
 // Schnellkontakt, Chat und Rückruf öffnen: passt das Fenster, ist jedes Bedienelement erreichbar, geht es wieder zu?
 //
-//   node skalierung.js seiten.txt ausgabe/ [teil/anzahl] [nur=ID,ID]      (BASE=http://… für einen anderen Server)
+//   node skalierung.js seiten.txt ausgabe/ [teil/anzahl] [nur=ID,ID]      (BASE=http://… für einen anderen Server,
+//                                                                           NODIST=1 für das Quell-CSS mit dem Test-Plugin)
 //   python3 skalierung_bericht.py ausgabe/ [ausgabe2/]                      Zusammenfassung, mit zweitem Lauf: Vergleich
 const fs = require('fs');
 const path = require('path');
@@ -147,6 +148,8 @@ async function CHECK(opts) {
   const stickyOrFixed = (e) => { for (let a = e; a && a !== document.body; a = a.parentElement) { const p = st(a).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
   const ellipsis = (e) => { for (let a = e, i = 0; a && i < 4; a = a.parentElement, i++) { const cs = st(a); if (cs.textOverflow === 'ellipsis' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none')) return true; } return false; };
 
+  const srOnly = (e) => { for (let a = e, i = 0; a && i < 3; a = a.parentElement, i++) { const cs = st(a); if (cs.position === 'absolute' && (cs.clip !== 'auto' || cs.clipPath !== 'none')) { const r = a.getBoundingClientRect(); if (r.width <= 2 && r.height <= 2) return true; } } return false; };
+
   // Texte: abgeschnitten / überlappend
   const frags = [];
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (/\S/.test(n.nodeValue) ? 1 : 2) });
@@ -159,6 +162,7 @@ async function CHECK(opts) {
     if (det && !det.open && !e.closest('summary')) continue; // eingeklappt – gewollt verborgen
     const cs = st(e);
     if (cs.visibility !== 'visible' || effOp(e) < 0.2) continue;
+    if (srOnly(e)) continue; // absichtlich nur für Screenreader (1×1 px mit clip)
     range.selectNodeContents(t);
     const rects = [...range.getClientRects()].filter((r) => r.width > 1 && r.height > 1);
     if (!rects.length) continue;
@@ -214,7 +218,7 @@ async function CHECK(opts) {
       if (realCache.has(src)) return realCache.get(src);
       const im = new Image();
       im.src = src;
-      try { await im.decode(); } catch (e) {}
+      try { await Promise.race([im.decode(), new Promise((r) => setTimeout(r, 4000))]); } catch (e) {}
       const v = [im.naturalWidth, im.naturalHeight];
       realCache.set(src, v);
       return v;
@@ -360,7 +364,8 @@ const NOISE = /GPU stall|GL Driver Message|Automatic fallback to software WebGL|
 async function openPage(ctx, cfg, u, errs) {
   const p = await ctx.newPage();
   p.on('pageerror', (e) => errs.push('Skriptfehler: ' + String(e.message).slice(0, 160)));
-  p.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text())) errs.push('Konsole: ' + m.text().slice(0, 160)); });
+  // Die Testseite /gibt-es-nicht/ antwortet absichtlich mit 404 – diese eine Konsolenmeldung ist erwartet.
+  p.on('console', (m) => { if (m.type() === 'error' && !NOISE.test(m.text()) && !(/gibt-es-nicht/.test(u) && /status of 404/.test(m.text()))) errs.push('Konsole: ' + m.text().slice(0, 160)); });
   p.on('requestfailed', (r) => { const f = r.failure() && r.failure().errorText; if (f && !/ERR_ABORTED/.test(f)) errs.push(`Anfrage fehlgeschlagen: ${r.url().replace(BASE, '')} (${f})`); });
   p.on('response', (r) => { if (r.status() >= 400 && r.url().startsWith(BASE) && !(r.url() === BASE + u && /gibt-es-nicht/.test(u))) errs.push(`HTTP ${r.status()}: ${r.url().replace(BASE, '')}`); });
   if (cfg.font) { const cdp = await ctx.newCDPSession(p); await cdp.send('Page.enable'); await cdp.send('Page.setFontSizes', { fontSizes: { standard: cfg.font, fixed: Math.round(cfg.font * 0.8) } }); }
@@ -407,10 +412,13 @@ async function scrollThrough(p, fx) {
     }
   }, !!fx).catch(() => {});
   await p.waitForTimeout(fx ? 1200 : 300);
-  await p.evaluate(() => Promise.race([Promise.all([...document.images].filter((i) => !i.complete).map((i) => new Promise((r) => { i.onload = i.onerror = r; }))), new Promise((r) => setTimeout(r, 4000))])).catch(() => {});
+  // Nur auf Bilder warten, die wirklich dargestellt werden (ausgeblendete Bilder mit loading=lazy laden nie).
+  await p.evaluate(() => Promise.race([Promise.all([...document.images].filter((i) => !i.complete && i.getClientRects().length && i.getBoundingClientRect().width > 0).map((i) => new Promise((r) => { i.addEventListener('load', r); i.addEventListener('error', r); }))), new Promise((r) => setTimeout(r, 3000))])).catch(() => {});
 }
 async function newCtx(b, cfg) {
   const ctx = await b.newContext({ viewport: { width: cfg.w || 1280, height: cfg.h }, deviceScaleFactor: cfg.dpr, isMobile: cfg.mobile, hasTouch: cfg.touch, userAgent: cfg.ua, reducedMotion: cfg.fx ? 'no-preference' : 'reduce' });
+  // NODIST=1: Quell-CSS statt dist laden (nur mit dem Test-Plugin, das das Cookie auswertet) – zum Prüfen vor dem Bauen
+  if (process.env.NODIST) await ctx.addCookies([{ name: 'meit_nodist', value: '1', url: BASE }]);
   await ctx.addInitScript((c) => {
     try {
       sessionStorage.setItem('meitIntro', '1'); localStorage.setItem('meitIntroSeen', '1');
@@ -428,6 +436,11 @@ async function newCtx(b, cfg) {
   return ctx;
 }
 
+const withTimeout = (pr, ms, what) => {
+  let t;
+  return Promise.race([pr, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(`Zeitüberschreitung nach ${Math.round(ms / 1000)} s: ${what}`)), ms); })]).finally(() => clearTimeout(t));
+};
+
 (async () => {
   const b = await chromium.launch();
   const jobs = [];
@@ -440,38 +453,56 @@ async function newCtx(b, cfg) {
   for (const job of mine) {
     const cfg = job.cfg;
     const t0 = Date.now();
-    const ctx = await newCtx(b, cfg);
+    let ctx = await newCtx(b, cfg);
     if (!cfg.sweep) {
       for (const u of pages) {
         const errs = [];
-        const p = await openPage(ctx, cfg, u, errs);
-        await scrollThrough(p, cfg.fx);
-        const r = await p.evaluate(CHECK, { mobile: cfg.mobile, touch: cfg.touch, vw: cfg.w, dpr: cfg.dpr, fx: !!cfg.fx, full: true }).catch((e) => ({ fehler: [String(e.message).slice(0, 120)] }));
-        if (cfg.fx) { const h = await neverShown(p); if (h.length) r.hidden = h; await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300); }
-        if (u === '/' || u === '/contact/') {
-          const ov = await overlayChecks(p, cfg);
-          if (ov.length) r.fenster = ov;
+        let p = null;
+        const one = async () => {
+          p = await openPage(ctx, cfg, u, errs);
+          await scrollThrough(p, cfg.fx);
+          const r = await p.evaluate(CHECK, { mobile: cfg.mobile, touch: cfg.touch, vw: cfg.w, dpr: cfg.dpr, fx: !!cfg.fx, full: true }).catch((e) => ({ fehler: [String(e.message).slice(0, 120)] }));
+          if (cfg.fx) { const h = await neverShown(p); if (h.length) r.hidden = h; await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300); }
+          if (u === '/' || u === '/contact/') {
+            const ov = await overlayChecks(p, cfg);
+            if (ov.length) r.fenster = ov;
+          }
+          await p.waitForTimeout(150);
+          return r;
+        };
+        // Zeitbremse: hängt eine Seite (z. B. unter Last), wird sie als Fehler vermerkt und der Lauf geht weiter
+        let r;
+        try {
+          r = await withTimeout(one(), 240000, u);
+        } catch (e) {
+          r = { fehler: ['Prüfung abgebrochen: ' + String(e.message).slice(0, 100)] };
+          await withTimeout(ctx.close(), 15000, 'Kontext').catch(() => {});
+          ctx = await newCtx(b, cfg);
+          p = null;
         }
-        await p.waitForTimeout(150);
-        if (errs.length) r.fehler = [...new Set(errs)].slice(0, 10);
+        if (errs.length) r.fehler = [...new Set([...(r.fehler || []), ...errs])].slice(0, 10);
         log({ cfg: cfg.id, note: cfg.note || '', extrem: !!cfg.extrem, w: cfg.w, h: cfg.h, dpr: cfg.dpr, u, ...r });
-        await p.close();
+        if (p) await withTimeout(p.close(), 15000, 'Seite').catch(() => {});
       }
     } else {
       const u = job.u;
       const errs = [];
-      const p = await openPage(ctx, cfg, u, errs);
-      await scrollThrough(p, false);
-      for (const w of widths) {
-        await p.setViewportSize({ width: w, height: cfg.h });
-        await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60)))));
-        const r = await p.evaluate(CHECK, { mobile: false, touch: false, vw: w, dpr: 1, full: false }).catch((e) => ({ fehler: [String(e.message).slice(0, 120)] }));
-        if (Object.keys(r).length) log({ cfg: 'breiten', w, h: cfg.h, dpr: 1, u, ...r });
-      }
+      let p = null;
+      const sweep = async () => {
+        p = await openPage(ctx, cfg, u, errs);
+        await scrollThrough(p, false);
+        for (const w of widths) {
+          await p.setViewportSize({ width: w, height: cfg.h });
+          await p.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 60)))));
+          const r = await p.evaluate(CHECK, { mobile: false, touch: false, vw: w, dpr: 1, full: false }).catch((e) => ({ fehler: [String(e.message).slice(0, 120)] }));
+          if (Object.keys(r).length) log({ cfg: 'breiten', w, h: cfg.h, dpr: 1, u, ...r });
+        }
+      };
+      await withTimeout(sweep(), 900000, u).catch((e) => errs.push('Prüfung abgebrochen: ' + String(e.message).slice(0, 100)));
       if (errs.length) log({ cfg: 'breiten', w: 0, u, fehler: [...new Set(errs)].slice(0, 10) });
-      await p.close();
+      if (p) await withTimeout(p.close(), 15000, 'Seite').catch(() => {});
     }
-    await ctx.close();
+    await withTimeout(ctx.close(), 15000, 'Kontext').catch(() => {});
     console.log(`${cfg.id}${job.u ? ' ' + job.u : ''} fertig in ${Math.round((Date.now() - t0) / 1000)} s`);
   }
   await b.close();

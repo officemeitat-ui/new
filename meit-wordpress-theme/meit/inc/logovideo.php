@@ -139,7 +139,9 @@ function meit_render_logo_video( $a ) {
 
 	$cls = 'meit-logovideo' . ( ! empty( $a['frame'] ) ? ' meit-logovideo--frame' : '' ) . ( $url ? '' : ' is-still' );
 	$out = '<figure class="' . esc_attr( $cls ) . '"' . ( $url ? ' data-logo-video' . ( $loop ? ' data-loop' : '' ) : '' ) . '>';
-	$out .= '<img class="meit-logovideo__still" src="' . esc_url( $still ) . '" width="800" height="586" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
+	// 2x-Variante aus dem Original (1000 px) für scharfe Darstellung auf Handy, Tablet und Retina-Bildschirmen.
+	$still2 = MEIT_URI . '/assets/img/me-it-logo.png';
+	$out .= '<img class="meit-logovideo__still" src="' . esc_url( $still ) . '" srcset="' . esc_url( $still ) . ' 1x, ' . esc_url( $still2 ) . ' 2x" width="800" height="586" alt="' . esc_attr( $alt ) . '" loading="lazy" decoding="async">';
 	if ( $url ) {
 		$out .= '<video class="meit-logovideo__video" data-logo-src="' . esc_url( $url ) . '" muted playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"' . ( $loop ? ' loop' : '' ) . '></video>';
 		if ( $loop ) {

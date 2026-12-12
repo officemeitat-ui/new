@@ -3549,6 +3549,7 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	font-size: 1.25rem;
 	line-height: 1.25;
 	text-wrap: balance;
+	overflow-wrap: break-word;
 }
 .post-card__link {
 	color: var(--ink);
@@ -4148,6 +4149,8 @@ html:not(.js) .article__progress,
 		display: inline-flex;
 		align-items: center;
 		gap: 0.5rem;
+		/* Tippfläche am Tablet mindestens 24 px hoch */
+		min-height: 1.5rem;
 		color: var(--cyan-2);
 		font-weight: 700;
 		text-decoration: none;
@@ -4182,6 +4185,8 @@ html:not(.js) .article__progress,
 }
 .search-form input {
 	flex: 1;
+	/* darf schmäler werden als seine Standardbreite, sonst drückt es am kleinen Handy den Knopf zusammen */
+	min-width: 0;
 	padding: 0.85rem 1.1rem;
 	border: 1px solid rgba(10, 18, 32, 0.18);
 	border-radius: 999px;
@@ -4190,6 +4195,7 @@ html:not(.js) .article__progress,
 .search-form button {
 	display: grid;
 	place-items: center;
+	flex: 0 0 auto;
 	width: 3.2rem;
 	border: 0;
 	border-radius: 50%;
@@ -5250,7 +5256,8 @@ html.lenis,
 	color: transparent;
 }
 .hero--home .hero__title {
-	font-size: clamp(2.6rem, 5.4vw, 5rem);
+	/* min(…, 13vw): ab 320 px bei normaler Schrift unverändert; mit sehr großer Browser-Schrift am Handy passt „IT-Betreuung“ noch in die Zeile. */
+	font-size: clamp(min(2.6rem, 13vw), 5.4vw, 5rem);
 	line-height: 0.98;
 	letter-spacing: -0.045em;
 }

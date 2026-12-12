@@ -618,7 +618,7 @@ ul.is-style-checklist li::before {
 	mask: url("../icons/check-circle.svg") center / contain no-repeat;
 }
 .meit-checklist.is-columns {
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
 	column-gap: 2rem;
 }
 
@@ -1632,6 +1632,10 @@ dl.meit-legal-data dt {
 	background: var(--mist);
 	font-weight: 600;
 	color: var(--ink);
+	/* lange Wörter wie „Unternehmensgegenstand“ trennen statt in die rechte Spalte zu ragen */
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	overflow-wrap: break-word;
 }
 @media (max-width: 37.5em) {
 	dl.meit-legal-data {
@@ -2008,7 +2012,7 @@ dl.meit-legal-data dt {
 }
 .meit-check-q__answers {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
 	gap: 0.6rem;
 	margin-left: 2.8rem;
 }

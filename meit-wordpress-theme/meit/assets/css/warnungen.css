@@ -200,6 +200,7 @@
 /* Liste */
 .meit-cw__list {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.7rem;
 	margin: 0;
 	padding: 0;
@@ -493,7 +494,7 @@
 	font-size: clamp(1.3rem, 2.4vw, 1.65rem);
 }
 .meit-cw.is-compact .meit-cw__list {
-	grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
 }
 .meit-cw.is-compact .meit-cw__item-title {
 	font-size: 0.98rem;

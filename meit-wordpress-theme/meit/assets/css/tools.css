@@ -1403,7 +1403,7 @@ html.js .meit-pw__nojs {
 /* Regeln */
 .meit-pw__rules {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
 	gap: 0.8rem;
 	margin: 2rem 0 0;
 	padding: 0;
@@ -4048,7 +4048,7 @@ html.js .meit-nis2__nojs {
 /* Kacheln */
 .meit-bk__tiles {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr));
 	gap: 0.55rem;
 }
 .meit-bk__tile {
@@ -4528,7 +4528,7 @@ html.js .meit-nis2__nojs {
 .meit-bk__scen,
 .meit-bk__recs {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(14.5rem, 100%), 1fr));
 	gap: 0.75rem;
 	margin: 0;
 	padding: 0;
@@ -4686,7 +4686,7 @@ html.js .meit-nis2__nojs {
 
 /* Empfehlungen */
 .meit-bk__recs {
-	grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
 }
 .meit-bk__rec {
 	display: flex;

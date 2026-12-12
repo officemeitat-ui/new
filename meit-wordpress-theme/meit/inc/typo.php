@@ -49,7 +49,9 @@ function meit_typo_text( $t ) {
 		// Die Zahl endet auf einer Ziffer oder dem Ordnungspunkt – nach Komma oder Doppelpunkt („Windows 10,
 		// Server 2016, Office 2019: Wählen …“) darf die Zeile weiter umbrechen, sonst wird die Aufzählung zu
 		// einem einzigen, am Handy überstehenden Block.
-		'/(?<![\p{L}\d.,:\/–-])(\d(?:[\d.,:]*\d)?\.?)[ ]+(?=[\p{L}€%‰]|&euro;|&#8364;)/u' => '$1' . $nb,
+		// Hängt die Zahl schon an einem Wort davor („Microsoft 365“), bleibt das folgende Wort frei –
+		// sonst wird „Microsoft 365 sichern:“ zu einem Block, der in schmalen Karten übersteht.
+		'/(?<![\p{L}\d.,:\/–-])(?<!\p{L}\x{00A0})(\d(?:[\d.,:]*\d)?\.?)[ ]+(?=[\p{L}€%‰]|&euro;|&#8364;)/u' => '$1' . $nb,
 		// Bereiche aus Zahlen oder Wochentagen nicht am Strich trennen („7:30–13:30“, „0–9“, „Mo–Fr“).
 		'/(\d)(–|&#8211;|&ndash;)(?=\d)/u'                                             => '$1' . $wj . '$2' . $wj,
 		'/(?<![\p{L}])(Mo|Di|Mi|Do|Fr|Sa|So)(–|&#8211;|&ndash;)(?=(Mo|Di|Mi|Do|Fr|Sa|So)(?![\p{L}]))/u' => '$1' . $wj . '$2' . $wj,
