@@ -4391,8 +4391,18 @@ html.js .meit-nis2__nojs {
 	font-weight: 650;
 	line-height: 1.15;
 	letter-spacing: -0.01em;
-	/* Wörter nie mitten im Wort umbrechen („Speiche-r“) */
+	/* Wörter nie irgendwo umbrechen („Speiche-r“) – nur an den weichen Trennstellen aus backup.php („Spei-cher“) */
 	overflow-wrap: normal;
+	hyphens: manual;
+	-webkit-hyphens: manual;
+}
+/* Sehr große Browser-Schrift am Handy: drei Kästchen je Reihe statt fünf (em: wächst mit der Schrift mit,
+   bei normaler Schrift erst unter 296 px) */
+@media (max-width: 18.5em) {
+	.meit-bk__rule {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		row-gap: 0.6rem;
+	}
 }
 .meit-bk__rule li::after {
 	position: absolute;

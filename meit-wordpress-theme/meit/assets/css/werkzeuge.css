@@ -158,6 +158,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.45em;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	font-size: 0.8rem;
 	font-weight: 650;
 	letter-spacing: 0.06em;

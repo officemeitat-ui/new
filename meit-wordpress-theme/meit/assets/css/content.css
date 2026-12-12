@@ -1565,6 +1565,7 @@ ul.meit-timeline::before {
 
 ol.meit-sources {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 0.55rem;
 	padding-left: 1.4rem !important;
 	font-size: 0.9rem;
@@ -1573,6 +1574,9 @@ ol.meit-sources {
 }
 ol.meit-sources a {
 	word-break: break-word;
+}
+ol.meit-sources li {
+	overflow-wrap: break-word;
 }
 .meit-cite {
 	max-width: 72ch;
@@ -2712,6 +2716,7 @@ ul.is-style-todo > li::before {
 }
 .meit-ausfall__form {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1.5rem;
 	margin: 0;
 	padding: clamp(1.2rem, 3vw, 2rem);
@@ -2734,6 +2739,8 @@ ul.is-style-todo > li::before {
 }
 .meit-ausfall__row label,
 .meit-ausfall__impact legend {
+	min-width: 0;
+	overflow-wrap: break-word;
 	padding: 0;
 	color: var(--ink);
 	font-size: 0.98rem;

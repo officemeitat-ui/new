@@ -732,6 +732,7 @@ html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
 }
 .meit-stack-card {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	align-content: center;
 	padding: clamp(1.8rem, 4vw, 3.5rem) !important;
 	border-radius: var(--radius);
@@ -760,6 +761,7 @@ html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
 }
 .meit-stack-card h3 {
 	margin: 0 0 0.6rem !important;
+	overflow-wrap: break-word;
 	font-size: clamp(1.6rem, 3vw, 2.6rem);
 	line-height: 1.08;
 	letter-spacing: -0.03em;
@@ -834,6 +836,7 @@ html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
 	letter-spacing: 0.08em;
 }
 .meit-biglist__title {
+	overflow-wrap: break-word;
 	font-family: var(--font-display);
 	font-size: clamp(1.6rem, 3.6vw, 3.2rem);
 	font-weight: 600;

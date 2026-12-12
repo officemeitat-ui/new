@@ -317,11 +317,12 @@ function meit_render_backup( $a ) {
 
 	$txt = array(
 		'rules'     => array(
-			'copies' => array( '3', __( 'Kopien', 'meit' ) ),
-			'media'  => array( '2', __( 'Speicher', 'meit' ) ),
+			// Weiche Trennstellen (U+00AD): sichtbar nur, wenn das Kästchen zu schmal ist (320-px-Handy, große Schrift).
+			'copies' => array( '3', __( "Ko\u{00AD}pi\u{00AD}en", 'meit' ) ),
+			'media'  => array( '2', __( "Spei\u{00AD}cher", 'meit' ) ),
 			'off'    => array( '1', __( 'außer Haus', 'meit' ) ),
-			'air'    => array( '1', __( 'offline', 'meit' ) ),
-			'zero'   => array( '0', __( 'Fehler', 'meit' ) ),
+			'air'    => array( '1', __( "off\u{00AD}line", 'meit' ) ),
+			'zero'   => array( '0', __( "Feh\u{00AD}ler", 'meit' ) ),
 		),
 		'ruleText'  => array(
 			/* translators: %d: Anzahl Sicherungen */

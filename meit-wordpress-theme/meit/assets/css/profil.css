@@ -343,7 +343,8 @@
 	color: var(--tone);
 	font-size: 0.78rem;
 	font-weight: 700;
-	white-space: nowrap;
+	/* eine Zeile, solange Platz ist; bricht nur bei sehr großer Schrift um, statt abgeschnitten zu werden */
+	max-width: 100%;
 }
 .meit-pf__tool[data-level="open"] .meit-pf__chip {
 	color: var(--slate);

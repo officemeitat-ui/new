@@ -116,6 +116,11 @@
 .meit-cyb__q + .meit-cyb__q {
 	border-top: 1px solid var(--cy-line);
 }
+.meit-cyb__qt {
+	/* sehr große Schrift: ein langes Wort darf die Frage nicht über den Rand schieben */
+	min-width: 0;
+	overflow-wrap: break-word;
+}
 .meit-cyb__legend {
 	/* float: Die Frage sitzt nicht mehr im Rahmen des fieldset – sonst läuft die Trennlinie mitten durch */
 	float: left;
