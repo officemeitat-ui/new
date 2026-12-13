@@ -1700,14 +1700,15 @@ dl.meit-legal-data dt {
 	height: 100%;
 	border: 0;
 }
-/* Vor dem Laden wächst der Rahmen mit dem Hinweis mit (große Schrift, schmale Handys). */
+/* Vor dem Laden wächst der Rahmen mit dem Hinweis mit (große Schrift, schmale Handys).
+   Raster statt fester Höhe: der Hinweis füllt die Mindesthöhe samt Rahmenlinie genau aus. */
 .meit-map:not(.is-loaded) .meit-map__frame {
+	display: grid;
 	height: auto;
 	min-height: var(--map-h, 450px);
 }
 .meit-map__consent {
 	position: relative;
-	min-height: inherit;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
