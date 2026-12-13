@@ -173,7 +173,10 @@ async function CHECK(opts) {
       const vw = v.r - v.l, vh = v.b - v.t;
       if (vw <= 0.5 || vh <= 0.5) continue; // ganz verborgen (eingeklappt, außerhalb) – gewollt
       const cutX = r.width - vw > 1.5, cutY = (r.height - vh) > 0.22 * r.height;
-      if ((cutX || cutY) && !c.scroll && !ellipsis(e) && !clipSeen.has(e)) {
+      // Gepinnter Querlauf (.meit-hs__track): Die nächste Karte schaut absichtlich angeschnitten herein und
+      // fährt beim Scrollen ganz ins Bild – seitlicher Anschnitt dort ist kein Fehler.
+      const hsPeek = cutX && !cutY && e.closest('.meit-hs__track');
+      if ((cutX || cutY) && !hsPeek && !c.scroll && !ellipsis(e) && !clipSeen.has(e)) {
         clipSeen.add(e);
         out.clip.push(`${where(e)} „${t.nodeValue.trim().slice(0, 30)}“ ${cutX ? `${Math.round(r.width - vw)} px seitlich` : `${Math.round(r.height - vh)} von ${Math.round(r.height)} px Höhe`} abgeschnitten`);
       }
@@ -293,7 +296,9 @@ async function overlayChecks(p, cfg) {
         return hit && (hit === e || e.contains(hit)) ? '' : hit ? hit.tagName.toLowerCase() + '.' + String(hit.className).split(' ')[0] : 'nichts (liegt außerhalb des Bildes)';
       });
       if (cover) { res.push(`${s.name}: Knopf verdeckt von ${cover}`); continue; }
-      await btn.click({ timeout: 3000 });
+      // force: Manche Knöpfe schweben mit Effekten sanft auf und ab (z. B. „Rückruf auf Wunsch“ im Kontakt-Kopf);
+      // Playwright hielte sie nie für „stabil“. Verdeckt-Prüfung ist oben schon gemacht.
+      await btn.click({ timeout: 3000, force: true });
       await p.waitForTimeout(cfg.fx ? 1000 : 500);
       const r = await p.evaluate((boxSel) => {
         const W = document.documentElement.clientWidth, H = innerHeight;
@@ -346,10 +351,17 @@ async function neverShown(p) {
     const r = await p.evaluate(async (id) => {
       const e = document.querySelector(`[data-prf="${id}"]`);
       if (!e) return null;
-      e.scrollIntoView({ block: 'center', inline: 'center' });
-      await new Promise((res) => setTimeout(res, 1200));
-      let o = 1;
-      for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none') { o = 0; break; } o *= parseFloat(cs.opacity); }
+      // An drei Stellen messen und die beste Deckkraft nehmen: Manche Abschnitte (Ablauf-Story) aktivieren einen
+      // Schritt erst auf einer Lese-Linie, die am Handy unter der Bildmitte liegt. Ohne Glätten scrollen.
+      let o = 0;
+      for (const block of ['center', 'end', 'start']) {
+        e.scrollIntoView({ block, inline: 'center', behavior: 'instant' });
+        await new Promise((res) => setTimeout(res, 900));
+        let oo = 1;
+        for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none') { oo = 0; break; } oo *= parseFloat(cs.opacity); }
+        o = Math.max(o, oo);
+        if (o >= 0.5) break;
+      }
       const name = (x) => x.tagName.toLowerCase() + (typeof x.className === 'string' && x.className.trim() ? '.' + x.className.trim().split(/\s+/).slice(0, 2).join('.') : '');
       const where = [name(e.parentElement.parentElement || e), name(e.parentElement), name(e)].join(' > ');
       // Nur melden, was auch in der Bildmitte unsichtbar bleibt (Klassen-Zustände allein sind kein Fehler).
@@ -383,7 +395,8 @@ async function scrollThrough(p, fx) {
   await p.evaluate(async (fx) => {
     const step = Math.max(200, Math.round(innerHeight * (fx ? 0.5 : 0.9)));
     // Mit Effekten: für jedes Inhaltselement die größte Deckkraft merken, solange es gut im Bild ist
-    const SKIP = '[hidden],[aria-hidden="true"],.screen-reader-text,.meit-intro,dialog:not([open]),[inert],.meit-marquee-wrap,.is-style-ticker,template';
+    // .meit-shot__zoom: Lupen-Knopf erscheint am Computer absichtlich erst beim Darüberfahren oder mit Tastatur-Fokus.
+    const SKIP = '[hidden],[aria-hidden="true"],.screen-reader-text,.meit-intro,dialog:not([open]),[inert],.meit-marquee-wrap,.is-style-ticker,template,.meit-shot__zoom';
     const cands = fx ? [...document.querySelectorAll('main h1, main h2, main h3, main p, main li, main img, main a.btn, main button, [data-reveal]:not([data-reveal="none"])')].filter((e) => !e.closest(SKIP) && !e.matches(':disabled, [aria-disabled="true"]') && !(e.closest('details') && !e.closest('details').open && !e.closest('summary'))) : [];
     const seen = new Map();
     const effOp = (e) => { let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const cs = getComputedStyle(n); if (cs.display === 'none') return 0; o *= parseFloat(cs.opacity); if (o < 0.02) return 0; } return o; };
