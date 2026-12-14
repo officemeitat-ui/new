@@ -231,7 +231,10 @@ add_filter(
 		// Optik „Natürlich“: dieselbe Schrift und dieselben Formen im Editor.
 		if ( meit_look_natural() && is_readable( MEIT_DIR . '/assets/css/natur.css' ) ) {
 			$natur                = (string) file_get_contents( MEIT_DIR . '/assets/css/natur.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-			$settings['styles'][] = array( 'css' => str_replace( array( 'body.meit-natur', '.meit-natur' ), array( '.editor-styles-wrapper', '.editor-styles-wrapper' ), $natur ) );
+			// Regeln nur für den hellen Stil (.meit-natur.meit-light) gelten im Editor nur, wenn er hell ist.
+			$natur_from          = meit_is_light() ? array( '.meit-natur.meit-light', 'body.meit-natur', '.meit-natur' ) : array( 'body.meit-natur', '.meit-natur' );
+			$natur_to            = array_fill( 0, count( $natur_from ), '.editor-styles-wrapper' );
+			$settings['styles'][] = array( 'css' => str_replace( $natur_from, $natur_to, $natur ) );
 		}
 		return $settings;
 	}

@@ -60,6 +60,7 @@ function meit_defaults() {
 		'color_style'    => 'light',
 		'brand_colors'   => 'soft',
 		'look'           => 'natural',
+		'hero_pattern'   => 'contour',
 		'color_switch'   => 'switch',
 		'effects'        => true,
 		'smooth_scroll'  => true,
@@ -116,6 +117,18 @@ function meit_brand_strong() {
  */
 function meit_look_natural() {
 	return (bool) apply_filters( 'meit_look_natural', 'classic' !== meit_opt( 'look' ) );
+}
+
+/**
+ * Muster im Seitenkopf der Startseite (und der Fehlerseite): 'contour' (Höhenlinien wie auf einer
+ * Wanderkarte, Standard seit 2.45.0) oder 'network' (Punkte-Netzwerk wie bis 2.44).
+ * Filter `meit_hero_pattern` für Sonderfälle.
+ *
+ * @return string
+ */
+function meit_hero_pattern() {
+	$pattern = (string) apply_filters( 'meit_hero_pattern', meit_opt( 'hero_pattern' ) );
+	return 'network' === $pattern ? 'network' : 'contour';
 }
 
 /**
@@ -419,6 +432,29 @@ add_action(
 				'choices'     => array(
 					'natural' => __( 'Natürlich (empfohlen)', 'meit' ),
 					'classic' => __( 'Verspielt (wie bis 2.40)', 'meit' ),
+				),
+			)
+		);
+
+		$wp_customize->add_setting(
+			'meit_hero_pattern',
+			array(
+				'default'           => $defaults['hero_pattern'],
+				'sanitize_callback' => static function ( $value ) {
+					return 'network' === $value ? 'network' : 'contour';
+				},
+			)
+		);
+		$wp_customize->add_control(
+			'meit_hero_pattern',
+			array(
+				'label'       => __( 'Muster im Seitenkopf der Startseite', 'meit' ),
+				'description' => __( 'Höhenlinien: ruhiges Gelände wie auf einer Wanderkarte, das langsam wandert; unter dem Mauszeiger hebt sich eine kleine Kuppe. Netzwerk: Punkte und Linien wie bis Version 2.44. Gilt auch für die Fehlerseite (404).', 'meit' ),
+				'section'     => 'meit_features',
+				'type'        => 'radio',
+				'choices'     => array(
+					'contour' => __( 'Höhenlinien (empfohlen)', 'meit' ),
+					'network' => __( 'Netzwerk (wie bis 2.44)', 'meit' ),
 				),
 			)
 		);

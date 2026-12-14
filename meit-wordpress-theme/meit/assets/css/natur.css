@@ -163,3 +163,82 @@ html[data-scheme="dark"] body.meit-natur,
 .fx .meit-natur .meit-zoom-statement .zoom-stage::after {
 	background-image: none;
 }
+
+/* ==========================================================================
+   Charakter (seit 2.45.0): weniger Vorlagen-Glanz, mehr Handschrift
+   ========================================================================== */
+
+.meit-natur {
+	--font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", monospace;
+	/* Karten heben sich beim Darüberfahren mit kürzerem, klarerem Schatten statt weichem Schleier */
+	--shadow-lift: 0 14px 28px -16px rgba(10, 18, 32, 0.28), 0 2px 4px rgba(10, 18, 32, 0.04);
+}
+
+/* ---------- Nummern: ruhige Ziffern statt Farbverlauf ---------- */
+
+/* Ablauf-Schritte (01, 02, …) und Leistungsliste: gleich breite Ziffern wie auf einem Typenschild */
+.meit-natur .meit-steps > .is-style-card::before,
+.meit-natur.meit-light .is-style-section-dark .meit-steps > .is-style-card::before {
+	top: 1.35rem;
+	font-family: var(--font-mono);
+	font-size: 0.95rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+	background: none;
+	color: var(--natur-mark);
+}
+.meit-natur .meit-steps > .is-style-card {
+	padding-top: 3rem !important;
+}
+.meit-natur .meit-biglist__num {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+}
+
+/* ---------- Symbol-Kachel im Seitenkopf: flach statt Glanz-App-Symbol ---------- */
+
+.meit-natur .hero__icon-tile {
+	width: clamp(7rem, 13vw, 10rem);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.06);
+}
+.meit-natur .hero__icon-tile .meit-svg {
+	width: 46%;
+	height: 46%;
+	stroke-width: 1.3;
+	filter: none;
+}
+.meit-natur .hero__icon-orbit {
+	display: none;
+}
+/* Mit Bild im Seitenkopf erzählt das Bild genug: keine Kachel davor (eigene Fotos haben ohnehin keine). */
+.meit-natur .hero.has-image .hero__icon-tile {
+	display: none;
+}
+.meit-natur.meit-light .hero__icon-tile {
+	border-color: var(--line-tq);
+	background: rgba(255, 255, 255, 0.94);
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.06), 0 12px 28px -18px rgba(10, 18, 32, 0.25);
+}
+
+/* ---------- Flächen: ruhiger, ohne Leuchtwolken ---------- */
+
+/* Zarte Töne etwas grauer, damit nicht jede Fläche nach Türkis aussieht. Türkis bleibt für Knöpfe,
+   Linien, Symbole und Hervorhebungen. */
+.meit-natur.meit-light {
+	--tint: #edf3f3;
+	--tint-soft: #f6f9f9;
+}
+/* Seitenkopf und Abschnitte ohne verschwommene Farbwolken: ein schlichter Verlauf reicht. */
+.meit-natur.meit-light .hero:not(.hero--light) {
+	background: linear-gradient(180deg, var(--tint-soft) 0%, var(--tint) 100%);
+}
+/* (Seitenköpfe mit Foto behalten ihren Schleier: der hält den Text lesbar.) */
+.meit-natur.meit-light .hero:not(.has-image, .has-photo) .hero__glow {
+	background: none;
+}
+.meit-natur.meit-light .is-style-section-dark {
+	background: var(--tint);
+}

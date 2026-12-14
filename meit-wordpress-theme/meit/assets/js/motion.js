@@ -856,10 +856,18 @@
 		var raf = 0;
 		var LINK = 130;
 		/* Farben aus dem CSS (heller Farbstil setzt --net-line / --net-node), sonst Türkis auf Dunkel */
-		var css = window.getComputedStyle(hero);
-		var cLine = (css.getPropertyValue('--net-line') || '').trim() || '0,188,212';
-		var cNode = (css.getPropertyValue('--net-node') || '').trim() || '142,240,244';
-		var boost = cNode === '142,240,244' ? 1 : 1.35;
+		var cLine = '0,188,212';
+		var cNode = '142,240,244';
+		var boost = 1;
+		var colors = function () {
+			var css = window.getComputedStyle(hero);
+			cLine = (css.getPropertyValue('--net-line') || '').trim() || '0,188,212';
+			cNode = (css.getPropertyValue('--net-node') || '').trim() || '142,240,244';
+			boost = cNode === '142,240,244' ? 1 : 1.35;
+		};
+		colors();
+		// Wechsel zwischen heller und dunkler Ansicht: Farben neu lesen
+		doc.addEventListener('meit:scheme', colors);
 		var resize = function () {
 			W = canvas.clientWidth;
 			H = canvas.clientHeight;
@@ -946,9 +954,298 @@
 		});
 		raf = window.requestAnimationFrame(draw);
 	}
+	/* ------------------------------------------------------------------ Höhenlinien im Seitenkopf */
+
+	// Ein ruhiges Gelände aus wenigen Hügeln, gezeichnet als Höhenlinien wie auf einer Wanderkarte
+	// (jede fünfte Linie kräftiger). Die Hügel wandern sehr langsam; unter dem Mauszeiger hebt sich
+	// sanft eine kleine Kuppe. Koordinaten im Bildfeld 1200 × 700, das wie ein Hintergrundbild den
+	// Seitenkopf füllt. Dasselbe Feld erzeugt das ruhende Ersatzbild assets/img/hoehenlinien.svg
+	// (qa-werkzeuge/hoehenlinien.mjs liest Feld und Rechnung zwischen den Markierungen aus).
+	/* HOEHENLINIEN-FELD:START */
+	var CONTOUR = {
+		w: 1200,
+		h: 700,
+		levels: [0.05, 1.6, 0.085],
+		index: 5,
+		// x, y, Breite, Tiefe, Drehung (Grad), Höhe, Wanderweite x, y, Dauer (s), Phase
+		hills: [
+			[930, 300, 150, 105, -30, 1.15, 30, 20, 46, 0],
+			[1085, 565, 120, 90, 20, 0.85, 24, 26, 38, 1.7],
+			[720, 150, 130, 85, 10, 0.62, 34, 16, 52, 3.1],
+			[1190, 110, 170, 95, 0, 0.72, 26, 14, 60, 4.4],
+			[290, 600, 230, 130, -15, 0.5, 30, 18, 56, 2.2],
+			[1010, 440, 210, 55, 55, 0.35, 20, 20, 64, 0.9],
+			[520, 340, 170, 130, 0, -0.25, 22, 24, 44, 5.3]
+		],
+		tilt: 0.1,
+		waves: [[0.0125, 0.0068, 0.05, 0], [0.0041, -0.0165, 0.04, 1.3], [-0.0092, 0.0031, 0.03, 2.6], [0.027, 0.019, 0.018, 0.7], [-0.021, 0.031, 0.014, 4.1]]
+	};
+
+	function contourField(F, t) {
+		var hs = F.hills.map(function (h) {
+			var a = t * 6.2832 / h[8] + h[9];
+			var r = h[4] * Math.PI / 180;
+			var ix = 1 / (2 * h[2] * h[2]);
+			var iy = 1 / (2 * h[3] * h[3]);
+			return { x: h[0] + h[6] * Math.sin(a), y: h[1] + h[7] * Math.cos(a * 0.8), c: Math.cos(r), s: Math.sin(r), ix: ix, iy: iy, m: Math.min(ix, iy), h: h[5] * (1 + 0.04 * Math.sin(a * 1.3)) };
+		});
+		var nw = F.waves.length;
+		var tl = F.tilt / F.w;
+		var f = function (u, v) {
+			var z = tl * u;
+			for (var i = 0; i < hs.length; i++) {
+				var q = hs[i];
+				var dx = u - q.x;
+				var dy = v - q.y;
+				var ru = dx * q.c + dy * q.s;
+				var rv = dy * q.c - dx * q.s;
+				z += q.h * Math.exp(-(ru * ru * q.ix + rv * rv * q.iy));
+			}
+			for (var k = 0; k < nw; k++) {
+				var w = F.waves[k];
+				z += w[2] * Math.sin(u * w[0] + v * w[1] + w[3] + t * 0.02);
+			}
+			return z;
+		};
+		// Ganzes Gitter auf einmal (für die Animation): Wellen je Spalte und Zeile vorberechnet
+		// (sin(a + b) = sin a · cos b + cos a · sin b), Hügel nur dort, wo sie noch messbar beitragen
+		// (Fehler unter 0,003 – weit unter einer Höhenstufe).
+		f.grid = function (g, nx, ny, u0, v0, du) {
+			var i;
+			var j;
+			var k;
+			var su = [];
+			var cu = [];
+			var sv = [];
+			var cv = [];
+			for (k = 0; k < nw; k++) {
+				var w = F.waves[k];
+				var s1 = new Float32Array(nx);
+				var c1 = new Float32Array(nx);
+				var s2 = new Float32Array(ny);
+				var c2 = new Float32Array(ny);
+				for (i = 0; i < nx; i++) {
+					var aa = (u0 + i * du) * w[0] + w[3] + t * 0.02;
+					s1[i] = w[2] * Math.sin(aa);
+					c1[i] = w[2] * Math.cos(aa);
+				}
+				for (j = 0; j < ny; j++) {
+					var bb = (v0 + j * du) * w[1];
+					s2[j] = Math.sin(bb);
+					c2[j] = Math.cos(bb);
+				}
+				su.push(s1);
+				cu.push(c1);
+				sv.push(s2);
+				cv.push(c2);
+			}
+			for (j = 0; j < ny; j++) {
+				var v = v0 + j * du;
+				var act = [];
+				for (k = 0; k < hs.length; k++) {
+					var ey = v - hs[k].y;
+					if (ey * ey * hs[k].m <= 6.2) { act.push(hs[k]); }
+				}
+				for (i = 0; i < nx; i++) {
+					var u = u0 + i * du;
+					var z = tl * u;
+					for (var n = 0; n < act.length; n++) {
+						var q = act[n];
+						var dx = u - q.x;
+						var dy = v - q.y;
+						if ((dx * dx + dy * dy) * q.m > 6.2) { continue; }
+						var ru = dx * q.c + dy * q.s;
+						var rv = dy * q.c - dx * q.s;
+						z += q.h * Math.exp(-(ru * ru * q.ix + rv * rv * q.iy));
+					}
+					for (k = 0; k < nw; k++) {
+						z += su[k][i] * cv[k][j] + cu[k][i] * sv[k][j];
+					}
+					g[j * nx + i] = z;
+				}
+			}
+		};
+		return f;
+	}
+
+	// Marching Squares: Gitterwerte g (nx × ny, Abstand step, Ursprung ox/oy) → Strecken je Höhenstufe
+	// (je Stufe ein flaches Feld x1, y1, x2, y2, …).
+	function contourSegments(g, nx, ny, step, ox, oy, lv) {
+		var out = [];
+		var L0 = lv[0];
+		var dL = lv[2];
+		var n = Math.round((lv[1] - lv[0]) / dL) + 1;
+		var k;
+		for (k = 0; k < n; k++) { out.push([]); }
+		for (var j = 0; j < ny - 1; j++) {
+			for (var i = 0; i < nx - 1; i++) {
+				var a = g[j * nx + i];
+				var b = g[j * nx + i + 1];
+				var c = g[(j + 1) * nx + i + 1];
+				var d = g[(j + 1) * nx + i];
+				var lo = Math.min(a, b, c, d);
+				var hi = Math.max(a, b, c, d);
+				var k0 = Math.max(0, Math.ceil((lo - L0) / dL));
+				var k1 = Math.min(n - 1, Math.floor((hi - L0) / dL));
+				if (k0 > k1) { continue; }
+				var x0 = ox + i * step;
+				var y0 = oy + j * step;
+				for (k = k0; k <= k1; k++) {
+					var L = L0 + k * dL;
+					var m = (a > L ? 8 : 0) | (b > L ? 4 : 0) | (c > L ? 2 : 0) | (d > L ? 1 : 0);
+					if (m === 0 || m === 15) { continue; }
+					// Schnittpunkte an den Kanten oben (T), rechts (R), unten (B), links (W)
+					var tx = x0 + (L - a) / (b - a) * step;
+					var ry = y0 + (L - b) / (c - b) * step;
+					var bx = x0 + (L - d) / (c - d) * step;
+					var wy = y0 + (L - a) / (d - a) * step;
+					var xr = x0 + step;
+					var yb = y0 + step;
+					var s = out[k];
+					if (m === 5 || m === 10) {
+						if ((m === 5) === ((a + b + c + d) / 4 > L)) {
+							s.push(x0, wy, tx, y0, bx, yb, xr, ry);
+						} else {
+							s.push(x0, wy, bx, yb, tx, y0, xr, ry);
+						}
+					} else if (m === 1 || m === 14) {
+						s.push(x0, wy, bx, yb);
+					} else if (m === 2 || m === 13) {
+						s.push(bx, yb, xr, ry);
+					} else if (m === 3 || m === 12) {
+						s.push(x0, wy, xr, ry);
+					} else if (m === 4 || m === 11) {
+						s.push(tx, y0, xr, ry);
+					} else if (m === 6 || m === 9) {
+						s.push(tx, y0, bx, yb);
+					} else {
+						s.push(x0, wy, tx, y0);
+					}
+				}
+			}
+		}
+		return out;
+	}
+	/* HOEHENLINIEN-FELD:END */
+
+	function startContour(canvas) {
+		var ctx = canvas.getContext && canvas.getContext('2d');
+		if (!ctx) { return; }
+		var hero = canvas.closest('.hero') || canvas.parentNode;
+		var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+		var F = CONTOUR;
+		var W = 0;
+		var H = 0;
+		var sc = 1;
+		var ox = 0;
+		var oy = 0;
+		var step = 12;
+		var nx = 0;
+		var ny = 0;
+		var grid = null;
+		var visible = true;
+		var raf = 0;
+		var last = 0;
+		var t0 = 0;
+		var mouse = { u: -9999, v: -9999, on: 0, lift: 0 };
+		var cLine = '0,188,212';
+		var colors = function () {
+			var css = window.getComputedStyle(hero);
+			cLine = (css.getPropertyValue('--contour') || css.getPropertyValue('--net-line') || '').trim() || '0,188,212';
+			last = 0;
+		};
+		colors();
+		// Wechsel zwischen heller und dunkler Ansicht: Linienfarbe neu lesen
+		doc.addEventListener('meit:scheme', colors);
+		var resize = function () {
+			W = canvas.clientWidth;
+			H = canvas.clientHeight;
+			canvas.width = Math.round(W * dpr);
+			canvas.height = Math.round(H * dpr);
+			ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+			// wie „cover“: das Bildfeld füllt den Seitenkopf, mittig
+			sc = Math.max(W / F.w, H / F.h);
+			ox = (W - F.w * sc) / 2;
+			oy = (H - F.h * sc) / 2;
+			step = W < 700 ? 15 : 13;
+			nx = Math.ceil(W / step) + 2;
+			ny = Math.ceil(H / step) + 2;
+			grid = new Float32Array(nx * ny);
+		};
+		var draw = function (now) {
+			raf = 0;
+			if (visible && !doc.hidden) { raf = window.requestAnimationFrame(draw); }
+			// ruhige Bewegung braucht keine 60 Bilder pro Sekunde
+			if (now - last < 42) { return; }
+			last = now;
+			if (!t0) { t0 = now; }
+			var t = (now - t0) / 1000;
+			var u0 = (-step - ox) / sc;
+			var v0 = (-step - oy) / sc;
+			var du = step / sc;
+			contourField(F, t).grid(grid, nx, ny, u0, v0, du);
+			// kleine Kuppe unter dem Mauszeiger, sanft ein- und ausgeblendet (nur im Umkreis gerechnet)
+			mouse.lift += ((mouse.on ? 0.3 : 0) - mouse.lift) * 0.08;
+			var lift = mouse.lift;
+			if (lift > 0.002) {
+				var R = 245;
+				var i0 = Math.max(0, Math.floor((mouse.u - R - u0) / du));
+				var i1 = Math.min(nx - 1, Math.ceil((mouse.u + R - u0) / du));
+				var j0 = Math.max(0, Math.floor((mouse.v - R - v0) / du));
+				var j1 = Math.min(ny - 1, Math.ceil((mouse.v + R - v0) / du));
+				for (var j = j0; j <= j1; j++) {
+					var dv = v0 + j * du - mouse.v;
+					for (var i = i0; i <= i1; i++) {
+						var dw = u0 + i * du - mouse.u;
+						grid[j * nx + i] += lift * Math.exp(-(dw * dw + dv * dv) / 9800);
+					}
+				}
+			}
+			var segs = contourSegments(grid, nx, ny, step, -step, -step, F.levels);
+			ctx.clearRect(0, 0, W, H);
+			ctx.lineJoin = 'round';
+			for (var k = 0; k < segs.length; k++) {
+				var s = segs[k];
+				if (!s.length) { continue; }
+				var strong = (k + 1) % F.index === 0;
+				ctx.lineWidth = strong ? 1.5 : 1;
+				ctx.strokeStyle = 'rgba(' + cLine + ',' + (strong ? 0.4 : 0.22) + ')';
+				ctx.beginPath();
+				for (var n = 0; n < s.length; n += 4) {
+					ctx.moveTo(s[n], s[n + 1]);
+					ctx.lineTo(s[n + 2], s[n + 3]);
+				}
+				ctx.stroke();
+			}
+		};
+		resize();
+		hero.classList.add('has-net-canvas');
+		window.addEventListener('resize', function () { resize(); last = 0; });
+		if (FINE) {
+			hero.addEventListener('pointermove', function (e) {
+				var r = canvas.getBoundingClientRect();
+				mouse.u = (e.clientX - r.left - ox) / sc;
+				mouse.v = (e.clientY - r.top - oy) / sc;
+				// nur über freiem Hintergrund, nicht unter Text oder Karte
+				mouse.on = e.target.closest && e.target.closest('.hero__copy, .hero-check, .status-panel') ? 0 : 1;
+			}, { passive: true });
+			hero.addEventListener('pointerleave', function () { mouse.on = 0; });
+		}
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (es) {
+				visible = es[0].isIntersecting;
+				if (visible && !raf) { raf = window.requestAnimationFrame(draw); }
+			}).observe(canvas);
+		}
+		doc.addEventListener('visibilitychange', function () {
+			if (!doc.hidden && visible && !raf) { raf = window.requestAnimationFrame(draw); }
+		});
+		raf = window.requestAnimationFrame(draw);
+	}
+
 	var nets = $$('canvas[data-net]');
 	if (nets.length) {
-		var go = function () { nets.forEach(startNet); };
+		var go = function () { nets.forEach(function (c) { if (c.getAttribute('data-net') === 'contour') { startContour(c); } else { startNet(c); } }); };
 		var later = function () {
 			if ('requestIdleCallback' in window) { window.requestIdleCallback(go, { timeout: 1500 }); } else { window.setTimeout(go, 600); }
 		};

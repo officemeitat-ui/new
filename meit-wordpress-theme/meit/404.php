@@ -22,7 +22,11 @@ $meit_links = array(
 	<section class="hero hero--404" data-hero>
 		<div class="hero__bg" aria-hidden="true">
 			<div class="hero__grid"></div>
-			<canvas class="hero__canvas" data-net></canvas>
+			<?php $meit_pattern = meit_hero_pattern(); ?>
+			<canvas class="hero__canvas" data-net="<?php echo esc_attr( $meit_pattern ); ?>"></canvas>
+			<?php if ( 'contour' === $meit_pattern ) : ?>
+				<div class="hero__contours"></div>
+			<?php endif; ?>
 			<div class="hero__glow"></div>
 		</div>
 		<div class="hero__inner">

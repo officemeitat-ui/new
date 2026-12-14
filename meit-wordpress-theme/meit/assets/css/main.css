@@ -5312,6 +5312,35 @@ html.lenis,
 	transition: opacity 1s;
 }
 
+/* Höhenlinien (Standard seit 2.45.0): ruhendes Bild aus assets/img/hoehenlinien.svg, eingefärbt über
+   --contour (sonst --net-line). motion.js zeichnet dasselbe Gelände bewegt darüber und blendet das
+   ruhende Bild dann aus. Links (Desktop) bzw. oben (Handy) blass, damit der Text frei bleibt. */
+.hero__contours {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	transition: opacity 1s;
+	-webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.2) 38%, #000 62%);
+	mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.2) 38%, #000 62%);
+}
+.hero__contours::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: rgba(var(--contour, var(--net-line, 0, 188, 212)), 0.4);
+	-webkit-mask: url("../img/hoehenlinien.svg") center / cover no-repeat;
+	mask: url("../img/hoehenlinien.svg") center / cover no-repeat;
+}
+@media (max-width: 60em) {
+	.hero__contours {
+		-webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.12) 70%, #000 100%);
+		mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.12) 70%, #000 100%);
+	}
+}
+.has-net-canvas .hero__contours {
+	opacity: 0;
+}
+
 @keyframes meit-word-rise {
 	from {
 		opacity: 0.01;

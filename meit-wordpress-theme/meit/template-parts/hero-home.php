@@ -1,7 +1,8 @@
 <?php
 /**
  * Seitenkopf der Startseite: großes Statement, Mini-Check (oder Status-Karte, Customizer) und
- * Netzwerk-Animation, die beim Scrollen heranzoomt.
+ * ein Hintergrund, der beim Scrollen heranzoomt: Höhenlinien (Standard) oder Netzwerk (Customizer).
+ * Das ruhende Bild steht sofort da; motion.js blendet die bewegte Fassung darüber ein.
  *
  * @package meit
  * @var array $hero
@@ -18,29 +19,34 @@ defined( 'ABSPATH' ) || exit;
 			?>
 			<video class="hero__video" data-src="<?php echo esc_url( $meit_video ); ?>" muted loop playsinline preload="none" tabindex="-1"></video>
 		<?php endif; ?>
-		<canvas class="hero__canvas" data-net aria-hidden="true"></canvas>
+		<?php $meit_pattern = meit_hero_pattern(); ?>
+		<canvas class="hero__canvas" data-net="<?php echo esc_attr( $meit_pattern ); ?>" aria-hidden="true"></canvas>
 		<div class="hero__ring"><?php echo meit_logo_mark( 'hero__ring-svg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-		<svg class="hero__network" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-			<g class="net-lines">
-				<path d="M120 520 L330 380 L560 450 L760 300 L980 360 L1120 220" />
-				<path d="M200 180 L330 380 L470 250 L760 300 L860 120" />
-				<path d="M560 450 L640 620 L900 560 L980 360" />
-				<path d="M470 250 L620 140 L860 120 L1050 90" />
-				<path d="M60 330 L200 180 L330 380" />
-			</g>
-			<g class="net-nodes">
-				<circle cx="120" cy="520" r="4" /><circle cx="330" cy="380" r="6" /><circle cx="560" cy="450" r="4" />
-				<circle cx="760" cy="300" r="7" /><circle cx="980" cy="360" r="5" /><circle cx="1120" cy="220" r="4" />
-				<circle cx="200" cy="180" r="5" /><circle cx="470" cy="250" r="4" /><circle cx="860" cy="120" r="5" />
-				<circle cx="640" cy="620" r="4" /><circle cx="900" cy="560" r="5" /><circle cx="620" cy="140" r="3" />
-				<circle cx="1050" cy="90" r="3" /><circle cx="60" cy="330" r="3" />
-			</g>
-			<g class="net-pulses">
-				<circle r="3"><animateMotion dur="7s" repeatCount="indefinite" path="M120 520 L330 380 L560 450 L760 300 L980 360 L1120 220" /></circle>
-				<circle r="3"><animateMotion dur="9s" begin="2s" repeatCount="indefinite" path="M200 180 L330 380 L470 250 L760 300 L860 120" /></circle>
-				<circle r="3"><animateMotion dur="6s" begin="1s" repeatCount="indefinite" path="M560 450 L640 620 L900 560 L980 360" /></circle>
-			</g>
-		</svg>
+		<?php if ( 'contour' === $meit_pattern ) : ?>
+			<div class="hero__contours"></div>
+		<?php else : ?>
+			<svg class="hero__network" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+				<g class="net-lines">
+					<path d="M120 520 L330 380 L560 450 L760 300 L980 360 L1120 220" />
+					<path d="M200 180 L330 380 L470 250 L760 300 L860 120" />
+					<path d="M560 450 L640 620 L900 560 L980 360" />
+					<path d="M470 250 L620 140 L860 120 L1050 90" />
+					<path d="M60 330 L200 180 L330 380" />
+				</g>
+				<g class="net-nodes">
+					<circle cx="120" cy="520" r="4" /><circle cx="330" cy="380" r="6" /><circle cx="560" cy="450" r="4" />
+					<circle cx="760" cy="300" r="7" /><circle cx="980" cy="360" r="5" /><circle cx="1120" cy="220" r="4" />
+					<circle cx="200" cy="180" r="5" /><circle cx="470" cy="250" r="4" /><circle cx="860" cy="120" r="5" />
+					<circle cx="640" cy="620" r="4" /><circle cx="900" cy="560" r="5" /><circle cx="620" cy="140" r="3" />
+					<circle cx="1050" cy="90" r="3" /><circle cx="60" cy="330" r="3" />
+				</g>
+				<g class="net-pulses">
+					<circle r="3"><animateMotion dur="7s" repeatCount="indefinite" path="M120 520 L330 380 L560 450 L760 300 L980 360 L1120 220" /></circle>
+					<circle r="3"><animateMotion dur="9s" begin="2s" repeatCount="indefinite" path="M200 180 L330 380 L470 250 L760 300 L860 120" /></circle>
+					<circle r="3"><animateMotion dur="6s" begin="1s" repeatCount="indefinite" path="M560 450 L640 620 L900 560 L980 360" /></circle>
+				</g>
+			</svg>
+		<?php endif; ?>
 		<div class="hero__glow"></div>
 	</div>
 
