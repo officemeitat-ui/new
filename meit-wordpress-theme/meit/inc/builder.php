@@ -448,6 +448,12 @@ function meit_render_impressum_daten() {
  * Block „Google-Karte (2-Klick)“: Es wird nichts von Google geladen, bis jemand auf
  * „Karte laden“ klickt. Auf Wunsch merkt sich der Browser die Entscheidung (localStorage).
  *
+ * Mit Real Cookie Banner gilt die Entscheidung aus dem Cookie-Banner: Ist dort „Google Maps“
+ * erlaubt, lädt die Karte sofort; dauerhaft erlauben oder widerrufen geht über die
+ * Cookie-Einstellungen statt über das Kästchen. Der Klick auf „Karte laden“ bleibt als
+ * Einwilligung für diesen einen Aufruf. Name des Dienstes im Banner: Filter
+ * `meit_rcb_maps_service` (Vorgabe google-maps).
+ *
  * @param array $atts Attribute.
  * @return string
  */
@@ -459,15 +465,20 @@ function meit_render_karte( $atts ) {
 	$src     = 'https://maps.google.com/maps?q=' . rawurlencode( $query ) . '&z=' . $zoom . '&output=embed';
 	$privacy = meit_page_by_slug( 'dsgvo' );
 	$privacy = $privacy ? $privacy : ( get_privacy_policy_url() ? get_post( url_to_postid( get_privacy_policy_url() ) ) : null );
+	$cmp     = meit_rcb_active() ? (string) apply_filters( 'meit_rcb_maps_service', 'google-maps' ) : '';
 	ob_start();
 	?>
-	<div <?php echo get_block_wrapper_attributes( array( 'class' => 'meit-map' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?> data-meit-map data-src="<?php echo esc_url( $src ); ?>" data-title="<?php echo esc_attr( sprintf( /* translators: %s: Ort */ __( 'Karte: %s', 'meit' ), $query ) ); ?>">
+	<div <?php echo get_block_wrapper_attributes( array( 'class' => 'meit-map' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo meit_rcb_skip_attr(); // phpcs:ignore WordPress.Security.EscapeOutput ?> data-meit-map data-src="<?php echo esc_url( $src ); ?>" data-title="<?php echo esc_attr( sprintf( /* translators: %s: Ort */ __( 'Karte: %s', 'meit' ), $query ) ); ?>"<?php echo $cmp ? ' data-cmp-service="' . esc_attr( $cmp ) . '"' : ''; ?>>
 		<div class="meit-map__frame" style="--map-h:<?php echo (int) $height; ?>px">
 			<div class="meit-map__consent">
 				<span class="meit-map__pin"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 				<p class="meit-map__address"><strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br><?php echo esc_html( meit_address_line() ); ?></p>
 				<button type="button" class="btn btn--primary needs-js" data-meit-map-load><span><?php esc_html_e( 'Karte laden', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
-				<label class="meit-map__remember needs-js"><input type="checkbox" data-meit-map-remember> <?php esc_html_e( 'Karten künftig automatisch laden', 'meit' ); ?></label>
+				<?php if ( $cmp ) : ?>
+					<p class="meit-map__cmp"><?php esc_html_e( 'Karten immer gleich laden:', 'meit' ); ?> <a href="#consent-change"><?php esc_html_e( 'in den Cookie-Einstellungen erlauben', 'meit' ); ?></a></p>
+				<?php else : ?>
+					<label class="meit-map__remember needs-js"><input type="checkbox" data-meit-map-remember> <?php esc_html_e( 'Karten künftig automatisch laden', 'meit' ); ?></label>
+				<?php endif; ?>
 				<p class="meit-map__note">
 					<?php esc_html_e( 'Beim Laden der Karte werden Daten (z. B. Ihre IP-Adresse) an Google übertragen.', 'meit' ); ?>
 					<?php if ( $privacy ) : ?>

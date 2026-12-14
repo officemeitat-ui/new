@@ -542,7 +542,7 @@ function meit_render_lexikon( $a ) {
 				'publisher'      => array( '@id' => home_url( '/#business' ) ),
 				'hasDefinedTerm' => $items,
 			);
-			echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
+			echo '<script type="application/ld+json"' . meit_rcb_skip_attr() . '>' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 		}
 		?>
 	</div>

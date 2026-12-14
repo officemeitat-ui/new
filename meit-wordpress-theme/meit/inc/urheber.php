@@ -287,11 +287,13 @@ add_filter(
 			return $output;
 		}
 		$block = "\n# Nutzungsvorbehalt nach § 42h Abs. 6 UrhG: kein Training von KI-Modellen mit den Inhalten dieser Website.\n";
+		// Eine Gruppe je Dienst (siehe inc/seo.php): sonst gilt das Verbot bei manchen Auswertern nur
+		// für die letzte Kennung.
 		foreach ( $agents as $agent ) {
 			$block .= 'User-agent: ' . preg_replace( '/[^A-Za-z0-9._ -]/', '', (string) $agent ) . "\n";
+			$block .= "Disallow: /\n\n";
 		}
-		$block .= "Disallow: /\n";
-		return rtrim( (string) $output ) . "\n" . $block;
+		return rtrim( (string) $output ) . "\n" . rtrim( $block ) . "\n";
 	},
 	30,
 	2

@@ -430,22 +430,49 @@ function meit_primary_menu_fallback( $args ) {
  * @return array|false
  */
 function meit_consent_link() {
-	$plugins = (array) get_option( 'active_plugins', array() );
-	if ( is_multisite() ) {
-		$plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
-	}
-	$rcb = false;
-	foreach ( $plugins as $plugin ) {
-		if ( 0 === strpos( (string) $plugin, 'real-cookie-banner' ) ) {
-			$rcb = true;
-			break;
-		}
-	}
-	$link = $rcb ? array(
+	$link = meit_rcb_active() ? array(
 		'title' => __( 'Cookie-Einstellungen', 'meit' ),
 		'url'   => '#consent-change',
 	) : false;
 	return apply_filters( 'meit_consent_link', $link );
+}
+
+/**
+ * Ist Real Cookie Banner (frei oder Pro) aktiv?
+ *
+ * Dann bekommen Karte und strukturierte Daten das Attribut consent-skip-blocker="1":
+ * Der Content Blocker des Plugins sucht Google-Maps-Adressen im HTML und hätte sonst
+ * die Adresse der 2-Klick-Karte und die Karten-Angabe in den strukturierten Daten
+ * umbenannt (Karte lädt dann nicht, Suchmaschinen sehen die Firmendaten nicht).
+ * Filter `meit_rcb_active` zum Erzwingen oder Abschalten.
+ *
+ * @return bool
+ */
+function meit_rcb_active() {
+	static $rcb = null;
+	if ( null === $rcb ) {
+		$plugins = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			$plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+		}
+		$rcb = false;
+		foreach ( $plugins as $plugin ) {
+			if ( 0 === strpos( (string) $plugin, 'real-cookie-banner' ) ) {
+				$rcb = true;
+				break;
+			}
+		}
+	}
+	return (bool) apply_filters( 'meit_rcb_active', $rcb );
+}
+
+/**
+ * Attribut, mit dem Real Cookie Banner ein Element nicht blockiert (leer ohne das Plugin).
+ *
+ * @return string
+ */
+function meit_rcb_skip_attr() {
+	return meit_rcb_active() ? ' consent-skip-blocker="1"' : '';
 }
 
 /**

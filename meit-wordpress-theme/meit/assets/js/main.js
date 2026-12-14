@@ -13,6 +13,32 @@
 	var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
 	var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
 
+	/* ---------- Ereignisse für Statistik und Google Ads ---------- */
+	// Schreibt Kontakt-Ereignisse in window.dataLayer – aber nur, wenn es den schon gibt (Google Tag Manager,
+	// Cookie-Banner mit Consent Mode). Ohne Tag-Manager passiert nichts. Abgeholt und gesendet wird erst, wenn
+	// der Tag-Manager nach der Einwilligung läuft. Keine personenbezogenen Daten: nur Art und Ort des Kontakts.
+	// Ereignisse: generate_lead (Anfrage, Rückruf), meit_kontakt_klick (Telefon, E-Mail, WhatsApp), meit_chat_start.
+	window.meitTrack = function (name, params) {
+		var dl = window.dataLayer;
+		if (!dl || typeof dl.push !== 'function') { return; }
+		var ev = { event: name };
+		if (params) { Object.keys(params).forEach(function (k) { ev[k] = params[k]; }); }
+		try { dl.push(ev); } catch (e) { /* nie die Seite stören */ }
+	};
+	doc.addEventListener('click', function (e) {
+		var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+		if (!a) { return; }
+		var href = a.getAttribute('href') || '';
+		var kanal = /^tel:/i.test(href) ? 'telefon'
+			: (/^mailto:/i.test(href) ? 'email'
+				: (/^https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href) ? 'whatsapp' : ''));
+		if (!kanal) { return; }
+		var ort = a.closest('.site-header') ? 'kopfzeile'
+			: (a.closest('[data-quick-contact]') ? 'kontakt-button'
+				: (a.closest('.site-footer') ? 'fusszeile' : 'inhalt'));
+		window.meitTrack('meit_kontakt_klick', { meit_kanal: kanal, meit_ort: ort });
+	}, true);
+
 	// Weiches Scrollen zu Ankern erst, wenn die Seite geladen und die Scroll-Position wiederhergestellt ist
 	// (main.css: html.meit-loaded). Davor springt der Browser sofort an die richtige Stelle.
 	(function () {
@@ -263,9 +289,28 @@
 			frame.appendChild(iframe);
 			box.classList.add('is-loaded');
 		};
-		var stored = false;
-		try { stored = window.localStorage.getItem(MAP_KEY) === '1'; } catch (e) { stored = false; }
-		if (stored) { load(); return; }
+		// Mit Cookie-Banner (Real Cookie Banner): Erlaubnis für den Dienst dort gilt – auch wenn sie erst später kommt.
+		var cmp = box.getAttribute('data-cmp-service');
+		if (cmp) {
+			var loaded = false;
+			var once = function () { if (!loaded && !box.classList.contains('is-loaded')) { loaded = true; load(); } };
+			var ask = function () {
+				var api = window.consentApi;
+				if (!api || typeof api.consent !== 'function') { return false; }
+				try {
+					var sync = typeof api.consentSync === 'function' ? api.consentSync(cmp) : null;
+					if (sync && sync.cookieOptIn) { once(); return true; }
+					var p = api.consent(cmp);
+					if (p && typeof p.then === 'function') { p.then(once, function () { /* keine Erlaubnis */ }); }
+				} catch (e) { /* Banner-API anders als erwartet: 2-Klick bleibt */ }
+				return true;
+			};
+			if (!ask()) { window.addEventListener('load', ask, { once: true }); }
+		} else {
+			var stored = false;
+			try { stored = window.localStorage.getItem(MAP_KEY) === '1'; } catch (e) { stored = false; }
+			if (stored) { load(); return; }
+		}
 		var btn = $('[data-meit-map-load]', box);
 		if (btn) {
 			btn.addEventListener('click', function () {

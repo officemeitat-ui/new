@@ -338,6 +338,7 @@
 	var consentBtn = $('[data-chat-consent]', box);
 	if (consentBtn) {
 		consentBtn.addEventListener('click', function () {
+			if (!state.consent && window.meitTrack) { window.meitTrack('meit_chat_start'); }
 			state.consent = true;
 			save();
 			primeChatTs();
@@ -422,6 +423,7 @@
 				: Promise.resolve();
 			verify.then(function () { return post('rueckruf', data); }).then(function (res) {
 				if (res && res.ok) {
+					if (window.meitTrack) { window.meitTrack('generate_lead', { meit_formular: 'rueckruf' }); }
 					cbForm.classList.add('is-done');
 					status.textContent = res.reply;
 					cbForm.reset();

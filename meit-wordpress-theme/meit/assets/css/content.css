@@ -1746,6 +1746,10 @@ dl.meit-legal-data dt {
 	font-size: 0.88rem;
 	cursor: pointer;
 }
+.meit-map__cmp {
+	margin: 0;
+	font-size: 0.88rem;
+}
 .meit-map__note {
 	max-width: 34rem;
 	margin: 0;

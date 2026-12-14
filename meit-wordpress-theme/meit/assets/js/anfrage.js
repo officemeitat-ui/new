@@ -322,6 +322,7 @@
 		}
 
 		function finish(data) {
+			if (window.meitTrack) { window.meitTrack('generate_lead', { meit_formular: 'anfrage' }); }
 			var title = done.querySelector('[data-af-done-title]');
 			var text = done.querySelector('[data-af-done-text]');
 			var list = done.querySelector('[data-af-summary]');
