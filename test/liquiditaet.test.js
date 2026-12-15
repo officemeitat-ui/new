@@ -117,3 +117,15 @@ test('Ohne Rechte: Bereiche fehlen und werden genannt; Szenario späterer Zahlun
   assert.equal(late.items[0].date, '2027-01-03')
   assert.ok(late.assumptions.some((a) => /30 Tage später/.test(a)))
 })
+
+test('Szenario „Kunden zahlen später“ verschiebt auch überfällige Rechnungen (ab heute)', async () => {
+  const { liquidity } = await import('../src/core/liquiditaet.js')
+  const today = '2026-12-15'
+  const inv = { id: 'r1', kind: 'rechnung', number: 'RE-2026-0100', date: '2026-11-20', dueDate: '2026-12-05', customerId: 'c1', recipient: { name: 'Beispiel GmbH' }, lines: [{ id: 'l', text: 'Reinigung', qty: 1, unit: 'Pausch.', price: 1000, vat: 20 }], total: { net: 1000, vat: 200, gross: 1200 }, status: 'offen', payments: [] }
+  const run = (delayExtra) => liquidity({ today, settings: { accounts: [{ id: 'a', name: 'Giro', amount: 0, date: today }], delayExtra, fixed: [] }, fak: { documents: [inv], customers: [{ id: 'c1', name: 'Beispiel GmbH' }], recurring: [] } })
+  const date = (r) => r.items?.find((x) => x.kind === 'forderung')?.date || r.weeks?.flatMap((w) => w.items || []).find((x) => x.kind === 'forderung')?.date
+  const ohne = run(0)
+  const mit = run(30)
+  assert.equal(date(ohne), today, 'überfällig: heute erwartet')
+  assert.equal(date(mit), '2027-01-14', 'Szenario: 30 Tage ab heute')
+})

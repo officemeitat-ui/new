@@ -227,8 +227,12 @@ export function liquidity({ today, settings = {}, fak = null, einkauf = null, em
         uncertain.push({ date: d.dueDate, kind: 'forderung', text: `${d.number} ${name(d)}`.trim(), amount: r2(it.open), overdueDays: it.overdueDays, ref: { view: 'fakturierung', id: d.id } })
         continue
       }
-      const late = Math.max(0, lateBy(d.customerId))
-      const expected = d.dueDate ? addDays(d.dueDate, late) : today
+      // übliche Verspätung des Kunden ab Fälligkeit, frühestens heute; das Szenario („zahlen X Tage später“) kommt
+      // obendrauf – auch bei Überfälligem (sonst bliebe es auf „heute“ stehen und das Szenario änderte nichts)
+      const late = Math.max(0, delay(d.customerId))
+      let expected = d.dueDate ? addDays(d.dueDate, late) : today
+      if (expected < today) expected = today
+      if (s.delayExtra > 0) expected = addDays(expected, s.delayExtra)
       add(expected, 'forderung', `${d.number} ${name(d)}`.trim(), it.open, { ref: { view: 'fakturierung', id: d.id }, note: it.overdueDays ? `seit ${it.overdueDays} Tagen überfällig` : late ? `fällig ${d.dueDate}, zahlt üblich ${late} Tage später` : `fällig ${d.dueDate}` })
     }
     const have = new Set(docs.map((d) => d.source?.key).filter(Boolean))

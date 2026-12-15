@@ -5,7 +5,7 @@
 //     fakturierung.json (settings.liquiditaet), Warnung „Engpass ab KW …“.
 //  3. Feste Zahlung ohne Angaben → Hinweis; „Miete Büro“ 1.500 € monatlich → in der Woche mit dem Termin; löschen mit
 //     Rückfrage.
-//  4. Woche aufklappen: Posten mit Art und Betrag; Szenario „30 Tage später“ ändert den Stand.
+//  4. Woche aufklappen: Posten mit Art und Betrag; Szenario „30 Tage später“ ändert den Verlauf der Wochen.
 //  5. Cockpit (Kennzahlen): „Liquidität: ab KW … unter dem Mindestbestand“, „Öffnen“ führt zur Liquidität.
 //  6. Handy 390 px ohne Querscrollen; Objektleitung sieht die Ansicht nicht.
 // Port 19885.
@@ -93,12 +93,13 @@ try {
   await O.page.click(`main .liq-head[data-from="${weekOf}"]`)
   await O.page.waitForSelector('main .liq-items')
   check('Woche aufgeklappt: Miete Büro mit −1.500', /Feste Zahlung Miete Büro/.test(await O.text('main .liq-items')) && /-\s*€\s*1\.500|−\s*€\s*1\.500|€\s*-1\.500/.test((await O.text('main .liq-items')).replace(/\s/g, ' ')), await O.text('main .liq-items'))
-  const endOf = () => O.page.evaluate(async () => (await import('/src/ui/views/liquiditaet.js')).liqResult().totals.end)
-  const before = await endOf()
+  // Verlauf je Woche: Eingänge rücken 30 Tage nach hinten (der Endstand ändert sich nur, wenn einer aus den 13 Wochen fällt)
+  const curve = () => O.page.evaluate(async () => (await import('/src/ui/views/liquiditaet.js')).liqResult().weeks.map((w) => w.balance).join('|'))
+  const before = await curve()
   await O.page.click('main [data-action="liq-delay"][data-v="30"]')
   await wait(300)
-  const after = await endOf()
-  check('Szenario „30 Tage später“: anderer Stand am Ende', before !== after, `${before} → ${after}`)
+  const after = await curve()
+  check('Szenario „30 Tage später“: anderer Verlauf der Wochen', before !== after, `${before.slice(0, 80)} → ${after.slice(0, 80)}`)
   await O.page.click('main [data-action="liq-delay"][data-v="0"]')
 
   // ------------------------------------------------ 5. Cockpit
