@@ -178,3 +178,32 @@ export function watchDrops(prev = {}, now = {}) {
   }
   return out.sort((a, b) => b.jahr.localeCompare(a.jahr) || a.ort.localeCompare(b.ort, 'de'))
 }
+
+// ---------------------------------------------------------------- Geräte der Ableser (ab Wasserzähler-Ablesung 1.16)
+
+/** Was wartet, als Text: „1 Liste, 3 Fotos“. */
+export function wartetText(w = {}) {
+  const t = []
+  if (w.listen) t.push(w.listen === 1 ? '1 Liste' : `${w.listen} Listen`)
+  if (w.fotos) t.push(w.fotos === 1 ? '1 Foto' : `${w.fotos} Fotos`)
+  if (w.pdf) t.push(w.pdf === 1 ? '1 PDF' : `${w.pdf} PDFs`)
+  return t.join(', ')
+}
+
+/**
+ * Hinweise zu den Geräten (Stammdaten/Geraete/*.json): Auf einem Gerät liegt seit mehr als `stunden` Stunden etwas,
+ * das nicht in SharePoint ist (bei einem Fehler wie fehlenden Schreibrechten sofort). → [{ geraet, wer, art, text, fehler, seit }]
+ */
+export function deviceAlerts(devices = [], now = Date.now(), { stunden = 2 } = {}) {
+  const out = []
+  for (const d of devices) {
+    if (d?.art !== 'wasserzaehler-geraet') continue
+    const w = d.wartet || {}
+    if (!(w.listen || w.fotos || w.pdf)) continue
+    const seit = d.seit || d.zeit || ''
+    const alt = seit ? now - new Date(seit).getTime() : 0
+    if (!(d.fehlerStatus === 403 || d.fehlerStatus === 401 || alt > stunden * 3600e3)) continue
+    out.push({ geraet: d.geraet, wer: d.wer || 'unbekannt', art: `${d.art2 || 'Gerät'}${d.inApp ? ' (App)' : ''}`, text: wartetText(w), fehler: d.fehlerStatus === 403 ? 'keine Schreibrechte (Access denied)' : d.fehlerStatus === 401 ? 'Anmeldung abgelaufen' : d.fehler || '', seit, zeit: d.zeit || '' })
+  }
+  return out
+}

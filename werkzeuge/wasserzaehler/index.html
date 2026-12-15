@@ -748,7 +748,7 @@ body.gesperrt > *:not(#startGate):not(.toast){display:none !important}
 /* ============================================================
    1) Grundlagen
    ============================================================ */
-const VERSION = "1.15", VERSION_DATUM = "10.11.2026";
+const VERSION = "1.16", VERSION_DATUM = "15.12.2026";
 const DB_KEY = "cleanos.wasserablesung.v1";
 const QUARTALE = ["Q1", "Q2", "Q3", "Q4"];
 const Q_ZEIT = {Q1:"Jänner – März", Q2:"April – Juni", Q3:"Juli – September", Q4:"Oktober – Dezember"};
@@ -2966,6 +2966,55 @@ function uhrzeitVon(iso){
     : t.toLocaleDateString("de-AT", {day:"2-digit", month:"2-digit"}) + " " + t.toLocaleTimeString("de-AT", {hour:"2-digit", minute:"2-digit"});
 }
 let ablageLaeuft = false, abgleichLaeuft = false;
+/* ------------------------------------------------------------
+   1.16: Seit wann wartet etwas auf diesem Gerät, und Meldung ans Büro
+   ------------------------------------------------------------
+   wartetSeit: erster Zeitpunkt, ab dem etwas nicht in SharePoint lag
+   (gemerkt im Gerät, gelöscht, sobald alles oben ist).
+   Gerätemeldung: Jedes Gerät legt seinen Stand in SharePoint ab
+   (<Basis>/Stammdaten/Geraete/<Gerät>.json: wer, Fassung, was wartet,
+   seit wann, letzter Fehler). Die Cleanos App zeigt das unter
+   „Wasserzähler prüfen“ und meldet hängende Geräte in „Zu erledigen“.
+   Unverändert höchstens alle 6 Stunden; ohne Schreibrecht still. */
+const WARTET_KEY = "cleanos.wasser.wartetseit", GERAET_KEY = "cleanos.wasser.geraet";
+function wartetSeit(){ try{ return localStorage.getItem(WARTET_KEY) || ""; }catch(e){ return ""; } }
+function wartetSeitPflegen(offen){
+  try{
+    const s = localStorage.getItem(WARTET_KEY) || "";
+    if(offen && !s){ const jetzt = new Date().toISOString(); localStorage.setItem(WARTET_KEY, jetzt); return jetzt; }
+    if(!offen && s) localStorage.removeItem(WARTET_KEY);
+    return offen ? s : "";
+  }catch(e){ return ""; }
+}
+function geraetId(){
+  try{
+    let id = localStorage.getItem(GERAET_KEY);
+    if(!id){ id = "G-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8); localStorage.setItem(GERAET_KEY, id); }
+    return id;
+  }catch(e){ return ""; }
+}
+function geraetStand(){
+  let listen = 0, fotos = 0, pdf = 0;
+  const alle = [doc].concat(dbLesen().listen.filter(l => !doc || l.id !== doc.id));
+  alle.forEach(l => { if(!l || !l.id) return; const x = wartet(l); if(x.liste) listen++; fotos += x.fotos; pdf += x.pdf; });
+  return {listen, fotos, pdf};
+}
+let geraetLetzt = "", geraetZeit = 0, geraetTimer = null;
+function geraetMeldenBald(){ clearTimeout(geraetTimer); geraetTimer = setTimeout(() => { geraetMelden().catch(() => {}); }, 5000); }
+async function geraetMelden(){
+  if(!(graphBereit() && graphToken) || navigator.onLine === false) return;
+  const id = geraetId(); if(!id) return;
+  const w = geraetStand();
+  const kern = JSON.stringify([w, (ablageFehler && ablageFehler.text) || "", VERSION, graphUser]);
+  if(kern === geraetLetzt && Date.now() - geraetZeit < 6 * 3600e3) return;
+  await graphZiel();
+  const ordner = await graphOrdnerSichern(graphBasis().split("/").concat(["Stammdaten", "Geraete"]));
+  const daten = {art:"wasserzaehler-geraet", geraet:id, wer:graphUser, version:VERSION, zeit:new Date().toISOString(),
+    wartet:w, seit:wartetSeit(), fehler:(ablageFehler && ablageFehler.text) || "", fehlerStatus:(ablageFehler && ablageFehler.status) || 0,
+    inApp:!!window.CLEANOS_APP, art2:/Mobi|Android|iPhone/i.test(navigator.userAgent || "") ? "Handy" : "PC"};
+  await graphRuf(`/drives/${graphDriveId}/root:/${encodeURI(ordner + "/" + id + ".json")}:/content`, {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(daten)});
+  geraetLetzt = kern; geraetZeit = Date.now();
+}
 function ablageZeigen(){
   const el = $("#ablage"); if(!el) return;
   /* Unter den beiden fixen Leisten kleben bleiben. */
@@ -2991,7 +3040,15 @@ function ablageZeigen(){
     $("#abAnmelden").onclick = () => graphAnmelden();
     return;
   }
-  if(revierFehlt(doc)){ el.className = "ablage noprint warn"; el.innerHTML = `<span><b>Noch nicht in SharePoint:</b> ${esc(REVIER_FEHLT)}</span>`; return; }
+  const offen = !!(w.liste || w.fotos || w.pdf || andere);
+  const seit = wartetSeitPflegen(offen || revierFehlt(doc));
+  if(revierFehlt(doc)){
+    /* 1.16: rot und mit Knopf - ohne Revier bleibt alles nur auf dem Handy. */
+    el.className = "ablage noprint rot";
+    el.innerHTML = `<span><b>Nur auf diesem Handy:</b> ${esc(REVIER_FEHLT)}</span><button class="mini" id="abRevier">Revier wählen</button>`;
+    $("#abRevier").onclick = () => { const f = $("#f_revier"); if(f){ f.scrollIntoView({block:"center"}); f.focus(); } };
+    return;
+  }
   if(abgleichLaeuft){ el.className = "ablage noprint"; el.innerHTML = `<span>Wird mit SharePoint abgeglichen …</span>`; return; }
   if(ablageLaeuft){ el.className = "ablage noprint"; el.innerHTML = `<span>Wird in SharePoint abgelegt …</span>`; return; }
   if(w.liste || w.fotos || w.pdf || andere){
@@ -3000,10 +3057,20 @@ function ablageZeigen(){
     if(w.liste) teile.push("die letzten Eingaben");
     if(w.pdf) teile.push(w.pdf === 1 ? "das PDF" : w.pdf + " PDFs");
     if(andere) teile.push(andere === 1 ? "1 weitere Liste" : andere + " weitere Listen");
-    el.className = "ablage noprint warn";
-    el.innerHTML = `<span><b>Noch nicht in SharePoint:</b> ${esc(teile.join(", "))} – ` +
-      (navigator.onLine === false ? "kein Netz, geht von selbst hoch, sobald wieder Netz da ist." : "wird gleich nachgereicht.") +
-      `</span><button class="mini" id="abJetzt">Jetzt hochladen</button>`;
+    /* 1.16: Hängt es länger als 10 Minuten trotz Netz, wird die Leiste
+       rot und sagt warum - so bleibt nichts wochenlang unbemerkt auf dem
+       Handy (Hallein Q3 2026: Schreibrecht fehlte, niemand merkte es). */
+    const lange = seit && navigator.onLine !== false && Date.now() - new Date(seit).getTime() > 10 * 60000;
+    const grund = !ablageFehler ? "bitte Netz prüfen oder „Jetzt hochladen“ tippen."
+      : ablageFehler.status === 403 ? "keine Schreibrechte in SharePoint (Access denied). Bitte das Büro anrufen – bis dahin bleibt alles auf diesem Handy, nichts löschen."
+      : ablageFehler.status === 401 ? "die Anmeldung ist abgelaufen – bitte neu anmelden."
+      : "Fehler: " + ablageFehler.text;
+    el.className = "ablage noprint " + (lange ? "rot" : "warn");
+    el.innerHTML = lange
+      ? `<span><b>Seit ${esc(uhrzeitVon(seit))} nicht in SharePoint:</b> ${esc(teile.join(", "))} – ${esc(grund)}</span><button class="mini" id="abJetzt">Jetzt hochladen</button>`
+      : `<span><b>Noch nicht in SharePoint:</b> ${esc(teile.join(", "))} – ` +
+        (navigator.onLine === false ? "kein Netz, geht von selbst hoch, sobald wieder Netz da ist." : "wird gleich nachgereicht.") +
+        `</span><button class="mini" id="abJetzt">Jetzt hochladen</button>`;
     $("#abJetzt").onclick = () => nachreichen(true);
     return;
   }
@@ -3033,6 +3100,7 @@ function nachreichen(sofort){
      eingetragen ist - und hinge danach für immer als "läuft noch". */
   nachreichenVersprechen = Promise.resolve().then(async () => {
     ablageLaeuft = true; ablageZeigen();
+    let lauffehler = null;               /* 1.16: übergangene 403/404 einer Liste merken */
     try{
       if(speicherTimer){ clearTimeout(speicherTimer); speichern(); }
       /* 1. die offene Liste */
@@ -3051,17 +3119,19 @@ function nachreichen(sofort){
         const l = (doc && doc.id === id) ? doc : dbLesen().listen.find(x => x.id === id);
         if(l && wartet(l).liste){
           try{ if(await graphSchreiben(l) && l !== doc) listeSichern(l); }
-          catch(e){ if(e.status !== 403 && e.status !== 404) throw e; console.warn("SharePoint: Liste nicht abgelegt (" + e.status + "): " + ordnerOrtName(l)); }   /* 1.14: Revier ohne Rechte */
+          catch(e){ if(e.status !== 403 && e.status !== 404) throw e; lauffehler = e; console.warn("SharePoint: Liste nicht abgelegt (" + e.status + "): " + ordnerOrtName(l)); }   /* 1.14: Revier ohne Rechte */
         }
       }
       /* 4. PDFs abgeschlossener Quartale, die beim Abschließen nicht abgelegt werden konnten (1.13) */
       await pdfsNachreichen(sofort);
       if(!revierFehlt(doc)) $("#saveState").textContent = "in SharePoint " + jetztZeit();
+      ablageFehlerSetzen(lauffehler);
     }catch(e){
+      ablageFehlerSetzen(e);
       $("#saveState").textContent = "nicht in SharePoint";
     }finally{
       ablageLaeuft = false; nachreichenVersprechen = null;
-      ablageZeigen(); planeNachreichen();
+      ablageZeigen(); planeNachreichen(); geraetMeldenBald();
     }
   });
   return nachreichenVersprechen;
@@ -3072,7 +3142,17 @@ window.addEventListener("online", () => {
   else nachreichen(true);
 });
 window.addEventListener("offline", () => ablageZeigen());
-document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible" && graphToken) nachreichen(); });
+/* 1.16: Beim Verlassen (Handy gesperrt, andere App, Tab gewechselt) sofort
+   hochladen statt erst beim nächsten Öffnen - sonst bliebe der letzte
+   Stand bis dahin nur auf dem Handy. */
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "hidden"){
+    if(speicherTimer){ clearTimeout(speicherTimer); speichern(); }
+    if(graphToken && navigator.onLine !== false){ clearTimeout(graphTimer); nachreichen(); }
+    return;
+  }
+  if(graphToken) nachreichen();
+});
 
 /* Aus SharePoint zurücklesen und vergleichen: Liegt dort genau das,
    was hier erfasst ist? Und liegt jedes Foto im Ordner? */
@@ -4088,7 +4168,12 @@ async function graphAbgleichen(meldung){
       if(!c && uebersprungen.some(p => (ordnerOrtName(l) + "/").startsWith(p + "/"))) continue;
       if(!c || hochladen.has(id) || (l.geaendert || "") > (c.geaendert || "")){
         try{ if(await graphSchreiben(l)){ hoch++; if(l !== doc) listeSichern(l); } }
-        catch(e){ if(e.status !== 403 && e.status !== 404) throw e; console.warn("SharePoint: Liste nicht abgelegt (" + e.status + "): " + ordnerOrtName(l)); }
+        catch(e){
+          if(e.status !== 403 && e.status !== 404) throw e;
+          /* 1.16: nicht nur in die Konsole - die Leiste wird rot und das Büro sieht es (Gerätemeldung). */
+          ablageFehlerSetzen(e);
+          console.warn("SharePoint: Liste nicht abgelegt (" + e.status + "): " + ordnerOrtName(l));
+        }
       }
     }
     /* Fotos, die ohne Netz aufgenommen wurden, jetzt nachreichen. */
@@ -4123,21 +4208,28 @@ async function graphAbgleichen(meldung){
   }
 }
 let graphFehlerGemeldet = "";
+/* 1.16: letzter Fehler beim Ablegen (für die rote Leiste und die Gerätemeldung). */
+let ablageFehler = null;
+function ablageFehlerSetzen(e){ ablageFehler = e ? {text: String(e.message || e), status: e.status || 0, zeit: new Date().toISOString()} : null; }
 function graphNachSpeichern(){
   if(!graphBereit() || !graphToken) return;
   clearTimeout(graphTimer);
+  /* 1.16: 1,5 statt 4 Sekunden - wer nach dem letzten Stand gleich das
+     Handy wegsteckt, hat ihn damit meist schon in SharePoint. */
   graphTimer = setTimeout(async () => {
     try{
-      if(await graphSchreiben(doc)){ $("#saveState").textContent = "in SharePoint " + jetztZeit(); graphFehlerGemeldet = ""; }
+      if(await graphSchreiben(doc)){ $("#saveState").textContent = "in SharePoint " + jetztZeit(); graphFehlerGemeldet = ""; ablageFehlerSetzen(null); }
       ablageZeigen(); planeNachreichen();
     }catch(e){
+      ablageFehlerSetzen(e);
       $("#saveState").textContent = "nicht in SharePoint";
       ablageZeigen(); planeNachreichen();
       /* Einmal je Ursache deutlich melden - sonst merkt am Handy
          niemand, dass nichts in der Ablage ankommt. */
       if(graphFehlerGemeldet !== e.message){ graphFehlerGemeldet = e.message; toast("SharePoint: " + e.message, 8000); }
     }
-  }, 4000);
+    geraetMeldenBald();
+  }, 1500);
 }
 function graphStatusZeigen(text, hinweisHtml){
   $("#graphStatus").textContent = text || "";
@@ -4802,7 +4894,7 @@ async function graphStarten(){
   }
   gateSchliessen();
   ablageZeigen();
-  try{ await graphKontoLesen(); await graphAbgleichen(false); }
+  try{ await graphKontoLesen(); await graphAbgleichen(false); geraetMeldenBald(); }
   catch(e){
     /* Nur wenn Microsoft die Anmeldung wirklich ablehnt, die Maske zeigen.
        Ein Netz-Hänger beim Start ist kein Grund, sich neu anzumelden. */
@@ -4823,7 +4915,7 @@ function toast(text, ms = 2800){
   toastTimer = setTimeout(() => t.classList.remove("show"), ms);
 }
 window.addEventListener("beforeunload", () => { if(speicherTimer) speichern(); });
-window.addEventListener("pagehide", () => { if(speicherTimer) speichern(); });
+window.addEventListener("pagehide", () => { if(speicherTimer) speichern(); if(graphToken && navigator.onLine !== false) nachreichen(); });
 
 /* ============================================================
    16) Eingebaute Liste (Ortsfassung)

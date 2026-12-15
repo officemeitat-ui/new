@@ -2,12 +2,24 @@
 
 | Ordner | Werkzeug | Fassung | Ansicht in der App | Rolle (Modul) |
 |---|---|---|---|---|
-| `wasserzaehler/` | Wasserzähler-Ablesung | 1.15 | `#wasserzaehler` | `zaehler` |
+| `wasserzaehler/` | Wasserzähler-Ablesung | 1.16 | `#wasserzaehler` | `zaehler` |
 | `objektkontrolle/` | Objektkontrolle (Prüfprotokoll, Schnellversion) | 2.12 | `#objektkontrolle` | `kontrolle` |
 | `objektdoku/` | Objektdokumentation (Leistungsverzeichnis) | 2.3 | `#objektdoku` | `objektmappe` |
 | `mattenwechsel/` | Mattenwechsel | 2.5 | `#matten` | `matten` |
 
 Jede `index.html` ist **genau die Datei aus dem Webspace-Paket** des Werkzeugs, unverändert.
+
+## Wasserzähler-Ablesung 1.16 – nichts bleibt mehr still auf dem Handy (Stand 15.12.2026)
+
+Die Stände gingen schon bisher von selbst nach SharePoint (nicht erst mit „Abschließen“). Liegen blieb aber, was nicht hochgeladen werden konnte, ohne dass es jemand merkte: Hallein Q3 2026 lag wochenlang nur am Handy des Ablesers, weil das Schreibrecht fehlte. 1.16 schließt diese Lücken:
+
+- **Schneller:** 1,5 statt 4 Sekunden nach einer Eingabe geht die Liste nach SharePoint.
+- **Beim Verlassen sofort:** Handy gesperrt, andere App, Tab gewechselt oder geschlossen: Die App speichert und lädt sofort hoch, statt bis zum nächsten Öffnen zu warten.
+- **Rote Leiste mit Grund:** Liegt trotz Netz länger als 10 Minuten etwas nicht in SharePoint, wird die Leiste oben rot und sagt seit wann und warum: „keine Schreibrechte in SharePoint (Access denied). Bitte das Büro anrufen – bis dahin bleibt alles auf diesem Handy, nichts löschen.“, „Anmeldung abgelaufen“ oder der Fehlertext. Bisher wurde ein 403 beim Abgleich nur in die Entwicklerkonsole geschrieben.
+- **Revier fehlt:** Die Leiste ist rot („Nur auf diesem Handy“) mit Knopf „Revier wählen“ statt eines gelben Hinweises.
+- **Gerätemeldung ans Büro:** Jedes Gerät legt seinen Stand unter `Wasserzähler - Ablesung/Stammdaten/Geraete/<Gerät>.json` ab: wer, Fassung, Handy oder PC, in der App oder eigenständig, was wartet (Listen, Fotos, PDFs), seit wann, letzter Fehler. Unverändert höchstens alle 6 Stunden; ohne Schreibrecht auf den Ordner bleibt es still. Die Cleanos App zeigt das unter „Wasserzähler prüfen“ → „Geräte der Ableser“, und der Wächter meldet Geräte, auf denen seit mehr als 2 Stunden (bei fehlendem Schreibrecht sofort) etwas hängt, in „Zu erledigen“.
+
+Geändert ist nur `wasserzaehler/index.html`. Dieselbe Datei gehört auch auf wasserzaehler.cleanos.at, damit beide Stellen dieselbe Fassung haben (sonst schreiben zwei Fassungen in dieselben Listen). Damit die Gerätemeldung ankommt, brauchen die Ableser Schreibrecht auf `Wasserzähler - Ablesung/Stammdaten/Geraete` (bzw. den Ordner `Stammdaten`). Test: `pruefung/wasserzaehler_ablage_app.mjs`.
 
 ## Objektkontrolle 2.12 – Vorlagen (Stand 11.11.2026)
 

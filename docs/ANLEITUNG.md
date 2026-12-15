@@ -3123,6 +3123,7 @@ Unter Objektservice → „Wasserzähler prüfen“ liest die App alle Listen de
 3. „Alles zurückholen“ (oder je Liste „Fehlende zurückholen“) und bestätigen.
 4. Im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.
 
+> Tipp: Geräte der Ableser: Ab Fassung 1.16 der Wasserzähler-Ablesung meldet jedes Handy, ob bei ihm noch etwas nicht in SharePoint liegt (wer, seit wann, Fehler wie fehlende Schreibrechte). Hängt etwas länger als 2 Stunden, steht es in „Zu erledigen“.
 > Tipp: Wächter: Einmal am Tag zählt die App (Büro, Vollzugriff) die Stände aller Listen. Sind es weniger als beim letzten Mal, fehlt eine Liste oder liegt eine doppelt, steht das in „Zu erledigen“, bis jemand „Prüfen“ laufen lässt.
 > Tipp: Unter „Offene Ablesungen“ stehen je Jahr und Quartal alle Zählstellen ohne Stand (Objekt-Nr., Anschrift, Zähler-Nr.), als PDF zum Mitnehmen oder CSV. „Zurückholbar“ heißt: steht in einer früheren Fassung, nicht neu ablesen.
 > Tipp: Zurückholen speichert eine neue Fassung in SharePoint; sie lässt sich dort im Versionsverlauf wieder rückgängig machen.

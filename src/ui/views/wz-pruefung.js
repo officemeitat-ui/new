@@ -5,7 +5,7 @@
 // überschrieben, jede Änderung bleibt im Versionsverlauf umkehrbar. Danach im Werkzeug „Jetzt abgleichen“.
 
 import { formatDate } from '../../core/dates.js'
-import { groupFiles, istListe, listStats, mainFile, OFFEN_ART, openReadings, openSummary, QUARTALE, restorePlan, watchDrops, watchSnapshot } from '../../core/wz-pruefung.js'
+import { deviceAlerts, groupFiles, istListe, listStats, mainFile, OFFEN_ART, openReadings, openSummary, QUARTALE, restorePlan, wartetText, watchDrops, watchSnapshot } from '../../core/wz-pruefung.js'
 import { openReadingsDocument, openReadingsPdfName } from '../../export/wz-offen-pdf.js'
 import { app, canEdit, confirmStep, registerActions, registerView, renderNow, toast } from '../context.js'
 import { registerTodo } from '../modals/todo.js'
@@ -66,6 +66,18 @@ async function listFiles(drive) {
   return out
 }
 
+/** Gerätemeldungen der Wasserzähler-Ablesung ab 1.16 (Stammdaten/Geraete/<Gerät>.json); ohne Ordner: []. */
+async function listDevices(drive) {
+  const r = await gq(`/drives/${drive}/root:/${enc(`${WZ_BASIS}/Stammdaten/Geraete`)}:/children?$top=999`).catch(() => ({ value: [] }))
+  const out = []
+  for (const x of r.value || []) {
+    if (!x.file || !/\.json$/i.test(x.name)) continue
+    const d = await (x['@microsoft.graph.downloadUrl'] ? (sp().fetch || fetch)(x['@microsoft.graph.downloadUrl']) : gq(`/drives/${drive}/items/${x.id}/content`, { raw: true })).then(asJson).catch(() => null)
+    if (d?.art === 'wasserzaehler-geraet') out.push(d)
+  }
+  return out.sort((a, b) => String(b.zeit || '').localeCompare(String(a.zeit || '')))
+}
+
 /** Frühere Fassungen einer Datei (neueste zuerst, ohne die jetzige), mit Inhalt. */
 async function olderVersions(drive, f) {
   const r = await gq(`/drives/${drive}/items/${f.id}/versions`).catch(() => ({ value: [] }))
@@ -98,10 +110,15 @@ async function scan() {
       f.stats = listStats(f.list)
       Object.assign(f, await olderVersions(drive, f))
     }
-    s.result = { at: new Date().toISOString(), files, groups: groupFiles(files) }
+    s.text = 'Lese die Meldungen der Geräte …'
+    renderNow()
+    const geraete = await listDevices(drive)
+    s.result = { at: new Date().toISOString(), files, groups: groupFiles(files), geraete }
     // geprüft: Hinweise des Wächters sind gesehen, neuer Vergleichsstand
     remember(WATCH_KEY, { at: s.result.at, files: snapshotKeeping(files, recall(WATCH_KEY)?.files) })
-    remember(ALARM_KEY, null)
+    // geprüft: Hinweise sind gesehen; was auf Geräten hängt, bleibt gemeldet, bis es oben ist
+    const haengt = deviceAlerts(geraete)
+    remember(ALARM_KEY, haengt.length ? { at: s.result.at, drops: [], doppelt: [], geraete: haengt } : null)
   } catch (err) {
     s.error = err.status === 404 ? `Den Ordner „${WZ_BASIS}“ gibt es in der Bibliothek nicht (oder dein Konto sieht ihn nicht).` : err.status === 403 ? `Dein Konto darf den Ordner „${WZ_BASIS}“ nicht lesen.` : err.message
   } finally {
@@ -222,6 +239,24 @@ function q4(stats) {
   return QUARTALE.map((q) => `<td class="num">${stats ? stats.quartale[q] : '–'}</td>`).join('')
 }
 
+// ---------------------------------------------------------------- Geräte der Ableser
+
+function devicesSection(r) {
+  const list = r.geraete || []
+  const alerts = new Map(deviceAlerts(list).map((a) => [a.geraet, a]))
+  const rows = list
+    .map((d) => {
+      const a = alerts.get(d.geraet)
+      const w = wartetText(d.wartet)
+      const alt = d.zeit && Date.now() - new Date(d.zeit).getTime() > 14 * 86400e3
+      return `<tr><td><strong>${esc(d.wer || 'unbekannt')}</strong><br><span class="muted small">${esc(d.art2 || 'Gerät')}${d.inApp ? ' · in der App' : ' · eigenständig'}</span></td><td>${esc(d.version || '–')}</td><td>${esc(when(d.zeit))}${alt ? '<br><span class="muted small">länger nicht gemeldet</span>' : ''}</td><td>${w ? `<span class="pill ${a ? 'error' : 'warning'}">${esc(w)}</span>${d.seit ? `<br><span class="muted small">seit ${esc(when(d.seit))}</span>` : ''}` : '<span class="pill ok">alles oben</span>'}</td><td>${esc(a?.fehler || d.fehler || '')}</td></tr>`
+    })
+    .join('')
+  return `<section class="wzp-dev-sec"><h3>Geräte der Ableser</h3>
+    ${rows ? `<div class="table-wrap"><table class="data wzp-geraete"><thead><tr><th>Wer</th><th>Fassung</th><th>zuletzt gemeldet</th><th>wartet</th><th>Fehler</th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="muted">Noch keine Meldungen. Ab Fassung 1.16 der Wasserzähler-Ablesung meldet jedes Handy hier, ob bei ihm noch etwas nicht in SharePoint liegt.</p>'}
+    ${alerts.size ? '<p class="note">Auf diesen Geräten liegen Ablesungen, die noch nicht in SharePoint sind. Bitte nachfragen (Netz, Anmeldung, Schreibrechte) und am Gerät nichts löschen, bis „alles oben“ steht.</p>' : ''}</section>`
+}
+
 // ---------------------------------------------------------------- Offene Ablesungen (je Jahr und Quartal)
 
 const offenJahr = (r) => {
@@ -314,6 +349,7 @@ function view() {
     ${r.files.some((f) => !f.stats) ? `<div class="banner warn-banner"><p>${r.files.filter((f) => !f.stats).length} Dateien ließen sich nicht lesen (Netz oder SharePoint ausgelastet) und fehlen in der Tabelle: ${esc(r.files.filter((f) => !f.stats).map((f) => f.path.replace(`${WZ_BASIS}/`, '')).slice(0, 5).join(', '))}. Bitte „Neu prüfen“.</p></div>` : ''}
     <p class="muted">Geprüft ${esc(when(r.at))}: ${r.files.length} Dateien. Zurückholen speichert eine neue Fassung in SharePoint (im Versionsverlauf umkehrbar). Danach im Werkzeug „Wasserzähler-Ablesung“ auf „Jetzt abgleichen“ tippen.${doubles.length ? ' Doppelte Listen werden gegenseitig vervollständigt, beide bleiben liegen.' : ''} Unter „Verlauf“ steht je Fassung, wann und von wem sie gespeichert wurde.</p>
     <div class="table-wrap"><table class="data wzp-table"><thead><tr><th>Ort</th><th>Jahr</th>${QUARTALE.map((q) => `<th class="num">${q}</th>`).join('')}<th>früher mehr da</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${devicesSection(r)}
     ${offenSection(r)}`
 }
 
@@ -370,8 +406,9 @@ export async function watch({ force = false } = {}) {
     const alt = recall(ALARM_KEY)
     // offene Hinweise bleiben, bis „Wasserzähler prüfen“ läuft (sonst wären sie am nächsten Tag schon „normal“)
     const byPath = new Map([...(alt?.drops || []), ...drops.map((d) => ({ ...d, seit: at }))].map((d) => [d.path, d]))
-    const alarm = { at, drops: [...byPath.values()], doppelt }
-    remember(ALARM_KEY, alarm.drops.length || doppelt.length ? alarm : null)
+    const geraete = deviceAlerts(await listDevices(sp().driveId))
+    const alarm = { at, drops: [...byPath.values()], doppelt, geraete }
+    remember(ALARM_KEY, alarm.drops.length || doppelt.length || geraete.length ? alarm : null)
     remember(WATCH_KEY, { at, files: now })
     renderNow()
     return alarm
@@ -389,12 +426,14 @@ registerTodo({
   compute: () => {
     const a = mayWatch() ? recall(ALARM_KEY) : null
     if (!a) return []
-    return [...(a.drops || []).map((d) => ({ id: `drop:${d.path}:${d.jetzt}`, kind: 'drop', ...d })), ...(a.doppelt || []).map((d) => ({ id: `dup:${d.ort}:${d.jahr}`, kind: 'dup', ...d }))]
+    return [...(a.drops || []).map((d) => ({ id: `drop:${d.path}:${d.jetzt}`, kind: 'drop', ...d })), ...(a.doppelt || []).map((d) => ({ id: `dup:${d.ort}:${d.jahr}`, kind: 'dup', ...d })), ...(a.geraete || []).map((d) => ({ id: `dev:${d.geraet}:${d.text}`, kind: 'dev', ...d }))]
   },
   render: (items) =>
     items
       .map((x) =>
-        x.kind === 'drop'
+        x.kind === 'dev'
+          ? `<div class="todo-item"><span class="flag error">!</span><div class="todo-text"><strong>Wasserzähler: ${esc(x.wer)}</strong> (${esc(x.art)}) – ${esc(x.text)} nicht in SharePoint${x.seit ? ` seit ${esc(when(x.seit))}` : ''}${x.fehler ? `: ${esc(x.fehler)}` : ''}. Bitte nachfragen, nichts am Gerät löschen.</div><button class="btn small" data-action="view" data-view="wz-pruefen">Ansehen</button></div>`
+          : x.kind === 'drop'
           ? `<div class="todo-item"><span class="flag error">!</span><div class="todo-text"><strong>Wasserzähler ${esc(x.ort)} ${esc(x.jahr)}:</strong> ${x.weg ? `Liste nicht mehr in SharePoint (vorher ${x.vorher} Stände)` : `vorher ${x.vorher} Stände, jetzt ${x.jetzt}`}${x.seit ? ` <span class="muted">(bemerkt ${esc(when(x.seit))})</span>` : ''}</div><button class="btn small primary" data-action="view" data-view="wz-pruefen">Prüfen</button></div>`
           : `<div class="todo-item"><span class="flag warning">!</span><div class="todo-text"><strong>Wasserzähler ${esc(x.ort)} ${esc(x.jahr)}</strong> liegt doppelt in SharePoint (${x.n} Dateien)</div><button class="btn small" data-action="view" data-view="wz-pruefen">Prüfen</button></div>`,
       )

@@ -24,6 +24,8 @@ const voll = liste('L-musterort-2026', '2026', { Q1: { datum: '2026-03-31', able
 const jetzt = liste('L-musterort-2026', '2026', { Q1: { datum: '2026-03-31', ableser: 'Test A', werte: { ...voll.runden.Q1.werte, 'S-muster-1': W(111, '2026-12-02T09:00:00.000Z') } }, Q2: { werte: {} }, Q3: { werte: {} }, Q4: { werte: {} } }, '2026-12-02T09:00:00.000Z')
 const doppelt = { ...liste('L-musterort-2026-b', '2026', { Q3: { werte: { 'S-muster-4': W(304) } } }, '2026-12-02T08:00:00.000Z') }
 const alt2025 = liste('L-musterort-2025', '2025', { Q1: { werte: { 'S-muster-1': W(50) } } }, '2025-12-31T10:00:00.000Z')
+// Gerätemeldung eines Handys (ab Wasserzähler-Ablesung 1.16): 1 Liste und 2 Fotos hängen, Schreibrecht fehlt
+const GERAET = { art: 'wasserzaehler-geraet', geraet: 'G-test-1', wer: 'Test Ableser', version: '1.16', zeit: new Date().toISOString(), wartet: { listen: 1, fotos: 2, pdf: 0 }, seit: new Date(Date.now() - 3 * 3600e3).toISOString(), fehler: 'Access denied', fehlerStatus: 403, inApp: false, art2: 'Handy' }
 
 try {
   const today = todayVienna()
@@ -45,12 +47,16 @@ try {
   const reads = []
   const puts = []
   const json = (route, body, status = 200) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) })
-  await O.ctx.route(/download\.test\/wz\//, (route) => json(route, files[route.request().url().split('/').pop()].list))
+  await O.ctx.route(/download\.test\/wz\//, (route) => {
+    const id = route.request().url().split('/').pop()
+    return json(route, id === 'g1' ? GERAET : files[id].list)
+  })
   await O.ctx.route(/graph\.microsoft\.com\/v1\.0\/drives\/drive1\/(root:\/Wasserz|items\/(wz|f\d))/, async (route) => {
     const req = route.request()
     const url = decodeURIComponent(req.url())
     reads.push(url)
     if (/root:\/Wasserzähler - Ablesung:\/children/.test(url)) return json(route, { value: tree.root })
+    if (/root:\/Wasserzähler - Ablesung\/Stammdaten\/Geraete:\/children/.test(url)) return json(route, { value: [{ id: 'g1', name: 'G-test-1.json', file: {}, '@microsoft.graph.downloadUrl': 'https://download.test/wz/g1' }] })
     let m = url.match(/items\/(wz\w+)\/children/)
     if (m) return json(route, { value: tree[m[1]] || [] })
     m = url.match(/items\/(f\d)\/versions\/([\d.]+)\/content/)
@@ -83,6 +89,7 @@ try {
   await O.act('open-todo')
   await O.waitFor(async () => /Wasserzähler Musterort 2026/.test(await O.text('#modal-root')), 15000)
   const todo = await O.text('#modal-root')
+  check('Wächter: Handy mit hängenden Ablesungen in „Zu erledigen“', /Wasserzähler: Test Ableser \(Handy\) – 1 Liste, 2 Fotos nicht in SharePoint seit .*: keine Schreibrechte \(Access denied\)/.test(todo), todo.slice(0, 600))
   check('Wächter: weniger Stände, verschwundene Liste, doppelte Liste in „Zu erledigen“', /Wasserzähler Musterort 2026: vorher 12 Stände, jetzt 4/.test(todo) && /Wasserzähler Verschwunden 2026: Liste nicht mehr in SharePoint \(vorher 20 Stände\)/.test(todo) && /Musterort 2026 liegt doppelt in SharePoint \(2 Dateien\)/.test(todo) && !/Musterort 2025/.test(todo), todo.slice(0, 500))
   await O.closeModals()
 
@@ -94,7 +101,12 @@ try {
   const row = await O.text(`${ROW}:first-child`)
   check('Musterort 2026: doppelt, jetzt Q1 = 4, früher mehr da', /Musterort/.test(row) && /doppelt: 2 Dateien/.test(row) && /8 Stände/.test(row) && /doppelte Liste: \d+ Stände ergänzen/.test(row), row.slice(0, 400))
   check('Ordner „Fotos“ nicht gelesen', !reads.some((u) => /items\/wzFotos/.test(u)))
-  check('nach „Prüfen“: Hinweise des Wächters erledigt', await O.page.evaluate(() => !localStorage.getItem('cleanos-app.wz-alarm') && !!JSON.parse(localStorage.getItem('cleanos-app.wz-stand')).files['Wasserzähler - Ablesung/EBG/Musterort/Ablesung_Musterort_2026.json']))
+  check('nach „Prüfen“: Hinweise erledigt, nur das hängende Handy bleibt', await O.page.evaluate(() => {
+    const a = JSON.parse(localStorage.getItem('cleanos-app.wz-alarm') || 'null')
+    return !!a && !a.drops.length && !a.doppelt.length && a.geraete.length === 1 && !!JSON.parse(localStorage.getItem('cleanos-app.wz-stand')).files['Wasserzähler - Ablesung/EBG/Musterort/Ablesung_Musterort_2026.json']
+  }))
+  const dev = await O.text('main .wzp-geraete')
+  check('Geräte der Ableser: wer, Fassung, was wartet, Fehler', /Test Ableser/.test(dev) && /Handy · eigenständig/.test(dev) && /1\.16/.test(dev) && /1 Liste, 2 Fotos/.test(dev) && /keine Schreibrechte/.test(dev), dev)
   check('Kacheln: Listen mit Lücken 1, doppelte Listen 1', /Listen mit Lücken 1/.test(await O.text('main .impact-stats')) && /Doppelte Listen 1/.test(await O.text('main .impact-stats')))
   await O.page.click(`${ROW}:first-child .wzp-hist summary`)
   const hist = await O.text(`${ROW}:first-child .wzp-hist`)

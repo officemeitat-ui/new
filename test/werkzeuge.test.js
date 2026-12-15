@@ -55,7 +55,8 @@ test('Werkzeuge: „Abschließen“ legt alles in SharePoint ab und holt Offenes
   const mind = (v, soll) => v.split('.').map(Number).reduce((r, x, i) => r || x - (soll.split('.').map(Number)[i] || 0), 0) >= 0
   const erwartet = {
     // 1.14 / 2.10 / 2.2: Ablage je Revier (Ordner „Revier <Name>“, core/reviere.js)
-    wasserzaehler: { version: '1.15', muss: [/function heute\(\)\{[^}]*getDate\(\)/, /function pdfsNachreichen\(/, /pdfOffenSetzen\(doc\.id, doc\.aktiv, true\)/, /function revierName\(/] },
+    // 1.16: beim Verlassen hochladen, rote Leiste mit Grund nach 10 Minuten, Gerätemeldung (Stammdaten/Geraete)
+    wasserzaehler: { version: '1.16', muss: [/function heute\(\)\{[^}]*getDate\(\)/, /function pdfsNachreichen\(/, /pdfOffenSetzen\(doc\.id, doc\.aktiv, true\)/, /function revierName\(/, /async function geraetMelden\(/, /"Stammdaten", "Geraete"/, /document\.visibilityState === "hidden"/, /function wartetSeitPflegen\(/, /ablageFehlerSetzen\(e\)/] },
     // 2.8 rief graphFotosAblegen auf, ohne sie zu enthalten
     objektkontrolle: { version: '2.12', muss: [/function vorlageVon\(p\)/, /Kontrollvorlagen\.json/, /const KATALOG_BUERO = \[/, /function heute\(\)\{[^}]*getDate\(\)/, /async function graphFotosAblegen\(/, /function ablageNachholen\(/, /addEventListener\("online"/, /function revierName\(/] },
     // 2.3: Hilfe schließt per Knopf, „geändert“ nur bei echter Änderung (Abgleich ohne falsche Konflikte),
