@@ -95,8 +95,8 @@ export function ladeQuellen(quelle = QUELLE) {
 
 // ---------- Bausteine ----------
 
-/** Symbole der Website (aus werkzeug/symbol.svg, siehe werkzeug/symbole.mjs): ohne Hash im Stammordner */
-export const SYMBOLE = ['favicon.ico', 'icon.svg', 'icon-192.png', 'apple-touch-icon.png']
+/** Symbole der Website (aus dem Logo, erzeugt von werkzeug/bilder.py): ohne Hash im Stammordner */
+export const SYMBOLE = ['favicon.ico', 'icon-192.png', 'apple-touch-icon.png']
 
 /** Bilder mit Hash im Namen: { 'held-wischen-640.avif': 'bilder/unterhaltsreinigung-buero-boden-wischen-640.1a2b3c4d.avif', … }
  *  Der Name auf der Website kommt aus bildtexte.json → datei (sprechend, für die Google-Bildersuche). */
@@ -733,7 +733,7 @@ ${nurHier.join('\n')}
   <FilesMatch "\\.[0-9a-f]{8}\\.(avif|webp|png|jpg|svg|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "^(favicon\\.ico|icon\\.svg|apple-touch-icon\\.png|icon-192\\.png)$">
+  <FilesMatch "^(favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>

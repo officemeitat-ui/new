@@ -99,11 +99,9 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   `"datei"` ist der Name, unter dem Google das Bild findet, klein und mit Bindestrichen, z. B.
   `winterdienst-traktor-schneepflug` → `bilder/winterdienst-traktor-schneepflug-1280.<hash>.avif`.
   Ein `alt` direkt am `<bild …>`-Tag geht vor; `alt=""` heißt reiner Schmuck (nur das Rasenbild im Fuß).
-- **Symbol (Favicon):** `werkzeug/symbol.svg` ist das Logozeichen ohne Schrift, damit es in den
-  Google-Ergebnissen und im Browser-Tab auch bei 16 px erkennbar bleibt. Nach einer Änderung
-  `node website/werkzeug/symbole.mjs` (braucht Playwright mit Chromium): schreibt `favicon.ico`
-  (16, 32, 48 px), `icon.svg`, `icon-192.png` und `apple-touch-icon.png` nach `bilder/`. Im SVG nur
-  Attribute wie `fill="…"`, kein `style` (die Sicherheitsregeln der Seite würden es sperren).
+- **Symbol (Favicon):** das Logo unverändert, wie im App-Symbol (`assets/cleanos-app-192.png`);
+  `werkzeug/bilder.py` schreibt daraus `favicon.ico` (16, 32, 48 px), `icon-192.png` und
+  `apple-touch-icon.png`. Das Logo selbst wird für die Website nicht verändert.
 - **Vorschau beim Teilen:** `og:image` ist das Foto oben auf der Seite als 1200 × 630, `og:image:alt`
   und `twitter:image:alt` kommen aus `bildtexte.json`. Strukturierte Daten nennen dasselbe Foto in voller
   Größe (Leistung: `Service.image`, Ratgeber: `Article.image`, Startseite: `LocalBusiness.image`).

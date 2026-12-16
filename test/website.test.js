@@ -98,15 +98,14 @@ test('Website: Bilder für Google Bilder – Alt-Text und sprechender Dateiname 
 
 test('Website: Vorschau in Google und beim Teilen – Symbol, Bildbeschreibung, Bilder in den Daten', () => {
   const vorhanden = new Set(alle(ziel))
-  for (const d of ['favicon.ico', 'icon.svg', 'icon-192.png', 'apple-touch-icon.png']) assert.ok(vorhanden.has(d), d)
-  // favicon.ico mit 16, 32 und 48 px (Google: Vielfaches von 48), SVG ohne style (CSP) und ohne Schrift
+  for (const d of ['favicon.ico', 'icon-192.png', 'apple-touch-icon.png']) assert.ok(vorhanden.has(d), d)
+  // Symbol = Logo unverändert (aus dem App-Symbol); favicon.ico mit 16, 32 und 48 px (Google: Vielfaches von 48)
   const ico = readFileSync(join(ziel, 'favicon.ico'))
-  assert.deepEqual([0, 1, 2].map((i) => ico[6 + 16 * i]).sort((a, b) => a - b), [16, 32, 48])
-  const svg = readFileSync(join(ziel, 'icon.svg'), 'utf8')
-  assert.doesNotMatch(svg, /style|<text|<script/)
+  assert.deepEqual([0, 1, 2].map((i) => ico[6 + 16 * i] || 256).sort((a, b) => a - b), [16, 32, 48])
+  assert.ok(!vorhanden.has('icon.svg'))
   for (const { url } of ergebnis.seiten) {
     const h = html(url)
-    assert.match(h, /<link rel="icon" href="\/favicon\.ico" sizes="48x48">\n<link rel="icon" href="\/icon\.svg" type="image\/svg\+xml">/, url)
+    assert.match(h, /<link rel="icon" href="\/favicon\.ico" sizes="48x48">\n<link rel="icon" href="\/icon-192\.png" type="image\/png" sizes="192x192">/, url)
     const alt = h.match(/<meta property="og:image:alt" content="([^"]+)">/)?.[1]
     assert.ok(alt?.length >= 10, `${url}: og:image:alt`)
     assert.ok(h.includes(`<meta name="twitter:image:alt" content="${alt}">`), `${url}: twitter:image:alt`)
