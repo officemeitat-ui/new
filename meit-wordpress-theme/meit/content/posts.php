@@ -314,7 +314,7 @@ function meit_content_posts() {
 					array( 'Ist ein jährlicher IT-Check gesetzlich vorgeschrieben?', 'Einen „IT-Jahrescheck“ kennt das Gesetz nicht. Die DSGVO verlangt aber in Art. 32 ein Verfahren, mit dem die Wirksamkeit der Schutzmaßnahmen regelmäßig überprüft wird. Wie oft, lässt sie offen. Ob für Ihren Betrieb zusätzlich die Pflichten aus dem NISG 2026 (NIS2) gelten, zeigt der NIS2-Check auf dieser Website.' ),
 					array( 'Was ist der Unterschied zum IT-Sicherheits-Check auf dieser Website?', 'Der IT-Sicherheits-Check ist ein Selbsttest mit zehn Fragen und gibt in zwei Minuten eine erste Einschätzung. Der Jahrescheck geht weiter: Dabei wird wirklich nachgesehen, und zwar an den Geräten, in den Konten und in der Sicherung.' ),
 					array( 'Was mache ich mit Punkten, die ich nicht beantworten kann?', 'Aufschreiben und nachfragen. Wer zum Beispiel nicht weiß, ob das Backup zurückgespielt werden kann, hat damit schon den wichtigsten Punkt für die Liste gefunden.' ),
-					array( 'Macht ME-IT den Jahrescheck für uns?', 'Ja. Für Betriebe und Ordinationen in Hallein, Salzburg und im Tennengau gehen wir die Punkte gemeinsam mit Ihnen durch, halten das Ergebnis schriftlich fest und sagen Ihnen, was dringend ist und was warten kann.' ),
+					array( 'Macht ME-IT den Jahrescheck für uns?', 'Ja. Für Betriebe und Ordinationen in Hallein, Salzburg und im Tennengau gehen wir die Punkte gemeinsam mit Ihnen durch und sagen Ihnen, was dringend ist und was warten kann. Auf Wunsch bekommen Sie das Ergebnis auch schriftlich.' ),
 				)
 			),
 			meit_b_p( 'Sie möchten die zehn Punkte nicht alleine durchgehen? Wir sehen uns Ihre IT an und sagen Ihnen ehrlich, wo Sie stehen.' ),
