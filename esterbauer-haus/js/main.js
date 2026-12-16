@@ -9,216 +9,29 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
-  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
-  const mobileMQ = matchMedia('(max-width: 760px)');
   const hasIO = 'IntersectionObserver' in window;
 
   $$('[data-year]').forEach((el) => { el.textContent = String(new Date().getFullYear()); });
 
   /* =======================================================
-     Eröffnung: „Holz.“ – Zoom in das „l“, dann Triptychon
-     ======================================================= */
-  const open = $('[data-open]');
-  const O = { ready: false, isStatic: false, ox: 0, oy: 0, sEnd: 70, sSwitch: 12, lastP: -1, stem: null };
-  const stage = $('[data-open-stage]');
-  const svg = $('[data-open-svg]');
-  const clipText = $('[data-open-clip]');
-  const woodText = $('[data-open-wood]');
-  const stemRect = $('[data-open-stem]');
-  const woodPattern = $('[data-wood-pattern]');
-  const woodImg = $('[data-wood-img]');
-  const openImgs = $$('[data-open-img]');
-  const tri = $('[data-tri]');
-  const tps = tri ? $$('.tp', tri) : [];
-  const pre = $('[data-open-pre]');
-  const scrollHint = $('[data-open-scroll]');
-
-  // Lage des Grundstrichs im „l“ relativ zu Glyphen-Ursprung und Grundlinie (in em)
-  function measureStem() {
-    try {
-      const ref = 200;
-      const w = 200; const h = 300;
-      const c = document.createElement('canvas');
-      c.width = w; c.height = h;
-      const ctx = c.getContext('2d', { willReadFrequently: true });
-      ctx.font = `400 ${ref}px "Instrument Serif", Georgia, serif`;
-      ctx.textBaseline = 'alphabetic';
-      const bx = 60; const by = 230;
-      ctx.fillText('l', bx, by);
-      const data = ctx.getImageData(0, 0, w, h).data;
-      const ink = (x, y) => data[(y * w + x) * 4 + 3] > 128;
-      let top = -1; let bottom = -1;
-      for (let y = 0; y < h; y += 1) {
-        for (let x = 0; x < w; x += 1) {
-          if (ink(x, y)) { if (top < 0) top = y; bottom = y; break; }
-        }
-      }
-      if (top < 0) return null;
-      const mid = Math.round((top + bottom) / 2);
-      let l = -1; let r = -1;
-      for (let x = 0; x < w; x += 1) if (ink(x, mid)) { if (l < 0) l = x; r = x; }
-      if (l < 0) return null;
-      const sx = Math.round((l + r) / 2);
-      let st = -1; let sb = -1;
-      for (let y = 0; y < h; y += 1) if (ink(sx, y)) { if (st < 0) st = y; sb = y; }
-      return {
-        dx: ((l + r + 1) / 2 - bx) / ref,
-        cy: ((st + sb + 1) / 2 - by) / ref,
-        w: (r - l + 1) / ref,
-        h: (sb - st + 1) / ref,
-        top: (top - by) / ref
-      };
-    } catch (err) {
-      return null;
-    }
-  }
-
-  function layoutOpening() {
-    if (!open || !stage || !svg || !woodText || !tri) return;
-    O.isStatic = reduceMotion.matches;
-    open.classList.toggle('is-static', O.isStatic);
-    if (O.isStatic) {
-      tri.classList.add('is-on');
-      tri.style.setProperty('--band', '1');
-      return;
-    }
-    const sr = stage.getBoundingClientRect();
-    const W = Math.max(1, Math.round(sr.width));
-    const H = Math.max(1, Math.round(sr.height));
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    [woodPattern, woodImg].forEach((el) => { el.setAttribute('width', W); el.setAttribute('height', H); });
-
-    // Bilder exakt wie die Felder des Triptychons anordnen
-    openImgs.forEach((img, i) => {
-      const tp = tps[i];
-      if (!tp) return;
-      const r = tp.getBoundingClientRect();
-      img.setAttribute('x', (r.left - sr.left).toFixed(2));
-      img.setAttribute('y', (r.top - sr.top).toFixed(2));
-      img.setAttribute('width', r.width.toFixed(2));
-      img.setAttribute('height', r.height.toFixed(2));
-    });
-
-    // Schriftgröße: Wort füllt ~72 % (mobil 86 %) der Breite, höchstens ~58 % der Höhe
-    const texts = [clipText, woodText];
-    texts.forEach((t) => {
-      t.removeAttribute('transform');
-      t.setAttribute('font-size', '100');
-      t.setAttribute('x', String(W / 2));
-      t.setAttribute('y', '100');
-    });
-    const len100 = woodText.getComputedTextLength() || 210;
-    const stem = O.stem || { dx: 0.11, cy: -0.36, w: 0.07, h: 0.72, top: -0.72 };
-    const inkH = Math.abs(stem.top) || 0.72;
-    const k = W < 700 ? 0.86 : 0.72;
-    const fs = Math.min((k * W) / (len100 / 100), (0.58 * H) / inkH);
-    const base = H / 2 + (inkH * fs) / 2 + H * 0.02;
-    texts.forEach((t) => { t.setAttribute('font-size', fs.toFixed(2)); t.setAttribute('y', base.toFixed(2)); });
-
-    // Zoom-Ursprung: Mitte des Grundstrichs im „l“ (3. Zeichen)
-    let lx;
-    try { lx = woodText.getStartPositionOfChar(2).x; } catch (err) { lx = W / 2 - 0.1 * fs; }
-    O.ox = lx + stem.dx * fs;
-    O.oy = base + stem.cy * fs;
-    const sw = Math.max(1, stem.w * fs);
-    const sh = Math.max(1, stem.h * fs);
-    O.sEnd = clamp(Math.max((2 * Math.max(O.ox, W - O.ox)) / sw, (2 * Math.max(O.oy, H - O.oy)) / sh) * 1.12, 20, 600);
-
-    // Sehr große Schrift zeichnen Browser nicht zuverlässig: Sobald nur noch der Grundstrich
-    // im Bild ist, übernimmt ein Rechteck in Strichbreite die Maske.
-    if (stemRect) {
-      stemRect.setAttribute('x', (O.ox - sw / 2).toFixed(2));
-      stemRect.setAttribute('y', (O.oy - sh / 2).toFixed(2));
-      stemRect.setAttribute('width', sw.toFixed(2));
-      stemRect.setAttribute('height', sh.toFixed(2));
-      let left = 0.12 * fs; let right = 0.16 * fs;
-      try {
-        left = Math.max(1, O.ox - woodText.getEndPositionOfChar(1).x);
-        right = Math.max(1, woodText.getStartPositionOfChar(3).x - O.ox);
-      } catch (err) { /* Schätzwerte behalten */ }
-      const top = Math.max(1, O.oy - (base + stem.top * fs));
-      const bottom = Math.max(1, base - O.oy);
-      O.sSwitch = Math.min(O.sEnd * 0.8, Math.max(O.ox / left, (W - O.ox) / right, O.oy / top, (H - O.oy) / bottom, 3) * 1.15);
-    }
-    O.lastP = -1;
-  }
-
-  function updateOpening() {
-    if (!open || !O.ready || O.isStatic) return;
-    const r = open.getBoundingClientRect();
-    const dist = open.offsetHeight - innerHeight;
-    const p = dist > 0 ? clamp(-r.top / dist, 0, 1) : 1;
-    if (Math.abs(p - O.lastP) < 0.0005) return;
-    O.lastP = p;
-
-    const fade = 1 - clamp((p - 0.02) / 0.12, 0, 1);
-    pre.style.opacity = fade.toFixed(3);
-    scrollHint.style.opacity = fade.toFixed(3);
-    scrollHint.style.visibility = fade < 0.02 ? 'hidden' : '';
-
-    const wood = 1 - smooth(0.05, 0.2, p);
-    woodText.style.opacity = wood.toFixed(3);
-    woodText.style.visibility = wood < 0.01 ? 'hidden' : '';
-
-    const t = clamp((p - 0.08) / 0.5, 0, 1);
-    const e = t * t * (3 - 2 * t);
-    const s = Math.pow(O.sEnd, e);
-    const tr = `translate(${O.ox.toFixed(2)} ${O.oy.toFixed(2)}) scale(${s.toFixed(4)}) translate(${(-O.ox).toFixed(2)} ${(-O.oy).toFixed(2)})`;
-    const useRect = !!stemRect && s >= O.sSwitch;
-    clipText.style.display = useRect ? 'none' : '';
-    if (stemRect) {
-      stemRect.style.display = useRect ? 'inline' : 'none';
-      stemRect.setAttribute('transform', tr);
-    }
-    if (!useRect) clipText.setAttribute('transform', tr);
-    if (wood > 0) woodText.setAttribute('transform', tr);
-
-    const done = t >= 1;
-    tri.classList.toggle('is-on', done);
-    svg.style.visibility = done ? 'hidden' : '';
-    const band = clamp((p - 0.6) / 0.22, 0, 1);
-    tri.style.setProperty('--band', (1 - Math.pow(1 - band, 3)).toFixed(3));
-  }
-
-  if (open) {
-    scrollHint?.addEventListener('click', (e) => {
-      if (O.isStatic || !O.ready) return;
-      e.preventDefault();
-      const dist = open.offsetHeight - innerHeight;
-      const top = open.getBoundingClientRect().top + scrollY + dist * 0.86;
-      window.scrollTo({ top, behavior: 'smooth' });
-    });
-    const fontLoad = document.fonts && document.fonts.load
-      ? Promise.race([document.fonts.load('400 100px "Instrument Serif"'), new Promise((res) => setTimeout(res, 2500))])
-      : Promise.resolve();
-    fontLoad.catch(() => {}).then(() => {
-      O.stem = measureStem();
-      layoutOpening();
-      O.ready = true;
-      open.classList.add('is-ready');
-      frame();
-    });
-  }
-
-  /* =======================================================
      Kopfzeile, Dropdowns, Menü
      ======================================================= */
   const header = $('[data-header]');
-  const progress = $('[data-progress]');
+  const hero = $('#top');
   const menuBtn = $('[data-menu-toggle]');
   const menu = $('[data-menu]');
   const menuLabel = $('[data-menu-label]');
   const dds = $$('[data-dd]');
   const mbar = $('[data-mbar]');
   let contactVisible = false;
-  let inOpening = !!open;
+  let heroVisible = !!hero;
   let lastY = scrollY;
 
   function updateMbar() {
     if (!mbar) return;
-    mbar.classList.toggle('is-hidden', inOpening || contactVisible || !!(menu && !menu.hidden));
+    mbar.classList.toggle('is-hidden', heroVisible || contactVisible || !!(menu && !menu.hidden));
   }
 
   function setDD(dd, isOpen) {
@@ -262,82 +75,28 @@
   });
 
   function updateHeader(y) {
-    const openEnd = open ? open.offsetTop + open.offsetHeight - innerHeight : 0;
     const delta = y - lastY;
+    header.classList.toggle('is-scrolled', y > 8);
     if (!menu || menu.hidden) {
-      if (y > openEnd + 160 && delta > 6) {
+      if (y > innerHeight * 0.9 && delta > 6) {
         header.classList.add('is-hidden');
         dds.forEach((d) => setDD(d, false));
-      } else if (delta < -6 || y <= openEnd + 160) {
+      } else if (delta < -6 || y <= innerHeight * 0.9) {
         header.classList.remove('is-hidden');
       }
     }
     lastY = y;
-    const nowInOpening = !!open && y < openEnd + innerHeight * 0.3;
-    if (nowInOpening !== inOpening) { inOpening = nowInOpening; updateMbar(); }
-    const max = doc.scrollHeight - innerHeight;
-    if (progress) progress.style.transform = `scaleX(${max > 0 ? clamp(y / max, 0, 1).toFixed(4) : 0})`;
   }
 
   /* =======================================================
-     Einblenden, Zähler, Überschriften Wort für Wort
+     Sanftes Einblenden
      ======================================================= */
-  function splitWords(el) {
-    let i = 0;
-    const walk = (node) => {
-      Array.from(node.childNodes).forEach((child) => {
-        if (child.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          child.textContent.split(/(\s+)/).forEach((part) => {
-            if (!part) return;
-            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-            const w = document.createElement('span');
-            w.className = 'w';
-            const inner = document.createElement('span');
-            inner.textContent = part;
-            inner.style.setProperty('--i', String(i));
-            i += 1;
-            w.appendChild(inner);
-            frag.appendChild(w);
-          });
-          child.replaceWith(frag);
-        } else if (child.nodeType === 1 && child.tagName !== 'BR') {
-          walk(child);
-        }
-      });
-    };
-    walk(el);
-  }
-
   const revealIO = hasIO ? new IntersectionObserver((entries, io) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
-  $$('.rise').forEach((el) => { if (!reduceMotion.matches) splitWords(el); });
-  $$('.reveal, .rise').forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add('is-in')));
-
-  function countUp(el) {
-    const target = Number(el.dataset.count);
-    if (!target || reduceMotion.matches) return;
-    const dur = 1600;
-    const t0 = performance.now();
-    const step = (now) => {
-      const k = clamp((now - t0) / dur, 0, 1);
-      el.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) requestAnimationFrame(step);
-    };
-    el.textContent = '0';
-    requestAnimationFrame(step);
-  }
-  if (hasIO) {
-    const countIO = new IntersectionObserver((entries, io) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) { countUp(entry.target); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.6 });
-    $$('[data-count]').forEach((el) => countIO.observe(el));
-  }
+  $$('.reveal').forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add('is-in')));
 
   /* =======================================================
      Projekt-Check (4 Schritte) + Vorbelegung
@@ -657,8 +416,6 @@
   const video = $('[data-film-video]');
   const filmToggle = $('[data-film-toggle]');
   const filmLabel = $('[data-film-label]');
-  const filmMQ = matchMedia('(min-width: 761px)');
-  let userPaused = false;
 
   const ensureSrc = () => { if (video && !video.getAttribute('src')) video.src = video.dataset.src; };
   const setFilmUI = (playing) => {
@@ -674,7 +431,7 @@
     video.addEventListener('play', () => setFilmUI(true));
     video.addEventListener('pause', () => setFilmUI(false));
     filmToggle.addEventListener('click', () => {
-      if (video.paused) { userPaused = false; playFilm(); } else { userPaused = true; video.pause(); }
+      if (video.paused) playFilm(); else video.pause();
     });
     if (hasIO) {
       new IntersectionObserver((entries) => {
@@ -682,50 +439,17 @@
       }, { rootMargin: '600px 0px' }).observe(film);
       new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && !userPaused && !reduceMotion.matches) playFilm();
           if (!entry.isIntersecting && !video.paused) video.pause();
         });
       }, { threshold: 0.35 }).observe(filmFrame);
     }
   }
-  function updateFilm() {
-    if (!film || !filmFrame) return;
-    if (!filmMQ.matches || reduceMotion.matches) { filmFrame.style.removeProperty('--p'); return; }
-    const r = film.getBoundingClientRect();
-    if (r.bottom < -100 || r.top > innerHeight + 100) return;
-    const extra = film.offsetHeight - innerHeight;
-    const p = clamp((innerHeight * 0.5 - r.top) / (innerHeight * 0.5 + extra * 0.55), 0, 1);
-    filmFrame.style.setProperty('--p', p.toFixed(3));
-  }
 
   /* =======================================================
-     Referenzen – Vorschau & Dialog
+     Referenzen – Dialog
      ======================================================= */
   const refList = $('[data-refs]');
-  const preview = $('[data-ref-preview]');
   const dialog = $('[data-ref-dialog]');
-  if (refList && preview && finePointer.matches) {
-    const pImg = $('img', preview);
-    let tx = 0; let ty = 0; let cx = 0; let cy = 0; let raf = 0;
-    const loop = () => {
-      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
-      preview.style.translate = `${cx.toFixed(1)}px ${cy.toFixed(1)}px`;
-      raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.5 ? requestAnimationFrame(loop) : 0;
-    };
-    refList.addEventListener('pointermove', (e) => {
-      tx = e.clientX + 30; ty = e.clientY;
-      if (!preview.classList.contains('is-on')) { cx = tx; cy = ty; }
-      if (!raf) raf = requestAnimationFrame(loop);
-    });
-    $$('.ref__row', refList).forEach((row) => {
-      row.addEventListener('pointerenter', () => {
-        pImg.src = `img/${row.dataset.images.split('|')[0]}.webp`;
-        preview.classList.add('is-on');
-      });
-    });
-    refList.addEventListener('pointerleave', () => preview.classList.remove('is-on'));
-  }
-
   if (refList && dialog && typeof dialog.showModal === 'function') {
     const main = $('[data-ref-main]', dialog);
     const thumbs = $('[data-ref-thumbs]', dialog);
@@ -749,10 +473,9 @@
       const name = $('.ref__name', row).textContent.trim();
       const place = $('.ref__place', row).textContent.trim();
       const type = $('.ref__type', row).textContent.trim();
-      const no = $('.ref__no', row).textContent.trim();
       current = name;
       dTitle.textContent = name;
-      dMeta.textContent = `Referenz ${no} · ${place} · ${type}`;
+      dMeta.textContent = `${place} · ${type}`;
       dText.textContent = '';
       $$('p', $('.ref__story', li)).forEach((pEl) => dText.appendChild(pEl.cloneNode(true)));
       thumbs.textContent = '';
@@ -769,7 +492,6 @@
         });
       }
       show(images, 0, name);
-      preview?.classList.remove('is-on');
       dialog.showModal();
       document.body.classList.add('is-locked');
     });
@@ -863,35 +585,23 @@
   }
 
   /* =======================================================
-     Scroll-Schleife & Layout
+     Mobile Leiste: im Einstieg ausblenden
+     ======================================================= */
+  if (mbar && hasIO && hero) {
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => { heroVisible = entry.isIntersecting; });
+      updateMbar();
+    }, { threshold: 0, rootMargin: '0px 0px -55% 0px' }).observe(hero);
+  } else {
+    heroVisible = false;
+  }
+
+  /* =======================================================
+     Scroll
      ======================================================= */
   let ticking = false;
-  function frame() {
-    ticking = false;
-    const y = scrollY;
-    updateHeader(y);
-    updateOpening();
-    updateFilm();
-  }
+  const frame = () => { ticking = false; updateHeader(scrollY); };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
-
-  let resizeT = 0;
-  let lastW = innerWidth;
-  let lastH = innerHeight;
-  const relayout = () => {
-    if (O.ready) layoutOpening();
-    frame();
-  };
-  addEventListener('resize', () => {
-    // Mobile Browser ändern beim Scrollen die Höhe leicht – nur echte Größenänderungen neu berechnen
-    if (innerWidth === lastW && !finePointer.matches && Math.abs(innerHeight - lastH) < 120) return;
-    lastW = innerWidth; lastH = innerHeight;
-    clearTimeout(resizeT);
-    resizeT = setTimeout(relayout, 120);
-  });
-  reduceMotion.addEventListener?.('change', relayout);
-  mobileMQ.addEventListener?.('change', relayout);
-  addEventListener('load', relayout);
   frame();
   updateMbar();
 })();
