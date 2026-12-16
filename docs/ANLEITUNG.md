@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 478 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 479 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (124)
 - [Material & Fuhrpark](#material-fuhrpark) (30)
 - [Finanzen](#finanzen) (91)
-- [Verwaltung](#verwaltung) (85)
+- [Verwaltung](#verwaltung) (86)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
 - [Begriffe](#begriffe)
 
@@ -5995,6 +5995,26 @@ Unter „Datensicherung“ (Verwaltung, nur Vollzugriff) lädst du alle Daten de
 > Tipp: Vor dem Zurückspielen legt die App den aktuellen Stand der Datei unter Plattform/_Sicherung/ mit dem Datum ab.
 > Tipp: In „Zu erledigen“ erinnert die App, wenn die letzte Sicherung 30 Tage her ist; den Abstand stellst du in der Ansicht ein.
 > Tipp: Die Werkzeuge (Wasserzähler, Objektkontrolle, Objektdoku, Mattenwechsel) sind nicht dabei, sie bleiben im Versionsverlauf von SharePoint.
+
+*Nur Vollzugriff*
+
+### Neu beginnen (Daten der Testphase zurücksetzen)
+
+*In der App: Neu beginnen*
+
+Unter Verwaltung → „Neu beginnen“ (nur Vollzugriff) setzt du die Daten der Testphase zurück. Je Bereich wählst du, was bleibt; Wasserzähler und Einstellungen bleiben immer. Vorgabe: Mitarbeitende, Objekte, Kunden, Fahrzeuge, Geräte und Liegeplätze bleiben, Pläne, Zeiten, Belege und Reklamationen werden geleert.
+
+1. Unter „Datensicherung“ eine Sicherung von heute herunterladen (Pflicht).
+2. „Neu beginnen“ öffnen, je Bereich das Häkchen setzen (bleibt) oder entfernen (wird geleert).
+3. „Umfang ermitteln“: je Bereich steht, wie viele Einträge drin sind.
+4. „neu beginnen“ eintippen und „Jetzt neu beginnen“ klicken. Danach lädt die App neu.
+
+> Tipp: Aus der Altsoftware übernommene Belege bleiben immer, an Kunden versendete Rechnungen mit Nummer auf Wunsch (Aufbewahrungspflicht).
+> Tipp: Die Wasserzähler-Ablesung liegt in einem eigenen Ordner und wird nie angefasst; die Zählerstände in Nachhaltigkeit bleiben ebenso.
+> Tipp: PDFs und Fotos bleiben in SharePoint liegen.
+> Tipp: Vorher die App auf anderen Geräten schließen und danach dort neu öffnen.
+> Tipp: Rückweg: die Sicherung von heute (Datensicherung → Sicherung prüfen → zurückspielen) und der Versionsverlauf in SharePoint.
+> Tipp: Der Vorgang steht im Änderungsprotokoll.
 
 *Nur Vollzugriff*
 

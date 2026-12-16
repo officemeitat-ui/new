@@ -5035,6 +5035,18 @@ export const TOPICS = [
     related: ['daten-sicherung', 'systemcheck', 'zu-erledigen'],
   },
   {
+    id: 'neu-beginnen',
+    section: 'verwaltung',
+    view: 'neustart',
+    title: 'Neu beginnen (Daten der Testphase zurücksetzen)',
+    q: ['neu beginnen', 'neustart', 'daten zurücksetzen', 'testdaten löschen', 'von vorne anfangen', 'alles löschen außer mitarbeiter', 'sauber starten', 'testphase beenden', 'echtbetrieb starten'],
+    answer: 'Unter Verwaltung → „Neu beginnen“ (nur Vollzugriff) setzt du die Daten der Testphase zurück. Je Bereich wählst du, was bleibt; Wasserzähler und Einstellungen bleiben immer. Vorgabe: Mitarbeitende, Objekte, Kunden, Fahrzeuge, Geräte und Liegeplätze bleiben, Pläne, Zeiten, Belege und Reklamationen werden geleert.',
+    steps: ['Unter „Datensicherung“ eine Sicherung von heute herunterladen (Pflicht).', '„Neu beginnen“ öffnen, je Bereich das Häkchen setzen (bleibt) oder entfernen (wird geleert).', '„Umfang ermitteln“: je Bereich steht, wie viele Einträge drin sind.', '„neu beginnen“ eintippen und „Jetzt neu beginnen“ klicken. Danach lädt die App neu.'],
+    tips: ['Aus der Altsoftware übernommene Belege bleiben immer, an Kunden versendete Rechnungen mit Nummer auf Wunsch (Aufbewahrungspflicht).', 'Die Wasserzähler-Ablesung liegt in einem eigenen Ordner und wird nie angefasst; die Zählerstände in Nachhaltigkeit bleiben ebenso.', 'PDFs und Fotos bleiben in SharePoint liegen.', 'Vorher die App auf anderen Geräten schließen und danach dort neu öffnen.', 'Rückweg: die Sicherung von heute (Datensicherung → Sicherung prüfen → zurückspielen) und der Versionsverlauf in SharePoint.', 'Der Vorgang steht im Änderungsprotokoll.'],
+    roles: 'Nur Vollzugriff',
+    related: ['datensicherung', 'testbetrieb'],
+  },
+  {
     id: 'daten-sicherung',
     section: 'verwaltung',
     title: 'Daten & Sicherung',

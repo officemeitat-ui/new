@@ -192,6 +192,7 @@ export const SHORT_LABELS = {
   berechtigungen: 'Rechte',
   system: 'System',
   sicherung: 'Sicherung',
+  neustart: 'Neustart',
   unterweisungen: 'Schulungen',
   zufriedenheit: 'Umfrage',
   bewerber: 'Bewerber',

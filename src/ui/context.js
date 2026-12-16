@@ -150,7 +150,7 @@ const NAV_ORDER = {
   finanzen: ['fakturierung', 'einkauf', 'kassenbuch', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'controlling', 'rentabilitaet'],
   vertrieb: ['vertrieb', 'empfehlungen', 'ausschreibungen'],
   ki: ['assistenz', 'automationen', 'chat', 'posteingang', 'anleitung'],
-  verwaltung: ['rules', 'berechtigungen', 'aenderungen', 'datenschutz', 'system', 'sicherung'],
+  verwaltung: ['rules', 'berechtigungen', 'aenderungen', 'datenschutz', 'system', 'sicherung', 'neustart'],
 }
 const SECTION_OF_VIEW = Object.fromEntries(Object.entries(NAV_ORDER).flatMap(([s, ids]) => ids.map((id) => [id, s])))
 /** Menü-Abschnitt einer Ansicht: die zentrale Ordnung zuerst, dann der Abschnitt der Ansicht, dann ihre Gruppe. */
