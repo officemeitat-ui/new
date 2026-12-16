@@ -143,11 +143,7 @@ def main(quelle, nur=None):
 
     teilenbilder(quelle)
 
-    # Symbole: favicon.ico (16, 32, 48) und Symbol für Apple-Geräte aus dem App-Symbol
-    assets = os.path.join(os.path.dirname(ZIEL), '..', 'assets')
-    Image.open(os.path.join(assets, 'cleanos-app-192.png')).convert('RGBA').save(os.path.join(ZIEL, 'favicon.ico'), sizes=[(16, 16), (32, 32), (48, 48)])
-    Image.open(os.path.join(assets, 'cleanos-apple-touch.png')).save(os.path.join(ZIEL, 'apple-touch-icon.png'), optimize=True)
-    Image.open(os.path.join(assets, 'cleanos-app-192.png')).save(os.path.join(ZIEL, 'icon-192.png'), optimize=True)
+    # Symbole (favicon.ico, icon.svg, icon-192.png, apple-touch-icon.png): node website/werkzeug/symbole.mjs
 
     with open(os.path.join(ZIEL, 'bilder.json'), 'w', encoding='utf-8') as f:
         json.dump(info, f, ensure_ascii=False, indent=2)

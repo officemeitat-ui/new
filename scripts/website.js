@@ -6,20 +6,23 @@
 //
 // Was beim Bau passiert (alles ohne zusätzliche Pakete außer esbuild zum Minimieren des CSS):
 // - Seiten aus website/seiten/ in die Vorlage website/vorlage/seite.html setzen,
-//   Platzhalter {{firma.…}}, {{seite.…}}, {{symbol:…}}, {{baustein:…}}, {{> teil}} und <bild …> ersetzen.
+//   Platzhalter {{firma.…}}, {{seite.…}}, {{symbol:…}}, {{baustein:…}}, {{> teil}}, <bild …> und <grafik …> ersetzen.
 // - CSS minimieren und in jede Seite einbetten (keine zusätzliche Anfrage); sein Hash kommt in die
 //   Content-Security-Policy, so ist kein anderes Stylesheet und kein Skript erlaubt.
 // - Bilder und Schrift (Open Sans, selbst ausgeliefert, nichts von Google) mit Inhalts-Hash im Namen
-//   kopieren (ein Jahr cachebar), Fotos als AVIF mit WebP als Rückfall.
+//   kopieren (ein Jahr cachebar), Fotos als AVIF mit WebP als Rückfall. Dateinamen und Alt-Texte der Fotos
+//   aus website/bildtexte.json, eigene Grafiken als SVG aus scripts/website-grafiken.js.
 // - .htaccess (HTTPS, Weiterleitungen der alten WordPress-Adressen, Cache, Kompression, Sicherheit),
-//   sitemap.xml, robots.txt und das Formular (anfrage.php mit privat/einstellungen.php).
+//   sitemap.xml (mit Fotos je Seite und echtem Änderungsdatum), robots.txt und das Formular (anfrage.php mit privat/einstellungen.php).
 import { createHash } from 'node:crypto'
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { createServer } from 'node:http'
 import { dirname, extname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { symbol } from '../website/vorlage/symbole.js'
+import { GRAFIK_FASSUNGEN, GRAFIKEN, grafikSvg, svgMasse } from './website-grafiken.js'
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
 export const QUELLE = join(root, 'website')
@@ -82,6 +85,7 @@ export function ladeQuellen(quelle = QUELLE) {
     firma,
     leistungen: json('leistungen.json'),
     bilder: json('bilder/bilder.json'),
+    bildtexte: json('bildtexte.json'),
     css: readFileSync(join(quelle, 'vorlage', 'stil.css'), 'utf8'),
     vorlage: readFileSync(join(quelle, 'vorlage', 'seite.html'), 'utf8'),
     teile,
@@ -91,15 +95,25 @@ export function ladeQuellen(quelle = QUELLE) {
 
 // ---------- Bausteine ----------
 
-/** Bilder mit Hash im Namen: { 'start-640.avif': 'bilder/start-640.1a2b3c4d.avif', … } */
-export function bilderPlan(quelle) {
+/** Symbole der Website (aus werkzeug/symbol.svg, siehe werkzeug/symbole.mjs): ohne Hash im Stammordner */
+export const SYMBOLE = ['favicon.ico', 'icon.svg', 'icon-192.png', 'apple-touch-icon.png']
+
+/** Bilder mit Hash im Namen: { 'held-wischen-640.avif': 'bilder/unterhaltsreinigung-buero-boden-wischen-640.1a2b3c4d.avif', … }
+ *  Der Name auf der Website kommt aus bildtexte.json → datei (sprechend, für die Google-Bildersuche). */
+export function bilderPlan(quelle, bildtexte = {}) {
   const dir = join(quelle, 'bilder')
-  const fest = new Set(['bilder.json', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png'])
+  const fest = new Set(['bilder.json', ...SYMBOLE])
   const plan = {}
   for (const d of dateienIn(dir)) {
     if (fest.has(d)) continue
     const ext = extname(d)
-    plan[d] = `bilder/${d.slice(0, -ext.length)}.${hash8(readFileSync(join(dir, d)))}${ext}`
+    const m = /^(.+?)(-\d+)?$/.exec(d.slice(0, -ext.length))
+    // Vorschaubild zum Teilen: Name des Fotos, aus dem es geschnitten ist (teilen-glas → glasfassade-reinigen-seil-vorschau)
+    const teilen = /^teilen(?:-(.+))?$/.exec(m[1])
+    const vonFoto = teilen && bildtexte[teilen[1] ? `held-${teilen[1]}` : 'held-start']?.datei
+    const name = vonFoto ? `${vonFoto}-vorschau` : bildtexte[m[1]]?.datei || m[1]
+    if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`bildtexte.json → ${m[1]}.datei: „${name}“ nur Kleinbuchstaben, Ziffern und Bindestrich`)
+    plan[d] = `bilder/${name}${m[2] || ''}.${hash8(readFileSync(join(dir, d)))}${ext}`
   }
   return plan
 }
@@ -137,7 +151,9 @@ export const GROESSEN_KOPF = '(max-width: 760px) 250vw, (max-width: 1100px) and 
 export function bildHtml(ctx, attr) {
   const info = ctx.bilder[attr.name]
   if (!info) throw new Error(`<bild name="${attr.name}">: unbekanntes Bild (website/bilder/bilder.json)`)
-  if (attr.alt == null) throw new Error(`<bild name="${attr.name}">: alt fehlt (leer lassen nur bei reiner Zierde: alt="")`)
+  // alt="" = reine Zierde; ohne alt gilt der Text aus bildtexte.json
+  const alt = attr.alt ?? ctx.bildtexte?.[attr.name]?.alt
+  if (alt == null) throw new Error(`<bild name="${attr.name}">: alt fehlt (in website/bildtexte.json eintragen; leer nur bei reiner Zierde: alt="")`)
   const [vb, vh] = info.verhaeltnis
   const breiten = info.breiten
   const mitte = breiten[Math.min(1, breiten.length - 1)]
@@ -146,8 +162,44 @@ export function bildHtml(ctx, attr) {
   const set = (ext) => breiten.map((b) => `${bildPfad(ctx, `${attr.name}-${b}.${ext}`)} ${b}w`).join(', ')
   const laden = 'sofort' in attr ? ' fetchpriority="high"' : ' loading="lazy"'
   const klasse = attr.klasse ? ` class="${esc(attr.klasse)}"` : ''
-  const img = `<img src="${bildPfad(ctx, `${attr.name}-${mitte}.webp`)}" srcset="${set('webp')}" sizes="${esc(sizes)}" width="${mitte}" height="${hoehe}" alt="${esc(attr.alt)}"${laden} decoding="async"${klasse}>`
+  const img = `<img src="${bildPfad(ctx, `${attr.name}-${mitte}.webp`)}" srcset="${set('webp')}" sizes="${esc(sizes)}" width="${mitte}" height="${hoehe}" alt="${esc(alt)}"${laden} decoding="async"${klasse}>`
   return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${esc(sizes)}">${img}</picture>`
+}
+
+/** Grafiken aus scripts/website-grafiken.js: { name: { breit: { pfad, b, h, svg }, schmal: { … } } } */
+export function grafikPlan() {
+  const plan = {}
+  for (const name of Object.keys(GRAFIKEN)) {
+    plan[name] = {}
+    for (const fassung of Object.keys(GRAFIK_FASSUNGEN)) {
+      const svg = grafikSvg(name, fassung)
+      const [b, h] = svgMasse(svg)
+      plan[name][fassung] = { pfad: `grafiken/${name}${fassung === 'breit' ? '' : `-${fassung}`}.${hash8(svg)}.svg`, b, h, svg }
+    }
+  }
+  return plan
+}
+
+/** <grafik name="…"> → <figure> mit Handy- und PC-Fassung, Alt-Text, Bildunterschrift und Quelle; mit "tabelle" auch die Zahlen */
+export function grafikHtml(ctx, attr) {
+  const g = GRAFIKEN[attr.name]
+  const p = ctx.grafiken?.[attr.name]
+  if (!g || !p) throw new Error(`<grafik name="${attr.name}">: unbekannte Grafik (scripts/website-grafiken.js)`)
+  const { breit, schmal } = p
+  const quelle = g.quelle ? ` <span class="quelle">Quelle: <a href="${esc(g.quelle[1])}">${esc(g.quelle[0])}</a></span>` : ''
+  const tabelle = 'tabelle' in attr && g.tabelle ? `\n<details class="zahlen"><summary>Die Werte als Tabelle</summary>${g.tabelle()}</details>` : ''
+  return `<figure class="grafik"><picture><source media="(max-width: 640px)" srcset="/${schmal.pfad}" width="${schmal.b}" height="${schmal.h}"><img src="/${breit.pfad}" width="${breit.b}" height="${breit.h}" alt="${esc(g.alt)}" loading="lazy" decoding="async"></picture><figcaption>${esc(g.unterschrift)}${quelle}</figcaption></figure>${tabelle}`
+}
+
+/** Grafiken einer Seite als ImageObject (eigene Werke: Urheber und Rechte bei Cleanos) */
+function grafikDaten(ctx, seite) {
+  const { firma } = ctx
+  return [...seite.html.matchAll(/<grafik\s+name="([^"]+)"/g)].map(([, name]) => {
+    const g = GRAFIKEN[name]
+    const { pfad, b, h } = ctx.grafiken[name].breit
+    const url = `${firma.domain}/${pfad}`
+    return { '@type': 'ImageObject', contentUrl: url, url, name: g.titel, caption: g.unterschrift, description: g.alt, width: b, height: h, encodingFormat: 'image/svg+xml', creator: { '@type': 'Organization', name: firma.name, url: `${firma.domain}/` }, creditText: firma.name, copyrightNotice: `© ${firma.name}` }
+  })
 }
 
 function attribute(text) {
@@ -213,7 +265,7 @@ function bausteine(ctx, seite) {
   const aktiv = (key) => (seite.meta.nav === key ? ' aria-current="page"' : '')
   const karte = (l) => {
     const bild = l.bild
-      ? bildHtml(ctx, { name: l.bild, alt: '', groessen: '(min-width: 1150px) 360px, (min-width: 700px) 45vw, 100vw' })
+      ? bildHtml(ctx, { name: l.bild, groessen: '(min-width: 1150px) 360px, (min-width: 700px) 45vw, 100vw' })
       : `<div class="bildersatz">${symbol(l.symbol)}</div>`
     return `<article class="karte">${bild}<div class="inhalt"><h3>${esc(l.titel)}</h3><p>${esc(l.kurz)}</p><a class="mehr" href="${l.pfad}">Mehr erfahren<span class="unsichtbar"> über ${esc(l.titel)}</span>${symbol('pfeil')}</a></div></article>`
   }
@@ -231,6 +283,9 @@ function bausteine(ctx, seite) {
   ]
   const firmaKurz = { '@type': 'LocalBusiness', '@id': `${firma.domain}/#firma`, name: firma.name, telephone: firma.telefon, address: { '@type': 'PostalAddress', streetAddress: firma.adresse.strasse, postalCode: firma.adresse.plz, addressLocality: firma.adresse.ort, addressCountry: 'AT' } }
   const leistung = leistungen.find((l) => l.pfad === seite.url)
+  const [logoB, logoH] = ctx.bilder.logo.verhaeltnis
+  const logoBreite = Math.max(...ctx.bilder.logo.breiten)
+  const logoDaten = { '@type': 'ImageObject', url: `${firma.domain}${bildPfad(ctx, `logo-${logoBreite}.png`)}`, width: logoBreite, height: Math.round((logoBreite * logoH) / logoB) }
   const jsonld = []
   if (seite.meta.firmendaten) {
     const a = firma.adresse
@@ -241,8 +296,8 @@ function bausteine(ctx, seite) {
       name: firma.name,
       description: `${firma.slogan} in ${firma.einsatzgebiet}`,
       url: `${firma.domain}/`,
-      logo: `${firma.domain}${bildPfad(ctx, 'logo-480.png')}`,
-      image: `${firma.domain}${bildPfad(ctx, 'teilen.jpg')}`,
+      logo: logoDaten,
+      image: [`${firma.domain}${bildPfad(ctx, 'teilen.jpg')}`, fotoVoll(ctx, 'held-start')],
       telephone: firma.telefon,
       email: firma.email,
       address: { '@type': 'PostalAddress', streetAddress: a.strasse, postalCode: a.plz, addressLocality: a.ort, addressCountry: 'AT' },
@@ -269,6 +324,7 @@ function bausteine(ctx, seite) {
       serviceType: leistung.titel,
       description: seite.meta.beschreibung,
       url: `${firma.domain}${leistung.pfad}`,
+      image: fotoVoll(ctx, heldName(seite)),
       provider: firmaKurz,
       areaServed: gebiet.length ? gebiet : firma.einsatzgebiet,
     })
@@ -285,9 +341,9 @@ function bausteine(ctx, seite) {
       dateModified: artikel.geaendert || artikel.veroeffentlicht,
       inLanguage: 'de-AT',
       mainEntityOfPage: `${firma.domain}${seite.url}`,
-      image: `${firma.domain}${bildPfad(ctx, teilenDatei(ctx, seite))}`,
+      image: [fotoVoll(ctx, heldName(seite)), `${firma.domain}${bildPfad(ctx, teilenDatei(ctx, seite))}`, ...grafikDaten(ctx, seite)],
       author: { '@type': 'Organization', '@id': `${firma.domain}/#firma`, name: firma.name, url: `${firma.domain}/` },
-      publisher: { '@type': 'Organization', name: firma.name, logo: { '@type': 'ImageObject', url: `${firma.domain}${bildPfad(ctx, 'logo-480.png')}` } },
+      publisher: { '@type': 'Organization', name: firma.name, logo: logoDaten },
     })
   }
   const pfad = breadcrumb()
@@ -317,13 +373,13 @@ function bausteine(ctx, seite) {
       const [k, g] = ctx.bilder.logo.breiten
       return `<img src="${bildPfad(ctx, `logo-${k}.png`)}" srcset="${bildPfad(ctx, `logo-${k}.png`)} ${k}w, ${bildPfad(ctx, `logo-${g}.png`)} ${g}w" sizes="(max-width: 760px) 150px, 240px" width="240" height="${Math.round((240 * h) / b)}" alt="${esc(firma.kurzname)} – ${esc(firma.slogan)}" fetchpriority="high">`
     },
-    // großes Foto oben auf der Seite (website/bilder/bilder.json, Name im Kopf der Seite: "held"); nur Zierde, daher alt=""
+    // großes Foto oben auf der Seite (website/bilder/bilder.json, Name im Kopf der Seite: "held"); alt aus bildtexte.json
     heldBild: () => {
       const name = seite.meta.held ?? 'held-wasser'
       // "heldFokus": "rechts" – am Handy (schmaler Ausschnitt) den rechten Teil des Fotos zeigen
       const fokus = seite.meta.heldFokus ?? HELD_FOKUS[name]
       const klasse = fokus ? `fokus-${fokus}` : ''
-      return name ? bildHtml(ctx, { name, alt: '', groessen: GROESSEN_KOPF, sofort: '', klasse }) : ''
+      return name ? bildHtml(ctx, { name, groessen: GROESSEN_KOPF, sofort: '', klasse }) : ''
     },
     heldKnopf: () => {
       if (seite.meta.heldKnopf === false) return ''
@@ -507,7 +563,6 @@ export function feinsatz(html) {
   return html.slice(0, start) + teile.join('')
 }
 
-/** Vorschaubild beim Teilen: das Foto oben auf der Seite (held-glas → teilen-glas.jpg), sonst teilen.jpg */
 /** Ratgeber-Artikel (Seiten mit "artikel" im Kopf), sortiert nach artikel.nr */
 export function artikelListe(ctx) {
   return ctx.seiten.filter((s) => s.meta.artikel).sort((a, b) => (a.meta.artikel.nr ?? 99) - (b.meta.artikel.nr ?? 99))
@@ -535,10 +590,26 @@ export function fragenAus(html) {
   return fragen
 }
 
+/** Foto oben auf der Seite (Startseite: held-start) */
+const heldName = (seite) => (seite.url === '/' ? 'held-start' : seite.meta.held ?? 'held-wasser')
+
+/** Vorschaubild beim Teilen: aus dem Foto oben auf der Seite (held-glas → teilen-glas.jpg), sonst teilen.jpg */
 function teilenDatei(ctx, seite) {
-  const held = seite.url === '/' ? null : seite.meta.held ?? 'held-wasser'
-  const datei = held ? `teilen-${held.replace(/^held-/, '')}.jpg` : 'teilen.jpg'
+  const held = heldName(seite)
+  const datei = held === 'held-start' ? 'teilen.jpg' : `teilen-${held.replace(/^held-/, '')}.jpg`
   return ctx.plan[datei] ? datei : 'teilen.jpg'
+}
+
+/** Alt-Text des Vorschaubilds: der des Fotos, aus dem es geschnitten ist */
+function teilenAlt(ctx, seite) {
+  const datei = teilenDatei(ctx, seite)
+  return ctx.bildtexte?.[datei === 'teilen.jpg' ? 'held-start' : `held-${datei.slice(7, -4)}`]?.alt
+}
+
+/** größte Fassung eines Fotos (WebP) als volle Adresse, für strukturierte Daten */
+function fotoVoll(ctx, name) {
+  const info = ctx.bilder[name]
+  return `${ctx.firma.domain}${bildPfad(ctx, `${name}-${Math.max(...info.breiten)}.${info.nurPng ? 'png' : 'webp'}`)}`
 }
 
 export function rendereSeite(ctx, seite) {
@@ -555,10 +626,12 @@ export function rendereSeite(ctx, seite) {
     vollerTitel: seite.meta.vollerTitel || `${seite.meta.titel} | ${firma.name}`,
     robots: seite.meta.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large',
     teilenBild: `${firma.domain}${bildPfad(ctx, teilenDatei(ctx, seite))}`,
+    teilenAlt: teilenAlt(ctx, seite),
   }
   const b = bausteine(ctx, s)
   let html = teileEinsetzen(ctx.vorlage.replace('{{inhalt}}', () => seite.html), ctx.teile)
   html = html.replace(/<bild\s([^>]*)>/g, (_, a) => bildHtml(ctx, attribute(a)))
+  html = html.replace(/<grafik\s([^>]*)>/g, (_, a) => grafikHtml(ctx, attribute(a)))
   html = html.replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (_, ausdruck) => {
     if (ausdruck.startsWith('symbol:')) return symbol(ausdruck.slice(7))
     if (ausdruck.startsWith('baustein:')) {
@@ -628,6 +701,7 @@ ErrorDocument 404 /404.html
 AddType image/avif .avif
 AddType image/webp .webp
 AddType font/woff2 .woff2
+AddType image/svg+xml .svg
 AddCharset utf-8 .html .xml .txt
 
 <IfModule mod_rewrite.c>
@@ -656,22 +730,22 @@ ${nurHier.join('\n')}
   <FilesMatch "\\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "\\.[0-9a-f]{8}\\.(avif|webp|png|jpg|woff2)$">
+  <FilesMatch "\\.[0-9a-f]{8}\\.(avif|webp|png|jpg|svg|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "^(favicon\\.ico|apple-touch-icon\\.png|icon-192\\.png)$">
+  <FilesMatch "^(favicon\\.ico|icon\\.svg|apple-touch-icon\\.png|icon-192\\.png)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
 </IfModule>
 
-# komprimiert ausliefern (HTML und Text; Bilder sind schon komprimiert)
+# komprimiert ausliefern (HTML, Text und SVG; Fotos sind schon komprimiert)
 <IfModule mod_brotli.c>
-  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml application/xml image/x-icon
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml application/xml image/x-icon image/svg+xml
 </IfModule>
 <IfModule !mod_brotli.c>
   <IfModule mod_deflate.c>
     <IfModule mod_filter.c>
-      AddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml image/x-icon
+      AddOutputFilterByType DEFLATE text/html text/plain text/xml application/xml image/x-icon image/svg+xml
     </IfModule>
   </IfModule>
 </IfModule>
@@ -749,22 +823,57 @@ export function llmsTxt({ firma, leistungen, seiten }, datum) {
   ].join('\n')
 }
 
-function sitemapFuer(firma, seiten, datum) {
+/** Bilder einer gebauten Seite für die Bild-Sitemap: alle Fotos und Grafiken im Inhalt (<main>) mit Beschreibung,
+ *  jeweils die größte Datei aus srcset. Zierbilder (alt="") und Logo/Fuß bleiben draußen. */
+export function bilderDerSeite(html) {
+  const main = html.split('<main')[1]?.split('</main>')[0] || ''
+  const urls = []
+  for (const [img] of main.matchAll(/<img\s[^>]*>/g)) {
+    if (/\salt=""/.test(img)) continue
+    const srcset = /\ssrcset="([^"]+)"/.exec(img)?.[1]
+    const kandidaten = srcset ? srcset.split(',').map((t) => t.trim().split(/\s+/)).map(([u, w]) => [u, parseInt(w, 10) || 0]) : []
+    const url = kandidaten.sort((a, b) => b[1] - a[1])[0]?.[0] || /\ssrc="([^"]+)"/.exec(img)?.[1]
+    if (url && !urls.includes(url)) urls.push(url)
+  }
+  return urls
+}
+
+/** Datum der letzten inhaltlichen Änderung: bei Ratgebern "geaendert"/"veroeffentlicht", sonst der letzte
+ *  Git-Commit der Seitendatei (ohne Git: Tag des Baus). Google wertet lastmod nur, wenn es stimmt. */
+function geaendertAm(quelle, seite, datum) {
+  const a = seite.meta.artikel
+  if (a) return a.geaendert || a.veroeffentlicht
+  const git = (...args) => execFileSync('git', [...args, '--', join('seiten', seite.datei)], { cwd: quelle, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+  try {
+    // noch nicht eingecheckte Änderung: zählt ab heute
+    if (git('status', '--porcelain')) return datum
+    const tag = git('log', '-1', '--format=%cs')
+    return /^\d{4}-\d{2}-\d{2}$/.test(tag) ? tag : datum
+  } catch {
+    return datum
+  }
+}
+
+function sitemapFuer(firma, seiten, datum, quelle, bilderJeSeite = {}) {
   const urls = seiten
     .filter((s) => !s.meta.noindex && s.url !== '/404.html')
-    .map((s) => `<url><loc>${esc(firma.domain + s.url)}</loc><lastmod>${datum}</lastmod><priority>${s.url === '/' ? '1.0' : s.meta.prioritaet || '0.7'}</priority></url>`)
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+    .map((s) => {
+      const bilder = (bilderJeSeite[s.url] || []).map((u) => `<image:image><image:loc>${esc(firma.domain + u)}</image:loc></image:image>`).join('')
+      return `<url><loc>${esc(firma.domain + s.url)}</loc><lastmod>${geaendertAm(quelle, s, datum)}</lastmod><priority>${s.url === '/' ? '1.0' : s.meta.prioritaet || '0.7'}</priority>${bilder}</url>`
+    })
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.join('\n')}\n</urlset>\n`
 }
 
 // ---------- Bau ----------
 
 export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise = false, datum = new Date().toISOString().slice(0, 10) } = {}) {
   const q = ladeQuellen(quelle)
-  const plan = bilderPlan(quelle)
+  const plan = bilderPlan(quelle, q.bildtexte)
   const schriften = schriftPlan(quelle)
   const cssMin = await minimiereCss(schriftenEinsetzen(q.css, schriften))
   const cssHash = `sha256-${createHash('sha256').update(cssMin).digest('base64')}`
-  const ctx = { ...q, plan, schriften, cssMin }
+  const grafiken = grafikPlan()
+  const ctx = { ...q, plan, schriften, cssMin, grafiken }
 
   rmSync(ziel, { recursive: true, force: true })
   mkdirSync(ziel, { recursive: true })
@@ -776,23 +885,26 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
 
   const offen = new Map()
   const seiten = []
+  const bilderJeSeite = {}
   for (const seite of q.seiten) {
     const html = rendereSeite(ctx, seite)
     const datei = dateiVon(seite.url)
     schreibe(datei, html)
+    bilderJeSeite[seite.url] = bilderDerSeite(html)
     seiten.push({ url: seite.url, datei, bytes: Buffer.byteLength(html), gzip: gzipSync(html).length })
     for (const m of html.matchAll(PLATZHALTER)) offen.set(m[0], [...(offen.get(m[0]) || []), seite.url])
   }
 
   mkdirSync(join(ziel, 'bilder'), { recursive: true })
   for (const [von, nach] of Object.entries(plan)) copyFileSync(join(quelle, 'bilder', von), join(ziel, ...nach.split('/')))
-  for (const d of ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png']) copyFileSync(join(quelle, 'bilder', d), join(ziel, d))
+  for (const d of SYMBOLE) copyFileSync(join(quelle, 'bilder', d), join(ziel, d))
+  for (const fassungen of Object.values(grafiken)) for (const { pfad, svg } of Object.values(fassungen)) schreibe(pfad, svg)
   mkdirSync(join(ziel, 'schrift'), { recursive: true })
   for (const [von, nach] of Object.entries(schriften)) copyFileSync(join(quelle, 'schrift', von), join(ziel, ...nach.split('/')))
   copyFileSync(join(quelle, 'schrift', 'OFL.txt'), join(ziel, 'schrift', 'OFL.txt'))
 
   schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain, bewertung: googleBewertung(q.firma) }))
-  schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum))
+  schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum, quelle, bilderJeSeite))
   const llms = llmsTxt(q, datum)
   for (const m of llms.matchAll(PLATZHALTER)) offen.set(m[0], [...(offen.get(m[0]) || []), '/llms.txt'])
   schreibe('llms.txt', llms)
@@ -818,7 +930,7 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
 
 // ---------- Vorschau ----------
 
-const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.woff2': 'font/woff2' }
+const TYPEN = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.avif': 'image/avif', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ico': 'image/x-icon', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' }
 
 export function vorschauServer(ziel = ZIEL) {
   return createServer((req, res) => {
@@ -841,7 +953,7 @@ export function vorschauServer(ziel = ZIEL) {
       datei = join(ziel, '404.html')
     }
     // Text komprimiert wie am Webspace (.htaccess: Brotli bzw. Deflate), damit Messungen in der Vorschau stimmen
-    const text = /\.(html|xml|txt)$/.test(datei) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')
+    const text = /\.(html|xml|txt|svg)$/.test(datei) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')
     const kopf = { 'content-type': TYPEN[extname(datei)] || 'application/octet-stream', 'cache-control': 'no-store', ...(text ? { 'content-encoding': 'gzip', vary: 'Accept-Encoding' } : {}) }
     res.writeHead(status, kopf).end(text ? gzipSync(readFileSync(datei)) : readFileSync(datei))
   })

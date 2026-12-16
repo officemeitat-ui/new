@@ -11,6 +11,7 @@ import { adresseVon, baue, bewertungsLink, dateiVon, googleBewertung, einstellun
 import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
 import { karteHtml, qrPng, qrRaster, qrSvg } from '../scripts/website-bewertung.js'
 import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
+import { GRAFIKEN, grafikSvg, textBreite } from '../scripts/website-grafiken.js'
 
 const root = join(fileURLToPath(new URL('.', import.meta.url)), '..')
 let ziel
@@ -72,6 +73,106 @@ test('Website: keine fremden Quellen, kein Skript, kein style-Attribut, Bilder m
     for (const img of h.match(/<img [^>]+>/g) || []) {
       assert.match(img, / width="\d+" height="\d+"/, `${url}: ${img}`)
       assert.match(img, / alt="/, `${url}: ${img}`)
+    }
+  }
+})
+
+test('Website: Bilder für Google Bilder – Alt-Text und sprechender Dateiname je Foto', () => {
+  const bilder = JSON.parse(readFileSync(join(QUELLE, 'bilder', 'bilder.json'), 'utf8'))
+  const texte = JSON.parse(readFileSync(join(QUELLE, 'bildtexte.json'), 'utf8'))
+  const dateien = []
+  for (const name of Object.keys(bilder)) {
+    const t = texte[name]
+    assert.ok(t?.alt?.length >= 10 && t.alt.length <= 125, `${name}: Alt-Text fehlt oder zu lang`)
+    assert.match(t.datei, /^[a-z0-9]+(-[a-z0-9]+)+$/, `${name}: Dateiname`)
+    assert.ok(!dateien.includes(t.datei), `${name}: Dateiname doppelt`)
+    dateien.push(t.datei)
+  }
+  // Fotos im Inhalt beschreiben, was zu sehen ist; nur das Rasenbild im Fuß ist reiner Schmuck
+  for (const { url } of ergebnis.seiten) {
+    const main = html(url).split('<main')[1].split('</main>')[0]
+    for (const img of main.match(/<img [^>]+>/g) || []) assert.doesNotMatch(img, / alt=""/, `${url}: ${img}`)
+  }
+  assert.match(html('/'), /<img [^>]*gebaeudereinigung-reinigungskraefte-eingang-[^>]*alt="[^"]{10,}"/)
+})
+
+test('Website: Vorschau in Google und beim Teilen – Symbol, Bildbeschreibung, Bilder in den Daten', () => {
+  const vorhanden = new Set(alle(ziel))
+  for (const d of ['favicon.ico', 'icon.svg', 'icon-192.png', 'apple-touch-icon.png']) assert.ok(vorhanden.has(d), d)
+  // favicon.ico mit 16, 32 und 48 px (Google: Vielfaches von 48), SVG ohne style (CSP) und ohne Schrift
+  const ico = readFileSync(join(ziel, 'favicon.ico'))
+  assert.deepEqual([0, 1, 2].map((i) => ico[6 + 16 * i]).sort((a, b) => a - b), [16, 32, 48])
+  const svg = readFileSync(join(ziel, 'icon.svg'), 'utf8')
+  assert.doesNotMatch(svg, /style|<text|<script/)
+  for (const { url } of ergebnis.seiten) {
+    const h = html(url)
+    assert.match(h, /<link rel="icon" href="\/favicon\.ico" sizes="48x48">\n<link rel="icon" href="\/icon\.svg" type="image\/svg\+xml">/, url)
+    const alt = h.match(/<meta property="og:image:alt" content="([^"]+)">/)?.[1]
+    assert.ok(alt?.length >= 10, `${url}: og:image:alt`)
+    assert.ok(h.includes(`<meta name="twitter:image:alt" content="${alt}">`), `${url}: twitter:image:alt`)
+  }
+  const daten = (url) => [...html(url).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]))
+  const firma = daten('/').find((d) => d['@type'] === 'LocalBusiness')
+  assert.equal(firma.logo['@type'], 'ImageObject')
+  assert.ok(firma.logo.width >= 112 && firma.logo.height >= 112)
+  assert.ok(Array.isArray(firma.image) && firma.image.every((u) => u.startsWith('https://www.cleanos.at/bilder/')))
+  assert.match(daten('/leistungen/winterdienst/').find((d) => d['@type'] === 'Service').image, /\/bilder\/winterdienst-traktor-schneepflug-1920\.[0-9a-f]{8}\.webp$/)
+  const artikel = daten('/ratgeber/reinigungsarten/').find((d) => d['@type'] === 'Article')
+  const adressen = artikel.image.map((u) => (typeof u === 'string' ? u : u.contentUrl))
+  assert.ok(adressen.length >= 2 && adressen.every((u) => vorhanden.has(u.replace('https://www.cleanos.at/', ''))))
+})
+
+test('Website: eigene Grafiken in den Ratgebern – Handy und PC, Alt-Text, Quelle, Bilddaten', () => {
+  const vorhanden = new Set(alle(ziel))
+  const sm = readFileSync(join(ziel, 'sitemap.xml'), 'utf8')
+  const seiten = {
+    'oenorm-d-2050-flaeche-pro-stunde': '/ratgeber/reinigungsqualitaet/',
+    'rechenbeispiel-bueroreinigung-300-m2': '/ratgeber/kosten-gebaeudereinigung/',
+    'raeumpflicht-gehsteig-skizze': '/ratgeber/raeum-und-streupflicht/',
+    'reinigungsarten-wie-oft': '/ratgeber/reinigungsarten/',
+  }
+  assert.deepEqual(Object.keys(GRAFIKEN).sort(), Object.keys(seiten).sort())
+  for (const [name, url] of Object.entries(seiten)) {
+    const h = html(url)
+    const fig = h.match(new RegExp(`<figure class="grafik"><picture><source media="\\(max-width: 640px\\)" srcset="/(grafiken/${name}-schmal\\.[0-9a-f]{8}\\.svg)" width="360" height="\\d+"><img src="/(grafiken/${name}\\.[0-9a-f]{8}\\.svg)" width="720" height="\\d+" alt="([^"]{40,})" loading="lazy" decoding="async"></picture><figcaption>`))
+    assert.ok(fig, `${url}: Grafik ${name}`)
+    for (const d of [fig[1], fig[2]]) {
+      assert.ok(vorhanden.has(d), d)
+      const svg = readFileSync(join(ziel, d), 'utf8')
+      // als Bild ohne Skript und ohne style (CSP), mit Titel und Beschreibung, Herkunft im Bild
+      assert.doesNotMatch(svg, /<script|style=|<style|href=/, d)
+      assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 \d+ \d+"[^>]*><title>[^<]+<\/title><desc>[^<]+<\/desc>/, d)
+      assert.match(svg, /Quelle: [^<]{10,}<\/text>/, d)
+      assert.match(svg, /cleanos\.at<\/text>/, d)
+    }
+    assert.ok(sm.includes(`<image:loc>https://www.cleanos.at/${fig[2]}</image:loc>`), `${name} in der Sitemap`)
+    const artikel = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((d) => d['@type'] === 'Article')
+    const bild = artikel.image.find((i) => i.contentUrl === `https://www.cleanos.at/${fig[2]}`)
+    assert.ok(bild, `${url}: ImageObject`)
+    assert.equal(bild.creator.name, 'Cleanos GmbH')
+    assert.ok(bild.creditText && bild.copyrightNotice && bild.caption && bild.width === 720)
+  }
+  // Zahlen auch als Tabelle (für Screenreader und KI-Suchen) und genau dieselben wie im Bild
+  const q = html('/ratgeber/reinigungsqualitaet/')
+  assert.match(q, /<details class="zahlen"><summary>Die Werte als Tabelle<\/summary><table class="tabelle">/)
+  const svg = grafikSvg('oenorm-d-2050-flaeche-pro-stunde')
+  for (const w of ['180', '250', '450', '60', '90', '120', '65', '140', '200']) {
+    assert.ok(svg.includes(`>${w}\u00a0m²<`), `Grafik: ${w}`)
+    assert.ok(q.includes(`<td>${w}&nbsp;m²</td>`), `Tabelle: ${w}`)
+  }
+  // Rechenbeispiel stimmt: 300 m² ÷ 180 m²/h = 100 min; × 2 je Woche × 52/12 ≈ 14 h
+  assert.equal((300 / 180) * 60, 100)
+  assert.equal(Math.round(((100 * 2 * 52) / 12 / 60) * 10) / 10, 14.4)
+  // keine Beschriftung ragt aus dem Bild (geschätzte Breite, Arial-Maße mit Reserve)
+  for (const name of Object.keys(GRAFIKEN)) {
+    for (const fassung of ['breit', 'schmal']) {
+      const s = grafikSvg(name, fassung)
+      const b = Number(/viewBox="0 0 (\d+)/.exec(s)[1])
+      for (const [, x, gr, fett, anker, t] of s.matchAll(/<text x="([\d.]+)" y="[\d.]+" font-size="([\d.]+)"( font-weight="700")?[^>]*?(?: text-anchor="(\w+)")?>([^<]*)<\/text>/g)) {
+        const w = textBreite(t.replace(/&amp;/g, '&'), Number(gr), !!fett)
+        const links = anker === 'end' ? x - w : anker === 'middle' ? x - w / 2 : Number(x)
+        assert.ok(links >= 0 && links + w <= b + 0.5, `${name} (${fassung}): „${t}“ ragt hinaus`)
+      }
     }
   }
 })
@@ -147,14 +248,14 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
   for (const { url } of ergebnis.seiten) {
     const h = html(url)
     // ganzes Logo (mit Unterzeile) oben, Schrift vorgeladen, großes Foto oben, Kontaktbereich mit Rasenfoto am Ende
-    assert.match(h, /<a class="marke"[^>]*><img src="\/bilder\/logo-240\.[0-9a-f]{8}\.png"[^>]*alt="Cleanos – Gebäudereinigung &amp; Facility Service"/, url)
+    assert.match(h, /<a class="marke"[^>]*><img src="\/bilder\/cleanos-logo-240\.[0-9a-f]{8}\.png"[^>]*alt="Cleanos – Gebäudereinigung &amp; Facility Service"/, url)
     assert.ok(h.includes(`<link rel="preload" href="/${schrift[1]}" as="font" type="font/woff2" crossorigin>`), `${url}: Schrift nicht vorgeladen`)
     assert.match(h, /<section class="(held|seitenkopf)">\s*<picture>/, `${url}: großes Foto oben`)
     assert.equal(h.match(/Wir freuen uns, von(?: |&nbsp;)Ihnen zu(?: |&nbsp;)hören!/g)?.length, 1, `${url}: Kontaktbereich am Ende`)
-    assert.match(h, /held-rasen-/, url)
+    assert.match(h, /gruenflaechenpflege-rasen-maehen-\d+\.[0-9a-f]{8}\.(avif|webp)/, url)
   }
   // Winterdienst: KI-Bild mit Räumtraktor oben, am Handy etwas rechts der Mitte; ohne eingeblendeten Fotonachweis
-  assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*held-winter-1280[^>]*class="fokus-rechts"/)
+  assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*winterdienst-traktor-schneepflug-1280[^>]*class="fokus-rechts"/)
   assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?57% 50%;? ?\}/)
   for (const url of ['/', '/leistungen/winterdienst/', '/ratgeber/raeum-und-streupflicht/']) {
     assert.doesNotMatch(html(url), /bildnachweis|creativecommons\.org/, url)
@@ -167,7 +268,7 @@ test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komp
   for (const s of ergebnis.seiten) assert.ok(s.gzip < 15000, `${s.url}: ${s.gzip} B komprimiert`)
   // Bild im sichtbaren Bereich: sofort und mit Vorrang, die übrigen erst beim Scrollen
   const start = html('/')
-  assert.match(start, /<img [^>]*held-start-1280[^>]*fetchpriority="high"/)
+  assert.match(start, /<img [^>]*gebaeudereinigung-reinigungskraefte-eingang-1280[^>]*fetchpriority="high"/)
   assert.ok((start.match(/loading="lazy"/g) || []).length >= 6)
   for (const d of alle(join(ziel, 'bilder'))) assert.ok(statSync(join(ziel, 'bilder', d)).size < 150000, `Bild zu groß: ${d}`)
 })
@@ -200,9 +301,19 @@ test('Website: .htaccess leitet alte WordPress-Adressen weiter, nur für die eig
 
 test('Website: sitemap.xml und robots.txt nur mit öffentlichen Seiten', () => {
   const sm = readFileSync(join(ziel, 'sitemap.xml'), 'utf8')
-  assert.match(sm, /<loc>https:\/\/www\.cleanos\.at\/<\/loc><lastmod>2026-12-07<\/lastmod>/)
+  // lastmod: echtes Änderungsdatum je Seite (Git bzw. Artikeldatum), nie in der Zukunft
+  const tage = [...sm.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1])
+  assert.ok(tage.length >= 20)
+  for (const t of tage) assert.ok(/^\d{4}-\d{2}-\d{2}$/.test(t) && t <= new Date().toISOString().slice(0, 10), t)
+  const { artikel } = leseSeite(readFileSync(join(QUELLE, 'seiten', 'ratgeber', 'raeum-und-streupflicht.html'), 'utf8'), 'x.html').meta
+  assert.match(sm, new RegExp(`raeum-und-streupflicht/</loc><lastmod>${artikel.geaendert || artikel.veroeffentlicht}</lastmod>`))
+  // Bilder je Seite in der Sitemap (Google Bilder), mit sprechenden Dateinamen
+  assert.match(sm, /xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1"/)
+  assert.match(sm, /<loc>https:\/\/www\.cleanos\.at\/leistungen\/winterdienst\/<\/loc>[^\n]*<image:loc>https:\/\/www\.cleanos\.at\/bilder\/winterdienst-traktor-schneepflug-1920\.[0-9a-f]{8}\.webp<\/image:loc>/)
+  assert.doesNotMatch(sm, /gruenflaechenpflege-rasen-maehen/, 'Schmuckbild im Fuß gehört nicht in die Sitemap')
   assert.match(sm, /leistungen\/winterdienst\//)
-  assert.doesNotMatch(sm, /danke|fehler|404|bewertung/)
+  const seitenLocs = [...sm.matchAll(/<url><loc>([^<]+)<\/loc>/g)].map((m) => m[1]).join('\n')
+  assert.doesNotMatch(seitenLocs, /danke|fehler|404|bewertung/)
   assert.match(sm, /ratgeber\/raeum-und-streupflicht\//)
   assert.match(readFileSync(join(ziel, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/www\.cleanos\.at\/sitemap\.xml/)
 })
@@ -287,10 +398,11 @@ test('Website: Anfrageformular auf jeder Leistungsseite, Leistung schon angehakt
   assert.deepEqual(haken(kontakt), [])
   // Vorschaubild beim Teilen: Foto der Seite, Startseite und Seiten ohne eigenes Foto wie bisher
   const og = (url) => html(url).match(/<meta property="og:image" content="[^"]*\/bilder\/([a-z-]+)\.[0-9a-f]{8}\.jpg">/)?.[1]
-  assert.equal(og('/'), 'teilen')
-  assert.equal(og('/leistungen/glas-und-fassadenreinigung/'), 'teilen-glas')
-  assert.equal(og('/kontakt/'), 'teilen-kontakt')
-  assert.equal(og('/impressum/'), 'teilen-wasser')
+  // (Dateiname wie das Foto, aus dem es geschnitten ist, mit -vorschau)
+  assert.equal(og('/'), 'gebaeudereinigung-reinigungskraefte-eingang-vorschau')
+  assert.equal(og('/leistungen/glas-und-fassadenreinigung/'), 'glasfassade-reinigen-seil-vorschau')
+  assert.equal(og('/kontakt/'), 'kontakt-telefon-headset-vorschau')
+  assert.equal(og('/impressum/'), 'fensterreinigung-abzieher-vorschau')
   assert.ok(kontakt.includes('<input type="hidden" name="seite" value="/kontakt/">'))
 })
 
@@ -369,7 +481,12 @@ test('Website: für KI-Suchen lesbar – Fragen, Artikel, Fakten und llms.txt', 
   assert.equal(art.headline, 'Räum- und Streupflicht für Hauseigentümer')
   assert.match(art.datePublished, /^\d{4}-\d{2}-\d{2}$/)
   assert.equal(art.publisher.name, 'Cleanos GmbH')
-  assert.match(html('/ratgeber/raeum-und-streupflicht/'), /Stand: <time datetime="2026-12-08">8\.(&nbsp;|\u00a0| )Dezember 2026<\/time>/)
+  // „Stand“ ist das letzte Änderungsdatum des Artikels
+  const { artikel: ra } = leseSeite(readFileSync(join(QUELLE, 'seiten', 'ratgeber', 'raeum-und-streupflicht.html'), 'utf8'), 'x.html').meta
+  const stand = ra.geaendert || ra.veroeffentlicht
+  const [jahr, monat, tag] = stand.split('-').map(Number)
+  const monatName = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][monat - 1]
+  assert.match(html('/ratgeber/raeum-und-streupflicht/'), new RegExp(`Stand: <time datetime="${stand}">${tag}\\.(&nbsp;|\u00a0| )${monatName} ${jahr}</time>`))
   for (const url of ['/', '/kontakt/']) assert.match(html(url), /href="\/ratgeber\/"/, url)
   for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsunternehmen-auswaehlen', 'reinigungsqualitaet']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
   assert.match(html('/'), /href="\/ratgeber\/raeum-und-streupflicht\/"/)

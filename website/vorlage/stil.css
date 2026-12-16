@@ -280,6 +280,17 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .daten dt { color: var(--leise); }
 .daten dd { margin: 0; }
 @media (max-width: 560px) { .daten { grid-template-columns: 1fr; gap: 0; } .daten dt { font-size: 0.9rem; margin-top: 0.65rem; } .daten dt:first-child { margin-top: 0; } }
+/* eigene Grafiken (scripts/website-grafiken.js): am Handy die schmale Fassung, nie größer als nötig */
+.grafik { margin: 2rem 0; }
+.grafik img { display: block; width: 100%; height: auto; border: 1px solid var(--linie); border-radius: var(--karte); }
+.grafik figcaption, .tabelle caption { margin: 0.6rem 0; font-size: 0.95rem; color: var(--leise); text-align: left; }
+.quelle { display: block; font-size: 0.85rem; }
+@media (max-width: 640px) { .grafik img { max-width: 27rem; } }
+.zahlen { margin: -1rem 0 2rem; }
+.zahlen summary { cursor: pointer; color: var(--blau); font-weight: 600; }
+.tabelle { border-collapse: collapse; width: 100%; }
+.tabelle th, .tabelle td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--linie); text-align: right; }
+.tabelle th[scope=row] { text-align: left; padding-left: 0; }
 .hinweis { border-left: 4px solid var(--gruen-dunkel); background: #eef6e2; padding: 1rem 1.25rem; border-radius: 0 var(--rand) var(--rand) 0; }
 
 /* Team: Name auf Blau bzw. Grün wie bisher */

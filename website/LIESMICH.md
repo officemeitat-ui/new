@@ -94,6 +94,28 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   `python3 website/werkzeug/bilder.py <Ordner der Originale>` laufen lassen (braucht Pillow). Ein neues
   Foto oben (`held-…`) bekommt dabei auch sein Vorschaubild zum Teilen (`teilen-….jpg`). Nur einzelne
   Bilder neu erzeugen: die Namen anhängen, z. B. `… <Ordner> held-winter winterdienst`.
+  Danach in `bildtexte.json` Alt-Text und Dateinamen eintragen (Pflicht, sonst bricht der Bau ab):
+  `"alt"` beschreibt in einem Satz, was zu sehen ist (keine Stockfotos als „unser Team“ ausgeben),
+  `"datei"` ist der Name, unter dem Google das Bild findet, klein und mit Bindestrichen, z. B.
+  `winterdienst-traktor-schneepflug` → `bilder/winterdienst-traktor-schneepflug-1280.<hash>.avif`.
+  Ein `alt` direkt am `<bild …>`-Tag geht vor; `alt=""` heißt reiner Schmuck (nur das Rasenbild im Fuß).
+- **Symbol (Favicon):** `werkzeug/symbol.svg` ist das Logozeichen ohne Schrift, damit es in den
+  Google-Ergebnissen und im Browser-Tab auch bei 16 px erkennbar bleibt. Nach einer Änderung
+  `node website/werkzeug/symbole.mjs` (braucht Playwright mit Chromium): schreibt `favicon.ico`
+  (16, 32, 48 px), `icon.svg`, `icon-192.png` und `apple-touch-icon.png` nach `bilder/`. Im SVG nur
+  Attribute wie `fill="…"`, kein `style` (die Sicherheitsregeln der Seite würden es sperren).
+- **Vorschau beim Teilen:** `og:image` ist das Foto oben auf der Seite als 1200 × 630, `og:image:alt`
+  und `twitter:image:alt` kommen aus `bildtexte.json`. Strukturierte Daten nennen dasselbe Foto in voller
+  Größe (Leistung: `Service.image`, Ratgeber: `Article.image`, Startseite: `LocalBusiness.image`).
+- **Eigene Grafiken (Ratgeber):** `scripts/website-grafiken.js` zeichnet sie beim Bau als SVG aus den
+  Zahlen im Code (ÖNORM-D-2050-Höchstwerte, Räumpflicht-Skizze, Reinigungsarten, Rechenbeispiel). Im
+  Artikel steht `<grafik name="…">` (mit `tabelle` zusätzlich die Zahlen als aufklappbare Tabelle). Daraus
+  wird ein `<figure>` mit Handy-Fassung (360 px) und PC-Fassung (720 px), Alt-Text, Bildunterschrift und
+  Quelle; die Grafik kommt in die Sitemap und als `ImageObject` (Urheber Cleanos) in die Artikeldaten.
+  Nur Zahlen und Aussagen verwenden, die im Artikel mit Quelle stehen. Neue Grafik: Funktion und Eintrag
+  in `GRAFIKEN` anlegen, ansehen (Handy und PC), der Test prüft, dass keine Beschriftung hinausragt.
+- **Sitemap:** jede öffentliche Seite mit ihren Fotos (für Google Bilder) und dem Datum der letzten
+  Änderung: bei Ratgebern `geaendert`/`veroeffentlicht`, sonst der letzte Git-Commit der Seitendatei.
 - **Neue Seite:** Datei in `seiten/` anlegen; sie kommt von selbst in die Sitemap.
 - **Ratgeber-Artikel:** Datei in `seiten/ratgeber/` anlegen (Vorlage: `raeum-und-streupflicht.html`). Im Kopf
   `"artikel": { "nr", "veroeffentlicht": "JJJJ-MM-TT", "symbol", "ueberschrift", "kurz" }`; bei einer
