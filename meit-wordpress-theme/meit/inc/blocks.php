@@ -212,7 +212,7 @@ add_action(
 			),
 			'datenschutz-technik' => array(
 				__( 'Datenschutz: Abschnitt „Technik dieser Website“', 'meit' ),
-				meit_content_privacy_section(),
+				meit_b_dynamic( 'meit/datenschutz-technik' ),
 			),
 			'tabs'             => array(
 				__( 'Tabs (Reiter)', 'meit' ),

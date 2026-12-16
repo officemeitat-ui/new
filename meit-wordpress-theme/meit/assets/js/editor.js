@@ -277,6 +277,18 @@
 			});
 		});
 
+	dynamicBlock('meit/datenschutz-technik', 'Datenschutz: Technik dieser Website', 'privacy',
+		'Für die Datenschutzerklärung: was diese Website technisch tut (Schriften, Speicher im Browser, Karten, Formulare, Selbsttests, Chat, Spam-Schutz). Bleibt von selbst aktuell – Absätze zu Chat, Rückruf, WhatsApp und Spam-Schutz erscheinen nur, solange die Funktion eingeschaltet ist.',
+		{ stufe: { type: 'number', default: 3 } },
+		function (props) {
+			return el(c.SelectControl, {
+				label: 'Überschrift',
+				value: String(props.attributes.stufe),
+				options: [{ label: 'Zwischenüberschrift (H3)', value: '3' }, { label: 'Abschnittsüberschrift (H2)', value: '2' }],
+				onChange: function (v) { props.setAttributes({ stufe: parseInt(v, 10) === 2 ? 2 : 3 }); }
+			});
+		});
+
 	dynamicBlock('meit/leistungsliste', 'Leistungsliste groß (mit Bildvorschau)', 'list-view',
 		'Große Zeilen mit Nummer, Titel und Kurztext. Am Computer folgt ein Vorschaubild der Maus, am Handy steht ein kleines Bild daneben. Bilder = Beitragsbilder der Seiten.',
 		{ slugs: { type: 'string', default: '' } },

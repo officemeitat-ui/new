@@ -289,6 +289,15 @@ add_action(
 				),
 				'render_callback' => 'meit_render_urheberrecht',
 			),
+			'meit/datenschutz-technik' => array(
+				'attributes'      => array(
+					'stufe' => array(
+						'type'    => 'number',
+						'default' => 3,
+					),
+				),
+				'render_callback' => 'meit_render_datenschutz_technik',
+			),
 			'meit/karte'           => array(
 				'attributes'      => array(
 					'query'  => array(
@@ -338,6 +347,30 @@ function meit_block_wrap( $html, $class = '' ) {
 	}
 	$attrs = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( $class ? array( 'class' => $class ) : array() ) : 'class="' . esc_attr( $class ) . '"';
 	return '<div ' . $attrs . '>' . $html . '</div>';
+}
+
+/**
+ * Block „Datenschutz: Technik dieser Website“: der Abschnitt aus meit_content_privacy_section(),
+ * bei jedem Aufruf neu – schaltet man den Chat, den Rückruf, WhatsApp oder den Spam-Schutz ein oder aus,
+ * stimmt die Datenschutzerklärung von selbst.
+ *
+ * @param array $atts Attribute.
+ * @return string
+ */
+function meit_render_datenschutz_technik( $atts ) {
+	if ( ! function_exists( 'meit_content_privacy_section' ) ) {
+		require_once get_template_directory() . '/content/legal.php';
+	}
+	$level = isset( $atts['stufe'] ) && 2 === (int) $atts['stufe'] ? 2 : 3;
+	$html  = do_blocks( meit_content_privacy_section( $level ) );
+	// Sprungmarke für Verweise wie „siehe Technik dieser Website“.
+	$html = preg_replace( '/<h([23]) class="wp-block-heading">/', '<h$1 class="wp-block-heading" id="technik-dieser-website">', $html, 1 );
+	/**
+	 * Abschnitt „Technik dieser Website“ anpassen.
+	 *
+	 * @param string $html HTML des Abschnitts (ohne äußeren Rahmen).
+	 */
+	return meit_block_wrap( (string) apply_filters( 'meit_datenschutz_technik_html', $html ), 'meit-datenschutz-technik' );
 }
 
 /**
