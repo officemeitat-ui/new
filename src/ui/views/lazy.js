@@ -234,7 +234,7 @@ lazy(BUERO, {
 // bleiben, Sicherung von heute ist Pflicht (core/neustart.js). Kürzel neu-
 lazy(BUERO, {
   views: [{ id: 'neustart', order: 132, label: 'Neu beginnen', group: 'stamm', module: 'verwaltung', noWeek: true, available: () => !app.access || !!app.access.all, text: 'Daten der Testphase zurücksetzen' }],
-  actions: 'neu-wahl neu-versendete neu-ermitteln neu-wort neu-los neu-reload neu-bericht-zu',
+  actions: 'neu-wahl neu-fest neu-ermitteln neu-wort neu-los neu-reload neu-bericht-zu',
 })
 
 // automationen.js: Wenn-Dann-Regeln (Aufgabe, Hinweis oder Webhook, auf Wunsch nach Freigabe), ausgeführt mit „Zu erledigen“. Kürzel aut-

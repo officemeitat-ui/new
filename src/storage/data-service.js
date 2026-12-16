@@ -84,6 +84,7 @@ import { mergeDoc } from '../core/merge.js'
 import { AUDIT_KEYS, appendAudit, auditDiff, auditSpecOf } from '../core/audit.js'
 import { ConflictError } from './docstore-local.js'
 import { isNetworkError } from './offline.js'
+import { neuVeraltet } from '../core/neustart.js'
 
 export const DOC = {
   master: 'daten/stammdaten.json',
@@ -633,6 +634,46 @@ export class DataService {
     this.data = null
     this.loadedAt = ''
     this.version = 0 // steigt bei jedem geladenen/zusammengeführten Dokument (für Rechen-Caches)
+    // Neu beginnen (core/neustart.js): settings.neustart.at beim Laden; eingefroren = speichert nichts mehr (die App lädt neu)
+    this.neustartAt = ''
+    this.frozen = false
+  }
+
+  /**
+   * Neu beginnen (ui/views/neustart.js): ab jetzt nichts mehr aus dem Arbeitsspeicher speichern, er hält den alten Stand.
+   * Danach lädt die App neu.
+   */
+  freeze() {
+    this.frozen = true
+    clearTimeout(this.timer)
+    this.timer = null
+    clearTimeout(this.pendingTimer)
+    this.pendingTimer = null
+  }
+
+  /**
+   * Hat ein anderes Gerät neu begonnen (settings.neustart in den Stammdaten anders als beim Laden)? Dann einfrieren,
+   * Ungespeichertes von davor verwerfen (sonst käme es zurück) und „neustart“ melden (die App lädt neu). master: schon
+   * gelesener Stand der Stammdaten; sonst nur lesen, wenn sich der eTag geändert hat. Liefert { neu, remote }.
+   */
+  async #neubeginnPruefen({ etag, master } = {}) {
+    if (this.frozen) return { neu: true }
+    if (!this.data || !this.rights.read(DOC.master) || this.denied.has(DOC.master)) return { neu: false }
+    let remote = master
+    if (!remote) {
+      // etag: schon bekannt (Abgleich aller eTags; null = nichts bekannt, z. B. ohne Netz), sonst nachfragen
+      const now = etag !== undefined ? etag : await this.store.etagOf(DOC.master).catch(() => null)
+      if (!now || now === this.etags.get(DOC.master)) return { neu: false }
+      remote = await this.store.read(DOC.master).catch(() => null)
+    }
+    const neustart = remote?.data?.settings?.neustart
+    if (!neuVeraltet(neustart, this.neustartAt)) return { neu: false, remote }
+    this.freeze()
+    if (this.local) {
+      for (const [path, p] of await this.local.all('pending')) if (!p?.at || p.at < neustart.at || p.owner === this.session) await this.local.del('pending', path)
+    }
+    this.onRemoteChange('neustart', [{ path: DOC.master, by: neustart.by || null, at: neustart.at }])
+    return { neu: true, remote }
   }
 
   #setStatus(status, detail = '') {
@@ -936,6 +977,9 @@ export class DataService {
     }
     const before = new Map(paths.map((p) => [p, this.etags.get(p)]))
     const docs = fromDevice ? await Promise.all(paths.map(async (p) => (await this.store.cached(p)) ?? undefined)) : await this.#readAll(paths)
+    if (this.frozen) return []
+    const mi = paths.indexOf(DOC.master)
+    if (mi >= 0 && docs[mi]?.data && (await this.#neubeginnPruefen({ master: docs[mi] })).neu) return []
     const changed = []
     let merged = false
     for (const [i, path] of paths.entries()) {
@@ -981,8 +1025,15 @@ export class DataService {
    */
   async #restorePending(data) {
     const pending = this.local ? await this.local.all('pending') : []
+    // Neu beginnen: was vor dem Neubeginn vorgemerkt wurde, gilt nicht mehr (sonst käme es in die geleerten Dateien zurück)
+    const neu = data.settings?.neustart?.at || ''
+    this.neustartAt = neu
     let restored = 0
     for (const [path, p] of pending) {
+      if (neu && (!p?.at || p.at < neu)) {
+        await this.local.del('pending', path)
+        continue
+      }
       if (this.denied.has(path) || !this.rights.write(path)) continue
       if (isWeekPath(path)) this.weeks.add(p.doc.monday)
       this.#yearLoaded(path)
@@ -1192,6 +1243,7 @@ export class DataService {
 
   /** Änderungen vormerken; gespeichert wird nach kurzer Pause. */
   schedule() {
+    if (this.frozen) return
     clearTimeout(this.timer)
     this.#setStatus('pending')
     this.timer = setTimeout(() => this.flush().catch(() => {}), this.debounceMs)
@@ -1231,6 +1283,7 @@ export class DataService {
   async flush() {
     clearTimeout(this.timer)
     this.timer = null
+    if (this.frozen) return
     if (this.saving) {
       await this.saving.catch(() => {})
       return this.flush()
@@ -1296,12 +1349,13 @@ export class DataService {
     const saved = []
     const saveOne = async ([path, doc]) => {
       // Stammdaten ohne Objekte erst, wenn objekte/objekte.json sicher liegt
-      if (offline || (path === DOC.master && ((this.mustWrite.has(DOC.objects) && this.writable(DOC.objects)) || this.objectsInMaster))) return
+      if (offline || this.frozen || (path === DOC.master && ((this.mustWrite.has(DOC.objects) && this.writable(DOC.objects)) || this.objectsInMaster))) return
       try {
         merged = (await this.#save(path, doc)) || merged
         await this.#dropPending(path)
         saved.push(path)
       } catch (err) {
+        if (err?.name === 'Neubeginn') return
         if (isNetworkError(err)) {
           // ohne Netz: Änderungen bleiben im Gerät, gespeichert wird beim nächsten Versuch
           offline = true
@@ -1318,6 +1372,7 @@ export class DataService {
     for (const snap of ordered) await saveOne(snap)
     for (let i = 0; i < rest.length; i += 4) await Promise.all(rest.slice(i, i + 4).map(saveOne))
     if (saved.length) this.onSaved(saved)
+    if (this.frozen) return
     if (offline) {
       this.#setStatus('offline', String(this.pendingCount()))
       return
@@ -1350,6 +1405,8 @@ export class DataService {
       return false
     } catch (err) {
       if (!(err instanceof ConflictError) || !retry) throw err
+      // inzwischen neu begonnen (anderes Gerät)? Dann nicht zusammenführen: der Stand hier ist von davor
+      if ((await this.#neubeginnPruefen()).neu) throw Object.assign(new Error('Neu begonnen'), { name: 'Neubeginn' })
       const remote = await this.store.read(path)
       // mit dem aktuellen Stand zusammenführen (inkl. Änderungen während des Speicherns)
       const live = this.#live(path) ?? doc
@@ -1396,9 +1453,10 @@ export class DataService {
    * Stand nach, sofern hier nichts Ungespeichertes ansteht.
    */
   async refresh() {
-    if (this.saving || this.syncing || (this.timer && this.status === 'pending')) return []
-    // zuerst nachholen, was ohne Netz liegen geblieben ist
+    if (this.frozen || this.saving || this.syncing || (this.timer && this.status === 'pending')) return []
+    // zuerst nachholen, was ohne Netz liegen geblieben ist – außer, inzwischen hat jemand neu begonnen
     if (this.status === 'offline' || this.restored) {
+      if ((await this.#neubeginnPruefen()).neu) return []
       this.restored = 0
       await this.flush()
       if (this.status === 'offline') return []
@@ -1417,11 +1475,14 @@ export class DataService {
     const docs = this.#docs()
     // SharePoint: alle eTags in einer Anfrage (je 20 Dateien) statt einer Anfrage je Datei
     const etags = this.store.etagsOf ? await this.store.etagsOf(docs.map(([path]) => path)) : null
+    // Stammdaten geändert: zuerst prüfen, ob jemand neu begonnen hat (der gelesene Stand wird unten weiterverwendet)
+    const check = await this.#neubeginnPruefen(etags ? { etag: etags.get(DOC.master) ?? null } : {})
+    if (check.neu) return []
     for (const [path, doc] of docs) {
       const etag = etags ? etags.get(path) : await this.store.etagOf(path)
       if (!etag || etag === this.etags.get(path)) continue
       if (!same(doc, this.base.get(path) ?? emptyDoc(path))) continue
-      const remote = await this.store.read(path)
+      const remote = (path === DOC.master && check.remote) || (await this.store.read(path))
       if (!remote) continue
       // inzwischen hier geändert oder Speichern begonnen: nicht überschreiben, das Speichern führt zusammen
       if (this.saving || this.timer || !same(this.#live(path), this.base.get(path) ?? emptyDoc(path))) continue

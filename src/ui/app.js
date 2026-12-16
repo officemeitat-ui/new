@@ -587,6 +587,14 @@ async function boot() {
     auditWho: () => ({ name: app.user?.name || (config.storage === 'sharepoint' ? '' : 'Browser'), email: app.user?.email || '' }),
     auditNames: () => ({ employee: (id) => (app.data?.employees || []).find((e) => e.id === id)?.name || id }),
     onRemoteChange: (kind, changed) => {
+      if (kind === 'neustart') {
+        // anderes Gerät hat neu begonnen (ui/views/neustart.js): Arbeitsspeicher gilt nicht mehr, nichts wird mehr gespeichert
+        app.readOnly = true
+        toast(`${changed?.[0]?.by || 'Jemand'} hat die Daten neu begonnen. Die App lädt neu …`)
+        app.unloadOk = true
+        setTimeout(() => location.reload(), 2500)
+        return
+      }
       app.dataVersion = (app.dataVersion || 0) + 1
       clearUndo()
       renderNow()

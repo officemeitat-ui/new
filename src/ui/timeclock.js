@@ -6,6 +6,7 @@
 
 import { addDays, firstOfMonth, formatDate, formatHours, isoWeek, lastOfMonth, mondayOf, todayISO } from '../core/dates.js'
 import { toCSV } from '../core/reports.js'
+import { neuSeit } from '../core/neustart.js'
 import { hashIndex } from '../core/staffplan.js'
 import { absMinutes, mergeStamps, missingCheckins, STATUS_TEXT, stampKey, stampRows, stampUsers } from '../core/timeclock.js'
 import { approveAll, breakWarnings, correctStamp, manualStamp, monthSummary, netMinutes, REASONS, reasonLabel } from '../core/worktime.js'
@@ -63,7 +64,8 @@ async function pullStamps({ force }) {
   sync.at = Date.now()
   let n = 0
   try {
-    const since = !force && sync.since ? sync.since : Math.floor(Date.now() / 1000) - 14 * 86400
+    // nach „Neu beginnen“ nichts von davor (sonst kämen die Stempelungen der Testphase in die geleerten Wochen zurück)
+    const since = neuSeit(app.data?.settings?.neustart, !force && sync.since ? sync.since : Math.floor(Date.now() / 1000) - 14 * 86400)
     const [json, index] = await Promise.all([call(`zeiten&seit=${since}`), hashIndex(p)])
     const dates = (json.zeiten || []).map((r) => r.datum).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort()
     if (dates.length) await ensureRange(dates[0], dates.at(-1))

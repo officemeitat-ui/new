@@ -16,6 +16,7 @@ import { checkKey, checkPhotoPath, checkTodos, cleanItems, mergeChecks, notPossi
 import { CHECKLIST_TEMPLATES, fromTemplate } from '../../core/checkliste-vorlagen.js'
 import { addDays, formatDate, todayISO, WEEKDAY_SHORT } from '../../core/dates.js'
 import { FOREIGN_LANGUAGES, translationRows, updateTranslations } from '../../core/sprachen.js'
+import { neuSeit } from '../../core/neustart.js'
 import { hashIndex } from '../../core/staffplan.js'
 import { absMinutes } from '../../core/timeclock.js'
 import { app, canEdit, empName, ensureRange, persist, registerActions, renderModal, renderNow, toast } from '../context.js'
@@ -51,7 +52,8 @@ export async function syncChecks({ force = false } = {}) {
   sync.at = Date.now()
   let n = 0
   try {
-    const since = !force && sync.since ? sync.since : Math.floor(Date.now() / 1000) - 14 * 86400
+    // nach „Neu beginnen“ nichts von davor (core/neustart.js neuSeit)
+    const since = neuSeit(app.data?.settings?.neustart, !force && sync.since ? sync.since : Math.floor(Date.now() / 1000) - 14 * 86400)
     const [json, index] = await Promise.all([call(`checklisten&seit=${since}`), hashIndex(p)])
     const dates = (json.checklisten || []).map((r) => r.datum).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d || '')).sort()
     // nur geladene Wochen werden gespeichert

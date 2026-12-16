@@ -6002,18 +6002,21 @@ Unter „Datensicherung“ (Verwaltung, nur Vollzugriff) lädst du alle Daten de
 
 *In der App: Neu beginnen*
 
-Unter Verwaltung → „Neu beginnen“ (nur Vollzugriff) setzt du die Daten der Testphase zurück. Je Bereich wählst du, was bleibt; Wasserzähler und Einstellungen bleiben immer. Vorgabe: Mitarbeitende, Objekte, Kunden, Fahrzeuge, Geräte und Liegeplätze bleiben, Pläne, Zeiten, Belege und Reklamationen werden geleert.
+Unter Verwaltung → „Neu beginnen“ (nur Vollzugriff) setzt du die Daten der Testphase zurück. Je Bereich wählst du, was bleibt; Wasserzähler, Einstellungen und das Änderungsprotokoll bleiben immer. Vorgabe: Mitarbeitende, Objekte, Kunden, Fahrzeuge, Geräte, Liegeplätze sowie Urlaub und Krankenstände bleiben; Pläne, Zeiten, Entwürfe und Reklamationen werden geleert.
 
 1. Unter „Datensicherung“ eine Sicherung von heute herunterladen (Pflicht).
 2. „Neu beginnen“ öffnen, je Bereich das Häkchen setzen (bleibt) oder entfernen (wird geleert).
 3. „Umfang ermitteln“: je Bereich steht, wie viele Einträge drin sind.
-4. „neu beginnen“ eintippen und „Jetzt neu beginnen“ klicken. Danach lädt die App neu.
+4. „neu beginnen“ eintippen und „Jetzt neu beginnen“ klicken. Danach lädt die App neu und zeigt einen Bericht.
 
-> Tipp: Aus der Altsoftware übernommene Belege bleiben immer, an Kunden versendete Rechnungen mit Nummer auf Wunsch (Aufbewahrungspflicht).
+> Tipp: Festgeschriebene Belege (Rechnungen und Angebote mit Nummer, versendete Briefe, Eingangsrechnungen, Kassenbuch, Bankabgleich) bleiben auf Wunsch (Vorgabe, Aufbewahrungspflicht); aus der Altsoftware übernommene Belege bleiben immer.
+> Tipp: Der Lagerbestand bleibt: die Bewegungen werden je Artikel und Lager zu einem Übertrag zusammengefasst.
 > Tipp: Die Wasserzähler-Ablesung liegt in einem eigenen Ordner und wird nie angefasst; die Zählerstände in Nachhaltigkeit bleiben ebenso.
 > Tipp: PDFs und Fotos bleiben in SharePoint liegen.
-> Tipp: Vorher die App auf anderen Geräten schließen und danach dort neu öffnen.
-> Tipp: Rückweg: die Sicherung von heute (Datensicherung → Sicherung prüfen → zurückspielen) und der Versionsverlauf in SharePoint.
+> Tipp: Vor jeder Änderung kommt der alte Stand der Datei nach Plattform/_Sicherung/<Datum>-neubeginn/.
+> Tipp: Stempelungen und Checklisten vom Handy werden danach erst ab dem Neubeginn übernommen.
+> Tipp: Ein anderes Gerät, das noch offen ist, merkt den Neubeginn beim nächsten Abgleich und lädt neu.
+> Tipp: Rückweg: die Sicherung von heute (Datensicherung → Sicherung prüfen → zurückspielen), die Kopien in _Sicherung und der Versionsverlauf in SharePoint.
 > Tipp: Der Vorgang steht im Änderungsprotokoll.
 
 *Nur Vollzugriff*
