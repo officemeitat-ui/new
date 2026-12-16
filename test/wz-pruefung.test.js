@@ -119,4 +119,9 @@ test('Geräte der Ableser: hängt etwas länger als 2 Stunden oder fehlt das Sch
   assert.deepEqual(deviceAlerts([d({ seit: '2026-12-15T11:30:00Z' })], now), [], 'erst seit 30 Minuten: noch kein Hinweis')
   assert.equal(deviceAlerts([d({ seit: '2026-12-15T11:30:00Z', fehlerStatus: 403, fehler: 'Access denied' })], now)[0].fehler, 'keine Schreibrechte (Access denied)', 'Schreibrecht fehlt: sofort')
   assert.deepEqual(deviceAlerts([d({ wartet: { listen: 0, fotos: 0, pdf: 0 } }), { art: 'anderes' }], now), [])
+  // kurzer Zustand beim Ablesen (gemeldet 5 Sekunden nach „seit“, danach nie wieder): kein Alarm
+  assert.deepEqual(deviceAlerts([d({ seit: '2026-12-15T08:00:00Z', zeit: '2026-12-15T08:00:05Z' })], now), [], 'kurzer Zustand')
+  // im Büro erledigt: genau diese Meldung schweigt, eine neue Meldung zählt wieder
+  assert.deepEqual(deviceAlerts([d()], now, { erledigt: { 'G-1': '2026-12-15T11:55:00Z' } }), [])
+  assert.equal(deviceAlerts([d({ zeit: '2026-12-15T11:58:00Z' })], now, { erledigt: { 'G-1': '2026-12-15T11:55:00Z' } }).length, 1)
 })

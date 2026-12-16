@@ -748,7 +748,7 @@ body.gesperrt > *:not(#startGate):not(.toast){display:none !important}
 /* ============================================================
    1) Grundlagen
    ============================================================ */
-const VERSION = "1.16", VERSION_DATUM = "15.12.2026";
+const VERSION = "1.17", VERSION_DATUM = "16.12.2026";
 const DB_KEY = "cleanos.wasserablesung.v1";
 const QUARTALE = ["Q1", "Q2", "Q3", "Q4"];
 const Q_ZEIT = {Q1:"Jänner – März", Q2:"April – Juni", Q3:"Juli – September", Q4:"Oktober – Dezember"};
@@ -889,6 +889,8 @@ function speichern(){
   clearTimeout(speicherTimer); speicherTimer = null;
   const db = dbLesen();
   const i = db.listen.findIndex(l => l.id === doc.id);
+  /* 1.17: eine neue, leere Liste (kein Ort, keine Zählstelle) nicht ablegen */
+  if(i < 0 && leerIst(doc)){ ablageZeigen(); return; }
   if(i < 0) db.listen.push(doc); else db.listen[i] = doc;
   dbSchreiben(db);
   $("#saveState").textContent = speicherOk ? "gespeichert " + jetztZeit() : "ohne Speicher";
@@ -2915,11 +2917,18 @@ function nachtragAnwenden(db, jetzt){
    - und eine Gegenprüfung, die aus SharePoint zurückliest und Zeile
      für Zeile vergleicht, ob dort genau das steht, was erfasst wurde.
    ============================================================ */
+/* 1.17: Eine Liste ohne Ort und ohne Zählstellen (neu angelegt, nichts
+   erfasst) wartet auf nichts. Fotos eines anderen Geräts (hier ohne Bild)
+   kann nur jenes ablegen - sie zählen hier nicht als "wartet", sonst
+   bliebe die Leiste rot und das Büro bekäme einen falschen Alarm. */
+function leerIst(l){ return !l || (!String(l.ort || "").trim() && !(l.stellen || []).length); }
+const fremdeFotos = new Set();
+function fotoKey(f){ return (f && typeof f === "object" && (f.id || f.name)) || ""; }
 function wartet(l){
   let fotos = 0;
   QUARTALE.forEach(q => Object.values(((l.runden || {})[q] || {}).werte || {}).forEach(w =>
-    (w.fotos || []).forEach(f => { if(f && (typeof f === "string" || !f.hoch)) fotos++; })));
-  return {liste: (l.geaendert || "") > (l.graphStand || ""), fotos, pdf: pdfOffen().filter(p => p.id === l.id).length};
+    (w.fotos || []).forEach(f => { if(f && (typeof f === "string" || !f.hoch) && !fremdeFotos.has(fotoKey(f))) fotos++; })));
+  return {liste: !leerIst(l) && (l.geaendert || "") > (l.graphStand || ""), fotos, pdf: pdfOffen().filter(p => p.id === l.id).length};
 }
 /* 1.13: PDFs abgeschlossener Quartale, die noch nicht in SharePoint
    liegen. Gemerkt auf dem Gerät, das abgeschlossen hat; nachreichen()
@@ -3004,13 +3013,22 @@ function geraetMeldenBald(){ clearTimeout(geraetTimer); geraetTimer = setTimeout
 async function geraetMelden(){
   if(!(graphBereit() && graphToken) || navigator.onLine === false) return;
   const id = geraetId(); if(!id) return;
-  const w = geraetStand();
+  /* 1.17: Während gespeichert oder abgelegt wird, ist der Stand nur kurz
+     so - später melden. Was wartet, erst nach 10 Minuten melden (oder
+     sofort bei einem Fehler wie fehlenden Schreibrechten): sonst wechselt
+     die Meldung beim Ablesen ständig, und ein im Hintergrund eingefrorener
+     Zeitgeber ließe im Büro einen falschen Alarm stehen. */
+  if(speicherTimer || graphTimer || ablageLaeuft || nachreichenVersprechen){ geraetMeldenBald(); return; }
+  if(!graphUser) await graphKontoLesen().catch(() => {});
+  const seit = wartetSeit();
+  const lange = !!seit && Date.now() - new Date(seit).getTime() >= 10 * 60000;
+  const w = (lange || ablageFehler) ? geraetStand() : {listen:0, fotos:0, pdf:0};
   const kern = JSON.stringify([w, (ablageFehler && ablageFehler.text) || "", VERSION, graphUser]);
   if(kern === geraetLetzt && Date.now() - geraetZeit < 6 * 3600e3) return;
   await graphZiel();
   const ordner = await graphOrdnerSichern(graphBasis().split("/").concat(["Stammdaten", "Geraete"]));
   const daten = {art:"wasserzaehler-geraet", geraet:id, wer:graphUser, version:VERSION, zeit:new Date().toISOString(),
-    wartet:w, seit:wartetSeit(), fehler:(ablageFehler && ablageFehler.text) || "", fehlerStatus:(ablageFehler && ablageFehler.status) || 0,
+    wartet:w, seit:(w.listen || w.fotos || w.pdf) ? seit : "", fehler:(ablageFehler && ablageFehler.text) || "", fehlerStatus:(ablageFehler && ablageFehler.status) || 0,
     inApp:!!window.CLEANOS_APP, art2:/Mobi|Android|iPhone/i.test(navigator.userAgent || "") ? "Handy" : "PC"};
   await graphRuf(`/drives/${graphDriveId}/root:/${encodeURI(ordner + "/" + id + ".json")}:/content`, {method:"PUT", headers:{"Content-Type":"application/json"}, body:JSON.stringify(daten)});
   geraetLetzt = kern; geraetZeit = Date.now();
@@ -3022,8 +3040,8 @@ function ablageZeigen(){
   if(kb && tb) el.style.setProperty("--ablage-top", (tb.offsetHeight + kb.offsetHeight) + "px");
   if(!graphBereit() || !doc || !doc.id){ el.className = "ablage noprint"; el.innerHTML = ""; return; }
   const w = wartet(doc);
-  let andere = 0;
-  dbLesen().listen.forEach(l => { if(l.id !== doc.id){ const x = wartet(l); if(x.liste || x.fotos || x.pdf) andere++; } });
+  let andere = 0, ohneRevier = 0;
+  dbLesen().listen.forEach(l => { if(l.id !== doc.id){ const x = wartet(l); if(x.liste || x.fotos || x.pdf){ andere++; if(revierFehlt(l)) ohneRevier++; } } });
   if(!graphToken){
     /* Mit gemerkter Anmeldung ist man angemeldet - auch in den Sekunden,
        in denen sie beim Start erneuert wird. Bis 1.5 stand hier dann
@@ -3041,8 +3059,9 @@ function ablageZeigen(){
     return;
   }
   const offen = !!(w.liste || w.fotos || w.pdf || andere);
-  const seit = wartetSeitPflegen(offen || revierFehlt(doc));
-  if(revierFehlt(doc)){
+  const seit = wartetSeitPflegen(offen || (revierFehlt(doc) && !leerIst(doc)));
+  if(leerIst(doc) && !andere){ el.className = "ablage noprint"; el.innerHTML = `<span>Neue Liste – noch nichts erfasst.</span>`; return; }
+  if(revierFehlt(doc) && !leerIst(doc)){
     /* 1.16: rot und mit Knopf - ohne Revier bleibt alles nur auf dem Handy. */
     el.className = "ablage noprint rot";
     el.innerHTML = `<span><b>Nur auf diesem Handy:</b> ${esc(REVIER_FEHLT)}</span><button class="mini" id="abRevier">Revier wählen</button>`;
@@ -3061,7 +3080,8 @@ function ablageZeigen(){
        rot und sagt warum - so bleibt nichts wochenlang unbemerkt auf dem
        Handy (Hallein Q3 2026: Schreibrecht fehlte, niemand merkte es). */
     const lange = seit && navigator.onLine !== false && Date.now() - new Date(seit).getTime() > 10 * 60000;
-    const grund = !ablageFehler ? "bitte Netz prüfen oder „Jetzt hochladen“ tippen."
+    const grund = !ablageFehler && ohneRevier ? (ohneRevier === 1 ? "bei 1 Liste" : "bei " + ohneRevier + " Listen") + " fehlt das Revier – Liste öffnen und Revier wählen."
+      : !ablageFehler ? "bitte Netz prüfen oder „Jetzt hochladen“ tippen."
       : ablageFehler.status === 403 ? "keine Schreibrechte in SharePoint (Access denied). Bitte das Büro anrufen – bis dahin bleibt alles auf diesem Handy, nichts löschen."
       : ablageFehler.status === 401 ? "die Anmeldung ist abgelaufen – bitte neu anmelden."
       : "Fehler: " + ablageFehler.text;
@@ -3069,7 +3089,7 @@ function ablageZeigen(){
     el.innerHTML = lange
       ? `<span><b>Seit ${esc(uhrzeitVon(seit))} nicht in SharePoint:</b> ${esc(teile.join(", "))} – ${esc(grund)}</span><button class="mini" id="abJetzt">Jetzt hochladen</button>`
       : `<span><b>Noch nicht in SharePoint:</b> ${esc(teile.join(", "))} – ` +
-        (navigator.onLine === false ? "kein Netz, geht von selbst hoch, sobald wieder Netz da ist." : "wird gleich nachgereicht.") +
+        (navigator.onLine === false ? "kein Netz, geht von selbst hoch, sobald wieder Netz da ist." : ohneRevier && !ablageFehler ? esc(grund) : "wird gleich nachgereicht.") +
         `</span><button class="mini" id="abJetzt">Jetzt hochladen</button>`;
     $("#abJetzt").onclick = () => nachreichen(true);
     return;
@@ -3119,7 +3139,7 @@ function nachreichen(sofort){
         const l = (doc && doc.id === id) ? doc : dbLesen().listen.find(x => x.id === id);
         if(l && wartet(l).liste){
           try{ if(await graphSchreiben(l) && l !== doc) listeSichern(l); }
-          catch(e){ if(e.status !== 403 && e.status !== 404) throw e; lauffehler = e; console.warn("SharePoint: Liste nicht abgelegt (" + e.status + "): " + ordnerOrtName(l)); }   /* 1.14: Revier ohne Rechte */
+          catch(e){ if(e.status !== 403 && e.status !== 404) throw e; e.liste = l.id; lauffehler = e; console.warn("SharePoint: Liste nicht abgelegt (" + e.status + "): " + ordnerOrtName(l)); }   /* 1.14: Revier ohne Rechte */
         }
       }
       /* 4. PDFs abgeschlossener Quartale, die beim Abschließen nicht abgelegt werden konnten (1.13) */
@@ -3148,7 +3168,15 @@ window.addEventListener("offline", () => ablageZeigen());
 document.addEventListener("visibilitychange", () => {
   if(document.visibilityState === "hidden"){
     if(speicherTimer){ clearTimeout(speicherTimer); speichern(); }
-    if(graphToken && navigator.onLine !== false){ clearTimeout(graphTimer); nachreichen(); }
+    if(graphToken && navigator.onLine !== false){
+      clearTimeout(graphTimer); graphTimer = null;
+      /* 1.17: Läuft schon ein Nachreichen, ist die letzte Eingabe evtl.
+         nicht dabei - danach noch einmal; dann gleich melden (im
+         Hintergrund laufen Zeitgeber am Handy oft nicht weiter). */
+      const lief = !!nachreichenVersprechen;
+      nachreichen().then(() => (lief && doc && wartet(doc).liste) ? nachreichen() : null)
+        .then(() => geraetMelden()).catch(() => {});
+    }
     return;
   }
   if(graphToken) nachreichen();
@@ -3484,7 +3512,7 @@ async function verschiebenLos(){
     erg.innerHTML = `<div class="note">Fotos werden in SharePoint nach ${nach} verschoben … bitte warten.</div>`;
     const fe = await fotosUmziehen(doc, von, nach, namen);
     /* Ab hier ohne await, bis alles eingetragen ist. */
-    clearTimeout(graphTimer);
+    clearTimeout(graphTimer); graphTimer = null;
     const raus = verschiebenAnwenden(doc, von, nach, auswahl, mitExcel, fe.url);
     Object.values(doc.runden[nach].werte || {}).forEach(w => fotoObjekte(w).forEach(f => {
       if(fe.url[f.name] === null) f.hoch = false; else if(fe.url[f.name]) f.url = fe.url[f.name];
@@ -4012,7 +4040,7 @@ async function fotosNachreichen(l){
       for(const f of w.fotos){
         if(typeof f === "string" || f.hoch) continue;
         /* Fotos eines anderen Geräts kann nur dieses ablegen. */
-        if(!f.d && !(await bildHolen(f.id))) continue;
+        if(!f.d && !(await bildHolen(f.id))){ if(fotoKey(f)) fremdeFotos.add(fotoKey(f)); continue; }
         try{ await graphFotoHochladen(l, q, stelle, f); erledigt.push({q, sid:stelle.id, id:f.id || "", name:f.name, url:f.url}); }
         catch(e){ f.fehler = e.message; }
       }
@@ -4210,18 +4238,26 @@ async function graphAbgleichen(meldung){
 let graphFehlerGemeldet = "";
 /* 1.16: letzter Fehler beim Ablegen (für die rote Leiste und die Gerätemeldung). */
 let ablageFehler = null;
-function ablageFehlerSetzen(e){ ablageFehler = e ? {text: String(e.message || e), status: e.status || 0, zeit: new Date().toISOString()} : null; }
+function ablageFehlerSetzen(e, liste){ ablageFehler = e ? {text: String(e.message || e), status: e.status || 0, zeit: new Date().toISOString(), liste: liste || e.liste || ""} : null; }
+/* 1.17: Ein gelungenes Speichern der offenen Liste löscht nur deren Fehler
+   (oder einen allgemeinen ohne fehlende Rechte) - nicht den 403 einer
+   anderen Liste; den löscht erst ein vollständiges Nachreichen. */
+function ablageFehlerNachErfolg(id){
+  if(!ablageFehler) return;
+  if(ablageFehler.liste ? ablageFehler.liste === id : (ablageFehler.status !== 403 && ablageFehler.status !== 401)) ablageFehler = null;
+}
 function graphNachSpeichern(){
   if(!graphBereit() || !graphToken) return;
   clearTimeout(graphTimer);
   /* 1.16: 1,5 statt 4 Sekunden - wer nach dem letzten Stand gleich das
      Handy wegsteckt, hat ihn damit meist schon in SharePoint. */
   graphTimer = setTimeout(async () => {
+    graphTimer = null;
     try{
-      if(await graphSchreiben(doc)){ $("#saveState").textContent = "in SharePoint " + jetztZeit(); graphFehlerGemeldet = ""; ablageFehlerSetzen(null); }
+      if(await graphSchreiben(doc)){ $("#saveState").textContent = "in SharePoint " + jetztZeit(); graphFehlerGemeldet = ""; ablageFehlerNachErfolg(doc.id); }
       ablageZeigen(); planeNachreichen();
     }catch(e){
-      ablageFehlerSetzen(e);
+      ablageFehlerSetzen(e, doc && doc.id);
       $("#saveState").textContent = "nicht in SharePoint";
       ablageZeigen(); planeNachreichen();
       /* Einmal je Ursache deutlich melden - sonst merkt am Handy

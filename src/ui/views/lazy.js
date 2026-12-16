@@ -434,7 +434,7 @@ lazy(BUERO, {
       text: 'Listen der Wasserzähler-Ablesung in SharePoint prüfen, Fehlendes aus früheren Fassungen zurückholen',
     },
   ],
-  actions: 'wzp-scan wzp-repair wzp-all wzp-csv wzp-offen wzp-offen-csv wzp-offen-pdf wzp-watch',
+  actions: 'wzp-scan wzp-repair wzp-all wzp-csv wzp-offen wzp-offen-csv wzp-offen-pdf wzp-watch wzp-dev-ok',
   todo: ['wz-waechter'],
 })
 

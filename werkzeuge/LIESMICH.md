@@ -2,12 +2,27 @@
 
 | Ordner | Werkzeug | Fassung | Ansicht in der App | Rolle (Modul) |
 |---|---|---|---|---|
-| `wasserzaehler/` | Wasserzähler-Ablesung | 1.16 | `#wasserzaehler` | `zaehler` |
+| `wasserzaehler/` | Wasserzähler-Ablesung | 1.17 | `#wasserzaehler` | `zaehler` |
 | `objektkontrolle/` | Objektkontrolle (Prüfprotokoll, Schnellversion) | 2.12 | `#objektkontrolle` | `kontrolle` |
 | `objektdoku/` | Objektdokumentation (Leistungsverzeichnis) | 2.3 | `#objektdoku` | `objektmappe` |
 | `mattenwechsel/` | Mattenwechsel | 2.5 | `#matten` | `matten` |
 
 Jede `index.html` ist **genau die Datei aus dem Webspace-Paket** des Werkzeugs, unverändert.
+
+## Wasserzähler-Ablesung 1.17 – keine falschen Alarme (Stand 16.12.2026)
+
+Die Prüfung von 1.16 hat Fälle gefunden, in denen die Leiste rot blieb oder das Büro einen Alarm bekam, obwohl nichts verloren war:
+
+- **Leere Listen:** Eine neu angelegte Liste ohne Ort und ohne Zählstelle wird nicht mehr gespeichert und zählt nicht als „wartet“ (vorher: rote Leiste „Nur auf diesem Handy“, sobald es Reviere gab). Die Leiste sagt „Neue Liste – noch nichts erfasst“.
+- **Fotos eines anderen Geräts:** Fotos, deren Bild nur auf einem anderen Handy liegt, zählen hier nicht mehr als „wartet“ – nur jenes Gerät kann sie ablegen.
+- **Revier fehlt bei einer anderen Liste:** Die Leiste nennt das als Grund („bei 1 Liste fehlt das Revier – Liste öffnen und Revier wählen“) statt „bitte Netz prüfen“.
+- **Gerätemeldung nur mit gesichertem Stand:** Während gespeichert oder abgelegt wird, meldet das Gerät später. Was wartet, meldet es erst, wenn es schon 10 Minuten wartet (bei einem Fehler wie fehlendem Schreibrecht sofort). Fehlt der Name der angemeldeten Person (Start ohne Netz), wird er vor der Meldung nachgeladen.
+- **Fehler bleiben bei ihrer Liste:** Ein gelungenes Speichern der offenen Liste löscht nicht mehr den Schreibrecht-Fehler einer anderen Liste; den löscht erst ein vollständiges Nachreichen.
+- **Beim Verlassen:** Läuft gerade ein Nachreichen, kommt die letzte Eingabe danach noch einmal dran, dann gleich die Gerätemeldung.
+
+In der App („Wasserzähler prüfen“ → „Geräte der Ableser“): Zeiten in Wiener Zeit; ein Alarm ohne Fehler nur, wenn das Gerät selbst schon 10 Minuten gewartet hatte, als es meldete; je Gerät „Erledigt“ (z. B. Handy neu eingerichtet) – meldet es später wieder etwas, erscheint es erneut.
+
+Geändert ist nur `wasserzaehler/index.html`. Dieselbe Datei gehört auch auf wasserzaehler.cleanos.at. Test: `pruefung/wasserzaehler_ablage_app.mjs`.
 
 ## Wasserzähler-Ablesung 1.16 – nichts bleibt mehr still auf dem Handy (Stand 15.12.2026)
 

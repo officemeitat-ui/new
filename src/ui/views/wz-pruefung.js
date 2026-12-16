@@ -21,7 +21,17 @@ const MAX_ALT = 12 // so viele frühere Fassungen je Liste der Reihe nach, dazu 
 
 const S = () => (app.ui.wzp ||= { running: false, text: '', error: '', result: null, done: {} })
 const mayRepair = () => !app.readOnly && !app.testMode && (!app.access || app.access.all || canEdit('zaehler'))
-const when = (iso) => (iso ? `${formatDate(String(iso).slice(0, 10), { weekday: false, year: true })} ${String(iso).slice(11, 16)}` : '')
+const WIEN = new Intl.DateTimeFormat('de-AT', { timeZone: 'Europe/Vienna', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+/** Zeitpunkt in Wiener Zeit („15.12.2026 10:05“); ein reines Datum ohne Uhrzeit. */
+function when(iso) {
+  if (!iso) return ''
+  const s = String(iso)
+  if (s.length <= 10) return formatDate(s.slice(0, 10), { weekday: false, year: true })
+  const t = new Date(s)
+  if (Number.isNaN(t.getTime())) return s
+  const p = Object.fromEntries(WIEN.formatToParts(t).map((x) => [x.type, x.value]))
+  return `${formatDate(`${p.year}-${p.month}-${p.day}`, { weekday: false, year: true })} ${p.hour}:${p.minute}`
+}
 const enc = (p) => p.split('/').map(encodeURIComponent).join('/')
 /** SharePoint-Ablage unter der Gerätekopie (CachedDocStore.remote) bzw. direkt. */
 const sp = () => app.store?.remote || app.store
@@ -117,7 +127,7 @@ async function scan() {
     // geprüft: Hinweise des Wächters sind gesehen, neuer Vergleichsstand
     remember(WATCH_KEY, { at: s.result.at, files: snapshotKeeping(files, recall(WATCH_KEY)?.files) })
     // geprüft: Hinweise sind gesehen; was auf Geräten hängt, bleibt gemeldet, bis es oben ist
-    const haengt = deviceAlerts(geraete)
+    const haengt = deviceAlerts(geraete, Date.now(), { erledigt: recall(DEV_OK_KEY) || {} })
     remember(ALARM_KEY, haengt.length ? { at: s.result.at, drops: [], doppelt: [], geraete: haengt } : null)
   } catch (err) {
     s.error = err.status === 404 ? `Den Ordner „${WZ_BASIS}“ gibt es in der Bibliothek nicht (oder dein Konto sieht ihn nicht).` : err.status === 403 ? `Dein Konto darf den Ordner „${WZ_BASIS}“ nicht lesen.` : err.message
@@ -243,13 +253,15 @@ function q4(stats) {
 
 function devicesSection(r) {
   const list = r.geraete || []
-  const alerts = new Map(deviceAlerts(list).map((a) => [a.geraet, a]))
+  const erledigt = recall(DEV_OK_KEY) || {}
+  const alerts = new Map(deviceAlerts(list, Date.now(), { erledigt }).map((a) => [a.geraet, a]))
+  const may = mayRepair()
   const rows = list
     .map((d) => {
       const a = alerts.get(d.geraet)
       const w = wartetText(d.wartet)
       const alt = d.zeit && Date.now() - new Date(d.zeit).getTime() > 14 * 86400e3
-      return `<tr><td><strong>${esc(d.wer || 'unbekannt')}</strong><br><span class="muted small">${esc(d.art2 || 'Gerät')}${d.inApp ? ' · in der App' : ' · eigenständig'}</span></td><td>${esc(d.version || '–')}</td><td>${esc(when(d.zeit))}${alt ? '<br><span class="muted small">länger nicht gemeldet</span>' : ''}</td><td>${w ? `<span class="pill ${a ? 'error' : 'warning'}">${esc(w)}</span>${d.seit ? `<br><span class="muted small">seit ${esc(when(d.seit))}</span>` : ''}` : '<span class="pill ok">alles oben</span>'}</td><td>${esc(a?.fehler || d.fehler || '')}</td></tr>`
+      return `<tr><td><strong>${esc(d.wer || 'unbekannt')}</strong><br><span class="muted small">${esc(d.art2 || 'Gerät')}${d.inApp ? ' · in der App' : ' · eigenständig'}</span></td><td>${esc(d.version || '–')}</td><td>${esc(when(d.zeit))}${alt ? '<br><span class="muted small">länger nicht gemeldet</span>' : ''}</td><td>${w ? `<span class="pill ${a ? 'error' : 'warning'}">${esc(w)}</span>${d.seit ? `<br><span class="muted small">seit ${esc(when(d.seit))}</span>` : ''}` : '<span class="pill ok">alles oben</span>'}</td><td>${esc(a?.fehler || d.fehler || '')}${a && may ? `<br><button class="btn small" data-action="wzp-dev-ok" data-geraet="${esc(d.geraet)}" data-zeit="${esc(d.zeit || '')}" title="Hinweis für diese Meldung ausblenden, z. B. wenn das Handy neu eingerichtet wurde">Erledigt</button>` : erledigt[d.geraet] && erledigt[d.geraet] === d.zeit && w ? '<br><span class="muted small">als erledigt vermerkt</span>' : ''}</td></tr>`
     })
     .join('')
   return `<section class="wzp-dev-sec"><h3>Geräte der Ableser</h3>
@@ -360,6 +372,8 @@ function view() {
 
 const WATCH_KEY = 'cleanos-app.wz-stand'
 const ALARM_KEY = 'cleanos-app.wz-alarm'
+// im Büro als erledigt vermerkte Gerätemeldungen: { Gerät: zeit der Meldung } (z. B. Handy neu aufgesetzt)
+const DEV_OK_KEY = 'cleanos-app.wz-geraet-ok'
 const recall = (k) => {
   try {
     return JSON.parse(localStorage.getItem(k) || 'null')
@@ -406,7 +420,7 @@ export async function watch({ force = false } = {}) {
     const alt = recall(ALARM_KEY)
     // offene Hinweise bleiben, bis „Wasserzähler prüfen“ läuft (sonst wären sie am nächsten Tag schon „normal“)
     const byPath = new Map([...(alt?.drops || []), ...drops.map((d) => ({ ...d, seit: at }))].map((d) => [d.path, d]))
-    const geraete = deviceAlerts(await listDevices(sp().driveId))
+    const geraete = deviceAlerts(await listDevices(sp().driveId), Date.now(), { erledigt: recall(DEV_OK_KEY) || {} })
     const alarm = { at, drops: [...byPath.values()], doppelt, geraete }
     remember(ALARM_KEY, alarm.drops.length || doppelt.length || geraete.length ? alarm : null)
     remember(WATCH_KEY, { at, files: now })
@@ -459,6 +473,18 @@ registerView({
 
 registerActions({
   'wzp-scan': () => scan(),
+  'wzp-dev-ok': (el) => {
+    const id = el.dataset.geraet
+    if (!id || !mayRepair()) return
+    remember(DEV_OK_KEY, { ...(recall(DEV_OK_KEY) || {}), [id]: el.dataset.zeit || '' })
+    const a = recall(ALARM_KEY)
+    if (a) {
+      const rest = { ...a, geraete: (a.geraete || []).filter((g) => g.geraet !== id) }
+      remember(ALARM_KEY, rest.drops?.length || rest.doppelt?.length || rest.geraete.length ? rest : null)
+    }
+    toast('Als erledigt vermerkt. Meldet das Gerät später wieder etwas, erscheint es erneut.')
+    renderNow()
+  },
   'wzp-watch': () => watch({ force: true }),
   'wzp-all': () => {
     if (!mayRepair() || !S().result || S().running) return

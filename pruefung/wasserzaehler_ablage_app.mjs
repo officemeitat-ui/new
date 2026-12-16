@@ -1,8 +1,8 @@
-// Wasserzähler-Ablesung 1.16 eigenständig (wie wasserzaehler.cleanos.at), mit nachgebildeter Microsoft-Anmeldung und
+// Wasserzähler-Ablesung (ab 1.16) eigenständig (wie wasserzaehler.cleanos.at), mit nachgebildeter Microsoft-Anmeldung und
 // SharePoint (Graph). Erfundene Daten.
 //  1. Liste mit Eingaben, die seit 20 Minuten nicht in SharePoint liegen, Schreiben verweigert (403 Access denied):
 //     Leiste rot „Seit … nicht in SharePoint … keine Schreibrechte … Büro anrufen“; Gerätemeldung in
-//     Stammdaten/Geraete/<Gerät>.json mit Fassung 1.16, wartender Liste und Fehler 403.
+//     Stammdaten/Geraete/<Gerät>.json mit Fassung (1.17), wartender Liste und Fehler 403.
 //  2. Schreiben wieder erlaubt, App verlassen (Handy gesperrt): sofort hochgeladen, Leiste „Alles in SharePoint“,
 //     „wartet seit“ gelöscht, neue Gerätemeldung ohne Wartendes.
 //  3. Revier-Ordner vorhanden, Liste ohne Revier: Leiste rot „Nur auf diesem Handy“ mit Knopf „Revier wählen“.
@@ -77,7 +77,7 @@ try {
   check('Leiste rot: seit wann, was, Grund „keine Schreibrechte … Büro anrufen“', rot && /keine Schreibrechte in SharePoint \(Access denied\)\. Bitte das Büro anrufen/.test(t1) && (await A.page.$eval('#ablage', (e) => e.className)).includes('rot'), t1)
   const meldung = await until(async () => A.state.puts.some((x) => /Stammdaten\/Geraete\/G-.*\.json$/.test(x.path) && x.body?.fehlerStatus === 403), 30000)
   const g1 = A.state.puts.filter((x) => /Stammdaten\/Geraete\//.test(x.path)).at(-1)?.body || {}
-  check('Gerätemeldung in SharePoint: Fassung 1.16, 1 Liste wartet, Fehler 403, wer', meldung && g1.art === 'wasserzaehler-geraet' && g1.version === '1.16' && g1.wartet?.listen === 1 && g1.fehlerStatus === 403 && g1.wer === 'Test Ableser' && !!g1.seit, JSON.stringify(g1))
+  check('Gerätemeldung in SharePoint: Fassung 1.17, 1 Liste wartet, Fehler 403, wer', meldung && g1.art === 'wasserzaehler-geraet' && g1.version === '1.17' && g1.wartet?.listen === 1 && g1.fehlerStatus === 403 && g1.wer === 'Test Ableser' && !!g1.seit, JSON.stringify(g1))
 
   // ------------------------------------------------ 2. erlaubt, App verlassen → sofort hoch
   A.state.deny = false
@@ -102,6 +102,15 @@ try {
   const rv = await until(async () => /Nur auf diesem Handy/.test(await ablage(B.page)), 30000)
   check('Revier fehlt: Leiste rot „Nur auf diesem Handy“ mit Knopf „Revier wählen“', rv && !!(await B.page.$('#abRevier')) && (await B.page.$eval('#ablage', (e) => e.className)).includes('rot'), await ablage(B.page))
   check('ohne Revier nichts in SharePoint geschrieben', !B.state.puts.some((x) => /Ablesung_/.test(x.path)))
+  // 1.17: neue, leere Liste – nicht gespeichert, nicht rot; die andere Liste ohne Revier wird als Grund genannt
+  B.page.removeAllListeners('dialog')
+  B.page.on('dialog', (d) => d.accept().catch(() => {}))
+  await B.page.click('#btnNeu')
+  const leer = await until(async () => /Neue Liste – noch nichts erfasst|fehlt das Revier/.test(await ablage(B.page)), 10000)
+  const t3 = await ablage(B.page)
+  check('neue leere Liste: nicht rot, Grund „bei 1 Liste fehlt das Revier“', leer && /bei 1 Liste fehlt das Revier/.test(t3) && !(await B.page.$eval('#ablage', (e) => e.className)).includes('rot'), t3)
+  await wait(1500)
+  check('neue leere Liste nicht im Speicher abgelegt', await B.page.evaluate(() => JSON.parse(localStorage.getItem('cleanos.wasserablesung.v1')).listen.length === 1))
   await B.ctx.close()
 } catch (err) {
   check('Ablauf ohne Ausnahme', false, String(err?.stack || err).slice(0, 900))

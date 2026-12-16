@@ -194,15 +194,21 @@ export function wartetText(w = {}) {
  * Hinweise zu den Geräten (Stammdaten/Geraete/*.json): Auf einem Gerät liegt seit mehr als `stunden` Stunden etwas,
  * das nicht in SharePoint ist (bei einem Fehler wie fehlenden Schreibrechten sofort). → [{ geraet, wer, art, text, fehler, seit }]
  */
-export function deviceAlerts(devices = [], now = Date.now(), { stunden = 2 } = {}) {
+export function deviceAlerts(devices = [], now = Date.now(), { stunden = 2, erledigt = {} } = {}) {
   const out = []
   for (const d of devices) {
     if (d?.art !== 'wasserzaehler-geraet') continue
     const w = d.wartet || {}
     if (!(w.listen || w.fotos || w.pdf)) continue
+    // im Büro als erledigt vermerkt (gilt für genau diese Meldung; eine neue Meldung des Geräts zählt wieder)
+    if (erledigt[d.geraet] && erledigt[d.geraet] === d.zeit) continue
     const seit = d.seit || d.zeit || ''
     const alt = seit ? now - new Date(seit).getTime() : 0
-    if (!(d.fehlerStatus === 403 || d.fehlerStatus === 401 || alt > stunden * 3600e3)) continue
+    // ohne Fehler erst, wenn das Gerät selbst schon 10 Minuten wartete, als es meldete (1.16 meldete auch kurze Zustände
+    // beim Ablesen, die gleich danach oben waren)
+    const gemeldetNach = seit && d.zeit ? new Date(d.zeit).getTime() - new Date(seit).getTime() : 0
+    const auth = d.fehlerStatus === 403 || d.fehlerStatus === 401
+    if (!(auth || (alt > stunden * 3600e3 && gemeldetNach >= 10 * 60e3))) continue
     out.push({ geraet: d.geraet, wer: d.wer || 'unbekannt', art: `${d.art2 || 'Gerät'}${d.inApp ? ' (App)' : ''}`, text: wartetText(w), fehler: d.fehlerStatus === 403 ? 'keine Schreibrechte (Access denied)' : d.fehlerStatus === 401 ? 'Anmeldung abgelaufen' : d.fehler || '', seit, zeit: d.zeit || '' })
   }
   return out
