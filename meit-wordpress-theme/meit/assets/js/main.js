@@ -658,6 +658,10 @@
 			opened.forEach(function (d) { d.open = false; });
 			opened = [];
 		});
+		// Druck-Knopf (Rechtstexte): öffnet den Druckdialog – dort lässt sich auch „Als PDF speichern“ wählen.
+		$$('[data-print]').forEach(function (btn) {
+			btn.addEventListener('click', function () { window.print(); });
+		});
 	}());
 
 	/* ---------- Ratgeber-Artikel: Lesefortschritt und mitlaufendes Inhaltsverzeichnis ---------- */

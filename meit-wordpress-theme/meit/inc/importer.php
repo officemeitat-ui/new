@@ -666,6 +666,7 @@ function meit_render_import_page() {
 		<h1><?php esc_html_e( 'ME-IT Inhalte einrichten', 'meit' ); ?></h1>
 		<p style="max-width:760px"><?php esc_html_e( 'Legt alle Seiten der Website mit den bisherigen Adressen an, setzt Seitenkopf und SEO-Felder und baut die Menüs. Die Inhalte bestehen aus normalen Blöcken und lassen sich danach frei im Editor bearbeiten. Rechtstexte (Impressum, Datenschutz, AGB) werden nur überschrieben, wenn Sie das unten ausdrücklich wählen.', 'meit' ); ?></p>
 		<p style="max-width:760px"><strong><?php esc_html_e( 'Empfehlung:', 'meit' ); ?></strong> <?php esc_html_e( 'Zuerst auf einer Kopie der Website (Staging) testen und vorher eine Sicherung machen.', 'meit' ); ?></p>
+		<p style="max-width:760px"><?php esc_html_e( 'Impressum, Datenschutzerklärung und AGB bleiben beim Einrichten unverändert. Ob sie zum neuen Theme passen, zeigt eine eigene Seite:', 'meit' ); ?> <a href="<?php echo esc_url( admin_url( 'themes.php?page=meit-rechtscheck' ) ); ?>"><?php esc_html_e( 'Rechtstexte prüfen', 'meit' ); ?></a></p>
 
 		<?php if ( $log ) : ?>
 			<div class="notice notice-success"><p><strong><?php esc_html_e( 'Ergebnis', 'meit' ); ?></strong></p><ul style="list-style:none;margin-left:0">

@@ -159,4 +159,11 @@
 		background: rgba(0, 188, 212, 0.4);
 		color: #fff;
 	}
+
+	/* Inhaltsverzeichnis neben dem Text (Ratgeber, Rechtstexte): am Computer ohne Kasten – wie in der hellen Ansicht */
+	@media (min-width: 68.75em) {
+		html[data-scheme="dark"] .article__toc {
+			background: none;
+		}
+	}
 }

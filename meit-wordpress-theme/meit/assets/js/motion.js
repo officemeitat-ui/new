@@ -87,12 +87,33 @@
 		s.async = true;
 		s.onload = function () {
 			if (!window.Lenis) { return; }
-			var header = $('[data-header]');
+			// Ziel des letzten Klicks auf eine Sprungmarke – zum Nachführen, siehe onComplete.
+			var aim = null;
+			doc.addEventListener('click', function (e) {
+				var a = e.target && e.target.closest ? e.target.closest('a[href^="#"], a[href^="/#"], a[href^="./#"]') : null;
+				var id = a ? (a.getAttribute('href').split('#')[1] || '') : '';
+				try { id = decodeURIComponent(id); } catch (x) { /* Marke bleibt, wie sie ist */ }
+				aim = id && id !== 'top' ? doc.getElementById(id) : null;
+			}, true);
 			window.meitLenis = new window.Lenis({
 				autoRaf: true,
 				lerp: 0.1,
 				allowNestedScroll: true,
-				anchors: { offset: -((header ? header.offsetHeight : 76) + 16) },
+				// Sprungmarken: Den Platz für den Seitenkopf zieht Lenis selbst ab (scroll-padding-top von <html>
+				// plus scroll-margin-top des Ziels, siehe main.css) – ein eigener Abzug hier käme doppelt dazu.
+				anchors: {
+					// Lenis misst das Ziel beim Klick. Verschiebt sich die Seite unterwegs (Einblend-Effekte,
+					// nachgeladene Bilder – im IT-Lexikon mehrere hundert Pixel), wird einmal nachgeführt.
+					onComplete: function (lenis) {
+						var t = aim;
+						aim = null;
+						if (!t || !t.isConnected) { return; }
+						var want = (parseFloat(getComputedStyle(doc.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(t).scrollMarginTop) || 0);
+						if (Math.abs(t.getBoundingClientRect().top - want) > 40) {
+							lenis.scrollTo(t, { duration: 0.5 });
+						}
+					}
+				},
 				prevent: function (node) {
 					return !!(node && node.closest && node.closest('.meit-assistant, .meit-search, .site-nav, .main-nav, .mega, [data-lenis-prevent], select, textarea'));
 				}

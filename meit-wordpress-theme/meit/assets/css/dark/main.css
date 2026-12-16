@@ -338,4 +338,17 @@ html:where([data-scheme="dark"]).intro .meit-intro {
 	border: 1px solid rgba(255, 255, 255, 0.168);
 	color: #dde1e8;
 }
+:where(html[data-scheme="dark"]) .legal__print {
+	color: #a2acbe;
+}
+:where(html[data-scheme="dark"]) .legal__print svg {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .legal__print span {
+	text-decoration-color: rgba(221, 225, 232, 0.25);
+}
+:where(html[data-scheme="dark"]) .legal__print:hover,
+:where(html[data-scheme="dark"]) .legal__print:focus-visible {
+	color: #dde1e8;
+}
 }

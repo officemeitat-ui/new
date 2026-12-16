@@ -3907,7 +3907,8 @@ html:not(.js) .article__progress,
 .article__body .entry-content > h2 {
 	margin-top: clamp(2.75rem, 5vw, 3.75rem);
 	font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-	scroll-margin-top: calc(var(--header-space) + 1.5rem);
+	/* Den Platz für den Seitenkopf hält schon scroll-padding-top von <html> frei – hier nur etwas Luft. */
+	scroll-margin-top: 0.5rem;
 }
 .article__body .entry-content > h3 {
 	margin-top: 2rem;
@@ -6187,6 +6188,101 @@ html.vt-scheme::view-transition-new(root) {
 }
 .entry--legal .entry-content h3 {
 	font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+}
+
+/* Lange Rechtstexte (ab vier Zwischenüberschriften): Inhaltsverzeichnis und Druck-Knopf.
+   Handy und Tablet: eingeklappter Kasten über dem Text. Computer: schmale Spalte links, läuft mit. */
+.entry--legal .entry-content h2 {
+	scroll-margin-top: 0.5rem;
+}
+.legal__aside {
+	width: min(780px, 100% - 2 * clamp(1rem, 4vw, 2rem));
+	margin: 1.25rem auto 0;
+}
+.legal--toc .entry--legal .entry-content {
+	padding-top: 2rem;
+}
+.legal__aside .article__toc {
+	margin-top: 0;
+}
+.legal__print {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-height: 2.75rem;
+	margin-top: 0.5rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--slate);
+	font: inherit;
+	font-size: 0.9rem;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+.legal__print svg {
+	flex: none;
+	width: 1.1rem;
+	height: 1.1rem;
+	color: var(--cyan-dark);
+}
+.legal__print span {
+	text-decoration: underline;
+	text-decoration-color: rgba(10, 18, 32, 0.25);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.25em;
+}
+.legal__print:hover,
+.legal__print:focus-visible {
+	color: var(--ink);
+}
+.legal__print:hover span,
+.legal__print:focus-visible span {
+	text-decoration-color: currentColor;
+}
+html:not(.js) .legal__print {
+	display: none;
+}
+@media (min-width: 68.75em) {
+	.site-main--legal-toc {
+		--legal-aside: 15.5rem;
+		--legal-gap: clamp(3rem, 5vw, 5.5rem);
+	}
+	/* Titel bündig mit der linken Kante des Inhaltsverzeichnisses */
+	.site-main--legal-toc .hero--light .hero__inner {
+		max-width: calc(var(--legal-aside) + var(--legal-gap) + 780px + 2 * clamp(1rem, 4vw, 2rem));
+	}
+	.legal--toc {
+		display: grid;
+		grid-template-columns: var(--legal-aside) minmax(0, 780px);
+		justify-content: center;
+		column-gap: var(--legal-gap);
+		padding: 0 clamp(1rem, 4vw, 2rem);
+	}
+	/* Abstand als Außenabstand: Beim Mitlaufen rückt die Spalte dadurch bis unter den Seitenkopf. */
+	.legal--toc .legal__aside {
+		width: auto;
+		margin: clamp(3rem, 6vw, 5rem) 0 0;
+		padding-top: 0;
+	}
+	.legal--toc .legal__print {
+		flex: none;
+		/* Tippfläche am Tablet im Querformat mindestens 24 px hoch */
+		min-height: 1.5rem;
+		margin-top: 1.5rem;
+		font-size: 0.86rem;
+	}
+	.legal--toc .entry--legal .entry-content {
+		padding-top: clamp(3rem, 6vw, 5rem);
+		padding-right: 0;
+		padding-left: 0;
+	}
+	.legal--toc .entry-updated {
+		width: auto;
+		margin-right: 0;
+		margin-left: 0;
+	}
 }
 
 /* Kleine Handys: lange Button-Texte umbrechen statt abschneiden */
