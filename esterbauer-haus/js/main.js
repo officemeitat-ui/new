@@ -98,6 +98,217 @@
   }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
   $$('.reveal').forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add('is-in')));
 
+  /* Bilder öffnen sich wie ein Vorhang */
+  const curtainSel = '.way__img, .house__img, .gal__img, .tile__media, .showhouse__media, .partner__media img, .story__portrait img, .jobs__media img';
+  if (hasIO && !reduceMotion.matches) {
+    const curtainIO = new IntersectionObserver((entries, io) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        io.unobserve(el);
+        el.classList.add('is-open');
+        // danach wieder den normalen Zustand herstellen (Hover-Effekte etc.)
+        setTimeout(() => el.classList.remove('curtain', 'is-open'), 2000);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -4% 0px' });
+    $$(curtainSel).forEach((el) => {
+      // Was beim Laden schon sichtbar ist, bleibt einfach stehen
+      if (el.getBoundingClientRect().top < innerHeight * 0.9) return;
+      el.classList.add('curtain');
+      curtainIO.observe(el);
+    });
+  }
+
+  /* =======================================================
+     Wandaufbau: Schicht für Schicht
+     Desktop: folgt dem Scrollen; Handy: baut sich einmal von selbst auf
+     ======================================================= */
+  const wall = $('[data-wall]');
+  if (wall) {
+    const layers = $$('.wall__layer', wall);
+    const feet = $$('.wall__foot', wall);
+    const steps = $$('.wall__step', wall);
+    const note = $('[data-wall-note]', wall);
+    const replay = $('[data-wall-replay]', wall);
+    const wide = matchMedia('(min-width: 1001px)');
+    const NOTES = {
+      zellulose: 'Zellulose: aus recyceltem Altpapier, fugenlos eingeblasen.',
+      holzfaser: 'Holzfaser: aus Restholz – speichert Wärme und hält im Sommer die Hitze draußen.',
+      schafwolle: 'Schafwolle: eine Naturfaser, die Feuchtigkeit aufnimmt und wieder abgibt.',
+      stroh: 'Stroh: ein nachwachsender Rohstoff aus der Landwirtschaft.',
+      holz: 'Holzschalung: Holz außen wie innen – natürlich und lebendig.',
+      putz: 'Putz: klassisch verputzt – und innen trotzdem ganz Holzhaus.',
+      schindel: 'Schindeln: traditionell gedeckt, wie man es aus der Region kennt.',
+    };
+    const FILL = { zellulose: 'w-zellulose', holzfaser: 'w-holzfaser', schafwolle: 'w-schafwolle', stroh: 'w-stroh', holz: 'w-f-holz', putz: 'w-f-putz', schindel: 'w-f-schindel' };
+
+    const setStep = (n) => {
+      wall.dataset.step = String(n);
+      wall.classList.toggle('is-exploded', n > 0 && n < 5);
+      layers.forEach((l, i) => {
+        l.classList.toggle('is-off', i + 1 > n);
+        l.classList.toggle('is-current', i + 1 === n);
+      });
+      feet.forEach((f, i) => f.classList.toggle('is-off', i + 1 > n));
+      steps.forEach((s, i) => s.classList.toggle('is-active', i + 1 === n || (n === 0 && i === 0)));
+    };
+    const pulse = (sel) => {
+      const l = $(sel, wall)?.closest('.wall__layer');
+      if (!l) return;
+      l.classList.remove('is-pulse'); void l.getBoundingClientRect(); l.classList.add('is-pulse');
+    };
+    wall.addEventListener('change', (e) => {
+      const t = e.target;
+      if (!t.matches('input[type="radio"]')) return;
+      const isIns = t.name === 'wall-ins';
+      $$(isIns ? '.ins' : '.fac', wall).forEach((el) => el.setAttribute('fill', `url(#${FILL[t.value]})`));
+      if (note) note.textContent = NOTES[t.value] || '';
+      pulse(isIns ? '.ins' : '.fac');
+      // Gewählte Schicht kurz zeigen, wenn die Wand schon fertig steht
+      if (wall.dataset.step === '5' && !reduceMotion.matches) {
+        wall.classList.add('is-exploded');
+        layers.forEach((l, i) => l.classList.toggle('is-current', i === (isIns ? 1 : 3)));
+        clearTimeout(wall._t);
+        wall._t = setTimeout(() => { if (wall.dataset.step === '5') { wall.classList.remove('is-exploded'); layers.forEach((l) => l.classList.remove('is-current')); } }, 1600);
+      }
+    });
+
+    let auto = 0;
+    const autoBuild = () => {
+      clearInterval(auto);
+      let n = 0;
+      setStep(0);
+      auto = setInterval(() => { n += 1; setStep(n); if (n >= 5) clearInterval(auto); }, reduceMotion.matches ? 10 : 850);
+    };
+    if (replay) replay.addEventListener('click', autoBuild);
+
+    if (hasIO) {
+      // Desktop: aktiver Schritt = der Text in Bildschirmmitte
+      const stepIO = new IntersectionObserver((entries) => {
+        if (!wide.matches) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setStep(Number(entry.target.dataset.layer));
+        });
+      }, { rootMargin: '-48% 0px -48% 0px' });
+      steps.forEach((s) => stepIO.observe(s));
+      // Vor dem ersten Schritt: leerer Platz, die Wand entsteht erst
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!wide.matches) return;
+          const r = entry.boundingClientRect;
+          if (!entry.isIntersecting && r.top > 0) setStep(0);
+        });
+      }, { rootMargin: '0px 0px -40% 0px' }).observe(steps[0]);
+      // Handy: einmal automatisch aufbauen, sobald die Grafik zu sehen ist
+      let built = false;
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (wide.matches || built || !entry.isIntersecting) return;
+          built = true;
+          autoBuild();
+        });
+      }, { threshold: 0.45 }).observe($('.wall__figure', wall));
+      const applyMode = () => {
+        if (replay) replay.hidden = wide.matches;
+        if (wide.matches) {
+          clearInterval(auto);
+          const mid = innerHeight / 2;
+          const cur = steps.findIndex((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+          setStep(cur >= 0 ? cur + 1 : (steps[0].getBoundingClientRect().top > mid ? 0 : 5));
+        } else if (!built) {
+          setStep(0);
+        }
+      };
+      wide.addEventListener?.('change', applyMode);
+      applyMode();
+    }
+  }
+
+  /* =======================================================
+     Einstieg: ruhiger Bildwechsel (Tag bis Abend)
+     ======================================================= */
+  const slideBox = $('[data-slides]');
+  if (slideBox) {
+    const slides = $$('.hero__slide', slideBox);
+    const cap = $('[data-slide-cap]', slideBox);
+    const nav = $('[data-slide-nav]', slideBox);
+    const DUR = 7000;
+    let cur = 0;
+    let timer = 0;
+    let paused = reduceMotion.matches;
+    let inView = true;
+    const dots = slides.map((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'hero__dot';
+      b.setAttribute('aria-label', `Bild ${i + 1} von ${slides.length}`);
+      b.addEventListener('click', () => { show(i); restart(); });
+      nav.append(b);
+      return b;
+    });
+    const pauseBtn = document.createElement('button');
+    pauseBtn.type = 'button';
+    pauseBtn.className = 'hero__pause';
+    nav.append(pauseBtn);
+    const ICON_PAUSE = '<svg viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.4" height="8" rx=".6"/><rect x="6.1" y="1" width="2.4" height="8" rx=".6"/></svg>';
+    const ICON_PLAY = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.2v7.6L8.8 5z"/></svg>';
+    const paintPause = () => {
+      pauseBtn.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+      pauseBtn.setAttribute('aria-label', paused ? 'Bildwechsel starten' : 'Bildwechsel anhalten');
+      slideBox.classList.toggle('is-paused', paused);
+    };
+    nav.style.setProperty('--dur', `${DUR}ms`);
+    nav.hidden = slides.length < 2;
+
+    function show(i) {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, k) => {
+        s.classList.toggle('is-active', k === cur);
+        if (k === cur) { s.style.animation = 'none'; void s.offsetWidth; s.style.animation = ''; }
+      });
+      dots.forEach((d, k) => {
+        d.classList.toggle('is-active', k === cur);
+        d.classList.toggle('is-done', k < cur);
+        d.setAttribute('aria-current', k === cur ? 'true' : 'false');
+        if (k === cur) { d.classList.remove('is-active'); void d.offsetWidth; d.classList.add('is-active'); }
+      });
+      if (cap) {
+        cap.classList.add('is-fading');
+        setTimeout(() => { cap.textContent = slides[cur].dataset.caption || ''; cap.classList.remove('is-fading'); }, 350);
+      }
+    }
+    function bar() {
+      const d = dots[cur];
+      if (!d) return;
+      d.classList.remove('is-active'); void d.offsetWidth; d.classList.add('is-active');
+    }
+    function restart() {
+      clearInterval(timer);
+      if (!paused && inView && !document.hidden) timer = setInterval(() => show(cur + 1), DUR);
+    }
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      paintPause();
+      if (!paused) bar();
+      restart();
+    });
+    document.addEventListener('visibilitychange', restart);
+    if (hasIO) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const was = inView;
+          inView = entry.isIntersecting;
+          if (inView && !was) bar();
+        });
+        slideBox.classList.toggle('is-paused', paused || !inView);
+        restart();
+      }, { threshold: 0.2 }).observe(slideBox);
+    }
+    paintPause();
+    dots[0]?.classList.add('is-active');
+    restart();
+  }
+
   /* =======================================================
      Projekt-Check (4 Schritte) + Vorbelegung
      ======================================================= */
@@ -504,6 +715,54 @@
       prefill({ want: 'Erstgespräch', msg: `Ich habe die Referenz „${current}“ gesehen und hätte gerne einen Beratungstermin.` });
       toContact();
     });
+  }
+
+  /* =======================================================
+     Karte „Unser Baugebiet“: Österreich & Bayern, Zoom rund um Moosdorf
+     ======================================================= */
+  const refmap = $('[data-refmap]');
+  if (refmap) {
+    const rowFor = (place) => $$('.ref__row').find((r) => $('.ref__place', r)?.textContent.trim() === place);
+    const markFor = (place) => $$('[data-place]', refmap).filter((m) => m.dataset.place === place);
+    $$('[data-place]', refmap).forEach((m) => {
+      const row = rowFor(m.dataset.place);
+      if (!row) return;
+      const name = $('.ref__name', row).textContent.trim();
+      m.setAttribute('aria-label', `${m.dataset.place}: ${name} – Details öffnen`);
+      m.addEventListener('click', () => row.click());
+    });
+    // Liste und Karte heben sich gegenseitig hervor
+    $$('.ref__row').forEach((row) => {
+      const place = $('.ref__place', row)?.textContent.trim();
+      const on = (v) => markFor(place).forEach((m) => m.classList.toggle('is-hot', v));
+      row.addEventListener('mouseenter', () => on(true));
+      row.addEventListener('mouseleave', () => on(false));
+      row.addEventListener('focus', () => on(true));
+      row.addEventListener('blur', () => on(false));
+    });
+    // Ansicht umschalten: ganz Österreich & Bayern oder rund um Moosdorf
+    const viewBtns = $$('[data-view]', refmap);
+    const setView = (zoom) => {
+      refmap.classList.toggle('is-zoom', zoom);
+      viewBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.view === 'zoom') === zoom)));
+      // In der Übersicht liegen die Referenzen im Nahbereich zu dicht: erst nach dem Zoom antippbar
+      $$('.pin--near', refmap).forEach((p) => { p.tabIndex = zoom ? 0 : -1; });
+    };
+    viewBtns.forEach((b) => b.addEventListener('click', () => setView(b.dataset.view === 'zoom')));
+    $('[data-zoom-in]', refmap)?.addEventListener('click', () => {
+      setView(true);
+      viewBtns.find((b) => b.dataset.view === 'zoom')?.focus({ preventScroll: true });
+    });
+    setView(false);
+    if (hasIO) {
+      new IntersectionObserver((entries, io) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { refmap.classList.add('is-in'); io.disconnect(); }
+        });
+      }, { threshold: 0.3 }).observe($('.refmap__map', refmap));
+    } else {
+      refmap.classList.add('is-in');
+    }
   }
 
   /* =======================================================
