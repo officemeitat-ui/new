@@ -38,16 +38,39 @@ und Referenz-Slider):
   sich von Moosdorf aus ein, Bögen führen zu den fernen Referenzen (Aichach, Klosterneuburg). Mit
   „Rund um Moosdorf“ zoomt die Karte weich in den Nahbereich mit allen Referenzen; ein Klick auf einen
   Punkt öffnet die Referenz. Grenzen und Flüsse: Natural Earth (gemeinfrei), kleine Seen vereinfacht.
-- Das Zeitraffer-Video startet erst auf Klick. Wer in den Systemeinstellungen „Bewegung reduzieren“
-  gewählt hat, sieht alles ohne Animation.
+- **Zeitraffer „Baustelle zum Scrollen“**: beim Scrollen wächst der viergeschoßige Holzbau in
+  Oberndorf Bild für Bild (48 Einzelbilder in `video/frames/`) – vom Fundament bis zum Dach, mit
+  vier Etappen in der Fortschrittsleiste. Der Regler ist auch mit der Tastatur bedienbar; das ganze
+  Video startet weiterhin erst auf Klick.
+- **Kennzahlen** (1 Woche, 1992, 25, 2006) laufen wie ein Zählwerk ein; die Einleitungstexte bei
+  „Haltung“ und „Unternehmen“ färben sich beim Lesen Wort für Wort ein.
+- Wer in den Systemeinstellungen „Bewegung reduzieren“ gewählt hat, sieht alles ohne Animation
+  (Zeitraffer dann nur über den Regler). Ohne JavaScript bleibt die Seite vollständig lesbar.
+
+## Technik-Check
+
+Gemessen mit Lighthouse 12 (lokaler Server mit gzip-Kompression):
+
+| | Leistung | Barrierefreiheit | Best Practices | SEO |
+| --- | --- | --- | --- | --- |
+| Handy (gedrosselt) | 89 | 100 | 100 | 63* |
+| Desktop | 99 | 100 | 100 | 63* |
+
+\* nur wegen des absichtlichen `noindex` im Entwurf – nach dem Entfernen 100.
+
+- Titelbild in zwei Größen (`-800.webp` fürs Handy), die beiden anderen Einstiegsbilder laden erst
+  nach dem Seitenaufbau; Zeitraffer-Standbild und -Einzelbilder laden erst kurz vor dem Abschnitt.
+- Kontraste aller Texte mindestens WCAG AA (abgeblendete Schritte über Farbe statt Transparenz).
+- Am Server **gzip oder Brotli** und lange Cache-Zeiten für `img/`, `fonts/`, `video/` aktivieren –
+  ohne Kompression sinkt der Handy-Wert spürbar.
 
 | Ordner | Inhalt |
 | --- | --- |
 | `index.html` | gesamte Seite (One-Pager mit Sprungmarken) |
 | `css/style.css` | Gestaltung, Farben, Schriften, Breakpoints (1180 / 1000 / 760 / 560 px) |
-| `js/main.js` | Kopfzeile mit Dropdowns, Menü, Bild-Überblendung, Konfigurator, Wandaufbau, Ablauf, Zeitraffer, Karte, Referenzen, Stimmen, Zeitstrahl, Projekt-Check |
+| `js/main.js` | Kopfzeile mit Dropdowns, Menü, Bild-Überblendung, Konfigurator, Wandaufbau, Ablauf, Zeitraffer zum Scrollen, Karte, Zählwerk, Wort-für-Wort-Text, Referenzen, Stimmen, Zeitstrahl, Projekt-Check |
 | `img/` | Bilder als WebP |
-| `video/` | gekürzter Zeitraffer der Baustelle Oberndorf |
+| `video/` | gekürzter Zeitraffer der Baustelle Oberndorf, Standbild und `frames/` (48 Einzelbilder zum Scrollen) |
 | `fonts/` | Fraunces (weiche Variante, Überschriften) und Figtree (Fließtext), beide SIL Open Font License |
 
 ## Offene Punkte vor dem Livegang
@@ -63,4 +86,6 @@ und Referenz-Slider):
 - **Karte**: Lage der Referenzen ist auf Ortsebene eingetragen (keine Adressen). Neue Referenzen
   brauchen einen Punkt in der Karte und einen Eintrag in der Referenzliste mit gleichem Ortsnamen.
 - **Wandaufbau**: schematische Darstellung – Schichten und Materialien mit der Planung abgleichen.
+- **Zeitraffer-Etappen**: die Namen der vier Etappen und ihre Bildgrenzen (`data-from` in `index.html`)
+  sind nach dem Video geschätzt – mit dem tatsächlichen Bauablauf abgleichen.
 - `noindex` im `<head>` entfernen, sobald die Seite live gehen soll.

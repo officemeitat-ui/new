@@ -180,9 +180,9 @@
         </div>
         <figure class="hero__media" data-slides>
           <div class="hero__stage">
-            <img class="hero__slide is-active" src="img/pf-01.webp" width="1586" height="992" alt="Drei Holzhäuser von Esterbauer, eingebettet in die grüne Hügellandschaft bei Bergheim" fetchpriority="high" decoding="async" data-caption="Drei Einfamilienhäuser in ökologischer Holzbauweise, Bergheim bei Salzburg">
-            <img class="hero__slide" src="img/ref-manglberger.webp" width="1400" height="965" alt="Holzhaus mit großem Balkon und Satteldach im Sonnenlicht, umgeben von Garten" loading="lazy" decoding="async" data-caption="Blockhaus-Aufbau auf einen Altbau, Familie Manglberger in Berndorf">
-            <img class="hero__slide" src="img/pf-09.webp" width="1448" height="1086" alt="Beleuchtetes Wohnhaus am Hang mit Gartenstufen in der Dämmerung" loading="lazy" decoding="async" data-caption="Abends daheim: Wohnhaus am Hang in der Dämmerung">
+            <img class="hero__slide is-active" src="img/pf-01.webp" srcset="img/pf-01-800.webp 800w, img/pf-01.webp 1586w" sizes="(max-width: 1000px) 100vw, 48vw" width="1586" height="992" alt="Drei Holzhäuser von Esterbauer, eingebettet in die grüne Hügellandschaft bei Bergheim" fetchpriority="high" decoding="async" data-caption="Drei Einfamilienhäuser in ökologischer Holzbauweise, Bergheim bei Salzburg">
+            <img class="hero__slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="img/ref-manglberger.webp" data-srcset="img/ref-manglberger-800.webp 800w, img/ref-manglberger.webp 1400w" sizes="(max-width: 1000px) 100vw, 48vw" width="1400" height="965" alt="Holzhaus mit großem Balkon und Satteldach im Sonnenlicht, umgeben von Garten" decoding="async" data-caption="Blockhaus-Aufbau auf einen Altbau, Familie Manglberger in Berndorf">
+            <img class="hero__slide" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-src="img/pf-09.webp" data-srcset="img/pf-09-800.webp 800w, img/pf-09.webp 1448w" sizes="(max-width: 1000px) 100vw, 48vw" width="1448" height="1086" alt="Beleuchtetes Wohnhaus am Hang mit Gartenstufen in der Dämmerung" decoding="async" data-caption="Abends daheim: Wohnhaus am Hang in der Dämmerung">
           </div>
           <figcaption class="hero__cap">
             <span data-slide-cap>Drei Einfamilienhäuser in ökologischer Holzbauweise, Bergheim bei Salzburg</span>
@@ -240,7 +240,7 @@
           <h2 class="h-l" id="haltung-title">Raum für <br><em>besondere Ideen.</em></h2>
         </div>
         <div class="reveal">
-          <p class="lead">Als Generalunternehmen begleiten wir Sie von den ersten Planungen bis zur Schlüsselübergabe und wickeln alle Bauschritte ab. Eine Ansprechperson von Esterbauer ist immer an Ihrer Seite – persönlich, aus Moosdorf.</p>
+          <p class="lead" data-words>Als Generalunternehmen begleiten wir Sie von den ersten Planungen bis zur Schlüsselübergabe und wickeln alle Bauschritte ab. Eine Ansprechperson von Esterbauer ist immer an Ihrer Seite – persönlich, aus Moosdorf.</p>
           <div class="btns">
             <a class="link" href="#ablauf">So bauen wir gemeinsam <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
@@ -451,8 +451,8 @@
 
         <div class="config__preview">
           <div class="config__stage">
-            <img class="is-active" src="img/konf-efh-satteldach.webp" width="960" height="720" alt="" data-config-img>
-            <img src="img/konf-efh-satteldach.webp" width="960" height="720" alt="" data-config-img>
+            <img class="is-active" src="img/konf-efh-satteldach.webp" width="960" height="720" alt="" loading="lazy" decoding="async" data-config-img>
+            <img src="img/konf-efh-satteldach.webp" width="960" height="720" alt="" loading="lazy" decoding="async" data-config-img>
             <p class="config__tag" aria-live="polite" data-config-tag>Einfamilienhaus · 139 m² · Satteldach</p>
           </div>
           <div class="config__info">
@@ -626,10 +626,25 @@
 
   <!-- ============ ZEITRAFFER ============ -->
   <section class="section section--tight-top film" id="zeitraffer" aria-labelledby="film-title" data-film>
-    <div class="wrap">
+    <div class="film__track" data-film-track>
+    <div class="wrap film__sticky" data-film-sticky>
       <div class="film__frame" data-film-frame>
-        <video muted loop playsinline preload="none" poster="video/zeitraffer-poster.webp" data-src="video/zeitraffer-oberndorf.mp4" aria-label="Zeitraffer: Montage eines viergeschoßigen Massivholzbaus in Oberndorf" data-film-video></video>
+        <img class="film__poster" src="video/zeitraffer-poster.webp" width="854" height="480" alt="" loading="lazy" decoding="async">
+        <video muted loop playsinline preload="none" data-src="video/zeitraffer-oberndorf.mp4" aria-label="Zeitraffer: Montage eines viergeschoßigen Massivholzbaus in Oberndorf" data-film-video></video>
+        <canvas class="film__canvas" aria-hidden="true" data-film-canvas data-frames="video/frames/z{n}.webp" data-count="48"></canvas>
         <div class="film__shade" aria-hidden="true"></div>
+        <div class="film__diary" data-film-diary hidden>
+          <div class="film__bar">
+            <ol class="film__segs" aria-hidden="true" data-film-segs>
+              <li data-from="0" data-name="Ausgangslage: das Fundament"><i></i></li>
+              <li data-from="12" data-name="Die ersten Wandelemente stehen"><i></i></li>
+              <li data-from="17" data-name="Geschoß für Geschoß"><i></i></li>
+              <li data-from="35" data-name="Das Dach kommt drauf"><i></i></li>
+            </ol>
+            <input class="film__range" type="range" min="0" max="47" step="1" value="0" aria-label="Bauphase im Zeitraffer wählen" data-film-range>
+          </div>
+          <p class="film__stage"><span data-film-count>Etappe 1 von 4</span><b data-film-name>Ausgangslage: das Fundament</b><small class="film__hint" data-film-hint>Weiterscrollen – das Haus wächst mit</small></p>
+        </div>
         <div class="film__copy">
           <p class="eyebrow">Zeitraffer · Oberndorf bei Salzburg</p>
           <h2 class="film__title" id="film-title">Bis zum Dach <em>in einer Woche.</em></h2>
@@ -645,7 +660,9 @@
           <svg class="i-pause" aria-hidden="true"><use href="#pause"/></svg>
           <span data-film-label>Video abspielen</span>
         </button>
+        <noscript><a class="film__toggle film__toggle--link" href="video/zeitraffer-oberndorf.mp4"><svg class="i-play" aria-hidden="true"><use href="#play"/></svg><span>Video ansehen</span></a></noscript>
       </div>
+    </div>
     </div>
   </section>
 
@@ -955,14 +972,14 @@
           <h2 class="h-l" id="company-title">Familienbetrieb <br><em>seit 1992.</em></h2>
         </div>
         <div class="reveal">
-          <p class="lead">In Furkern bei Moosdorf verbinden wir handwerkliches Können mit moderner Vorfertigung – als erster FSC-zertifizierter Holzbaubetrieb Europas.</p>
+          <p class="lead" data-words>In Furkern bei Moosdorf verbinden wir handwerkliches Können mit moderner Vorfertigung – als erster FSC-zertifizierter Holzbaubetrieb Europas.</p>
           <div class="btns">
             <a class="btn" href="#geschichte">Über uns <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="btn" href="#holzbau-4-0">Projekte &amp; Holzbau 4.0</a>
           </div>
         </div>
       </div>
-      <dl class="facts">
+      <dl class="facts" data-odo>
         <div class="reveal">
           <dt>Montage bis zum Dach</dt>
           <dd><b>1 <span>Woche</span></b>beim viergeschoßigen Mehrparteienhaus in Oberndorf bei Salzburg</dd>

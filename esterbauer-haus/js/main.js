@@ -257,6 +257,15 @@
       pauseBtn.setAttribute('aria-label', paused ? 'Bildwechsel starten' : 'Bildwechsel anhalten');
       slideBox.classList.toggle('is-paused', paused);
     };
+    // Folgebilder erst nach dem ersten Bild laden – das Titelbild hat Vorrang
+    const fetchRest = () => slides.forEach((s) => {
+      if (!s.dataset.src) return;
+      if (s.dataset.srcset) s.srcset = s.dataset.srcset;
+      s.src = s.dataset.src;
+      delete s.dataset.src;
+    });
+    if (document.readyState === 'complete') fetchRest();
+    else window.addEventListener('load', fetchRest, { once: true });
     nav.style.setProperty('--dur', `${DUR}ms`);
     nav.hidden = slides.length < 2;
 
@@ -639,21 +648,161 @@
     if (pr && pr.catch) pr.catch(() => setFilmUI(false));
   };
   if (video && filmToggle) {
-    video.addEventListener('play', () => setFilmUI(true));
-    video.addEventListener('pause', () => setFilmUI(false));
+    video.addEventListener('play', () => { setFilmUI(true); film.classList.add('is-playing'); });
+    video.addEventListener('pause', () => { setFilmUI(false); film.classList.remove('is-playing'); });
     filmToggle.addEventListener('click', () => {
       if (video.paused) playFilm(); else video.pause();
     });
     if (hasIO) {
-      new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { if (entry.isIntersecting) ensureSrc(); });
-      }, { rootMargin: '600px 0px' }).observe(film);
       new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting && !video.paused) video.pause();
         });
       }, { threshold: 0.35 }).observe(filmFrame);
     }
+  }
+
+  /* Baustelle zum Scrollen: Einzelbilder aus dem Zeitraffer folgen der Scrollposition.
+     Bei „Bewegung reduzieren“ bleibt der Abschnitt normal hoch, die Bauphase wählt man mit dem Regler. */
+  const fCanvas = $('[data-film-canvas]');
+  const fCtx = fCanvas && fCanvas.getContext ? fCanvas.getContext('2d') : null;
+  if (film && fCtx && hasIO) {
+    const track = $('[data-film-track]');
+    const sticky = $('[data-film-sticky]');
+    const range = $('[data-film-range]');
+    const segs = $$('[data-film-segs] li');
+    const countEl = $('[data-film-count]');
+    const nameEl = $('[data-film-name]');
+    const hint = $('[data-film-hint]');
+    const total = Number(fCanvas.dataset.count) || 1;
+    const last = total - 1;
+    const stages = segs.map((li, i) => ({
+      li,
+      from: Number(li.dataset.from),
+      to: i < segs.length - 1 ? Number(segs[i + 1].dataset.from) : last,
+      name: li.dataset.name,
+    }));
+    const frames = new Array(total);
+    let pos = 0; // Position in Bildern, als Kommazahl
+    let shown = -1;
+    let scrub = false;
+    let near = false;
+    let raf = 0;
+
+    const src = (n) => fCanvas.dataset.frames.replace('{n}', String(n).padStart(2, '0'));
+    const load = () => {
+      if (frames[0]) return;
+      // erst grob (Anfang, Ende, jedes 8. Bild), dann immer feiner
+      const order = [];
+      [total, 8, 4, 2, 1].forEach((step) => {
+        for (let i = 0; i < total; i += step) if (!order.includes(i)) order.push(i);
+        if (step === total && !order.includes(last)) order.push(last);
+      });
+      let next = 0;
+      const pump = () => {
+        if (next >= order.length) return;
+        const i = order[next++];
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = () => { frames[i] = img; if (shown !== Math.round(pos)) draw(true); pump(); };
+        img.onerror = pump;
+        img.src = src(i);
+      };
+      for (let k = 0; k < 4; k++) pump();
+    };
+    const nearest = (i) => {
+      for (let d = 0; d < total; d++) {
+        if (frames[i - d]) return frames[i - d];
+        if (frames[i + d]) return frames[i + d];
+      }
+      return null;
+    };
+    const size = () => {
+      const r = fCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      fCanvas.width = Math.max(1, Math.round(r.width * dpr));
+      fCanvas.height = Math.max(1, Math.round(r.height * dpr));
+      shown = -1;
+    };
+    const draw = (force) => {
+      const i = clamp(Math.round(pos), 0, last);
+      if (!force && i === shown) return;
+      const img = nearest(i);
+      if (!img) return;
+      const cw = fCanvas.width;
+      const ch = fCanvas.height;
+      const s = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
+      const w = img.naturalWidth * s;
+      const h = img.naturalHeight * s;
+      fCtx.drawImage(img, (cw - w) / 2, (ch - h) / 2, w, h);
+      if (frames[i]) shown = i;
+      film.classList.add('has-frames');
+    };
+    const ui = () => {
+      let cur = 0;
+      stages.forEach((st, k) => {
+        const f = clamp((pos - st.from) / Math.max(1, st.to - st.from), 0, 1);
+        st.li.style.setProperty('--f', f.toFixed(3));
+        if (pos >= st.from - 0.001) cur = k;
+      });
+      const label = `Etappe ${cur + 1} von ${stages.length}`;
+      if (countEl.textContent !== label) {
+        countEl.textContent = label;
+        nameEl.textContent = stages[cur].name;
+      }
+      range.value = String(Math.round(pos));
+      range.setAttribute('aria-valuetext', `${label}: ${stages[cur].name}`);
+      hint.classList.toggle('is-gone', pos > 0.6);
+      // unterwegs nur das Bild, am Ende wieder die Eckdaten
+      film.classList.toggle('is-mid', scrub && pos > 0.6 && pos < last - 0.5);
+    };
+    const geometry = () => {
+      const top = parseFloat(getComputedStyle(sticky).top) || 0;
+      const r = track.getBoundingClientRect();
+      return { top, r, span: r.height - sticky.offsetHeight };
+    };
+    const fromScroll = () => {
+      raf = 0;
+      if (!scrub) return;
+      const { top, r, span } = geometry();
+      pos = span > 0 ? clamp((top - r.top) / span, 0, 1) * last : last;
+      ui();
+      draw();
+    };
+    const onScroll = () => { if (near && !raf) raf = requestAnimationFrame(fromScroll); };
+
+    range.addEventListener('input', () => {
+      const v = Number(range.value);
+      if (scrub) {
+        // Regler und Scrollposition bleiben gleich: an die passende Stelle springen
+        const { top, r, span } = geometry();
+        const target = scrollY + r.top - top + (v / last) * span;
+        window.scrollTo({ top: target, behavior: 'instant' });
+      }
+      pos = v;
+      ui();
+      draw();
+    });
+
+    const setMode = () => {
+      scrub = !reduceMotion.matches;
+      film.classList.toggle('is-scrub', scrub);
+      film.classList.add('is-frames');
+      size();
+      if (scrub) fromScroll();
+      else { pos = last; ui(); draw(true); }
+    };
+    $('[data-film-diary]').hidden = false;
+    setMode();
+    reduceMotion.addEventListener?.('change', setMode);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => { size(); if (scrub) fromScroll(); else draw(true); });
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        near = entry.isIntersecting;
+        if (near) { load(); onScroll(); }
+      });
+    }, { rootMargin: '1200px 0px' }).observe(film);
   }
 
   /* =======================================================
@@ -763,6 +912,99 @@
     } else {
       refmap.classList.add('is-in');
     }
+  }
+
+  /* =======================================================
+     Kennzahlen als Zählwerk: Ziffern rollen einmal ein
+     ======================================================= */
+  const odo = $('[data-odo]');
+  if (odo && hasIO && !reduceMotion.matches) {
+    $$('b', odo).forEach((b) => {
+      const first = b.firstChild;
+      if (!first || first.nodeType !== 3) return;
+      const m = first.nodeValue.match(/^(\d+)(.*)$/s);
+      if (!m) return;
+      const sr = document.createElement('span');
+      sr.className = 'visually-hidden';
+      sr.textContent = m[1];
+      const wrap = document.createElement('span');
+      wrap.className = 'odo';
+      wrap.setAttribute('aria-hidden', 'true');
+      m[1].split('').forEach((d, i) => {
+        const cell = document.createElement('span');
+        cell.className = 'odo__d';
+        cell.style.setProperty('--t', String(10 + Number(d)));
+        cell.style.setProperty('--i', String(i));
+        let reel = '';
+        for (let k = 0; k < 20; k++) reel += `<span>${k % 10}</span>`;
+        cell.innerHTML = `<span class="odo__size">${d}</span><span class="odo__reel">${reel}</span>`;
+        wrap.appendChild(cell);
+      });
+      first.nodeValue = m[2];
+      b.insertBefore(wrap, first);
+      b.insertBefore(sr, wrap);
+    });
+    odo.classList.add('is-odo');
+    const odoIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const b = entry.target;
+        b.classList.add('is-counted');
+        odoIO.unobserve(b);
+        // danach wieder schlichter Text (Kopieren, Vorlesen, Schriftbild)
+        setTimeout(() => {
+          const sr = $('.visually-hidden', b);
+          const o = $('.odo', b);
+          if (!sr || !o) return;
+          b.insertBefore(document.createTextNode(sr.textContent), sr);
+          sr.remove();
+          o.remove();
+        }, 2900);
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 1 });
+    $$('.odo', odo).forEach((o) => odoIO.observe(o.parentElement));
+  }
+
+  /* =======================================================
+     Leitsätze färben sich beim Lesen Wort für Wort ein
+     ======================================================= */
+  const wordBlocks = $$('[data-words]');
+  if (wordBlocks.length && hasIO && !reduceMotion.matches) {
+    const blocks = wordBlocks.map((p) => {
+      const words = p.textContent.trim().split(/\s+/);
+      const esc = (w) => w.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      p.innerHTML = words.map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
+      p.classList.add('is-words');
+      return { p, spans: $$('.w', p), lit: -1, active: false };
+    });
+    let wRaf = 0;
+    const paint = () => {
+      wRaf = 0;
+      const vh = window.innerHeight;
+      blocks.forEach((bl) => {
+        if (!bl.active) return;
+        const r = bl.p.getBoundingClientRect();
+        // von „Absatz taucht unten auf“ bis „Absatzende auf 55 % der Höhe“
+        const start = vh * 0.92;
+        const end = vh * 0.55;
+        const prog = clamp((start - r.top) / (start - end + r.height), 0, 1);
+        const n = Math.round(prog * bl.spans.length);
+        if (n === bl.lit) return;
+        bl.spans.forEach((s, i) => s.classList.toggle('is-lit', i < n));
+        bl.lit = n;
+      });
+    };
+    const onWords = () => { if (!wRaf) wRaf = requestAnimationFrame(paint); };
+    const wIO = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const bl = blocks.find((b) => b.p === entry.target);
+        if (bl) bl.active = entry.isIntersecting;
+      });
+      onWords();
+    }, { rootMargin: '100px 0px' });
+    blocks.forEach((bl) => wIO.observe(bl.p));
+    window.addEventListener('scroll', onWords, { passive: true });
+    window.addEventListener('resize', onWords);
   }
 
   /* =======================================================
