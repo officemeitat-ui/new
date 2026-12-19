@@ -57,8 +57,14 @@ test('Website: jede Seite mit Titel, Beschreibung, einer h1, Sprache und passend
     const noindex = /noindex/.test(h.match(/<meta name="robots" content="([^"]+)"/)[1])
     assert.equal(noindex, ['/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/bewertung/'].includes(url), `${url}: robots`)
     assert.equal(h.includes('rel="canonical"'), !noindex, `${url}: canonical`)
-    const titel = h.match(/<title>([^<]+)</)[1]
-    assert.ok(titel.length <= 90, `${url}: Titel zu lang (${titel.length})`)
+    // Google kürzt Titel ab etwa 600 Pixeln und Beschreibungen ab etwa 155 Zeichen
+    const roh = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    const titel = roh(h.match(/<title>([^<]+)</)[1])
+    const beschreibung = roh(h.match(/<meta name="description" content="([^"]+)"/)[1])
+    if (!noindex) {
+      assert.ok(titel.length <= 65, `${url}: Titel zu lang (${titel.length})`)
+      assert.ok(beschreibung.length <= 155, `${url}: Beschreibung zu lang (${beschreibung.length})`)
+    }
   }
 })
 
