@@ -8,7 +8,7 @@
    kräftigeres Blau im Band und ein dunkleres Grün für Überschriften auf Weiß.
    Keine style="…"-Attribute im HTML: Die CSP erlaubt nur dieses eine eingebettete Stylesheet. */
 
-@font-face { font-family: 'Open Sans'; src: url({{schrift:open-sans.woff2}}) format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Open Sans'; src: url({{schrift:open-sans.woff2}}) format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
 /* Ersatzschrift mit den Maßen von Open Sans: kein Springen, wenn die Schrift nachlädt */
 @font-face { font-family: 'Open Sans Ersatz'; src: local('Arial'); ascent-override: 101.03%; descent-override: 27.69%; line-gap-override: 0%; size-adjust: 105.48%; }
 
@@ -117,7 +117,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .held, .seitenkopf { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; background: var(--blau-dunkel); color: #fff; }
 .held > picture, .seitenkopf > picture { position: absolute; inset: 0; z-index: -2; }
 .held > picture img, .seitenkopf > picture img, .aufruf > picture img { width: 100%; height: 100%; object-fit: cover; }
-.fokus-rechts { object-position: 57% 50%; }
+.fokus-57 { object-position: 57% 50%; }
 .fokus-70 { object-position: 70% 50%; }
 .fokus-80 { object-position: 80% 50%; }
 .fokus-85 { object-position: 85% 50%; }

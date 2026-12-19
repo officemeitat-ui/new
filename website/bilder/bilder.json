@@ -8,7 +8,14 @@
     "verhaeltnis": [
       3111,
       1750
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
   },
   "held-wischen": {
     "breiten": [
@@ -20,7 +27,14 @@
     "verhaeltnis": [
       2560,
       1600
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1200
+      ],
+      "fokus": 50
+    }
   },
   "held-leistungen": {
     "breiten": [
@@ -31,7 +45,14 @@
     "verhaeltnis": [
       2000,
       1125
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 70
+    }
   },
   "held-team": {
     "breiten": [
@@ -42,7 +63,14 @@
     "verhaeltnis": [
       2000,
       1125
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
   },
   "held-kontakt": {
     "breiten": [
@@ -53,7 +81,14 @@
     "verhaeltnis": [
       1999,
       1124
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 85
+    }
   },
   "held-karriere": {
     "breiten": [
@@ -64,7 +99,14 @@
     "verhaeltnis": [
       2000,
       1125
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
   },
   "held-glas": {
     "breiten": [
@@ -75,7 +117,14 @@
     "verhaeltnis": [
       2250,
       1266
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
   },
   "held-hausbetreuung": {
     "breiten": [
@@ -86,7 +135,14 @@
     "verhaeltnis": [
       2000,
       1125
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 80
+    }
   },
   "held-sonder": {
     "breiten": [
@@ -97,7 +153,14 @@
     "verhaeltnis": [
       2245,
       1263
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
   },
   "held-matten": {
     "breiten": [
@@ -107,7 +170,13 @@
     "verhaeltnis": [
       1024,
       576
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        576
+      ],
+      "fokus": 50
+    }
   },
   "held-wasser": {
     "breiten": [
@@ -118,7 +187,14 @@
     "verhaeltnis": [
       2500,
       1406
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 100
+    }
   },
   "held-rasen": {
     "breiten": [
@@ -140,7 +216,14 @@
     "verhaeltnis": [
       1920,
       1080
-    ]
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 57
+    }
   },
   "unterhaltsreinigung": {
     "breiten": [

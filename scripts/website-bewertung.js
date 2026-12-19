@@ -98,7 +98,7 @@ export function karteHtml({ firma, qr, logo, schrift }) {
 <meta charset="utf-8">
 <title>Bewertungskarte ${esc(firma.name)}</title>
 <style>
-@font-face { font-family: "Open Sans"; src: url("${schrift}") format("woff2"); font-weight: 300 800; }
+@font-face { font-family: "Open Sans"; src: url("${schrift}") format("woff2"); font-weight: 300 700; }
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 210mm; height: 297mm; }

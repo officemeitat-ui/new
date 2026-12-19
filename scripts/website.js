@@ -111,7 +111,10 @@ export function bilderPlan(quelle, bildtexte = {}) {
     // Vorschaubild zum Teilen: Name des Fotos, aus dem es geschnitten ist (teilen-glas → glasfassade-reinigen-seil-vorschau)
     const teilen = /^teilen(?:-(.+))?$/.exec(m[1])
     const vonFoto = teilen && bildtexte[teilen[1] ? `held-${teilen[1]}` : 'held-start']?.datei
-    const name = vonFoto ? `${vonFoto}-vorschau` : bildtexte[m[1]]?.datei || m[1]
+    // Ausschnitt für Handys im Hochformat: held-start-hoch → gebaeudereinigung-reinigungskraefte-eingang-hochformat
+    const hoch = /^(.+)-hoch$/.exec(m[1])
+    const vonHoch = hoch && bildtexte[hoch[1]]?.datei
+    const name = vonFoto ? `${vonFoto}-vorschau` : vonHoch ? `${vonHoch}-hochformat` : bildtexte[m[1]]?.datei || m[1]
     if (!/^[a-z0-9-]+$/.test(name)) throw new Error(`bildtexte.json → ${m[1]}.datei: „${name}“ nur Kleinbuchstaben, Ziffern und Bindestrich`)
     plan[d] = `bilder/${name}${m[2] || ''}.${hash8(readFileSync(join(dir, d)))}${ext}`
   }
@@ -143,8 +146,12 @@ function bildPfad(ctx, datei) {
 /** Fotos über die ganze Breite (oben und am Seitenende): auf dem Handy hochkant mit object-fit: cover beschnitten,
  *  dort ist das Foto etwa 2½-mal so breit wie der Bildschirm. Mit 100vw wäre es auf Handys unscharf. */
 // Bildausschnitt der Kopffotos, wenn nur ein schmaler Streifen zu sehen ist (Handy, Tablet hochkant):
-// Prozent von links (Klasse .fokus-70 usw. in stil.css), damit Gesicht oder Motiv im Bild bleiben
-const HELD_FOKUS = { 'held-wasser': 100, 'held-kontakt': 85, 'held-hausbetreuung': 80, 'held-leistungen': 70 }
+// Prozent von links (Klasse .fokus-70 usw. in stil.css), damit Gesicht oder Motiv im Bild bleiben.
+// Steht in website/werkzeug/bilder.py (HOCHKANT_FOKUS) und kommt über bilder.json → hoch.fokus,
+// weil der quadratische Handy-Ausschnitt mit genau diesem Fokus geschnitten ist.
+// Handys im Hochformat: Das Kopffoto ist dort höchstens so breit wie hoch (siehe .held/.seitenkopf in stil.css),
+// also reicht der quadratische Ausschnitt. Bei breiteren Fenstern bleibt es beim ganzen Foto.
+export const HOCHKANT = '(max-width: 540px) and (max-aspect-ratio: 3/4)'
 export const GROESSEN_KOPF = '(max-width: 760px) 250vw, (max-width: 1100px) and (orientation: portrait) 200vw, 100vw'
 
 /** <bild name="team" alt="…" groessen="(min-width: 900px) 50vw, 100vw"> → <picture> mit AVIF und WebP */
@@ -163,7 +170,19 @@ export function bildHtml(ctx, attr) {
   const laden = 'sofort' in attr ? ' fetchpriority="high"' : ' loading="lazy"'
   const klasse = attr.klasse ? ` class="${esc(attr.klasse)}"` : ''
   const img = `<img src="${bildPfad(ctx, `${attr.name}-${mitte}.webp`)}" srcset="${set('webp')}" sizes="${esc(sizes)}" width="${mitte}" height="${hoehe}" alt="${esc(alt)}"${laden} decoding="async"${klasse}>`
-  return `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${esc(sizes)}">${img}</picture>`
+  return `<picture>${hochkantQuellen(ctx, attr, info)}<source type="image/avif" srcset="${set('avif')}" sizes="${esc(sizes)}">${img}</picture>`
+}
+
+/** hoch="100vh": für Handys im Hochformat der quadratische Ausschnitt (bilder.json → hoch), so breit wie das Foto hoch ist */
+function hochkantQuellen(ctx, attr, info) {
+  if (!('hoch' in attr)) return ''
+  if (!info.hoch) throw new Error(`<bild name="${attr.name}" hoch>: kein Hochformat-Ausschnitt (website/werkzeug/bilder.py → hochkant)`)
+  const fokus = Number(/\bfokus-(\d+)/.exec(attr.klasse || '')?.[1] ?? 50)
+  if (fokus !== info.hoch.fokus) throw new Error(`<bild name="${attr.name}">: Fokus ${fokus} passt nicht zum Hochformat-Ausschnitt (Fokus ${info.hoch.fokus}); in website/werkzeug/bilder.py → HOCHKANT_FOKUS ändern und bilder.hochkant laufen lassen`)
+  const b = info.hoch.breiten
+  const set = (ext) => b.map((x) => `${bildPfad(ctx, `${attr.name}-hoch-${x}.${ext}`)} ${x}w`).join(', ')
+  const gross = b.at(-1)
+  return ['avif', 'webp'].map((ext) => `<source media="${HOCHKANT}" type="image/${ext}" srcset="${set(ext)}" sizes="${esc(attr.hoch || '100vh')}" width="${gross}" height="${gross}">`).join('')
 }
 
 /** Grafiken aus scripts/website-grafiken.js: { name: { breit: { pfad, b, h, svg }, schmal: { … } } } */
@@ -376,10 +395,11 @@ function bausteine(ctx, seite) {
     // großes Foto oben auf der Seite (website/bilder/bilder.json, Name im Kopf der Seite: "held"); alt aus bildtexte.json
     heldBild: () => {
       const name = seite.meta.held ?? 'held-wasser'
-      // "heldFokus": "rechts" – am Handy (schmaler Ausschnitt) den rechten Teil des Fotos zeigen
-      const fokus = seite.meta.heldFokus ?? HELD_FOKUS[name]
-      const klasse = fokus ? `fokus-${fokus}` : ''
-      return name ? bildHtml(ctx, { name, groessen: GROESSEN_KOPF, sofort: '', klasse }) : ''
+      // Ausschnitt am Handy (schmaler Streifen): Prozent von links, aus bilder.json → hoch.fokus
+      const fokus = ctx.bilder[name]?.hoch?.fokus
+      const klasse = fokus && fokus !== 50 ? `fokus-${fokus}` : ''
+      // Seitenkopf am Handy: mindestens min(34rem, 78vh) hoch (stil.css), so breit ist dort der Ausschnitt
+      return name ? bildHtml(ctx, { name, groessen: GROESSEN_KOPF, sofort: '', klasse, hoch: '78vh' }) : ''
     },
     heldKnopf: () => {
       if (seite.meta.heldKnopf === false) return ''

@@ -29,7 +29,7 @@ Servers dazu; die ist bei fertigen HTML-Dateien deutlich kürzer als bei WordPre
 
 Warum: Jede Seite ist eine fertige HTML-Datei (kein PHP, keine Datenbank). Das CSS steckt in der Seite
 (keine zusätzliche Anfrage), es gibt kein JavaScript und nichts von fremden Servern. Die Schrift Open Sans
-(eine Datei, 47 KB, alle Stärken) kommt vom eigenen Webspace statt von Google; bis sie da ist, steht der
+(eine Datei, 37 KB, Stärken 300 bis 700, auf die verwendeten Zeichen gekürzt) kommt vom eigenen Webspace statt von Google; bis sie da ist, steht der
 Text in einer gleich großen Ersatzschrift, nichts springt. Fotos kommen als AVIF bzw. WebP in passender
 Größe, unter dem sichtbaren Bereich erst beim Scrollen. Bilder und Schrift haben einen Hash im Namen und
 dürfen ein Jahr im Browser bleiben.
@@ -77,10 +77,12 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 - **Foto oben auf einer Seite:** im Kopf der Seite `"held": "held-team"` (Name aus `bilder/bilder.json`,
   ohne Angabe das Wasserfoto `held-wasser`). Der Knopf im blauen Band: `"heldKnopf": ["Text", "/adresse/"]`
   oder `false` für keinen. Am Handy und am Tablet hochkant ist nur ein schmaler Streifen des Fotos zu
-  sehen. Wo das Motiv nicht in der Mitte liegt, steht der Ausschnitt in `scripts/website.js` unter
-  `HELD_FOKUS` (Prozent von links, z. B. `'held-kontakt': 85`; dazu die Klasse `.fokus-85` in `stil.css`).
-  Für eine einzelne Seite geht auch `"heldFokus": "rechts"` im Kopf der Seite. Neues Foto oben: am Handy
-  (390 px) ansehen, ob Gesicht oder Motiv im Bild bleiben.
+  sehen. Handys im Hochformat bekommen deshalb nur einen quadratischen Ausschnitt des Fotos (etwa halb so
+  groß wie das ganze, `<name>-hoch-<breite>`), mit genau demselben sichtbaren Teil. Wo das Motiv nicht in der
+  Mitte liegt, steht der Ausschnitt in `website/werkzeug/bilder.py` unter `HOCHKANT_FOKUS` (Prozent von
+  links, z. B. `'held-kontakt': 85`; dazu die Klasse `.fokus-85` in `stil.css`). Nach einer Änderung
+  `bilder.hochkant('<Ordner mit den Originalen>')` laufen lassen (Aufruf steht im Skript). Neues Foto oben:
+  am Handy (390 px) ansehen, ob Gesicht oder Motiv im Bild bleiben.
 - **Brotkrumen (Start › Ratgeber › …):** zeigen den `"titel"`. Ist er lang, kürzt `"pfadTitel"` nur die
   Brotkrumen (der Titel im Browser bleibt).
 - **Kurze Seiten mit mittigem Text** (Danke, Bewertung): `<div class="huelle text mitte">`. Auf Seiten mit

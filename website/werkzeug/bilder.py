@@ -59,6 +59,15 @@ BILDER = {
     'innung': ('cropped-Design-ohne-Titel-5.png', [140, 280, 420, 560], None, 0),
 }
 
+# Kopffotos am Handy hochkant: Dort ist von einem Querformat-Foto nur ein schmaler Streifen zu sehen
+# (object-fit: cover). Statt des ganzen Fotos in 1920 px bekommen Handys im Hochformat einen quadratischen
+# Ausschnitt desselben Fotos, nur halb so groß. Der Ausschnitt liegt so, dass mit derselben object-position
+# genau dasselbe zu sehen ist wie bisher: links = Fokus × (Breite − Höhe).
+# Fokus = Prozent von links (wie .fokus-70 usw. in stil.css); ohne Eintrag 50 (Mitte).
+HOCHKANT_FOKUS = {'held-wasser': 100, 'held-kontakt': 85, 'held-hausbetreuung': 80, 'held-leistungen': 70, 'held-winter': 57}
+# nicht oben auf den Seiten, sondern im Fuß (dort quer)
+OHNE_HOCHKANT = {'held-rasen'}
+
 
 def zuschneiden(im, verhaeltnis, oben):
     if not verhaeltnis:
@@ -71,6 +80,51 @@ def zuschneiden(im, verhaeltnis, oben):
     nh = round(b / verhaeltnis)
     y = round((h - nh) * oben)
     return im.crop((0, y, b, y + nh))
+
+
+def oeffnen(quelle, datei, rest):
+    """Original laden, Rand abschneiden, mit Transparenz als RGBA, sonst RGB (wie in main)."""
+    im = ImageOps.exif_transpose(Image.open(os.path.join(quelle, datei)))
+    if len(rest) > 1:
+        im = im.crop(rest[1])
+    transparent = im.mode in ('RGBA', 'LA', 'P') and 'transparency' in im.info or im.mode in ('RGBA', 'LA')
+    return im.convert('RGBA' if transparent else 'RGB')
+
+
+def hochkant(quelle, nur=None, info=None):
+    """Quadratische Ausschnitte der Kopffotos für Handys im Hochformat: <name>-hoch-<breite>.avif/.webp.
+
+    Breiten: 720 und die Höhe des größten Querformats (meist 1080), damit die Schärfe gleich bleibt.
+    Nur diesen Schritt ausführen (die übrigen Bilder bleiben unverändert):
+    python3 -c "import sys; sys.path.insert(0, 'website/werkzeug'); import bilder; bilder.hochkant('<Ordner>')"
+    """
+    pfad = os.path.join(ZIEL, 'bilder.json')
+    eigen = info is None
+    if eigen:
+        with open(pfad, encoding='utf-8') as f:
+            info = json.load(f)
+    for name, (datei, breiten, verhaeltnis, oben, *rest) in BILDER.items():
+        if not name.startswith('held-') or name in OHNE_HOCHKANT or (nur and name not in nur):
+            continue
+        qualitaet = rest[0] if rest else 52
+        im = zuschneiden(oeffnen(quelle, datei, rest), verhaeltnis, oben)
+        b, h = im.size
+        fokus = HOCHKANT_FOKUS.get(name, 50)
+        links = round(fokus / 100 * (b - h))
+        quadrat = im.crop((links, 0, links + h, h))
+        groesste = min(max(breiten), b)
+        hoehe = round(h * groesste / b)
+        hoch = sorted({min(720, hoehe), hoehe})
+        for s in hoch:
+            k = quadrat.resize((s, s), Image.LANCZOS)
+            k.save(os.path.join(ZIEL, f'{name}-hoch-{s}.avif'), quality=qualitaet, speed=4)
+            k.save(os.path.join(ZIEL, f'{name}-hoch-{s}.webp'), quality=64, method=6)
+        info[name]['hoch'] = {'breiten': hoch, 'fokus': fokus}
+        print(name, 'hochkant', hoch, 'Fokus', fokus)
+    if eigen:
+        with open(pfad, 'w', encoding='utf-8') as f:
+            json.dump(info, f, ensure_ascii=False, indent=2)
+            f.write('\n')
 
 
 def teilenbilder(quelle, nur=None):
@@ -106,13 +160,7 @@ def main(quelle, nur=None):
         if nur and name not in nur:
             continue
         qualitaet = rest[0] if rest else 52
-        im = Image.open(os.path.join(quelle, datei))
-        im = ImageOps.exif_transpose(im)
-        if len(rest) > 1:
-            im = im.crop(rest[1])
-        transparent = im.mode in ('RGBA', 'LA', 'P') and 'transparency' in im.info or im.mode in ('RGBA', 'LA')
-        im = im.convert('RGBA' if transparent else 'RGB')
-        im = zuschneiden(im, verhaeltnis, oben)
+        im = zuschneiden(oeffnen(quelle, datei, rest), verhaeltnis, oben)
         groessen = []
         for b in breiten:
             if b > im.size[0]:
@@ -127,6 +175,7 @@ def main(quelle, nur=None):
 
     if nur:
         teilenbilder(quelle, nur)
+        hochkant(quelle, nur, info)
         with open(os.path.join(ZIEL, 'bilder.json'), 'w', encoding='utf-8') as f:
             json.dump({n: info[n] for n in [*BILDER, 'logo'] if n in info}, f, ensure_ascii=False, indent=2)
             f.write('\n')
@@ -142,6 +191,7 @@ def main(quelle, nur=None):
     info['logo'] = {'breiten': [240, 480], 'verhaeltnis': list(logo.size), 'nurPng': True}
 
     teilenbilder(quelle)
+    hochkant(quelle, None, info)
 
     # Symbole: favicon.ico (16, 32, 48) und Symbol für Apple-Geräte aus dem App-Symbol
     assets = os.path.join(os.path.dirname(ZIEL), '..', 'assets')

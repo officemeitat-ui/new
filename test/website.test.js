@@ -260,8 +260,8 @@ test('Website: Logo und Aufbau wie die bisherige Seite, Schrift vom eigenen Serv
     assert.match(h, /gruenflaechenpflege-rasen-maehen-\d+\.[0-9a-f]{8}\.(avif|webp)/, url)
   }
   // Winterdienst: KI-Bild mit Räumtraktor oben, am Handy etwas rechts der Mitte; ohne eingeblendeten Fotonachweis
-  assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*winterdienst-traktor-schneepflug-1280[^>]*class="fokus-rechts"/)
-  assert.match(css, /\.fokus-rechts ?\{ ?object-position: ?57% 50%;? ?\}/)
+  assert.match(html('/leistungen/winterdienst/'), /<section class="seitenkopf">\s*<picture>[^]*?<img [^>]*winterdienst-traktor-schneepflug-1280[^>]*class="fokus-57"/)
+  assert.match(css, /\.fokus-57 ?\{ ?object-position: ?57% 50%;? ?\}/)
   for (const url of ['/', '/leistungen/winterdienst/', '/ratgeber/raeum-und-streupflicht/']) {
     assert.doesNotMatch(html(url), /bildnachweis|creativecommons\.org/, url)
   }
@@ -276,6 +276,40 @@ test('Website: klein und schnell (eingebettetes CSS, Startseite unter 15 KB komp
   assert.match(start, /<img [^>]*gebaeudereinigung-reinigungskraefte-eingang-1280[^>]*fetchpriority="high"/)
   assert.ok((start.match(/loading="lazy"/g) || []).length >= 6)
   for (const d of alle(join(ziel, 'bilder'))) assert.ok(statSync(join(ziel, 'bilder', d)).size < 150000, `Bild zu groß: ${d}`)
+})
+
+test('Website: Kopffoto am Handy hochkant als quadratischer Ausschnitt, gleicher Fokus, Querformat unverändert', () => {
+  const vorhanden = new Set(alle(ziel))
+  const bilder = JSON.parse(readFileSync(join(QUELLE, 'bilder', 'bilder.json'), 'utf8'))
+  let gezaehlt = 0
+  for (const { url } of ergebnis.seiten) {
+    const h = html(url)
+    const kopf = h.match(/<section class="(?:held|seitenkopf)">\s*<picture>([^]*?)<\/picture>/)?.[1]
+    if (!kopf) continue
+    const quellen = [...kopf.matchAll(/<source ([^>]+)>/g)].map((m) => m[1])
+    // zuerst AVIF und WebP für Handys im Hochformat, dann das ganze Foto wie bisher
+    assert.equal(quellen.length, 3, `${url}: drei Quellen im Kopffoto`)
+    for (const [i, typ] of [[0, 'avif'], [1, 'webp']]) {
+      assert.match(quellen[i], new RegExp(`^media="\\(max-width: 540px\\) and \\(max-aspect-ratio: 3/4\\)" type="image/${typ}" srcset="[^"]+" sizes="\\d+vh" width="(\\d+)" height="\\1"$`), `${url}: Hochformat ${typ}`)
+      for (const [, datei] of quellen[i].matchAll(/\/(bilder\/[a-z0-9-]+-hochformat-\d+\.[0-9a-f]{8}\.(?:avif|webp)) \d+w/g)) assert.ok(vorhanden.has(datei), `${url}: ${datei} fehlt`)
+    }
+    assert.doesNotMatch(quellen[2], /media=/, `${url}: ganzes Foto ohne media`)
+    // der Ausschnitt stammt vom selben Foto wie das Querformat
+    const foto = kopf.match(/<img src="\/bilder\/([a-z0-9-]+?)-\d+\.[0-9a-f]{8}\.webp"/)[1]
+    assert.ok(quellen[0].includes(`/bilder/${foto}-hochformat-`) && quellen[1].includes(`/bilder/${foto}-hochformat-`), `${url}: Ausschnitt von einem anderen Foto`)
+    gezaehlt++
+  }
+  assert.ok(gezaehlt >= 20, `nur ${gezaehlt} Seiten mit Kopffoto`)
+  for (const [name, v] of Object.entries(bilder)) {
+    if (!name.startsWith('held-') || name === 'held-rasen') continue
+    assert.ok(v.hoch, `${name}: kein Hochformat-Ausschnitt (website/werkzeug/bilder.py → hochkant)`)
+    // höchstens so groß wie die Höhe des größten Querformats: gleiche Schärfe, nicht mehr Daten
+    assert.equal(v.hoch.breiten.at(-1), Math.round((Math.max(...v.breiten) * v.verhaeltnis[1]) / v.verhaeltnis[0]), name)
+  }
+  // Fokus aus bilder.json landet als Klasse am Bild (Kontakt 85 %, Winterdienst 57 %), Mitte ohne Klasse
+  assert.match(html('/kontakt/'), /<img [^>]*class="fokus-85"/)
+  assert.match(html('/ratgeber/raeum-und-streupflicht/'), /<img [^>]*class="fokus-57"/)
+  assert.doesNotMatch(html('/'), /class="fokus-/)
 })
 
 test('Website: CSP erlaubt genau das eingebettete Stylesheet (Hash stimmt)', () => {
