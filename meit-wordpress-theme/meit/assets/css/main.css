@@ -3651,7 +3651,8 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	.meit-ratgeber .post-card,
 	.post-related .post-card {
 		display: grid;
-		grid-template-columns: 6.9rem minmax(0, 1fr);
+		/* Das Bild wächst mit der Schriftgröße, aber nie über gut ein Drittel der Breite */
+		grid-template-columns: min(6.9rem, 35vw) minmax(0, 1fr);
 		align-items: center;
 		border-radius: 16px;
 	}
@@ -3670,6 +3671,14 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	.post-related .post-card__body {
 		gap: 0.3rem;
 		padding: 0.8rem 1rem 0.85rem 0.85rem;
+	}
+	/* Sehr große Systemschrift: Ein langes Rubrikwort („Datensicherung“) trennt, statt abgeschnitten zu werden */
+	.meit-ratgeber .post-card__cat,
+	.post-related .post-card__cat {
+		min-width: 0;
+		overflow-wrap: anywhere;
+		hyphens: auto;
+		-webkit-hyphens: auto;
 	}
 	.meit-ratgeber .post-card__title,
 	.post-related .post-card__title {
@@ -3693,6 +3702,18 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	}
 	.meit-ratgeber {
 		margin-block: 3rem !important;
+	}
+}
+@media (max-width: 18em) {
+	/* Sehr große Systemschrift am Handy: Neben dem Bild bliebe für den Titel zu wenig Platz.
+	   Das Bild steht dann oben, der Text darunter in voller Breite. */
+	.meit-ratgeber .post-card,
+	.post-related .post-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.meit-ratgeber .post-card__media,
+	.post-related .post-card__media {
+		margin: 0.7rem 0.7rem 0;
 	}
 }
 .post-list__empty {

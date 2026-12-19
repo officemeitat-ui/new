@@ -892,6 +892,7 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 }
 .meit-wort__serious {
 	grid-area: serious;
+	text-wrap: balance;
 	margin: 1.2rem 0 0;
 	padding: 0.95rem 1.1rem;
 	border-radius: 14px;

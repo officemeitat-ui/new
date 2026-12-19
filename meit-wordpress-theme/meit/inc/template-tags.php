@@ -629,7 +629,8 @@ add_filter(
 					return $m[0];
 				}
 				$host  = preg_replace( '#^www\.#i', '', (string) wp_parse_url( $url, PHP_URL_HOST ) );
-				$label = $host . ( preg_match( '#\.pdf($|\?)#i', $url ) ? ' · PDF' : '' );
+				// Geschützte Leerzeichen: „· PDF“ soll nicht allein in die nächste Zeile rutschen.
+				$label = $host . ( preg_match( '#\.pdf($|\?)#i', $url ) ? "\xC2\xA0·\xC2\xA0PDF" : '' );
 				return $m[1] . esc_html( $label ) . '</a>';
 			},
 			$html

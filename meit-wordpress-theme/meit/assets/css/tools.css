@@ -1185,9 +1185,11 @@ html.js .meit-pw__nojs {
 .meit-pw__phrase-note[hidden] {
 	display: none;
 }
-.meit-pw__row label {
+.meit-pw__rowhead {
 	display: flex;
 	justify-content: space-between;
+}
+.meit-pw__row label {
 	font-size: 0.88rem;
 	font-weight: 650;
 }
@@ -1195,6 +1197,7 @@ html.js .meit-pw__nojs {
 	color: var(--cyan-2);
 	font-family: var(--font-display);
 	font-size: 1rem;
+	font-weight: 650;
 }
 .meit-pw input[type="range"] {
 	--fill: 33.3%;

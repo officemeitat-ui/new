@@ -298,18 +298,24 @@
 		grid-column: auto;
 	}
 	.meit-tools__tile:not(.is-big) {
-		flex-direction: row;
+		/* Umbruch erlaubt: Bei sehr großer Systemschrift rutscht der Text unter die Vorschau,
+		   statt daneben zu schmal zu werden und über die Kachel hinauszuragen. */
+		flex-flow: row wrap;
 		align-items: center;
 		gap: 0.2rem;
 		padding: 0.5rem;
 		border-radius: 18px;
 	}
 	.meit-tools__tile:not(.is-big) .meit-tools__demo {
-		width: 7.6rem;
+		/* Steht die Vorschau nach dem Umbruch allein in der Zeile, füllt sie die Breite.
+		   Neben dem Text bleibt sie bei ihrer Breite: Dort nimmt der Text den freien Platz. */
+		flex: 1 0 auto;
+		width: min(7.6rem, 38vw);
 		height: 6.8rem;
 		border-radius: 13px;
 	}
 	.meit-tools__tile:not(.is-big) .meit-tools__body {
+		flex: 9999 1 9rem;
 		min-width: 0;
 		padding: 0.25rem 0.5rem 0.25rem 0.75rem;
 		gap: 0.2rem;

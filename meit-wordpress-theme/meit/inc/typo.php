@@ -6,7 +6,7 @@
  * Formularfeldern oder Code) und ändert keinen Wortlaut, nur Leerzeichen und Umbruchstellen:
  *  - „§ 32“, „Art. 21“, „z. B.“, „50 Mio. €“, „5400 Hallein“, „1. Oktober 2028“,
  *    „Microsoft 365“, „Fr 7:30–13:30“ bleiben zusammen (geschütztes Leerzeichen).
- *  - Pfeile („→“) bleiben beim letzten Wort, ein Gedankenstrich bleibt am Zeilenende.
+ *  - Pfeile („→“) bleiben beim letzten Wort, Gedankenstrich und Trennpunkt („·“) bleiben am Zeilenende.
  *  - Kurze Wortanfänge mit Bindestrich („E-Mail“, „QR-Code“, „3-2-1-1-0-Regel“)
  *    werden nicht nach dem ersten Teil getrennt (Element <meit-nw>, siehe main.css).
  *  - Fußnotenzeichen [1][2] hängen am Wort davor und aneinander.
@@ -60,6 +60,8 @@ function meit_typo_text( $t ) {
 		'/(←|‹|«|&larr;|&#8592;|&laquo;)[ ]+/u'                                       => '$1' . $nb,
 		// Gedankenstrich bleibt am Zeilenende statt am Anfang der nächsten Zeile.
 		'/[ ]+(–|—|&#8211;|&ndash;|&#8212;|&mdash;)[ ]+/u'                             => $nb . '$1 ',
+		// Ebenso der Trennpunkt in Aufzählungen („Phishing · Awareness · Schulung“).
+		'/[ ]+(·|&middot;|&#183;)[ ]+/u'                                               => $nb . '$1 ',
 	);
 	foreach ( $rules as $re => $to ) {
 		$r = preg_replace( $re, $to, $t );

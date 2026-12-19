@@ -789,11 +789,12 @@ function meit_render_wortwoche( $a ) {
 			<p class="meit-wort__meta"><span data-wort="s"><?php echo esc_html( $e['s'] ); ?></span><?php if ( '' !== $e['g'] ) : ?>, <em data-wort="g"><?php echo esc_html( $e['g'] ); ?></em><?php endif; ?></p>
 			<blockquote class="meit-wort__def"><p data-wort="d"><?php echo esc_html( $e['d'] ); ?></p></blockquote>
 			<?php if ( '' !== $e['e'] ) : ?>
-				<figcaption class="meit-wort__serious"><strong><?php esc_html_e( 'Im Ernst:', 'meit' ); ?></strong> <span data-wort="e"><?php echo esc_html( $e['e'] ); ?></span>
+				<?php // Kein <figcaption>: Das wäre nur als direktes Kind von <figure> gültig. data-no-terms: keine Lexikon-Verweise in dieser Zeile. ?>
+				<p class="meit-wort__serious" data-no-terms><strong><?php esc_html_e( 'Im Ernst:', 'meit' ); ?></strong> <span data-wort="e"><?php echo esc_html( $e['e'] ); ?></span>
 					<?php if ( $e['u'] ) : ?>
 						<a class="meit-wort__link" data-wort="u" href="<?php echo esc_url( $e['u'] ); ?>"><span data-wort="l"><?php echo esc_html( $e['l'] ); ?></span> <?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 					<?php endif; ?>
-				</figcaption>
+				</p>
 			<?php endif; ?>
 		</div>
 	</figure>

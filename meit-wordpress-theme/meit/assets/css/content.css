@@ -759,6 +759,12 @@ ul.meit-timeline::before {
 	.meit-compare tr > :first-child:nth-last-child(2) {
 		min-width: 14.5rem;
 	}
+	/* Namen in Links („Cyberversicherungs-Check“) nicht mitten im Wort trennen: Sie brechen nur am
+	   geschriebenen Bindestrich, und die Spalte wird so breit wie der längste Wortteil. */
+	.entry-content .meit-compare td a {
+		hyphens: manual;
+		-webkit-hyphens: manual;
+	}
 }
 .meit-compare td:first-child {
 	font-weight: 600;
@@ -1593,6 +1599,10 @@ ol.meit-sources {
 	font-size: 0.9rem;
 	line-height: 1.55;
 	color: var(--slate);
+}
+/* Ab zehn Quellen: zweistellige Nummern beginnen sonst links vor der Textkante */
+ol.meit-sources:has(> li:nth-child(10)) {
+	padding-left: 1.65rem !important;
 }
 ol.meit-sources a {
 	word-break: break-word;
@@ -2782,6 +2792,16 @@ ul.is-style-todo > li::before {
 	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 	text-align: right;
+}
+/* Handy: Der Wert steht immer unter der Beschriftung. Sonst stünde er je nach Textlänge einmal rechts, einmal darunter. */
+@media (max-width: 35em) {
+	.meit-ausfall__row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.meit-ausfall__row output {
+		text-align: left;
+	}
 }
 .meit-ausfall__hint {
 	margin: 0.3rem 0 0;

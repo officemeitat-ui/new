@@ -57,12 +57,23 @@
 			}
 			var top = Math.max(0, Math.round(line - 2));
 			var bottom = Math.max(0, Math.round(vh - line - 2));
+			var inside = steps.map(function () { return false; });
 			io = new IntersectionObserver(function (entries) {
+				var entered = -1;
 				entries.forEach(function (e) {
+					var k = steps.indexOf(e.target);
+					inside[k] = e.isIntersecting;
 					if (e.isIntersecting) {
-						set(steps.indexOf(e.target));
+						entered = k;
 					}
 				});
+				// Liegt die Grenze zweier Schritte genau auf der Lese-Linie und geht es dann zurück, meldet der
+				// Browser nur den Schritt, der die Linie verlässt. Dann gilt der Schritt, der noch auf ihr liegt –
+				// sonst bliebe der gerade gelesene Schritt abgeblendet.
+				if (entered < 0 && !inside[current]) {
+					entered = inside.indexOf(true);
+				}
+				set(entered);
 			}, { rootMargin: '-' + top + 'px 0px -' + bottom + 'px 0px' });
 			steps.forEach(function (s) { io.observe(s); });
 		}

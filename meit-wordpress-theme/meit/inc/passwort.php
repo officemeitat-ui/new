@@ -111,7 +111,11 @@ function meit_render_passwort_check( $a ) {
 				</div>
 				<div class="meit-pw__gen-controls meit-pw__js">
 					<div class="meit-pw__row">
-						<label for="<?php echo esc_attr( $uid ); ?>-words"><?php esc_html_e( 'Wörter', 'meit' ); ?> <output data-pw-words-out for="<?php echo esc_attr( $uid ); ?>-words">6</output></label>
+						<?php // Die Anzeige steht neben der Beschriftung, nicht darin: Ein <label> darf nur zu einem Feld gehören. ?>
+						<div class="meit-pw__rowhead">
+							<label for="<?php echo esc_attr( $uid ); ?>-words"><?php esc_html_e( 'Wörter', 'meit' ); ?></label>
+							<output data-pw-words-out for="<?php echo esc_attr( $uid ); ?>-words">6</output>
+						</div>
 						<input id="<?php echo esc_attr( $uid ); ?>-words" type="range" min="5" max="8" step="1" value="6" data-pw-words style="--fill:33.3%">
 					</div>
 					<fieldset class="meit-pw__seps">
