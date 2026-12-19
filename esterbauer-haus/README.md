@@ -31,7 +31,14 @@ Bewegung ist bewusst ruhig gehalten (Anregungen von führenden Holzhaus-Herstell
 und Referenz-Slider):
 
 - **Einstieg**: drei Bilder blenden langsam ineinander, mit Fortschrittsbalken und Pause-Knopf.
-- **Bilder** öffnen sich beim Hereinscrollen wie ein Vorhang.
+- **Bilder** öffnen sich beim Hereinscrollen wie ein Vorhang; große Projektbilder gleiten beim Scrollen
+  minimal langsamer als die Seite (sanfte Bildtiefe, nur in Browsern, die das nativ können).
+- **Häuser im Detail**: „Mehr erfahren“ öffnet zu jedem Haustyp eine Detailansicht mit den Texten der
+  bisherigen Unterseiten (gekürzt). Das Bild gleitet dabei aus der Karte ins große Fenster. Dazu kommen
+  Galerie, „Auf einen Blick“, „Dieses Haus anfragen“ (füllt den Projekt-Check vor), bei Holzbau Modern
+  und Bungalow „Im Projektfolder durchspielen“ und Blättern zum nächsten Haustyp. Direktlinks wie
+  `#haus-bungalow` (auch in der Fußzeile) öffnen den Haustyp sofort. Ohne JavaScript klappt der Text
+  unter der Karte auf.
 - **Wandaufbau**: beim Scrollen fächert sich eine Holzriegelwand in ihre Schichten auf; Dämmung
   (Zellulose, Holzfaser, Schafwolle, Stroh) und Fassade (Holz, Putz, Schindel) sind wählbar.
 - **Karte „Unser Baugebiet“**: ganz Österreich (neun Bundesländer) und Bayern. Das Baugebiet färbt
@@ -86,6 +93,8 @@ Gemessen mit Lighthouse 12 (lokaler Server mit gzip-Kompression):
 - **Karte**: Lage der Referenzen ist auf Ortsebene eingetragen (keine Adressen). Neue Referenzen
   brauchen einen Punkt in der Karte und einen Eintrag in der Referenzliste mit gleichem Ortsnamen.
 - **Wandaufbau**: schematische Darstellung – Schichten und Materialien mit der Planung abgleichen.
+- **Haustypen-Galerien**: Bildauswahl je Haustyp prüfen (Bungalow zeigt neben dem Foto die vier
+  Dach-Visualisierungen, Individualhaus Beispiele aus Referenzen); beim Blockhaus gibt es bisher nur ein Foto.
 - **Zeitraffer-Etappen**: die Namen der vier Etappen und ihre Bildgrenzen (`data-from` in `index.html`)
   sind nach dem Video geschätzt – mit dem tatsächlichen Bauablauf abgleichen.
 - `noindex` im `<head>` entfernen, sobald die Seite live gehen soll.

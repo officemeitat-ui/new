@@ -806,6 +806,217 @@
   }
 
   /* =======================================================
+     Häuser im Detail – Dialog mit Bild-Übergang
+     ======================================================= */
+  const hDlg = $('[data-house-dialog]');
+  const houseEls = $$('.house[id^="haus-"]');
+  if (hDlg && houseEls.length && typeof hDlg.showModal === 'function') {
+    const hero = $('[data-house-hero]', hDlg);
+    const count = $('[data-house-count]', hDlg);
+    const thumbs = $('[data-house-thumbs]', hDlg);
+    const hBody = $('[data-house-body]', hDlg);
+    const scroller = $('[data-house-scroll]', hDlg);
+    const hMeta = $('[data-house-meta]', hDlg);
+    const hTitle = $('[data-house-title]', hDlg);
+    const hText = $('[data-house-text]', hDlg);
+    const hFacts = $('[data-house-facts]', hDlg);
+    const hCta = $('[data-house-cta]', hDlg);
+    const hCfg = $('[data-house-cfg]', hDlg);
+    const steps = $$('[data-house-step]', hDlg);
+    const houses = houseEls.map((li) => {
+      const det = $('.house__detail', li);
+      return {
+        li,
+        id: li.id,
+        img: $('.house__img img', li),
+        meta: $('.house__meta', li).textContent.trim(),
+        title: $('.house__title', li).textContent.trim(),
+        project: $('[data-project]', li).dataset.project,
+        cfg: det.dataset.cfg,
+        lead: $('.house__lead', det).textContent.trim(),
+        paras: $$(':scope > p:not(.house__lead)', det).map((pEl) => pEl.textContent.trim()),
+        facts: $$('.house__facts li', det).map((x) => x.textContent.trim()),
+        gal: $$('.house__gal span', det).map((x) => ({ src: `img/${x.dataset.img}.webp`, alt: x.dataset.alt }))
+      };
+    });
+    let cur = 0;
+    let pic = 0;
+    const canMorph = () => typeof document.startViewTransition === 'function' && !reduceMotion.matches;
+    const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && r.width > 0; };
+    const decoded = () => Promise.race([
+      Promise.resolve(hero.decode ? hero.decode() : null).catch(() => {}),
+      new Promise((r) => setTimeout(r, 450))
+    ]);
+
+    const showPic = (k, animate) => {
+      const h = houses[cur];
+      pic = (k + h.gal.length) % h.gal.length;
+      const g = h.gal[pic];
+      const apply = () => { hero.src = g.src; hero.alt = g.alt; };
+      if (animate && !reduceMotion.matches) {
+        hero.classList.add('is-swap');
+        setTimeout(() => { apply(); decoded().then(() => hero.classList.remove('is-swap')); }, 180);
+      } else apply();
+      count.textContent = `${pic + 1} / ${h.gal.length}`;
+      count.hidden = h.gal.length < 2;
+      $$('button', thumbs).forEach((b, i) => b.setAttribute('aria-current', String(i === pic)));
+    };
+
+    const fill = (i) => {
+      cur = (i + houses.length) % houses.length;
+      const h = houses[cur];
+      hMeta.textContent = h.meta;
+      hTitle.textContent = h.title;
+      hText.textContent = '';
+      [h.lead, ...h.paras].forEach((t, k) => {
+        const pEl = document.createElement('p');
+        if (k === 0) pEl.className = 'hdlg__lead';
+        pEl.textContent = t;
+        hText.appendChild(pEl);
+      });
+      hFacts.textContent = '';
+      h.facts.forEach((f) => { const li = document.createElement('li'); li.textContent = f; hFacts.appendChild(li); });
+      hCfg.hidden = !h.cfg;
+      thumbs.textContent = '';
+      thumbs.hidden = h.gal.length < 2;
+      if (h.gal.length > 1) {
+        h.gal.forEach((g, k) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.setAttribute('aria-label', `Bild ${k + 1} von ${h.gal.length}: ${g.alt}`);
+          const im = document.createElement('img');
+          im.src = g.src; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async';
+          b.appendChild(im);
+          b.addEventListener('click', () => showPic(k, true));
+          thumbs.appendChild(b);
+        });
+      }
+      steps.forEach((b) => {
+        const n = houses[(cur + Number(b.dataset.houseStep) + houses.length) % houses.length];
+        $('[data-house-step-name]', b).textContent = n.title;
+      });
+      showPic(0, false);
+      scroller.scrollTop = 0;
+      history.replaceState(null, '', `#${h.id}`);
+    };
+
+    const lock = () => {
+      hDlg.showModal();
+      document.body.classList.add('is-locked');
+    };
+
+    const open = async (i) => {
+      if (hDlg.open) { swapTo(i); return; }
+      fill(i);
+      const card = houses[cur].img;
+      if (!canMorph() || !inView(card)) { hDlg.classList.remove('is-vt'); lock(); return; }
+      await decoded();
+      hDlg.classList.add('is-vt');
+      card.style.viewTransitionName = 'house-hero';
+      const t = document.startViewTransition(() => {
+        card.style.viewTransitionName = '';
+        hero.style.viewTransitionName = 'house-hero';
+        lock();
+      });
+      t.finished.finally(() => { hero.style.viewTransitionName = ''; });
+    };
+
+    const close = () => {
+      if (!hDlg.open) return;
+      const card = houses[cur].img;
+      const heroVisible = scroller.scrollTop < hero.offsetHeight * 0.5;
+      if (!canMorph() || !inView(card) || !heroVisible) { hDlg.close(); return; }
+      hero.style.viewTransitionName = 'house-hero';
+      const t = document.startViewTransition(() => {
+        hero.style.viewTransitionName = '';
+        card.style.viewTransitionName = 'house-hero';
+        hDlg.close();
+      });
+      t.finished.finally(() => { card.style.viewTransitionName = ''; });
+    };
+
+    // Seite im Hintergrund mitführen, damit das Schließen zur richtigen Karte zurückfindet
+    const syncPage = () => houses[cur].li.scrollIntoView({ block: 'center', behavior: 'instant' });
+
+    const swapTo = (i) => {
+      if (reduceMotion.matches) { fill(i); syncPage(); return; }
+      hBody.classList.add('is-swap');
+      hero.classList.add('is-swap');
+      setTimeout(() => {
+        fill(i);
+        syncPage();
+        decoded().then(() => { hBody.classList.remove('is-swap'); hero.classList.remove('is-swap'); });
+      }, 220);
+    };
+
+    houses.forEach((h, i) => {
+      const btn = $('[data-house-open]', h.li);
+      btn.hidden = false;
+      btn.setAttribute('aria-haspopup', 'dialog');
+      btn.addEventListener('click', () => open(i));
+      h.img.addEventListener('click', () => open(i));
+    });
+    steps.forEach((b) => b.addEventListener('click', () => swapTo(cur + Number(b.dataset.houseStep))));
+    $('[data-house-close]', hDlg).addEventListener('click', close);
+    hDlg.addEventListener('click', (e) => { if (e.target === hDlg) close(); });
+    hDlg.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+    hDlg.addEventListener('close', () => {
+      hDlg.classList.remove('is-vt');
+      if (!menu || menu.hidden) document.body.classList.remove('is-locked');
+      if (/^#haus-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    });
+    hDlg.addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea') || houses[cur].gal.length < 2) return;
+      if (e.key === 'ArrowRight') showPic(pic + 1, true);
+      if (e.key === 'ArrowLeft') showPic(pic - 1, true);
+    });
+    // Wischen und Tippen auf dem großen Bild
+    let downX = null;
+    hero.addEventListener('pointerdown', (e) => { downX = e.clientX; });
+    hero.addEventListener('pointerup', (e) => {
+      if (downX === null || houses[cur].gal.length < 2) return;
+      const dx = e.clientX - downX;
+      downX = null;
+      if (Math.abs(dx) > 40) showPic(pic + (dx < 0 ? 1 : -1), true);
+      else showPic(pic + 1, true);
+    });
+
+    hCta.addEventListener('click', (e) => {
+      e.preventDefault();
+      const h = houses[cur];
+      hDlg.close();
+      prefill({ project: h.project });
+      toContact();
+    });
+    hCfg.addEventListener('click', (e) => {
+      e.preventDefault();
+      const h = houses[cur];
+      hDlg.close();
+      const r = $(`input[name="typ"][value="${h.cfg}"]`);
+      if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+      $('#konfigurator')?.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    });
+
+    // Direktlinks (#haus-bungalow …) aus Menü, Fußzeile oder geteilter Adresse
+    const byHash = (hash) => houses.findIndex((h) => `#${h.id}` === hash);
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href^="#haus-"]');
+      if (!a) return;
+      const i = byHash(a.getAttribute('href'));
+      if (i < 0) return;
+      e.preventDefault();
+      requestAnimationFrame(() => {
+        houses[i].li.scrollIntoView({ block: 'center', behavior: 'instant' });
+        requestAnimationFrame(() => open(i));
+      });
+    });
+    const fromHash = () => { const i = byHash(location.hash); if (i >= 0 && !hDlg.open) open(i); };
+    window.addEventListener('hashchange', fromHash);
+    if (document.readyState === 'complete') fromHash();
+    else window.addEventListener('load', fromHash, { once: true });
+  }
+
+  /* =======================================================
      Referenzen – Dialog
      ======================================================= */
   const refList = $('[data-refs]');
