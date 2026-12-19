@@ -21,9 +21,9 @@ Direktes Öffnen von `index.html` funktioniert auch, ein lokaler Server ist aber
    vier kurzen Fakten (Familienbetrieb, eigene Fertigung, ganz Österreich & Bayern, 369 Projekte)
 2. Drei Wege: Privat / Architektur / Projekte · Unsere Haltung · Unsere Häuser · Kundenstimmen
 3. Gebaute Architektur · Partnerschaft für Architekten · Projektfolder (Konfigurator) ·
-   **Wandaufbau „Schicht für Schicht“** · Ablauf
+   **Wandaufbau „Schicht für Schicht“** · **Werkstour „So entsteht Ihr Holzhaus“** · Ablauf
 4. Räume mit Charakter · Zeitraffer · Holzbau 4.0 · **Karte „Unser Baugebiet“** · Referenzen im Detail
-5. Familienbetrieb & Kennzahlen · Geschichte & Zeitstrahl · Familie Esterbauer · Musterhaus · Jobs
+5. Familienbetrieb & Kennzahlen · Geschichte & Zeitstrahl · Familie Esterbauer · Musterhaus · **Musterhaus-Rundgang in Fotos** · Jobs
 6. Kontakt „Lernen wir uns kennen.“ mit **Projekt-Check in 4 Schritten** · Fußzeile „Zuhause daheim.“ ·
    mobile Leiste (Anrufen / Beratung)
 
@@ -39,6 +39,13 @@ und Referenz-Slider):
   und Bungalow „Im Projektfolder durchspielen“ und Blättern zum nächsten Haustyp. Direktlinks wie
   `#haus-bungalow` (auch in der Fußzeile) öffnen den Haustyp sofort. Ohne JavaScript klappt der Text
   unter der Karte auf.
+- **Werkstour „So entsteht Ihr Holzhaus“**: sechs echte Fotos aus der Halle in Furkern (Holzrahmen,
+  Dämmung, Installation, Fenster, Fassade, Lkw). Am Computer bleibt der Abschnitt beim Scrollen stehen
+  und die Stationen fahren waagrecht vorbei, mit Zähler „01 / 06“ und Fortschrittslinie; am Ende geht
+  es zum Zeitraffer. Am Handy, bei „Bewegung reduzieren“ und ohne JavaScript ist es eine Wischreihe.
+- **Musterhaus-Rundgang in Fotos**: neun Blicke ins Musterhaus Eugendorf, daneben der Grundriss
+  (Erdgeschoß/Obergeschoß) mit nummerierten Punkten. Klick auf einen Punkt, die Pfeile, die
+  Pfeiltasten oder Wischen am Handy wechseln den Raum; das Geschoß schaltet automatisch mit.
 - **Wandaufbau**: beim Scrollen fächert sich eine Holzriegelwand in ihre Schichten auf; Dämmung
   (Zellulose, Holzfaser, Schafwolle, Stroh) und Fassade (Holz, Putz, Schindel) sind wählbar.
 - **Karte „Unser Baugebiet“**: ganz Österreich (neun Bundesländer) und Bayern. Das Baugebiet färbt
@@ -86,6 +93,10 @@ Gemessen mit Lighthouse 12 (lokaler Server mit gzip-Kompression):
   Versand braucht es einen Formular-Endpunkt am Server (inkl. Spam-Schutz).
 - **Bildrechte**: die Galeriebilder `img/pf-01` bis `img/pf-15` (u. a. das Titelbild `pf-01`) stammen
   aus dem Entwurf „esterbauer-v5“; einige weitere Bilder stammen von Adobe Stock – Nutzungsrechte prüfen.
+  Ebenfalls aus „esterbauer-v5“: Werkstour (`img/werk-*`), Musterhaus-Rundgang und Grundrisse
+  (`img/mh-*`) sowie die zusätzlichen Galeriebilder (`haus-blockhaus-teich/-nacht/-winter/-innen`,
+  `haus-bungalow-abend`, `haus-individual-2`, `haus-modern-pool`, `ref-seehaus`, `ref-seehaus-2`).
+  Bilder, die der v5-Entwurf selbst als Stockfoto kennzeichnet, wurden bewusst nicht übernommen.
 - **3D-Rundgang**: Link zeigt auf die bestehende Seite `/3d-rundgang/`. Wenn gewünscht, den
   Matterport-Link direkt einbinden.
 - **Datenschutzerklärung**: verlinkt auf die bestehende Seite; Impressum ist im Footer.
@@ -94,7 +105,10 @@ Gemessen mit Lighthouse 12 (lokaler Server mit gzip-Kompression):
   brauchen einen Punkt in der Karte und einen Eintrag in der Referenzliste mit gleichem Ortsnamen.
 - **Wandaufbau**: schematische Darstellung – Schichten und Materialien mit der Planung abgleichen.
 - **Haustypen-Galerien**: Bildauswahl je Haustyp prüfen (Bungalow zeigt neben dem Foto die vier
-  Dach-Visualisierungen, Individualhaus Beispiele aus Referenzen); beim Blockhaus gibt es bisher nur ein Foto.
+  Dach-Visualisierungen, Individualhaus Beispiele aus Referenzen). Beim Blockhaus bitte prüfen, ob
+  Winter- und Innenbild wirklich ein Esterbauer-Haus zeigen.
+- **Musterhaus-Rundgang**: Texte und die Lage der Punkte im Grundriss (`data-x`/`data-y` in
+  `index.html`) stammen aus dem v5-Entwurf bzw. sind geschätzt – vor Ort abgleichen.
 - **Zeitraffer-Etappen**: die Namen der vier Etappen und ihre Bildgrenzen (`data-from` in `index.html`)
   sind nach dem Video geschätzt – mit dem tatsächlichen Bauablauf abgleichen.
 - `noindex` im `<head>` entfernen, sobald die Seite live gehen soll.

@@ -806,6 +806,216 @@
   }
 
   /* =======================================================
+     Werkstour – horizontale Fahrt durch die Halle
+     ======================================================= */
+  const tour = $('[data-tour]');
+  if (tour) {
+    const track = $('[data-tour-track]', tour);
+    const sticky = $('[data-tour-sticky]', tour);
+    const vp = $('[data-tour-viewport]', tour);
+    const list = $('[data-tour-list]', tour);
+    const noEl = $('[data-tour-no]', tour);
+    const bar = $('[data-tour-bar]', tour);
+    const items = $$('.tour__item', list);
+    const stations = items.filter((li) => !li.classList.contains('tour__end'));
+    const pinMQ = matchMedia('(min-width: 761px) and (min-height: 660px) and (prefers-reduced-motion: no-preference)');
+    let pinned = false;
+    let overflow = 0;
+    let tx = 0;
+    let ticking = false;
+    let near = !hasIO;
+
+    const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 76;
+
+    // Aktuelle Station, Fortschrittsbalken und leichte Bild-Parallaxe
+    const paint = (p) => {
+      const vw = vp.clientWidth;
+      const vl = vp.getBoundingClientRect().left;
+      const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      let cur = 0;
+      let best = Infinity;
+      stations.forEach((li, i) => {
+        const left = li.getBoundingClientRect().left - vl;
+        const d = Math.abs(left - pad);
+        if (d < best) { best = d; cur = i; }
+        if (!reduceMotion.matches) {
+          const mid = left + li.offsetWidth / 2;
+          li.style.setProperty('--sh', clamp((mid - vw / 2) / (vw / 2), -1, 1).toFixed(3));
+        }
+      });
+      if (p > 0.97) cur = stations.length - 1;
+      noEl.textContent = String(cur + 1).padStart(2, '0');
+      bar.style.setProperty('--p', clamp(p, 0, 1).toFixed(4));
+    };
+
+    const update = () => {
+      ticking = false;
+      if (pinned) {
+        const top = track.getBoundingClientRect().top;
+        const p = overflow > 0 ? clamp((navH() - top) / overflow, 0, 1) : 0;
+        tx = -Math.round(p * overflow);
+        list.style.setProperty('--tx', tx + 'px');
+        paint(p);
+      } else {
+        tx = 0;
+        const max = vp.scrollWidth - vp.clientWidth;
+        paint(max > 0 ? vp.scrollLeft / max : 0);
+      }
+    };
+    const request = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+    const measure = () => {
+      pinned = pinMQ.matches;
+      tour.classList.toggle('is-pinned', pinned);
+      list.style.removeProperty('--tx');
+      if (pinned) {
+        vp.scrollLeft = 0;
+        overflow = Math.max(0, list.scrollWidth - vp.clientWidth);
+        track.style.setProperty('--track-h', Math.round(sticky.offsetHeight + overflow) + 'px');
+      } else {
+        overflow = 0;
+        track.style.removeProperty('--track-h');
+      }
+      update();
+    };
+
+    // Fokus per Tastatur: passende Stelle der Fahrt anscrollen
+    tour.addEventListener('focusin', (e) => {
+      if (!pinned) return;
+      const li = e.target.closest('.tour__item');
+      sticky.scrollLeft = 0;
+      vp.scrollLeft = 0;
+      if (!li || !overflow) return;
+      const want = clamp(li.getBoundingClientRect().left - items[0].getBoundingClientRect().left, 0, overflow);
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: trackTop - navH() + want, behavior: 'instant' });
+      request();
+    });
+
+    // Bilder rechtzeitig laden, auch wenn sie noch rechts außerhalb liegen
+    const eager = () => $$('img', list).forEach((img) => { img.loading = 'eager'; });
+    if (hasIO) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          near = entry.isIntersecting;
+          if (near) { eager(); request(); }
+        });
+      }, { rootMargin: '600px 0px' }).observe(tour);
+    }
+
+    window.addEventListener('scroll', () => { if (pinned && near) request(); }, { passive: true });
+    vp.addEventListener('scroll', () => { if (!pinned) request(); }, { passive: true });
+    let rz;
+    window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(measure, 120); });
+    pinMQ.addEventListener?.('change', measure);
+    document.fonts?.ready.then(measure);
+    measure();
+  }
+
+  /* =======================================================
+     Musterhaus-Rundgang – Fotos mit Grundriss
+     ======================================================= */
+  const mh = $('[data-mhtour]');
+  if (mh) {
+    const slides = $$('.mhtour__slide', mh);
+    const stage = $('[data-mh-slides]', mh);
+    const planBox = $('[data-mh-planbox]', mh);
+    const planImg = $('[data-mh-planimg]', mh);
+    const floorBtns = $$('[data-mh-floor]', mh);
+    const countEl = $('[data-mh-count]', mh);
+    const plans = {
+      eg: { src: 'img/mh-plan-eg.webp', h: 1319, alt: 'Grundriss Erdgeschoß des Musterhauses' },
+      og: { src: 'img/mh-plan-og.webp', h: 1326, alt: 'Grundriss Obergeschoß des Musterhauses' }
+    };
+    const total = slides.length;
+    let cur = 0;
+    let floor = null;
+
+    mh.classList.add('is-tour');
+    countEl.removeAttribute('aria-live');
+    const live = document.createElement('p');
+    live.className = 'visually-hidden';
+    live.setAttribute('aria-live', 'polite');
+    mh.append(live);
+
+    // Nummerierte Punkte auf dem Grundriss
+    const pins = slides.map((li, i) => {
+      const name = $('figcaption b', li)?.textContent.trim() || `Station ${i + 1}`;
+      const pin = document.createElement('button');
+      pin.type = 'button';
+      pin.className = 'mhtour__pin';
+      pin.textContent = String(i + 1);
+      pin.setAttribute('aria-label', `${i + 1}. ${name}`);
+      pin.style.setProperty('--x', li.dataset.x);
+      pin.style.setProperty('--y', li.dataset.y);
+      pin.dataset.fl = li.dataset.fl;
+      pin.addEventListener('click', () => show(i));
+      planBox.append(pin);
+      return { pin, name };
+    });
+
+    const setFloor = (fl) => {
+      if (fl === floor) return;
+      floor = fl;
+      if (planImg.getAttribute('src') !== plans[fl].src) planImg.src = plans[fl].src;
+      planImg.height = plans[fl].h;
+      planImg.alt = plans[fl].alt;
+      floorBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mhFloor === fl)));
+      pins.forEach(({ pin }) => { pin.hidden = pin.dataset.fl !== fl; });
+    };
+
+    function show(i, announce = true) {
+      cur = (i + total) % total;
+      slides.forEach((li, k) => {
+        const on = k === cur;
+        li.classList.toggle('is-on', on);
+        li.setAttribute('aria-hidden', String(!on));
+      });
+      // Nachbarbilder vorladen
+      [cur, (cur + 1) % total, (cur - 1 + total) % total].forEach((k) => { const img = $('img', slides[k]); if (img) img.loading = 'eager'; });
+      setFloor(slides[cur].dataset.fl);
+      pins.forEach(({ pin }, k) => pin.setAttribute('aria-current', String(k === cur)));
+      countEl.textContent = `${cur + 1} / ${total}`;
+      if (announce) live.textContent = `${pins[cur].name}, Station ${cur + 1} von ${total}`;
+    }
+
+    floorBtns.forEach((b) => b.addEventListener('click', () => {
+      const fl = b.dataset.mhFloor;
+      if (slides[cur].dataset.fl === fl) return;
+      show(slides.findIndex((li) => li.dataset.fl === fl));
+    }));
+    $$('[data-mh-step]', mh).forEach((b) => b.addEventListener('click', () => show(cur + Number(b.dataset.mhStep))));
+    mh.addEventListener('keydown', (e) => {
+      if (e.target.closest('input, textarea, select')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    });
+
+    // Wischen auf dem Foto
+    let sx = null;
+    let sy = 0;
+    stage.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { sx = e.clientX; sy = e.clientY; } });
+    stage.addEventListener('pointerup', (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      const dy = e.clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) show(cur + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener('pointercancel', () => { sx = null; });
+
+    // anderen Grundriss vorab holen, sobald der Rundgang in Sicht kommt
+    const preload = () => { const pre = new Image(); pre.src = plans.og.src; };
+    if (hasIO) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((en) => en.isIntersecting)) { preload(); io.disconnect(); }
+      }, { rootMargin: '400px 0px' });
+      io.observe(mh);
+    } else preload();
+    show(0, false);
+  }
+
+  /* =======================================================
      Häuser im Detail – Dialog mit Bild-Übergang
      ======================================================= */
   const hDlg = $('[data-house-dialog]');
