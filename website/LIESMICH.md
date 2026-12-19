@@ -108,12 +108,14 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   und `twitter:image:alt` kommen aus `bildtexte.json`. Strukturierte Daten nennen dasselbe Foto in voller
   Größe (Leistung: `Service.image`, Ratgeber: `Article.image`, Startseite: `LocalBusiness.image`).
 - **Eigene Grafiken (Ratgeber):** `scripts/website-grafiken.js` zeichnet sie beim Bau als SVG aus den
-  Zahlen im Code (ÖNORM-D-2050-Höchstwerte, Räumpflicht-Skizze, Reinigungsarten, Rechenbeispiel). Im
+  Zahlen im Code (ÖNORM-D-2050-Höchstwerte, Räumpflicht-Skizze, Reinigungsarten, Rechenbeispiel,
+  Ampel Hausbetreuung oder Gebäudereiniger nach der Ampelkarte der Wirtschaftskammer). Im
   Artikel steht `<grafik name="…">` (mit `tabelle` zusätzlich die Zahlen als aufklappbare Tabelle). Daraus
   wird ein `<figure>` mit Handy-Fassung (360 px) und PC-Fassung (720 px), Alt-Text, Bildunterschrift und
   Quelle; die Grafik kommt in die Sitemap und als `ImageObject` (Urheber Cleanos) in die Artikeldaten.
   Nur Zahlen und Aussagen verwenden, die im Artikel mit Quelle stehen. Neue Grafik: Funktion und Eintrag
   in `GRAFIKEN` anlegen, ansehen (Handy und PC), der Test prüft, dass keine Beschriftung hinausragt.
+  Ampelfarben (erlaubt, eingeschränkt, nicht erlaubt) immer mit Zeichen und Wort, nie die Farbe allein.
 - **Sitemap:** jede öffentliche Seite mit ihren Fotos (für Google Bilder) und dem Datum der letzten
   Änderung: bei Ratgebern `geaendert`/`veroeffentlicht`, sonst der letzte Git-Commit der Seitendatei.
 - **Neue Seite:** Datei in `seiten/` anlegen; sie kommt von selbst in die Sitemap.

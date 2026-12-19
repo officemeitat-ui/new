@@ -134,6 +134,7 @@ test('Website: eigene Grafiken in den Ratgebern – Handy und PC, Alt-Text, Quel
     'oenorm-d-2050-flaeche-pro-stunde': '/ratgeber/reinigungsqualitaet/',
     'rechenbeispiel-bueroreinigung-300-m2': '/ratgeber/kosten-gebaeudereinigung/',
     'raeumpflicht-gehsteig-skizze': '/ratgeber/raeum-und-streupflicht/',
+    'hausbetreuung-oder-gebaeudereiniger-wer-darf-was': '/ratgeber/reinigungsunternehmen-auswaehlen/',
     'reinigungsarten-wie-oft': '/ratgeber/reinigungsarten/',
   }
   assert.deepEqual(Object.keys(GRAFIKEN).sort(), Object.keys(seiten).sort())

@@ -45,7 +45,7 @@ const binden = (s) =>
   s
     .replace(/ÖNORM D (?=\d)/g, `ÖNORM${NB}D${NB}`)
     .replace(/(§|Abs\.) (?=\d)/g, `$1${NB}`)
-    .replace(/(\d) (?=(?:m²|m|h|min|Uhr|Stunden|Minuten|Termine)(?![\wäöüß]))/g, `$1${NB}`)
+    .replace(/(\d) (?=(?:m²|m|h|min|Uhr|Stunden|Minuten|Termine)(?![\wäöüß])|%)/g, `$1${NB}`)
 
 /** Zeilen umbrechen nach geschätzter Breite (nie an geschützten Leerzeichen) */
 export function umbrechen(s, breite, gr, fett = false) {
@@ -383,6 +383,91 @@ function rechenbeispiel(g, b) {
   return svgDatei(g, b, f.y, svg + f.svg)
 }
 
+// ---------- 5. Hausbetreuung oder Gebäudereiniger: wer darf was? ----------
+
+// Ampelkarte „Der/die selbständige Hausbetreuer/in“ der Wirtschaftskammer (Stand 2023), Auswahl, nur Reinigung.
+// Farben: feste Statusfarben (gut, Warnung, kritisch), immer mit Zeichen und Beschriftung, nie Farbe allein.
+const AMPEL = [
+  {
+    name: 'Erlaubt',
+    farbe: '#0aac23',
+    zeichen: 'haken',
+    punkte: [
+      `Stiegenhäuser, Gänge, Keller und Lifte in Wohnhäusern laufend reinigen (keine${NB}Grundreinigung)`,
+      'Fenster in Wohnhäusern, vom Boden aus oder mit Steighilfe',
+      'Mit Vertrag über die ganze Hausbetreuung: Gehsteige und Höfe kehren, Schnee räumen, Rasen mähen',
+    ],
+  },
+  {
+    name: 'Nur eingeschränkt',
+    farbe: '#fbb315',
+    zeichen: 'ausruf',
+    punkte: ['Stiegenhaus in Häusern mit Wohnungen und Büros, wenn die Büros nur einen kleinen Teil ausmachen (etwa 10 %)'],
+  },
+  {
+    name: 'Nicht erlaubt',
+    farbe: '#dc3c3d',
+    zeichen: 'kreuz',
+    punkte: ['Büroreinigung', 'Glasreinigung an Büros, Geschäften und Auslagen', 'Grundreinigung von Böden', 'Baureinigung', 'Arztpraxen, Kanzleien, Lokale und Schulen', 'Fassaden-, Sonder- und Industriereinigung'],
+  },
+]
+
+/** Statuszeichen: Kreis in der Statusfarbe, Haken, Rufzeichen oder Kreuz darin (auf Gelb dunkel, sonst weiß) */
+function statusZeichen(x, y, art, farbe) {
+  const ink = art === 'ausruf' ? '#0b0b0b' : '#fff'
+  const strich = `fill="none" stroke="${ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"`
+  const innen = {
+    haken: `<path d="M${z(x - 5)} ${z(y + 0.5)}l3.6 3.6l6.6 -7.2" ${strich}/>`,
+    kreuz: `<path d="M${z(x - 4)} ${z(y - 4)}l8 8M${z(x + 4)} ${z(y - 4)}l-8 8" ${strich}/>`,
+    ausruf: `<path d="M${z(x)} ${z(y - 5.5)}v6.5" ${strich}/><circle cx="${z(x)}" cy="${z(y + 5)}" r="1.5" fill="${ink}"/>`,
+  }[art]
+  return `<circle cx="${z(x)}" cy="${z(y)}" r="11" fill="${farbe}"/>${innen}`
+}
+
+function hausbetreuungAmpel(g, b) {
+  const rand = b > 500 ? 32 : 18
+  const breit = b > 500
+  const k = kopf(g, b, rand)
+  let svg = k.svg
+  let y = k.y + 18
+  const einzug = 34
+  const gr = breit ? 14.5 : 13.5
+  AMPEL.forEach((stufe, i) => {
+    if (i > 0) {
+      svg += `<path d="M${rand} ${z(y)}h${b - 2 * rand}" stroke="${F.linie}" stroke-width="1"/>`
+      y += 16
+    }
+    svg += statusZeichen(rand + 11, y + 11, stufe.zeichen, stufe.farbe)
+    svg += text(rand + einzug, y + 17, stufe.name, { gr: breit ? 17 : 16, fett: true })
+    y += 32
+    // „Nicht erlaubt“ am PC in zwei Spalten, sonst untereinander
+    const spalten = breit && stufe.punkte.length > 3 ? 2 : 1
+    const sb = (b - 2 * rand - einzug - (spalten - 1) * 24) / spalten
+    const proSpalte = Math.ceil(stufe.punkte.length / spalten)
+    let unten = y
+    for (let sp = 0; sp < spalten; sp++) {
+      let yy = y
+      const x = rand + einzug + sp * (sb + 24)
+      for (const punkt of stufe.punkte.slice(sp * proSpalte, (sp + 1) * proSpalte)) {
+        svg += `<circle cx="${z(x + 3)}" cy="${z(yy + gr * 0.62)}" r="2.6" fill="${F.leise}"/>`
+        const a = absatz(x + 14, yy, punkt, sb - 14, { gr, zeilenhoehe: 1.32 })
+        svg += a.svg
+        yy = a.y + 8
+      }
+      unten = Math.max(unten, yy)
+    }
+    y = unten + 8
+  })
+  // Hinweis: wem diese Arbeiten vorbehalten sind
+  const hinweis = `Büro-, Glas-, Grund- und Fassadenreinigung gehören zum Handwerk der Gebäudereiniger (mit${NB}Befähigungsnachweis).`
+  const zeilen = umbrechen(hinweis, b - 2 * rand - 28, 14)
+  const hh = 18 + zeilen.length * 14 * 1.35
+  svg += `<rect x="${rand}" y="${z(y)}" width="${b - 2 * rand}" height="${z(hh)}" rx="6" fill="${F.flaeche}"/>`
+  svg += absatz(rand + 14, y + 8, hinweis, b - 2 * rand - 28, { gr: 14 }).svg
+  const f = fuss(g, b, rand, y + hh + 14)
+  return svgDatei(g, b, f.y, svg + f.svg)
+}
+
 // ---------- Verzeichnis ----------
 
 export const GRAFIKEN = {
@@ -421,6 +506,15 @@ export const GRAFIKEN = {
     quelleKurz: 'Höchstwert für Büros bei Vollreinigung nach ÖNORM D 2050:2017 (Anhang C zum Rahmenkollektivvertrag); 52 Wochen ÷ 12 Monate',
     quelle: ['WKO – Rahmenkollektivvertrag mit ÖNORM D 2050 (Anhang C)', 'https://www.wko.at/kollektivvertrag/kollektivvertrag-denkmal-fassaden-gebaeudereinigung-2026'],
     svg: rechenbeispiel,
+  },
+  'hausbetreuung-oder-gebaeudereiniger-wer-darf-was': {
+    titel: 'Hausbetreuung oder Gebäudereiniger: wer darf was?',
+    untertitel: 'Was ein Unternehmen mit dem freien Gewerbe Hausbetreuung reinigen darf, nach der Ampelkarte der Wirtschaftskammer (Auswahl)',
+    alt: 'Ampel zum Gewerbe Hausbetreuung: Erlaubt sind die laufende Reinigung von Stiegenhäusern, Gängen, Kellern und Liften in Wohnhäusern, Fenster in Wohnhäusern vom Boden aus oder mit Steighilfe und mit Vertrag über die ganze Hausbetreuung Gehsteige kehren, Schnee räumen und Rasen mähen. Nur eingeschränkt: Stiegenhäuser in Häusern mit kleinem Büroanteil. Nicht erlaubt: Büroreinigung, Glasreinigung an Büros und Geschäften, Grundreinigung von Böden, Baureinigung, Arztpraxen, Kanzleien, Lokale und Schulen sowie Fassaden-, Sonder- und Industriereinigung.',
+    unterschrift: 'Eine Auswahl aus der Ampelkarte der Wirtschaftskammer. Dort stehen noch mehr Beispiele, etwa Krankenhäuser, Einkaufszentren und Schwimmbäder.',
+    quelleKurz: 'Ampelkarte „Der/die selbständige Hausbetreuer/in“ der Wirtschaftskammer, Stand 2023 (Auswahl, vereinfacht)',
+    quelle: ['WKO – Ampelkarte Hausbetreuung', 'https://www.wko.at/gewerbe-handwerk/chemische-gewerbe/denkmal-fassade-gebaeude/ampelkarte-hausbetreuung'],
+    svg: hausbetreuungAmpel,
   },
 }
 
