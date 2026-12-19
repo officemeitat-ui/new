@@ -693,6 +693,14 @@
 			}
 		};
 
+		// Geht das Verzeichnis oben oder unten weiter? Dann läuft es dort weich aus (CSS-Maske).
+		var markCut = function () {
+			if (!toc) { return; }
+			var over = wide.matches && toc.scrollHeight > toc.clientHeight + 1;
+			toc.classList.toggle('is-cut-top', over && toc.scrollTop > 2);
+			toc.classList.toggle('is-cut-bottom', over && toc.scrollTop + toc.clientHeight < toc.scrollHeight - 2);
+		};
+
 		var update = function () {
 			ticking = false;
 			var vh = window.innerHeight;
@@ -713,6 +721,7 @@
 				});
 				if (now > -1) { keepInView(links[now]); }
 			}
+			markCut();
 		};
 		var request = function () {
 			if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
@@ -723,9 +732,13 @@
 
 		if (!toc) { return; }
 		// Am Computer steht das Inhaltsverzeichnis offen daneben, am Handy ist es eingeklappt.
-		var sync = function () { toc.open = wide.matches; };
+		var sync = function () { toc.open = wide.matches; markCut(); };
 		sync();
 		if (wide.addEventListener) { wide.addEventListener('change', sync); }
+		toc.addEventListener('scroll', markCut, { passive: true });
+		// Die Seitenleiste wird höher, wenn die Kopfleiste ausblendet: danach neu messen.
+		var aside = toc.parentNode;
+		if (aside) { aside.addEventListener('transitionend', markCut); }
 		$('summary', toc).addEventListener('click', function (e) {
 			if (wide.matches) { e.preventDefault(); }
 		});

@@ -129,6 +129,8 @@ function meit_typo_html( $html ) {
 	$wj  = "\xE2\x81\xA0";
 	$out = preg_replace( '~(</sup>)\s*(<sup\b)~i', '$1' . $wj . '$2', $out ) ?? $out;
 	$out = preg_replace( '~([^\s>])(<sup\b)~i', '$1' . $wj . '$2', $out ) ?? $out;
+	// Steht ein Leerzeichen vor der Fußnote („… eingedämmt ist [6].“), darf dort nicht umbrochen werden.
+	$out = preg_replace( '~([^\s>]) (<sup\b)~i', '$1' . "\xC2\xA0" . '$2', $out ) ?? $out;
 	return $head . $out;
 }
 

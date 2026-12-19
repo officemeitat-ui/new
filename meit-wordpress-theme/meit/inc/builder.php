@@ -508,7 +508,7 @@ function meit_render_karte( $atts ) {
 		<div class="meit-map__frame" style="--map-h:<?php echo (int) $height; ?>px">
 			<div class="meit-map__consent">
 				<span class="meit-map__pin"><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-				<p class="meit-map__address"><strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br><?php echo esc_html( meit_address_line() ); ?></p>
+				<p class="meit-map__address"><strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong><br><?php echo esc_html( meit_address_line_nb() ); ?></p>
 				<button type="button" class="btn btn--primary needs-js" data-meit-map-load><span><?php esc_html_e( 'Karte laden', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 				<?php if ( $cmp ) : ?>
 					<p class="meit-map__cmp"><?php esc_html_e( 'Karten immer gleich laden:', 'meit' ); ?> <a href="#consent-change"><?php esc_html_e( 'in den Cookie-Einstellungen erlauben', 'meit' ); ?></a></p>

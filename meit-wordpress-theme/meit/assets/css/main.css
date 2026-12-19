@@ -2369,7 +2369,8 @@ html:not(.js) .hero-check__note {
 	color: #8d9bb0;
 	font-size: 0.8rem;
 }
-.hv-facts li > span {
+.hv-facts li > span,
+.hv-facts__link > span {
 	display: grid;
 	gap: 0.1rem;
 	min-width: 0;
@@ -2613,6 +2614,10 @@ html:not(.js) .hero-check__note {
 		max-width: 440px;
 		width: 100%;
 		margin: 0 auto 1rem;
+	}
+	/* Das obere Schild ragt über die Karte hinaus: Abstand, damit es den Knopf darüber nicht berührt */
+	.hero__visual.hv:has(.float-chip--b) {
+		margin-top: 1.4rem;
 	}
 }
 .hv-chip--call .meit-svg,
@@ -3462,9 +3467,22 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	.post-grid > .post-card:only-child .post-card__title {
 		font-size: 1.6rem;
 	}
+	/* Zwei Artikel: zwei liegende Karten über die ganze Breite, Vorschaubild links im Format 3:2
+	   (zwei stehende Karten ließen rechts ein Viertel der Zeile leer) */
 	.post-grid:has(> .post-card:nth-child(2):last-child) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		max-width: 60rem;
+	}
+	.post-grid:has(> .post-card:nth-child(2):last-child) > .post-card {
+		display: grid;
+		grid-template-columns: minmax(0, 0.44fr) minmax(0, 1fr);
+		align-items: center;
+	}
+	.post-grid:has(> .post-card:nth-child(2):last-child) .post-card__media {
+		margin: 1rem 0 1rem 1rem;
+		border-radius: 12px;
+	}
+	.post-grid:has(> .post-card:nth-child(2):last-child) .post-card__body {
+		padding: 1.2rem 1.5rem 1.2rem 1.35rem;
 	}
 }
 .post-card {
@@ -3633,22 +3651,25 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	.meit-ratgeber .post-card,
 	.post-related .post-card {
 		display: grid;
-		grid-template-columns: 6.25rem minmax(0, 1fr);
+		grid-template-columns: 6.9rem minmax(0, 1fr);
+		align-items: center;
 		border-radius: 16px;
 	}
 	.meit-ratgeber .post-card:hover,
 	.post-related .post-card:hover {
 		transform: none;
 	}
+	/* Vorschaubild als kleines ganzes Bild im Format 3:2. Als hoher Streifen über die Kartenhöhe waren
+	   Schaubilder mit eigener Schrift mitten im Wort abgeschnitten. */
 	.meit-ratgeber .post-card__media,
 	.post-related .post-card__media {
-		aspect-ratio: auto;
-		min-height: 100%;
+		margin: 0.7rem 0 0.7rem 0.7rem;
+		border-radius: 10px;
 	}
 	.meit-ratgeber .post-card__body,
 	.post-related .post-card__body {
 		gap: 0.3rem;
-		padding: 0.85rem 1rem 0.95rem;
+		padding: 0.8rem 1rem 0.85rem 0.85rem;
 	}
 	.meit-ratgeber .post-card__title,
 	.post-related .post-card__title {
@@ -3788,14 +3809,23 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	.hero--article.has-graphic .hero__image {
 		left: auto;
 		width: 78%;
+	}
+	/* Das Bild behält seine eigene Form und steht rechts in der Mitte. Der weiche Auslauf liegt auf dem
+	   Bild selbst: Ist der Kopf höher als das Schaubild, endet es sonst mit einer harten Kante. */
+	.hero--article.has-graphic .hero__image img {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: 100%;
+		margin: auto 0;
 		-webkit-mask-image: linear-gradient(90deg, transparent 0, #000 26%), linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
 		mask-image: linear-gradient(90deg, transparent 0, #000 26%), linear-gradient(180deg, transparent 0, #000 11%, #000 89%, transparent 100%);
 		-webkit-mask-composite: source-in;
 		mask-composite: intersect;
-	}
-	.hero--article.has-graphic .hero__image img {
-		object-fit: contain;
-		object-position: 100% 50%;
 		transform-origin: 100% 50%;
 		/* Das Schaubild ist hell gezeichnet: auf dem dunklen Kopf umgekehrt, Farbtöne bleiben erhalten */
 		filter: invert(0.93) hue-rotate(180deg) saturate(1.15);
@@ -3835,30 +3865,26 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	color: #fff;
 	font-weight: 600;
 }
+/* Trennpunkt mitten im Abstand vor jedem Eintrag. Steht ein Eintrag am Zeilenanfang, liegt sein Punkt
+   links außerhalb der Zeile und wird dort abgeschnitten: Keine Zeile beginnt oder endet mit „·“. */
+.hero__meta {
+	clip-path: inset(-0.5rem -0.5rem -0.5rem 0);
+}
+.hero__meta-author ~ * {
+	position: relative;
+}
 .hero__meta-author ~ *::before {
 	content: "·";
-	margin-right: 0.9rem;
+	position: absolute;
+	top: 0;
+	left: -0.45rem;
 	opacity: 0.55;
+	transform: translateX(-50%);
 }
 @media (max-width: 37.5em) {
 	/* Foto und Name in der ersten Zeile, Datum und Lesezeit darunter */
 	.hero__meta-author {
 		flex-basis: calc(100% - 3.5rem);
-	}
-	.hero__meta-author + time::before {
-		content: none;
-	}
-	/* Trennpunkt ans Ende des vorigen Eintrags: eine neue Zeile beginnt nie mit „·“ */
-	.hero__meta {
-		column-gap: 0.55rem;
-	}
-	.hero__meta-author ~ *::before {
-		content: none;
-	}
-	.hero__meta-author ~ *:not(:last-child)::after {
-		content: "·";
-		margin-left: 0.55rem;
-		opacity: 0.55;
 	}
 }
 
@@ -3903,6 +3929,24 @@ html:not(.js) .article__progress,
 	/* bündig links mit Überschriften und Tabellen (WordPress zentriert sonst) */
 	margin-left: 0 !important;
 	margin-right: auto !important;
+}
+/* Die Hinweisbox hat kleinere Schrift. Ihre Breite wird deshalb umgerechnet,
+   damit sie rechts mit Fließtext und Liste abschließt. */
+.article__body .entry-content > .meit-note {
+	max-width: calc(68ch * 1.0625 / 0.97);
+}
+/* Der Zähler rechnet seine Breite in der Fließtext-Schrift (ch hängt von Größe und Stärke ab);
+   die kleinere, kräftigere Schrift bekommen erst seine Teile. */
+.article__body .entry-content > .meit-todo-bar {
+	max-width: 68ch;
+	margin-left: 0 !important;
+	margin-right: auto !important;
+	font-size: inherit;
+	font-weight: 400;
+}
+.article__body .entry-content > .meit-todo-bar > * {
+	font-size: 0.85rem;
+	font-weight: 600;
 }
 .article__body .entry-content > h2 {
 	margin-top: clamp(2.75rem, 5vw, 3.75rem);
@@ -4074,6 +4118,8 @@ html:not(.js) .article__progress,
 	}
 	/* Seitenleiste: Ein langes Inhaltsverzeichnis scrollt in sich, der Kasten „Fragen zum Thema?“
 	   bleibt darunter immer ganz sichtbar. */
+	/* Der Abstand nach oben ist ein Außenabstand: Er zählt nur am Seitenanfang, beim Mitlaufen
+	   steht die ganze Höhe für das Verzeichnis zur Verfügung. */
 	.article__aside {
 		position: sticky;
 		top: calc(var(--header-space) + 2rem);
@@ -4081,7 +4127,13 @@ html:not(.js) .article__progress,
 		display: flex;
 		flex-direction: column;
 		max-height: calc(100vh - var(--header-space) - 3rem);
-		padding-top: clamp(3rem, 6vw, 5rem);
+		margin-top: clamp(3rem, 6vw, 5rem);
+		transition: top 0.35s var(--ease), max-height 0.35s var(--ease);
+	}
+	/* Kopfleiste ausgeblendet (beim Hinunterscrollen): Die Seitenleiste rückt nach oben und wird höher. */
+	body:has(.site-header.is-hidden:not(.is-menu-open):not(:focus-within)) .article__aside {
+		top: 2rem;
+		max-height: calc(100vh - 3rem);
 	}
 	.article__aside > .article__toc {
 		flex: 0 1 auto;
@@ -4091,6 +4143,19 @@ html:not(.js) .article__progress,
 		overflow: auto;
 		scrollbar-width: thin;
 		overscroll-behavior: contain;
+	}
+	/* Geht das Verzeichnis oben oder unten weiter, läuft es dort weich aus (statt hart abgeschnitten). */
+	.article__aside > .article__toc.is-cut-top {
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2rem);
+		mask-image: linear-gradient(to bottom, transparent 0, #000 2rem);
+	}
+	.article__aside > .article__toc.is-cut-bottom {
+		-webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent 100%);
+		mask-image: linear-gradient(to bottom, #000 calc(100% - 2rem), transparent 100%);
+	}
+	.article__aside > .article__toc.is-cut-top.is-cut-bottom {
+		-webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
+		mask-image: linear-gradient(to bottom, transparent 0, #000 2rem, #000 calc(100% - 2rem), transparent 100%);
 	}
 	.article__aside > .article__help {
 		flex: none;
@@ -4496,7 +4561,9 @@ html:not(.js) .article__progress,
 }
 .entry-updated {
 	width: min(780px, 100% - 2 * clamp(1rem, 4vw, 2rem));
-	margin: 0 auto 4rem;
+	margin: 2.2rem auto 4rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--line);
 	font-size: 0.85rem;
 	color: #5f6b7e;
 }

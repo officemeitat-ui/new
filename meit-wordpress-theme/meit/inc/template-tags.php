@@ -172,7 +172,8 @@ function meit_breadcrumb_parent( $post ) {
 		return null;
 	}
 	// Selbsttests hängen unter der Übersicht „IT-Sicherheit selbst testen“ (falls es sie gibt).
-	if ( in_array( $slug, meit_tool_slugs(), true ) ) {
+	// Die Seite mit den Sicherheitswarnungen steht dort ebenfalls in der Liste, ist aber kein Selbsttest.
+	if ( in_array( $slug, array_merge( meit_tool_slugs(), array( 'sicherheitswarnungen' ) ), true ) ) {
 		$tools = meit_page_by_slug( 'it-sicherheit-testen' );
 		if ( $tools ) {
 			return $tools;
@@ -655,6 +656,20 @@ function meit_hours_html() {
  */
 function meit_address_line() {
 	return trim( meit_opt( 'street' ) . ', ' . meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) );
+}
+
+/**
+ * Adresse in einer Zeile, die nur nach dem Komma umbricht: Die Hausnummer bleibt an der Straße
+ * und die Postleitzahl am Ort (geschützte Leerzeichen). Für schmale Kästen wie den Karten-Platzhalter.
+ *
+ * @return string
+ */
+function meit_address_line_nb() {
+	$glue  = function ( $text ) {
+		return (string) preg_replace( '/\s+(?=\S+$)/u', "\u{00A0}", trim( (string) $text ) );
+	};
+	$parts = array_filter( array( $glue( meit_opt( 'street' ) ), $glue( meit_opt( 'zip' ) . ' ' . meit_opt( 'city' ) ) ), 'strlen' );
+	return implode( ', ', $parts );
 }
 
 /**

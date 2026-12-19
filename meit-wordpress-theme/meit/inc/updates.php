@@ -99,10 +99,17 @@ function meit_run_content_updates() {
 	}
 	foreach ( meit_update_meta_field_map() as $row ) {
 		list( $key, $old, $new ) = $row;
-		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", $key, $old ) );
-		foreach ( $ids as $id ) {
-			if ( get_post_meta( (int) $id, $key, true ) === $old ) {
-				update_post_meta( (int) $id, $key, $new, $old );
+		// Je nach Weg in die Datenbank (Import, Editor) steht „&“ dort als Zeichen oder als „&amp;“: beide Fassungen prüfen.
+		$forms = array( array( $old, $new ) );
+		if ( false !== strpos( $old, '&' ) ) {
+			$forms[] = array( str_replace( '&', '&amp;', $old ), str_replace( '&', '&amp;', $new ) );
+		}
+		foreach ( $forms as $form ) {
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", $key, $form[0] ) );
+			foreach ( $ids as $id ) {
+				if ( get_post_meta( (int) $id, $key, true ) === $form[0] ) {
+					update_post_meta( (int) $id, $key, wp_slash( $form[1] ), $form[0] );
+				}
 			}
 		}
 	}
