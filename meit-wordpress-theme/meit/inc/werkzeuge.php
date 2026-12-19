@@ -332,7 +332,9 @@ function meit_render_werkzeuge( $a ) {
 	}
 
 	$overview = meit_page_by_slug( 'it-sicherheit-testen' );
-	$class    = 'meit-tools' . ( $row ? ' meit-tools--row meit-tools--n' . min( 3, count( $tiles ) ) : '' );
+	// Reihe: 1 bis 4 Kacheln stehen nebeneinander (vier nie als 3 + 1), ab fünf zu dritt je Zeile.
+	$n        = count( $tiles );
+	$class    = 'meit-tools' . ( $row ? ' meit-tools--row meit-tools--n' . ( $n > 4 ? 3 : $n ) : '' );
 	$wrapper  = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => $class ) ) : 'class="' . esc_attr( $class ) . '"';
 	// Auf der Übersichtsseite selbst braucht es keinen Knopf „Alle Werkzeuge“.
 	$on_overview = $overview && is_singular() && (int) get_queried_object_id() === (int) $overview->ID;

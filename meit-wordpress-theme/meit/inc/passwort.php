@@ -79,7 +79,7 @@ function meit_render_passwort_check( $a ) {
 					<input id="<?php echo esc_attr( $uid ); ?>-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" placeholder="<?php esc_attr_e( 'z. B. Sommer2026!', 'meit' ); ?>" data-pw-input aria-describedby="<?php echo esc_attr( $uid ); ?>-privacy">
 					<button type="button" class="meit-pw__eye" data-pw-toggle aria-pressed="false" aria-label="<?php esc_attr_e( 'Passwort anzeigen', 'meit' ); ?>"><?php echo meit_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 				</div>
-				<p class="meit-pw__privacy" id="<?php echo esc_attr( $uid ); ?>-privacy"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Wird nur in Ihrem Browser geprüft und nirgends gesendet. Tipp: Testen Sie lieber ein ähnliches als Ihr echtes Passwort.', 'meit' ); ?></span></p>
+				<p class="meit-pw__privacy" id="<?php echo esc_attr( $uid ); ?>-privacy"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Wird nur in Ihrem Browser geprüft und nirgendwohin gesendet. Tipp: Testen Sie lieber ein ähnliches als Ihr echtes Passwort.', 'meit' ); ?></span></p>
 
 				<div class="meit-pw__meter" data-pw-meter data-level="-1" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 				<div class="meit-pw__verdict">

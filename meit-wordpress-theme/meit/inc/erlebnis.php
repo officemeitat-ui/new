@@ -83,7 +83,9 @@ function meit_ex_kses( $s ) {
 
 /**
  * Schutzschichten: Titel | Gefahr | Abhilfe | Leistungsseite | Selbsttest (außen → innen).
- * Gefahr und Abhilfe stammen aus dem IT-Sicherheits-Check (inc/check.php).
+ * Gefahr und Abhilfe stammen aus dem IT-Sicherheits-Check (inc/check.php). Wo der Hinweis dort
+ * den Schutz beschreibt statt der Gefahr, steht hier ein eigener Satz – sonst stünde unter
+ * „Die Gefahr:“ eine Schutzwirkung.
  *
  * @return string
  */
@@ -96,13 +98,15 @@ function meit_ex_default_layers() {
 	$pick = function ( $id, $key ) use ( $q ) {
 		return isset( $q[ $id ][ $key ] ) ? str_replace( '|', '/', $q[ $id ][ $key ] ) : '';
 	};
+	$risk_firewall = 'Ohne Firmen-Firewall kommt Schadsoftware ungefiltert herein, und ein befallenes Gerät erreicht alle anderen im Netz.';
+	$risk_edr      = 'Für neue Angriffe gibt es noch keine Virensignatur. Ein Virenscanner allein erkennt sie deshalb oft nicht.';
 	return implode(
 		"\n",
 		array(
 			'Menschen | ' . $pick( 'awareness', 'hint' ) . ' | ' . $pick( 'awareness', 'rec' ) . ' | securepoint-firewall-it-security | phishing-test',
-			'Netzwerk & Firewall | ' . $pick( 'firewall', 'hint' ) . ' | ' . $pick( 'firewall', 'rec' ) . ' | securepoint-firewall-it-security | netzwerk-check',
+			'Netzwerk & Firewall | ' . $risk_firewall . ' | ' . $pick( 'firewall', 'rec' ) . ' | securepoint-firewall-it-security | netzwerk-check',
 			'Konten & Anmeldung | ' . $pick( 'mfa', 'hint' ) . ' | ' . $pick( 'mfa', 'rec' ) . ' | windows-server-office-365 | microsoft-365-check',
-			'Geräte & Server | ' . $pick( 'edr', 'hint' ) . ' | ' . $pick( 'edr', 'rec' ) . ' | edr-mdr-soc | it-sicherheitscheck',
+			'Geräte & Server | ' . $risk_edr . ' | ' . $pick( 'edr', 'rec' ) . ' | edr-mdr-soc | it-sicherheitscheck',
 			'Datensicherung | ' . $pick( 'backup', 'hint' ) . ' | ' . $pick( 'backup', 'rec' ) . ' | cloud-backup-disaster-recovery | backup-check',
 		)
 	);

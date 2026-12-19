@@ -133,6 +133,7 @@ function meit_lifecycle_data() {
 				'group' => 'server',
 				'name'  => 'Windows Server 2016',
 				'end'   => '2027-01-12',
+				'esu'   => '2030-01-08',
 				'note'  => __( 'Microsoft bietet danach bezahlte Zusatz-Updates (ESU) für bis zu drei Jahre an. Das ist eine Überbrückung, keine Dauerlösung.', 'meit' ),
 				'next'  => __( 'Jetzt den Umstieg auf Windows Server 2025 planen: Hardware, Lizenzen und Branchensoftware prüfen, dann in einer Randzeit umziehen.', 'meit' ),
 				'link'  => 'windows-server-office-365',
@@ -261,6 +262,7 @@ function meit_lifecycle_data() {
 				'group' => 'apps',
 				'name'  => 'SQL Server 2014',
 				'end'   => '2024-07-09',
+				'esu'   => '2027-07-12',
 				'next'  => $sql_up,
 			),
 			array(
@@ -268,6 +270,7 @@ function meit_lifecycle_data() {
 				'group' => 'apps',
 				'name'  => 'SQL Server 2016',
 				'end'   => '2026-07-14',
+				'esu'   => '2029-07-17',
 				'note'  => __( 'Bezahlte Zusatz-Updates (ESU) sind für bis zu drei Jahre möglich.', 'meit' ),
 				'next'  => $sql_up,
 			),

@@ -25,8 +25,8 @@
 
 	// Gleiche Regeln wie meit_backup_duration() in PHP.
 	var dur = function (sec) {
-		sec = Math.max(0, sec);
-		if (sec < 3600) { return Math.max(1, Math.ceil(sec / 60)) + ' Min.'; }
+		sec = Math.max(1, Math.round(Math.max(0, sec) / 60)) * 60;
+		if (sec < 3600) { return (sec / 60) + ' Min.'; }
 		if (sec < 86400) {
 			var h = Math.floor(sec / 3600);
 			var m = Math.round((sec - h * 3600) / 60);

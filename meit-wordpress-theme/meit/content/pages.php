@@ -287,7 +287,7 @@ function meit_content_pages() {
 			'_meit_kicker'       => 'Für Unternehmen',
 			'_meit_hero_title'   => 'IT-Dienstleistungen für Unternehmen in Salzburg & Tennengau',
 			'_meit_seo_title'    => 'IT-Dienstleistungen für Unternehmen | ME-IT Hallein',
-			'_meit_meta_desc'    => 'Ein Ansprechpartner für Server, Netzwerke, Cloud, Firewall, EDR/MDR und Telefonie: IT-Leistungen von ME-IT für Betriebe in Hallein, Salzburg und dem Tennengau.',
+			'_meit_meta_desc'    => 'Ein Ansprechpartner für Server, Netzwerke, Cloud, Firewall, EDR/MDR und Telefonie: ME-IT betreut Betriebe in Hallein, Salzburg und dem Tennengau.',
 			'_meit_service_name' => 'IT-Betreuung und Managed Services',
 		),
 		'content' => meit_b_join(
@@ -325,7 +325,7 @@ function meit_content_pages() {
 					meit_b_stack(
 						array(
 							array( '01', 'Ungeplante Ausfälle', 'Jede Stunde Stillstand trifft Umsatz, Termine und Nerven. Oft hätte eine volle Festplatte oder ein überfälliges Update vorher gewarnt. Nur hätte jemand die Warnung sehen müssen.' ),
-							array( '02', 'Sicherheitslücken', 'Veraltete Systeme und Passwörter ohne zweiten Faktor sind das häufigste Einfallstor für Erpressungs-Software und Datendiebstahl. Das Schließen kostet einen Bruchteil dessen, was ein Vorfall kostet.' ),
+							array( '02', 'Sicherheitslücken', 'Veraltete Systeme und Passwörter ohne zweiten Faktor sind das häufigste Einfallstor für Erpressungssoftware und Datendiebstahl. Das Schließen kostet einen Bruchteil dessen, was ein Vorfall kostet.' ),
 							array( '03', 'Unbemerkte Backup-Fehler', 'Eine Sicherung, die niemand kontrolliert, fällt erst auf, wenn man sie braucht. Dann ist es zu spät. Wir prüfen Backups, indem wir tatsächlich etwas zurückspielen.' ),
 						)
 					),
@@ -846,7 +846,7 @@ function meit_content_pages() {
 					'VPN-Lösungen für sichere Fernzugriffe',
 					'Regelmäßige Updates und Sicherheitschecks',
 					'Überwachung und Protokollierung des Netzwerkverkehrs',
-					'Beratung und Umsetzung von Datenschutzrichtlinien (DSGVO)',
+					'Beratung zu Datenschutzrichtlinien (DSGVO) und deren Umsetzung',
 					'Awareness-Schulungen gegen Phishing',
 				),
 				'benefits_title' => 'Virenschutz, zentral überwacht',
@@ -880,7 +880,7 @@ function meit_content_pages() {
 				),
 				'faq'            => array(
 					array( 'Reicht die Firewall im Internet-Router nicht aus?', 'Router-Firewalls blockieren eingehende Verbindungen, mehr aber nicht. Eine Unternehmens-Firewall prüft Inhalte, filtert Schadsoftware, trennt Netzbereiche, protokolliert und ermöglicht sichere VPN-Zugänge.' ),
-					array( 'Was bringt eine Awareness-Schulung?', 'Die meisten erfolgreichen Angriffe beginnen mit einer E-Mail. Wer Phishing erkennt, klickt nicht. Das ist oft der günstigste Schutz überhaupt.' ),
+					array( 'Was bringt eine Awareness-Schulung?', 'Viele erfolgreiche Angriffe beginnen mit einer E-Mail. Wer Phishing erkennt, klickt nicht. Das ist oft der günstigste Schutz überhaupt.' ),
 				),
 				'related'        => array( 'edr-mdr-soc', 'cloud-backup-disaster-recovery', 'netzwerk-wlan-loesungen' ),
 			)
@@ -1034,7 +1034,7 @@ function meit_content_pages() {
 					array( 'Kann ich nur Hardware kaufen, ohne Betreuungsvertrag?', 'Ja. Sie können Geräte einzeln kaufen und bei Bedarf einrichten lassen. Wer bereits von uns betreut wird, bekommt neue Geräte gleich in Überwachung, Datensicherung und Dokumentation eingebunden.' ),
 					array( 'Welche Geräte empfehlen Sie für Betriebe?', 'Wir sind an keinen Hersteller gebunden und wählen nach Einsatzzweck, Qualität und Ersatzteilversorgung aus. Für Firmen empfehlen wir meist Business-Modelle statt Angeboten aus dem Prospekt, denn sie lassen sich zentral verwalten und halten länger durch.' ),
 					array( 'Übertragen Sie meine Daten vom alten Gerät?', 'Ja. Auf Wunsch übertragen wir Daten und Einstellungen vom alten Gerät und richten Ihre gewohnten Programme ein, damit Sie ohne Unterbrechung weiterarbeiten.' ),
-					array( 'Gilt das Angebot auch für Privatkunden?', 'Ja. Auch für zuhause beraten wir, besorgen und richten Laptops, PCs, WLAN und Speicher ein, fertig konfiguriert und auf Wunsch mit Backup.' ),
+					array( 'Gilt das Angebot auch für Privatkunden?', 'Ja. Auch für zuhause beraten wir Sie, besorgen Laptops, PCs, WLAN und Speicher und richten alles ein, fertig konfiguriert und auf Wunsch mit Backup.' ),
 				),
 				'related'        => array( 'pc-laptop-service', 'netzwerk-wlan-loesungen', 'drucker-plotter-service-hallein-salzburg' ),
 			)
@@ -1136,7 +1136,7 @@ function meit_content_pages() {
 		'excerpt' => 'PC-Hilfe, WLAN, Backup und Videoüberwachung für zuhause: ME-IT unterstützt Privatkunden in Hallein und Umgebung. Verständlich, vor Ort und zu fairen Preisen.',
 		'meta'    => array(
 			'_meit_kicker'     => 'Für Privatkunden',
-			'_meit_hero_title' => 'Schnelle und zuverlässige IT-Hilfe für Zuhause in Hallein & Salzburg',
+			'_meit_hero_title' => 'Schnelle und zuverlässige IT-Hilfe für zuhause in Hallein & Salzburg',
 			'_meit_cta1_text'  => 'Termin vereinbaren',
 			'_meit_cta1_url'   => meit_c_url( 'contact' ),
 			'_meit_seo_title'  => 'IT-Service für Privatkunden | ME-IT Hallein',
@@ -1269,7 +1269,7 @@ function meit_content_pages() {
 		'excerpt' => 'Fotos, Dokumente, Erinnerungen: ME-IT richtet automatische Backups ein, damit Ihre Daten einen Gerätedefekt, Diebstahl oder Virenbefall überstehen.',
 		'meta'    => array(
 			'_meit_kicker'       => 'Privatkunden',
-			'_meit_hero_title'   => 'Backup & Datensicherheit für Zuhause',
+			'_meit_hero_title'   => 'Backup & Datensicherheit für zuhause',
 			'_meit_seo_title'    => 'Backup und Datensicherheit für zuhause | ME-IT',
 			'_meit_meta_desc'    => 'Fotos, Dokumente, Erinnerungen: ME-IT richtet automatische Backups ein, damit Ihre Daten einen Gerätedefekt oder Diebstahl überstehen.',
 			'_meit_service_name' => 'Datensicherung für Privatkunden',
@@ -1309,7 +1309,7 @@ function meit_content_pages() {
 		'excerpt' => 'Kameras, die wirklich etwas zeigen: Planung, Montage und Einrichtung von Videoüberwachung für Ihr Zuhause, datenschutzkonform und mit Live-Bild am Handy.',
 		'meta'    => array(
 			'_meit_kicker'       => 'Privatkunden',
-			'_meit_hero_title'   => 'Videoüberwachung für Zuhause in Hallein & Salzburg',
+			'_meit_hero_title'   => 'Videoüberwachung für zuhause in Hallein & Salzburg',
 			'_meit_seo_title'    => 'Videoüberwachung für zuhause | ME-IT Hallein',
 			'_meit_meta_desc'    => 'Kameras, die wirklich etwas zeigen: Planung, Montage und Einrichtung von Videoüberwachung für Ihr Zuhause, DSGVO-konform von ME-IT in Hallein.',
 			'_meit_service_name' => 'Videoüberwachung für Privathaushalte',
@@ -1385,7 +1385,7 @@ function meit_content_pages() {
 			'_meit_cta1_text'  => 'Frage stellen',
 			'_meit_cta1_url'   => meit_c_url( 'contact' ),
 			'_meit_seo_title'  => 'IT-Lexikon: Sicherheit, Backup & Netzwerk erklärt | ME-IT',
-			'_meit_meta_desc'  => 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
+			'_meit_meta_desc'  => 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT erklärt über 70 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
 		),
 		'content' => meit_b_section(
 			array(

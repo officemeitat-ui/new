@@ -485,7 +485,7 @@ function meit_render_nis2_check( $a ) {
 					</li>
 					<li data-date="2027-01-04">
 						<p class="meit-nis2__when"><?php esc_html_e( 'Bis 4. Jänner 2027', 'meit' ); ?> <span class="meit-nis2__badge" data-badge></span></p>
-						<p><?php esc_html_e( 'Registrierung über das Unternehmensserviceportal (USP), laut WKO bis zu diesem Tag. Wer die Voraussetzungen erst später erfüllt, hat dafür drei Monate Zeit. Nötig ist auch eine Kontaktstelle mit Telefonnummer und E-Mail-Adresse.', 'meit' ); ?></p>
+						<p><?php esc_html_e( 'Registrierung über das Unternehmensserviceportal (USP), laut Bundesamt für Cybersicherheit spätestens bis zu diesem Tag. Wer die Voraussetzungen erst später erfüllt, hat dafür drei Monate Zeit. Nötig ist auch eine Kontaktstelle mit Telefonnummer und E-Mail-Adresse.', 'meit' ); ?></p>
 					</li>
 					<li data-date="2027-09-30">
 						<p class="meit-nis2__when"><?php esc_html_e( 'Bis Ende September 2027', 'meit' ); ?> <span class="meit-nis2__badge" data-badge></span></p>

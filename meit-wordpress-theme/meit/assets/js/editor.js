@@ -688,7 +688,7 @@
 		{
 			eyebrow: { type: 'string', default: 'Wofür ME-IT steht' },
 			title: { type: 'string', default: 'Sicher, innovativ, persönlich' },
-			intro: { type: 'string', default: 'Drei Worte stehen in unserem Logo. Das bedeuten sie im Alltag Ihres Betriebs:' },
+			intro: { type: 'string', default: 'Drei Wörter stehen in unserem Logo. Das bedeuten sie im Alltag Ihres Betriebs:' },
 			steps: { type: 'string', default: [
 				'Sicher | Firewall, Virenschutz bzw. EDR, Zwei-Faktor-Anmeldung und Backups greifen ineinander. Sicherungen werden nicht nur gemacht, sondern regelmäßig zurückgespielt und geprüft.',
 				'Innovativ | Microsoft 365, Cloud-Backup, Virtualisierung und EDR mit 24/7-Überwachung durch ein Security Operations Center: moderne Technik dort, wo sie Ihrem Betrieb nützt. Wir setzen dabei auf bewährte Hersteller statt auf Experimente.',

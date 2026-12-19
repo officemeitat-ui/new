@@ -31,6 +31,9 @@ defined( 'ABSPATH' ) || exit;
 			array(
 				'prev_text' => __( 'Zurück', 'meit' ),
 				'next_text' => __( 'Weiter', 'meit' ),
+				// Fest auf Deutsch, damit die Vorlese-Überschrift nicht von der eingestellten WordPress-Sprache abhängt.
+				'screen_reader_text' => __( 'Seitennavigation', 'meit' ),
+				'aria_label'         => __( 'Seiten', 'meit' ),
 			)
 		);
 		?>

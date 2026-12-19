@@ -27,7 +27,7 @@ return array(
 		meit_b_section(
 			array(
 				meit_b_answer( 'ME-IT ist ein IT-Dienstleister mit Sitz in <strong>Hallein</strong>. Vor Ort betreuen wir Unternehmen, Ordinationen und Privatkunden im <strong>ganzen Tennengau</strong> (von Puch und Oberalm über Adnet, Bad Vigaun und Kuchl bis Golling und Abtenau) sowie in <strong>Elsbethen, Anif, Grödig und der Stadt Salzburg</strong>. Vieles erledigen wir zusätzlich per sicherer Fernwartung.' ),
-				meit_b_head( '', 'Kurze Wege ab Hallein', 'Die Karte zeigt die Orte, in denen wir regelmäßig unterwegs sind. Entfernungen sind als Luftlinie ab Hallein angegeben.', 'center' ),
+				meit_b_head( '', 'Kurze Wege ab Hallein', 'Die Karte zeigt die Orte, in denen wir regelmäßig unterwegs sind.', 'center' ),
 				meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ),
 			)
 		),

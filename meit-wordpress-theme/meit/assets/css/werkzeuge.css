@@ -353,6 +353,14 @@
 	.meit-tools__tile:not(.is-big) :is(.td--backup, .td--phish) {
 		scale: 0.52;
 	}
+	/* Sicherheits-Check klein: nur der Messring – mit der Themenliste daneben wäre er links und rechts angeschnitten */
+	.meit-tools__tile:not(.is-big) .td--check {
+		grid-template-columns: auto;
+		scale: 0.72;
+	}
+	.meit-tools__tile:not(.is-big) .td--check .td-rows {
+		display: none;
+	}
 	.meit-tools__link::after {
 		border-radius: 18px;
 	}
@@ -1093,6 +1101,34 @@
 }
 .meit-tools--n3 .meit-tools__grid {
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+/* Vier Kacheln: am Computer in einer Reihe, darunter 2 × 2 – nie 3 + 1. */
+.meit-tools--n4 .meit-tools__grid {
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 74.9375em) {
+	.meit-tools--n4 .meit-tools__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+@media (min-width: 75em) {
+	/* Schmale Vorschau: Sicherheits-Check nur mit dem Messring, dafür ganz sichtbar */
+	.meit-tools--n4 .td--check {
+		grid-template-columns: auto;
+	}
+	.meit-tools--n4 .td--check .td-rows {
+		display: none;
+	}
+	.meit-tools--n4 .td-gauge {
+		width: 6.5rem;
+	}
+	.meit-tools--n4 .td-gauge__label b {
+		font-size: 1.2rem;
+	}
+	.meit-tools--n4 .td-gauge__label small {
+		margin-top: 0.2rem;
+		font-size: 0.62rem;
+	}
 }
 .meit-tools--row .meit-tools__text {
 	font-size: 0.95rem;

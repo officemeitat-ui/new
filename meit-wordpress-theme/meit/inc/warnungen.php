@@ -758,7 +758,7 @@ function meit_render_warnungen( $a ) {
 				</li>
 				<li class="<?php echo $st['cvss'] >= 9 ? 'is-warn' : ''; ?>">
 					<strong><?php echo $st['cvss'] > 0 ? esc_html( meit_cw_num( $st['cvss'] ) ) : '–'; ?></strong>
-					<span><?php esc_html_e( 'höchster CVSS-Wert (von 10)', 'meit' ); ?></span>
+					<span><?php esc_html_e( 'höchster CVSS-Wert darunter (von 10)', 'meit' ); ?></span>
 				</li>
 				<li>
 					<strong class="meit-cw__stat-text"><?php echo $st['last'] ? '<time datetime="' . esc_attr( gmdate( 'c', $st['last'] ) ) . '" data-cw-rel>' . esc_html( meit_cw_rel( $st['last'] ) ) . '</time>' : '–'; // phpcs:ignore WordPress.Security.EscapeOutput ?></strong>

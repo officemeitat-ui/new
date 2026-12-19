@@ -416,7 +416,7 @@ function meit_render_phishing_test( $a ) {
 								<button type="button" class="meit-phish__choice meit-phish__choice--phish" data-pick="phish"><?php echo meit_icon( 'hook' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Phishing', 'meit' ); ?></button>
 							</div>
 							<?php if ( ! $is_sms && $it['link_text'] ) : ?>
-								<p class="meit-phish__hint"><?php echo meit_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Tipp: Zeigen Sie mit der Maus auf den Link (am Handy antippen). So sehen Sie, wohin er führt.', 'meit' ); ?></p>
+								<p class="meit-phish__hint"><?php echo meit_icon( 'eye' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Tipp: Zeigen Sie hier im Test mit der Maus auf den Link (am Handy antippen). So sehen Sie, wohin er führt.', 'meit' ); ?></p>
 							<?php endif; ?>
 						</div>
 						<details class="meit-phish__solution">

@@ -36,12 +36,12 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( '', 'Weil ein Klick reicht, setzen wir bei Ihrem Team an', 'Die meisten Angriffe auf kleine Betriebe beginnen mit einer Nachricht, die jemand öffnet. Technik fängt vieles ab, aber das letzte Wort hat der Mensch vor dem Bildschirm.' ),
+				meit_b_head( '', 'Weil ein Klick reicht, setzen wir bei Ihrem Team an', 'Viele Angriffe auf kleine Betriebe beginnen mit einer Nachricht, die jemand öffnet. Technik fängt vieles ab, aber das letzte Wort hat der Mensch vor dem Bildschirm.' ),
 				meit_b_grid(
 					array(
 						meit_b_card( 'graduation', 'Awareness-Schulung', array( 'Wir erklären echte Maschen aus dem Alltag verständlich, ohne Fachchinesisch und ohne erhobenen Zeigefinger. Abgestimmt auf Ihren Betrieb und die Programme, die Ihr Team täglich nutzt.' ) ),
 						meit_b_card( 'mail', 'E-Mail-Schutz, der vorher filtert', array( 'Ein guter Spamfilter, geprüfte Absender und ein Warnhinweis bei Mails von außen sortieren viele Fallen aus, bevor sie jemand zu sehen bekommt.' ) ),
-						meit_b_card( 'key', 'Zwei-Faktor-Anmeldung', array( 'Landet ein Passwort doch auf einer gefälschten Seite, fehlt Angreifern mit einem zweiten Faktor meist der Schlüssel. Bei Microsoft 365 ist das schnell eingerichtet.' ) ),
+						meit_b_card( 'key', 'Zwei-Faktor-Anmeldung', array( 'Landet ein Passwort doch auf einer gefälschten Seite, kommen Angreifer ohne den zweiten Faktor meist trotzdem nicht ins Konto. Bei Microsoft 365 ist das schnell eingerichtet.' ) ),
 					)
 				),
 				meit_b_buttons(

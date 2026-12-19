@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 		<ol class="soc-feed__list">
 			<li style="--d:0"><time>02:14</time><span><?php esc_html_e( 'Verdächtiger PowerShell-Aufruf · Laptop-07', 'meit' ); ?></span><b class="warn"><?php esc_html_e( 'erkannt', 'meit' ); ?></b></li>
 			<li style="--d:1"><time>02:14</time><span><?php esc_html_e( 'Gerät vom Netzwerk isoliert', 'meit' ); ?></span><b class="ok"><?php esc_html_e( 'gestoppt', 'meit' ); ?></b></li>
-			<li style="--d:2"><time>02:31</time><span><?php esc_html_e( 'Analyse abgeschlossen, Ursache entfernt', 'meit' ); ?></span><b class="ok"><?php esc_html_e( 'bereinigt', 'meit' ); ?></b></li>
+			<li style="--d:2"><time>02:31</time><span><?php esc_html_e( 'Analyse abgeschlossen, Konto gesperrt', 'meit' ); ?></span><b class="ok"><?php esc_html_e( 'eingedämmt', 'meit' ); ?></b></li>
 			<li style="--d:3"><time>07:30</time><span><?php esc_html_e( 'Bericht an Ihre Geschäftsführung', 'meit' ); ?></span><b class="info"><?php esc_html_e( 'gesendet', 'meit' ); ?></b></li>
 		</ol>
 	</div>

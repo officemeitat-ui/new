@@ -11,7 +11,8 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Meta-Beschreibungen, die bis 2.26.2 länger als 160 Zeichen waren (Google kürzt sie sonst).
+ * Meta-Beschreibungen, die bis 2.26.2 länger als 160 Zeichen waren (Google kürzt sie sonst),
+ * dazu spätere Berichtigungen.
  * Alt => neu.
  *
  * @return array<string,string>
@@ -44,6 +45,37 @@ function meit_update_meta_desc_map() {
 			=> '3-2-1-Regel einfach erklärt: wie Betriebe und Ordinationen Daten richtig sichern, warum Wiederherstellungstests zählen und was bei Microsoft 365 gilt.',
 		'Microsoft 365 sicher einrichten: MFA, Sicherheitsstandards, getrennte Admin-Konten, Weiterleitungen, Freigaben und Backup – die wichtigsten Einstellungen für kleine Betriebe, verständlich erklärt.'
 			=> 'Microsoft 365 sicher einrichten: MFA, Sicherheitsstandards, getrennte Admin-Konten, Weiterleitungen, Freigaben und Backup – verständlich für kleine Betriebe.',
+		// 2.47.1: Das Lexikon hat inzwischen fast 80 Begriffe; die Beschreibung der Leistungsübersicht war ein Zeichen zu lang und brach mitten im Satz ab.
+		'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT erklärt über 30 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.'
+			=> 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT erklärt über 70 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
+		'Ein Ansprechpartner für Server, Netzwerke, Cloud, Firewall, EDR/MDR und Telefonie: IT-Leistungen von ME-IT für Betriebe in Hallein, Salzburg und dem Tennengau.'
+			=> 'Ein Ansprechpartner für Server, Netzwerke, Cloud, Firewall, EDR/MDR und Telefonie: ME-IT betreut Betriebe in Hallein, Salzburg und dem Tennengau.',
+	);
+}
+
+/**
+ * Berichtigungen an anderen Seitenfeldern (Feld, alt, neu) – 2.47.1: „für zuhause“ klein.
+ *
+ * @return array<int,array{0:string,1:string,2:string}>
+ */
+function meit_update_meta_field_map() {
+	return array(
+		array( '_meit_hero_title', 'Schnelle und zuverlässige IT-Hilfe für Zuhause in Hallein & Salzburg', 'Schnelle und zuverlässige IT-Hilfe für zuhause in Hallein & Salzburg' ),
+		array( '_meit_hero_title', 'Backup & Datensicherheit für Zuhause', 'Backup & Datensicherheit für zuhause' ),
+		array( '_meit_hero_title', 'Videoüberwachung für Zuhause in Hallein & Salzburg', 'Videoüberwachung für zuhause in Hallein & Salzburg' ),
+	);
+}
+
+/**
+ * Berichtigte Kurztexte (Auszüge) von Artikeln. Alt => neu.
+ * 2.47.1: Der Auszug zu Windows Server 2016 passt jetzt auch nach dem Stichtag.
+ *
+ * @return array<string,string>
+ */
+function meit_update_excerpt_map() {
+	return array(
+		'Stichtag 12. Jänner 2027: das letzte reguläre Sicherheitsupdate für Windows Server 2016. Welche Server betroffen sind, welche Wege es gibt (Upgrade, neuer Server, Cloud oder Zusatz-Updates) und wie Sie den Umstieg ohne Hektik planen.'
+			=> 'Stichtag 12. Jänner 2027: das letzte reguläre Sicherheitsupdate für Windows Server 2016. Welche Server betroffen sind, welche Wege es gibt (Upgrade, neuer Server, Cloud oder Zusatz-Updates) und wie Sie den Umstieg planen.',
 	);
 }
 
@@ -51,7 +83,7 @@ function meit_update_meta_desc_map() {
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.26.3';
+	$stand = '2.47.1';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
 	}
@@ -63,6 +95,23 @@ function meit_run_content_updates() {
 			if ( get_post_meta( (int) $id, '_meit_meta_desc', true ) === $old ) {
 				update_post_meta( (int) $id, '_meit_meta_desc', $new, $old );
 			}
+		}
+	}
+	foreach ( meit_update_meta_field_map() as $row ) {
+		list( $key, $old, $new ) = $row;
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value = %s", $key, $old ) );
+		foreach ( $ids as $id ) {
+			if ( get_post_meta( (int) $id, $key, true ) === $old ) {
+				update_post_meta( (int) $id, $key, $new, $old );
+			}
+		}
+	}
+	foreach ( meit_update_excerpt_map() as $old => $new ) {
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type IN ('post','page') AND post_excerpt = %s", $old ) );
+		foreach ( $ids as $id ) {
+			// Direkt in der Tabelle: keine neue Revision, das Änderungsdatum des Artikels bleibt.
+			$wpdb->update( $wpdb->posts, array( 'post_excerpt' => $new ), array( 'ID' => (int) $id ), array( '%s' ), array( '%d' ) );
+			clean_post_cache( (int) $id );
 		}
 	}
 	update_option( 'meit_content_updates', $stand, false );

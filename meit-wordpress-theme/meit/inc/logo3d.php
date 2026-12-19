@@ -59,7 +59,7 @@ add_action(
 					),
 					'intro'    => array(
 						'type'    => 'string',
-						'default' => 'Drei Worte stehen in unserem Logo. Das bedeuten sie im Alltag Ihres Betriebs:',
+						'default' => 'Drei Wörter stehen in unserem Logo. Das bedeuten sie im Alltag Ihres Betriebs:',
 					),
 					'steps'    => array(
 						'type'    => 'string',

@@ -125,7 +125,7 @@ return array(
 										'Router bzw. Firewall einmal aus- und wieder einschalten, den Server aber nicht',
 										'Notieren, seit wann der Fehler besteht und was zuletzt geändert wurde',
 										'ME-IT anrufen: Viele Ausfälle lassen sich per Fernwartung klären',
-										'Wichtige Termine und Kunden informieren, falls die Störung länger dauert',
+										'Wichtige Termine verschieben und Kunden informieren, falls die Störung länger dauert',
 									)
 								),
 							),

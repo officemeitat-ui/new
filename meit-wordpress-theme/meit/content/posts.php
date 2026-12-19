@@ -169,7 +169,7 @@ function meit_content_posts() {
 			'_meit_meta_desc' => 'Einmal im Jahr die IT prüfen: Updates, Backup, Benutzerkonten, Passwörter, Firewall und Notfallplan. Checkliste in 10 Punkten mit kostenlosen Selbsttests.',
 		),
 		'content'  => meit_b_join(
-			meit_b_answer( 'Ein <strong>IT-Jahrescheck</strong> ist ein fixer Termin, an dem Sie die IT Ihres Betriebs einmal im Jahr von vorne bis hinten durchgehen. Zehn Punkte gehören dazu: <strong>Geräte und Software, Updates, Datensicherung, Benutzerkonten, Passwörter und Zwei-Faktor-Anmeldung, E-Mail und Domain, Firewall und WLAN, Notfallplan, Verträge und Lizenzen sowie das Wissen im Team.</strong> Am Ende steht eine Seite mit dem, was aufgefallen ist, und wer es bis wann erledigt.' ),
+			meit_b_answer( 'Ein <strong>IT-Jahrescheck</strong> ist ein fixer Termin, an dem Sie die IT Ihres Betriebs einmal im Jahr von vorne bis hinten durchgehen. Zehn Punkte gehören dazu: <strong>Geräte und Software, Updates, Datensicherung, Benutzerkonten, Passwörter und Zwei-Faktor-Anmeldung, E-Mail und Domain, Firewall und WLAN, Notfallplan, Verträge und Lizenzen sowie das Wissen im Team.</strong> Am Ende steht eine Seite: was aufgefallen ist und wer es bis wann erledigt.' ),
 			meit_b_p( 'Viele IT-Probleme kündigen sich an: ein Server, für den es bald keine Updates mehr gibt. Ein Backup, das seit Wochen Fehler meldet. Das Benutzerkonto einer Mitarbeiterin, die längst nicht mehr im Betrieb ist. Im Alltag schaut niemand hin, weil ja alles läuft. Der Jahrescheck ist der Termin, an dem jemand hinschaut.' ),
 			meit_b_p( 'Dazu kommt die DSGVO: Sie verlangt in Art. 32 ein Verfahren, mit dem die Wirksamkeit der Schutzmaßnahmen <strong>regelmäßig überprüft</strong> wird. Wie oft, legt die Verordnung nicht fest. Einmal im Jahr ist aus unserer Sicht das Mindeste.' ),
 			meit_b_h( 'Die 10 Punkte im Überblick' ),
@@ -184,7 +184,7 @@ function meit_content_posts() {
 					array( '<strong>6. E-Mail und Domain</strong>', 'Kann jemand in Ihrem Namen E-Mails verschicken?', '<a href="' . $home . '/e-mail-check/">E-Mail-Check</a>' ),
 					array( '<strong>7. Firewall, Fernzugriff, WLAN</strong>', 'Was ist aus dem Internet erreichbar?', '<a href="' . $home . '/netzwerk-check/">Netzwerk- &amp; WLAN-Check</a>' ),
 					array( '<strong>8. Notfallplan</strong>', 'Weiß jeder, wen er anruft, wenn nichts mehr geht?', '<a href="' . $home . '/it-notfall/">Seite IT-Notfall</a>' ),
-					array( '<strong>9. Verträge und Lizenzen</strong>', 'Was läuft im kommenden Jahr aus?', '<a href="' . $home . '/cyberversicherung/">Versicherungs-Check</a>' ),
+					array( '<strong>9. Verträge und Lizenzen</strong>', 'Was läuft im kommenden Jahr aus?', '<a href="' . $home . '/cyberversicherung/">Cyberversicherungs-Check</a>' ),
 					array( '<strong>10. Wissen im Team</strong>', 'Erkennen alle eine gefälschte E-Mail?', '<a href="' . $home . '/phishing-test/">Phishing-Test</a>' ),
 				),
 				'Die zehn Punkte des IT-Jahreschecks. Die Selbsttests sind kostenlos und laufen ohne Anmeldung.',
@@ -255,7 +255,7 @@ function meit_content_posts() {
 				)
 			),
 			meit_b_h( '7. Firewall, Fernzugriff und WLAN' ),
-			meit_b_p( 'Was vor Jahren einmal schnell freigeschaltet wurde, ist oft noch offen. Jede Freigabe von außen gehört einmal im Jahr hinterfragt. Der Remotedesktop (RDP) darf nie direkt aus dem Internet erreichbar sein. Fernzugriff läuft über ein VPN. Die wichtigsten Punkte zu Router, WLAN und Fernzugriff fragt der kostenlose <a href="' . $home . '/netzwerk-check/">Netzwerk- &amp; WLAN-Check</a> ab. Mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Sicherheit</a> und <a href="' . $home . '/netzwerk-wlan-loesungen/">Netzwerk &amp; WLAN</a>.' ),
+			meit_b_p( 'Was vor Jahren einmal schnell freigeschaltet wurde, ist oft noch offen. Jede Freigabe von außen gehört einmal im Jahr hinterfragt. Der Remotedesktop (RDP) darf nie direkt aus dem Internet erreichbar sein. Fernzugriff läuft über ein VPN. Die wichtigsten Punkte zu Router, WLAN und Fernzugriff fragt der kostenlose <a href="' . $home . '/netzwerk-check/">Netzwerk- &amp; WLAN-Check</a> ab. Mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Security</a> und <a href="' . $home . '/netzwerk-wlan-loesungen/">Netzwerk &amp; WLAN</a>.' ),
 			$todo(
 				array(
 					'Freigaben und Portweiterleitungen an der Firewall durchgehen und Unnötiges schließen',
@@ -346,7 +346,7 @@ function meit_content_posts() {
 		'title'    => 'Support-Ende von Windows Server 2016 am 12. Jänner 2027: Was Betriebe jetzt tun sollten',
 		'category' => array( 'IT-Betreuung', 'it-betreuung' ),
 		'image'    => 'ratgeber-windows-server-2016',
-		'excerpt'  => 'Stichtag 12. Jänner 2027: das letzte reguläre Sicherheitsupdate für Windows Server 2016. Welche Server betroffen sind, welche Wege es gibt (Upgrade, neuer Server, Cloud oder Zusatz-Updates) und wie Sie den Umstieg ohne Hektik planen.',
+		'excerpt'  => 'Stichtag 12. Jänner 2027: das letzte reguläre Sicherheitsupdate für Windows Server 2016. Welche Server betroffen sind, welche Wege es gibt (Upgrade, neuer Server, Cloud oder Zusatz-Updates) und wie Sie den Umstieg planen.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Windows Server 2016: Support-Ende am 12.1.2027 | ME-IT',
 			'_meit_meta_desc' => 'Support-Ende für Windows Server 2016 am 12. Jänner 2027. Ihre Möglichkeiten: Upgrade auf 2025, neuer Server, Cloud oder Zusatz-Updates (ESU).',
@@ -447,7 +447,7 @@ function meit_content_posts() {
 			meit_b_list(
 				array(
 					'Den Server für die Zusatz-Updates (ESU) anmelden, wenn die Lizenz das erlaubt.',
-					'Zugriffe aus dem Internet schließen: Den Remotedesktop (RDP) nie direkt ins Internet freigeben, Fernzugriff nur über ein VPN (mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Sicherheit</a>).',
+					'Zugriffe aus dem Internet schließen: Den Remotedesktop (RDP) nie direkt ins Internet freigeben, Fernzugriff nur über ein VPN (mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Security</a>).',
 					'Den Server im Netzwerk abschotten: Erreichbar soll nur sein, was wirklich gebraucht wird.',
 					'Backups täglich prüfen und eine Kopie so aufbewahren, dass ein Angreifer sie nicht löschen kann. Wie gut Ihre Sicherung aufgestellt ist, zeigt der <a href="' . $home . '/backup-check/">Backup-Check</a>.',
 					'Den Server überwachen lassen, damit Auffälligkeiten rasch bemerkt werden, etwa mit <a href="' . $home . '/edr-mdr-soc/">EDR und einem Sicherheitsteam im Hintergrund</a>.',
@@ -517,7 +517,7 @@ function meit_content_posts() {
 			meit_b_h( '1. Der falsche Chef (CEO-Fraud)', 3 ),
 			meit_b_p( 'Die Buchhaltung bekommt eine E-Mail, scheinbar von der Geschäftsführung: Es geht um eine vertrauliche, eilige Überweisung, und der Chef ist gerade „im Termin“ und nicht erreichbar. Angeschrieben werden gezielt jene Personen, die Zahlungen anweisen dürfen oder Zugang zu vertraulichen Informationen haben.' ),
 			meit_b_h( '2. Die Rechnung mit neuer Bankverbindung', 3 ),
-			meit_b_p( 'Ein bekannter Lieferant teilt mit, dass sich seine Kontonummer geändert hat. Offene und künftige Zahlungen sollen auf das neue Konto gehen. Die Nachricht stammt aber von Betrügern. Das Bundeskriminalamt beschreibt es so: Die Täter treten im Namen des echten Geschäftspartners auf und ersuchen, Zahlungen auf ein anderes Bankkonto als üblich zu überweisen. Oft werden auch echte Rechnungen abgefangen, oft PDF-Dateien, und nur die Kontodaten (IBAN) darin geändert.' ),
+			meit_b_p( 'Ein bekannter Lieferant teilt mit, dass sich seine Kontonummer geändert hat. Offene und künftige Zahlungen sollen auf das neue Konto gehen. Die Nachricht stammt aber von Betrügern. Das Bundeskriminalamt beschreibt es so: Die Täter treten im Namen des echten Geschäftspartners auf und ersuchen, Zahlungen auf ein anderes Bankkonto als üblich zu überweisen. Oft werden auch echte Rechnungen abgefangen, meist PDF-Dateien, und nur die Kontodaten (IBAN) darin geändert.' ),
 			meit_b_h( '3. Das gekaperte Postfach', 3 ),
 			meit_b_p( 'Am schwersten zu erkennen ist der Betrug, wenn die Nachricht wirklich aus dem Postfach des Geschäftspartners oder aus Ihrem eigenen kommt. Haben Angreifer ein Postfach übernommen, lesen sie laut CERT.at unbemerkt mit, warten auf eine echte Rechnung und schleusen dann falsche Zahlungsanweisungen in die laufende Unterhaltung ein. Absender, Anrede, Verlauf: alles stimmt. Nur die Kontonummer nicht.' ),
 			meit_b_h( 'Woran Sie den Betrug erkennen' ),
@@ -1192,7 +1192,7 @@ function meit_content_posts() {
 				array(
 					'<strong>Zwei-Faktor-Anmeldung (MFA)</strong> für E-Mail, Microsoft 365 und Online-Banking. Damit ist ein gestohlenes Passwort allein wertlos. Noch besser sind Passkeys oder Sicherheitsschlüssel, weil sie auf gefälschten Seiten gar nicht funktionieren.',
 					'<strong>Ein guter E-Mail-Filter</strong>, der Links beim Anklicken prüft und gefährliche Anhänge aussortiert.',
-					'<strong>Kurze, regelmäßige Schulungen</strong> statt einmal im Jahr einer langen Präsentation, mit echten Beispielen aus dem eigenen Postfach.',
+					'<strong>Kurze, regelmäßige Schulungen</strong> statt einer langen Präsentation einmal im Jahr, mit echten Beispielen aus dem eigenen Postfach.',
 					'<strong>Eine klare Regel für Zahlungen:</strong> Bankverbindungen werden nur nach einem Rückruf geändert.',
 					'<strong>Melden ohne Angst:</strong> Wer geklickt hat, meldet sich sofort und bekommt dafür keinen Ärger. Jede Minute zählt.',
 					'<strong>Aktuelle Geräte und ein Schutz, der Angriffe erkennt</strong> (<a href="' . $home . '/edr-mdr-soc/">EDR und MDR</a>), falls doch einmal etwas durchrutscht.',

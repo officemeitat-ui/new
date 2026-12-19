@@ -66,7 +66,7 @@ function meit_content_extras() {
 			'hero'   => 'hero-firewall',
 			'img'    => 'firewall-securepoint',
 			'answer' => 'ME-IT schützt die IT von Unternehmen in Salzburg und im Tennengau mehrschichtig: Securepoint-Firewall am Internetzugang, zentral überwachter Virenschutz auf jedem Gerät, abgesicherte E-Mails und Schulungen, damit Ihr Team Phishing erkennt. Für Rund-um-die-Uhr-Überwachung gibt es EDR, MDR und SOC.',
-			'tip'    => 'Die wirksamste Maßnahme kostet nichts: Schalten Sie für Microsoft 365, das Online-Banking und den Fernzugang die Zwei-Faktor-Anmeldung ein. Die meisten erfolgreichen Angriffe beginnen mit einem gestohlenen Passwort.',
+			'tip'    => 'Die wirksamste Maßnahme kostet nichts: Schalten Sie für Microsoft 365, das Online-Banking und den Fernzugang die Zwei-Faktor-Anmeldung ein. Viele erfolgreiche Angriffe beginnen mit einem gestohlenen Passwort.',
 		),
 		'cloud-backup-disaster-recovery'           => array(
 			'hero'   => 'hero-backup',
@@ -96,7 +96,7 @@ function meit_content_extras() {
 			'hero'   => 'hero-backup-privat',
 			'img'    => 'backup-privat-cloud',
 			'answer' => 'ME-IT richtet für Privatkunden automatische Backups ein, damit Fotos und Dokumente einen Festplattendefekt, Diebstahl oder Virenbefall überstehen: auf externe Festplatte oder NAS und zusätzlich verschlüsselt in die Cloud.',
-			'tip'    => 'Eine externe Festplatte, die ständig am Laptop hängt, ist kein Schutz vor Erpressungs-Software, denn sie wird mitverschlüsselt. Stecken Sie die Sicherung nach dem Backup ab, oder nutzen Sie zusätzlich ein Cloud-Backup.',
+			'tip'    => 'Eine externe Festplatte, die ständig am Laptop hängt, ist kein Schutz vor Erpressungssoftware, denn sie wird mitverschlüsselt. Stecken Sie die Sicherung nach dem Backup ab, oder nutzen Sie zusätzlich ein Cloud-Backup.',
 		),
 		'videoueberwachung-zuhause'                => array(
 			'hero'   => 'hero-video',

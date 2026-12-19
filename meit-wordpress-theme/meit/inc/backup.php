@@ -173,7 +173,7 @@ function meit_backup_data() {
 				'label' => __( 'Wer merkt, wenn eine Sicherung fehlschlägt?', 'meit' ),
 				'opts'  => array(
 					'yes'     => __( 'Es kommt eine Meldung, jemand kümmert sich', 'meit' ),
-					'ignored' => __( 'Meldungen kommen, aber niemand schaut sicher', 'meit' ),
+					'ignored' => __( 'Meldungen kommen, aber niemand schaut verlässlich hin', 'meit' ),
 					'no'      => __( 'Niemand oder weiß nicht', 'meit' ),
 				),
 			),
@@ -225,10 +225,11 @@ function meit_backup_net_label( $mbit ) {
  * @return string
  */
 function meit_backup_duration( $sec ) {
-	$sec = max( 0, (float) $sec );
+	// Erst auf ganze Minuten runden (mindestens eine), dann zerlegen: So wird überall gleich gerundet, und es heißt nie „60 Min.“.
+	$sec = max( 1, (int) round( max( 0, (float) $sec ) / 60 ) ) * 60;
 	if ( $sec < 3600 ) {
 		/* translators: %d: Minuten */
-		return sprintf( __( '%d Min.', 'meit' ), max( 1, (int) ceil( $sec / 60 ) ) );
+		return sprintf( __( '%d Min.', 'meit' ), (int) ( $sec / 60 ) );
 	}
 	if ( $sec < 86400 ) {
 		$h = (int) floor( $sec / 3600 );

@@ -223,7 +223,7 @@ return array(
 						array( 'Was kostet IT-Betreuung in Salzburg?', 'Laufende Betreuung wird meist als monatliche Pauschale pro Arbeitsplatz und Server abgerechnet, Projekte nach Aufwand. Bei uns erhalten Sie nach einem kurzen IT-Check ein schriftliches Angebot mit klar definierten Leistungen. So wissen Sie vorher, was es kostet.' ),
 						array( 'In welchen Orten sind Sie vor Ort?', 'Unser Sitz ist in Hallein. Wir betreuen Kunden im ganzen Tennengau, etwa in Oberalm, Puch, Adnet, Bad Vigaun, Kuchl, Golling und Abtenau, und in der Stadt Salzburg und Umgebung. Vieles erledigen wir zusätzlich per sicherer Fernwartung. Alle Orte finden Sie auf der Seite <a href="' . meit_c_url( 'it-betreuung-tennengau' ) . '">Einsatzgebiet</a>.' ),
 						array( 'Wie schnell helfen Sie bei einer Störung?', 'Sie erreichen uns direkt telefonisch. Viele Störungen lösen wir sofort per Fernwartung; für Einsätze vor Ort sind die Wege im Tennengau kurz. Verbindliche Reaktionszeiten legen wir im Wartungsvertrag fest.' ),
-						array( 'Verkaufen Sie auch Hardware?', 'Ja. Wir beraten, besorgen und richten PCs, Laptops, Server, NAS und Netzwerktechnik ein, und zwar so, dass sie zu Ihrer bestehenden IT passen und vom ersten Tag an betreut werden.' ),
+						array( 'Verkaufen Sie auch Hardware?', 'Ja. Wir beraten Sie, besorgen PCs, Laptops, Server, NAS und Netzwerktechnik und richten alles so ein, dass es zu Ihrer bestehenden IT passt und vom ersten Tag an betreut wird.' ),
 					)
 				),
 			)

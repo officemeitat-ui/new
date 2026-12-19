@@ -1530,7 +1530,7 @@ function meit_render_webcheck( $a ) {
 			<input id="<?php echo esc_attr( $uid ); ?>-in" name="webcheck" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" enterkeyhint="go" maxlength="254" required placeholder="<?php esc_attr_e( 'firma.at', 'meit' ); ?>" value="<?php echo esc_attr( $value ); ?>" data-mc-input aria-describedby="<?php echo esc_attr( $uid ); ?>-privacy">
 			<button type="submit" class="btn meit-mc__go" data-mc-go><span><?php esc_html_e( 'Prüfen', 'meit' ); ?></span><?php echo meit_icon( 'arrow-right', 'btn-arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 		</div>
-		<p class="meit-mc__privacy" id="<?php echo esc_attr( $uid ); ?>-privacy"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Abgerufen wird nur die Startseite, so wie bei jedem Besuch. Es werden keine Lücken ausprobiert und nichts gespeichert.', 'meit' ); ?></span></p>
+		<p class="meit-mc__privacy" id="<?php echo esc_attr( $uid ); ?>-privacy"><?php echo meit_icon( 'lock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <span><?php esc_html_e( 'Abgerufen werden nur die Startseite und die öffentliche Datei security.txt, so wie bei jedem Besuch. Es werden keine Lücken ausprobiert und nichts gespeichert.', 'meit' ); ?></span></p>
 	</form>
 
 	<div class="meit-mc__progress" data-mc-progress hidden aria-hidden="true">

@@ -330,7 +330,7 @@ return array(
 						meit_b_card( 'map-pin', 'Vor Ort, wenn es zählt', 'Nach einem Vorfall reicht ein Alarm nicht. Wir kommen vorbei, bereinigen Geräte und bringen Ihren Betrieb wieder zum Laufen.' ),
 						meit_b_card( 'user', 'Ein Ansprechpartner', 'Kein Ticket-Pingpong zwischen Hersteller, SOC und IT-Betreuer. Wir koordinieren alles für Sie.' ),
 						meit_b_card( 'file-check', 'Klare Spielregeln', 'Welche Maßnahmen sofort erlaubt sind und wer wann informiert wird, steht vorher schriftlich fest.' ),
-						meit_b_card( 'backup', 'EDR und Backup von uns', 'EDR und Backup ergänzen sich: Was gestoppt wurde, stellen wir aus geprüften Sicherungen wieder her.' ),
+						meit_b_card( 'backup', 'EDR und Backup von uns', 'EDR und Backup ergänzen sich: EDR stoppt den Angriff, und was dabei beschädigt wurde, stellen wir aus geprüften Sicherungen wieder her.' ),
 					),
 					'14rem'
 				),

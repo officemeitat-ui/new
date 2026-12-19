@@ -53,7 +53,7 @@ function meit_netz_groups() {
 					'why'   => 'Updates schließen bekannte Sicherheitslücken. Das BSI empfiehlt, automatische Updates einzuschalten und sonst regelmäßig selbst nachzusehen.',
 					'rec'   => 'Automatische Updates aktivieren, wo es sie gibt. Für alle anderen Geräte einen festen Termin einplanen.',
 					'slug'  => 'securepoint-firewall-it-security',
-					'label' => 'Firewall & IT-Sicherheit',
+					'label' => 'Firewall & IT-Security',
 					'core'  => true,
 				),
 				array(
@@ -63,7 +63,7 @@ function meit_netz_groups() {
 					'why'   => 'Viele Router lassen sich auch von außen einstellen. Wird das nicht gebraucht, ist es laut BSI nur ein zusätzliches Einfallstor.',
 					'rec'   => 'Den Fernzugriff auf die Verwaltungsoberfläche abschalten. Muss jemand von außen ran, dann über ein VPN.',
 					'slug'  => 'securepoint-firewall-it-security',
-					'label' => 'Firewall & IT-Sicherheit',
+					'label' => 'Firewall & IT-Security',
 					'core'  => false,
 				),
 			),
