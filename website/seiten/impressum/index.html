@@ -1,0 +1,53 @@
+<!--seite {
+  "titel": "Impressum",
+  "heldKnopf": false,
+  "beschreibung": "Impressum und Offenlegung der Cleanos GmbH, Hallein, gemäß § 5 ECG, § 14 UGB und § 25 MedienG.",
+  "pfad": [],
+  "prioritaet": "0.3"
+} -->
+<section class="seitenkopf">
+  {{baustein:heldBild}}
+  <div class="huelle">
+    {{baustein:pfad}}
+    <h1>Impressum</h1>
+    {{baustein:heldKnopf}}
+  </div>
+</section>
+<div class="einleitung">
+  <div class="huelle">
+    <p class="lead">Informationen und Offenlegung gemäß <span class="zus">§ 5 E-Commerce-Gesetz</span>, <span class="zus">§ 14 Unternehmensgesetzbuch</span> und <span class="zus">§ 25 Mediengesetz</span>.</p>
+  </div>
+</div>
+<section class="abschnitt">
+  <div class="huelle text">
+    <h2>Medieninhaber und Betreiber</h2>
+    <p><strong>{{firma.name}}</strong><br>{{firma.adresse.strasse}}<br>{{firma.adresse.plz}} {{firma.adresse.ort}}<br>{{firma.adresse.land}}</p>
+    <p>Telefon: <a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a><br>E-Mail: <a href="mailto:{{firma.email}}">{{firma.email}}</a></p>
+
+    <h2>Unternehmensdaten</h2>
+    <dl class="daten">
+      <dt>Unternehmensgegenstand</dt><dd>{{firma.slogan}}</dd>
+      <dt>Geschäftsführung</dt><dd>{{firma.recht.geschaeftsfuehrung}}</dd>
+      <dt>UID-Nummer</dt><dd>{{firma.recht.uid}}</dd>
+      <dt>Firmenbuchnummer</dt><dd>{{firma.recht.firmenbuchnummer}}</dd>
+      <dt>Firmenbuchgericht</dt><dd>{{firma.recht.firmenbuchgericht}}</dd>
+    </dl>
+
+    <h2>Gewerbe und Aufsicht</h2>
+    <dl class="daten">
+      <dt>Gewerbe</dt><dd>{{firma.recht.gewerbe}}</dd>
+      <dt>Kammer</dt><dd>{{firma.recht.kammer}}</dd>
+      <dt>Gewerbebehörde</dt><dd>{{firma.recht.behoerde}}</dd>
+      <dt>Berufsrecht</dt><dd>Gewerbeordnung 1994 (GewO), abrufbar im Rechtsinformationssystem des Bundes unter <a href="https://www.ris.bka.gv.at" rel="noopener">www.ris.bka.gv.at</a></dd>
+    </dl>
+
+    <h2>Grundlegende Richtung (Blattlinie)</h2>
+    <p>Information über die Leistungen der {{firma.name}} in der Gebäudereinigung und im Facility Service.</p>
+
+    <h2>Haftung für Inhalte und Links</h2>
+    <p>Wir erstellen die Inhalte dieser Website mit Sorgfalt, übernehmen aber keine Gewähr für Vollständigkeit und Aktualität. Für Inhalte verlinkter fremder Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
+
+    <h2>Bildnachweis</h2>
+    <p>{{firma.name}}; Stockfotos über iStock, Canva und Pexels; einzelne Bilder sind mit KI erzeugt.</p>
+  </div>
+</section>
