@@ -1637,3 +1637,14 @@ body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
 		position: sticky; top: 7.5rem; align-self: flex-start;
 	}
 }
+
+/* ---------- Ratgeber- und Lexikon-Kopf (seit 2.49.3) ---------- */
+.meit-light .hv-lese a { background: var(--tint-soft); }
+.meit-light .hv-lese a:hover,
+.meit-light .hv-lese a:focus-visible { background: #fff; box-shadow: inset 0 0 0 1.5px rgba(247, 144, 7, 0.55); }
+.meit-light .hv-lese a::before { color: var(--orange-deep); }
+.meit-light .hv-lese strong,
+.meit-light .hv-karte__wort { color: var(--ink); }
+.meit-light .hv-lese__meta,
+.meit-light .hv-karte__text { color: var(--slate); }
+.meit-light .hv-karte__link { color: var(--tq-deep); }

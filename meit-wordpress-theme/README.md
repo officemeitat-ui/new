@@ -210,6 +210,7 @@ eine klare Erlaubnis in der `robots.txt` und Quellenangaben im Schema. Dazu: Der
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Anfrage-Assistent (Kontaktformular in drei Schritten), Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.49.3 | **Ratgeber und IT-Lexikon mit echter Kopf-Grafik statt einsamem Symbol** (keine Textänderungen, kein Import nötig). Im Ratgeber-Kopf steht rechts „Neu im Ratgeber“ mit den drei neuesten Artikeln (Thema, Lesezeit, verlinkt) und der Zahl aller Artikel – kommt automatisch aus den Beiträgen. Im Lexikon-Kopf steht eine Karteikarte „Begriff der Woche“ mit Kurz-Erklärung, Sprung zur ganzen Erklärung und der Zahl der Begriffe; der Begriff wechselt jede Kalenderwoche von selbst. Beide sind im Editor unter „Grafik im Seitenkopf“ auch für andere Seiten wählbar. |
 | Neu in 2.49.2 | **Leistungsseiten ohne leere Fläche links** (keine Textänderungen, kein Import nötig). Auf 15 Seiten stehen rechts Foto und Leistungsliste, links nur kurzer Text. Ab Desktop bleibt der Text jetzt beim Scrollen neben Foto und Liste stehen. Die Box „Unsere Leistungen“ bekommt den kleinen Orange-Strich und eine orange Dachzeile wie Kennzahlen und FAQ. Am Handy unverändert. |
 | Neu in 2.49.1 | **„So starten wir“ wieder mit Kästen** (Wunsch; keine Textänderungen, kein Import nötig). Die Ablauf-Schritte sehen wieder aus wie bis 2.48.1, nur die kleine Nummer 01–04 ist jetzt orange statt türkis. „Häufige Fragen“ bleiben wie in 2.49.0. |
 | Neu in 2.49.0 | **Ablauf und Häufige Fragen ohne Kastenreihe** (keine Textänderungen, kein Import nötig). „So starten wir“ und alle anderen Ablauf-Schritte stehen ohne Kästen, mit großer oranger Nummer 01–04. Korrektur: In 2.48.0 sollten die Nummern schon orange sein, blieben aber wegen einer später geladenen Stildatei türkis. „Häufige Fragen“ sind eine ruhige Liste mit Trennlinien und rundem Knopf, der beim Öffnen orange wird; am PC steht die Überschrift links daneben und bleibt beim Scrollen stehen. Am Handy bleibt der Aufbau untereinander, die dunkle Ansicht ist unverändert. |
@@ -332,6 +333,8 @@ Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will
 **Farbstil** → „Dunkel“. Für Entwickler: Filter `meit_light_style` (true/false) überstimmt die Einstellung, die Farben des hellen
 Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
 Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
+
+**Update auf 2.49.3:** ZIP hochladen („Aktuelle Version ersetzen“) und den Seiten-Cache leeren. Keine Seitentexte geändert, **kein Import** nötig.
 
 **Update auf 2.49.2:** ZIP hochladen („Aktuelle Version ersetzen“) und den Seiten-Cache leeren. Keine Seitentexte geändert, **kein Import** nötig.
 

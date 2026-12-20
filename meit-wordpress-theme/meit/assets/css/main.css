@@ -2306,6 +2306,97 @@ html:not(.js) .hero-check__note {
 	color: #8d9bb0;
 	font-size: 0.74rem;
 }
+/* Ratgeber-Kopf: Leseliste der neuesten Artikel (seit 2.49.3) */
+.hv-lese {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: hvlese;
+}
+.hv-lese a {
+	position: relative;
+	display: grid;
+	gap: 0.2rem;
+	padding: 0.85rem 2.4rem 0.85rem 2.9rem;
+	border-radius: 12px;
+	background: rgba(255, 255, 255, 0.04);
+	color: inherit;
+	text-decoration: none;
+	transition: background 0.2s, transform 0.2s;
+}
+.hv-lese li { counter-increment: hvlese; }
+.hv-lese a::before {
+	content: counter(hvlese, decimal-leading-zero);
+	position: absolute;
+	left: 0.95rem;
+	top: 0.95rem;
+	font-size: 0.78rem;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	color: var(--orange);
+}
+.hv-lese a::after {
+	content: "→";
+	position: absolute;
+	right: 0.95rem;
+	top: 50%;
+	transform: translateY(-50%);
+	opacity: 0.45;
+	transition: transform 0.2s, opacity 0.2s;
+}
+.hv-lese a:hover,
+.hv-lese a:focus-visible { background: rgba(255, 255, 255, 0.08); }
+.hv-lese a:hover::after,
+.hv-lese a:focus-visible::after { opacity: 1; transform: translate(3px, -50%); }
+.hv-lese strong {
+	color: #fff;
+	font-size: 0.95rem;
+	font-weight: 650;
+	line-height: 1.3;
+}
+.hv-lese__meta {
+	color: #8d9bb0;
+	font-size: 0.74rem;
+}
+/* Lexikon-Kopf: Karteikarte mit Begriff der Woche (seit 2.49.3) */
+.hv-karte__wort {
+	margin: 0.4rem 0 0.5rem;
+	color: #fff;
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+	font-weight: 700;
+	line-height: 1.1;
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+.hv-karte__wort::after {
+	content: "";
+	display: block;
+	width: 2.25rem;
+	height: 4px;
+	margin-top: 0.7rem;
+	border-radius: 3px;
+	background: var(--orange);
+}
+.hv-karte__text {
+	margin: 0 0 0.9rem;
+	color: #b6c2d3;
+	font-size: 0.95rem;
+	line-height: 1.55;
+}
+.hv-karte__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-bottom: 0.4rem;
+	color: var(--cyan-2);
+	font-size: 0.9rem;
+	font-weight: 650;
+	text-decoration: none;
+}
+.hv-karte__link:hover { text-decoration: underline; }
 .status-panel__foot > .meit-svg {
 	width: 1rem;
 	height: 1rem;

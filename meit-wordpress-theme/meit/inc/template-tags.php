@@ -348,6 +348,8 @@ function meit_hero_visuals() {
 		'profil'   => __( 'Über uns: Visitenkarte mit Eckdaten', 'meit' ),
 		'kontakt'  => __( 'Kontakt: Erreichbarkeit und Öffnungszeiten', 'meit' ),
 		'gebiet'   => __( 'Einsatzgebiet: Umkreis ab Hallein mit den Orten', 'meit' ),
+		'ratgeber' => __( 'Ratgeber: die drei neuesten Artikel', 'meit' ),
+		'lexikon'  => __( 'IT-Lexikon: Begriff der Woche', 'meit' ),
 	);
 }
 
@@ -382,6 +384,8 @@ function meit_hero_visual_setting( $post, $context = 'default' ) {
 			'kontakt'              => 'kontakt',
 			'it-betreuung-tennengau' => 'gebiet',
 			'einsatzgebiet'        => 'gebiet',
+			'ratgeber'             => 'ratgeber',
+			'it-lexikon'           => 'lexikon',
 		);
 		$visual = isset( $by_slug[ $post->post_name ] ) ? $by_slug[ $post->post_name ] : '';
 	}
