@@ -10,6 +10,9 @@
 	var root = doc.documentElement;
 	var FX = root.classList.contains('fx');
 	var finePointer = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+	// Gleich am Anfang lesen: Nach den ersten Änderungen an der Seite müsste der Browser dafür
+	// das Layout zwischenrechnen (gebraucht wird der Wert erst im Abschnitt „Kopfbereich“).
+	var lastY = window.scrollY;
 	var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
 	var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
 
@@ -110,7 +113,9 @@
 					state = 2;
 					if (replay) { var r = replay; replay = null; r(); }
 				};
-				ph.parentNode.insertBefore(s, ph.nextSibling);
+				// In den <head>: Ein neues Element im <body> ließe den Browser die Stile der ganzen Seite
+				// neu berechnen (Regeln der Form body:has(…)), mitten im Lesen.
+				doc.head.appendChild(s);
 			});
 		};
 		doc.addEventListener('click', function (e) {
@@ -169,10 +174,12 @@
 
 	var header = $('[data-header]');
 	var progressBar = $('[data-scroll-progress]');
-	var lastY = window.scrollY;
 
-	function updateHeader(y) {
+	// max: Scroll-Weg der Seite. Wer ihn schon gemessen hat, gibt ihn mit (siehe onFrame).
+	function updateHeader(y, max) {
 		if (!header) { return; }
+		// Erst messen, dann schreiben – sonst rechnet der Browser nach dem Klassenwechsel sofort neu.
+		if (progressBar && max === undefined) { max = root.scrollHeight - window.innerHeight; }
 		header.classList.toggle('is-scrolled', y > 12);
 		var goingDown = y > lastY;
 		if (Math.abs(y - lastY) > 6) {
@@ -180,7 +187,6 @@
 			lastY = y;
 		}
 		if (progressBar) {
-			var max = root.scrollHeight - window.innerHeight;
 			progressBar.style.setProperty('--scroll', max > 0 ? (y / max).toFixed(4) : 0);
 		}
 	}
@@ -581,14 +587,18 @@
 		};
 		var update = function () {
 			if (!row) { return; }
-			var max = row.scrollWidth - row.clientWidth;
-			var hw = row.scrollWidth ? Math.min(1, row.clientWidth / row.scrollWidth) : 1;
-			var p = max > 0 ? Math.min(1, Math.max(0, row.scrollLeft / max)) : 0;
+			// Erst alle Maße lesen, dann schreiben (sonst rechnet der Browser dazwischen jedes Mal neu).
+			var sw = row.scrollWidth;
+			var cw = row.clientWidth;
+			var sl = row.scrollLeft;
+			var max = sw - cw;
+			var hw = sw ? Math.min(1, cw / sw) : 1;
+			var p = max > 0 ? Math.min(1, Math.max(0, sl / max)) : 0;
 			ui.hidden = max <= 4;
 			el.style.setProperty('--hw', hw.toFixed(3));
 			el.style.setProperty('--hx', (hw < 1 ? p * (1 - hw) / hw * 100 : 0).toFixed(1) + '%');
-			prev.disabled = row.scrollLeft <= 4;
-			next.disabled = row.scrollLeft >= max - 4;
+			prev.disabled = sl <= 4;
+			next.disabled = sl >= max - 4;
 		};
 		var step = function (dir) {
 			var card = row.firstElementChild;
@@ -1027,6 +1037,57 @@
 		});
 	}());
 
+	/* ---------- Endlosschleifen außerhalb des Bildes anhalten ---------- */
+	// Puls-Punkte, laufende Linien und Kachel-Vorschauen kosten Rechenzeit und Akku, auch wenn sie
+	// niemand sieht. Liegt ein Abschnitt (oder eine Werkzeug-Kachel) nicht im Bild, bekommen seine
+	// Endlosschleifen die Klasse is-loop-off (main.css: angehalten); kurz vor dem Bild laufen sie weiter.
+	// Einmalige Animationen bleiben unberührt: Was sich nur einblendet, muss auch ungesehen fertig werden.
+	if ('IntersectionObserver' in window && typeof doc.getAnimations === 'function') {
+		var holdQueued = false;
+		// Ein Durchgang für die ganze Seite, sobald der Browser Luft hat: Die Abfrage der Animationen
+		// lässt ihn offene Stil-Änderungen sofort berechnen. Je Abschnitt einzeln und mitten im Laden
+		// oder Scrollen wäre das selbst eine Bremse.
+		var holdLoops = function () {
+			holdQueued = false;
+			doc.getAnimations().forEach(function (a) {
+				var target = a.effect && a.effect.target;
+				if (target && a.animationName && target.closest('.is-away') &&
+					a.effect.getComputedTiming().iterations === Infinity) {
+					target.classList.add('is-loop-off');
+				}
+			});
+		};
+		var queueHold = function () {
+			if (holdQueued) { return; }
+			holdQueued = true;
+			if ('requestIdleCallback' in window) { window.requestIdleCallback(holdLoops, { timeout: 600 }); } else { window.setTimeout(holdLoops, 300); }
+		};
+		var awayIO = new IntersectionObserver(function (entries) {
+			var away = false;
+			entries.forEach(function (entry) {
+				var host = entry.target;
+				host.classList.toggle('is-away', !entry.isIntersecting);
+				if (!entry.isIntersecting) {
+					away = true;
+					return;
+				}
+				// Wieder im Bild: sofort weiterlaufen lassen – außer in einer Kachel, die selbst noch außerhalb liegt.
+				$$('.is-loop-off', host).concat(host).forEach(function (el) {
+					if (!el.closest('.is-away')) { el.classList.remove('is-loop-off'); }
+				});
+			});
+			if (away) { queueHold(); }
+		}, { rootMargin: '120px 0px' });
+		$$('.entry-content > *, .meit-tools__tile, .cta-band, .site-footer').forEach(function (el) {
+			if (!el.matches('script, style, link')) { awayIO.observe(el); }
+		});
+		// Schleifen, die erst später starten (Vitrine wird sichtbar, Warnungen sind geladen …)
+		doc.addEventListener('animationstart', function (e) {
+			var t = e.target;
+			if (t && t.nodeType === 1 && t.closest('.is-away')) { queueHold(); }
+		}, true);
+	}
+
 	/* ---------- Einblenden mit Zoom ---------- */
 
 	var GRID_SELECTOR = '.is-layout-grid, .wp-block-columns, .meit-stats, .meit-steps, .meit-pricing, .meit-faq, .post-grid';
@@ -1164,40 +1225,42 @@
 
 	function onFrame() {
 		ticking = false;
+		// Erst alles messen, dann alles schreiben. Abwechselnd müsste der Browser nach jedem
+		// Schreiben neu rechnen – bei jedem Bild, das beim Scrollen entsteht.
 		var y = window.scrollY;
 		var vh = window.innerHeight;
-		updateHeader(y);
+		var max = progressBar ? root.scrollHeight - vh : 0;
+		var heroP = heroes.map(function (hero) { return clamp01(y / (hero.offsetHeight || vh)); });
+		var bgP = zoomBgs.map(function (bg) {
+			var hero = bg.closest('[data-hero]');
+			return clamp01(y / (hero ? hero.offsetHeight : vh));
+		});
+		var statementP = statements.map(function (el) {
+			var r = el.getBoundingClientRect();
+			return clamp01(-r.top / (r.height - vh));
+		});
+		var imageP = zoomImages.map(function (el) {
+			var r = el.getBoundingClientRect();
+			return clamp01((vh - r.top) / (vh + r.height));
+		});
+		var timelineP = timelines.map(function (el) {
+			var r = el.getBoundingClientRect();
+			return clamp01((vh * 0.75 - r.top) / r.height);
+		});
+
+		updateHeader(y, max);
 
 		// Seitenkopf: Fortschritt 0–1, solange er zu sehen ist (Tiefe beim Wegscrollen, Ring-Zoom).
-		heroes.forEach(function (hero) {
-			var hp = clamp01(y / (hero.offsetHeight || vh));
-			if (hp !== hero._hp) {
-				hero._hp = hp;
-				hero.style.setProperty('--hp', hp.toFixed(4));
+		heroes.forEach(function (hero, i) {
+			if (heroP[i] !== hero._hp) {
+				hero._hp = heroP[i];
+				hero.style.setProperty('--hp', heroP[i].toFixed(4));
 			}
 		});
-
-		zoomBgs.forEach(function (bg) {
-			var hero = bg.closest('[data-hero]');
-			var h = hero ? hero.offsetHeight : vh;
-			bg.style.setProperty('--p', clamp01(y / h).toFixed(4));
-		});
-
-		statements.forEach(function (el) {
-			var r = el.getBoundingClientRect();
-			var p = clamp01(-r.top / (r.height - vh));
-			el.style.setProperty('--p', p.toFixed(4));
-		});
-
-		zoomImages.forEach(function (el) {
-			var r = el.getBoundingClientRect();
-			el.style.setProperty('--p', clamp01((vh - r.top) / (vh + r.height)).toFixed(4));
-		});
-
-		timelines.forEach(function (el) {
-			var r = el.getBoundingClientRect();
-			el.style.setProperty('--tl-progress', clamp01((vh * 0.75 - r.top) / r.height).toFixed(4));
-		});
+		zoomBgs.forEach(function (bg, i) { bg.style.setProperty('--p', bgP[i].toFixed(4)); });
+		statements.forEach(function (el, i) { el.style.setProperty('--p', statementP[i].toFixed(4)); });
+		zoomImages.forEach(function (el, i) { el.style.setProperty('--p', imageP[i].toFixed(4)); });
+		timelines.forEach(function (el, i) { el.style.setProperty('--tl-progress', timelineP[i].toFixed(4)); });
 	}
 
 	function requestFrame() {

@@ -179,9 +179,17 @@
 		return null;
 	}
 
-	for (var i = 0; i < nodes.length && count < max; i++) {
+	// Erst messen, dann einsetzen: Welche Textstücke einen Begriff enthalten und sichtbar sind, wird
+	// in einem Zug abgefragt. Abwechselnd mit dem Einsetzen müsste der Browser nach jedem Begriff
+	// das Layout der Seite neu berechnen.
+	var usable = nodes.map(function (n) {
+		re.lastIndex = 0;
 		// Unsichtbare Bereiche (z. B. nur am Handy) überspringen.
-		if (!nodes[i].parentElement.getClientRects().length) { continue; }
+		return re.test(n.nodeValue) && n.parentElement.getClientRects().length > 0;
+	});
+
+	for (var i = 0; i < nodes.length && count < max; i++) {
+		if (!usable[i]) { continue; }
 		var next = nodes[i];
 		while (next && count < max) {
 			next = wrapFirst(next);

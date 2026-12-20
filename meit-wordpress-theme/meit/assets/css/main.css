@@ -4793,6 +4793,14 @@ html:not(.js) .article__progress,
 .hero.is-offscreen *::after {
 	animation-play-state: paused !important;
 }
+/* Dasselbe für Endlosschleifen im Inhalt (Puls-Punkte, laufende Linien, Kachel-Vorschauen): Liegt ihr
+   Abschnitt nicht im Bild, hält main.js sie mit dieser Klasse an – sonst rechnet der Browser 60-mal
+   pro Sekunde für etwas, das niemand sieht. Einmalige Animationen (Einblenden) laufen immer durch. */
+.is-loop-off,
+.is-loop-off::before,
+.is-loop-off::after {
+	animation-play-state: paused !important;
+}
 
 /* Bewegung reduzieren: alles Endlose stoppen */
 @media (prefers-reduced-motion: reduce) {
