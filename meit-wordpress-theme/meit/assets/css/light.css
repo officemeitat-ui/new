@@ -1414,3 +1414,62 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .meit-note {
 	border-left-color: #00bcd4;
 }
+
+/* ---------- ME-IT-Orange als kleiner Akzent (seit 2.48.0, auch bei „Farbstärke: Dezent“) ----------
+   Türkis bleibt die Hauptfarbe. Orange steht nur an kleinen Stellen: Leuchtstift unter hervorgehobenen
+   Wörtern, Dachzeilen, Nummern, „Mein Tipp“ (die persönliche Stimme), NEU-Marken, Anruf-Kreis im Abschluss.
+   Kontrast: kleine Schrift in #a85a00 (5,1 : 1 auf Weiß, 4,7 : 1 auf Hellgrau), dunkle Schrift auf
+   vollem Orange #f79007 (8 : 1). Volles Orange nie als Schriftfarbe. Dunkle Abschnitte bleiben unberührt. */
+.meit-light {
+	--calm-mark: linear-gradient(transparent 62%, rgba(247, 144, 7, 0.42) 62%, rgba(247, 144, 7, 0.42) 92%, transparent 92%);
+}
+.meit-light .entry-content .eyebrow:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-spot, .cta-band) .eyebrow),
+.meit-light .article .eyebrow,
+.meit-light .meit-person__role {
+	color: var(--orange-deep);
+}
+.meit-light .meit-steps > .is-style-card::before {
+	background: none;
+	color: var(--orange-deep);
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light .meit-steps__line i.is-on {
+	border-color: var(--orange);
+	background: var(--orange);
+	box-shadow: 0 0 0 5px rgba(247, 144, 7, 0.18);
+}
+.meit-light .meit-biglist__num {
+	color: var(--orange-deep);
+}
+.meit-light .menu-badge {
+	background: #ffe7c2;
+	color: #7a4300;
+}
+.meit-light .meit-tip {
+	border-color: rgba(247, 144, 7, 0.28);
+	border-left: 4px solid var(--orange);
+	background: #fffaf1;
+}
+.meit-light .meit-tip::after {
+	color: rgba(247, 144, 7, 0.2);
+}
+.meit-light .meit-tip .meit-tip__photo img:not(.meit-face__img),
+.meit-light .meit-tip .meit-tip__photo .meit-face {
+	box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(247, 144, 7, 0.55);
+}
+.meit-light .meit-tip__sign {
+	color: var(--orange-deep);
+}
+.meit-light .cta-band__circle {
+	background: var(--orange);
+	color: #0a1220;
+	box-shadow: 0 30px 70px -30px rgba(190, 105, 0, 0.6);
+}
+.meit-light .cta-band__circle:hover {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-light ::selection {
+	background: #ffdca8;
+	color: #0a1220;
+}

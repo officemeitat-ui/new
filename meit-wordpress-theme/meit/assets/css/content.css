@@ -3274,3 +3274,57 @@ ul.is-style-todo > li::before {
 		transform: translate(10px, 10px);
 	}
 }
+
+/* ---------- Abschnitt mit Kundenlogos („Was Sie von ME-IT erwarten können“), seit 2.48.0 ----------
+   Am PC stehen Überschrift, Text, Knopf und Logos links, die vier Punkte rechts als 2 × 2 ohne Kästen.
+   So wiederholt sich die Reihe aus vier gleichen Karten nicht mehrmals auf einer Seite.
+   Erkannt wird der Abschnitt an den Kundenlogos (.meit-logos); ohne :has() bleibt alles wie bisher. */
+@media (min-width: 68.75em) {
+	.entry-content > section:has(> .meit-logos) {
+		display: grid !important;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		column-gap: clamp(2.5rem, 5vw, 4.5rem);
+		align-items: start;
+		padding-inline: max(clamp(1.25rem, 5vw, 6.25rem), calc((100% - 77.5rem) / 2)) !important;
+	}
+	.entry-content > section:has(> .meit-logos) > * {
+		grid-column: 1;
+		max-width: none !important;
+		margin-inline: 0 !important;
+		padding-inline: 0 !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid.wp-block-group.alignwide.wp-block-group-is-layout-grid.is-layout-grid {
+		grid-column: 2;
+		grid-row: 1 / span 5;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0 clamp(2rem, 4vw, 3.5rem) !important;
+		margin-top: 0 !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid > .is-style-card {
+		padding: 1.6rem 0 1.9rem !important;
+		border: 0 !important;
+		border-top: 1px solid var(--line) !important;
+		border-radius: 0 !important;
+		background: none !important;
+		box-shadow: none !important;
+		transform: none !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid > .is-style-card::after {
+		display: none !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid > .is-style-card h3 {
+		font-size: 1.3rem;
+	}
+	.entry-content > section:has(> .meit-logos) > .wp-block-buttons {
+		margin-top: 1.75rem !important;
+	}
+	.entry-content > section:has(> .meit-logos) > p.eyebrow {
+		display: block !important;
+		justify-self: start !important;
+		margin: 3.5rem 0 0 !important;
+		text-align: left !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .meit-logos {
+		justify-content: flex-start !important;
+	}
+}
