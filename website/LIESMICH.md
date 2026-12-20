@@ -109,7 +109,8 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
   Größe (Leistung: `Service.image`, Ratgeber: `Article.image`, Startseite: `LocalBusiness.image`).
 - **Eigene Grafiken (Ratgeber):** `scripts/website-grafiken.js` zeichnet sie beim Bau als SVG aus den
   Zahlen im Code (ÖNORM-D-2050-Höchstwerte, Räumpflicht-Skizze, Reinigungsarten, Rechenbeispiel,
-  Ampel Hausbetreuung oder Gebäudereiniger nach der Ampelkarte der Wirtschaftskammer). Im
+  Ampel Hausbetreuung oder Gebäudereiniger nach der Ampelkarte der Wirtschaftskammer, „Wer zahlt die
+  Hausbetreuung?“ nach MRG und WEG). Im
   Artikel steht `<grafik name="…">` (mit `tabelle` zusätzlich die Zahlen als aufklappbare Tabelle). Daraus
   wird ein `<figure>` mit Handy-Fassung (360 px) und PC-Fassung (720 px), Alt-Text, Bildunterschrift und
   Quelle; die Grafik kommt in die Sitemap und als `ImageObject` (Urheber Cleanos) in die Artikeldaten.
@@ -122,7 +123,7 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 - **Ratgeber-Artikel:** Datei in `seiten/ratgeber/` anlegen (Vorlage: `raeum-und-streupflicht.html`). Im Kopf
   `"artikel": { "nr", "veroeffentlicht": "JJJJ-MM-TT", "symbol", "ueberschrift", "kurz" }`; bei einer
   Überarbeitung `"geaendert"` ergänzen. Der Artikel erscheint dann von selbst auf `/ratgeber/`, auf der
-  Startseite und in `llms.txt`. Nur schreiben, was stimmt: Gesetze mit Paragraf und Link zum RIS, Aussagen
+  Startseite, in `llms.txt` und in der Artikelliste (`ItemList`) der Übersicht. Nur schreiben, was stimmt: Gesetze mit Paragraf und Link zum RIS, Aussagen
   über Cleanos nur, wenn sie bestätigt sind.
 - **Einsatzgebiet:** `firma.json` → `einsatzorte` (Orte für Seiten und Google-Daten) und `regionen`
   (die Ortsseiten mit Kurztext für Startseite, Menü und Fußzeile). Neue Ortsseite, z. B. für Hallwang:
@@ -199,13 +200,18 @@ Wochen, bis es die neuen Seiten aufgenommen hat; bessere Plätze zeigen sich mei
 - **Technik, die Google mitbewertet:** schnell (Lighthouse 100 in allen vier Bereichen), gut auf dem Handy,
   HTTPS, Sitemap, saubere Weiterleitungen von den alten Adressen.
 
-- **Ratgeber** (`/ratgeber/`): fünf Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
+- **Ratgeber** (`/ratgeber/`): sechs Artikel für Fragen, die Kunden vor einem Auftrag suchen – Räum- und
   Streupflicht nach § 93 StVO (mit Strafe, Haftung, Checkliste), Unterhalts-, Grund- und Sonderreinigung im
   Vergleich, wovon die Kosten abhängen, worauf man bei der Wahl eines Reinigungsunternehmens achtet (persönlich
   geschrieben: erstes Gespräch, Besichtigung, Ansprechperson, Vertrauen; das Gewerberecht nur kurz –
   Gebäudereinigung ist ein Handwerk nach § 94 Z 13 GewO, die Hausbetreuung laut Ampelkarte der
   Wirtschaftskammer enger gefasst) und was man von einer guten Reinigung erwarten darf (Voll-, Teil- und
-  Sichtreinigung, was extra vereinbart wird, wie man Qualität prüft).
+  Sichtreinigung, was extra vereinbart wird, wie man Qualität prüft). Dazu Hausbetreuung und
+  Betriebskosten: was laut § 23 MRG dazugehört, wer zahlt (MRG voll anwendbar: Betriebskosten nach
+  Nutzfläche, §§ 17, 21; frei finanzierte Neubauten nach dem 30. 6. 1953 und vermietete Eigentumswohnungen
+  in Häusern nach dem 8. 5. 1945: Mietvertrag, § 1 Abs. 4; Wohnungseigentum: Miteigentumsanteile, § 32 WEG),
+  Hausbesorgergesetz nur noch für Verträge vor dem 1. 7. 2000 (§ 31 Abs. 5 HbG). Auf der Übersicht ein
+  Einstieg nach Lesergruppe (Hausverwaltung, Betrieb, schon Kunde).
   Gesetze nachgelesen im RIS (Dezember 2026). Verlinkt aus Menü, Fußzeile, Startseite und den passenden
   Leistungsseiten.
 - **Zahlen in den Ratgebern** (Stand 10. 12. 2026, alles auf wko.at nachgelesen): KV-Stundenlöhne 2026

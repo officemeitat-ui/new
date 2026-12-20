@@ -365,6 +365,24 @@ function bausteine(ctx, seite) {
       publisher: { '@type': 'Organization', name: firma.name, logo: logoDaten },
     })
   }
+  // Ratgeber-Übersicht: alle Artikel als Liste
+  if (seite.url === '/ratgeber/') {
+    const liste = artikelListe(ctx)
+    jsonld.push({
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: seite.meta.vollerTitel || seite.meta.titel,
+      description: seite.meta.beschreibung,
+      url: `${firma.domain}${seite.url}`,
+      inLanguage: 'de-AT',
+      publisher: { '@type': 'Organization', '@id': `${firma.domain}/#firma`, name: firma.name },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: liste.length,
+        itemListElement: liste.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.meta.artikel.ueberschrift || a.meta.titel, url: `${firma.domain}${a.url}` })),
+      },
+    })
+  }
   const pfad = breadcrumb()
   if (pfad.length) {
     jsonld.push({
@@ -535,7 +553,7 @@ function teileEinsetzen(html, teile, tiefe = 0) {
 // Nur sichtbarer Text im <body> (nie Attribute, Skripte, Formularfelder), damit
 // – kein Gedankenstrich eine Zeile beginnt („Mehrwert – Ihr …“ bricht vor dem Wort danach),
 // – Telefonnummer, „z. B.“, „§ 14“, „Art. 6 Abs. 1“, „St. Koloman“, „ÖNORM D 2050“, „350 m²“, „5400 Hallein“,
-//   „1. März“ und „Cleanos GmbH“ nicht auseinandergerissen werden,
+//   „1. März 2026“ und „Cleanos GmbH“ nicht auseinandergerissen werden,
 // – ein gerader Apostroph zum typografischen wird (geht’s),
 // – kein Wort je über zwei Zeilen geht: Wörter mit Binde-, Gedanken- oder Schrägstrich kommen in
 //   <span class="zus"> (nowrap), Silbentrennung gibt es im CSS nicht.
@@ -550,7 +568,7 @@ const FEINSATZ = [
   // Normen: „ÖNORM D 2050“, „EN 13549“, „ISO 9001“
   [/(ÖNORM|\bEN|\bISO)(?: ([A-Z]{1,2}))? (?=\d)/g, (_, n, b) => (b ? `${n}${NB}${b}${NB}` : `${n}${NB}`)],
   // Gesetzesstellen: „§ 93 Abs. 1 StVO“, „§ 21 Abs. 1 Z 8 MRG“, „§ 365e GewO“ bleiben in einer Zeile
-  [/(\d[a-z]?) (?=(?:Abs\.|Z \d|lit\.|MRG|WEG|ABGB|StVO|GewO|UGB|ECG|MedienG|DSGVO|DSG|ASchG|AZG|KSchG|ArbVG)(?![\wäöüß]))/g, `$1${NB}`],
+  [/(\d[a-z]?) (?=(?:Abs\.|Z \d|lit\.|MRG|WEG|ABGB|StVO|GewO|UGB|ECG|MedienG|DSGVO|DSG|ASchG|AZG|KSchG|ArbVG|HbG)(?![\wäöüß]))/g, `$1${NB}`],
   [/\bZ (?=\d)/g, `Z${NB}`],
   // Zeitspannen: „von 6 bis 22 Uhr“
   [/(\d) bis (?=\d)/g, `$1${NB}bis${NB}`],
@@ -558,6 +576,7 @@ const FEINSATZ = [
   [/(\d) (?=(?:m²|m2|m|cm|mm|km|kg|Uhr|%|€|Minuten|Stunden|Tage|Jahre|Jahren)(?![\wäöüß]))/g, `$1${NB}`],
   [/\b(\d{4}) (?=[A-ZÄÖÜ][a-zäöüß])/g, `$1${NB}`],
   [new RegExp(`\\b(\\d{1,2})\\. (?=(?:${MONATE})\\b)`, 'g'), `$1.${NB}`],
+  [new RegExp(`\\b(${MONATE}) (?=\\d{4}\\b)`, 'g'), `$1${NB}`],
   [/ GmbH\b/g, `${NB}GmbH`],
   [/([A-Za-zÄÖÜäöüß])(?:'|&#39;)(?=[a-z])/g, '$1’'],
   // „Glas- und Fassaden…“: nach dem Ergänzungsstrich endet keine Zeile (der Browser bricht dort sonst sogar vor einem festen Leerzeichen)

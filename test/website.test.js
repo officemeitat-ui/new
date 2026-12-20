@@ -38,7 +38,7 @@ test('Website: Adressen aus Dateinamen', () => {
 
 test('Website: alle Seiten gebaut, alte Leistungen alle vorhanden', () => {
   const urls = ergebnis.seiten.map((s) => s.url)
-  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/', '/ratgeber/', '/ratgeber/raeum-und-streupflicht/', '/ratgeber/reinigungsarten/', '/ratgeber/kosten-gebaeudereinigung/', '/ratgeber/reinigungsunternehmen-auswaehlen/'])
+  for (const u of ['/', '/leistungen/', '/leistungen/unterhaltsreinigung/', '/leistungen/hausbetreuung/', '/leistungen/glas-und-fassadenreinigung/', '/leistungen/sonderreinigung/', '/leistungen/winterdienst/', '/leistungen/schmutzmatten/', '/unternehmen/', '/karriere/', '/kontakt/', '/impressum/', '/datenschutzerklaerung/', '/danke/', '/karriere/danke/', '/fehler/', '/404.html', '/gebaeudereinigung-salzburg/', '/gebaeudereinigung-hallein/', '/gebaeudereinigung-tennengau/', '/bewertung/', '/ratgeber/', '/ratgeber/raeum-und-streupflicht/', '/ratgeber/reinigungsarten/', '/ratgeber/kosten-gebaeudereinigung/', '/ratgeber/reinigungsunternehmen-auswaehlen/', '/ratgeber/reinigungsqualitaet/', '/ratgeber/hausbetreuung-betriebskosten/'])
     assert.ok(urls.includes(u), `fehlt: ${u}`)
   // sichtbarer Text ohne Auszeichnung (Feinsatz setzt z. B. <span class="zus"> um Wörter mit Bindestrich)
   const text = urls.map(html).join(' ').replace(/<span class="zus">|<\/span>/g, '')
@@ -136,6 +136,7 @@ test('Website: eigene Grafiken in den Ratgebern – Handy und PC, Alt-Text, Quel
     'raeumpflicht-gehsteig-skizze': '/ratgeber/raeum-und-streupflicht/',
     'hausbetreuung-oder-gebaeudereiniger-wer-darf-was': '/ratgeber/reinigungsunternehmen-auswaehlen/',
     'reinigungsarten-wie-oft': '/ratgeber/reinigungsarten/',
+    'hausbetreuung-wer-zahlt': '/ratgeber/hausbetreuung-betriebskosten/',
   }
   assert.deepEqual(Object.keys(GRAFIKEN).sort(), Object.keys(seiten).sort())
   for (const [name, url] of Object.entries(seiten)) {
@@ -526,10 +527,17 @@ test('Website: für KI-Suchen lesbar – Fragen, Artikel, Fakten und llms.txt', 
   const stand = ra.geaendert || ra.veroeffentlicht
   const [jahr, monat, tag] = stand.split('-').map(Number)
   const monatName = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'][monat - 1]
-  assert.match(html('/ratgeber/raeum-und-streupflicht/'), new RegExp(`Stand: <time datetime="${stand}">${tag}\\.(&nbsp;|\u00a0| )${monatName} ${jahr}</time>`))
+  assert.match(html('/ratgeber/raeum-und-streupflicht/'), new RegExp(`Stand: <time datetime="${stand}">${tag}\\.(&nbsp;|\u00a0| )${monatName}(&nbsp;|\u00a0| )${jahr}</time>`))
   for (const url of ['/', '/kontakt/']) assert.match(html(url), /href="\/ratgeber\/"/, url)
-  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsunternehmen-auswaehlen', 'reinigungsqualitaet']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
+  for (const a of ['raeum-und-streupflicht', 'reinigungsarten', 'kosten-gebaeudereinigung', 'reinigungsunternehmen-auswaehlen', 'reinigungsqualitaet', 'hausbetreuung-betriebskosten']) assert.match(html('/ratgeber/'), new RegExp(`href="/ratgeber/${a}/"`))
   assert.match(html('/'), /href="\/ratgeber\/raeum-und-streupflicht\/"/)
+  // Übersicht: alle Artikel auch als Liste in den Daten, in derselben Reihenfolge wie die Karten
+  const sammlung = daten('/ratgeber/').find((j) => j['@type'] === 'CollectionPage')
+  const karten = [...html('/ratgeber/').matchAll(/<article class="kachel region"><h3>[\s\S]*?<a href="([^"]+)">/g)].map((m) => `https://www.cleanos.at${m[1]}`)
+  assert.equal(sammlung.mainEntity['@type'], 'ItemList')
+  assert.equal(sammlung.mainEntity.numberOfItems, karten.length)
+  assert.deepEqual(sammlung.mainEntity.itemListElement.map((e) => e.url), karten)
+  assert.ok(karten.length >= 6)
   // Firma: Fakten auf einen Blick und in den Daten für Google
   const ld = daten('/').find((j) => j['@type'] === 'LocalBusiness')
   assert.equal(ld.numberOfEmployees.value, 35)

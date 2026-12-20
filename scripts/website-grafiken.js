@@ -40,11 +40,13 @@ export function textBreite(s, gr, fett = false) {
   return e * gr * (fett ? 1.07 : 1) * 1.1
 }
 
-/** was zusammengehört, nie trennen: ÖNORM D 2050, § 93, 300 m², 6 bis 22 Uhr, Abs. 1 */
+/** was zusammengehört, nie trennen: ÖNORM D 2050, § 93, 300 m², 6 bis 22 Uhr, Abs. 1, Z 8, 17 MRG, 30. Juni 1953 */
 const binden = (s) =>
   s
     .replace(/ÖNORM D (?=\d)/g, `ÖNORM${NB}D${NB}`)
-    .replace(/(§|Abs\.) (?=\d)/g, `$1${NB}`)
+    .replace(/(§|Abs\.|Z) (?=\d)/g, `$1${NB}`)
+    .replace(/(\d) (?=(?:MRG|WEG)(?![\wäöüß]))/g, `$1${NB}`)
+    .replace(/(\d\.|Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) (?=(?:Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember|\d{4})(?![\wäöüß]))/g, `$1${NB}`)
     .replace(/(\d) (?=(?:m²|m|h|min|Uhr|Stunden|Minuten|Termine)(?![\wäöüß])|%)/g, `$1${NB}`)
 
 /** Zeilen umbrechen nach geschätzter Breite (nie an geschützten Leerzeichen) */
@@ -468,6 +470,76 @@ function hausbetreuungAmpel(g, b) {
   return svgDatei(g, b, f.y, svg + f.svg)
 }
 
+// ---------- 6. Hausbetreuung: wer zahlt? ----------
+
+// drei Fälle nach §§ 1, 17, 21, 23 MRG und § 32 WEG 2002 (im RIS geprüft), vereinfacht
+const WER_ZAHLT = [
+  {
+    fall: 'Miethaus, in dem das MRG voll gilt',
+    beispiel: 'zum Beispiel viele Altbauten',
+    antwort: 'Die Mieter zahlen über die Betriebskosten, aufgeteilt nach Nutzfläche.',
+    norm: '§ 21 Abs. 1 Z 8 und § 17 MRG',
+  },
+  {
+    fall: 'Andere Mietwohnungen',
+    beispiel: 'zum Beispiel frei finanzierte Neubauten, bewilligt nach dem 30. Juni 1953',
+    antwort: 'Es gilt, was im Mietvertrag steht.',
+    norm: '§ 1 Abs. 4 MRG',
+  },
+  {
+    fall: 'Wohnungseigentum',
+    beispiel: 'die Eigentümergemeinschaft einer Wohnanlage',
+    antwort: 'Alle Wohnungseigentümer zahlen nach ihren Miteigentumsanteilen, außer alle vereinbaren schriftlich etwas anderes.',
+    norm: '§ 32 WEG',
+  },
+]
+
+function werZahlt(g, b) {
+  const rand = b > 500 ? 32 : 18
+  const breit = b > 500
+  const k = kopf(g, b, rand)
+  let svg = k.svg
+  let y = k.y + 18
+  const w = b - 2 * rand
+  const innen = breit ? 18 : 14
+  const xt = rand + innen + 10 // Text rechts vom Farbstreifen
+  for (const f of WER_ZAHLT) {
+    let teile = ''
+    let unten
+    if (breit) {
+      // links der Fall, rechts wer zahlt, dazwischen ein Pfeil
+      const lb = (w - innen - 10 - innen - 40) * 0.44
+      const rx = xt + lb + 40
+      const rb = rand + w - innen - rx
+      const t = absatz(xt, y + innen - 3, f.fall, lb, { gr: 16, fett: true })
+      const bsp = absatz(xt, t.y + 4, f.beispiel, lb, { gr: 13.5, farbe: F.leise })
+      const a = absatz(rx, y + innen - 3, f.antwort, rb, { gr: 15 })
+      const n = absatz(rx, a.y + 4, f.norm, rb, { gr: 13, farbe: F.leise })
+      const py = y + innen + 8
+      teile = t.svg + bsp.svg + a.svg + n.svg
+      teile += `<path d="M${z(rx - 30)} ${z(py)}h16M${z(rx - 19)} ${z(py - 5)}l5 5 -5 5" stroke="${F.leise}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+      unten = Math.max(bsp.y, n.y)
+    } else {
+      // am Handy untereinander, getrennt durch eine feine Linie
+      const tb = rand + w - innen - xt
+      const t = absatz(xt, y + innen - 3, f.fall, tb, { gr: 15, fett: true })
+      const bsp = absatz(xt, t.y + 3, f.beispiel, tb, { gr: 13, farbe: F.leise })
+      const ly = bsp.y + 9
+      const a = absatz(xt, ly + 7, f.antwort, tb, { gr: 14 })
+      const n = absatz(xt, a.y + 3, f.norm, tb, { gr: 12.5, farbe: F.leise })
+      teile = t.svg + bsp.svg + `<path d="M${z(xt)} ${z(ly)}h${z(tb)}" stroke="${F.linie}" stroke-width="1"/>` + a.svg + n.svg
+      unten = n.y
+    }
+    const h = unten - y + innen - 2
+    svg += `<rect x="${rand}" y="${z(y)}" width="${w}" height="${z(h)}" rx="8" fill="${F.flaeche}"/>`
+    svg += `<rect x="${rand}" y="${z(y)}" width="5" height="${z(h)}" rx="2.5" fill="${F.blau}"/>`
+    svg += teile
+    y += h + 12
+  }
+  const f = fuss(g, b, rand, y + 4)
+  return svgDatei(g, b, f.y, svg + f.svg)
+}
+
 // ---------- Verzeichnis ----------
 
 export const GRAFIKEN = {
@@ -515,6 +587,15 @@ export const GRAFIKEN = {
     quelleKurz: 'Ampelkarte „Der/die selbständige Hausbetreuer/in“ der Wirtschaftskammer, Stand 2023 (Auswahl, vereinfacht)',
     quelle: ['WKO – Ampelkarte Hausbetreuung', 'https://www.wko.at/gewerbe-handwerk/chemische-gewerbe/denkmal-fassade-gebaeude/ampelkarte-hausbetreuung'],
     svg: hausbetreuungAmpel,
+  },
+  'hausbetreuung-wer-zahlt': {
+    titel: 'Wer zahlt die Hausbetreuung?',
+    untertitel: 'Drei Fälle nach Mietrechtsgesetz (MRG) und Wohnungseigentumsgesetz (WEG)',
+    alt: 'Übersicht, wer die Hausbetreuung zahlt: In Miethäusern, in denen das Mietrechtsgesetz voll gilt, zahlen die Mieter über die Betriebskosten, aufgeteilt nach Nutzfläche. In anderen Mietwohnungen, etwa frei finanzierten Neubauten mit Baubewilligung nach dem 30. Juni 1953, gilt der Mietvertrag. Im Wohnungseigentum zahlen alle Wohnungseigentümer nach ihren Miteigentumsanteilen, außer alle vereinbaren schriftlich etwas anderes.',
+    unterschrift: 'Ob das Mietrechtsgesetz voll gilt, hängt unter anderem vom Baujahr ab, von einer Förderung und davon, ob die Wohnung im Wohnungseigentum steht.',
+    quelleKurz: '§§ 1, 17, 21 und 23 Mietrechtsgesetz, § 32 Wohnungseigentumsgesetz 2002 (vereinfacht)',
+    quelle: ['§ 21 MRG im Rechtsinformationssystem des Bundes', 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002531&Paragraf=21'],
+    svg: werZahlt,
   },
 }
 
