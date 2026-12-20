@@ -1579,3 +1579,50 @@ body.meit-light.has-footer-reveal .cta-band {
 		font-size: clamp(2.4rem, 3.6vw, 3.3rem) !important;
 	}
 }
+
+/* ---------- Ablauf und FAQ ohne Kastenreihe (seit 2.49.0) ----------
+   „body.meit-light“, damit die Regeln auch gegen natur.css (lädt später) greifen.
+   Ablauf: Schritte ohne Kasten mit großer oranger Nummer (behebt: in 2.48.0 blieb die Nummer wegen natur.css türkis).
+   FAQ: Fragen als Liste mit Trennlinien und rundem Knopf; am PC steht die Überschrift links daneben. */
+body.meit-light .meit-steps > .is-style-card {
+  background: none !important; border: 0 !important; box-shadow: none !important;
+  padding: 4.4rem 0 0 !important; border-radius: 0;
+}
+body.meit-light .meit-steps > .is-style-card::after { display: none !important; }
+body.meit-light .meit-steps > .is-style-card::before {
+  top: 0.6rem; left: 0; font-family: var(--font-display); font-size: 2.6rem; font-weight: 600;
+  letter-spacing: -0.04em; font-variant-numeric: tabular-nums;
+  background: none; color: var(--orange-deep); -webkit-text-fill-color: currentColor;
+}
+body.meit-light .meit-steps > .is-style-card h3 { font-size: 1.3rem; }
+
+/* FAQ: Überschrift links, Fragen rechts als Liste */
+body.meit-light .meit-faq { gap: 0; }
+body.meit-light .meit-faq .wp-block-details {
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none !important;
+}
+body.meit-light .meit-faq .wp-block-details:last-child { border-bottom: 1px solid var(--line); }
+body.meit-light .meit-faq summary { padding: 1.45rem 4rem 1.45rem 0; font-size: 1.15rem; transition: color .2s; }
+body.meit-light .meit-faq summary:hover { color: var(--orange-deep); }
+body.meit-light .meit-faq summary::after { right: 0.55rem; width: 1rem; height: 1rem; margin-top: -0.5rem; background: var(--ink); }
+body.meit-light .meit-faq summary::before {
+  content: ""; position: absolute; right: 0; top: 50%; width: 2.1rem; height: 2.1rem; margin-top: -1.05rem;
+  border-radius: 50%; border: 1.5px solid var(--line); transition: background .25s, border-color .25s;
+}
+body.meit-light .meit-faq summary:hover::before { border-color: var(--orange); }
+body.meit-light .meit-faq details[open] summary::before { background: var(--orange); border-color: var(--orange); }
+body.meit-light .meit-faq .wp-block-details > :not(summary) { margin: -0.3rem 4rem 1.5rem 0 !important; }
+
+@media (min-width: 62em) {
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    padding-inline: max(clamp(1.25rem, 5vw, 6.25rem), calc((100% - 77.5rem) / 2)) !important;
+  }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > * { max-width: none !important; margin: 0 !important; width: auto !important; }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head { position: sticky; top: 7rem; padding: 0 !important; }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head h2 { text-align: left !important; }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head h2::after {
+    content: ""; display: block; width: 2.25rem; height: 4px; border-radius: 2px; background: var(--orange); margin-top: 1.2rem;
+  }
+}
