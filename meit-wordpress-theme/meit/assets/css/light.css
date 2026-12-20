@@ -1619,3 +1619,21 @@ body.meit-light .meit-faq .wp-block-details > :not(summary) { margin: -0.3rem 4r
     content: ""; display: block; width: 2.25rem; height: 4px; border-radius: 2px; background: var(--orange); margin-top: 1.2rem;
   }
 }
+
+/* ---------- Leistungsseiten: Text wandert neben Foto und Liste mit (seit 2.49.2) ----------
+   Rechts stehen Foto und Leistungsliste, links nur kurzer Text. Ab Desktop bleibt der Text
+   beim Scrollen stehen, statt eine leere Fläche zu hinterlassen. Die Liste bekommt den
+   kleinen Orange-Strich wie Kennzahlen und FAQ. */
+body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) { position: relative; }
+body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist)::before {
+	content: ""; position: absolute; left: 1.6rem; top: -1px;
+	width: 2.25rem; height: 4px; border-radius: 0 0 3px 3px; background: var(--orange);
+}
+body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
+	font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--orange-deep);
+}
+@media (min-width: 62em) and (min-height: 40em) {
+	.wp-block-columns:has(> .wp-block-column:last-child > .is-style-card > .meit-checklist) > .wp-block-column:first-child {
+		position: sticky; top: 7.5rem; align-self: flex-start;
+	}
+}
