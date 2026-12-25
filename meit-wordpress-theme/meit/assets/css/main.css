@@ -3576,6 +3576,45 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 		padding: 1.2rem 1.5rem 1.2rem 1.35rem;
 	}
 }
+/* Themen-Seiten und Ratgeber: keine Lücke in der letzten Zeile (seit 2.49.4).
+   Vier Karten stehen zu zweit als liegende Karten; bei 5, 8 … Karten wird die erste breit. */
+@media (min-width: 64em) {
+	.post-grid--paare {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.post-grid--paare > .post-card:not(.post-card--featured) {
+		display: grid;
+		grid-template-columns: minmax(0, 0.44fr) minmax(0, 1fr);
+		align-items: center;
+	}
+	.post-grid--paare > .post-card:not(.post-card--featured) .post-card__media {
+		margin: 1rem 0 1rem 1rem;
+		border-radius: 12px;
+	}
+	.post-grid--paare > .post-card:not(.post-card--featured) .post-card__body {
+		padding: 1.2rem 1.5rem 1.2rem 1.35rem;
+	}
+	.post-grid--drei {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+	.post-grid > .post-card--wide {
+		display: grid;
+		grid-column: span 2;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	}
+	.post-grid > .post-card--wide .post-card__media {
+		aspect-ratio: auto;
+		min-height: 100%;
+	}
+	.post-grid > .post-card--wide .post-card__body {
+		justify-content: center;
+		padding: clamp(1.5rem, 2.6vw, 2.2rem);
+	}
+	.post-grid > .post-card--wide .post-card__title {
+		font-size: clamp(1.3rem, 1.6vw, 1.6rem);
+		line-height: 1.2;
+	}
+}
 .post-card {
 	position: relative;
 	display: flex;

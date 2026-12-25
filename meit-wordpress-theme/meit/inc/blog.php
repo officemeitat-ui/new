@@ -150,12 +150,13 @@ function meit_post_card( $post, $o = array() ) {
 			'reveal'   => 'zoom',
 			'eager'    => false,
 			'compact'  => false,
+			'wide'     => false, // Breite Karte über zwei Spalten, damit das Raster ohne Lücke aufgeht.
 		)
 	);
 	$cat   = meit_post_category( $post );
 	$url   = get_permalink( $post );
 	$level = max( 2, min( 4, (int) $o['level'] ) );
-	$class = 'post-card' . ( $o['featured'] ? ' post-card--featured' : '' );
+	$class = 'post-card' . ( $o['featured'] ? ' post-card--featured' : ( $o['wide'] ? ' post-card--wide' : '' ) );
 	?>
 	<article class="<?php echo esc_attr( $class ); ?>"<?php echo $o['reveal'] ? ' data-reveal="' . esc_attr( $o['reveal'] ) . '"' : ''; ?>>
 		<?php

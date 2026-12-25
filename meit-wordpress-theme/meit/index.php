@@ -48,16 +48,33 @@ $meit_paged = max( 1, (int) get_query_var( 'paged' ) );
 	<section class="section post-list">
 		<?php meit_blog_topics(); ?>
 		<?php if ( have_posts() ) : ?>
-			<div class="post-grid">
+			<?php
+			/*
+			 * Raster ohne Lücke in der letzten Zeile (drei Spalten am PC): Bleiben neben dem großen
+			 * Aufmacher 4 Karten, stehen sie zu zweit nebeneinander. Bei einem Rest von 2 wird die erste
+			 * Karte breit (2 + 1, dann 3), bei einem Rest von 1 zusätzlich die letzte.
+			 */
+			$meit_feat  = is_home() && 1 === $meit_paged;
+			$meit_count = (int) $GLOBALS['wp_query']->post_count;
+			$meit_rest  = $meit_count - ( $meit_feat ? 1 : 0 );
+			$meit_pairs = 4 === $meit_rest;
+			$meit_mod   = ( $meit_rest > 2 && ! $meit_pairs ) ? $meit_rest % 3 : 0;
+			$meit_grid  = 'post-grid' . ( $meit_pairs ? ' post-grid--paare' : '' ) . ( $meit_mod ? ' post-grid--drei' : '' );
+			$meit_i     = 0;
+			?>
+			<div class="<?php echo esc_attr( $meit_grid ); ?>">
 				<?php
 				$meit_first = true;
 				while ( have_posts() ) :
 					the_post();
+					$meit_pos = $meit_i - ( $meit_feat ? 1 : 0 ); // Stelle unter den kleinen Karten (ab 0).
+					++$meit_i;
 					meit_post_card(
 						get_post(),
 						array(
 							// Der neueste Artikel steht groß am Anfang der Übersicht.
-							'featured' => $meit_first && is_home() && 1 === $meit_paged,
+							'featured' => $meit_first && $meit_feat,
+							'wide'     => $meit_mod && $meit_pos >= 0 && ( 0 === $meit_pos || ( 1 === $meit_mod && $meit_rest - 1 === $meit_pos ) ),
 							'eager'    => $meit_first,
 							'reveal'   => $meit_first ? 'fade' : 'zoom',
 						)
