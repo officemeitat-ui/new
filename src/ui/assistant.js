@@ -11,8 +11,10 @@ import { speechAvailable, startSpeech } from './speech.js'
 // Sprechblase statt „Funkeln“: der Assistent ist ein Gesprächspartner, kein Effekt
 const SPARK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5h11a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H8l-3.2 2.6V11.5H2.5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="5.3" cy="7.5" r="1" fill="currentColor"/><circle cx="8" cy="7.5" r="1" fill="currentColor"/><circle cx="10.7" cy="7.5" r="1" fill="currentColor"/></svg>'
 const MODEL_INFO = {
-  'claude-opus-5-5': 'Claude Opus 5.5 – am stärksten (empfohlen), $4 / $20 je Mio. Tokens',
-  'claude-sonnet-5-5': 'Claude Sonnet 5.5 – schnell und günstiger, $2 / $10 je Mio. Tokens',
+  'claude-opus-5-6': 'Claude Opus 5.6 – am stärksten (empfohlen), $4 / $20 je Mio. Tokens',
+  'claude-sonnet-5-6': 'Claude Sonnet 5.6 – schnell und günstiger, $2 / $10 je Mio. Tokens',
+  'claude-opus-5-5': 'Claude Opus 5.5 – Vorgänger, auch ohne 30-Tage-Aufbewahrung, $4 / $20 je Mio. Tokens',
+  'claude-sonnet-5-5': 'Claude Sonnet 5.5 – Vorgänger, $2 / $10 je Mio. Tokens',
   'claude-haiku-5-5': 'Claude Haiku 5.5 – sehr günstig, für einfache Fragen, $0,10 / $0,50 je Mio. Tokens',
 }
 const EFFORT = [['low', 'schnell (wenig Nachdenken)'], ['medium', 'ausgewogen (empfohlen)'], ['high', 'gründlich (langsamer, teurer)']]
@@ -30,7 +32,7 @@ const AREA_STARTERS = {
   material: ['Welches Material ist knapp oder leer?', 'Material anfordern: '],
   schluessel: ['Welche Schlüssel sind gerade ausgegeben?', 'Welche Schlüssel hat '],
   termine: ['Welche Termine habe ich diese Woche?', 'Termin morgen um 10 Uhr im Objekt '],
-  week: ['Wer arbeitet morgen und wo ist noch etwas offen?', ' ist ab heute bis Freitag krank', 'Schlag eine Vertretung vor für '],
+  week: ['Wer arbeitet morgen und wo ist noch etwas offen?', 'Plane die nächsten zwei Wochen, möglichst wenig Überstunden', ' ist ab heute bis Freitag krank', 'Schlag eine Vertretung vor für '],
   timeline: ['Wer arbeitet heute wo?', 'Wo ist morgen noch etwas offen?'],
   absences: ['Wer ist diese Woche abwesend?', ' ist ab heute bis Freitag krank'],
   coverage: ['Wo fehlt diese Woche noch jemand?', 'Verteile die offenen Vertretungen von morgen'],
@@ -98,7 +100,7 @@ function assistantModal() {
     subtitle: st?.modellName ? `${esc(st.modellName)} · fragt vor jeder Änderung nach` : 'fragt vor jeder Änderung nach',
     wide: true,
     body: `${notice}
-      <div class="ai-log" aria-live="polite">${empty ? `<div class="ai-intro"><p>Sag oder schreib, was zu tun ist, zum Beispiel:</p><div class="ai-starters">${startersFor(app.ui.view).map((x, i) => `<button class="btn small" data-action="ai-starter" data-i="${i}">${esc(x.trim() || x)}${x.endsWith(' ') ? '…' : ''}</button>`).join('')}</div></div>` : logHtml()}${s.busy && !s.pending ? '<div class="ai-step running"><span class="ai-dots"></span> arbeitet …</div>' : ''}</div>
+      <div class="ai-log" aria-live="polite">${empty ? `<div class="ai-intro"><p>Sag oder schreib, was zu tun ist, zum Beispiel:</p><div class="ai-starters">${startersFor(app.ui.view).map((x, i) => `<button class="btn small" data-action="ai-starter" data-i="${i}">${esc(x.trim() || x)}${x.endsWith(' ') ? '…' : ''}</button>`).join('')}</div><p class="muted small">Was du schreibst, und was der Assistent dafür in der App nachschlägt, geht an den KI-Dienst Anthropic (Auftragsverarbeiter, siehe Datenschutzinformation). Bitte keine Gesundheitsangaben oder Krankheitsgründe eintippen.</p></div>` : logHtml()}${s.busy && !s.pending ? '<div class="ai-step running"><span class="ai-dots"></span> arbeitet …</div>' : ''}</div>
       <div class="ai-input">
         <textarea id="ai-text" rows="2" placeholder="${ready ? 'z. B. „Termin morgen 12 Uhr in Salzburg mit Herrn Maier“' : 'noch nicht verfügbar'}" ${ready && !s.busy ? '' : 'disabled'} data-ai-enter="1">${esc(app.ui.modal?.prefill || '')}</textarea>
         ${speech() ? `<button class="btn icon ai-mic ${s.listening ? 'on' : ''}" data-action="ai-mic" title="Sprechen" aria-label="Sprechen" ${ready && !s.busy ? '' : 'disabled'}><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="1.5" width="5" height="8" rx="2.5" fill="currentColor"/><path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>` : ''}
@@ -245,7 +247,7 @@ function settingsModal() {
       <p class="note">Kosten: Eine Frage an Cleo kostet mit Claude Haiku rund 0,1 Cent, eine Aufgabe für den Assistenten mit Claude Opus einige Cent. Unten steht der Verbrauch des Monats.</p>
       <div class="form-grid">
         <label class="field wide"><span>API-Schlüssel${st.eingerichtet ? ' (leer lassen = bleibt)' : ''}</span><input type="password" id="ais-key" autocomplete="off" placeholder="${st.eingerichtet ? `•••• ${esc(st.schluesselEnde || '')}` : 'sk-ant-…'}"></label>
-        <label class="field wide"><span>Modell</span><select id="ais-model">${options(Object.entries(MODEL_INFO), st.modell || 'claude-opus-5-5')}</select></label>
+        <label class="field wide"><span>Modell</span><select id="ais-model">${options(Object.entries(MODEL_INFO), st.modell || 'claude-opus-5-6')}</select><small class="muted">Opus 5.6 und Sonnet 5.6 brauchen die übliche 30-Tage-Aufbewahrung bei Anthropic; mit „Zero Data Retention“ Opus 5.5 wählen.</small></label>
         <label class="field"><span>Aufwand</span><select id="ais-effort">${options(EFFORT, st.aufwand || 'medium')}</select></label>
         <label class="field wide"><span>Modell für Cleo (Fragen zur Bedienung)</span><select id="ais-model-help">${options(Object.entries(MODEL_INFO), st.modellHilfe || 'claude-haiku-5-5')}</select></label>
         <label class="field"><span>Anfragen je Person und Tag</span><input type="number" id="ais-lp" min="1" max="2000" value="${esc(st.limitPerson || 150)}"></label>

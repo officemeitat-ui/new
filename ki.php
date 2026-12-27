@@ -26,7 +26,10 @@ if (PHP_SAPI !== 'cli') {
     ini_set('display_errors', '0');
 }
 
-const MODELLE = ['claude-opus-5-5' => 'Claude Opus 5.5', 'claude-sonnet-5-5' => 'Claude Sonnet 5.5', 'claude-haiku-5-5' => 'Claude Haiku 5.5'];
+const MODELLE = ['claude-opus-5-6' => 'Claude Opus 5.6', 'claude-sonnet-5-6' => 'Claude Sonnet 5.6', 'claude-opus-5-5' => 'Claude Opus 5.5', 'claude-sonnet-5-5' => 'Claude Sonnet 5.5', 'claude-haiku-5-5' => 'Claude Haiku 5.5'];
+// Vorgabe ohne eigene Wahl (neue Einrichtung); Opus 5.6 braucht die übliche 30-Tage-Aufbewahrung im Anthropic-Konto
+// (ohne Zero Data Retention), sonst in der App Opus 5.5 wählen. Eine gespeicherte Wahl bleibt.
+const MODELL_STANDARD = 'claude-opus-5-6';
 /** Fragen an Cleo (Hilfe): günstiges Modell als Vorgabe, kurze Antwort. */
 const MODELL_HILFE = 'claude-haiku-5-5';
 const MAX_TOKENS_HILFE = 1500;
@@ -38,7 +41,7 @@ const MAX_DATEI = 4718592;                  // je Datei, base64 (4,5 MB ≈ 3,3 
 const MAX_DATEIEN = 4;
 const BILD_TYPEN = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
 // Preise je Million Tokens in US-Dollar (Eingabe, Ausgabe, Cache lesen) für die Kostenschätzung
-const PREISE = ['claude-opus-5-5' => [4.0, 20.0, 0.2], 'claude-sonnet-5-5' => [2.0, 10.0, 0.2], 'claude-haiku-5-5' => [0.1, 0.5, 0.01]];
+const PREISE = ['claude-opus-5-6' => [4.0, 20.0, 0.2], 'claude-sonnet-5-6' => [2.0, 10.0, 0.1], 'claude-opus-5-5' => [4.0, 20.0, 0.2], 'claude-sonnet-5-5' => [2.0, 10.0, 0.1], 'claude-haiku-5-5' => [0.1, 0.5, 0.01]];
 const BETAS_ERLAUBT = '/^(server-side-fallback-2026-07-01)$/';
 
 header('Cache-Control: no-store');
@@ -330,8 +333,8 @@ function status(array $cfg, array $person): array
     return [
         'eingerichtet' => !empty($e['schluessel']),
         'aktiv' => !empty($e['schluessel']) && ($e['aktiv'] ?? true) !== false,
-        'modell' => $e['modell'] ?? 'claude-opus-5-5',
-        'modellName' => MODELLE[$e['modell'] ?? 'claude-opus-5-5'] ?? '',
+        'modell' => isset(MODELLE[$e['modell'] ?? '']) ? $e['modell'] : MODELL_STANDARD,
+        'modellName' => MODELLE[isset(MODELLE[$e['modell'] ?? '']) ? $e['modell'] : MODELL_STANDARD] ?? '',
         'aufwand' => $e['aufwand'] ?? 'medium',
         'modellHilfe' => isset(MODELLE[$e['modellHilfe'] ?? '']) ? $e['modellHilfe'] : MODELL_HILFE,
         'limitPerson' => (int) ($e['limitPerson'] ?? 150),
@@ -378,7 +381,7 @@ if ($aktion === 'einrichten') {
     }
     $neu = [
         'schluessel' => $schluessel !== '' ? $schluessel : ($alt['schluessel'] ?? ''),
-        'modell' => isset(MODELLE[$d['modell'] ?? '']) ? $d['modell'] : ($alt['modell'] ?? 'claude-opus-5-5'),
+        'modell' => isset(MODELLE[$d['modell'] ?? '']) ? $d['modell'] : ($alt['modell'] ?? MODELL_STANDARD),
         'aufwand' => in_array($d['aufwand'] ?? '', AUFWAND, true) ? $d['aufwand'] : ($alt['aufwand'] ?? 'medium'),
         'modellHilfe' => isset(MODELLE[$d['modellHilfe'] ?? '']) ? $d['modellHilfe'] : ($alt['modellHilfe'] ?? MODELL_HILFE),
         'limitPerson' => max(1, min(2000, (int) ($d['limitPerson'] ?? $alt['limitPerson'] ?? 150))),
@@ -436,7 +439,7 @@ $senden = json_decode($roh);
 // Webspace bestimmt Modell, Aufwand und Obergrenze. Fragen an Cleo (Kopf X-KI-Zweck: hilfe) gehen an das günstige
 // Modell für die Hilfe, ohne Werkzeuge und mit kurzer Antwort: Hilfetexte brauchen kein großes Modell.
 $hilfe = (string) ($_SERVER['HTTP_X_KI_ZWECK'] ?? '') === 'hilfe';
-$modell = $hilfe ? (isset(MODELLE[$e['modellHilfe'] ?? '']) ? $e['modellHilfe'] : MODELL_HILFE) : (isset(MODELLE[$e['modell'] ?? '']) ? $e['modell'] : 'claude-opus-5-5');
+$modell = $hilfe ? (isset(MODELLE[$e['modellHilfe'] ?? '']) ? $e['modellHilfe'] : MODELL_HILFE) : (isset(MODELLE[$e['modell'] ?? '']) ? $e['modell'] : MODELL_STANDARD);
 $senden->model = $modell;
 $senden->max_tokens = max(1, min($hilfe ? MAX_TOKENS_HILFE : MAX_TOKENS, (int) ($body['max_tokens'] ?? 4096)));
 if ($hilfe) {

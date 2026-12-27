@@ -1,6 +1,6 @@
 // Mattenwechsel: Tourvorschlag und Tour-Datenmodell (P8, rein rechnend, ohne Oberfläche; Tests: test/matten-tour.test.js).
 // Plan: docs/MATTENWECHSEL-PLAN.md, Abschnitte 4.2 (Tour-Schema), 4.4 (Routing), 5.1 (Ablauf) und Paket P8.
-// Die Oberfläche (Reihenfolge ziehen, Fahrer zuweisen, Freigabe) folgt mit P9; Routing: core/routing.js.
+// Oberfläche (Reihenfolge ziehen, Fahrer zuweisen, Freigabe): „Matten-Tourenplanung“ (ui/views/matten-planung.js); Routing: core/routing.js.
 //
 // Eine Datei je Tour: matten/touren/<Jahr>/<TourId>.json (tourFileName)
 //   { schema: 1, id (zufällig, tourId), date, driverId, driverName, driverEmail? (Kopie aus den Stammdaten: Fahrer lesen
