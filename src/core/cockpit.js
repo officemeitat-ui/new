@@ -14,9 +14,31 @@
 //  - überfällige Forderungen (Mahnungen vorbereiten)
 //  - viele Plus-Stunden im letzten Monat (Überstunden, Mehrarbeit)
 //  - Liquidität: der Kontostand fällt in den nächsten Wochen unter den Mindestbestand (core/liquiditaet.js)
+//  - Betrieb: offene Punkte aus „Zu erledigen“ der Bereiche Kunden (Reklamationen, Zufriedenheit), Qualität, Schäden,
+//    Lager und Einkauf, Geräte, Fuhrpark, Arbeitsschutz, Personal (Unterweisungen), Mattenbestand, Subunternehmer
+//    (BETRIEB_AREAS), je Bereich ein Eintrag mit Anzahl; Kachel „Betrieb“ mit der Summe
 // Ziele: Deckungsbeitrag laut Rentabilität (Ziel und Warnschwelle), Personalkostenquote COCKPIT_DEFAULTS.laborMax.
 
 export const COCKPIT_DEFAULTS = { laborMax: 65, plusHours: 20, unprofitableMonths: 3 }
+
+/** Quellen von „Zu erledigen“ (modals/todo.js registerTodo), die ins Cockpit kommen: Bereich, Ansicht, Stufe. */
+export const BETRIEB_AREAS = {
+  reklamationen: { area: 'Kunden', view: 'reklamationen', level: 'rot' },
+  zufriedenheit: { area: 'Kunden', view: 'zufriedenheit' },
+  qualitaet: { area: 'Qualität', view: 'qualitaet' },
+  schaeden: { area: 'Schäden', view: 'schaeden', level: 'rot' },
+  material: { area: 'Lager', view: 'material' },
+  einkauf: { area: 'Einkauf', view: 'einkauf' },
+  geraete: { area: 'Geräte', view: 'geraete' },
+  fahrzeuge: { area: 'Fuhrpark', view: 'fahrzeuge' },
+  reifen: { area: 'Fuhrpark', view: 'fahrzeuge' },
+  fahrtenbuch: { area: 'Fuhrpark', view: 'fahrzeuge' },
+  arbeitsschutz: { area: 'Arbeitsschutz', view: 'arbeitsschutz' },
+  arbeitsstoffe: { area: 'Arbeitsschutz', view: 'arbeitsschutz' },
+  unterweisungen: { area: 'Personal', view: 'unterweisungen' },
+  'matten-bestand': { area: 'Mattenservice', view: 'mw-bestand' },
+  subunternehmer: { area: 'Subunternehmer', view: 'subunternehmer' },
+}
 
 const r2 = (n) => Math.round((Number(n) || 0) * 100) / 100
 const sum = (list, f) => list.reduce((s, x) => s + (Number(f(x)) || 0), 0)
@@ -56,9 +78,10 @@ export function unprofitableObjects(margins = [], { target = 25, warn = 10, n = 
  * sehen darf): revenue [{ key, net }] der letzten zwei ganzen Monate; margins [{ key, rows }] (kpi.contribution je Monat,
  * älteste zuerst); rent { target, warn }; aging (kpi.aging); contracts { due: priceAdjustDue (core/vertraege.js), reminders: contractReminders };
  * shortage [{ key (Montag), open (Einsätze), missing (Minuten), scheduled }]; plus { key, rows: [{ employee, saldo }] };
- * names: { object(id), contract(c) }; liquidity { firstBelow: { from, kw, balance }, minBalance } (core/liquiditaet.js).
+ * names: { object(id), contract(c) }; liquidity { firstBelow: { from, kw, balance }, minBalance } (core/liquiditaet.js);
+ * betrieb [{ id (Quelle in „Zu erledigen“), title, count }] (nur Quellen aus BETRIEB_AREAS zählen).
  */
-export function cockpit({ revenue = null, margins = null, rent = { target: 25, warn: 10 }, laborMax = COCKPIT_DEFAULTS.laborMax, aging = null, contracts = null, shortage = null, plus = null, plusLimit = COCKPIT_DEFAULTS.plusHours, names = {}, liquidity = null } = {}) {
+export function cockpit({ revenue = null, margins = null, rent = { target: 25, warn: 10 }, laborMax = COCKPIT_DEFAULTS.laborMax, aging = null, contracts = null, shortage = null, plus = null, plusLimit = COCKPIT_DEFAULTS.plusHours, names = {}, liquidity = null, betrieb = null } = {}) {
   const objName = names.object || ((id) => id)
   const tiles = []
   const items = []
@@ -116,6 +139,18 @@ export function cockpit({ revenue = null, margins = null, rent = { target: 25, w
   // Liquidität: erste Woche unter dem Mindestbestand
   const fb = liquidity?.firstBelow
   if (fb) items.push({ id: `liq:${fb.from}`, level: 'rot', area: 'Finanzen', title: `Liquidität: ab KW ${fb.kw.week} unter dem Mindestbestand`, text: `Kontostand dann ${euro(fb.balance)} (Mindestbestand ${euro(liquidity.minBalance || 0)}). Forderungen einholen, Zahlungen planen oder Ausgaben verschieben.`, amount: r2((liquidity.minBalance || 0) - fb.balance), action: { view: 'liquiditaet' } })
+  // Betrieb: offene Punkte der Bereiche (Zu erledigen)
+  if (betrieb) {
+    const rows = betrieb.filter((b) => BETRIEB_AREAS[b.id] && b.count > 0)
+    const total = sum(rows, (b) => b.count)
+    const urgent = rows.some((b) => BETRIEB_AREAS[b.id].level === 'rot')
+    const areas = [...new Set(rows.map((b) => BETRIEB_AREAS[b.id].area))]
+    if (total) tiles.push({ id: 'betrieb', label: 'Offene Punkte im Betrieb', value: String(total), sub: areas.slice(0, 3).join(', ') + (areas.length > 3 ? ' …' : ''), level: urgent ? 'rot' : 'gelb', todo: true })
+    for (const b of rows) {
+      const a = BETRIEB_AREAS[b.id]
+      items.push({ id: `betrieb:${b.id}:${b.count}`, level: a.level || 'gelb', area: a.area, title: `${b.title}: ${b.count} ${b.count === 1 ? 'offener Punkt' : 'offene Punkte'}`, text: 'Einzelheiten unter „Zu erledigen“ bzw. im Bereich.', amount: 0, action: { view: a.view } })
+    }
+  }
   const rank = { rot: 0, gelb: 1 }
   items.sort((a, b) => rank[a.level] - rank[b.level] || (b.amount || 0) - (a.amount || 0) || a.title.localeCompare(b.title, 'de'))
   return { tiles, items }

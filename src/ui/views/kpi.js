@@ -26,6 +26,7 @@ import { fmtAvg, fmtNps, fmtRate, history as kzHistory, periodShort, scopeObject
 import { buildTimesheet, summarizeDays } from '../../core/timesheet.js'
 import { app, computeRange, ensureRange, ensureView, registerActions, registerView, render, seesAbsenceReasons, stampMemo } from '../context.js'
 import { barList, columnChart, legend, lineChart, sparkline, tableView } from '../kpi-charts.js'
+import { todoOrLast } from '../modals/todo.js'
 import { esc } from '../shared.js'
 import { kpiAvailable, kpiHooks, rentAvailable } from './lazy.js'
 
@@ -102,6 +103,8 @@ function buildCockpit(today = todayISO()) {
     const employees = (r.ctx.employees || []).filter((e) => employedOn(e, m.to))
     input.plus = { key: m.key, rows: employees.map((emp) => ({ employee: emp, saldo: summarizeDays(mondaysIn(m.from, m.to).flatMap((w) => buildTimesheet(r.ctx, emp, w, r.instances, r.state).days).filter((d) => d.date >= m.from && d.date <= m.to)).ist - sollMinutes(emp, m.from, m.to) })) }
   }
+  // Betrieb: offene Punkte je Bereich aus „Zu erledigen“ (nur, was die Rolle dort erledigen darf; letzter Stand, rechnet im Hintergrund)
+  input.betrieb = (todoOrLast().extra || []).map((x) => ({ id: x.source.id, title: x.source.title, count: x.items.length }))
   return cockpit(input)
 }
 
@@ -119,10 +122,23 @@ export async function cockpitNow() {
 /** Ziel eines Eintrags: Ansicht und Teile der Oberfläche (z. B. Reiter der Fakturierung, Woche). */
 const ckTarget = (a) => `data-view="${esc(a.view)}" data-patch="${esc(JSON.stringify(a.data || {}))}"`
 
+/** Was das Cockpit sucht – nur die Teile, die die Rolle sieht (ohne Fakturierung keine Finanzthemen). */
+function cockpitNote() {
+  const fin = sees('fakturierung')
+  const parts = [
+    ...(fin && sees('auswertung') ? ['Objekte unter dem Deckungsbeitrag', 'Personalkosten über dem Ziel'] : []),
+    ...(fin ? ['Verträge mit fälliger Preisanpassung und Fristen', 'überfällige Forderungen'] : []),
+    ...(sees('planung') ? ['offene Einsätze der nächsten zwei Wochen'] : []),
+    ...(sees('auswertung') || sees('planung') ? ['viele Plus-Stunden'] : []),
+    'offene Punkte im Betrieb (Reklamationen, Qualität, Schäden, Lager, Geräte, Fuhrpark, Arbeitsschutz)',
+  ]
+  return `Die App sucht selbst: ${parts.join(', ')}.${fin ? ' Zahlen laut Plan und Fakturierung; Stundensatz aus der Kalkulation.' : ''} Cleo kennt dieselbe Liste („Was ist zu tun?“).`
+}
+
 function cockpitSection(ck) {
   if (!ck || (!ck.tiles.length && !ck.items.length)) return ''
   const tilesHtml = ck.tiles
-    .map((t) => `<button class="kpi-tile ck-tile ${t.level ? `ck-${t.level}` : ''}" data-action="view" data-view="${esc(t.view)}" title="Öffnen: ${esc(t.label)}"><span class="kpi-tile-label">${esc(t.label)}</span><span class="kpi-tile-main"><span class="kpi-tile-value">${esc(t.value)}</span></span><span class="kpi-tile-sub muted">${esc(t.sub)}</span></button>`)
+    .map((t) => `<button class="kpi-tile ck-tile ${t.level ? `ck-${t.level}` : ''}" ${t.todo ? 'data-action="open-todo"' : `data-action="view" data-view="${esc(t.view)}"`} title="Öffnen: ${esc(t.label)}"><span class="kpi-tile-label">${esc(t.label)}</span><span class="kpi-tile-main"><span class="kpi-tile-value">${esc(t.value)}</span></span><span class="kpi-tile-sub muted">${esc(t.sub)}</span></button>`)
     .join('')
   const all = !!app.ui.ckAll
   const shown = all ? ck.items : ck.items.slice(0, 6)
@@ -132,7 +148,7 @@ function cockpitSection(ck) {
   const more = ck.items.length > 6 ? `<button class="btn small ghost" data-action="ck-all">${all ? 'Weniger zeigen' : `Alle ${ck.items.length} zeigen`}</button>` : ''
   return `<section class="ck" aria-label="Cockpit"><h3>Cockpit</h3>${tilesHtml ? `<div class="kpi-tiles ck-tiles">${tilesHtml}</div>` : ''}
     <h3>Handlungsbedarf${ck.items.length ? ` (${ck.items.length})` : ''}</h3>${list ? `<ul class="ck-list">${list}</ul>${more}` : '<p class="muted">Kein Handlungsbedarf erkannt.</p>'}
-    <p class="note">Die App sucht selbst: Objekte unter dem Deckungsbeitrag, Personalkosten über dem Ziel, Verträge mit fälliger Preisanpassung und Fristen, offene Einsätze der nächsten zwei Wochen, überfällige Forderungen, viele Plus-Stunden. Zahlen laut Plan und Fakturierung; Stundensatz aus der Kalkulation. Cleo kennt dieselbe Liste („Was ist zu tun?“).</p></section>`
+    <p class="note">${cockpitNote()}</p></section>`
 }
 
 // ---------------------------------------------------------------- Berechnung (je Datenstand gemerkt)

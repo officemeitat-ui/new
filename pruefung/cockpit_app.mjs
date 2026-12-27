@@ -1,6 +1,7 @@
 // Geschäftsführer-Cockpit oben in „Kennzahlen“ (core/cockpit.js) im SharePoint-Betrieb (Graph-Attrappe) mit den Demo-Daten
 // und einem alten Vertrag mit Wertsicherung (letzte Anpassung vor über 12 Monaten):
-//  1. Kacheln: Umsatz letzter Monat, Personalkostenquote (ohne Einteilung „–“), unrentable Objekte, offene Forderungen.
+//  1. Kacheln: Umsatz letzter Monat, Personalkostenquote (ohne Einteilung „–“), unrentable Objekte, offene Forderungen,
+//     offene Punkte im Betrieb (aus „Zu erledigen“).
 //  2. Handlungsbedarf: überfällige Forderungen, Preisanpassung des alten Vertrags; „Öffnen“ führt in die Fakturierung
 //     (Reiter Offene Posten bzw. Verträge).
 //  3. Cleo: Werkzeug „handlungsbedarf_abfragen“ liefert dieselbe Liste (ohne Namen von Mitarbeitenden).
@@ -28,8 +29,10 @@ try {
 
   // ------------------------------------------------ 1. Kacheln
   await O.page.waitForSelector('main .ck .ck-tile', { timeout: 30000 })
+  // „Zu erledigen“ rechnet im Hintergrund: die Kachel „Offene Punkte im Betrieb“ kommt danach dazu
+  await O.waitFor(async () => (await O.page.$$('main .ck .ck-tile')).length >= 5, 20000)
   const tiles = await O.page.$$eval('main .ck .ck-tile .kpi-tile-label', (els) => els.map((e) => e.textContent))
-  check('Vier Kacheln', tiles.join('|') === 'Umsatz letzter Monat|Personalkostenquote|Unrentable Objekte|Offene Forderungen', tiles.join('|'))
+  check('Kacheln: Finanzen und Betrieb', tiles.join('|') === 'Umsatz letzter Monat|Personalkostenquote|Unrentable Objekte|Offene Forderungen|Offene Punkte im Betrieb', tiles.join('|'))
   check('Personalkostenquote ohne Einteilung: „–“', /Personalkostenquote\s*–\s*keine eingeteilten Stunden/.test(await O.text('main .ck-tiles')), await O.text('main .ck-tiles'))
 
   // ------------------------------------------------ 2. Handlungsbedarf
@@ -39,7 +42,7 @@ try {
   check('Handlungsbedarf: überfällige Forderungen', /überfällig \(\d+ Rechnung/.test(ck), ck.slice(0, 600))
   check('Handlungsbedarf: Preisanpassung des alten Vertrags', /Preisanpassung möglich: V-2024-099/.test(ck) && /Letzte Anpassung 02\/2025/.test(ck), ck.slice(0, 900))
   await O.page.click('main .ck-item:has-text("Preisanpassung möglich: V-2024-099") [data-action="ck-go"]')
-  check('„Öffnen“ → Fakturierung, Reiter Verträge', !!(await O.waitFor(async () => (await O.page.evaluate(async () => { const c = await import('/src/ui/context.js'); return c.app.ui.view === 'fakturierung' && c.app.ui.fakTab === 'vertraege' })) && /V-2024-099/.test(await O.text('main')), 15000)))
+  check('„Öffnen“ → Fakturierung, Reiter Verträge', !!(await O.waitFor(async () => (await O.page.evaluate(async () => { const c = await import('/src/ui/context.js'); return c.app.ui.view === 'fakturierung' && c.app.ui.fakTab === 'vertraege' })) && /V-2024-099/.test(await O.text('main')), 15000)), await O.page.evaluate(async () => { const c = await import('/src/ui/context.js'); return `${c.app.ui.view} ${c.app.ui.fakTab} ${document.querySelector('main')?.innerText.slice(0, 200)}` }))
   await O.view('kennzahlen')
   await O.page.waitForSelector('main .ck .ck-item')
 
@@ -50,7 +53,7 @@ try {
     const tool = reg.availableTools().find((t) => t.name === 'handlungsbedarf_abfragen')
     return tool ? await tool.run({}) : null
   })
-  check('Cleo: Werkzeug „handlungsbedarf_abfragen“ mit derselben Liste', !!cleo && cleo.kacheln.length === 4 && cleo.handlungsbedarf.some((h) => /Preisanpassung möglich: V-2024-099/.test(h.titel) && h.ansicht === 'fakturierung'), JSON.stringify(cleo).slice(0, 400))
+  check('Cleo: Werkzeug „handlungsbedarf_abfragen“ mit derselben Liste', !!cleo && cleo.kacheln.length === 5 && cleo.handlungsbedarf.some((h) => /Preisanpassung möglich: V-2024-099/.test(h.titel) && h.ansicht === 'fakturierung'), JSON.stringify(cleo).slice(0, 400))
 
   // ------------------------------------------------ 4. Handy, Objektleitung
   await O.page.setViewportSize({ width: 390, height: 844 })

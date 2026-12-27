@@ -96,3 +96,18 @@ test('Cockpit: Liquidität unter dem Mindestbestand ist dringend', () => {
   assert.equal(r.items[0].amount, 6000)
   assert.deepEqual(cockpit({ liquidity: { firstBelow: null, minBalance: 10000 } }).items, [])
 })
+
+test('Cockpit: offene Punkte im Betrieb je Bereich, Kachel mit Summe, nur bekannte Quellen', async () => {
+  const { cockpit, BETRIEB_AREAS } = await import('../src/core/cockpit.js')
+  const r = cockpit({ betrieb: [{ id: 'reklamationen', title: 'Reklamationen', count: 2 }, { id: 'material', title: 'Lager', count: 3 }, { id: 'chat', title: 'Chat', count: 5 }, { id: 'geraete', title: 'Geräte', count: 0 }] })
+  const tile = r.tiles.find((t) => t.id === 'betrieb')
+  assert.equal(tile.value, '5')
+  assert.equal(tile.level, 'rot', 'Reklamationen sind dringend')
+  assert.equal(tile.todo, true)
+  assert.match(tile.sub, /Kunden/)
+  assert.deepEqual(r.items.map((i) => i.action.view), ['reklamationen', 'material'])
+  assert.equal(r.items[0].level, 'rot')
+  assert.match(r.items[1].title, /Lager: 3 offene Punkte/)
+  for (const a of Object.values(BETRIEB_AREAS)) assert.ok(a.area && a.view)
+  assert.equal(cockpit({ betrieb: [] }).tiles.length, 0, 'ohne offene Punkte keine Kachel')
+})
