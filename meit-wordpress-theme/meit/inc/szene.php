@@ -188,6 +188,18 @@ function meit_szenen() {
 				),
 				'art'     => 'meit_sz_art_m365',
 			),
+			'ki'           => array(
+				'name'    => 'KI im Betrieb',
+				'eyebrow' => 'So führen wir KI ein',
+				'title'   => 'Zuerst Ordnung, dann der Assistent',
+				'steps'   => array(
+					array( 'Zugriffe prüfen', 'Wer sieht heute welche Ordner? Wir suchen zu weite Freigaben, bevor eine KI darin nachschlägt.' ),
+					array( 'Aufräumen und Regeln festlegen', 'Was zu weit offen ist, sperren wir. Dann schreiben wir mit Ihnen auf, was in die KI darf und was nicht.' ),
+					array( 'Einrichten und einschulen', 'Wir richten Firmenkonten und Lizenzen ein. Ihr Team übt mit Beispielen aus dem eigenen Alltag.' ),
+					array( 'Nutzen und prüfen', 'Die KI schreibt den Entwurf, ein Mensch liest drüber. Erst dann geht etwas hinaus.' ),
+				),
+				'art'     => 'meit_sz_art_ki',
+			),
 			'firewall'     => array(
 				'name'    => 'Firewall & IT-Security',
 				'eyebrow' => 'So schützt die Firewall',
@@ -459,6 +471,65 @@ function meit_sz_art_m365() {
 	// Schritt 4: eigenes Backup.
 	$o .= meit_sz_g( 's4', meit_sz_wire( 'M338 212V230' ) . meit_sz_pkt( 338, 208, 0, 22, 0, '', 1.4 ) );
 	$o .= meit_sz_g( 's4 sz-pop h4', meit_sz_node( 268, 230, 140, 60, 'backup', 'Backup', 'Mail & Dateien' ), '--sd:.15s' );
+	return $o;
+}
+
+/* ---------- KI im Betrieb ---------- */
+
+function meit_sz_art_ki() {
+	// Links: Ordner im Firmenlaufwerk. Schritt 1 zeigt zu weite Freigaben, ab Schritt 2 sind sie geschlossen.
+	$o    = '<g class="h1"><g transform="translate(14 14)"><rect class="sz-card" width="184" height="184" rx="14"/><rect class="sz-tile" x="10" y="10" width="28" height="28" rx="8"/>' . meit_sz_ico( 'layers', 15, 15, 18 ) . meit_sz_t( 46, 24, 'Ihre Ordner' ) . meit_sz_t( 46, 38, 'Wer sieht was?', 'sz-sub' ) . '</g></g>';
+	$rows = array(
+		array( 'Angebote', true ),
+		array( 'Projekte', true ),
+		array( 'Löhne', false ),
+		array( 'Verträge', false ),
+	);
+	foreach ( $rows as $i => $r ) {
+		$y  = 80 + $i * 31;
+		$o .= meit_sz_t( 28, $y + 4, $r[0], 'sz-sub sz-sub--ink' );
+		if ( $i < 3 ) {
+			$o .= '<path class="sz-rule" d="M28 ' . ( $y + 15.5 ) . 'H184"/>';
+		}
+		if ( $r[1] ) {
+			$o .= meit_sz_t( 166, $y + 4, 'Team', 'sz-sub', 'end' ) . '<circle class="sz-dot sz-dot--ok" cx="180" cy="' . $y . '" r="5"/>';
+		} else {
+			$o .= meit_sz_g( 'o1', meit_sz_t( 166, $y + 4, 'alle', 'sz-sub', 'end' ) . '<circle class="sz-dot sz-dot--bad" cx="180" cy="' . $y . '" r="5"/>' );
+			$o .= meit_sz_g( 's2 sz-pop', meit_sz_t( 166, $y + 4, 'Büro', 'sz-sub', 'end' ) . '<circle class="sz-dot sz-dot--ok" cx="180" cy="' . $y . '" r="5"/>', '--sd:' . ( 0.2 + ( $i - 2 ) * 0.25 ) . 's' );
+		}
+	}
+
+	// Schritt 1: Fragen, die vorher geklärt gehören.
+	foreach ( array( 'Alte Freigaben?', 'Wer braucht was?', 'Links für „Jeden“?' ) as $i => $q ) {
+		$o .= meit_sz_g( 'o1 sz-pop', meit_sz_pill( 309, 46 + $i * 46, $q, 'sz-pill--a' ), '--sd:' . ( 0.2 + $i * 0.2 ) . 's' );
+	}
+
+	// Schritt 2: die Regeln fürs Team.
+	$c1    = '<g transform="translate(212 14)"><rect class="sz-card" width="194" height="112" rx="14"/><rect class="sz-tile" x="10" y="10" width="28" height="28" rx="8"/>' . meit_sz_ico( 'file-check', 15, 15, 18 ) . meit_sz_t( 46, 29, 'Regeln fürs Team' );
+	$rules = array(
+		array( 'Textentwürfe', 'ok', 'ja' ),
+		array( 'Kundendaten', 'warn', 'klären' ),
+		array( 'Passwörter', 'bad', 'nie' ),
+	);
+	foreach ( $rules as $i => $r ) {
+		$y   = 56 + $i * 20;
+		$c1 .= meit_sz_t( 14, $y + 4, $r[0], 'sz-sub sz-sub--ink' ) . meit_sz_t( 164, $y + 4, $r[2], 'sz-sub', 'end' ) . '<circle class="sz-dot sz-dot--' . $r[1] . '" cx="177" cy="' . $y . '" r="5"/>';
+	}
+	$o .= meit_sz_g( 's2 sz-pop h2', $c1 . '</g>', '--sd:.3s' );
+
+	// Schritt 3: der Assistent im Firmenkonto.
+	$o .= meit_sz_g( 's3', meit_sz_wire( 'M198 168H212' ) . meit_sz_wire( 'M309 126V140' ) );
+	$o .= meit_sz_g( 's3 sz-pop h3', meit_sz_node( 212, 140, 194, 58, 'message', 'KI-Assistent', 'im Firmenkonto' ) );
+
+	// Schritt 4: Entwurf von der KI, Freigabe durch einen Menschen.
+	$c2 = '<g transform="translate(14 216)"><rect class="sz-card" width="392" height="86" rx="14"/>' . meit_sz_t( 16, 25, 'Entwurf' );
+	foreach ( array( 150, 172, 118 ) as $i => $w ) {
+		$c2 .= '<rect class="sz-track" x="16" y="' . ( 36 + $i * 14 ) . '" width="' . $w . '" height="7" rx="3.5"/><rect class="sz-fill sz-fill--grow" x="16" y="' . ( 36 + $i * 14 ) . '" width="' . $w . '" height="7" rx="3.5" style="animation-delay:' . ( 0.2 + $i * 0.3 ) . 's"/>';
+	}
+	$c2 .= '<rect class="sz-tile" x="214" y="29" width="28" height="28" rx="8"/>' . meit_sz_ico( 'user', 219, 34, 18 ) . meit_sz_t( 250, 41, 'Sie lesen drüber' ) . meit_sz_t( 250, 56, 'dann geht es hinaus', 'sz-sub' ) . '</g>';
+	$o  .= meit_sz_g( 's4 sz-pop h4', $c2 );
+	$o  .= meit_sz_g( 's4', meit_sz_wire( 'M309 198V216' ) );
+	$o  .= meit_sz_g( 's4 sz-pop', meit_sz_ok( 388, 234, 9 ), '--sd:1.1s' );
 	return $o;
 }
 

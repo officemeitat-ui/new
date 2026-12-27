@@ -558,6 +558,7 @@ function meit_service_catalog() {
 		'securepoint-firewall-it-security'         => array( 'Firewall & IT-Security', 'shield', 'Securepoint-Firewalls, Virenschutz, E-Mail-Sicherheit und Awareness-Schulungen.' ),
 		'cloud-backup-disaster-recovery'           => array( 'Cloud Backup & Disaster Recovery', 'backup', 'Mehrstufige Sicherung mit Kopie außer Haus und getesteter Wiederherstellung.' ),
 		'windows-server-office-365'                => array( 'Windows Server & Microsoft 365', 'server', 'Einrichtung, Migration und Betreuung von Server, E-Mail, Teams und SharePoint.' ),
+		'ki-im-betrieb'                            => array( 'KI im Betrieb', 'message', 'Copilot oder ChatGPT im Firmenalltag: Rechte aufräumen, Regeln festlegen, einrichten, einschulen.' ),
 		'netzwerk-wlan-loesungen'                  => array( 'Netzwerk & WLAN', 'network', 'Strukturierte Netzwerke, VLANs und WLAN, das auch unter Last stabil bleibt.' ),
 		'virtualisierung'                          => array( 'Virtualisierung', 'cpu', 'Mehrere Server auf einer Maschine: weniger Hardware, schnellere Wiederherstellung.' ),
 		'voip-video-kommunikation'                 => array( 'VoIP & Video', 'phone', 'Telefonanlage aus der Cloud, Softphones und Anbindung an Microsoft Teams.' ),
@@ -581,7 +582,7 @@ function meit_service_catalog() {
  * @return string
  */
 function meit_biglist_default() {
-	return 'edr-mdr-soc, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen';
+	return 'edr-mdr-soc, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, ki-im-betrieb, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen';
 }
 
 /**

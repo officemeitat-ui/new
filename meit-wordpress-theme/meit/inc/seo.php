@@ -502,7 +502,7 @@ function meit_schema_graph() {
 		'openingHoursSpecification' => $hours,
 		'areaServed'                => $areas,
 		'hasMap'                    => meit_opt( 'maps_url' ),
-		'knowsAbout'                => array( 'IT-Betreuung', 'Managed Services', 'IT-Sicherheit', 'Endpoint Detection and Response (EDR)', 'Managed Detection and Response (MDR)', 'Security Operations Center (SOC)', 'Microsoft 365', 'Windows Server', 'Firewall', 'Backup und Disaster Recovery', 'Netzwerk und WLAN', 'VoIP' ),
+		'knowsAbout'                => array( 'IT-Betreuung', 'Managed Services', 'IT-Sicherheit', 'Endpoint Detection and Response (EDR)', 'Managed Detection and Response (MDR)', 'Security Operations Center (SOC)', 'Microsoft 365', 'Einführung von KI im Betrieb (Microsoft 365 Copilot, ChatGPT)', 'Windows Server', 'Firewall', 'Backup und Disaster Recovery', 'Netzwerk und WLAN', 'VoIP' ),
 	);
 	if ( meit_opt( 'geo_lat' ) && meit_opt( 'geo_lng' ) ) {
 		$local['geo'] = array(
@@ -912,7 +912,7 @@ add_action(
 function meit_llms_groups() {
 	$tools  = function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array();
 	$groups = array(
-		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
+		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'ki-im-betrieb', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
 		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
 		'Kostenlose Selbsttests und Werkzeuge (ohne Anmeldung)' => array_merge( array( 'it-sicherheit-testen' ), $tools, array( 'sicherheitswarnungen' ) ),
 		'Wissen'                     => array( 'it-lexikon' ),
@@ -938,7 +938,7 @@ function meit_llms_txt() {
 	$lines   = array();
 	$lines[] = '# ' . meit_opt( 'company' ) . ' – IT-Betreuung in ' . meit_opt( 'city' ) . ', Salzburg und im Tennengau';
 	$lines[] = '';
-	$lines[] = '> ' . meit_opt( 'company' ) . ' ist ein IT-Dienstleister mit Sitz in ' . meit_address_line() . ' (Österreich), gegründet ' . meit_opt( 'founding_year' ) . ' von ' . meit_opt( 'founder' ) . '. Betreut werden kleine und mittlere Unternehmen, Ordinationen und Privatkunden in Hallein, der Stadt Salzburg und im Tennengau: laufende IT-Betreuung, IT-Sicherheit (Firewall, EDR, MDR, SOC), Backup, Microsoft 365, Server, Netzwerk, Telefonie.';
+	$lines[] = '> ' . meit_opt( 'company' ) . ' ist ein IT-Dienstleister mit Sitz in ' . meit_address_line() . ' (Österreich), gegründet ' . meit_opt( 'founding_year' ) . ' von ' . meit_opt( 'founder' ) . '. Betreut werden kleine und mittlere Unternehmen, Ordinationen und Privatkunden in Hallein, der Stadt Salzburg und im Tennengau: laufende IT-Betreuung, IT-Sicherheit (Firewall, EDR, MDR, SOC), Backup, Microsoft 365, Einführung von KI im Betrieb, Server, Netzwerk, Telefonie.';
 	$lines[] = '';
 	$lines[] = '- Telefon: ' . meit_opt( 'phone' );
 	$lines[] = '- E-Mail: ' . meit_opt( 'email' );

@@ -295,7 +295,7 @@
 		function (props) {
 			return el(c.TextareaControl, {
 				label: 'Seiten (Titelform/Slugs, mit Komma getrennt)',
-				help: 'Leer = Standardauswahl. Beispiele: edr-mdr-soc, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen, it-fuer-ordinationen, neugruender, pc-laptop-service',
+				help: 'Leer = Standardauswahl. Beispiele: edr-mdr-soc, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, ki-im-betrieb, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen, it-fuer-ordinationen, neugruender, pc-laptop-service',
 				value: props.attributes.slugs,
 				onChange: function (v) { props.setAttributes({ slugs: v }); }
 			});

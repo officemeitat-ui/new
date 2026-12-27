@@ -34,6 +34,7 @@ function meit_menu_structure() {
 					'url'      => '#',
 					'children' => array(
 						array( 'slug' => 'services', 'title' => 'Alle Dienstleistungen', 'classes' => 'icon-layers', 'desc' => 'Laufende IT-Betreuung aus einer Hand' ),
+						array( 'slug' => 'ki-im-betrieb', 'title' => 'KI im Betrieb', 'classes' => 'icon-message badge-neu', 'desc' => 'Copilot & ChatGPT richtig einführen' ),
 						array( 'slug' => 'it-fuer-ordinationen', 'title' => 'Ordinationen & Praxen', 'classes' => 'icon-stethoscope', 'desc' => 'Praxis-IT ohne Stillstand' ),
 						array( 'slug' => 'neugruender', 'title' => 'Neugründer & Start-ups', 'classes' => 'icon-rocket', 'desc' => 'Vom ersten Tag an professionell' ),
 						array( 'slug' => 'ratgeber', 'title' => 'IT-Ratgeber', 'classes' => 'icon-graduation', 'desc' => 'Praxistipps zu Sicherheit, Backup & M365' ),
@@ -153,6 +154,7 @@ function meit_footer_structure( $location ) {
 		array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security' ),
 		array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery' ),
 		array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365' ),
+		array( 'slug' => 'ki-im-betrieb', 'title' => 'KI im Betrieb' ),
 		array( 'slug' => 'netzwerk-wlan-loesungen', 'title' => 'Netzwerk & WLAN' ),
 		array( 'slug' => 'it-risikoanalyse-fuer-unternehmen', 'title' => 'IT-Risikoanalyse' ),
 		array( 'slug' => 'hardware-verkauf', 'title' => 'Hardware-Verkauf' ),

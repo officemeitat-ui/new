@@ -102,6 +102,13 @@ function meit_content_glossary() {
 			'link'  => 'windows-server-office-365',
 			'tip'   => false,
 		),
+		'copilot'                      => array(
+			'title' => 'Copilot',
+			'also'  => 'Microsoft 365 Copilot, Microsoft Copilot, Copilot Chat',
+			'short' => 'Der KI-Assistent von Microsoft. Er schreibt Entwürfe, fasst Texte zusammen und beantwortet Fragen, je nach Lizenz auch zu den eigenen Mails und Dateien.',
+			'text'  => 'Copilot zeigt laut Microsoft nur Firmendaten an, für die der jeweilige Benutzer mindestens Leserechte hat. Sind Ordner zu weit freigegeben, findet er deshalb auch Dinge, die nicht für alle gedacht waren. Vor der Einführung gehören die Zugriffsrechte in SharePoint, OneDrive und Teams aufgeräumt.',
+			'link'  => 'ki-im-betrieb',
+		),
 		'cve'                          => array(
 			'title' => 'CVE',
 			'also'  => 'CVE-Nummer, Common Vulnerabilities and Exposures',
@@ -235,6 +242,13 @@ function meit_content_glossary() {
 			'text'  => 'Gäste, Kunden und private Handys sehen darin weder Rechner noch Drucker oder Freigaben. Auch das Gäste-WLAN braucht ein Passwort und laut BSI mindestens WPA2, besser WPA3. In kleinen Netzen eignet es sich ersatzweise auch für vernetzte Geräte wie Kameras oder Smart-TVs.',
 			'link'  => 'netzwerk-check',
 		),
+		'halluzination'                => array(
+			'title' => 'Halluzination (KI)',
+			'also'  => 'Halluzination, Halluzinationen, KI-Halluzination',
+			'short' => 'Eine KI gibt eine falsche oder erfundene Antwort, die trotzdem überzeugend klingt.',
+			'text'  => 'Ein Sprachmodell hängt Wort an Wort und nimmt dabei, was am wahrscheinlichsten passt. Ob die Aussage stimmt, prüft es dabei nicht verlässlich. So entstehen falsche Zahlen, erfundene Paragrafen oder Quellen, die es nicht gibt. Darum liest immer ein Mensch drüber, bevor ein KI-Text zum Kunden geht.',
+			'link'  => 'ki-im-betrieb',
+		),
 		'hsts'                         => array(
 			'title' => 'HSTS',
 			'also'  => 'HTTP Strict Transport Security, Strict-Transport-Security',
@@ -269,6 +283,21 @@ function meit_content_glossary() {
 			'short' => 'Ein neues Betriebssystem wird über das bestehende installiert. Programme, Einstellungen und Daten bleiben dabei erhalten.',
 			'text'  => "Das spart die Neuinstallation, übernimmt aber auch alles, was sich über die Jahre angesammelt hat. Bei Windows-PCs ist das der übliche Weg von Windows 10 auf Windows 11. Bei Windows Server lassen sich laut Microsoft seit Version 2025 bis zu vier Versionen auf einmal überspringen. Für Domänencontroller und bei neuer Hardware empfiehlt Microsoft dagegen die frische Installation mit anschließendem Umzug.\n\nVor jedem In-Place-Upgrade gehört ein vollständiges, getestetes Backup angelegt.",
 			'link'  => 'post:windows-server-2016-support-ende',
+		),
+		'ki'                           => array(
+			'title' => 'KI (Künstliche Intelligenz)',
+			'also'  => 'KI, Künstliche Intelligenz, Artificial Intelligence, AI',
+			'short' => 'Software, die Aufgaben übernimmt, für die man sonst menschliches Denken braucht, etwa Texte schreiben, Bilder erkennen oder Muster in Daten finden.',
+			'text'  => 'Im Büro sind damit heute meistens Programme wie Copilot oder ChatGPT gemeint, die auf eine Eingabe hin Texte, Bilder oder Zusammenfassungen erstellen. In der IT-Sicherheit hilft KI schon länger dabei, ungewöhnliches Verhalten auf Geräten zu erkennen.',
+			'link'  => 'ki-im-betrieb',
+			'tip'   => false,
+		),
+		'ki-kompetenz'                 => array(
+			'title' => 'KI-Kompetenz',
+			'also'  => 'AI Literacy',
+			'short' => 'Das Wissen, das man braucht, um KI sinnvoll und sicher einzusetzen: was sie kann, wo sie sich irrt und welche Daten nicht hineingehören.',
+			'text'  => 'Die KI-Verordnung der EU verlangt seit Februar 2025, dass Betriebe die KI-Kompetenz ihres Personals fördern, auch wenn sie KI nur einsetzen. Ein bestimmtes Niveau müssen sie seit der Änderung im Juli 2026 nicht garantieren. In der Praxis helfen klare Regeln und eine Einschulung mit Beispielen aus dem eigenen Betrieb.',
+			'link'  => 'ki-im-betrieb',
 		),
 		'malware'                      => array(
 			'title' => 'Malware',
@@ -382,6 +411,13 @@ function meit_content_glossary() {
 			'text'  => 'Phishing-Mails geben sich etwa als Bank, Paketdienst, Microsoft oder als eigener Chef aus und erzeugen Zeitdruck: Konto gesperrt, Rechnung offen, dringend zahlen. Wer auf den Link klickt, landet auf einer gefälschten Anmeldeseite. Schutz bieten ein guter E-Mail-Filter, die Zwei-Faktor-Anmeldung und vor allem Mitarbeitende, die die typischen Anzeichen kennen.',
 			'link'  => 'post:phishing-erkennen',
 		),
+		'prompt'                       => array(
+			'title' => 'Prompt',
+			'also'  => 'Prompts',
+			'short' => 'Die Eingabe, mit der man einer KI sagt, was sie tun soll.',
+			'text'  => 'Je genauer der Prompt, desto brauchbarer die Antwort. Es hilft, den Zweck, den Empfänger, die gewünschte Länge und ein Beispiel anzugeben. Passwörter und vertrauliche Kundendaten haben in einem Prompt nichts verloren.',
+			'link'  => 'ki-im-betrieb',
+		),
 		'raid'                         => array(
 			'title' => 'RAID',
 			'also'  => 'RAID-Verbund',
@@ -465,6 +501,13 @@ function meit_content_glossary() {
 			'short' => 'Angriffe, die nicht die Technik, sondern Menschen austricksen: mit Hilfsbereitschaft, Zeitdruck oder vorgetäuschter Autorität.',
 			'text'  => 'Ein Anruf vom angeblichen IT-Support, der kurz das Passwort braucht. Eine E-Mail vom Chef, der dringend eine Zahlung will. Ein USB-Stick, der auf dem Parkplatz liegt. Phishing und CEO-Fraud sind die bekanntesten Formen. Am besten schützen klare Abläufe und Mitarbeitende, die wissen, dass sie bei Unsicherheit nachfragen dürfen.',
 			'link'  => 'securepoint-firewall-it-security',
+		),
+		'sprachmodell'                 => array(
+			'title' => 'Sprachmodell (LLM)',
+			'also'  => 'Sprachmodell, Sprachmodelle, Large Language Model, LLM',
+			'short' => 'Die Technik hinter ChatGPT und Copilot. Sie wurde mit sehr vielen Texten trainiert und berechnet, welche Wörter als Nächstes passen.',
+			'text'  => 'Ein Sprachmodell schlägt nicht in einer Datenbank nach, es formuliert. Deshalb schreibt es flüssig, kann aber Falsches behaupten. Werkzeuge wie Copilot geben dem Modell zusätzlich Inhalte aus dem Web oder aus den eigenen Dateien mit, damit die Antwort besser zur Frage passt.',
+			'link'  => 'ki-im-betrieb',
 		),
 		'spf'                          => array(
 			'title' => 'SPF',

@@ -86,6 +86,7 @@ function meit_c_page_more( $slug ) {
 	$map = array(
 		'netzwerk-wlan-loesungen'                 => array( 'netz', 'netz,check,eol', 'Wie gut ist Ihr Netzwerk aufgestellt?' ),
 		'windows-server-office-365'               => array( 'm365', 'm365,mail,eol', 'Microsoft 365, E-Mail und Server selbst prüfen' ),
+		'ki-im-betrieb'                           => array( 'ki', 'm365,pass,phish', 'Vor dem KI-Start: Konten und Freigaben selbst prüfen' ),
 		'virtualisierung'                         => array( 'virt', 'eol,backup,cost', 'Wie lange laufen Ihre Server noch?' ),
 		'securepoint-firewall-it-security'        => array( 'firewall', 'check,netz,phish', 'Wie gut ist Ihr Betrieb geschützt?' ),
 		'cloud-backup-disaster-recovery'          => array( 'backup', 'backup,cost,check', 'Hält Ihre Sicherung, was sie verspricht?' ),
@@ -293,7 +294,7 @@ function meit_content_pages() {
 		'content' => meit_b_join(
 			meit_b_section(
 				array(
-					meit_b_answer( 'ME-IT übernimmt für Betriebe in Hallein, Salzburg und im Tennengau die gesamte IT: Beratung und Planung, Server und Microsoft 365, Netzwerk und WLAN, IT-Sicherheit bis hin zur 24/7-Überwachung, Backup, Telefonie und Drucker. Laufend betreut über einen Wartungsvertrag mit festen Leistungen und planbaren Kosten.' ),
+					meit_b_answer( 'ME-IT übernimmt für Betriebe in Hallein, Salzburg und im Tennengau die gesamte IT: Beratung und Planung, Server und Microsoft 365, die Einführung von KI wie Copilot oder ChatGPT, Netzwerk und WLAN, IT-Sicherheit bis hin zur 24/7-Überwachung, Backup, Telefonie und Drucker. Laufend betreut über einen Wartungsvertrag mit festen Leistungen und planbaren Kosten.' ),
 					meit_b_head( '', 'Ein Ansprechpartner für Ihre gesamte IT', 'Statt Einzelteilen von vier Firmen bekommen Sie ein Gesamtpaket, bei dem Beratung, Einrichtung, laufender Betrieb und Sicherheit zusammenpassen.' ),
 					meit_b_grid(
 						array(
@@ -305,6 +306,7 @@ function meit_content_pages() {
 							meit_b_card( 'radar', 'Managed Detection & Response', array( 'EDR auf allen Geräten und 24/7-Überwachung durch ein Security Operations Center, inklusive Reaktion auf Angriffe.' ), 'EDR, MDR & SOC', meit_c_url( 'edr-mdr-soc' ) ),
 							meit_b_card( 'backup', 'Backup & Disaster Recovery', array( 'Mehrstufige Sicherung mit Kopie außer Haus, Wiederanlaufpläne und regelmäßige Wiederherstellungstests.' ), 'Cloud Backup', meit_c_url( 'cloud-backup-disaster-recovery' ) ),
 							meit_b_card( 'cpu', 'Virtualisierung', array( 'Server und Desktops als virtuelle Maschinen: weniger Hardware, schnellere Bereitstellung, höhere Ausfallsicherheit.' ), 'Virtualisierung', meit_c_url( 'virtualisierung' ) ),
+							meit_b_card( 'message', 'KI im Betrieb', array( 'Microsoft 365 Copilot oder ChatGPT einführen: Zugriffsrechte aufräumen, Regeln fürs Team festlegen, einrichten und einschulen.' ), 'KI im Betrieb', meit_c_url( 'ki-im-betrieb' ) ),
 							meit_b_card( 'phone', 'Telefonie & Video', array( 'VoIP-Telefonanlagen, Softphones und Videokonferenzen. So sind Sie im Büro, im Homeoffice und unterwegs erreichbar.' ), 'VoIP & Video', meit_c_url( 'voip-video-kommunikation' ) ),
 							meit_b_card( 'users', 'Schulung & Weiterbildung', array( 'Einschulungen für neue Systeme und Sicherheits-Awareness, damit Phishing-Mails erkannt statt angeklickt werden.' ) ),
 							meit_b_card( 'sparkles', 'IoT (Internet of Things)', array( 'Vernetzte Geräte, Sensoren und Gebäudetechnik sicher ins Netzwerk einbinden, getrennt vom Büro-Netz.' ) ),
@@ -370,7 +372,7 @@ function meit_content_pages() {
 			meit_b_section(
 				array(
 					meit_b_head( '', 'Alle Leistungen auf einen Blick', 'Jede Zeile führt zur passenden Seite mit Ablauf, Vorteilen und häufigen Fragen.' ),
-					meit_b_biglist( 'edr-mdr-soc, it-risikoanalyse-fuer-unternehmen, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg' ),
+					meit_b_biglist( 'edr-mdr-soc, it-risikoanalyse-fuer-unternehmen, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, ki-im-betrieb, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg' ),
 				)
 			),
 			meit_b_section(
@@ -1436,6 +1438,10 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Netzwerk- & WLAN-Check (neu in 2.35) */
 
 	$pages['netzwerk-check'] = require __DIR__ . '/page-netzwerk-check.php';
+
+	/* ------------------------------------------------------------------ KI im Betrieb (neu in 2.51) */
+
+	$pages['ki-im-betrieb'] = require __DIR__ . '/page-ki-im-betrieb.php';
 
 	foreach ( meit_content_extras() as $slug => $x ) {
 		if ( isset( $pages[ $slug ] ) && ! empty( $x['hero'] ) && empty( $pages[ $slug ]['image'] ) ) {

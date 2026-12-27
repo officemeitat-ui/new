@@ -214,10 +214,16 @@ function meit_chat_build_knowledge() {
 			}
 		}
 	}
+	// Reihenfolge: Startseite, Leistungsseiten, dann Selbsttests und der Rest. So reicht der Platz ($budget) zuerst für die Leistungen.
+	$services = function_exists( 'meit_service_catalog' ) ? array_diff( array_keys( meit_service_catalog() ), function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array() ) : array();
+	$rank     = array();
+	foreach ( $pages as $i => $page ) {
+		$rank[ $page->ID ] = array( $page->ID === $front ? 0 : ( in_array( $page->post_name, $services, true ) ? 1 : 2 ), $i );
+	}
 	usort(
 		$pages,
-		function ( $a, $b ) use ( $front ) {
-			return ( $b->ID === $front ) <=> ( $a->ID === $front );
+		function ( $a, $b ) use ( $rank ) {
+			return $rank[ $a->ID ] <=> $rank[ $b->ID ];
 		}
 	);
 	foreach ( $pages as $page ) {
@@ -235,7 +241,7 @@ function meit_chat_build_knowledge() {
 		if ( $desc ) {
 			$out[] = 'Kurz: ' . wp_strip_all_tags( $desc );
 		}
-		if ( in_array( $page->post_name, $skip_body, true ) || $budget <= 0 ) {
+		if ( in_array( $page->post_name, $skip_body, true ) ) {
 			continue;
 		}
 		$content = meit_stichtag_content( $page->post_content );
@@ -244,6 +250,9 @@ function meit_chat_build_knowledge() {
 		if ( preg_match( '#meit-answer__label[^>]*>.*?</p>\s*(?:<!--[^>]*-->\s*)*<p[^>]*>(.*?)</p>#si', $content, $m ) ) {
 			$out[]   = 'Kurz gesagt: ' . str_replace( "\n", ' ', meit_chat_plain( $m[1] ) );
 			$content = str_replace( $m[0], ' ', $content );
+		}
+		if ( $budget <= 0 ) {
+			continue;
 		}
 		$faq = array();
 		if ( preg_match_all( '#<details[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>#si', $content, $all, PREG_SET_ORDER ) ) {
@@ -257,10 +266,12 @@ function meit_chat_build_knowledge() {
 			$out[] = $body;
 		}
 		if ( $faq ) {
-			$out[] = 'Häufige Fragen:';
-			$out[] = meit_chat_cut( implode( "\n", $faq ), 1800 );
+			$faq     = meit_chat_cut( implode( "\n", $faq ), 1800 );
+			$out[]   = 'Häufige Fragen:';
+			$out[]   = $faq;
+			$budget -= strlen( $faq );
 		}
-		$budget -= strlen( $body ) + ( $faq ? 1800 : 0 );
+		$budget -= strlen( $body );
 	}
 
 	// Ratgeber-Artikel: Titel, Adresse, Kurzfassung und Gliederung (zum Verlinken passender Artikel).

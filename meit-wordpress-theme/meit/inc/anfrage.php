@@ -65,7 +65,7 @@ function meit_anfrage_topics() {
 				'label' => 'Beratung oder Angebot',
 				'desc'  => 'Neues Projekt, Gründung, Umstieg',
 				'icon'  => 'message',
-				'match' => array( 'neugruender', 'it-fuer-ordinationen' ),
+				'match' => array( 'neugruender', 'it-fuer-ordinationen', 'ki-im-betrieb' ),
 			),
 			'anderes'   => array(
 				'label' => 'Etwas anderes',

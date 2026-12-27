@@ -32,6 +32,11 @@ function meit_content_extras() {
 			'answer' => 'ME-IT richtet Windows Server und Microsoft 365 für Betriebe in Hallein und Salzburg ein, zieht bestehende Postfächer und Dateien ohne Datenverlust um und betreut den laufenden Betrieb: Updates, Benutzer, Lizenzen, Sicherheit und Backup.',
 			'tip'    => 'Microsoft 365 ist nicht automatisch gesichert. Gelöschte Mails und überschriebene Dateien holt Microsoft nur eine begrenzte Zeit zurück. Ein eigenes Backup für Postfächer, OneDrive und SharePoint ist deshalb kein Luxus, sondern Pflicht, sobald dort Geschäftsdaten liegen.',
 		),
+		'ki-im-betrieb'                            => array(
+			'img'    => 'm365-laptop',
+			'answer' => 'ME-IT unterstützt kleine und mittlere Betriebe in Hallein, Salzburg und im Tennengau bei KI: Wir helfen bei der Wahl zwischen Microsoft 365 Copilot und ChatGPT, räumen die Zugriffsrechte auf, richten Konten und Lizenzen ein und schulen Ihr Team ein. Auf Wunsch automatisieren wir auch wiederkehrende Aufgaben oder bauen einen Chat-Assistenten für Ihre Website.',
+			'tip'    => 'Fangen Sie mit einer Aufgabe an, die jede Woche vorkommt und bei der ein Fehler nicht wehtut, zum Beispiel mit Besprechungsnotizen. Nach ein paar Wochen sehen Sie, ob Sie damit wirklich Zeit sparen. Erst dann weitere Lizenzen kaufen.',
+		),
 		'netzwerk-wlan-loesungen'                  => array(
 			'hero'   => 'hero-netzwerk',
 			'img'    => 'netzwerk-switch',
