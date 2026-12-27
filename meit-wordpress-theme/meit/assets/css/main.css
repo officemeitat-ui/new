@@ -771,7 +771,7 @@ body.admin-bar .site-header {
 		transition: max-height 0.5s var(--ease-expo);
 	}
 	.site-nav .menu > li.is-open > .sub-menu {
-		max-height: 2000px;
+		max-height: 250rem; /* wächst mit der Schriftgröße des Browsers mit */
 		padding-bottom: 1rem;
 	}
 	.site-nav .sub-menu .menu-link {

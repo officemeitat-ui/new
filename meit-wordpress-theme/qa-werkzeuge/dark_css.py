@@ -525,6 +525,8 @@ def main():
             if os.path.exists(target):
                 os.remove(target)
             continue
+        # „html.js“ in der Vorlage meint dasselbe Element wie das Präfix: beides zusammenziehen
+        text = text.replace(P + ' :where(html.js) ', ':where(html.js[data-scheme="dark"]) ')
         open(target, 'w', encoding='utf-8').write(text)
         total += len(text)
         print('%-15s %4d Regeln %7d Bytes' % (f, len(blocks) - start, len(text)))

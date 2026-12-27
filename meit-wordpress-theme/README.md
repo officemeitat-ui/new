@@ -210,6 +210,7 @@ eine klare Erlaubnis in der `robots.txt` und Quellenangaben im Schema. Dazu: Der
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Anfrage-Assistent (Kontaktformular in drei Schritten), Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.51.1 | **Nachprüfung der KI-Seite, 13 Funde behoben** (Seitentexte unverändert, kein eigener Import nötig). *Handy-Menü:* Bei sehr großer Browser-Schrift fehlten unter „Firmenkunden“ die letzten Einträge. *Druck/PDF:* Schritt-Grafiken zerfallen nicht mehr und zeigen den fertigen Zustand; häufige Fragen mit Abstand zum Rahmen; die Hauptüberschrift fehlt nicht mehr, wenn vorher gescrollt wurde; Selbsttest-Karten ohne Vorschau-Reste; Webadressen liegen bei den Sicherheitswarnungen nicht mehr über dem Datum. *Lexikon:* Begriffe werden nur noch dort markiert, wo man sie auch antippen kann. *Dunkle Ansicht ohne Bewegung:* Symbol im letzten Schritt wieder sichtbar. *Ohne JavaScript:* Vergleichstabellen am Handy als scrollbare Tabelle. *Editor:* Szene „KI im Betrieb“ wählbar; falsches „(neu)“ in der Import-Liste entfernt. *KI-Assistent:* Reihenfolge des Wissens verfeinert, Kostenangaben berichtigt. |
 | Neu in 2.51.0 | **Neue Leistungsseite „KI im Betrieb“** (`/ki-im-betrieb/`, `content/page-ki-im-betrieb.php`): „Wir unterstützen Sie bei KI“, ohne Partner- oder Zertifikats-Behauptung. Kurze Antwort, Leistungsliste, eigene Schritt-Grafik (Szene `ki`) und eigene Grafik im Seitenkopf (`hero-visual-ki.php`), Vergleich Copilot Chat / Microsoft 365 Copilot / ChatGPT, Tabelle „Was darf in die KI hinein?“, Rechtliches in vier Karten, fünf Fragen, 13 Quellen (Stand Dezember 2026, im Kopf der Datei dokumentiert). Eingebunden in Menü, Fußzeile, Dienstleistungen, Leistungsliste der Startseite, Kontaktformular, Ratgeber-Hinweise und `llms.txt`. *Lexikon:* sechs neue Begriffe (KI, KI-Kompetenz, Copilot, Sprachmodell, Prompt, Halluzination). *KI-Assistent (Chat):* Leistungsseiten kommen beim Wissen jetzt vor den Selbsttests und Rechtstexten; vorher war der Platz bei alphabetisch späten Seiten (Virtualisierung, VoIP, Windows Server) schon verbraucht. **2027 nachsehen:** österreichisches Durchführungsgesetz zur KI-Verordnung, Lizenznamen bei Microsoft. |
 | Neu in 2.50.0 | **Große Fehler-Runde: 42 geprüfte Funde behoben** (Seitentexte unverändert, kein Import nötig). *Bedienung:* Antworten in allen Selbsttests und im Kontaktformular stimmen nach „Zurück“ im Browser wieder mit dem Ergebnis überein, Enter auf der Notfall-Telefonnummer wählt statt weiterzuschalten, schnelles Klicken überspringt keine Frage mehr. *Prüfungen:* Der Website-Check erkennt Seiten, die von https auf http zurückleiten; der E-Mail-Check meldet bei ausgefallener DNS-Antwort „nicht geprüft“ statt „fehlt“; der Backup-Check bewertet unregelmäßige Sicherungen strenger. *Darstellung:* Szenen-Grafiken in der dunklen Ansicht lesbar, Überschriften in Artikeln am Tablet ohne Einzug, FAQ und Logos am Seitenraster, drei Artikel-Karten und drei Kennzahlen am Tablet in einer Reihe, Symbole auf farbigen Schildern sauber gezeichnet, Handy-Menü und Suche aufgeräumt. *SEO/GEO:* saubere Canonical-Adressen auch mit Werbe-Zusätzen, echte Zeichen in den strukturierten Daten, festes Firmenbild, Lexikon-Begriffe in `llms-full.txt`, Cyberversicherungs-Check bei den Werkzeugen. *Sicherheit:* Der Anmeldename steht nicht mehr öffentlich in Weiterleitung, Schnittstelle, Feed und Einbettung. *Bild:* Arbeitsnotiz aus der Ordinationen-Grafik entfernt; das Theme tauscht die Datei in der Mediathek selbst aus. |
 | Neu in 2.49.4 | **Artikel-Raster ohne Lücke** (keine Textänderungen, kein Import nötig). In der Ratgeber-Übersicht und auf den Themen-Seiten bleibt am PC keine leere Stelle mehr in der letzten Reihe: Bei vier Artikeln stehen je zwei liegende Karten nebeneinander, bei fünf (acht, elf …) wird die erste Karte breit (2 + 1, dann 3). Passt sich von selbst an, wenn neue Artikel dazukommen. Außerdem geprüft: Die Stichtag-Texte stellen am 5. Jänner (NIS2) und 13. Jänner 2027 (Windows Server 2016) richtig um. |
@@ -336,6 +337,8 @@ Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will
 **Farbstil** → „Dunkel“. Für Entwickler: Filter `meit_light_style` (true/false) überstimmt die Einstellung, die Farben des hellen
 Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
 Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
+
+**Update auf 2.51.1:** ZIP hochladen, Seiten-Cache leeren. Ist 2.51.0 noch nicht eingespielt, zusätzlich die Schritte unter 2.51.0 machen.
 
 **Update auf 2.51.0:** ZIP hochladen („Aktuelle Version ersetzen“), dann **Design → ME-IT Inhalte** öffnen: bei den Seiten auf „keine“ klicken und nur
 **KI im Betrieb** (`ki-im-betrieb`) und die Dienstleistungsseite (`services`) anhaken. „Vorhandene Seiten … überschreiben“ einschalten, es gilt nur für die
@@ -762,7 +765,7 @@ auf Ihrem Server; Besucher sprechen nur mit WordPress.
 
 So funktioniert er:
 
-- **Wissen**: Firmendaten aus dem Customizer und alle Seiten aus den Menüs („Kurz gesagt“, FAQ, Text; rund 13.000 Tokens).
+- **Wissen**: Firmendaten aus dem Customizer und alle Seiten aus den Menüs („Kurz gesagt“, FAQ, Text; rund 24.000 Tokens).
   Wird automatisch neu aufgebaut, wenn Sie eine Seite, ein Menü oder die Firmendaten ändern.
 - **Regeln**: kurze, bodenständige Antworten auf Deutsch (oder in der Sprache des Besuchers), keine erfundenen Preise oder
   Zusagen, bei Hackerverdacht zuerst die Sofortmaßnahmen und dann die Telefonnummer, fragt nie nach Passwörtern.
@@ -777,8 +780,8 @@ So funktioniert er:
   braucht PHP 8.1 und Bibliotheken, die in WordPress mit gleichnamigen Paketen anderer Plugins kollidieren können.
 
 **Was kostet das?** Mit Opus 5.5 grob **1–2 Cent pro Antwort** in einem laufenden Gespräch. Die erste Antwort nach mehr
-als 5 Minuten Pause kostet **ca. 8 Cent**, weil das Wissen neu in den Zwischenspeicher geladen wird. Beispiel: 300 Gespräche
-mit je 3 Fragen im Monat ≈ 30–35 USD. Sonnet 5.5 kostet etwa die Hälfte, Haiku 5.5 nur einen Bruchteil (antwortet aber
+als 5 Minuten Pause kostet **ca. 12–13 Cent**, weil das Wissen neu in den Zwischenspeicher geladen wird. Beispiel: 300 Gespräche
+mit je 3 Fragen im Monat ≈ 45–50 USD (geschätzt). Sonnet 5.5 kostet etwa die Hälfte, Haiku 5.5 nur einen Bruchteil (antwortet aber
 einfacher). Die Einstellungsseite zeigt Verbrauch und geschätzte Kosten je Monat; maßgeblich ist die Abrechnung bei Anthropic.
 
 **Rückruf-Service** (Customizer → ME-IT SEO & Effekte, standardmäßig an): Name, Nummer, Anliegen und Wunschzeit kommen per

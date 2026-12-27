@@ -797,43 +797,44 @@ ul.meit-timeline::before {
 }
 @media (max-width: 40em) {
 	/* Am Handy: jede Zeile als Karte, Spaltenköpfe als kleine Beschriftung (main.js setzt data-label).
-	   Gilt für alle Vergleichstabellen – breite Tabellen würden sonst rechts abgeschnitten. */
-	.meit-compare {
+	   Gilt für alle Vergleichstabellen – breite Tabellen würden sonst rechts abgeschnitten.
+	   Nur mit JavaScript, sonst fehlen die Beschriftungen: Dann bleibt die Tabelle seitlich scrollbar. */
+	:where(html.js) .meit-compare {
 		overflow: visible;
 		border: 0;
 		border-radius: 0;
 		background: none;
 	}
-	.meit-compare table {
+	:where(html.js) .meit-compare table {
 		min-width: 0;
 		font-size: 0.95rem;
 	}
-	.meit-compare thead {
+	:where(html.js) .meit-compare thead {
 		display: none;
 	}
-	.meit-compare tbody,
-	.meit-compare tr,
-	.meit-compare td {
+	:where(html.js) .meit-compare tbody,
+	:where(html.js) .meit-compare tr,
+	:where(html.js) .meit-compare td {
 		display: block;
 	}
-	.meit-compare tr {
+	:where(html.js) .meit-compare tr {
 		margin-bottom: 0.75rem;
 		padding: 0.35rem 0;
 		border: 1px solid var(--line);
 		border-radius: var(--radius);
 		background: #fff;
 	}
-	.meit-compare td {
+	:where(html.js) .meit-compare td {
 		padding: 0.4rem 1rem;
 		border-bottom: 0 !important;
 	}
-	.meit-compare td:first-child {
+	:where(html.js) .meit-compare td:first-child {
 		padding-top: 0.75rem;
 		font-family: var(--font-display);
 		font-size: 1.08rem;
 		hyphens: manual;
 	}
-	.meit-compare td[data-label]:not(:first-child)::before {
+	:where(html.js) .meit-compare td[data-label]:not(:first-child)::before {
 		content: attr(data-label);
 		display: block;
 		margin-bottom: 0.1rem;
@@ -843,26 +844,26 @@ ul.meit-timeline::before {
 		text-transform: uppercase;
 		color: var(--cyan-dark);
 	}
-	.meit-compare td:last-child {
+	:where(html.js) .meit-compare td:last-child {
 		padding-bottom: 0.85rem;
 		background: transparent;
 	}
-	.meit-compare figcaption {
+	:where(html.js) .meit-compare figcaption {
 		padding: 0.25rem 0 0;
 	}
 	/* Häkchen-Tabellen: Zeilentitel über die ganze Breite, darunter die Werte zu zweit nebeneinander
 	   (Spaltenname links, Wert rechts) – halb so lang wie alle Werte untereinander */
-	.meit-compare--matrix tr {
+	:where(html.js) .meit-compare--matrix tr {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		column-gap: 1.25rem;
 		padding: 0.35rem 1rem 0.55rem;
 	}
-	.meit-compare--matrix td:first-child {
+	:where(html.js) .meit-compare--matrix td:first-child {
 		grid-column: 1 / -1;
 		padding: 0.5rem 0 0.55rem;
 	}
-	.meit-compare--matrix td[data-label]:not(:first-child) {
+	:where(html.js) .meit-compare--matrix td[data-label]:not(:first-child) {
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -872,11 +873,11 @@ ul.meit-timeline::before {
 		padding: 0.45rem 0;
 		border-top: 1px dashed var(--line) !important;
 	}
-	.meit-compare--matrix td[data-label]:not(:first-child)::before {
+	:where(html.js) .meit-compare--matrix td[data-label]:not(:first-child)::before {
 		margin: 0;
 		letter-spacing: 0.04em;
 	}
-	.meit-compare--matrix td:last-child {
+	:where(html.js) .meit-compare--matrix td:last-child {
 		padding-bottom: 0.45rem;
 	}
 }

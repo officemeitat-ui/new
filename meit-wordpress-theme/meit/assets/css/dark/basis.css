@@ -227,6 +227,11 @@
 		}
 	}
 
+	/* Szene ohne Animation: Symbol-Kachel im letzten Schritt wieder dunkel, sonst Türkis auf Türkis */
+	html[data-scheme="dark"] .sz:not(.is-js) :is(.h1, .h2, .h3, .h4, .h5) .sz-tile {
+		fill: var(--sz-tile);
+	}
+
 	/* Markierter Text */
 	html[data-scheme="dark"] ::selection {
 		background: rgba(0, 188, 212, 0.4);

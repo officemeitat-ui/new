@@ -72,6 +72,10 @@ body {
 .meit-map,
 .meit-anfrage,
 .fx-switch,
+.sz__pause,
+.meit-tools__demo,
+.meit-tools__go,
+.meit-tools__more,
 video,
 iframe,
 dialog {
@@ -116,16 +120,19 @@ dialog {
 /* ---------- Alles sichtbar, nichts animiert ---------- */
 
 [data-reveal],
-[data-reveal] *,
+[data-reveal] *:not(svg *),
 .hero__title .w,
 .hero__title .wi,
 [data-split] .wi,
+.hero__copy,
 .hero__kicker,
 .hero__lead,
 .zoom-stage > *,
 .meit-zoom-statement h2 {
 	opacity: 1 !important;
 	transform: none !important;
+	translate: none !important;
+	scale: none !important;
 	filter: none !important;
 	clip-path: none !important;
 }
@@ -168,10 +175,12 @@ main * {
 }
 /* Raster und Stapel als einfache Folge: so greift „nicht über Seiten trennen“ zuverlässig */
 .meit-steps,
+.meit-tools__grid,
 .is-style-stack {
 	display: block !important;
 }
 .meit-steps > *,
+.meit-tools__grid > *,
 .is-style-stack > * {
 	margin: 0 0 3mm !important;
 	break-inside: avoid;
@@ -236,6 +245,28 @@ table {
 	display: none !important;
 }
 
+/* Häufige Fragen: Abstand zum Rahmen, kein Plus-Zeichen (body[class]: light.css setzt dort selbst !important) */
+.meit-faq summary {
+	padding: 3mm 4mm !important;
+}
+.meit-faq summary::before,
+.meit-faq summary::after {
+	display: none !important;
+}
+body[class] .meit-faq .wp-block-details > :not(summary) {
+	margin: 0 4mm 3mm !important;
+}
+
+/* Selbsttests: nur Name und Beschreibung, die bewegten Vorschauen sind auf Papier leer */
+.meit-tools__tile {
+	height: auto !important;
+	border: 0.75pt solid #bbb !important;
+	border-radius: 2mm !important;
+}
+.meit-tools__body {
+	padding: 3mm 4mm !important;
+}
+
 /* ---------- Text, Bilder, Links ---------- */
 
 h1,
@@ -257,6 +288,7 @@ figure {
 }
 .entry-content a.meit-print-ext::after {
 	content: " (" attr(href) ")";
+	position: static !important; /* bei Karten ist ::after sonst die Klickfläche über der ganzen Karte */
 	font-size: 0.82em;
 	word-break: break-all;
 }

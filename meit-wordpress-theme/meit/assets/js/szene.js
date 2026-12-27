@@ -154,6 +154,9 @@
 			if (!box.contains(e.relatedTarget)) { state.focus = false; hold(); }
 		});
 		doc.addEventListener('visibilitychange', hold);
+		// Druck: immer den fertigen Zustand (letzter Schritt) zeigen, danach dort weiter, wo die Szene war
+		window.addEventListener('beforeprint', function () { box.setAttribute('data-step', String(n)); });
+		window.addEventListener('afterprint', function () { box.setAttribute('data-step', String(cur)); });
 		hold();
 	});
 }());

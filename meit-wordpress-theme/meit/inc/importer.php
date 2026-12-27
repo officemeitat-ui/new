@@ -711,7 +711,7 @@ function meit_render_import_page() {
 					?>
 					<tr>
 						<td><input type="checkbox" name="meit_pages[]" value="<?php echo esc_attr( $value ); ?>" data-state="<?php echo esc_attr( $state ); ?>" checked></td>
-						<td><strong><?php echo esc_html( $def['title'] ); ?></strong><?php echo 'edr-mdr-soc' === $key ? ' <span style="color:#007a87;font-weight:600">(neu)</span>' : ''; ?></td>
+						<td><strong><?php echo esc_html( $def['title'] ); ?></strong></td>
 						<td><code><?php echo esc_html( '__front' === $key ? '/' : '/' . $key . '/' ); ?></code></td>
 						<td>
 							<?php if ( $page ) : ?>

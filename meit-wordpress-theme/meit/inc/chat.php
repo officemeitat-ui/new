@@ -214,11 +214,15 @@ function meit_chat_build_knowledge() {
 			}
 		}
 	}
-	// Reihenfolge: Startseite, Leistungsseiten, dann Selbsttests und der Rest. So reicht der Platz ($budget) zuerst für die Leistungen.
-	$services = function_exists( 'meit_service_catalog' ) ? array_diff( array_keys( meit_service_catalog() ), function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array() ) : array();
+	// Reihenfolge: Startseite, Leistungsseiten, Einsatzgebiet und Cyberversicherung, dann Selbsttests und der Rest.
+	// So reicht der Platz ($budget) zuerst für die Leistungen.
+	$services = function_exists( 'meit_service_catalog' ) ? array_diff( array_keys( meit_service_catalog() ), function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array(), array( 'sicherheitswarnungen', 'it-sicherheit-testen', 'it-lexikon' ) ) : array();
+	$second   = array( 'it-betreuung-tennengau', 'cyberversicherung' );
 	$rank     = array();
 	foreach ( $pages as $i => $page ) {
-		$rank[ $page->ID ] = array( $page->ID === $front ? 0 : ( in_array( $page->post_name, $services, true ) ? 1 : 2 ), $i );
+		$level = in_array( $page->post_name, $second, true ) ? 2 : ( in_array( $page->post_name, $services, true ) ? 1 : 3 );
+
+		$rank[ $page->ID ] = array( $page->ID === $front ? 0 : $level, $i );
 	}
 	usort(
 		$pages,
@@ -1285,7 +1289,7 @@ function meit_chat_admin_page() {
 			<div class="notice <?php echo 0 === strpos( $notice, '✗' ) ? 'notice-error' : 'notice-success'; ?>"><p><?php echo esc_html( $notice ); ?></p></div>
 		<?php endif; ?>
 		<p style="max-width:780px">
-			<?php esc_html_e( 'Der Assistent beantwortet Fragen von Besuchern rund um die Uhr – auf Basis Ihrer Seiteninhalte. Er läuft über die Claude-API von Anthropic: Sie brauchen dafür einen eigenen API-Schlüssel, die Nutzung wird pro Antwort abgerechnet (meist 1–2 Cent, die erste Antwort nach einer Pause ca. 8 Cent). Besucher sehen vor dem ersten Satz einen KI-Hinweis und stimmen der Übermittlung zu.', 'meit' ); ?>
+			<?php esc_html_e( 'Der Assistent beantwortet Fragen von Besuchern rund um die Uhr – auf Basis Ihrer Seiteninhalte. Er läuft über die Claude-API von Anthropic: Sie brauchen dafür einen eigenen API-Schlüssel, die Nutzung wird pro Antwort abgerechnet (meist 1–2 Cent, die erste Antwort nach einer Pause ca. 12–13 Cent). Besucher sehen vor dem ersten Satz einen KI-Hinweis und stimmen der Übermittlung zu.', 'meit' ); ?>
 		</p>
 
 		<form method="post">
@@ -1375,7 +1379,7 @@ function meit_chat_admin_page() {
 		<form method="post" style="display:inline-block;margin-right:.5em">
 			<?php wp_nonce_field( 'meit_chat_settings' ); ?>
 			<input type="hidden" name="meit_chat_action" value="test">
-			<?php submit_button( __( 'Verbindung testen (kostet ca. 5–10 Cent)', 'meit' ), 'secondary', 'submit', false ); ?>
+			<?php submit_button( __( 'Verbindung testen (kostet ca. 12–15 Cent)', 'meit' ), 'secondary', 'submit', false ); ?>
 		</form>
 		<form method="post" style="display:inline-block">
 			<?php wp_nonce_field( 'meit_chat_settings' ); ?>

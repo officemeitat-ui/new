@@ -79,12 +79,12 @@ html[data-scheme="dark"] {
 	color: #dde1e8;
 }
 @media (max-width: 40em) {
-:where(html[data-scheme="dark"]) .meit-compare tr {
+:where(html.js[data-scheme="dark"]) .meit-compare tr {
 	background: #161e2a;
 }
 }
 @media (max-width: 40em) {
-:where(html[data-scheme="dark"]) .meit-compare td[data-label]:not(:first-child)::before {
+:where(html.js[data-scheme="dark"]) .meit-compare td[data-label]:not(:first-child)::before {
 	color: #5fe4f2;
 }
 }

@@ -923,6 +923,7 @@
 						{ label: 'Netzwerk & WLAN', value: 'netz' },
 						{ label: 'Virtualisierung', value: 'virt' },
 						{ label: 'Windows Server & Microsoft 365', value: 'm365' },
+						{ label: 'KI im Betrieb', value: 'ki' },
 						{ label: 'Firewall & IT-Security', value: 'firewall' },
 						{ label: 'Cloud Backup & Disaster Recovery', value: 'backup' },
 						{ label: 'VoIP & Video', value: 'voip' },
