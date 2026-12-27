@@ -28,7 +28,15 @@ Was als Nächstes gebaut wird, in dieser Reihenfolge. Wird bei jeder Runde nachg
 2. **Bestätigungs-E-Mail nach Online-Annahme** – wartet auf Entscheidung.
 3. **Routing mit echten Fahrzeiten einschalten** (gebaut): OpenRouteService kostenlos ohne Kreditkarte (EINRICHTUNG Schritt 12 A; vorher prüfen, ob die Gratisnutzung für Firmen erlaubt ist – Rechtsprüfung Punkt 40) oder Google mit Tageslimit (Schritt 12 B, Punkt 39). Bis dahin rechnet der eingebaute Anbieter (kostenlos).
 
-## Zuletzt fertig (9.11.2026)
+## Zuletzt fertig (27.12.2026)
+
+- **Dienstplan-Assistent** (Kopfleiste „Plan-Assistent“, Menü „⋯“, am Handy „Mehr“): ein bis vier Wochen auf einmal planen mit Vorgaben der Disposition (frei, nicht im Objekt, kein Wochenende, nur vormittags, keine Abenddienste, höchstens Stunden; bevorzugt im Objekt, mehr/weniger Stunden) und Ziel (ausgewogen, wenig Überstunden, faire Verteilung, vertraute Teams). Vorschau mit Bewertung vorher/nachher, offenen Einsätzen samt Grund und Tipp, Stunden je Person, Konflikten mit fixierten Einteilungen; Verbesserungsdurchlauf nach dem Planen; Übernehmen mit Rückgängig. Regeln der App (AZG, Ruhezeiten, Abwesenheiten, Einschulung) gehen jeder Vorgabe vor.
+- **Vorgaben in eigenen Worten (KI)**: Die KI liest nur den eingetippten Text (strukturierte Ausgabe nach Schema), Namen und Objekte ordnet die App selbst zu; mehrdeutige oder unbekannte Namen werden nicht übernommen.
+- **KI-Assistent (Cleo)**: Werkzeuge „dienstplan_vorschau“ und „dienstplan_erstellen“ (mit Bestätigung), Vorschlag „Plane die nächsten zwei Wochen …“, Datenschutzhinweis beim Start.
+- **KI-Einstellungen**: Claude Opus 5.6 und Sonnet 5.6 wählbar (Vorgabe für neue Einrichtungen Opus 5.6; braucht die übliche 30-Tage-Aufbewahrung bei Anthropic, sonst Opus 5.5). Antworten, die nicht zum Schema passen, werden verworfen statt falsch gelesen.
+- **Cockpit**: Kachel und Einträge „Offene Punkte im Betrieb“ (Reklamationen, Zufriedenheit, Qualität, Schäden, Lager, Einkauf, Geräte, Fuhrpark, Arbeitsschutz, Unterweisungen, Mattenbestand, Subunternehmer) aus „Zu erledigen“; Hinweistext je Rolle.
+
+## Davor fertig (9.11.2026)
 
 - Prüfrunde 2, Webspace: Grenzen zählen vor dem Lesen eines Fotos (kein Speicher-Angriff über kaputte Bilder am Aushang), eine falsche Datei verbraucht aber keine Meldung (Vorprüfung des Dateikopfs); Fotos ohne Daten nach dem Bildende; Grenzen je Adresse bei IPv6 je /64-Netz.
 - Tempo: Müllplanung im Index (Rentabilität und Kennzahlen mit 12 Monaten schneller).
