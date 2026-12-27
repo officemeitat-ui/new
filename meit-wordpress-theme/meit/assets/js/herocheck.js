@@ -114,7 +114,9 @@
 			window.requestAnimationFrame(step);
 		};
 
+		var timer = 0;
 		var advance = function () {
+			clearTimeout(timer);
 			if (!answered(qs[idx])) { return; }
 			if (idx < qs.length - 1) { go(idx + 1, true); } else { finish(); }
 		};
@@ -126,14 +128,19 @@
 		qs.forEach(function (q) {
 			q.addEventListener('change', function () {
 				go(idx);
-				if (viaPointer) { window.setTimeout(advance, reduce ? 0 : 260); }
+				clearTimeout(timer);
+				if (viaPointer) { timer = window.setTimeout(advance, reduce ? 0 : 260); }
 			});
 		});
 		next.addEventListener('click', advance);
-		back.addEventListener('click', function () { go(idx - 1, true); });
+		back.addEventListener('click', function () {
+			clearTimeout(timer);
+			go(idx - 1, true);
+		});
 		form.addEventListener('submit', function (e) { e.preventDefault(); advance(); });
 		result.addEventListener('click', function (e) {
 			if (!e.target.closest('[data-hc-again]')) { return; }
+			clearTimeout(timer);
 			form.reset();
 			result.hidden = true;
 			result.innerHTML = '';
@@ -142,6 +149,11 @@
 			go(0, true);
 		});
 		go(0);
+		// Nach „Zurück“ stellt der Browser die Eingaben erst nach dem Start wieder her: noch einmal abgleichen.
+		window.addEventListener('pageshow', function (e) {
+			if (e.persisted) { return; }
+			go(idx);
+		});
 	};
 
 	Array.prototype.forEach.call(doc.querySelectorAll('[data-meit-herocheck]'), init);

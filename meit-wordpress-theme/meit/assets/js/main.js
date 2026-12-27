@@ -277,6 +277,13 @@
 			if (e.target.matches && e.target.matches(typing) && !qc.contains(e.target)) { qc.classList.add('is-typing'); }
 		});
 		doc.addEventListener('focusout', function () { qc.classList.remove('is-typing'); });
+		/* Solange die Knöpfe im Seitenkopf zu sehen sind, braucht es den schwebenden nicht (main.css: am Handy ausgeblendet). */
+		var heroBtns = $('.hero .hero-actions');
+		if (heroBtns && 'IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) {
+				qc.classList.toggle('is-hero', entries[entries.length - 1].isIntersecting);
+			}).observe(heroBtns);
+		}
 	}
 
 	/* ---------- Google-Karte mit 2-Klick-Lösung ---------- */
@@ -832,6 +839,13 @@
 			};
 			if (mq.addEventListener) { mq.addEventListener('change', follow); } else if (mq.addListener) { mq.addListener(follow); }
 		}
+		// Zurück aus dem Browser-Cache: Inzwischen kann auf einer anderen Seite umgeschaltet worden sein.
+		window.addEventListener('pageshow', function (e) {
+			if (!e.persisted) { return; }
+			var stored = null;
+			try { stored = localStorage.getItem('meitScheme'); } catch (x) { /* egal */ }
+			if ((stored === 'dark' || stored === 'light') && (stored === 'dark') !== isDark()) { apply(stored === 'dark'); }
+		});
 		sync();
 	}());
 
@@ -877,14 +891,6 @@
 		apply();
 		if (mq.addEventListener) { mq.addEventListener('change', apply); } else if (mq.addListener) { mq.addListener(apply); }
 	}());
-
-	if (!FX) {
-		// Ohne Effekte: SVG-Animationen anhalten, Rest bleibt statisch.
-		$$('svg').forEach(function (s) { if (s.pauseAnimations) { s.pauseAnimations(); } });
-		window.addEventListener('scroll', function () { updateHeader(window.scrollY); }, { passive: true });
-		updateHeader(window.scrollY);
-		return;
-	}
 
 	/* ---------- Fotos im Inhalt: Rahmen und Vergrößern ---------- */
 	// Jedes größere Bild bekommt einen Rahmen (darauf setzen die Bild-Effekte in motion.js auf)
@@ -1036,6 +1042,14 @@
 			});
 		});
 	}());
+
+	if (!FX) {
+		// Ohne Effekte: SVG-Animationen anhalten, Rest bleibt statisch.
+		$$('svg').forEach(function (s) { if (s.pauseAnimations) { s.pauseAnimations(); } });
+		window.addEventListener('scroll', function () { updateHeader(window.scrollY); }, { passive: true });
+		updateHeader(window.scrollY);
+		return;
+	}
 
 	/* ---------- Endlosschleifen außerhalb des Bildes anhalten ---------- */
 	// Puls-Punkte, laufende Linien und Kachel-Vorschauen kosten Rechenzeit und Akku, auch wenn sie

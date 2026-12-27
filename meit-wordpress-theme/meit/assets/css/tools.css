@@ -1412,6 +1412,12 @@ html.js .meit-pw__nojs {
 	padding: 0;
 	list-style: none;
 }
+/* Vier Merksätze: 2 + 2 statt 3 + 1 */
+@media (min-width: 40em) and (max-width: 74.99em) {
+	.meit-pw__rules {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
 .meit-pw__rules li {
 	display: flex;
 	flex-direction: column;
@@ -1495,7 +1501,8 @@ html.js .meit-pw__nojs {
 
 .meit-nis2 {
 	--warn: #d97706;
-	--violet: #7c5cff;
+	/* Anlage 2 und Lieferkette: dunkles Türkis (Orange heißt hier „wichtig“) */
+	--a2: var(--tq-deep, #00727d);
 	--tone: var(--cyan-dark);
 	--tone-soft: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
 }
@@ -1508,8 +1515,8 @@ html.js .meit-pw__nojs {
 	--tone-soft: rgba(217, 119, 6, 0.1);
 }
 .meit-nis2[data-result="supply"] {
-	--tone: var(--violet);
-	--tone-soft: rgba(124, 92, 255, 0.1);
+	--tone: var(--a2);
+	--tone-soft: rgba(0, 114, 125, 0.1);
 }
 .meit-nis2[data-result="none"] {
 	--tone: var(--good);
@@ -1563,6 +1570,32 @@ html.js .meit-nis2__nojs {
 	height: 2px;
 	border-radius: 2px;
 	background: var(--line);
+}
+/* Schmales Handy: alle drei Schritte in einer Zeile */
+@media (max-width: 24em) {
+	.meit-nis2__phases {
+		flex-wrap: nowrap;
+		justify-content: space-between;
+		gap: 0.4rem 1.1rem;
+	}
+	.meit-nis2__phases li {
+		gap: 0.3rem;
+		font-size: 0.78rem;
+	}
+	.meit-nis2__phases li + li::before {
+		right: calc(100% + 0.25rem);
+		width: 0.6rem;
+	}
+}
+/* Noch schmaler (320 px): umbrechen, dann ohne Verbindungsstriche */
+@media (max-width: 22em) {
+	.meit-nis2__phases {
+		flex-wrap: wrap;
+		justify-content: flex-start;
+	}
+	.meit-nis2__phases li + li::before {
+		display: none;
+	}
 }
 .meit-nis2__phases span {
 	display: grid;
@@ -1688,7 +1721,7 @@ html.js .meit-nis2__nojs {
 	background: var(--cyan);
 }
 .meit-nis2__group--a2 .meit-nis2__group-title::before {
-	background: var(--violet);
+	background: var(--a2);
 }
 .meit-nis2__group--special .meit-nis2__group-title::before {
 	background: var(--ink);

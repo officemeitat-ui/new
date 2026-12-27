@@ -1365,18 +1365,19 @@ ul.meit-timeline::before {
    Schritt-Raster anhängt, ist kein Raster-Element im Sinne der Anordnung.
    - 4 Karten: am Desktop 4 nebeneinander, dazwischen 2 × 2 – nie 3 + 1.
    - 5 oder 7 Karten: 3 Spalten, letzte Reihe mittig statt Lücke rechts.
-   - Tablet (2 Spalten): bei ungerader Anzahl (3, 5, 7 …) steht die letzte Karte mittig. */
+   - Tablet (2 Spalten): bei ungerader Anzahl (3, 5, 7 …) steht die letzte Karte mittig.
+     Kennzahlen (.meit-stats) ausgenommen: drei stehen dort nebeneinander (siehe oben). */
 @media (min-width: 43.75em) and (max-width: 68.7488em) {
 	.entry-content .is-layout-grid:has(> :nth-child(4 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
 		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 	}
-	.entry-content .is-layout-grid:has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
+	.entry-content .is-layout-grid:where(:not(.meit-stats)):has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
 		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
 	}
-	.entry-content .is-layout-grid:has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :not(.meit-steps__line) {
+	.entry-content .is-layout-grid:where(:not(.meit-stats)):has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :not(.meit-steps__line) {
 		grid-column: span 2;
 	}
-	.entry-content .is-layout-grid:has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-last-child(1 of :not(.meit-steps__line)) {
+	.entry-content .is-layout-grid:where(:not(.meit-stats)):has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-last-child(1 of :not(.meit-steps__line)) {
 		grid-column: 2 / span 2;
 	}
 }
@@ -1625,7 +1626,9 @@ body .entry-content .meit-cite {
 .is-style-section-dark .meit-cite {
 	color: #93a1b5;
 }
+/* „[4]“ bricht nicht mitten in der Klammer um */
 sup.meit-ref a {
+	white-space: nowrap;
 	text-decoration: none !important;
 	font-weight: 700;
 	color: var(--cyan-dark);
@@ -1692,6 +1695,10 @@ dl.meit-legal-data dt {
 	width: 100%;
 	max-height: 28rem;
 	object-fit: cover;
+}
+/* Rahmen zum Vergrößern (main.css) so breit wie die Spalte, sonst schrumpft er auf das begrenzte Foto */
+.meit-split .meit-photo .meit-shot__stage {
+	width: 100%;
 }
 .meit-split .wp-block-column > .meit-photo + .is-style-card {
 	margin-top: 1.25rem !important;
@@ -3285,7 +3292,8 @@ ul.is-style-todo > li::before {
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		column-gap: clamp(2.5rem, 5vw, 4.5rem);
 		align-items: start;
-		padding-inline: max(clamp(1.25rem, 5vw, 6.25rem), calc((100% - 77.5rem) / 2)) !important;
+		/* bündig mit dem Seitenraster: 100% ist die Breite ohne den Seitenrand (2 × 2rem) */
+		padding-inline: max(2rem, calc((100% + 4rem - 77.5rem) / 2)) !important;
 	}
 	.entry-content > section:has(> .meit-logos) > * {
 		grid-column: 1;

@@ -84,6 +84,13 @@
 		need.addEventListener('change', function () { fit(need); update(); });
 		// Nach „Zurück“ im Browser kann die Auswahl erhalten bleiben – Karte passend zeigen.
 		if (who.selectedIndex > 0 || need.selectedIndex > 0) { update(); }
+		// Manche Browser stellen die Auswahl erst nach dem Start wieder her.
+		var start = who.value + ':' + need.value;
+		window.addEventListener('pageshow', function (e) {
+			if (e.persisted || who.value + ':' + need.value === start) { return; }
+			fitAll();
+			update();
+		});
 	});
 
 	/* ---------- 2. Schutzschichten-Ring ---------- */

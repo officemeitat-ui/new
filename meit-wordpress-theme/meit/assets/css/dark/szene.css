@@ -57,22 +57,22 @@
 :where(html[data-scheme="dark"]) .sz-ghost-t {
 	fill: #5fe4f2;
 }
-:where(html[data-scheme="dark"]) .sz-pill rect {
+:where(html[data-scheme="dark"]) .sz-pill > rect {
 	stroke: rgba(221, 225, 232, 0.1);
 }
 :where(html[data-scheme="dark"]) .sz-pill .sz-ico {
 	color: #5fe4f2;
 }
-:where(html[data-scheme="dark"]) .sz-pill--acc rect {
+:where(html[data-scheme="dark"]) .sz-pill--acc > rect {
 	fill: #5fe4f2;
 }
-:where(html[data-scheme="dark"]) .sz-pill--ok rect {
+:where(html[data-scheme="dark"]) .sz-pill--ok > rect {
 	stroke: rgba(98, 239, 184, 0.3);
 }
-:where(html[data-scheme="dark"]) .sz-pill--bad rect {
+:where(html[data-scheme="dark"]) .sz-pill--bad > rect {
 	stroke: rgba(230, 107, 112, 0.3);
 }
-:where(html[data-scheme="dark"]) .sz-pill--muted rect {
+:where(html[data-scheme="dark"]) .sz-pill--muted > rect {
 	stroke: rgba(221, 225, 232, 0.12);
 }
 :where(html[data-scheme="dark"]) .sz-pill--a .sz-pill-t {
@@ -81,7 +81,7 @@
 :where(html[data-scheme="dark"]) .sz-pill--b .sz-pill-t {
 	fill: #f2c65f;
 }
-:where(html[data-scheme="dark"]) .sz-pill--c rect {
+:where(html[data-scheme="dark"]) .sz-pill--c > rect {
 	stroke: rgba(98, 239, 184, 0.4);
 }
 :where(html[data-scheme="dark"]) .sz-zone--c {

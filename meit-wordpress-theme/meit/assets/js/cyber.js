@@ -133,6 +133,11 @@
 
 		form.addEventListener('change', update);
 		update();
+		// Nach „Zurück“ stellt der Browser die Eingaben erst nach dem Start wieder her: noch einmal abgleichen.
+		window.addEventListener('pageshow', function (e) {
+			if (e.persisted) { return; }
+			update();
+		});
 
 		if (resetBtn) {
 			resetBtn.addEventListener('click', function () {

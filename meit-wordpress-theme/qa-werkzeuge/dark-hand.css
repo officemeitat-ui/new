@@ -153,6 +153,79 @@
 		background: radial-gradient(300px circle at var(--gx, -999px) var(--gy, -999px), rgba(95, 228, 242, 0.85), rgba(0, 188, 212, 0.3) 40%, transparent 70%);
 	}
 
+	/* Animierte Grafiken der Leistungsseiten (szene.css): Kästen und Pillen dunkel, weil ihre Schrift hier hell ist */
+	html[data-scheme="dark"] .sz {
+		--sz-tile: #1a393f;
+		--sz-line: #2c5560;
+		--sz-auf: #0a1220;
+	}
+	html[data-scheme="dark"] .sz-card,
+	html[data-scheme="dark"] .sz-pill > rect,
+	html[data-scheme="dark"] .sz-lock,
+	html[data-scheme="dark"] .sz-plug,
+	html[data-scheme="dark"] .sz-paper-bg,
+	html[data-scheme="dark"] .sz-cbox,
+	html[data-scheme="dark"] .sz-cam-mount,
+	html[data-scheme="dark"] .sz-live rect {
+		fill: #161e2a;
+	}
+	html[data-scheme="dark"] .sz-pill--acc > rect {
+		fill: #5fe4f2;
+	}
+	html[data-scheme="dark"] .sz-ghost,
+	html[data-scheme="dark"] .sz-host,
+	html[data-scheme="dark"] .sz-house--body {
+		fill: rgba(22, 30, 42, 0.55);
+	}
+	html[data-scheme="dark"] .sz-screen {
+		fill: #0f2430;
+	}
+	html[data-scheme="dark"] .sz-cam,
+	html[data-scheme="dark"] .sz-photo,
+	html[data-scheme="dark"] .sz-window,
+	html[data-scheme="dark"] .sz-door {
+		fill: #24505a;
+	}
+	html[data-scheme="dark"] .sz-window,
+	html[data-scheme="dark"] .sz-door,
+	html[data-scheme="dark"] .sz-house-line {
+		stroke: #3a6d78;
+	}
+	html[data-scheme="dark"] .sz-gauge:not(.sz-gauge--on) {
+		stroke: rgba(255, 255, 255, 0.12);
+	}
+	/* Zeichen behalten ihre Signalfarbe (dark/szene.css färbt sonst alle türkis) */
+	html[data-scheme="dark"] .sz-pill--acc .sz-ico,
+	html[data-scheme="dark"] .sz-ico--inv {
+		color: var(--sz-auf);
+	}
+	html[data-scheme="dark"] .sz-ico--muted {
+		color: #8aa3ab;
+	}
+	html[data-scheme="dark"] .sz-ico--bad,
+	html[data-scheme="dark"] .sz-pill--bad .sz-ico {
+		color: var(--sz-bad-text);
+	}
+	html[data-scheme="dark"] .sz-pill--ok .sz-ico {
+		color: var(--sz-ok-text);
+	}
+
+	/* NIS2-Check: Anlage 2 und Lieferkette blasser als das helle Türkis der Anlage 1 */
+	html[data-scheme="dark"] .meit-nis2 {
+		--a2: #8fb8c4;
+	}
+	html[data-scheme="dark"] .meit-nis2[data-result="supply"] {
+		--tone: #8fb8c4;
+		--tone-soft: rgba(143, 184, 196, 0.14);
+	}
+
+	/* Handy: Dieses Kopf-Foto enthält Schrift, die sonst hinter Text und Telefon-Knopf durchscheint */
+	@media (max-width: 47.99em) {
+		html[data-scheme="dark"] .hero--default.has-image .hero__image:has(img[src*="windows-server-microsoft-365"]) {
+			opacity: 0.3;
+		}
+	}
+
 	/* Markierter Text */
 	html[data-scheme="dark"] ::selection {
 		background: rgba(0, 188, 212, 0.4);

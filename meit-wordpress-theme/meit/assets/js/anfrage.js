@@ -52,6 +52,7 @@
 		var done = root.querySelector('[data-af-done]');
 		var cur = 1;
 		var wegTouched = false;
+		var wegStart = $$('input[name="weg"]').reduce(function (v, i) { return i.defaultChecked ? i.value : v; }, 'email');
 
 		// Cloudflare Turnstile (nur wenn eingerichtet): startet bei der ersten Eingabe, damit die
 		// Prüfung beim Absenden längst fertig ist.
@@ -186,9 +187,10 @@
 		btnNext.addEventListener('click', goNext);
 		btnBack.addEventListener('click', function () { show(Math.max(1, cur - 1), -1, true); });
 
-		// Enter in einem Eingabefeld: weiter statt absenden (außer im letzten Schritt).
+		// Enter in einem Eingabefeld: weiter statt absenden (außer im letzten Schritt). Links und Knöpfe
+		// behalten ihr eigenes Enter, etwa die Telefonnummer im Notfall-Kasten.
 		form.addEventListener('keydown', function (ev) {
-			if (ev.key !== 'Enter' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'BUTTON') { return; }
+			if (ev.key !== 'Enter' || ev.target.tagName !== 'INPUT') { return; }
 			if (cur < total) { ev.preventDefault(); goNext(); }
 		});
 
@@ -206,7 +208,8 @@
 			var urgent = val('eile') === 'heute';
 			var box = $('[data-af-urgent]');
 			if (box) { box.hidden = !urgent; }
-			if (urgent && !wegTouched) { setRadio('weg', 'telefon'); }
+			// Automatik nur, solange niemand den Rückmeldeweg selbst gewählt hat – in beide Richtungen.
+			if (!wegTouched) { setRadio('weg', urgent ? 'telefon' : wegStart); }
 		}
 		function syncTel() {
 			var need = val('weg') === 'telefon';
@@ -408,9 +411,19 @@
 				});
 		});
 
-		syncWho();
-		syncUrgent();
-		syncTel();
+		// Weicht der Rückmeldeweg von der Automatik ab, war es eine eigene Wahl (wiederhergestellte Eingaben).
+		function syncAll() {
+			if (val('weg') !== (val('eile') === 'heute' ? 'telefon' : wegStart)) { wegTouched = true; }
+			syncWho();
+			syncUrgent();
+			syncTel();
+		}
+		syncAll();
 		show(1, 0, false);
+		// Nach „Zurück“ stellt der Browser die Eingaben erst nach dem Start wieder her: noch einmal abgleichen.
+		window.addEventListener('pageshow', function (e) {
+			if (e.persisted) { return; }
+			syncAll();
+		});
 	}
 }());

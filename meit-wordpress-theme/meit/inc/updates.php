@@ -80,10 +80,59 @@ function meit_update_excerpt_map() {
 }
 
 /**
+ * Berichtigte Theme-Grafiken, die auch in der Mediathek ausgetauscht werden (Schlüssel aus media.json).
+ * 2.50.0: In der Übersicht für Ordinationen stand noch eine Arbeitsnotiz in der Kachel „e-card & GIN-Zugang“.
+ *
+ * @return string[]
+ */
+function meit_update_media_keys() {
+	return array( 'ordination-entlastung' );
+}
+
+/**
+ * Tauscht berichtigte Grafiken in der Mediathek aus. Dateiname und Verweise bleiben gleich.
+ *
+ * Nur bei gleichem Dateinamen und gleicher Größe: Ein selbst ausgetauschtes Bild bleibt unberührt.
+ *
+ * @return bool Falsch, wenn eine Datei nicht geschrieben werden konnte (dann beim nächsten Aufruf erneut).
+ */
+function meit_update_media_files() {
+	$ok       = true;
+	$manifest = meit_media_manifest();
+	foreach ( meit_update_media_keys() as $key ) {
+		$id = isset( $manifest[ $key ] ) ? meit_media_id( $key ) : 0;
+		if ( ! $id ) {
+			continue;
+		}
+		$item   = $manifest[ $key ];
+		$source = MEIT_DIR . '/content/media/' . $item['file'];
+		$file   = get_attached_file( $id );
+		$meta   = wp_get_attachment_metadata( $id );
+		if ( ! $file || ! file_exists( $file ) || ! file_exists( $source ) || ! is_array( $meta ) || empty( $meta['width'] ) || empty( $meta['height'] ) ) {
+			continue;
+		}
+		$name = preg_replace( '/-\d+(\.[a-z0-9]+)$/i', '$1', wp_basename( $file ) );
+		if ( $name !== $item['file'] || (int) $meta['width'] !== (int) $item['width'] || (int) $meta['height'] !== (int) $item['height'] ) {
+			continue;
+		}
+		if ( md5_file( $file ) === md5_file( $source ) ) {
+			continue;
+		}
+		if ( ! wp_is_writable( $file ) || ! copy( $source, $file ) ) {
+			$ok = false;
+			continue;
+		}
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+	}
+	return $ok;
+}
+
+/**
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.47.1';
+	$stand = '2.50.0';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
 	}
@@ -120,6 +169,9 @@ function meit_run_content_updates() {
 			$wpdb->update( $wpdb->posts, array( 'post_excerpt' => $new ), array( 'ID' => (int) $id ), array( '%s' ), array( '%d' ) );
 			clean_post_cache( (int) $id );
 		}
+	}
+	if ( ! meit_update_media_files() ) {
+		return;
 	}
 	update_option( 'meit_content_updates', $stand, false );
 }

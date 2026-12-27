@@ -1069,6 +1069,23 @@
 		scale: 1.06;
 	}
 }
+/* Vier Spalten auf kleinem Laptop: breite Vorschauen verkleinern, sonst sind sie an den Rändern angeschnitten */
+@media (min-width: 64em) and (max-width: 74.99em) {
+	.meit-tools__tile:not(.is-big) .td--phish {
+		scale: 0.85;
+	}
+	.meit-tools__tile:not(.is-big) .td--backup {
+		scale: 0.76;
+	}
+}
+@media (min-width: 64em) and (max-width: 74.99em) and (hover: hover) and (pointer: fine) {
+	.fx .meit-tools__tile:not(.is-big):hover .meit-tools__demo .td--phish {
+		scale: 0.88;
+	}
+	.fx .meit-tools__tile:not(.is-big):hover .meit-tools__demo .td--backup {
+		scale: 0.79;
+	}
+}
 
 @media (prefers-reduced-motion: reduce) {
 	.meit-tools__tile,

@@ -242,6 +242,43 @@ add_filter(
 	}
 );
 
+/**
+ * Adresse der aktuellen Seite ohne Zusätze wie ?utm_source= oder ?fbclid= – für canonical und og:url.
+ *
+ * @return string
+ */
+function meit_current_url() {
+	global $wp, $wp_rewrite;
+	if ( is_front_page() ) {
+		return home_url( '/' );
+	}
+	if ( is_singular() ) {
+		return (string) get_permalink();
+	}
+	$url = '';
+	if ( is_search() ) {
+		$url = get_search_link();
+	} elseif ( is_home() ) {
+		$url = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$url = get_term_link( get_queried_object() );
+	} elseif ( is_day() ) {
+		$url = get_day_link( get_query_var( 'year' ), get_query_var( 'monthnum' ), get_query_var( 'day' ) );
+	} elseif ( is_month() ) {
+		$url = get_month_link( get_query_var( 'year' ), get_query_var( 'monthnum' ) );
+	} elseif ( is_year() ) {
+		$url = get_year_link( get_query_var( 'year' ) );
+	}
+	if ( ! $url || is_wp_error( $url ) ) {
+		return home_url( '' !== (string) $wp->request ? user_trailingslashit( $wp->request ) : '/' );
+	}
+	$paged = (int) get_query_var( 'paged' );
+	if ( $paged > 1 ) {
+		$url = $wp_rewrite->using_permalinks() ? trailingslashit( $url ) . user_trailingslashit( $wp_rewrite->pagination_base . '/' . $paged, 'paged' ) : add_query_arg( 'paged', $paged, $url );
+	}
+	return $url;
+}
+
 // Meta-Beschreibung, Open Graph, Twitter.
 add_action(
 	'wp_head',
@@ -251,10 +288,7 @@ add_action(
 		}
 		$desc  = meit_meta_description();
 		$title = wp_get_document_title();
-		$url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
-		if ( is_front_page() ) {
-			$url = home_url( '/' );
-		}
+		$url   = meit_current_url();
 		$locale = meit_opt( 'lang_at' ) ? 'de_AT' : str_replace( '-', '_', get_bloginfo( 'language' ) );
 
 		if ( $desc ) {
@@ -289,6 +323,16 @@ add_action(
 	},
 	2
 );
+
+/**
+ * Text für strukturierte Daten: ohne HTML und mit echten Zeichen statt Entitäten („&“ statt „&amp;“).
+ *
+ * @param string $text Text oder HTML.
+ * @return string
+ */
+function meit_schema_text( $text ) {
+	return trim( html_entity_decode( wp_strip_all_tags( (string) $text ), ENT_QUOTES, 'UTF-8' ) );
+}
 
 /**
  * Text eines Blocks ohne HTML.
@@ -436,10 +480,11 @@ function meit_schema_graph() {
 		'name'                      => meit_opt( 'company' ),
 		'legalName'                 => meit_opt( 'legal_name' ),
 		'slogan'                    => meit_opt( 'claim' ),
-		'description'               => get_bloginfo( 'description' ),
+		'description'               => meit_schema_text( get_bloginfo( 'description' ) ),
 		'url'                       => $home,
 		'logo'                      => meit_logo_url(),
-		'image'                     => meit_og_image(),
+		// Fester Wert: Das Beitragsbild der gerade offenen Seite ist kein Bild des Unternehmens.
+		'image'                     => meit_opt( 'og_image' ) ? meit_opt( 'og_image' ) : MEIT_URI . '/assets/img/og-default.jpg',
 		'telephone'                 => preg_replace( '/[^0-9+]/', '', (string) meit_opt( 'phone' ) ),
 		'email'                     => meit_opt( 'email' ),
 		'vatID'                     => meit_opt( 'vat' ),
@@ -510,7 +555,7 @@ function meit_schema_graph() {
 				'@id'         => get_permalink( $post ) . '#service',
 				'name'        => $service,
 				'serviceType' => $service,
-				'description' => meit_meta_description(),
+				'description' => meit_schema_text( meit_meta_description() ),
 				'url'         => get_permalink( $post ),
 				'provider'    => array( '@id' => $business ),
 				'areaServed'  => $areas,
@@ -524,8 +569,8 @@ function meit_schema_graph() {
 			$graph[] = array(
 				'@type'               => 'WebApplication',
 				'@id'                 => get_permalink( $post ) . '#app',
-				'name'                => html_entity_decode( wp_strip_all_tags( get_the_title( $post ) ), ENT_QUOTES, 'UTF-8' ),
-				'description'         => meit_meta_description(),
+				'name'                => meit_schema_text( get_the_title( $post ) ),
+				'description'         => meit_schema_text( meit_meta_description() ),
 				'url'                 => get_permalink( $post ),
 				'applicationCategory' => 'SecurityApplication',
 				'operatingSystem'     => 'Webbrowser',
@@ -552,7 +597,7 @@ function meit_schema_graph() {
 					'@type'    => 'ListItem',
 					'position' => count( $items ) + 1,
 					'url'      => get_permalink( $tool ),
-					'name'     => html_entity_decode( wp_strip_all_tags( get_the_title( $tool ) ), ENT_QUOTES, 'UTF-8' ),
+					'name'     => meit_schema_text( get_the_title( $tool ) ),
 				);
 			}
 			if ( $items ) {
@@ -576,8 +621,8 @@ function meit_schema_graph() {
 					'@type'         => is_front_page() ? array( 'WebPage', 'AboutPage' ) : 'WebPage',
 					'@id'           => get_permalink( $post ) . '#webpage',
 					'url'           => get_permalink( $post ),
-					'name'          => wp_get_document_title(),
-					'description'   => meit_meta_description(),
+					'name'          => meit_schema_text( wp_get_document_title() ),
+					'description'   => meit_schema_text( meit_meta_description() ),
 					'inLanguage'    => meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' ),
 					'datePublished' => get_the_date( 'c', $post ),
 					'dateModified'  => get_the_modified_date( 'c', $post ),
@@ -590,7 +635,7 @@ function meit_schema_graph() {
 						'@type'           => 'WebSite',
 						'@id'             => $home . '#website',
 						'url'             => $home,
-						'name'            => get_bloginfo( 'name' ),
+						'name'            => meit_schema_text( get_bloginfo( 'name' ) ),
 						'copyrightHolder' => array( '@id' => $business ),
 					),
 				)
@@ -605,8 +650,8 @@ function meit_schema_graph() {
 				array(
 					'@type'            => 'BlogPosting',
 					'@id'              => get_permalink( $post ) . '#article',
-					'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
-					'description'      => meit_meta_description(),
+					'headline'         => meit_schema_text( get_the_title( $post ) ),
+					'description'      => meit_schema_text( meit_meta_description() ),
 					'image'            => has_post_thumbnail( $post ) ? meit_og_image() : '',
 					'datePublished'    => get_the_date( 'c', $post ),
 					'dateModified'     => get_the_modified_date( 'c', $post ),
@@ -617,7 +662,7 @@ function meit_schema_graph() {
 					'usageInfo'        => function_exists( 'meit_urheberrecht_url' ) ? meit_urheberrecht_url() : '',
 					'mainEntityOfPage' => array( '@id' => get_permalink( $post ) . '#webpage' ),
 					'inLanguage'       => meit_opt( 'lang_at' ) ? 'de-AT' : get_bloginfo( 'language' ),
-					'articleSection'   => $cat ? $cat->name : '',
+					'articleSection'   => $cat ? meit_schema_text( $cat->name ) : '',
 					'wordCount'        => count( preg_split( '/\s+/u', trim( $text ), -1, PREG_SPLIT_NO_EMPTY ) ),
 					'citation'         => meit_post_citations( meit_stichtag_content( $post->post_content, true ) ),
 					'isAccessibleForFree' => true,
@@ -634,10 +679,10 @@ function meit_schema_graph() {
 					function ( $qa ) {
 						return array(
 							'@type'          => 'Question',
-							'name'           => $qa[0],
+							'name'           => meit_schema_text( $qa[0] ),
 							'acceptedAnswer' => array(
 								'@type' => 'Answer',
-								'text'  => $qa[1],
+								'text'  => meit_schema_text( $qa[1] ),
 							),
 						);
 					},
@@ -655,7 +700,7 @@ function meit_schema_graph() {
 				$entry = array(
 					'@type'    => 'ListItem',
 					'position' => $i + 1,
-					'name'     => $crumb['name'],
+					'name'     => meit_schema_text( $crumb['name'] ),
 				);
 				if ( $crumb['url'] ) {
 					$entry['item'] = $crumb['url'];
@@ -981,6 +1026,16 @@ function meit_llms_full_txt() {
 		$body = meit_md_from_html( meit_stichtag_content( $post->post_content ), 1 );
 		if ( '' !== $body ) {
 			$out[] = $body;
+			$out[] = '';
+		}
+		// Die Begriffe des IT-Lexikons kommen aus einem Block und stehen nicht im Seitentext.
+		if ( 'it-lexikon' === $post->post_name && function_exists( 'meit_lexikon_terms' ) ) {
+			foreach ( meit_lexikon_terms() as $term ) {
+				$short = preg_replace( '/\s+/u', ' ', $plain( $term['short'] ) );
+				if ( '' !== (string) $short ) {
+					$out[] = '- **' . $plain( $term['title'] ) . '**: ' . $short;
+				}
+			}
 			$out[] = '';
 		}
 		$out[] = '---';

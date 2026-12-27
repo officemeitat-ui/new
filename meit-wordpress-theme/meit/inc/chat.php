@@ -795,7 +795,9 @@ function meit_chat_rest( WP_REST_Request $request ) {
 	$phone   = meit_opt( 'phone' );
 	$fail    = sprintf( 'Der Assistent ist im Moment leider nicht erreichbar. Sie erreichen uns telefonisch unter %1$s oder per E-Mail an %2$s.', $phone, meit_opt( 'email' ) );
 	$token   = meit_scalar( $request->get_param( 'token' ) );
-	$message = trim( wp_strip_all_tags( meit_scalar( $request->get_param( 'message' ) ) ) );
+	// Kein strip_tags(): Es würde bei „<10 Mitarbeiter“ alles ab dem „<“ verschlucken. Der Text geht nur als JSON
+	// an die Schnittstelle und als reiner Text in die Rückruf-Mail, nie als HTML in eine Seite.
+	$message = trim( wp_check_invalid_utf8( meit_scalar( $request->get_param( 'message' ) ), true ) );
 
 	if ( ! meit_chat_active() || ! meit_same_origin( $request ) ) {
 		return meit_chat_reply( array( 'ok' => false, 'code' => 'off', 'reply' => $fail ) );
@@ -967,7 +969,7 @@ function meit_callback_rest( WP_REST_Request $request ) {
 
 	$name    = mb_substr( sanitize_text_field( meit_scalar( $request->get_param( 'name' ) ) ), 0, 80 );
 	$tel     = sanitize_text_field( meit_scalar( $request->get_param( 'tel' ) ) );
-	$topic   = sanitize_textarea_field( meit_scalar( $request->get_param( 'topic' ) ) );
+	$topic   = trim( wp_check_invalid_utf8( meit_scalar( $request->get_param( 'topic' ) ), true ) ); // Nur für die Text-Mail.
 	$when    = sanitize_key( meit_scalar( $request->get_param( 'when' ) ) );
 	$consent = rest_sanitize_boolean( $request->get_param( 'consent' ) );
 	$times   = array(

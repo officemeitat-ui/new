@@ -153,7 +153,7 @@ function meit_page_icon( $post ) {
  * @return string[]
  */
 function meit_tool_slugs() {
-	return (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check', 'backup-check', 'microsoft-365-check', 'netzwerk-check' ) );
+	return (array) apply_filters( 'meit_breadcrumb_tools', array( 'it-sicherheitscheck', 'phishing-test', 'passwort-check', 'nis2-check', 'e-mail-check', 'website-check', 'support-ende-check', 'backup-check', 'microsoft-365-check', 'netzwerk-check', 'cyberversicherung' ) );
 }
 
 /**

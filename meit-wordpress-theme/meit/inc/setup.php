@@ -277,7 +277,8 @@ add_filter(
 	}
 );
 
-// Benutzernamen nicht über ?author=1 auflisten lassen.
+// Benutzernamen nicht über ?author=1 auflisten lassen. Priorität 1: vor der Weiterleitung von WordPress
+// auf /author/<name>/ (redirect_canonical), die den Namen sonst verrät.
 add_action(
 	'template_redirect',
 	function () {
@@ -285,6 +286,36 @@ add_action(
 			wp_safe_redirect( home_url( '/' ), 301 );
 			exit;
 		}
+	},
+	1
+);
+
+// Auch die Schnittstelle zeigt Fremden keine Benutzer. Angemeldete (Block-Editor) sehen sie weiter.
+add_filter(
+	'rest_endpoints',
+	function ( $endpoints ) {
+		if ( ! is_user_logged_in() ) {
+			unset( $endpoints['/wp/v2/users'], $endpoints['/wp/v2/users/(?P<id>[\d]+)'] );
+		}
+		return $endpoints;
+	}
+);
+
+// Feed und Einbettung (oEmbed) nennen den Inhaber statt des Benutzernamens, wie die Artikel selbst.
+add_filter(
+	'the_author',
+	function ( $name ) {
+		return is_feed() && meit_opt( 'founder' ) ? meit_opt( 'founder' ) : $name;
+	}
+);
+add_filter(
+	'oembed_response_data',
+	function ( $data ) {
+		if ( meit_opt( 'founder' ) ) {
+			$data['author_name'] = meit_opt( 'founder' );
+			$data['author_url']  = home_url( '/' );
+		}
+		return $data;
 	}
 );
 

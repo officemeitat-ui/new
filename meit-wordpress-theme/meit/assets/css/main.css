@@ -753,6 +753,8 @@ body.admin-bar .site-header {
 		place-items: center;
 		width: 3rem;
 		height: 3rem;
+		/* Pfeil bündig unter den Pfeilen der anderen Zeilen, Tippfläche bleibt 48 px */
+		margin-right: -1rem;
 		border: 0;
 		background: none;
 		color: #fff;
@@ -3182,6 +3184,13 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	margin: 0 auto;
 	padding: clamp(3rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 3rem;
 }
+/* Kleiner Laptop: rechte Spalte etwas breiter, damit „07:30 – 16:30 Uhr“ in einer Zeile bleibt */
+@media (min-width: 60.0625em) and (max-width: 75em) {
+	.site-footer__inner {
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.12fr);
+		column-gap: 1.75rem;
+	}
+}
 .site-footer .site-logo__img {
 	width: 180px;
 	height: auto;
@@ -3576,6 +3585,12 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 		padding: 1.2rem 1.5rem 1.2rem 1.35rem;
 	}
 }
+/* Drei Artikel: ab Tablet quer nebeneinander statt 2 + 1 */
+@media (min-width: 56.25em) {
+	.post-grid:has(> .post-card:nth-child(3):last-child) {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
 /* Themen-Seiten und Ratgeber: keine Lücke in der letzten Zeile (seit 2.49.4).
    Vier Karten stehen zu zweit als liegende Karten; bei 5, 8 … Karten wird die erste breit. */
 @media (min-width: 64em) {
@@ -3613,6 +3628,10 @@ button.cta-fact:hover .cta-fact__go .meit-svg {
 	.post-grid > .post-card--wide .post-card__title {
 		font-size: clamp(1.3rem, 1.6vw, 1.6rem);
 		line-height: 1.2;
+	}
+	/* Hochformat-Ausschnitt: Die Kamera hängt am linken Bildrand */
+	.post-grid > .post-card--wide .post-card__media img[src*="videoueberwachung-zuhause"] {
+		object-position: 0 50%;
 	}
 }
 .post-card {
@@ -4078,6 +4097,11 @@ html:not(.js) .article__progress,
 .article__body .entry-content > :where(p, ul, ol) {
 	max-width: 68ch;
 	/* bündig links mit Überschriften und Tabellen (WordPress zentriert sonst) */
+	margin-left: 0 !important;
+	margin-right: auto !important;
+}
+/* Überschriften, FAQ und Knöpfe an derselben linken Kante wie der Text (bis 1099 px ist die Spalte breiter als 780 px) */
+.article__body .entry-content > :not(.alignwide, .alignfull, .aligncenter) {
 	margin-left: 0 !important;
 	margin-right: auto !important;
 }
@@ -5392,6 +5416,15 @@ html.meit-lightbox-open .quick-contact {
 		pointer-events: none;
 	}
 }
+/* Handy: solange die Knöpfe im Seitenkopf zu sehen sind (main.js setzt is-hero), verdeckt der runde Knopf sie nicht */
+@media (max-width: 48em) {
+	.quick-contact.is-hero:not(.is-open) {
+		opacity: 0;
+		transform: translateY(1.5rem);
+		pointer-events: none;
+		visibility: hidden;
+	}
+}
 @keyframes meit-qc-ping {
 	0%, 70% { box-shadow: 0 14px 34px -10px rgba(var(--tq-rgb, 0, 188, 212), 0.75), 0 0 0 0 rgba(var(--tq-rgb, 0, 188, 212), 0.5); }
 	100% { box-shadow: 0 14px 34px -10px rgba(var(--tq-rgb, 0, 188, 212), 0.75), 0 0 0 18px rgba(var(--tq-rgb, 0, 188, 212), 0); }
@@ -6269,6 +6302,22 @@ html.vt-scheme::view-transition-new(root) {
 	color: rgba(195, 205, 219, 0.8);
 	font: 600 0.75rem var(--font-display);
 	cursor: pointer;
+}
+/* Ohne Tastatur sagt „Esc“ nichts: × zeigen (Vorleseprogramme lesen weiter „Suche schließen“) */
+@media (hover: none) and (pointer: coarse) {
+	.meit-search__close {
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+	}
+	.meit-search__close > span:first-child {
+		font-size: 0;
+	}
+	.meit-search__close > span:first-child::before {
+		content: "\00d7";
+		content: "\00d7" / "";
+		font-size: 1.5rem;
+		line-height: 1;
+	}
 }
 .meit-search__results {
 	flex: 1;

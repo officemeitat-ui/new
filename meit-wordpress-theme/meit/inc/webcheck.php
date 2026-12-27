@@ -26,7 +26,8 @@ defined( 'ABSPATH' ) || exit;
  */
 function meit_webcheck_normalize( $input ) {
 	$raw = strtolower( trim( wp_strip_all_tags( (string) $input ) ) );
-	$www = false === strpos( $raw, '@' ) && (bool) preg_match( '#^(?:[a-z][a-z0-9+.-]*://)?www\.#', $raw );
+	$raw = (string) preg_replace( array( '#^[a-z][a-z0-9+.-]*://#', '~[/?\#].*$~s' ), '', $raw );
+	$www = false === strpos( $raw, '@' ) && 0 === strpos( $raw, 'www.' );
 	$d   = meit_mailcheck_normalize( $input );
 	if ( '' === $d ) {
 		return '';
@@ -836,10 +837,11 @@ function meit_webcheck_check_tls( $res, $host, $final ) {
  * @param Meit_Webcheck_Client $c     Client.
  * @param string               $host  Host.
  * @param array                $chain Weiterleitungen über https (Status, Ziel).
- * @param bool                 $down  Weiterleitung von https:// zurück auf http://.
+ * @param bool                 $down  Unterwegs kommt eine Weiterleitung von https:// zurück auf http://.
+ * @param bool                 $plain Besucher landen am Ende auf http://.
  * @return array Prüfpunkt
  */
-function meit_webcheck_check_redirect( $c, $host, $chain, $down ) {
+function meit_webcheck_check_redirect( $c, $host, $chain, $down, $plain = false ) {
 	$it = meit_mailcheck_item( 'redirect', __( 'Weiterleitung', 'meit' ), __( 'Landen Besucher automatisch auf der sicheren Seite?', 'meit' ) );
 
 	$cur   = array(
@@ -898,7 +900,15 @@ function meit_webcheck_check_redirect( $c, $host, $chain, $down ) {
 		/* translators: %s: Adresse */
 		$it['notes'][] = array( 'good', sprintf( __( 'Weiter zur Hauptadresse: %s', 'meit' ), $hop[1] ) );
 	}
-	if ( $down ) {
+	if ( $plain ) {
+		// Eine Weiterleitung auf https:// allein würde hier eine Endlosschleife ergeben: zuerst die alte entfernen.
+		$it['status']  = 'bad';
+		$it['label']   = __( 'Zurück auf http', 'meit' );
+		$it['summary'] = __( 'Die sichere Adresse leitet zurück auf http:// weiter. Besucher landen dadurch immer auf der unverschlüsselten Seite.', 'meit' );
+		$it['notes']   = array();
+		$it['fix']     = __( 'Zuerst die Weiterleitung von https:// auf http:// entfernen lassen. Bei WordPress steht dafür oft noch http:// in den Adressen unter Einstellungen → Allgemein. Erst danach eine dauerhafte Weiterleitung (301) von http:// auf https:// einrichten:', 'meit' );
+		$it['code']    = $snippets;
+	} elseif ( $down ) {
 		$it['notes'][] = array( 'bad', __( 'Die sichere Adresse leitet zurück auf http:// weiter. Damit geht die Verschlüsselung unterwegs wieder verloren.', 'meit' ) );
 		if ( 'good' === $it['status'] ) {
 			$it['status'] = 'warn';
@@ -1321,6 +1331,7 @@ function meit_webcheck_run( $host ) {
 	$final = $https;
 	$chain = array();
 	$down  = false;
+	$last  = $https; // Letzte Antwort über https.
 	$tls_r = $first;
 	$tls_h = $base;
 	for ( $i = 0; $i < 4 && in_array( $final['status'], array( 301, 302, 303, 307, 308 ), true ); $i++ ) {
@@ -1329,13 +1340,21 @@ function meit_webcheck_run( $host ) {
 			break;
 		}
 		if ( 'http' === $next['scheme'] ) {
+			// Zurück auf http://: der Spur folgen, denn für Besucher zählt die Seite, auf der sie landen.
 			$down = true;
-			break;
+			$cur  = $next;
+			$res  = $c->get( 'http', $next['host'], $next['path'] );
+			if ( '' !== $res['error'] ) {
+				break;
+			}
+			$final = $res;
+			continue;
 		}
 		$res = $c->get( 'https', $next['host'], $next['path'] );
 		if ( '' !== $res['error'] ) {
 			break;
 		}
+		$last = $res;
 		if ( $next['host'] !== $cur['host'] ) {
 			$chain[] = array( $final['status'], meit_webcheck_url( $next ) );
 			if ( '' !== $res['verify_error'] && '' === $tls_r['verify_error'] ) {
@@ -1349,16 +1368,23 @@ function meit_webcheck_run( $host ) {
 	$r['domain'] = $base;
 	$r['url']    = meit_webcheck_url( $cur );
 
-	$tls      = meit_webcheck_check_tls( $tls_r, $tls_h, $final );
-	$redirect = meit_webcheck_check_redirect( $c, $base, $chain, $down );
-	$hsts     = '' === $final['verify_error'] ? meit_webcheck_check_hsts( $final, $cur['host'] ) : null;
+	$plain    = 'http' === $cur['scheme'];
+	$tls      = meit_webcheck_check_tls( $tls_r, $tls_h, $last );
+	$redirect = meit_webcheck_check_redirect( $c, $base, $chain, $down, $plain );
+	$hsts     = ! $plain && '' === $final['verify_error'] ? meit_webcheck_check_hsts( $final, $cur['host'] ) : null;
 	$headers  = meit_webcheck_check_headers( $final );
 	$software = meit_webcheck_check_software( $final );
 	$sectxt   = meit_webcheck_check_securitytxt( $c, $cur['host'] );
 
+	if ( $plain && 'good' === $tls['status'] ) {
+		$tls['status']  = 'warn';
+		$tls['label']   = __( 'Ungenutzt', 'meit' );
+		$tls['summary'] = __( 'Ein gültiges Zertifikat ist eingerichtet, es nützt aber nichts: Die Website leitet von https:// zurück auf http:// weiter.', 'meit' );
+	}
+
 	$r['items'] = array_values( array_filter( array( $tls, $redirect, $hsts, $headers, $software, $sectxt ) ) );
 
-	if ( 'bad' === $tls['status'] || 'bad' === $software['status'] ) {
+	if ( $plain || 'bad' === $tls['status'] || 'bad' === $software['status'] ) {
 		$r['grade'] = 'bad';
 	} elseif ( 'good' === $tls['status'] && 'good' === $redirect['status'] && $hsts && 'good' === $hsts['status'] && $headers['score'] >= 3 ) {
 		$r['grade'] = 'good';

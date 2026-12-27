@@ -233,11 +233,11 @@
 }
 :where(html[data-scheme="dark"]) .meit-nis2 {
 	--warn: #f2ae5f;
-	--violet: #8368f3;
+	--a2: #5fe5f2;
 	--tone: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-nis2[data-result="supply"] {
-	--tone: #8368f3;
+	--tone: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-nis2[data-result="none"] {
 	--tone: #61f0bf;

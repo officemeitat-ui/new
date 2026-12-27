@@ -202,7 +202,7 @@
 				verdict = 'none';
 			} else if (!B.length || (r.off !== 'ok' && r.air !== 'ok')) {
 				verdict = 'bad';
-			} else if (score === 5 && SCENS.every(function (k) { return sc[k].st === 'ok'; }) && recs.indexOf('m365') === -1) {
+			} else if (score === 5 && SCENS.every(function (k) { return sc[k].st === 'ok'; }) && recs.indexOf('m365') === -1 && recs.indexOf('freq') === -1) {
 				verdict = 'ok';
 			} else {
 				verdict = 'warn';
@@ -453,5 +453,10 @@
 
 		update(false);
 		root.classList.add('is-ready');
+		// Nach „Zurück“ stellt der Browser die Eingaben erst nach dem Start wieder her: noch einmal abgleichen.
+		window.addEventListener('pageshow', function (e) {
+			if (e.persisted) { return; }
+			update(false);
+		});
 	});
 }());

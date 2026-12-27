@@ -104,5 +104,10 @@
 		root.addEventListener('change', calc);
 		root.classList.add('is-live');
 		calc();
+		// Nach „Zurück“ stellt der Browser die Eingaben erst nach dem Start wieder her: noch einmal abgleichen.
+		window.addEventListener('pageshow', function (e) {
+			if (e.persisted) { return; }
+			calc();
+		});
 	});
 }());

@@ -260,7 +260,7 @@
 		if (min < 60) { return nf.format(Math.round(min)) + (Math.round(min) === 1 ? ' Minute' : ' Minuten'); }
 		if (h < 24) { return nf.format(Math.round(h)) + (Math.round(h) === 1 ? ' Stunde' : ' Stunden'); }
 		if (d < 31) { return nf.format(Math.round(d)) + (Math.round(d) === 1 ? ' Tag' : ' Tage'); }
-		if (y < 1) { return nf.format(Math.round(d / 30.4)) + ' Monate'; }
+		if (y < 1) { return nf.format(Math.round(d / 30.4)) + (Math.round(d / 30.4) === 1 ? ' Monat' : ' Monate'); }
 		if (y < 2) { return 'rund 1 Jahr'; }
 		if (y < 1e6) {
 			var mag = Math.pow(10, Math.floor(Math.log10(y)) - 1);

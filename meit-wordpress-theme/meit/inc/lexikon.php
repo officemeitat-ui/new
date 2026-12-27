@@ -536,7 +536,7 @@ function meit_render_lexikon( $a ) {
 				'@context'       => 'https://schema.org',
 				'@type'          => 'DefinedTermSet',
 				'@id'            => $set,
-				'name'           => wp_strip_all_tags( get_the_title( $page_id ) ),
+				'name'           => meit_schema_text( get_the_title( $page_id ) ),
 				'url'            => $page_url,
 				'inLanguage'     => meit_opt( 'lang_at' ) ? 'de-AT' : 'de',
 				'publisher'      => array( '@id' => home_url( '/#business' ) ),

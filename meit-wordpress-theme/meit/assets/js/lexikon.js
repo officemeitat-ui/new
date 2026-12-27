@@ -164,14 +164,20 @@
 			// einen Zeilenumbruch vor dem Komma oder Punkt zu („Backup⏎, Microsoft 365“).
 			var rest = b.nextSibling;
 			var punct = rest && rest.nodeType === 3 ? /^[.,;:!?)\]»“”"'…]+/.exec(rest.nodeValue) : null;
-			if (punct) {
+			// Ebenso öffnende Klammern und Anführungszeichen davor („(⏎DSGVO)“).
+			var open = /[(\[„‚«]+$/.exec(node.nodeValue);
+			if (punct || open) {
 				var keep = document.createElement('meit-nw');
 				keep.className = 'meit-term-nw';
 				b.parentNode.insertBefore(keep, b);
+				if (open) { keep.appendChild(node.splitText(open.index)); }
 				keep.appendChild(b);
-				var tail = rest.splitText(punct[0].length);
-				keep.appendChild(rest);
-				return tail;
+				if (punct) {
+					var tail = rest.splitText(punct[0].length);
+					keep.appendChild(rest);
+					return tail;
+				}
+				return rest && rest.nodeType === 3 ? rest : null;
 			}
 			// Im Rest des Textstücks weitersuchen.
 			return b.nextSibling && b.nextSibling.nodeType === 3 ? b.nextSibling : null;

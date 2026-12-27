@@ -570,7 +570,9 @@ html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
 }
 .meit-spot > .eyebrow {
 	margin: 0 0 0.4rem !important;
-	color: var(--cyan-2);
+	/* fast weiß mit Schatten: auf hellen Fotostellen lesbar */
+	color: #d9f7fa;
+	text-shadow: 0 1px 6px rgba(10, 18, 32, 0.7);
 }
 .meit-spot h3 {
 	margin: 0 0 0.6rem !important;
@@ -684,7 +686,9 @@ html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
 }
 .meit-spot > .eyebrow {
 	margin-top: auto !important;
-	color: var(--cyan-2);
+	/* fast weiß mit Schatten: auf hellen Fotostellen lesbar */
+	color: #d9f7fa;
+	text-shadow: 0 1px 6px rgba(10, 18, 32, 0.7);
 }
 .meit-spot h3 {
 	margin: 0.3rem 0 0.5rem !important;

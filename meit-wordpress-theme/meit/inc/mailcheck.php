@@ -28,11 +28,12 @@ function meit_mailcheck_normalize( $input ) {
 	if ( '' === $s || strlen( $s ) > 300 ) {
 		return '';
 	}
+	// Schema und Pfad zuerst weg: Ein „@“ im Pfad („firma.at/@team“) gehört nicht zu einer E-Mail-Adresse.
+	$s = (string) preg_replace( array( '#^[a-z][a-z0-9+.-]*://#', '~[/?\#].*$~s' ), '', $s );
 	if ( false !== strpos( $s, '@' ) ) {
 		$s = (string) substr( strrchr( $s, '@' ), 1 );
 	}
-	$s = (string) preg_replace( '#^[a-z][a-z0-9+.-]*://#', '', $s );
-	$s = (string) preg_replace( '#[/?\#:\s].*$#', '', $s );
+	$s = (string) preg_replace( '#[:\s].*$#', '', $s );
 	$s = trim( $s, '.' );
 	if ( 0 === strpos( $s, 'www.' ) && substr_count( $s, '.' ) >= 2 ) {
 		$s = substr( $s, 4 );
@@ -104,6 +105,9 @@ final class Meit_Mailcheck_DNS {
 	/** @var array Zwischenspeicher. */
 	private $cache = array();
 
+	/** @var array Abfragen ohne Antwort (Fehler oder Grenze erreicht). */
+	private $failed = array();
+
 	/** Konstruktor. */
 	public function __construct() {
 		$this->start = microtime( true );
@@ -123,7 +127,8 @@ final class Meit_Mailcheck_DNS {
 			return $this->cache[ $key ];
 		}
 		if ( $this->count >= $this->limit || microtime( true ) - $this->start > 15 ) {
-			$this->exhausted = true;
+			$this->exhausted      = true;
+			$this->failed[ $key ] = true;
 			return array();
 		}
 		++$this->count;
@@ -141,10 +146,22 @@ final class Meit_Mailcheck_DNS {
 		}
 		if ( false === $res ) {
 			++$this->errors;
-			$res = array();
+			$this->failed[ $key ] = true;
+			$res                  = array();
 		}
 		$this->cache[ $key ] = $res;
 		return $res;
+	}
+
+	/**
+	 * Blieb die Abfrage ohne Antwort? Dann ist offen, ob es den Eintrag gibt.
+	 *
+	 * @param string $name Name.
+	 * @param string $type TXT, MX, A oder AAAA.
+	 * @return bool
+	 */
+	public function failed( $name, $type = 'TXT' ) {
+		return ! empty( $this->failed[ $type . ' ' . $name ] );
 	}
 
 	/**
@@ -296,7 +313,7 @@ function meit_mailcheck_spf_walk( $dns, $domain, &$st, $depth ) {
 	$recs = meit_mailcheck_spf_records( $dns, $domain );
 	if ( 1 !== count( $recs ) ) {
 		if ( $depth > 0 ) {
-			$st['broken'][] = $domain;
+			$st[ $dns->failed( $domain ) ? 'open' : 'broken' ][] = $domain;
 		}
 		return null;
 	}
@@ -424,6 +441,13 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 		'values' => $recs,
 	);
 
+	if ( array() === $recs && $dns->failed( $domain ) ) {
+		$it['status']  = 'unknown';
+		$it['label']   = __( 'Nicht geprüft', 'meit' );
+		$it['summary'] = __( 'Der DNS-Server hat nicht rechtzeitig geantwortet. Ob es einen SPF-Eintrag gibt, ist deshalb offen.', 'meit' );
+		return $it;
+	}
+
 	if ( array() === $recs ) {
 		$it['status']  = 'bad';
 		$it['label']   = __( 'Fehlt', 'meit' );
@@ -456,6 +480,7 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 		'lookups'  => 0,
 		'includes' => array(),
 		'broken'   => array(),
+		'open'     => array(),
 		'unknown'  => array(),
 		'path'     => array(),
 		'ptr'      => false,
@@ -484,6 +509,9 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 			$it['notes'][] = array( 'bad', __( 'Endet mit „+all“: Damit darf ausdrücklich jeder Server der Welt in Ihrem Namen senden. Bitte rasch ändern.', 'meit' ) );
 			break;
 		default:
+			if ( '' !== $st['redirect'] && $st['open'] ) {
+				break; // Das Ende steht im Eintrag, auf den „redirect“ verweist, und der ließ sich nicht abfragen.
+			}
 			$warn[]        = 'all';
 			$it['notes'][] = array( 'warn', __( 'Ohne „-all“ oder „~all“ am Ende bleibt offen, was mit Mails von fremden Servern passiert.', 'meit' ) );
 	}
@@ -493,6 +521,10 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 		/* translators: %s: eingebundene Domain */
 		$it['notes'][] = array( 'bad', sprintf( __( 'Eingebunden ist „%s“, dort gibt es aber keinen gültigen SPF-Eintrag. Das macht den ganzen Eintrag ungültig.', 'meit' ), $b ) );
 	}
+	foreach ( array_unique( $st['open'] ) as $o ) {
+		/* translators: %s: eingebundene Domain */
+		$it['notes'][] = array( 'info', sprintf( __( 'Eingebunden ist „%s“. Dieser Eintrag konnte gerade nicht geprüft werden, weil der DNS-Server nicht rechtzeitig geantwortet hat.', 'meit' ), $o ) );
+	}
 
 	if ( $st['lookups'] > 10 ) {
 		$bad[]         = 'lookups';
@@ -501,7 +533,7 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 	} elseif ( $st['lookups'] >= 8 ) {
 		/* translators: %d: Anzahl DNS-Abfragen */
 		$it['notes'][] = array( 'warn', sprintf( __( '%d von höchstens 10 DNS-Abfragen sind belegt. Es bleibt nur wenig Reserve für weitere Dienste.', 'meit' ), $st['lookups'] ) );
-	} elseif ( $st['lookups'] > 0 ) {
+	} elseif ( $st['lookups'] > 0 && ! $st['open'] ) {
 		/* translators: %d: Anzahl DNS-Abfragen */
 		$it['notes'][] = array( 'info', sprintf( __( '%d von höchstens 10 erlaubten DNS-Abfragen belegt.', 'meit' ), $st['lookups'] ) );
 	}
@@ -541,6 +573,9 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 	} elseif ( $warn ) {
 		$it['status'] = 'warn';
 		$it['label']  = __( 'Verbesserbar', 'meit' );
+	} elseif ( $st['open'] ) {
+		$it['status'] = 'unknown';
+		$it['label']  = __( 'Teilweise geprüft', 'meit' );
 	} else {
 		$it['status'] = 'good';
 		$it['label']  = __( 'In Ordnung', 'meit' );
@@ -548,6 +583,8 @@ function meit_mailcheck_check_spf( $dns, $domain, $provider, $sends ) {
 
 	if ( 'bad' === $it['status'] ) {
 		$it['summary'] = __( 'Ein SPF-Eintrag ist da, aber er hat einen Fehler. Empfänger können sich darauf so nicht verlassen.', 'meit' );
+	} elseif ( 'unknown' === $it['status'] ) {
+		$it['summary'] = __( 'Ein SPF-Eintrag ist da, ließ sich aber nicht vollständig prüfen.', 'meit' );
 	} elseif ( $it['strict'] ) {
 		$it['summary'] = __( 'Der Eintrag sagt: Von dieser Domain kommen keine E-Mails. Für eine Domain, die nichts verschickt, ist das genau richtig.', 'meit' );
 	} elseif ( 'warn' === $it['status'] ) {
@@ -591,7 +628,8 @@ function meit_mailcheck_check_dmarc( $dns, $domain, $sends ) {
 
 	$it['policy'] = '';
 
-	if ( array() === $recs ) {
+	$open = $dns->failed( '_dmarc.' . $domain );
+	if ( array() === $recs && ! $open ) {
 		$labels = explode( '.', $domain );
 		for ( $i = 1; count( $labels ) - $i >= 2; $i++ ) {
 			$parent = implode( '.', array_slice( $labels, $i ) );
@@ -600,12 +638,23 @@ function meit_mailcheck_check_dmarc( $dns, $domain, $sends ) {
 				$found = $parent;
 				break;
 			}
+			if ( $dns->failed( '_dmarc.' . $parent ) ) {
+				$open = true;
+				break;
+			}
 		}
 	}
 	$it['raw'] = array(
 		'name'   => '_dmarc.' . $found,
 		'values' => $recs,
 	);
+
+	if ( $open ) {
+		$it['status']  = 'unknown';
+		$it['label']   = __( 'Nicht geprüft', 'meit' );
+		$it['summary'] = __( 'Der DNS-Server hat nicht rechtzeitig geantwortet. Ob es einen DMARC-Eintrag gibt, ist deshalb offen.', 'meit' );
+		return $it;
+	}
 
 	if ( array() === $recs ) {
 		$it['status']  = 'bad';
@@ -843,12 +892,15 @@ function meit_mailcheck_check_dkim( $dns, $domain, $selector, $provider, $sends 
 	if ( $found ) {
 		$it['notes'][] = array( 'info', __( 'Es gibt nur widerrufene Schlüssel (leeres „p=“).', 'meit' ) );
 	}
-	if ( 'Microsoft 365' === $provider && '' === $selector ) {
+	$asked = function ( $s ) use ( $dns, $domain ) {
+		return ! $dns->failed( $s . '._domainkey.' . $domain );
+	};
+	if ( 'Microsoft 365' === $provider && '' === $selector && $asked( 'selector1' ) && $asked( 'selector2' ) ) {
 		$it['status']  = 'warn';
 		$it['label']   = __( 'Vermutlich aus', 'meit' );
 		$it['summary'] = __( 'Bei Microsoft 365 heißen die DKIM-Einträge „selector1“ und „selector2“. Diese Einträge fehlen. Dann ist DKIM für diese Domain sehr wahrscheinlich nicht eingeschaltet.', 'meit' );
 		$it['fix']     = __( 'DKIM wird im Microsoft Defender-Portal bei den Einstellungen zur E-Mail-Authentifizierung eingeschaltet. Vorher kommen zwei CNAME-Einträge (selector1 und selector2) in die DNS-Verwaltung Ihrer Domain. Die genauen Werte zeigt Microsoft dort an.', 'meit' );
-	} elseif ( 'Google Workspace' === $provider && '' === $selector ) {
+	} elseif ( 'Google Workspace' === $provider && '' === $selector && $asked( 'google' ) ) {
 		$it['status']  = 'warn';
 		$it['label']   = __( 'Vermutlich aus', 'meit' );
 		$it['summary'] = __( 'Bei Google Workspace heißt der übliche DKIM-Eintrag „google“. Dieser Eintrag fehlt. Dann ist DKIM für diese Domain sehr wahrscheinlich nicht eingerichtet.', 'meit' );
@@ -952,7 +1004,9 @@ function meit_mailcheck_run( $domain, $selector = '' ) {
 	}
 
 	// Verschickt die Domain Mails? Ja, wenn sie Mails empfängt oder SPF Server erlaubt.
-	$sends = $receives;
+	// Ohne Antwort auf MX oder SPF ist das offen: dann nicht als „verschickt nichts“ einstufen.
+	$mx_open = ! $mx && $dns->failed( $domain, 'MX' );
+	$sends   = $receives || $mx_open || $dns->failed( $domain );
 	if ( ! $sends && 1 === count( $spf_recs ) && ! preg_match( '/^v=spf1\s+-all\s*$/i', $spf_recs[0] ) ) {
 		$sends = true;
 	}
@@ -976,6 +1030,10 @@ function meit_mailcheck_run( $domain, $selector = '' ) {
 			? sprintf( __( 'Mails an diese Domain gehen an %1$s (%2$s).', 'meit' ), $provider, implode( ', ', $hosts ) )
 			/* translators: %s: Server */
 			: sprintf( __( 'Mails an diese Domain gehen an: %s', 'meit' ), implode( ', ', $hosts ) );
+	} elseif ( $mx_open ) {
+		$mx_item['status']  = 'unknown';
+		$mx_item['label']   = __( 'Nicht geprüft', 'meit' );
+		$mx_item['summary'] = __( 'Der DNS-Server hat nicht rechtzeitig geantwortet. Wohin Mails an diese Domain gehen, ist deshalb offen.', 'meit' );
 	} elseif ( $null_mx ) {
 		$mx_item['label']   = __( 'Kein Empfang', 'meit' );
 		$mx_item['summary'] = __( 'Die Domain sagt ausdrücklich, dass sie keine E-Mails empfängt (Null-MX). Für eine reine Website-Domain ist das sauber.', 'meit' );
@@ -996,7 +1054,11 @@ function meit_mailcheck_run( $domain, $selector = '' ) {
 		$r['items'][] = meit_mailcheck_check_transport( $dns, $domain );
 	}
 
-	// Gesamturteil.
+	// Gesamturteil. Kam weder auf SPF noch auf DMARC eine Antwort, gibt es kein Urteil.
+	if ( ! $spf['raw']['values'] && 'unknown' === $spf['status'] && 'unknown' === $dmarc['status'] ) {
+		$r['grade'] = 'error';
+		return $r;
+	}
 	if ( 'bad' === $spf['status'] || 'bad' === $dmarc['status'] ) {
 		$r['grade'] = 'bad';
 	} elseif ( 'good' === $spf['status'] && 'good' === $dmarc['status'] && ( 'good' === $dkim['status'] || 'na' === $dkim['status'] ) ) {
@@ -1081,6 +1143,17 @@ function meit_mailcheck_render_result( $r, $args = array() ) {
 		$verdicts['good'][1] = __( 'Diese Domain verschickt keine E-Mails und sagt das auch ausdrücklich. So kann niemand glaubwürdig in ihrem Namen Mails fälschen.', 'meit' );
 		$verdicts['warn'][1] = __( 'Diese Domain verschickt offenbar keine E-Mails. Damit niemand das ausnutzt, sollte sie das mit zwei kurzen Einträgen ausdrücklich sagen.', 'meit' );
 		$verdicts['bad'][1]  = __( 'Diese Domain verschickt offenbar keine E-Mails, sagt das aber nicht. Betrüger können sie so für gefälschte Mails nutzen. Zwei kurze Einträge schließen die Lücke.', 'meit' );
+	}
+	if ( 'warn' === $r['grade'] && ! is_array( $args['verdicts'] ) ) {
+		// Blieb SPF oder DMARC nur ohne Antwort und ist sonst nichts zu beanstanden, wird auch kein Mangel behauptet.
+		$st = array();
+		foreach ( $r['items'] as $item ) {
+			$st[ $item['key'] ] = $item['status'];
+		}
+		$core = array_intersect_key( $st, array_flip( array( 'spf', 'dkim', 'dmarc' ) ) );
+		if ( ( 'unknown' === ( $st['spf'] ?? '' ) || 'unknown' === ( $st['dmarc'] ?? '' ) ) && ! array_intersect( array( 'warn', 'bad' ), $core ) ) {
+			$verdicts['warn'] = array( __( 'Nicht vollständig geprüft', 'meit' ), __( 'Ein Teil der Abfragen blieb ohne Antwort. Was geprüft werden konnte, passt. Bitte versuchen Sie es in ein paar Minuten noch einmal.', 'meit' ), 'shield-alert' );
+		}
 	}
 	$v = isset( $verdicts[ $r['grade'] ] ) ? $verdicts[ $r['grade'] ] : $verdicts['warn'];
 

@@ -487,7 +487,7 @@
 	color: #fff;
 }
 .meit-light .is-style-section-dark .meit-spot .eyebrow {
-	color: var(--cyan-2);
+	color: #d9f7fa;
 }
 .meit-light .is-style-section-dark .meit-spot a:not(.wp-block-button__link) {
 	color: #fff;
@@ -549,7 +549,6 @@
 }
 .meit-light .is-style-section-dark ul.meit-marquee li,
 .meit-light .is-style-section-dark .meit-faq .wp-block-details,
-.meit-light .is-style-section-dark .meit-tip,
 .meit-light .is-style-section-dark .meit-tabs__list,
 .meit-light .is-style-section-dark .wp-block-quote.is-style-testimonial {
 	border-color: rgba(0, 131, 143, 0.12) !important;
@@ -1445,7 +1444,8 @@ body.meit-light.has-footer-reveal .cta-band {
 	background: #ffe7c2;
 	color: #7a4300;
 }
-.meit-light .meit-tip {
+.meit-light .meit-tip,
+.meit-light .is-style-section-dark .meit-tip {
 	border-color: rgba(247, 144, 7, 0.28);
 	border-left: 4px solid var(--orange);
 	background: #fffaf1;
@@ -1579,6 +1579,14 @@ body.meit-light.has-footer-reveal .cta-band {
 		font-size: clamp(2.4rem, 3.6vw, 3.3rem) !important;
 	}
 }
+/* Vier Kennzahlen stehen bis 1100px zu 2 + 2: Die dritte beginnt die zweite Reihe und fluchtet mit der ersten. */
+@media (min-width: 62em) and (max-width: 1099.98px) {
+	.meit-light .meit-stats ~ .meit-stats:not(:has(> :nth-child(3):last-child)) .meit-stat + .meit-stat:nth-child(odd) {
+		margin-left: 0 !important;
+		padding-left: 0 !important;
+		border-left: 0 !important;
+	}
+}
 
 /* ---------- Ablauf-Nummer orange und FAQ ohne Kastenreihe (seit 2.49.0) ----------
    „body.meit-light“, damit die Regeln auch gegen natur.css (lädt später) greifen.
@@ -1610,7 +1618,8 @@ body.meit-light .meit-faq .wp-block-details > :not(summary) { margin: -0.3rem 4r
   body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) {
     display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2.5rem, 5vw, 5rem);
     align-items: start;
-    padding-inline: max(clamp(1.25rem, 5vw, 6.25rem), calc((100% - 77.5rem) / 2)) !important;
+    /* bündig mit dem Seitenraster: 100% ist die Breite ohne den Seitenrand (2 × 2rem) */
+    padding-inline: max(2rem, calc((100% + 4rem - 77.5rem) / 2)) !important;
   }
   body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > * { max-width: none !important; margin: 0 !important; width: auto !important; }
   body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head { position: sticky; top: 7rem; padding: 0 !important; }
@@ -1618,6 +1627,12 @@ body.meit-light .meit-faq .wp-block-details > :not(summary) { margin: -0.3rem 4r
   body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head h2::after {
     content: ""; display: block; width: 2.25rem; height: 4px; border-radius: 2px; background: var(--orange); margin-top: 1.2rem;
   }
+}
+
+/* Stapel-Karten: hintere Karte nur ganz leicht abdunkeln, sonst wirkt sie schmutzig grau.
+   Die Tiefe zeigt schon die Verkleinerung (motion.css). */
+@media screen {
+	.meit-light .is-style-stack > * { filter: brightness(calc(1 - var(--sp, 0) * 0.04)); }
 }
 
 /* ---------- Leistungsseiten: Text wandert neben Foto und Liste mit (seit 2.49.2) ----------
