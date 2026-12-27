@@ -78,9 +78,25 @@ export function tenderAlerts(list = [], today) {
 }
 
 /** Quote: abgegeben, Zuschlag, Absage, Quote (Zuschlag ÷ entschiedene), Volumen gewonnen. */
+export const DECIDED = ['zuschlag', 'absage']
+
+/** Status setzen; beim Wechsel auf Zuschlag bzw. Absage den Tag der Entscheidung merken (für die Quote des Jahres). */
+export function setTenderStatus(t, status, today) {
+  if (status !== t.status) {
+    if (DECIDED.includes(status)) t.decidedAt = today
+    else delete t.decidedAt
+  }
+  t.status = status
+  return t
+}
+
+/** Jahr, in das eine Ausschreibung zählt: entschiedene nach dem Tag der Entscheidung, sonst nach der Abgabefrist. */
+const tenderYear = (t) => String((DECIDED.includes(t.status) && t.decidedAt) || t.submitUntil || t.at || '').slice(0, 4)
+
+/** Zahlen eines Jahres (offene zählen immer – das ist der Stand heute, egal wann die Frist endet). */
 export function tenderStats(list = [], year = '') {
-  const l = list.filter((t) => !year || String(t.submitUntil || t.at || '').startsWith(String(year)))
+  const l = list.filter((t) => !year || tenderYear(t) === String(year))
   const won = l.filter((t) => t.status === 'zuschlag')
-  const decided = l.filter((t) => ['zuschlag', 'absage'].includes(t.status))
-  return { count: l.length, open: l.filter((t) => OPEN.includes(t.status)).length, submitted: l.filter((t) => ['abgegeben', 'zuschlag', 'absage'].includes(t.status)).length, won: won.length, rate: decided.length ? Math.round((won.length / decided.length) * 100) : null, volume: Math.round(won.reduce((s, t) => s + (Number(t.volume) || 0), 0)) }
+  const decided = l.filter((t) => DECIDED.includes(t.status))
+  return { count: l.length, open: list.filter((t) => OPEN.includes(t.status)).length, submitted: l.filter((t) => ['abgegeben', ...DECIDED].includes(t.status)).length, won: won.length, rate: decided.length ? Math.round((won.length / decided.length) * 100) : null, volume: Math.round(won.reduce((s, t) => s + (Number(t.volume) || 0), 0)) }
 }

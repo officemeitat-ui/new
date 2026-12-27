@@ -3,7 +3,7 @@
 // Prüfliste der Eignung, Angebotspreis, Ergebnis, Quote; Hinweise in „Zu erledigen“. Rechenkerne: core/empfehlungen.js,
 // core/ausschreibungen.js. Gespeichert in vertrieb/vertrieb.json (referrals[], tenders[], settings.referral).
 
-import { checklistState, DEADLINES, newTender, nextDeadline, STATUS as TSTATUS, tenderAlerts, tenderProblem, tenderStats } from '../../core/ausschreibungen.js'
+import { checklistState, DEADLINES, newTender, nextDeadline, setTenderStatus, STATUS as TSTATUS, tenderAlerts, tenderProblem, tenderStats } from '../../core/ausschreibungen.js'
 import { todayISO } from '../../core/dates.js'
 import { newWebReferrals, referralFromWeb, referralProblem, referralSettings, referralStats, rewardLine, rewardState, REWARD_KINDS, STATUS as RSTATUS, statusOf, webReferralStatus } from '../../core/empfehlungen.js'
 import { suggestCustomers } from '../../core/customer-invoices.js'
@@ -199,8 +199,9 @@ function readTender(m) {
   const t = m.draft
   if (!document.getElementById('aus-title')) return t
   const checked = new Set([...document.querySelectorAll('input[name="aus-check"]:checked')].map((x) => x.value))
-  Object.assign(t, { title: val('aus-title').trim(), authority: val('aus-auth').trim(), link: val('aus-link').trim(), status: val('aus-status'), volume: val('aus-volume').trim() ? num(val('aus-volume')) : '', price: val('aus-price').trim() ? num(val('aus-price')) : '', note: val('aus-note').trim(), result: val('aus-result').trim() ? { text: val('aus-result').trim() } : null, checklist: (t.checklist || []).map((x) => ({ ...x, done: checked.has(x.id) })) })
+  Object.assign(t, { title: val('aus-title').trim(), authority: val('aus-auth').trim(), link: val('aus-link').trim(), volume: val('aus-volume').trim() ? num(val('aus-volume')) : '', price: val('aus-price').trim() ? num(val('aus-price')) : '', note: val('aus-note').trim(), result: val('aus-result').trim() ? { text: val('aus-result').trim() } : null, checklist: (t.checklist || []).map((x) => ({ ...x, done: checked.has(x.id) })) })
   for (const [k] of DEADLINES) t[k] = val(`aus-${k}`)
+  setTenderStatus(t, val('aus-status'), todayISO())
   return t
 }
 

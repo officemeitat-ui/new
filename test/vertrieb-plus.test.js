@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { referralProblem, referralSettings, referralStats, rewardLine, rewardState, statusOf } from '../src/core/empfehlungen.js'
-import { checklistState, CHECKLIST, newTender, nextDeadline, tenderAlerts, tenderProblem, tenderStats } from '../src/core/ausschreibungen.js'
+import { checklistState, CHECKLIST, newTender, nextDeadline, setTenderStatus, tenderAlerts, tenderProblem, tenderStats } from '../src/core/ausschreibungen.js'
 
 const TODAY = '2026-11-29'
 const cases = { f1: { id: 'f1', stage: 'angenommen', closedAt: '2026-07-15T10:00:00Z' }, f2: { id: 'f2', stage: 'angebot' }, f3: { id: 'f3', stage: 'abgelehnt' }, f4: { id: 'f4', stage: 'angenommen', closedAt: '2026-10-20T10:00:00Z' } }
@@ -45,6 +45,13 @@ test('Ausschreibungen: neu mit Prüfliste, Prüfung, Fristen, Hinweise, Quote', 
   assert.deepEqual(tenderAlerts([{ ...open, submitUntil: '2026-11-20', questionsUntil: '' }], TODAY).map((a) => a.level), ['rot'], 'Frist vorbei, nicht abgegeben')
   const stats = tenderStats([{ status: 'zuschlag', volume: 48000, submitUntil: '2026-03-01' }, { status: 'absage', submitUntil: '2026-05-01' }, { status: 'absage', submitUntil: '2026-06-01' }, { status: 'teilnahme', submitUntil: '2026-12-04' }], '2026')
   assert.deepEqual([stats.count, stats.open, stats.submitted, stats.won, stats.rate, stats.volume], [4, 1, 3, 1, 33, 48000])
+  // Jahreswechsel: Zuschlag am 27.12.2026, Abgabefrist erst im Jänner 2027 → zählt zu 2026; offene zählen immer
+  const late = setTenderStatus({ status: 'teilnahme', submitUntil: '2027-01-01', volume: 1000 }, 'zuschlag', '2026-12-27')
+  assert.equal(late.decidedAt, '2026-12-27')
+  const s2 = tenderStats([late, { status: 'teilnahme', submitUntil: '2027-02-01' }], '2026')
+  assert.deepEqual([s2.count, s2.open, s2.won, s2.rate], [1, 1, 1, 100])
+  assert.equal(setTenderStatus(late, 'zuschlag', '2027-01-05').decidedAt, '2026-12-27', 'gleicher Status: Tag bleibt')
+  assert.equal(setTenderStatus(late, 'abgegeben', '2027-01-05').decidedAt, undefined, 'zurück auf offen: kein Entscheidungstag')
 })
 
 test('Empfehlungen aus dem Kundenbereich: neue übernehmen, Kontakt bündeln, Stand zurück', async () => {
