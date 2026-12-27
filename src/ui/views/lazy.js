@@ -475,6 +475,8 @@ lazy(BUERO, {
 lazy(BUERO, { module: 'planung', modals: 'wishes', actions: 'wish-open wish-week wish-add wish-del' })
 // engpass.js: Dialog „Engpass-Vorschau“ (Menü „⋯“ → Diese Woche) und Hinweis in „Zu erledigen“
 lazy(BUERO, { module: 'planung', modals: 'engpass', actions: 'engpass-open engpass-week', todo: ['engpass'] })
+// dienstplan.js: Dialog „Dienstplan-Assistent“ (Kopfleiste und Menü „⋯“ → Diese Woche): mehrere Wochen, Vorgaben, Vorschau
+lazy(BUERO, { module: 'planung', modals: 'dienstplan', actions: 'dp-open dp-week dp-wochen dp-draft dp-add dp-del dp-ki dp-preview dp-apply' })
 
 // vehicles.js
 lazy(BUERO, {

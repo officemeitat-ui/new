@@ -2,12 +2,12 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 479 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 480 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (22)
-- [Planung](#planung) (45)
+- [Planung](#planung) (46)
 - [Einsätze & Zeiten](#einsaetze-zeiten) (36)
 - [Objekte & Kunden](#objekte-kunden) (124)
 - [Material & Fuhrpark](#material-fuhrpark) (30)
@@ -874,6 +874,26 @@ Die Engpass-Vorschau zeigt je Woche der nächsten 8 Wochen den Bedarf an Stunden
 
 > Tipp: Mehrstunden von Teilzeitkräften sind nicht eingerechnet – sie sind die erste Reserve.
 > Tipp: Urlaubsanträge in knappen Wochen zeigen in „Zu erledigen“, wer schon abwesend ist (Urlaubssperren in den Regeln).
+
+*Einsatzplanung*
+
+### Dienstplan-Assistent: mehrere Wochen mit Vorgaben planen (auch mit KI)
+
+*In der App: Wochenübersicht*
+
+Der Dienstplan-Assistent plant eine bis vier Wochen auf einmal – mit Vorgaben (z. B. „Anna Mittwoch frei“, „Bert nicht in Wals“, „Clara höchstens 20 Stunden“) und einem Ziel wie „wenig Überstunden“. Vor dem Übernehmen zeigt eine Vorschau Bewertung, offene Einsätze samt Grund und Änderungen je Person. Die Regeln der App (Arbeitszeitgesetz, Abwesenheiten, Einschulung) gehen jeder Vorgabe vor.
+
+1. In der Woche „Plan-Assistent“ tippen (oder Menü „⋯“ → „Dienstplan-Assistent“).
+2. Anzahl Wochen und Ziel wählen; „nicht fixierte Einteilungen neu planen“ nur, wenn bestehende Vertretungen neu verteilt werden sollen.
+3. Vorgaben von Hand hinzufügen – oder mit eingerichteter KI in eigenen Worten eintippen und „Vorgaben erkennen (KI)“.
+4. „Vorschau berechnen“, Bewertung und offene Einsätze ansehen, Vorgaben anpassen.
+5. „Übernehmen“ – danach geht „Rückgängig“; veröffentlichte Wochen neu veröffentlichen.
+
+> Tipp: „Muss“-Vorgaben (frei, nicht im Objekt, kein Wochenende, nur vormittags, keine Abenddienste, höchstens Stunden) gelten auch für Stammkräfte; „gern“-Vorgaben (bevorzugt im Objekt, mehr oder weniger Stunden) sind nur ein Grund dafür oder dagegen.
+> Tipp: Fixierte Einteilungen bleiben. Widerspricht eine fixierte Einteilung einer Vorgabe, steht sie als Konflikt in der Vorschau.
+> Tipp: Bei offenen Einsätzen steht, warum niemand passt (z. B. abwesend, Ruhezeit, nicht eingeschult) und ein Tipp.
+> Tipp: Die KI liest nur den eingetippten Text; Namen ordnet die App selbst zu und fragt bei mehrdeutigen Namen nach. Keine Krankheitsgründe eintippen.
+> Tipp: Im KI-Assistenten (Cleo) geht das auch per Chat: „Plane die nächsten zwei Wochen, Anna hat Montag frei, möglichst wenig Überstunden“ – Cleo zeigt die Vorschau und übernimmt erst nach „Ausführen“.
 
 *Einsatzplanung*
 

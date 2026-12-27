@@ -28,6 +28,8 @@ export async function kiSend(params, { maxTokens = 8000, signal, purpose = '' } 
     throw new KixError(info.text, info.code)
   }
   if (res.stop_reason === 'refusal') throw new KixError('Die KI hat diese Anfrage abgelehnt. Bitte von Hand ausfüllen.', 'refusal')
+  // strukturierte Ausgabe passte nicht zum Schema: Antwort verwerfen, noch einmal versuchen hilft meist
+  if (res.stop_reason === 'schema_enforcement_failed') throw new KixError('Die Antwort der KI hatte nicht den erwarteten Aufbau. Bitte noch einmal versuchen.', 'schema')
   if (res.stop_reason === 'max_tokens') throw new KixError('Die Antwort der KI wurde abgeschnitten. Bitte noch einmal versuchen oder von Hand ausfüllen.', 'long')
   return res.content.filter((b) => b.type === 'text').map((b) => b.text).join('')
 }

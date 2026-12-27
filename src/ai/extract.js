@@ -23,6 +23,7 @@ import {
   sdbRequest,
   textFacts,
 } from '../core/ki-vorschlag.js'
+import { kiVorgabenAnfrage, kiVorgabenPruefen } from '../core/dienstplan.js'
 import { checkPosteingang, kiCandidates, posteingangRequest } from '../core/posteingang.js'
 import { besichtigungRequest, checkBesichtigung } from '../core/vertrieb.js'
 
@@ -105,4 +106,14 @@ export async function classifyMail(msg, { ctx = {}, rule = null, today = '', sen
   const req = posteingangRequest(msg, { ...cand, rule, today })
   const raw = await send(req, { maxTokens: 6000 })
   return checkPosteingang(parseKiJson(raw, 'Die Antwort der KI zur Nachricht'), { ...cand, today })
+}
+
+/**
+ * Dienstplan-Assistent: Vorgaben aus Text („Anna hat Mittwoch frei, Bert nicht in Wals“). An die KI geht nur der Text
+ * mit Zeitraum und heutigem Datum; Namen ordnet core/dienstplan.js zu. Liefert kiVorgabenPruefen(): { vorgaben, offen, ziel, unklar }.
+ */
+export async function readDienstplanVorgaben(text, { from, to, today, employees = [], objects = [], newId, send = defaultSend } = {}) {
+  if (!String(text || '').trim()) throw new Error('Bitte zuerst die Vorgaben eintippen.')
+  const raw = await send(kiVorgabenAnfrage(text, { from, to, today }), { maxTokens: 4000 })
+  return kiVorgabenPruefen(parseKiJson(raw, 'Die Antwort der KI zu den Vorgaben'), { employees, objects, from, to, newId })
 }

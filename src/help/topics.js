@@ -2742,6 +2742,18 @@ export const TOPICS = [
     roles: 'Einsatzplanung',
   },
   {
+    id: 'dienstplan-assistent',
+    section: 'planung',
+    view: 'week',
+    title: 'Dienstplan-Assistent: mehrere Wochen mit Vorgaben planen (auch mit KI)',
+    q: ['dienstplan automatisch', 'dienstplan erstellen', 'mehrere wochen planen', 'monat planen', 'vorgaben planung', 'ki dienstplan', 'plan assistent', 'dienstplan assistent', 'überstunden vermeiden', 'faire verteilung'],
+    answer: 'Der Dienstplan-Assistent plant eine bis vier Wochen auf einmal – mit Vorgaben (z. B. „Anna Mittwoch frei“, „Bert nicht in Wals“, „Clara höchstens 20 Stunden“) und einem Ziel wie „wenig Überstunden“. Vor dem Übernehmen zeigt eine Vorschau Bewertung, offene Einsätze samt Grund und Änderungen je Person. Die Regeln der App (Arbeitszeitgesetz, Abwesenheiten, Einschulung) gehen jeder Vorgabe vor.',
+    steps: ['In der Woche „Plan-Assistent“ tippen (oder Menü „⋯“ → „Dienstplan-Assistent“).', 'Anzahl Wochen und Ziel wählen; „nicht fixierte Einteilungen neu planen“ nur, wenn bestehende Vertretungen neu verteilt werden sollen.', 'Vorgaben von Hand hinzufügen – oder mit eingerichteter KI in eigenen Worten eintippen und „Vorgaben erkennen (KI)“.', '„Vorschau berechnen“, Bewertung und offene Einsätze ansehen, Vorgaben anpassen.', '„Übernehmen“ – danach geht „Rückgängig“; veröffentlichte Wochen neu veröffentlichen.'],
+    tips: ['„Muss“-Vorgaben (frei, nicht im Objekt, kein Wochenende, nur vormittags, keine Abenddienste, höchstens Stunden) gelten auch für Stammkräfte; „gern“-Vorgaben (bevorzugt im Objekt, mehr oder weniger Stunden) sind nur ein Grund dafür oder dagegen.', 'Fixierte Einteilungen bleiben. Widerspricht eine fixierte Einteilung einer Vorgabe, steht sie als Konflikt in der Vorschau.', 'Bei offenen Einsätzen steht, warum niemand passt (z. B. abwesend, Ruhezeit, nicht eingeschult) und ein Tipp.', 'Die KI liest nur den eingetippten Text; Namen ordnet die App selbst zu und fragt bei mehrdeutigen Namen nach. Keine Krankheitsgründe eintippen.', 'Im KI-Assistenten (Cleo) geht das auch per Chat: „Plane die nächsten zwei Wochen, Anna hat Montag frei, möglichst wenig Überstunden“ – Cleo zeigt die Vorschau und übernimmt erst nach „Ausführen“.'],
+    related: ['woche-planen', 'wunschzeiten', 'engpass-vorschau'],
+    roles: 'Einsatzplanung',
+  },
+  {
     id: 'wunschzeiten',
     section: 'planung',
     view: 'week',

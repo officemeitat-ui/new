@@ -5,6 +5,9 @@
 //      Engpass sortiert vergeben: wer die wenigsten passenden Leute hat, zuerst.
 //   3. Reparatur: bleibt ein Einsatz offen, wird versucht, eine Person von
 //      einem anderen (nicht fixierten) Einsatz freizuspielen.
+// Vorgaben der Disposition aus dem Dienstplan-Assistenten (core/dienstplan.js) hängen als ctx.vorgaben an:
+// block(emp, inst, own) → Text, wenn die Person laut Vorgabe nicht darf (gilt auch für Stammkräfte),
+// factors(emp, inst, own) → zusätzliche Gründe, weights → Gewichte je Grund (z. B. Überstunden stärker).
 
 import { addDays, mondayOf } from './dates.js'
 import { PlanState } from './plan.js'
@@ -16,7 +19,7 @@ import { wishFactors } from './wuensche.js'
 // Warnungen, die die Automatik wie Verstöße behandelt (manuell bleibt alles möglich).
 const SOFT_BLOCKING = new Set(['AVAILABILITY', 'TRAVEL', 'DAILY_LONG', 'WEEKLY_48'])
 // Gründe, die sich durch Umplanen anderer Einsätze nicht beheben lassen.
-const PERSONAL_BLOCKERS = new Set(['ABSENT', 'SKILL', 'AVAILABILITY', 'NOT_TRAINED', 'MINOR_NIGHT', 'MINOR_SUNDAY', 'MINOR_HOLIDAY'])
+const PERSONAL_BLOCKERS = new Set(['ABSENT', 'SKILL', 'AVAILABILITY', 'NOT_TRAINED', 'MINOR_NIGHT', 'MINOR_SUNDAY', 'MINOR_HOLIDAY', 'VORGABE'])
 
 function isSoftBlocking(issue, rules) {
   if (issue.severity !== 'warning') return false
@@ -31,6 +34,8 @@ export function evaluateCandidate(ctx, state, emp, inst, { asRegular = false } =
   const sig = (i) => `${i.code}|${i.keys.filter((k) => k !== inst.key).sort().join(',')}`
   const before = new Set(evaluateEmployee(emp, own, ctx).map(sig))
   const issues = evaluateEmployee(emp, [...own, inst], ctx).filter((i) => i.keys.includes(inst.key) || !before.has(sig(i)))
+  const rule = ctx.vorgaben?.block?.(emp, inst, own)
+  if (rule) issues.push({ severity: 'error', code: 'VORGABE', scope: 'shift', employeeId: emp.id, keys: [inst.key], date: inst.date, message: rule })
   const blocking = issues.filter((i) => i.severity === 'error' || (!asRegular && isSoftBlocking(i, ctx.rules)))
   return { emp, issues, blocking, allowed: blocking.length === 0 }
 }
@@ -56,7 +61,8 @@ function balanceBefore(ctx, emp, monday) {
  */
 export function candidateFactors(ctx, state, emp, inst, ev) {
   const factors = []
-  const add = (code, points, text, good = points < 0) => factors.push({ code, points, text, good })
+  const weight = ctx.vorgaben?.weights
+  const add = (code, points, text, good = points < 0) => factors.push({ code, points: weight?.[code] ? points * weight[code] : points, text, good })
   const week = mondayOf(inst.date)
   const own = state.instancesOf(emp.id).filter((i) => i.key !== inst.key)
   const weekMin = own.filter((i) => mondayOf(i.date) === week).reduce((s, i) => s + i.net, 0)
@@ -90,6 +96,7 @@ export function candidateFactors(ctx, state, emp, inst, ev) {
   }
   // Wunschzeiten (core/wuensche.js): Wunschfrei, früh/spät, mehr/weniger Stunden – weich, kein Verbot
   for (const f of wishFactors(ctx.wishIndex, emp.id, inst)) factors.push(f)
+  if (ctx.vorgaben?.factors) for (const f of ctx.vorgaben.factors(emp, inst, own)) factors.push(f)
   return factors
 }
 

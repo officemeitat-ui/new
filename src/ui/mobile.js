@@ -386,6 +386,7 @@ function moreModal(c) {
   const actions = [
     plan && ['plan', `${ICON.bolt} Woche planen`, 'primary'],
     plan && ['replan', 'Neu planen', ''],
+    plan && ['dp-open', 'Dienstplan-Assistent (mehrere Wochen, KI)', ''],
     plan && ['open-publish', `${ICON.send} Veröffentlichen`, ''],
     plan && ['open-send', `${ICON.send} An Mitarbeitende versenden`, ''],
     ['open-todo', `${ICON.bell} Zu erledigen${count ? ` <span class="flag error">${count}</span>` : ''}`, ''],

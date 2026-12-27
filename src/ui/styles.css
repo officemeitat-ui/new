@@ -3553,3 +3553,24 @@ table.data.wzp-geraete { min-width: 0; }
 /* Datenschutz: fällige Ausgeschiedene */
 .dsg-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 8px; }
 .dsg-list li { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+/* Dienstplan-Assistent */
+.dp-head .toolbar { flex-wrap: wrap; gap: 8px; }
+.dp-list { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; }
+.dp-list li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.dp-list li .btn { margin-left: auto; }
+.dp-form { margin-top: 8px; }
+.dp-ki { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.dp-ki .actions { flex-wrap: wrap; align-items: center; gap: 8px; }
+.dp-tiles .stat { min-width: 6.5rem; flex: 1 1 6.5rem; padding: 10px 12px; }
+.dp-tiles .stat .value { font-size: 1.3rem; }
+.dp-result { margin-top: 12px; }
+.dp-result.dp-old .dp-tiles { opacity: 0.6; }
+.dp-warn { margin: 10px 0; padding: 8px 12px; border-radius: 8px; background: var(--warn-soft); color: var(--fg); border: 1px solid var(--warn); }
+.dp-warn ul { margin: 6px 0 0; padding-left: 18px; }
+.dp-people { margin-top: 10px; }
+.dp-people summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 700px) {
+  /* im Dialog alle Kennzahlen sichtbar (statt seitlich wischen) */
+  .modal .summary.dp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; gap: 8px; }
+  .modal .dp-tiles .stat { min-width: 0; padding: 10px 12px; }
+}
