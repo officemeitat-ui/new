@@ -98,7 +98,7 @@
 	var SKIP = 'a, button, h1, h2, h3, h4, h5, h6, summary, details, label, legend, input, textarea, select, code, pre, kbd, script, style, svg, th, figcaption, nav, form, '
 		+ '.eyebrow, [data-split], .is-style-statement-text, .meit-fill, [data-reveal="fill"], [data-reveal="words"], .meit-ticker, .is-style-ticker, '
 		+ '.meit-lex, .meit-check-tool, .meit-ausfall, .meit-stat, .wp-block-buttons, .meit-term, .meit-term-pop, .screen-reader-text, [aria-hidden="true"], [hidden], '
-		+ '.meit-answer__label, .meit-tabs__list, [data-meit-biglist], .sz__step, [data-no-terms]';
+		+ '.meit-answer__label, .meit-tabs__list, [data-meit-biglist], .sz__step, .meit-tools, .is-style-todo, .meit-sources, [data-no-terms]';
 
 	var map = {};
 	var aliases = [];
