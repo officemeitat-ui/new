@@ -426,6 +426,8 @@ function meit_update_home_kurz() {
 function meit_moved_slugs() {
 	return array(
 		'securepoint-firewall-it-security' => 'firewall-it-security',
+		// Seite der früheren Website, stand Ende 2026 noch in der Suche.
+		'drucker-service'                  => 'drucker-plotter-service-hallein-salzburg',
 	);
 }
 
@@ -500,7 +502,7 @@ add_action( 'template_redirect', 'meit_redirect_moved', 1 );
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.56.1';
+	$stand = '2.56.2';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
 	}
