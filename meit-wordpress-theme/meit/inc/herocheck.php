@@ -14,14 +14,14 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Was steht rechts im Seitenkopf der Startseite? 'check' (Mini-Check, Standard), 'linien' (ganzes Logo, rundherum Höhenlinien)
+ * Was steht rechts im Seitenkopf der Startseite? 'linien' (leuchtendes Logo, rundherum Höhenlinien, Standard), 'check' (Mini-Check)
  * oder 'status' (IT-Status-Karte).
  *
  * @return string
  */
 function meit_hero_card() {
 	$card = (string) meit_opt( 'hero_card' );
-	return in_array( $card, array( 'linien', 'status' ), true ) ? $card : 'check';
+	return in_array( $card, array( 'check', 'status' ), true ) ? $card : 'linien';
 }
 
 /**
@@ -211,9 +211,9 @@ add_action(
 		$wp_customize->add_setting(
 			'meit_hero_card',
 			array(
-				'default'           => 'check',
+				'default'           => 'linien',
 				'sanitize_callback' => static function ( $value ) {
-					return in_array( $value, array( 'linien', 'status' ), true ) ? $value : 'check';
+					return in_array( $value, array( 'check', 'status' ), true ) ? $value : 'linien';
 				},
 			)
 		);
@@ -225,8 +225,8 @@ add_action(
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
-					'check'  => __( 'Mini-Check zum Mitmachen (empfohlen)', 'meit' ),
-					'linien' => __( 'Logo mit Höhenlinien', 'meit' ),
+					'linien' => __( 'Leuchtendes Logo mit Höhenlinien (empfohlen)', 'meit' ),
+					'check'  => __( 'Mini-Check zum Mitmachen', 'meit' ),
 					'status' => __( 'IT-Status-Karte', 'meit' ),
 				),
 			)

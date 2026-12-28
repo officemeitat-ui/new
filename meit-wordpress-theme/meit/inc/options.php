@@ -58,7 +58,7 @@ function meit_defaults() {
 		'schema'         => true,
 		'cta_band'       => true,
 		'color_style'    => 'light',
-		'brand_colors'   => 'soft',
+		'brand_colors'   => 'strong',
 		'look'           => 'natural',
 		'hero_pattern'   => 'contour',
 		'color_switch'   => 'time',
@@ -73,7 +73,7 @@ function meit_defaults() {
 		'closed_dates'   => '', // Bis 2.52.0; seither ME-IT Baukasten → Urlaub & Feiertage (inc/schliesstage.php).
 		'hero_video'     => 0,
 		'logo_video'     => 0,
-		'hero_card'      => 'check',
+		'hero_card'      => 'linien',
 		'og_image'       => '',
 	);
 }
@@ -100,14 +100,14 @@ function meit_is_light() {
 }
 
 /**
- * ME-IT-Farben kräftig (Türkis, Orange wie die bisherige meit.at)? Nur im hellen Farbstil.
- * Seit 2.40.1 nur noch auf Wunsch; Standard ist „Dezent“ (kräftiges Türkis nur in kleinen Kästen).
+ * ME-IT-Farben aus dem Logo (Türkis und Grau)? Nur im hellen Farbstil. Seit 2.58.0 Standard;
+ * auf Wunsch „Dezent“ (Petrol und Honig).
  * Filter `meit_brand_colors` (true/false) für Sonderfälle.
  *
  * @return bool
  */
 function meit_brand_strong() {
-	return (bool) apply_filters( 'meit_brand_colors', 'strong' === meit_opt( 'brand_colors' ) );
+	return (bool) apply_filters( 'meit_brand_colors', 'soft' !== meit_opt( 'brand_colors' ) );
 }
 
 /**
@@ -388,7 +388,7 @@ add_action(
 			array(
 				'default'           => $defaults['brand_colors'],
 				'sanitize_callback' => static function ( $value ) {
-					return 'strong' === $value ? 'strong' : 'soft';
+					return 'soft' === $value ? 'soft' : 'strong';
 				},
 			)
 		);
@@ -396,12 +396,12 @@ add_action(
 			'meit_brand_colors',
 			array(
 				'label'       => __( 'Farbstärke (heller Farbstil)', 'meit' ),
-				'description' => __( 'Dezent: ruhige Seiten, das kräftige ME-IT-Türkis nur in kleinen Abschnitten (ME-IT-Kasten neben dem Logo-Video, „Kurz gesagt“, Hinweise, Tipp). Kräftig: Türkis und Orange auf allen Seiten, türkise Überschriften, türkiser Abschluss „Reden wir über Ihre IT.“, türkise Rahmen um Fotos. Alle Schriften bleiben in beiden Fällen gut lesbar.', 'meit' ),
+				'description' => __( 'ME-IT-Farben: Türkis und Grau aus dem Logo, türkise Knöpfe, graue Überschriften, türkiser Abschluss „Reden wir über Ihre IT.“, türkise Rahmen um Fotos. Dezent: Knöpfe und Kästen in Petrol, Türkis nur an wenigen Stellen. Alle Schriften bleiben in beiden Fällen gut lesbar.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
-					'soft'   => __( 'Dezent (empfohlen)', 'meit' ),
-					'strong' => __( 'Kräftig', 'meit' ),
+					'strong' => __( 'ME-IT-Farben aus dem Logo (empfohlen)', 'meit' ),
+					'soft'   => __( 'Dezent (Petrol)', 'meit' ),
 				),
 			)
 		);

@@ -210,6 +210,7 @@ eine klare Erlaubnis in der `robots.txt` und Quellenangaben im Schema. Dazu: Der
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Anfrage-Assistent (Kontaktformular in drei Schritten), Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.58.0 | **ME-IT-Design aus dem Logo**: Auf der Startseite steht wieder das leuchtende Logo mit den Höhenlinien (Customizer „Startseite: rechts im Seitenkopf“, `meit_hero_card` Standard `linien`), am Handy jetzt ganz oben über dem Text. Der Kurz-Check steht dafür weiter unten auf der Seite. Farben Türkis und Grau aus dem Logo statt Petrol und Honig (`assets/css/brand.css`, `meit_brand_colors` Standard `strong`; „Dezent“ bleibt wählbar). „Unsere Leistungen“ hat im Kasten der Startseite eine eigene türkise Fläche mit großer Überschrift. |
 | Neu in 2.57.0 | **Umstellung von der früheren Website läuft von selbst** (`inc/umstellung.php`): Beim ersten Öffnen des Admin-Bereichs ersetzt das Theme einmalig DSGVO und AGB durch dieselben Texte ohne die alten Bausteine (`content/recht/`), das Impressum durch den Entwurf nach österreichischem Recht mit den Firmendaten und das Logo-Video durch die Fassung ohne Wasserzeichen. Die alte Fassung liegt bei jeder Seite unter „Revisionen“. Weicht ein Text ab, bleibt er unverändert und eine Meldung nennt die Seite. |
 | Neu in 2.56.2 | **Weiterleitung für `/drucker-service/`**: Die Adresse der früheren Website stand noch in der Suche und führte auf „Seite nicht gefunden“. Sie leitet jetzt dauerhaft (301) auf `/drucker-plotter-service-hallein-salzburg/`. Weitere frühere Adressen kommen in `meit_moved_slugs()` (`inc/updates.php`). |
 | Neu in 2.56.1 | **Neutrale Adresse der Firewall-Seite**: jetzt `/firewall-it-security/`. Bestehende Seiten, Menüs und Links stellen sich beim ersten Öffnen des Admin-Bereichs um (`meit_update_slugs()` in `inc/updates.php`), die frühere Adresse leitet dauerhaft (301) weiter und behält Zusätze aus Anzeigen (`meit_redirect_moved()`). Die Liste `meit_moved_slugs()` muss bestehen bleiben, solange alte Links im Umlauf sind. |
@@ -347,6 +348,8 @@ Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will
 **Farbstil** → „Dunkel“. Für Entwickler: Filter `meit_light_style` (true/false) überstimmt die Einstellung, die Farben des hellen
 Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
 Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
+
+**Update auf 2.58.0:** ZIP hochladen, einmal den Admin-Bereich öffnen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 
 **Update auf 2.57.0:** ZIP hochladen, einmal als Administrator den Admin-Bereich öffnen und die Meldung oben lesen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 

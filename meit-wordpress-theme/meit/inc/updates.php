@@ -502,9 +502,16 @@ add_action( 'template_redirect', 'meit_redirect_moved', 1 );
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.56.2';
+	$stand = '2.58.0';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
+	}
+	// Seit 2.58.0 stehen wieder das leuchtende Logo und die Logo-Farben am Anfang: gespeicherte frühere Standardwerte einmal lösen.
+	if ( 'check' === get_theme_mod( 'meit_hero_card' ) ) {
+		remove_theme_mod( 'meit_hero_card' );
+	}
+	if ( 'soft' === get_theme_mod( 'meit_brand_colors' ) ) {
+		remove_theme_mod( 'meit_brand_colors' );
 	}
 	global $wpdb;
 	foreach ( meit_update_meta_desc_map() as $old => $new ) {

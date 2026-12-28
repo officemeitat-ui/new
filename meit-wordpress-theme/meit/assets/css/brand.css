@@ -1,35 +1,33 @@
 /*
- * ME-IT – „ME-IT-Farben kräftig“ (Customizer → „ME-IT SEO & Effekte“ → „Farbstärke“ → „Kräftig“).
- * In 2.40.0 Standard, seit 2.40.1 nur auf Wunsch; Standard ist „Dezent“ (Akzente am Ende von light.css).
- * Liegt über dem hellen Farbstil und bringt die Farben der bisherigen meit.at zurück:
- * volles ME-IT-Türkis, türkise Abschnitts-Überschriften, Orange als Akzent, runde türkise Symbole
+ * ME-IT – Farben aus dem Logo: Türkis und Grau (seit 2.58.0 Standard; Customizer → „ME-IT SEO & Effekte“ → „Farbstärke“).
+ * Liegt über dem hellen Farbstil: türkise Knöpfe, Überschriften im Logo-Grau, türkiser Abschluss
  * und versetzte türkise Rahmen um Fotos.
  *
  * Alle Regeln hängen an .meit-light.meit-brand (beides Klassen am <body>). In der dunklen Ansicht
- * und bei „Sanft“ greift nichts davon. Im Block-Editor wird .meit-light.meit-brand durch
- * .editor-styles-wrapper ersetzt.
+ * greift nichts davon. Im Block-Editor wird .meit-light.meit-brand durch .editor-styles-wrapper ersetzt.
  *
- * Lesbarkeit (WCAG AA, gemessen auf Weiß / Hellgrau / Helltürkis):
- * - Überschriften in Türkis #0097a7: 3,5 / 3,3 / 3,1 : 1, nur für große Schrift (ab 24 px) verwendet.
- *   Kleinere Überschriften (Rechtstexte, „Wobei dürfen wir helfen?“, CERT-Kasten) in #007c89: 5,0 / 4,6 : 1.
- * - Hervorhebungen in Orange #c96f00: 3,6 / 3,4 / 3,3 : 1, ebenfalls nur große Schrift.
- * - Dachzeilen (kleine Schrift) in dunklem Orange #a85a00: 5,1 / 4,7 / 4,6 : 1.
+ * Lesbarkeit (WCAG AA):
+ * - Logo-Grau #4a4646 auf Weiß 9,3 : 1, kleine Schrift in #5a5656 7,2 : 1.
+ * - Türkise Schrift nur in #007c89: 5,0 : 1 auf Weiß.
  * - Auf Türkis-Flächen steht dunkle Schrift (8 : 1), nie weiße (2,3 : 1).
- * - Seitenkopf-Hervorhebung: Verlauf #00818f → #0097a7, mindestens 3,1 : 1 (große Schrift).
  */
+
 
 .meit-light.meit-brand {
 	--cyan: var(--brand-accent, #00bcd4);
 	--cyan-2: #00ced4;
 	--wp--preset--color--cyan: var(--cyan);
 	--tq-rgb: 0, 188, 212;
-	--orange: #f79007;
-	--orange-rgb: 247, 144, 7;
-	--box-bg: #00bcd4;
-	--box-fg: #0a1220;
-	--box-line: rgba(10, 18, 32, 0.2);
-	--brand-head: #0097a7;
-	--brand-head-small: #007c89;
+	--grau: #4a4646;
+	--orange: #00bcd4;
+	--orange-rgb: 0, 188, 212;
+	--orange-text: #007c89;
+	--orange-deep: #5a5656;
+	--box-bg: #4a4646;
+	--box-fg: #fff;
+	--box-line: rgba(255, 255, 255, 0.25);
+	--brand-head: #4a4646;
+	--brand-head-small: #4a4646;
 }
 
 /* ---------- Seitenkopf: Hervorhebung heller, näher am Logo-Türkis ---------- */
@@ -39,7 +37,13 @@
 	background-image: linear-gradient(100deg, #00818f 10%, #0097a7 50%, #00818f 90%);
 }
 
-/* ---------- Überschriften: Türkis wie auf der bisherigen meit.at ---------- */
+/* ---------- Überschriften: Logo-Grau ---------- */
+
+.meit-light.meit-brand .hero:not(.has-photo) .hero__title,
+.meit-light.meit-brand.meit-natur .is-style-section-dark h2,
+.meit-light.meit-brand .meit-biglist__title {
+	color: var(--grau);
+}
 
 .meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-spot, .meit-zoom-statement, .cta-band, .meit-l3d, .story, .meit-story, .hero) h2) {
 	color: var(--brand-head);
@@ -50,14 +54,14 @@ body.meit-light.meit-brand .entry-content :is(h2.meit-weg__title, h2.meit-cw__ti
 body.meit-light.meit-brand .entry--legal .entry-content h2 {
 	color: var(--brand-head-small);
 }
-/* Hervorgehobene Wörter in diesen Überschriften: Orange statt Türkis-Verlauf. */
+/* Hervorgehobene Wörter in diesen Überschriften: Türkis ohne Verlauf. */
 .meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-zoom-statement, .cta-band) h2) em {
 	background: none;
 	color: var(--orange-text);
 	-webkit-text-fill-color: currentColor;
 }
 
-/* ---------- Dachzeilen: dunkles ME-IT-Orange ---------- */
+/* ---------- Dachzeilen: Logo-Grau ---------- */
 
 .meit-light.meit-brand .entry-content .eyebrow:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-spot, .cta-band) .eyebrow),
 .meit-light.meit-brand .article .eyebrow {
@@ -75,12 +79,12 @@ body.meit-light.meit-brand .entry--legal .entry-content h2 {
 	}
 }
 
-/* ---------- Nummern (Ablauf, Leistungsliste): Orange ---------- */
+/* ---------- Nummern (Ablauf, Leistungsliste) ---------- */
 
 .meit-light.meit-brand .meit-steps > .is-style-card::before {
-	background: linear-gradient(135deg, var(--orange-text), #e08a1e);
-	-webkit-background-clip: text;
-	background-clip: text;
+	background: none;
+	color: var(--orange-text);
+	-webkit-text-fill-color: currentColor;
 }
 .meit-light.meit-brand .meit-biglist__num {
 	color: var(--orange-deep);
@@ -134,6 +138,10 @@ body.meit-light.meit-brand .entry--legal .entry-content h2 {
 html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
 	opacity: 1;
 	transform: translate(14px, 14px);
+}
+/* Freigestellte Bilder (PNG): Der Rahmen soll nicht durchscheinen */
+.meit-light.meit-brand .entry-content .meit-photo img {
+	background: #fff;
 }
 .meit-light.meit-brand .meit-person__media::before {
 	inset: 0;

@@ -3331,10 +3331,56 @@ ul.is-style-todo > li::before {
 	}
 }
 
-/* Kasten ohne Video daneben (seit 2.56.0): volle Breite, links der Text, rechts die Leistungen. */
+/* Kasten ohne Video daneben: volle Breite, links der Text, rechts „Unsere Leistungen“ auf eigener Farbfläche (seit 2.58.0). */
 .entry-content > section > .meit-brandbox {
+	--bb-pad: clamp(1.6rem, 4vw, 2.75rem);
+	--bb-bg: #00bcd4;
+	--bb-fg: #0a1220;
+	--bb-line: rgba(10, 18, 32, 0.2);
 	width: 100%;
 	max-width: var(--wp--style--global--wide-size, 77.5rem) !important;
+	background: #4a4646;
+}
+@media screen {
+	html[data-scheme="dark"] .entry-content > section > .meit-brandbox {
+		--bb-bg: #1aa9b9;
+		--bb-line: rgba(8, 19, 28, 0.25);
+		background: #3a3737;
+	}
+}
+.entry-content > section > .meit-brandbox::after {
+	content: none;
+}
+.entry-content > section > .meit-brandbox > .meit-brandbox__sub {
+	margin: var(--bb-pad) calc(-1 * var(--bb-pad)) 0 !important;
+	padding: var(--bb-pad) var(--bb-pad) 0.5rem;
+	border: 0;
+	background: var(--bb-bg);
+	color: var(--bb-fg) !important;
+	font-size: clamp(1.6rem, 3vw, 2.2rem) !important;
+	line-height: 1.15;
+}
+.entry-content > section > .meit-brandbox > .meit-brandbox__list {
+	margin: 0 calc(-1 * var(--bb-pad)) calc(-1 * var(--bb-pad)) !important;
+	padding: 0 var(--bb-pad) var(--bb-pad);
+	gap: 0 1.6rem;
+	background: var(--bb-bg);
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list li {
+	border-bottom: 1px solid var(--bb-line);
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list a {
+	display: flex;
+	justify-content: space-between;
+	padding: 0.62rem 0;
+	color: var(--bb-fg);
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list a::after {
+	opacity: 0.55;
+	transform: none;
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list a:focus-visible {
+	outline-color: var(--bb-fg);
 }
 @media (min-width: 60em) {
 	.entry-content > section > .meit-brandbox {
@@ -3346,17 +3392,27 @@ ul.is-style-todo > li::before {
 	.entry-content > section > .meit-brandbox > * {
 		grid-column: 1;
 	}
+	.entry-content > section > .meit-brandbox::before {
+		content: "";
+		position: absolute;
+		grid-column: 2 / auto;
+		inset: 0 0 0 calc(clamp(2.5rem, 6vw, 5.5rem) / -2);
+		background: var(--bb-bg);
+	}
 	.entry-content > section > .meit-brandbox > .meit-brandbox__sub {
 		grid-column: 2;
 		grid-row: 1;
 		align-self: end;
-		margin-top: 0 !important;
-		padding-top: 0;
-		border-top: 0;
+		margin: 0 !important;
+		padding: 0;
+		background: none;
 	}
 	.entry-content > section > .meit-brandbox > .meit-brandbox__list {
 		grid-column: 2;
 		grid-row: 2 / span 2;
+		margin: 0.9rem 0 0 !important;
+		padding: 0;
+		background: none;
 	}
 }
 

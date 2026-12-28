@@ -1350,7 +1350,7 @@ meit-nw {
 	stroke: #19e3ee;
 }
 .meit-light .kopf__schein {
-	--an: 0.5;
+	--an: 0.8;
 	stroke: #00cfdc;
 }
 .kopf__schein-weit {
@@ -1422,14 +1422,20 @@ meit-nw {
 	.hero--linien .hero__inner {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.hero--home.hero--linien .kopf {
-		width: min(78%, 20rem);
-		max-width: none;
+	/* Das Logo steht ganz oben, damit man es sofort leuchten sieht */
+	.hero--linien .hero__inner {
+		gap: 1.6rem;
 	}
-	/* --logo-oben setzt linien.js: Die Linien beginnen erst unter Text und Knöpfen */
+	.hero--home.hero--linien .kopf {
+		order: -1;
+		width: min(66%, 16rem);
+		max-width: none;
+		margin: 0.4rem auto 0.2rem;
+	}
+	/* --logo-oben setzt linien.js: rund um das Logo kräftig, hinter dem Text nur ein Hauch */
 	.linien {
-		-webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.1) calc(var(--logo-oben, 60%) - 2.6rem), #000 calc(var(--logo-oben, 60%) + 1.5rem));
-		mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.1) calc(var(--logo-oben, 60%) - 2.6rem), #000 calc(var(--logo-oben, 60%) + 1.5rem));
+		-webkit-mask-image: linear-gradient(180deg, #000 calc(var(--logo-oben, 0px) + 9rem), rgba(0, 0, 0, 0.12) calc(var(--logo-oben, 0px) + 15rem));
+		mask-image: linear-gradient(180deg, #000 calc(var(--logo-oben, 0px) + 9rem), rgba(0, 0, 0, 0.12) calc(var(--logo-oben, 0px) + 15rem));
 	}
 }
 /* Beim Laden: Das Logo setzt sich zusammen, geht an wie eine Leuchtröhre und glimmt ruhig weiter; dazu läuft eine Lichtwelle durch die Linien */
@@ -1447,7 +1453,7 @@ meit-nw {
 	.fx .kopf__schein {
 		animation: schein-an 1.1s 1.45s linear backwards, schein-glimmen 6s 2.6s ease-in-out infinite;
 	}
-	/* Am Handy steht das Logo unter dem Text: erst zusammensetzen, wenn es zu sehen ist */
+	/* Liegt das Logo beim Laden noch unter dem Bildrand: erst zusammensetzen, wenn es zu sehen ist */
 	.fx .kopf-wartet .kopf__schein,
 	.fx .kopf-wartet .kopf__zug,
 	.fx .kopf-wartet .kopf__strich,

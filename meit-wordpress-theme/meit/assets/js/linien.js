@@ -91,7 +91,7 @@
 		if (neu !== ruhig) { ruhig = neu; los(); }
 		malen(performance.now());
 	}).observe(html, { attributes: true, attributeFilter: ['data-scheme', 'class'] });
-	// Am Handy steht das Logo unter dem Text: Logo und Welle warten, bis es zu sehen ist
+	// Liegt das Logo noch unter dem Bildrand, warten Logo und Welle, bis es zu sehen ist
 	var l = logo.getBoundingClientRect();
 	if (!ruhig && l.top + l.height * 0.6 > window.innerHeight) {
 		klick = Infinity;

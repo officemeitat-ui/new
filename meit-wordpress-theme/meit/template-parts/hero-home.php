@@ -1,7 +1,7 @@
 <?php
 /**
- * Seitenkopf der Startseite: großes Statement, daneben der Kurz-Check auf ruhiger Fläche (seit 2.56.0). Im Customizer
- * stattdessen wählbar: ganzes Logo mit Höhenlinien (assets/js/linien.js) oder Status-Karte vor einem Hintergrund, der beim
+ * Seitenkopf der Startseite: großes Statement, daneben das leuchtende Logo mit Höhenlinien (assets/js/linien.js, seit 2.58.0
+ * wieder Standard, am Handy über dem Text). Im Customizer stattdessen wählbar: Kurz-Check oder Status-Karte vor einem Hintergrund, der beim
  * Scrollen heranzoomt (Höhenlinien oder Netzwerk).
  * Dort steht das ruhende Bild sofort da; motion.js blendet die bewegte Fassung darüber ein.
  *
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$meit_card   = function_exists( 'meit_hero_card' ) ? meit_hero_card() : 'check';
+$meit_card   = function_exists( 'meit_hero_card' ) ? meit_hero_card() : 'linien';
 $meit_ruhig  = 'check' === $meit_card; // Kurz-Check: kein Logo und keine Linien im Hintergrund.
 $meit_linien = 'linien' === $meit_card; // Ganzes Logo als Gipfel; alles andere tritt zurück.
 if ( $meit_linien ) {
