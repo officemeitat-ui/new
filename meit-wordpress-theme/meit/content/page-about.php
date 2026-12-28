@@ -89,7 +89,7 @@ return array(
 				meit_b_dynamic( 'meit/einzugsgebiet', array( 'align' => 'wide' ) ),
 				meit_b_p( '<a href="{{home}}/it-betreuung-tennengau/">Alle Orte und was wir vor Ort erledigen</a>', 'card-link', 'center' ),
 				meit_b_head( '', 'Bewährte Hersteller statt Experimente', '', 'center' ),
-				meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Securepoint', 'ESET', 'Hornetsecurity', 'Veeam', 'Entra ID', 'Microsoft Teams', 'HP DesignJet' ), 'meit-marquee' ),
+				meit_b_list( array( 'Microsoft 365', 'Windows Server', 'Hyper-V', 'Entra ID', 'Microsoft Teams', 'HP DesignJet' ), 'meit-marquee' ),
 			),
 			'mist'
 		)

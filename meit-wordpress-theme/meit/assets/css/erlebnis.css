@@ -282,7 +282,7 @@ html:not(.js) .meit-weg__result {
 	stroke: #b7e1e8;
 }
 .meit-sch__ring.is-active .meit-sch__track {
-	stroke: #00727d;
+	stroke: var(--tq-deep, #00727d);
 }
 .meit-sch__label {
 	fill: #33475b;
@@ -378,8 +378,8 @@ html:not(.js) .meit-weg__result {
 	transform: translateY(-1px);
 }
 .meit-sch__tab[aria-expanded="true"] {
-	border-color: #00727d;
-	background: #00727d;
+	border-color: var(--tq-deep, #00727d);
+	background: var(--tq-deep, #00727d);
 	color: #fff;
 }
 .meit-sch__tab:focus-visible {
@@ -394,7 +394,7 @@ html:not(.js) .meit-weg__result {
 	height: 1.75rem;
 	border-radius: 50%;
 	background: #e6f4f7;
-	color: #00727d;
+	color: var(--tq-deep, #00727d);
 	font-family: var(--font-display);
 	font-size: 0.85rem;
 	font-weight: 700;
@@ -616,7 +616,7 @@ html:not(.js) .meit-sch__tabs {
 	border-radius: 50%;
 	background: #fff;
 	box-shadow: 0 10px 24px -12px rgba(0, 98, 110, 0.5);
-	color: #00727d;
+	color: var(--tq-deep, #00727d);
 	transition: transform 0.35s var(--ease-expo, ease), background-color 0.25s, color 0.25s, border-color 0.25s;
 }
 .meit-rund__icon .meit-svg {
@@ -633,13 +633,13 @@ html:not(.js) .meit-sch__tabs {
 }
 a.meit-rund__bubble:hover .meit-rund__icon,
 a.meit-rund__bubble:focus-visible .meit-rund__icon {
-	border-color: #00727d;
-	background: #00727d;
+	border-color: var(--tq-deep, #00727d);
+	background: var(--tq-deep, #00727d);
 	color: #fff;
 	transform: scale(1.1);
 }
 a.meit-rund__bubble:hover .meit-rund__label {
-	color: #00727d;
+	color: var(--tq-deep, #00727d);
 }
 a.meit-rund__bubble:focus-visible {
 	outline: none;
@@ -1011,11 +1011,11 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 	height: 2.6rem;
 	border-radius: 12px;
 	background: #fff;
-	color: #00727d;
+	color: var(--tq-deep, #00727d);
 	box-shadow: 0 6px 14px -8px rgba(0, 98, 110, 0.45);
 }
 .meit-case__step:last-child .meit-case__icon {
-	background: #00727d;
+	background: var(--tq-deep, #00727d);
 	color: #fff;
 }
 .meit-case__icon .meit-svg {

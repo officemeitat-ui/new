@@ -1,16 +1,22 @@
 <?php
 /**
- * Seitenkopf der Startseite: großes Statement, Mini-Check (oder Status-Karte, Customizer) und
- * ein Hintergrund, der beim Scrollen heranzoomt: Höhenlinien (Standard) oder Netzwerk (Customizer).
- * Das ruhende Bild steht sofort da; motion.js blendet die bewegte Fassung darüber ein.
+ * Seitenkopf der Startseite: großes Statement, ganzes Logo mit Höhenlinien rundherum (assets/js/linien.js). Im Customizer
+ * stattdessen wählbar: Mini-Check oder Status-Karte vor einem Hintergrund, der beim Scrollen heranzoomt (Höhenlinien oder Netzwerk).
+ * Dort steht das ruhende Bild sofort da; motion.js blendet die bewegte Fassung darüber ein.
  *
  * @package meit
  * @var array $hero
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$meit_card   = function_exists( 'meit_hero_card' ) ? meit_hero_card() : 'linien';
+$meit_linien = 'linien' === $meit_card; // Ganzes Logo als Gipfel; alles andere tritt zurück.
+if ( $meit_linien ) {
+	wp_enqueue_script( 'meit-linien', MEIT_URI . '/assets/js/linien.js', array(), meit_asset_version( 'assets/js/linien.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
+}
 ?>
-<section class="hero hero--home" data-hero>
+<section class="hero hero--home<?php echo $meit_linien ? ' hero--linien' : ''; ?>" data-hero>
 	<div class="hero__bg" data-zoom-scroll aria-hidden="true">
 		<div class="hero__grid"></div>
 		<?php
@@ -19,6 +25,7 @@ defined( 'ABSPATH' ) || exit;
 			?>
 			<video class="hero__video" data-src="<?php echo esc_url( $meit_video ); ?>" muted loop playsinline preload="none" tabindex="-1"></video>
 		<?php endif; ?>
+		<?php if ( ! $meit_linien ) : ?>
 		<?php $meit_pattern = meit_hero_pattern(); ?>
 		<canvas class="hero__canvas" data-net="<?php echo esc_attr( $meit_pattern ); ?>" aria-hidden="true"></canvas>
 		<div class="hero__ring"><?php echo meit_logo_mark( 'hero__ring-svg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
@@ -47,12 +54,17 @@ defined( 'ABSPATH' ) || exit;
 				</g>
 			</svg>
 		<?php endif; ?>
-		<div class="hero__glow"></div>
+			<div class="hero__glow"></div>
+		<?php endif; ?>
 	</div>
+
+	<?php if ( $meit_linien ) : ?>
+		<canvas class="linien" aria-hidden="true"></canvas>
+	<?php endif; ?>
 
 	<div class="hero__inner">
 		<div class="hero__copy">
-			<?php if ( $hero['kicker'] ) : ?>
+			<?php if ( $hero['kicker'] && ! $meit_linien ) : ?>
 				<p class="hero__kicker"><span class="pulse-dot" aria-hidden="true"></span><?php echo esc_html( $hero['kicker'] ); ?></p>
 			<?php endif; ?>
 			<h1 class="hero__title" aria-label="<?php echo esc_attr( wp_strip_all_tags( $hero['title'] ) ); ?>"><?php echo meit_hero_title_html( $hero['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
@@ -60,14 +72,44 @@ defined( 'ABSPATH' ) || exit;
 				<p class="hero__lead"><?php echo esc_html( $hero['lead'] ); ?></p>
 			<?php endif; ?>
 			<?php meit_buttons( $hero['buttons'] ); ?>
+			<?php if ( $meit_linien ) : ?>
+				<p class="kopf-status"><?php echo meit_open_status(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+			<?php else : ?>
 			<ul class="hero__trust" aria-label="<?php esc_attr_e( 'Unsere Stärken', 'meit' ); ?>">
 				<li><?php echo meit_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Persönlicher Ansprechpartner', 'meit' ); ?></li>
 				<li><?php echo meit_icon( 'map-pin' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Vor Ort im Tennengau', 'meit' ); ?></li>
 				<li><?php echo meit_icon( 'shield' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php esc_html_e( 'Security & Backup im Blick', 'meit' ); ?></li>
 			</ul>
+			<?php endif; ?>
 		</div>
 
-		<?php if ( function_exists( 'meit_hero_card' ) && 'check' === meit_hero_card() ) : ?>
+		<?php if ( $meit_linien ) : ?>
+		<div class="hero__visual kopf" aria-hidden="true">
+			<?php // Lichtschein hinter Ring und Strich; das Logo selbst bleibt unverändert. ?>
+			<svg class="kopf__schein" viewBox="0 0 800 586" focusable="false"><path class="kopf__schein-weit" d="M486 448A259 259 0 1 1 496 192M275 22V130"/><path class="kopf__schein-nah" d="M486 448A259 259 0 1 1 496 192M275 22V130"/></svg>
+			<?php
+			// Das ganze Original-Logo in drei Teilen (Ring, Strich, Schrift), damit es sich beim Laden zusammensetzen kann.
+			// Zweite Fassung für die dunkle Ansicht: dasselbe Logo als Negativ.
+			foreach ( array( 'hell' => 'me-it-logo-800.png', 'dunkel' => 'me-it-logo-dunkel-800.png' ) as $meit_k => $meit_f ) :
+				$meit_img = '<image href="' . esc_url( MEIT_URI . '/assets/img/' . $meit_f ) . '" width="800" height="586"';
+				$meit_id  = 'kopf-' . $meit_k;
+				?>
+				<svg class="kopf__logo kopf__logo--<?php echo esc_attr( $meit_k ); ?>" viewBox="0 0 800 586" focusable="false">
+					<defs>
+						<mask id="<?php echo esc_attr( $meit_id ); ?>-zug" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="586"><path class="kopf__zug" pathLength="100" d="M486 448A259 259 0 1 1 496 192" fill="none" stroke="#fff" stroke-width="90"/></mask>
+						<clipPath id="<?php echo esc_attr( $meit_id ); ?>-ring"><path d="M0 0H254V204H150V466H800V586H0ZM297 0H800V204H297Z"/></clipPath>
+						<clipPath id="<?php echo esc_attr( $meit_id ); ?>-strich"><path d="M254 0H297V150H254Z"/></clipPath>
+						<clipPath id="<?php echo esc_attr( $meit_id ); ?>-wort"><path d="M150 204H800V466H150Z"/></clipPath>
+					</defs>
+					<?php // phpcs:disable WordPress.Security.EscapeOutput ?>
+					<g clip-path="url(#<?php echo $meit_id; ?>-ring)"><?php echo $meit_img; ?> mask="url(#<?php echo $meit_id; ?>-zug)"/></g>
+					<g class="kopf__strich"><?php echo $meit_img; ?> clip-path="url(#<?php echo $meit_id; ?>-strich)"/></g>
+					<g class="kopf__wort"><?php echo $meit_img; ?> clip-path="url(#<?php echo $meit_id; ?>-wort)"/></g>
+					<?php // phpcs:enable ?>
+				</svg>
+			<?php endforeach; ?>
+		</div>
+		<?php elseif ( 'check' === $meit_card ) : ?>
 		<div class="hero__visual hero__visual--check">
 			<?php meit_herocheck_html(); ?>
 		</div>
@@ -98,5 +140,7 @@ defined( 'ABSPATH' ) || exit;
 		<?php endif; ?>
 	</div>
 
+	<?php if ( ! $meit_linien ) : ?>
 	<a class="hero__scroll" href="#inhalt" aria-label="<?php esc_attr_e( 'Zum Inhalt scrollen', 'meit' ); ?>"><span></span></a>
+	<?php endif; ?>
 </section>

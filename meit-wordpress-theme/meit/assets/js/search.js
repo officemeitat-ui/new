@@ -219,8 +219,4 @@
 			open();
 		}
 	});
-	// Mac-Nutzer sehen ⌘ statt Strg.
-	if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
-		Array.prototype.forEach.call(doc.querySelectorAll('[data-kbd-mod]'), function (k) { k.textContent = '⌘'; });
-	}
 }());

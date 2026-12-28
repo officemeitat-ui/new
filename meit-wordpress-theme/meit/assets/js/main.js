@@ -495,7 +495,8 @@
 		var slots = $$('[data-meit-open]');
 		var dots = $$('[data-meit-open-dot]');
 		var weeks = $$('[data-meit-week]');
-		if (!cfg || !cfg.days || (!slots.length && !dots.length && !weeks.length) || !window.Intl) { return; }
+		var bis = $$('[data-meit-bis]');
+		if (!cfg || !cfg.days || (!slots.length && !dots.length && !weeks.length && !bis.length) || !window.Intl) { return; }
 		var WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 		var WDL = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 		var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -520,7 +521,8 @@
 		};
 		var closedDay = function (d) {
 			var s = iso(d);
-			return (cfg.closed || []).some(function (r) { return s >= r[0] && s <= r[1]; });
+			var hit = (cfg.closed || []).filter(function (r) { return s >= r[0] && s <= r[1]; })[0];
+			return hit ? (hit[2] || 'Betriebsurlaub') : '';
 		};
 		var toMin = function (t) { var p = t.split(':'); return parseInt(p[0], 10) * 60 + parseInt(p[1], 10); };
 		var vienna = function () {
@@ -531,8 +533,10 @@
 		};
 		var status = function () {
 			var now = vienna();
-			var reason = holidayName(now.date) || (closedDay(now.date) ? 'Betriebsurlaub' : '');
-			for (var k = 0; k < 21; k++) {
+			var reason = holidayName(now.date) ? 'Heute Feiertag' : closedDay(now.date);
+			// Nur „Betriebsurlaub“ steht im Klartext da; eigene Bezeichnungen wären für den kleinen Platz oft zu lang.
+			if (reason && reason !== 'Heute Feiertag') { reason = /urlaub/i.test(reason) ? 'Heute Betriebsurlaub' : 'Heute geschlossen'; }
+			for (var k = 0; k < 90; k++) {
 				var d = new Date(now.date.getTime() + k * 86400000);
 				var hours = cfg.days[d.getUTCDay()];
 				if (!hours || holidayName(d) || closedDay(d)) { continue; }
@@ -546,7 +550,7 @@
 				if (k === 0) { continue; }
 				// Geschützte Leerzeichen: „ab 07:30 Uhr“ bricht nicht mitten in der Angabe um.
 				var when = k === 1 ? 'morgen ab\u00a0' : (k < 7 ? WD[d.getUTCDay()] + ' ab\u00a0' : WDL[d.getUTCDay()] + ', ' + d.getUTCDate() + '.' + (d.getUTCMonth() + 1) + '. ab\u00a0');
-				return { open: false, text: (reason ? 'Heute ' + (reason === 'Betriebsurlaub' ? 'Betriebsurlaub' : 'Feiertag') + '\u00a0· wieder ' : 'Geschlossen\u00a0· wieder ') + when + hours[0] + '\u00a0Uhr' };
+				return { open: false, text: (reason || 'Geschlossen') + '\u00a0· wieder ' + when + hours[0] + '\u00a0Uhr' };
 			}
 			return null;
 		};
@@ -562,6 +566,9 @@
 		};
 		var render = function () {
 			markWeek();
+			// Vergangene Schließtage ausblenden, auch wenn die Seite aus einem Zwischenspeicher kommt.
+			var heute = iso(vienna().date);
+			bis.forEach(function (el) { el.hidden = el.getAttribute('data-meit-bis') < heute; });
 			var s = status();
 			if (!s) { return; }
 			slots.forEach(function (el) {
@@ -774,20 +781,55 @@
 		if (!toggles.length && !sw) { return; }
 		var body = document.body;
 		var html = document.documentElement;
-		var auto = !!$('[data-scheme-auto]');
+		var first = toggles[0];
+		var mode = first ? first.getAttribute('data-scheme-mode') : 'switch';
+		var hours = first ? (first.getAttribute('data-scheme-hours') || '').split(',').map(Number) : [];
+		var menu = $('[data-scheme-menu]');
+		var tip = $('[data-scheme-tip]');
 		var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 		var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 		function isDark() { return html.getAttribute('data-scheme') === 'dark'; }
 
+		function stored() {
+			var s = null;
+			try { s = localStorage.getItem('meitScheme'); } catch (e) { /* egal */ }
+			return s === 'dark' || s === 'light' ? s : null;
+		}
+
+		// Ohne eigene Wahl: nach Uhrzeit (Uhr des Besuchers, wie im <head>) oder nach dem Gerät.
+		function autoDark() {
+			if (mode === 'time') {
+				var u = new Date().getHours();
+				return hours[0] > hours[1] ? u >= hours[0] || u < hours[1] : u >= hours[0] && u < hours[1];
+			}
+			return !!(mq && mq.matches);
+		}
+
 		function sync() {
 			var dark = isDark();
 			toggles.forEach(function (b) {
 				b.hidden = false;
-				b.setAttribute('aria-pressed', dark ? 'true' : 'false');
-				b.setAttribute('aria-label', 'Dunkle Ansicht');
-				b.setAttribute('title', dark ? 'Zur hellen Ansicht wechseln' : 'Zur dunklen Ansicht wechseln');
+				b.classList.toggle('is-dark', dark);
+				if (menu) {
+					// Mit Auswahl: Der Knopf öffnet sie, statt gleich umzuschalten.
+					b.removeAttribute('aria-pressed');
+					b.setAttribute('aria-haspopup', 'true');
+					b.setAttribute('aria-controls', 'scheme-menu');
+					b.setAttribute('aria-expanded', menu.hidden ? 'false' : 'true');
+					b.setAttribute('aria-label', 'Helle oder dunkle Ansicht wählen');
+					b.setAttribute('title', 'Hell oder dunkel');
+				} else {
+					b.setAttribute('aria-pressed', dark ? 'true' : 'false');
+					b.setAttribute('aria-label', 'Dunkle Ansicht');
+					b.setAttribute('title', dark ? 'Zur hellen Ansicht wechseln' : 'Zur dunklen Ansicht wechseln');
+				}
 			});
+			if (menu) {
+				$$('[data-scheme-set]', menu).forEach(function (b) {
+					b.setAttribute('aria-pressed', b.getAttribute('data-scheme-set') === (stored() || 'auto') ? 'true' : 'false');
+				});
+			}
 			if (sw) {
 				sw.hidden = false;
 				sw.setAttribute('aria-checked', dark ? 'true' : 'false');
@@ -803,8 +845,13 @@
 			document.dispatchEvent(new CustomEvent('meit:scheme', { detail: { dark: dark } }));
 		}
 
-		function choose(dark, from) {
-			try { localStorage.setItem('meitScheme', dark ? 'dark' : 'light'); } catch (e) { /* gilt dann nur für diesen Aufruf */ }
+		// wahl: 'dark', 'light' oder 'auto' (eigene Wahl vergessen)
+		function choose(wahl, from) {
+			try {
+				if (wahl === 'auto') { localStorage.removeItem('meitScheme'); } else { localStorage.setItem('meitScheme', wahl); }
+			} catch (e) { /* gilt dann nur für diesen Aufruf */ }
+			var dark = wahl === 'auto' ? autoDark() : wahl === 'dark';
+			if (dark === isDark()) { apply(dark); return; }
 			if (!FX || reduced || !document.startViewTransition) { apply(dark); return; }
 			// Die neue Ansicht öffnet sich kreisförmig vom Schalter aus (wie beim Seitenwechsel).
 			if (from) {
@@ -824,28 +871,94 @@
 			t.finished.then(fertig, fertig);
 		}
 
-		toggles.forEach(function (b) {
-			b.addEventListener('click', function () { choose(!isDark(), b); });
-		});
-		if (sw) {
-			sw.addEventListener('click', function () { choose(!isDark(), sw); });
+		// Auswahl bzw. Hinweis unter dem Knopf ausrichten
+		function place(el) {
+			var bar = el.offsetParent.getBoundingClientRect();
+			var r = first.getBoundingClientRect();
+			var mid = r.left + r.width / 2 - bar.left;
+			var left = Math.max(8, Math.min(mid - el.offsetWidth / 2, bar.width - el.offsetWidth - 8));
+			el.style.left = left.toFixed(0) + 'px';
+			el.style.top = (r.bottom - bar.top + 10).toFixed(0) + 'px';
+			el.style.setProperty('--pfeil', (mid - left).toFixed(0) + 'px');
 		}
-		// „Nach Gerät“: folgt der Geräte-Einstellung, solange der Besucher nichts selbst gewählt hat.
-		if (auto && mq) {
-			var follow = function (e) {
-				var stored = null;
-				try { stored = localStorage.getItem('meitScheme'); } catch (x) { /* egal */ }
-				if (stored !== 'dark' && stored !== 'light') { apply(e.matches); }
-			};
+		function hideTip() {
+			if (tip) { tip.hidden = true; }
+		}
+		function toggleMenu(open, focus) {
+			hideTip();
+			menu.hidden = !open;
+			first.setAttribute('aria-expanded', open ? 'true' : 'false');
+			if (open) {
+				place(menu);
+				$('[aria-pressed="true"]', menu).focus({ preventScroll: true });
+			} else if (focus) {
+				first.focus({ preventScroll: true });
+			}
+		}
+
+		if (menu && first) {
+			first.addEventListener('click', function () { toggleMenu(menu.hidden); });
+			menu.addEventListener('click', function (e) {
+				var b = e.target.closest('[data-scheme-set]');
+				if (!b) { return; }
+				toggleMenu(false, true);
+				choose(b.getAttribute('data-scheme-set'), first);
+			});
+			document.addEventListener('click', function (e) {
+				if (!menu.hidden && !menu.contains(e.target) && !first.contains(e.target)) { toggleMenu(false); }
+			});
+			document.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape' && !menu.hidden) { toggleMenu(false, true); }
+			});
+			menu.addEventListener('focusout', function (e) {
+				if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== first) { toggleMenu(false); }
+			});
+			window.addEventListener('resize', function () {
+				hideTip();
+				if (!menu.hidden) { toggleMenu(false); }
+			});
+		} else {
+			toggles.forEach(function (b) {
+				b.addEventListener('click', function () { choose(isDark() ? 'light' : 'dark', b); });
+			});
+		}
+		if (sw) {
+			sw.addEventListener('click', function () { choose(isDark() ? 'light' : 'dark', sw); });
+		}
+
+		// Automatik: folgt Uhrzeit oder Gerät, solange der Besucher nichts selbst gewählt hat.
+		var follow = function () {
+			var s = stored();
+			var dark = s ? s === 'dark' : autoDark();
+			if ((s || mode !== 'switch') && dark !== isDark()) { apply(dark); }
+		};
+		if (mode === 'auto' && mq) {
 			if (mq.addEventListener) { mq.addEventListener('change', follow); } else if (mq.addListener) { mq.addListener(follow); }
+		}
+		if (mode === 'time') {
+			window.setInterval(follow, 60000);
+			document.addEventListener('visibilitychange', function () { if (!document.hidden) { follow(); } });
 		}
 		// Zurück aus dem Browser-Cache: Inzwischen kann auf einer anderen Seite umgeschaltet worden sein.
 		window.addEventListener('pageshow', function (e) {
-			if (!e.persisted) { return; }
-			var stored = null;
-			try { stored = localStorage.getItem('meitScheme'); } catch (x) { /* egal */ }
-			if ((stored === 'dark' || stored === 'light') && (stored === 'dark') !== isDark()) { apply(stored === 'dark'); }
+			if (e.persisted) { follow(); sync(); }
 		});
+
+		// Einmaliger Hinweis unter dem Symbol, bis der Besucher ihn gesehen oder selbst gewählt hat.
+		if (tip && first) {
+			var seen = true;
+			try { seen = !!localStorage.getItem('meitSchemeTip'); } catch (e) { /* ohne Speicher kein Hinweis */ }
+			if (!seen && !stored()) {
+				window.setTimeout(function () {
+					if (document.hidden || !menu.hidden || document.querySelector('dialog[open]') || !first.offsetParent || document.querySelector('[data-nav-toggle][aria-expanded="true"]')) { return; }
+					try { localStorage.setItem('meitSchemeTip', '1'); } catch (e) { return; }
+					tip.hidden = false;
+					place(tip);
+					tip.addEventListener('click', hideTip);
+					window.setTimeout(hideTip, 7000);
+				}, 3500);
+			}
+		}
 		sync();
 	}());
 

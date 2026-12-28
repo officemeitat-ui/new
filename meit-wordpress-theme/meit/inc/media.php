@@ -170,6 +170,44 @@ function meit_media_url( $key, $size = 'large' ) {
 }
 
 /**
+ * Ein Theme-Bild neu in die Mediathek übernehmen.
+ *
+ * @param string $key  Schlüssel aus media.json.
+ * @param array  $item Eintrag aus media.json.
+ * @return int|WP_Error Anhang-ID, 0 wenn die Datei im Theme fehlt.
+ */
+function meit_media_add( $key, $item ) {
+	require_once ABSPATH . 'wp-admin/includes/file.php';
+	require_once ABSPATH . 'wp-admin/includes/media.php';
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+
+	$source = MEIT_DIR . '/content/media/' . $item['file'];
+	if ( ! file_exists( $source ) ) {
+		return 0;
+	}
+	$tmp = wp_tempnam( $item['file'] );
+	if ( ! $tmp || ! copy( $source, $tmp ) ) {
+		return new WP_Error( 'meit_media_copy', 'konnte nicht kopiert werden.' );
+	}
+	$id = media_handle_sideload(
+		array(
+			'name'     => $item['file'],
+			'tmp_name' => $tmp,
+		),
+		0,
+		$item['title'],
+		// Eigene Adresse aus dem Dateinamen: verhindert, dass ein Bild die Adresse einer Seite belegt.
+		array( 'post_name' => sanitize_title( pathinfo( $item['file'], PATHINFO_FILENAME ) ) )
+	);
+	if ( is_wp_error( $id ) ) {
+		wp_delete_file( $tmp );
+		return $id;
+	}
+	update_post_meta( $id, '_meit_media_key', $key );
+	return (int) $id;
+}
+
+/**
  * Theme-Bilder in die Mediathek übernehmen (fehlende hochladen, Alt-Texte aktualisieren).
  *
  * @param bool $update_alt Alt-Text/Titel bestehender Theme-Bilder überschreiben.
@@ -186,31 +224,14 @@ function meit_import_media( $update_alt = true ) {
 	foreach ( meit_media_manifest() as $key => $item ) {
 		$id = meit_media_id( $key );
 		if ( ! $id ) {
-			$source = MEIT_DIR . '/content/media/' . $item['file'];
-			if ( ! file_exists( $source ) ) {
-				continue;
-			}
-			$tmp = wp_tempnam( $item['file'] );
-			if ( ! $tmp || ! copy( $source, $tmp ) ) {
-				$log[] = sprintf( '✗ Bild %s: konnte nicht kopiert werden.', $item['file'] );
-				continue;
-			}
-			$id = media_handle_sideload(
-				array(
-					'name'     => $item['file'],
-					'tmp_name' => $tmp,
-				),
-				0,
-				$item['title'],
-				// Eigene Adresse aus dem Dateinamen: verhindert, dass ein Bild die Adresse einer Seite belegt.
-				array( 'post_name' => sanitize_title( pathinfo( $item['file'], PATHINFO_FILENAME ) ) )
-			);
+			$id = meit_media_add( $key, $item );
 			if ( is_wp_error( $id ) ) {
-				wp_delete_file( $tmp );
 				$log[] = sprintf( '✗ Bild %s: %s', $item['file'], $id->get_error_message() );
 				continue;
 			}
-			update_post_meta( $id, '_meit_media_key', $key );
+			if ( ! $id ) {
+				continue;
+			}
 			++$added;
 			$update = true;
 		} else {

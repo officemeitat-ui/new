@@ -500,6 +500,18 @@ function meit_schema_graph() {
 			'addressCountry'  => meit_opt( 'country' ),
 		),
 		'openingHoursSpecification' => $hours,
+		'specialOpeningHoursSpecification' => array_map(
+			function ( $e ) {
+				return array(
+					'@type'        => 'OpeningHoursSpecification',
+					'validFrom'    => $e[0],
+					'validThrough' => $e[1],
+					'opens'        => '00:00',
+					'closes'       => '00:00', // Gleiche Zeit = ganztägig geschlossen.
+				);
+			},
+			meit_schliesstage()
+		),
 		'areaServed'                => $areas,
 		'hasMap'                    => meit_opt( 'maps_url' ),
 		'knowsAbout'                => array( 'IT-Betreuung', 'Managed Services', 'IT-Sicherheit', 'Endpoint Detection and Response (EDR)', 'Managed Detection and Response (MDR)', 'Security Operations Center (SOC)', 'Microsoft 365', 'Einführung von KI im Betrieb (Microsoft 365 Copilot, ChatGPT)', 'Windows Server', 'Firewall', 'Backup und Disaster Recovery', 'Netzwerk und WLAN', 'VoIP' ),

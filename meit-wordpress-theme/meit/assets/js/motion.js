@@ -318,54 +318,6 @@
 		});
 	}
 
-	/* ------------------------------------------------------------------ Dachzeilen entschlüsseln sich */
-
-	if (cfg.decode) {
-		var CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&<>/_';
-		$$('.entry-content .eyebrow, .cta-band .eyebrow, .meit-area__title, .hero--404 .e404__kicker-text').forEach(function (el) {
-			if (el.children.length || el.textContent.length > 52 || !el.textContent.trim()) { return; }
-			var text = el.textContent;
-			whenNear(el, function () {
-				var sr = doc.createElement('span');
-				sr.className = 'screen-reader-text';
-				sr.textContent = text;
-				var vis = doc.createElement('span');
-				vis.className = 'meit-decode';
-				vis.setAttribute('aria-hidden', 'true');
-				vis.textContent = text;
-				el.textContent = '';
-				el.appendChild(sr);
-				el.appendChild(vis);
-				var run = function () {
-					var start = null;
-					var dur = 500 + text.length * 22;
-					var step = function (t) {
-						if (!start) { start = t; }
-						var p = Math.min(1, (t - start) / dur);
-						var n = Math.floor(p * text.length);
-						var out = text.slice(0, n);
-						for (var i = n; i < text.length; i++) {
-							out += /\s/.test(text.charAt(i)) ? text.charAt(i) : CH.charAt((Math.random() * CH.length) | 0);
-						}
-						vis.textContent = out;
-						if (p < 1) { window.requestAnimationFrame(step); } else { vis.textContent = text; }
-					};
-					window.requestAnimationFrame(step);
-				};
-				if ('IntersectionObserver' in window) {
-					var dio = new IntersectionObserver(function (es) {
-						if (!es[0].isIntersecting) { return; }
-						dio.disconnect();
-						run();
-					}, { threshold: 0.6 });
-					dio.observe(el);
-				} else {
-					run();
-				}
-			});
-		});
-	}
-
 	/* ------------------------------------------------------------------ Hintergrundvideo (nur Computer/Tablet) */
 
 	$$('video[data-src]').forEach(function (v) {

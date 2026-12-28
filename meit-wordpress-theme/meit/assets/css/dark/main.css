@@ -51,11 +51,6 @@
 }
 }
 @media (min-width: 68.75em) {
-:where(html[data-scheme="dark"]) .site-nav .menu > .menu-highlight > .menu-link {
-	color: #5fe4f2;
-}
-}
-@media (min-width: 68.75em) {
 :where(html[data-scheme="dark"]) .submenu-toggle {
 	color: rgba(221, 225, 232, 0.6);
 }
@@ -329,10 +324,6 @@ html:where([data-scheme="dark"]).intro .meit-intro {
 :where(html[data-scheme="dark"]).js .site-header__search {
 	border: 1px solid rgba(255, 255, 255, 0.168);
 	color: #dde1e8;
-}
-:where(html[data-scheme="dark"]) .site-header__kbd {
-	background: rgba(255, 255, 255, 0.066);
-	color: rgba(221, 225, 232, 0.6);
 }
 :where(html[data-scheme="dark"]).js .site-header__scheme:not([hidden]) {
 	border: 1px solid rgba(255, 255, 255, 0.168);

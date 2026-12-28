@@ -129,10 +129,133 @@ function meit_update_media_files() {
 }
 
 /**
+ * 2.55.0: Die Website nennt keine Hersteller von Sicherheits- und Backup-Lösungen mehr.
+ * Suchmuster => Ersatz für Titel, Auszug, Inhalt und Seitenfelder. Ersetzt nur die Formulierungen
+ * des Themes; die Adresse der Firewall-Seite bleibt gleich.
+ *
+ * @return array<string,string>
+ */
+function meit_update_neutral_map() {
+	return array(
+		'/Securepoint Firewall und IT-Sicherheit \| ME-IT/u' => 'Firewall und IT-Sicherheit in Salzburg | ME-IT',
+		'/Securepoint Firewall (?=&)/u'                  => 'Firewall ',
+		'/Securepoint-Firewall(?=s?\b)/u'                => 'Firewall',
+		'/Securepoint, Virenschutz, Awareness/u'         => 'VPN, Virenschutz, Awareness',
+		'/ME-IT schützt Ihre IT mit [^.<]{5,60} und [^.<]{3,30}\./u' => 'ME-IT schützt Ihre IT in mehreren Schichten.',
+	);
+}
+
+/**
+ * Tauscht die Bilder mit Markenlogos in Seiten und Artikeln gegen neutrale. Die alten Dateien bleiben
+ * in der Mediathek; löschen kann man sie dort selbst.
+ *
+ * @return bool Falsch, wenn ein Bild nicht übernommen werden konnte (dann beim nächsten Aufruf erneut).
+ */
+function meit_update_neutral_media() {
+	global $wpdb;
+	$ok       = true;
+	$manifest = meit_media_manifest();
+	$swap     = array(
+		'hero-firewall'        => 'hero-firewall-schrank',
+		'firewall-securepoint' => 'firewall-geraet',
+		'cloud-backup-veeam'   => 'backup-server-nas',
+	);
+	foreach ( $swap as $old_key => $new_key ) {
+		$old = meit_media_id( $old_key );
+		if ( ! $old || empty( $manifest[ $new_key ] ) ) {
+			continue;
+		}
+		$item = $manifest[ $new_key ];
+		$new  = meit_media_id( $new_key );
+		if ( ! $new ) {
+			$new = meit_media_add( $new_key, $item );
+			if ( is_wp_error( $new ) || ! $new ) {
+				$ok = false;
+				continue;
+			}
+			update_post_meta( $new, '_wp_attachment_image_alt', $item['alt'] );
+			wp_update_post(
+				array(
+					'ID'           => $new,
+					'post_content' => 'Symbolbild.',
+				)
+			);
+		}
+		foreach ( $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %s", (string) $old ) ) as $id ) {
+			update_post_meta( (int) $id, '_thumbnail_id', $new );
+		}
+		$base = pathinfo( (string) wp_get_attachment_url( $old ), PATHINFO_FILENAME );
+		$src  = wp_get_attachment_image_url( $new, 'large' );
+		$alt  = (string) get_post_meta( $old, '_wp_attachment_image_alt', true );
+		if ( '' === $base || ! $src ) {
+			continue;
+		}
+		$posts = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type IN ('page','post','wp_block') AND post_content LIKE %s", '%' . $wpdb->esc_like( $base ) . '%' ) );
+		foreach ( $posts as $p ) {
+			$html = preg_replace_callback(
+				'#<!-- wp:image .*?<!-- /wp:image -->#s',
+				function ( $m ) use ( $base, $src, $alt, $old, $new, $item ) {
+					if ( false === strpos( $m[0], $base ) ) {
+						return $m[0];
+					}
+					$b = preg_replace( '#https?://[^"\s]*/' . preg_quote( $base, '#' ) . '(-\d+x\d+)?\.webp#', $src, $m[0] );
+					$b = preg_replace( '/"id":' . (int) $old . '\b/', '"id":' . (int) $new, $b );
+					$b = preg_replace( '/wp-image-' . (int) $old . '\b/', 'wp-image-' . (int) $new, $b );
+					return '' === $alt ? $b : str_replace( array( $alt, esc_attr( $alt ) ), esc_attr( $item['alt'] ), $b );
+				},
+				$p->post_content
+			);
+			if ( is_string( $html ) && $html !== $p->post_content ) {
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $html ), array( 'ID' => (int) $p->ID ), array( '%s' ), array( '%d' ) );
+				clean_post_cache( (int) $p->ID );
+			}
+		}
+	}
+	return $ok;
+}
+
+/**
+ * Setzt die neutralen Formulierungen in bestehende Seiten, Menüpunkte und Seitenfelder ein.
+ */
+function meit_update_neutral_texts() {
+	global $wpdb;
+	$map   = meit_update_neutral_map();
+	$from  = array_keys( $map );
+	$to    = array_values( $map );
+	$posts = $wpdb->get_results( "SELECT ID, post_title, post_excerpt, post_content FROM {$wpdb->posts} WHERE post_type IN ('page','post','nav_menu_item','wp_block') AND post_status NOT IN ('trash','auto-draft')" );
+	foreach ( $posts as $p ) {
+		$new = array();
+		foreach ( array( 'post_title', 'post_excerpt', 'post_content' ) as $field ) {
+			$text = preg_replace( $from, $to, $p->$field );
+			// Laufschrift „Bewährte Hersteller“ auf „Über uns“: die vier Einträge zwischen „Hyper-V“ und „Entra ID“.
+			if ( 'post_content' === $field && is_string( $text ) ) {
+				$text = preg_replace( '#(<li>Hyper-V</li>\s*(?:<!-- /wp:list-item -->)?)(?:\s*(?:<!-- wp:list-item -->)?\s*<li>[^<]{2,30}</li>\s*(?:<!-- /wp:list-item -->)?){4}(?=\s*(?:<!-- wp:list-item -->)?\s*<li>Entra ID</li>)#u', '$1', $text );
+			}
+			if ( is_string( $text ) && $text !== $p->$field ) {
+				$new[ $field ] = $text;
+			}
+		}
+		if ( $new ) {
+			// Direkt in der Tabelle: keine neue Revision, das Änderungsdatum bleibt.
+			$wpdb->update( $wpdb->posts, $new, array( 'ID' => (int) $p->ID ) );
+			clean_post_cache( (int) $p->ID );
+		}
+	}
+	foreach ( array( '_meit_hero_title', '_meit_seo_title', '_meit_meta_desc' ) as $key ) {
+		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s", $key ) ) as $row ) {
+			$text = preg_replace( $from, $to, $row->meta_value );
+			if ( is_string( $text ) && $text !== $row->meta_value ) {
+				update_post_meta( (int) $row->post_id, $key, wp_slash( $text ) );
+			}
+		}
+	}
+}
+
+/**
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.50.0';
+	$stand = '2.55.0';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
 	}
@@ -169,6 +292,10 @@ function meit_run_content_updates() {
 			$wpdb->update( $wpdb->posts, array( 'post_excerpt' => $new ), array( 'ID' => (int) $id ), array( '%s' ), array( '%d' ) );
 			clean_post_cache( (int) $id );
 		}
+	}
+	meit_update_neutral_texts();
+	if ( ! meit_update_neutral_media() ) {
+		return;
 	}
 	if ( ! meit_update_media_files() ) {
 		return;

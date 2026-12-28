@@ -140,7 +140,7 @@ im Keyword-Planer, keine Zusagen.
 |---|---|---|
 | IT-Betreuung Firmen | `/it-betreuung-tennengau/` | IT Betreuung Hallein, IT Dienstleister Salzburg, IT Firma Tennengau |
 | Ordinationen | `/it-fuer-ordinationen/` | IT Ordination Salzburg, Praxis IT Betreuung |
-| Firewall / IT-Sicherheit | `/securepoint-firewall-it-security/` | Firewall Salzburg, Securepoint Partner Salzburg |
+| Firewall / IT-Sicherheit | `/securepoint-firewall-it-security/` | Firewall Salzburg, Firewall Betreuung Salzburg |
 | EDR, MDR & SOC | `/edr-mdr-soc/` | EDR Salzburg, MDR KMU Österreich |
 | Backup | `/cloud-backup-disaster-recovery/` | Backup Lösung Firma Salzburg, Datensicherung Unternehmen |
 | Microsoft 365 / Server | `/windows-server-office-365/` | Microsoft 365 Betreuung Salzburg, Windows Server Betreuung |

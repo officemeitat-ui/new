@@ -14,7 +14,7 @@
  * - inc/builder.php      Baukasten: eigene Blöcke, Animations- und Sichtbarkeits-Optionen
  * - inc/chat.php         KI-Assistent (Claude) und Rückruf-Service, Einstellungen → KI-Assistent
  * - inc/check.php        Interaktiver IT-Sicherheits-Check (Block)
- * - inc/herocheck.php    Mini-Check im Seitenkopf der Startseite: sechs Fragen aus dem Sicherheits-Check
+ * - inc/herocheck.php    Kurz-Check mit sechs Fragen aus dem Sicherheits-Check (Block, wahlweise im Seitenkopf)
  * - inc/erlebnis.php     Wegweiser, Schutzschichten-Ring, Rundum-Kreis, Wort der Woche, Kundengeschichte
  * - inc/area-map.php     Einzugsgebiet-Karte (Block)
  * - assets/js/motion.js  Motion 2.0: weiches Scrollen, Wort-Animationen, Laufschrift, Horizontal-Scroll …
@@ -48,7 +48,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.52.0' );
+define( 'MEIT_VERSION', '2.55.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -100,6 +100,7 @@ require MEIT_DIR . '/inc/cloudflare.php';
 require MEIT_DIR . '/inc/anfrage.php';
 require MEIT_DIR . '/inc/jahrescheck.php';
 require MEIT_DIR . '/inc/stichtag.php';
+require MEIT_DIR . '/inc/schliesstage.php';
 
 if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
 	require MEIT_DIR . '/inc/importer.php';

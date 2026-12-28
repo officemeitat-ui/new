@@ -173,6 +173,8 @@ return array(
 				meit_b_logos( array( 'logo-stangl', 'logo-cleanos' ) ),
 			)
 		),
+		// Kurz-Check mit sechs Fragen (bis 2.53 im Seitenkopf), gleich darunter die ausführlichen Selbsttests.
+		meit_b_section( meit_b_dynamic( 'meit/kurz-check', array( 'align' => 'wide' ) ) ),
 		// Vier Selbsttests als Reihe (alle Werkzeuge auf „IT-Sicherheit selbst testen“).
 		meit_c_tools_row( 'check,mail,backup,phish', 'Wo steht Ihre IT? Finden Sie es selbst heraus.', 'mist' ),
 		// Sicherheitslage live: die drei neuesten Warnungen von CERT.at (neu in 2.26.5).

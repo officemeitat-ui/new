@@ -186,7 +186,6 @@ add_action(
 			array(
 				'smooth' => (bool) meit_opt( 'smooth_scroll' ),
 				'cursor' => (bool) meit_opt( 'cursor' ),
-				'decode' => (bool) meit_opt( 'decode' ),
 				'lenis'  => MEIT_URI . '/assets/js/vendor/lenis.min.js?ver=1.3.27',
 			)
 		);
@@ -214,12 +213,19 @@ add_action(
 		$intro = ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) ? 'true' : 'false';
 		// Intro nur beim ersten Seitenaufruf einer Sitzung (sessionStorage) und nur mit Effekten.
 		echo "<script>(function(e){e.classList.add('js');var o=0;try{o=localStorage.getItem('meitFx')==='off'}catch(x){}if(o){e.classList.add('fx-off')}if(" . $fx . "&&!o&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');if(" . $intro . "){try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');e.classList.add('intro')}}catch(x){}}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
-		// Hell/Dunkel nach Wahl des Besuchers (localStorage meitScheme) bzw. – mit „automatisch“ – nach der
-		// Geräte-Einstellung. Hier nur merken; die Klasse am <body> setzt das Skript direkt nach <body> (kein Aufblitzen).
+		// Hell/Dunkel nach Wahl des Besuchers (localStorage meitScheme) bzw. nach Uhrzeit („Tag und Nacht“)
+		// oder Geräte-Einstellung. Hier nur merken; die Klasse am <body> setzt das Skript direkt nach <body> (kein Aufblitzen).
 		if ( 'off' !== meit_scheme_mode() ) {
-			$auto = 'auto' === meit_scheme_mode() ? 'true' : 'false';
+			$auto = '';
+			if ( 'auto' === meit_scheme_mode() ) {
+				$auto = "if(window.matchMedia){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}";
+			} elseif ( 'time' === meit_scheme_mode() ) {
+				list( $from, $to ) = meit_dark_hours();
+				// Uhr des Besuchers statt Server: stimmt auch mit Seiten-Cache. Gleiche Rechnung wie in main.js.
+				$auto = 'var u=new Date().getHours(),a=' . $from . ',b=' . $to . ";s=(a>b?u>=a||u<b:u>=a&&u<b)?'dark':'light'";
+			}
 			$base = meit_is_light() ? 'null' : "'dark'"; // Farbstil „Dunkel“: ohne eigene Wahl gleich die echte dunkle Ansicht.
-			echo "<script>(function(h){var s=null;try{s=localStorage.getItem('meitScheme')}catch(x){}if(s!=='dark'&&s!=='light'){s=" . $base . ";if(" . $auto . "&&window.matchMedia){s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}}if(s){h.setAttribute('data-scheme',s)}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+			echo "<script>(function(h){var s=null;try{s=localStorage.getItem('meitScheme')}catch(x){}if(s!=='dark'&&s!=='light'){s=" . $base . ";" . $auto . "}if(s){h.setAttribute('data-scheme',s)}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 		}
 		// Weicher Seitenwechsel (View Transitions zwischen Seiten): Die neue Seite öffnet sich kreisförmig
 		// vom Klickpunkt aus, der Seitenkopf bleibt stehen. Nur mit Effekten und ohne „Bewegung reduzieren“;

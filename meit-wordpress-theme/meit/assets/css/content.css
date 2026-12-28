@@ -23,8 +23,13 @@
 	--slate: #46536a;
 	--mist: #f3f7fa;
 	--amber: #f59e0b;
-	/* ME-IT-Orange der bisherigen meit.at; für Schrift die dunkleren Töne (große Schrift 3,6 : 1, kleine 5 : 1 auf Weiß). */
-	--orange: #f79007;
+	/* Honig statt Orange (seit 2.55.0); das ME-IT-Orange #f79007 gibt es weiter bei „Kräftig“ (brand.css). Für Schrift die dunkleren Töne (große Schrift 3,6 : 1, kleine 5 : 1 auf Weiß). */
+	--orange: #e9b04c;
+	--orange-rgb: 233, 176, 76;
+	/* Kasten „Ihr IT-Dienstleister aus Hallein“: Petrol, weiße Schrift 8,4 : 1 */
+	--box-bg: #0b5563;
+	--box-fg: #fff;
+	--box-line: rgba(255, 255, 255, 0.24);
 	--orange-text: #c96f00;
 	--orange-deep: #a85a00;
 	--green: #10b981;
@@ -1217,6 +1222,49 @@ ul.meit-timeline::before {
 }
 .meit-contact-card a:hover {
 	color: var(--cyan-2) !important;
+}
+
+/* Feiertage und Urlaub in der Kontaktkarte (Kontaktseite) */
+.meit-closed {
+	padding-top: 1rem;
+	border-top: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.3);
+	font-size: 0.95rem;
+}
+.meit-closed h4 {
+	margin: 0 0 0.6rem;
+	color: inherit;
+	font-size: 1rem;
+}
+.meit-closed__list {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0;
+}
+.meit-closed__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	justify-content: space-between;
+}
+.meit-closed__row[hidden] {
+	display: none;
+}
+.meit-closed__row dt {
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+.meit-closed__row dd {
+	margin: 0;
+}
+.meit-closed__row.is-urlaub dt,
+.meit-closed__row.is-urlaub dd {
+	font-weight: 700;
+}
+.meit-closed summary {
+	padding: 0.6rem 0;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
 }
 
 /* Hinweis, wenn kein Formular-Plugin aktiv ist */
@@ -3143,9 +3191,9 @@ ul.is-style-todo > li::before {
 	position: relative;
 	padding: clamp(1.6rem, 4vw, 2.75rem) !important;
 	border-radius: var(--radius);
-	/* Volles Logo-Türkis als Fläche, wie der Kasten „Unsere Leistungen“ der bisherigen meit.at. */
-	background: #00bcd4;
-	color: #0a1220;
+	/* Petrol als Fläche (seit 2.55.0); bei „Farbstärke: Kräftig“ das volle Logo-Türkis (brand.css). */
+	background: var(--box-bg);
+	color: var(--box-fg);
 	overflow: hidden;
 }
 /* Das Power-Zeichen aus dem Logo, groß und hell im Hintergrund. */
@@ -3156,7 +3204,7 @@ ul.is-style-todo > li::before {
 	bottom: -3.5rem;
 	width: 13rem;
 	height: 13rem;
-	border: 1.1rem solid rgba(255, 255, 255, 0.22);
+	border: 1.1rem solid rgba(255, 255, 255, 0.14);
 	border-top-color: transparent;
 	border-radius: 50%;
 	transform: rotate(-20deg);
@@ -3171,7 +3219,7 @@ ul.is-style-todo > li::before {
 	margin-top: 0.7rem !important;
 }
 .meit-brandbox h2 {
-	color: #0a1220 !important;
+	color: var(--box-fg) !important;
 	-webkit-text-fill-color: currentColor;
 	font-size: clamp(1.6rem, 3vw, 2.2rem);
 	line-height: 1.15;
@@ -3181,23 +3229,23 @@ ul.is-style-todo > li::before {
 }
 .meit-brandbox .meit-answer__label {
 	margin-top: 1.1rem !important;
-	color: #0a1220;
+	color: var(--box-fg);
 	opacity: 0.8;
 }
 .meit-brandbox p:not(.meit-answer__label):not(.meit-tagline) {
 	font-size: clamp(1.02rem, 1.35vw, 1.15rem);
 	line-height: 1.65;
-	color: #0a1220;
+	color: var(--box-fg);
 }
 .meit-brandbox a {
-	color: #0a1220;
+	color: var(--box-fg);
 }
 /* Leistungen: fette Link-Liste wie auf der bisherigen meit.at, am breiten Bildschirm zweispaltig. */
 .meit-brandbox .meit-brandbox__sub {
 	margin-top: 1.4rem !important;
 	padding-top: 1.1rem;
-	border-top: 1px solid rgba(10, 18, 32, 0.2);
-	color: #0a1220 !important;
+	border-top: 1px solid var(--box-line);
+	color: var(--box-fg) !important;
 	-webkit-text-fill-color: currentColor;
 	font-size: 0.82rem;
 	font-weight: 700;
@@ -3228,7 +3276,7 @@ ul.is-style-todo > li::before {
 	align-items: baseline;
 	gap: 0.45rem;
 	padding: 0.28rem 0;
-	color: #0a1220;
+	color: var(--box-fg);
 	font-family: var(--font-display);
 	font-size: clamp(1rem, 1.25vw, 1.1rem);
 	font-weight: 700;
@@ -3254,19 +3302,19 @@ ul.is-style-todo > li::before {
 	transform: none;
 }
 .meit-brandbox a:focus-visible {
-	outline: 3px solid #0a1220;
+	outline: 3px solid var(--box-fg);
 	outline-offset: 3px;
 	border-radius: 4px;
 }
 .meit-tagline {
 	margin-top: 1.2rem !important;
 	padding-top: 1rem;
-	border-top: 1px solid rgba(10, 18, 32, 0.18);
+	border-top: 1px solid var(--box-line);
 	font-family: var(--font-display);
 	font-size: clamp(1rem, 1.6vw, 1.2rem) !important;
 	font-weight: 600;
 	letter-spacing: 0.02em;
-	color: #0a1220;
+	color: var(--box-fg);
 }
 
 @media (max-width: 35em) {

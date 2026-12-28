@@ -453,9 +453,6 @@
 	.meit-light .site-nav .sub-menu .menu-link {
 		color: rgba(10, 18, 32, 0.85);
 	}
-	.meit-light .site-nav .menu > .menu-highlight > .menu-link {
-		color: var(--tq-deep);
-	}
 	.meit-light .site-nav .sub-menu .menu-icon,
 	.meit-light .site-nav__contact .meit-svg {
 		color: var(--tq-deep);
@@ -1420,7 +1417,7 @@ body.meit-light.has-footer-reveal .cta-band {
    Kontrast: kleine Schrift in #a85a00 (5,1 : 1 auf Weiß, 4,7 : 1 auf Hellgrau), dunkle Schrift auf
    vollem Orange #f79007 (8 : 1). Volles Orange nie als Schriftfarbe. Dunkle Abschnitte bleiben unberührt. */
 .meit-light {
-	--calm-mark: linear-gradient(transparent 62%, rgba(247, 144, 7, 0.42) 62%, rgba(247, 144, 7, 0.42) 92%, transparent 92%);
+	--calm-mark: linear-gradient(transparent 62%, rgba(var(--orange-rgb), 0.42) 62%, rgba(var(--orange-rgb), 0.42) 92%, transparent 92%);
 }
 .meit-light .entry-content .eyebrow:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-spot, .cta-band) .eyebrow),
 .meit-light .article .eyebrow,
@@ -1435,7 +1432,7 @@ body.meit-light.has-footer-reveal .cta-band {
 .meit-light .meit-steps__line i.is-on {
 	border-color: var(--orange);
 	background: var(--orange);
-	box-shadow: 0 0 0 5px rgba(247, 144, 7, 0.18);
+	box-shadow: 0 0 0 5px rgba(var(--orange-rgb), 0.18);
 }
 .meit-light .meit-biglist__num {
 	color: var(--orange-deep);
@@ -1446,16 +1443,16 @@ body.meit-light.has-footer-reveal .cta-band {
 }
 .meit-light .meit-tip,
 .meit-light .is-style-section-dark .meit-tip {
-	border-color: rgba(247, 144, 7, 0.28);
+	border-color: rgba(var(--orange-rgb), 0.28);
 	border-left: 4px solid var(--orange);
 	background: #fffaf1;
 }
 .meit-light .meit-tip::after {
-	color: rgba(247, 144, 7, 0.2);
+	color: rgba(var(--orange-rgb), 0.2);
 }
 .meit-light .meit-tip .meit-tip__photo img:not(.meit-face__img),
 .meit-light .meit-tip .meit-tip__photo .meit-face {
-	box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(247, 144, 7, 0.55);
+	box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(var(--orange-rgb), 0.55);
 }
 .meit-light .meit-tip__sign {
 	color: var(--orange-deep);
@@ -1656,10 +1653,73 @@ body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
 /* ---------- Ratgeber- und Lexikon-Kopf (seit 2.49.3) ---------- */
 .meit-light .hv-lese a { background: var(--tint-soft); }
 .meit-light .hv-lese a:hover,
-.meit-light .hv-lese a:focus-visible { background: #fff; box-shadow: inset 0 0 0 1.5px rgba(247, 144, 7, 0.55); }
+.meit-light .hv-lese a:focus-visible { background: #fff; box-shadow: inset 0 0 0 1.5px rgba(var(--orange-rgb), 0.55); }
 .meit-light .hv-lese a::before { color: var(--orange-deep); }
 .meit-light .hv-lese strong,
 .meit-light .hv-karte__wort { color: var(--ink); }
 .meit-light .hv-lese__meta,
 .meit-light .hv-karte__text { color: var(--slate); }
 .meit-light .hv-karte__link { color: var(--tq-deep); }
+
+/* ---------- Petrol und Honig (seit 2.55.0, nicht bei „Farbstärke: Kräftig“) ----------
+   Ein dunkler Hauptton statt zweier Türkistöne nebeneinander: Knöpfe, Kasten und Dachzeilen in Petrol,
+   Honig nur an wenigen kleinen Stellen. Das Türkis gehört dem Logo, feinen Linien und Symbolen.
+   Kontrast: Weiß auf #0b5563 8,4 : 1, #0b6c7a auf Weiß 6 : 1, dunkle Schrift auf Honig 9,6 : 1. */
+.meit-light:not(.meit-brand) {
+	--petrol: #0b5563;
+	--tq-deep: #0b6c7a;
+	--cyan-dark: #0b6c7a;
+	--natur-mark: #0b6c7a;
+	--orange-text: #0b5563;
+	--orange-deep: #0b5563;
+	--calm-mark: linear-gradient(transparent 62%, rgba(var(--orange-rgb), 0.45) 62%, rgba(var(--orange-rgb), 0.45) 92%, transparent 92%);
+}
+.meit-light:not(.meit-brand) :is(.btn--primary, .btn:not([class*="btn--"], .meit-btn-line)) {
+	--btn-bg: var(--petrol);
+	--btn-fg: #fff;
+}
+.meit-light:not(.meit-brand) :is(
+	.wp-block-button:not(.is-style-outline) > .wp-block-button__link,
+	.site-nav .menu > .menu-cta > .menu-link,
+	.quick-contact__toggle,
+	.search-form button,
+	.search-submit,
+	input[type="submit"],
+	.skip-link,
+	.meit-assistant__send,
+	.meit-cyb__btn--main,
+	.meit-pw__btn--main,
+	.meit-pricing > .is-featured .badge
+) {
+	background: var(--petrol);
+	color: #fff;
+}
+.meit-light:not(.meit-brand) :is(.hero-check__a, .meit-pw__seps) input:checked + span {
+	border-color: var(--petrol);
+	background: var(--petrol);
+	color: #fff;
+}
+.meit-light:not(.meit-brand) :is(
+	.btn--primary,
+	.btn:not([class*="btn--"], .meit-btn-line),
+	.wp-block-button:not(.is-style-outline) > .wp-block-button__link,
+	.site-nav .menu > .menu-cta > .menu-link,
+	.quick-contact__toggle,
+	.search-form button,
+	.search-submit,
+	input[type="submit"],
+	.meit-assistant__send,
+	.meit-cyb__btn--main,
+	.meit-pw__btn--main
+):hover {
+	--btn-bg: var(--ink);
+	background: var(--ink);
+	color: #fff;
+}
+.meit-light:not(.meit-brand) .cta-band .btn--primary {
+	background: var(--petrol);
+	color: #fff;
+}
+.meit-light:not(.meit-brand) .cta-band .btn--primary:hover {
+	background: var(--ink);
+}

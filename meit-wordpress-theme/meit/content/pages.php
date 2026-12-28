@@ -835,13 +835,13 @@ function meit_content_pages() {
 	/* ------------------------------------------------------------------ Firewall & IT-Security */
 
 	$pages['securepoint-firewall-it-security'] = array(
-		'title'   => 'Securepoint Firewall & IT-Security',
-		'excerpt' => 'Firewall, Endpoint-Schutz und E-Mail-Sicherheit für Unternehmen: ME-IT schützt Ihre IT mit Securepoint, ESET und Hornetsecurity. Ihr Team lernt bei uns, Phishing zu erkennen.',
+		'title'   => 'Firewall & IT-Security',
+		'excerpt' => 'Firewall, Endpoint-Schutz und E-Mail-Sicherheit für Unternehmen: ME-IT schützt Ihre IT in mehreren Schichten. Ihr Team lernt bei uns, Phishing zu erkennen.',
 		'meta'    => array(
 			'_meit_kicker'       => 'IT-Sicherheit',
-			'_meit_hero_title'   => 'Securepoint Firewall & Unternehmenssicherheit',
-			'_meit_seo_title'    => 'Securepoint Firewall und IT-Sicherheit | ME-IT',
-			'_meit_meta_desc'    => 'Firewall, Endpoint-Schutz und E-Mail-Sicherheit für Unternehmen: ME-IT schützt Ihre IT mit Securepoint, ESET und Hornetsecurity.',
+			'_meit_hero_title'   => 'Firewall & Unternehmenssicherheit',
+			'_meit_seo_title'    => 'Firewall und IT-Sicherheit in Salzburg | ME-IT',
+			'_meit_meta_desc'    => 'Firewall, Endpoint-Schutz und E-Mail-Sicherheit für Unternehmen: ME-IT schützt Ihre IT in mehreren Schichten.',
 			'_meit_service_name' => 'Firewall und IT-Sicherheit',
 		),
 		'content' => meit_c_service_page(
@@ -855,7 +855,7 @@ function meit_content_pages() {
 				),
 				'list_title'     => 'Unsere IT-Security-Services',
 				'list'           => array(
-					'Installation und Einrichtung von Securepoint-Firewalls',
+					'Installation und Einrichtung von Firewalls',
 					'Netzwerkschutz vor Viren, Malware und Spam',
 					'VPN-Lösungen für sichere Fernzugriffe',
 					'Regelmäßige Updates und Sicherheitschecks',

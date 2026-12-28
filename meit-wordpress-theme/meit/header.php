@@ -54,11 +54,10 @@ defined( 'ABSPATH' ) || exit;
 		<button class="site-header__search" type="button" data-search-open aria-label="<?php esc_attr_e( 'Website durchsuchen (Strg+K)', 'meit' ); ?>">
 			<?php echo meit_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<span class="site-header__search-text"><?php esc_html_e( 'Suchen', 'meit' ); ?></span>
-			<kbd class="site-header__kbd" aria-hidden="true"><span data-kbd-mod>Strg</span>&nbsp;K</kbd>
 		</button>
 
 		<?php if ( 'off' !== meit_scheme_mode() ) : ?>
-			<button class="site-header__scheme" type="button" data-scheme-toggle<?php echo 'auto' === meit_scheme_mode() ? ' data-scheme-auto' : ''; ?> aria-pressed="false" aria-label="<?php esc_attr_e( 'Dunkle Ansicht', 'meit' ); ?>" title="<?php esc_attr_e( 'Hell/Dunkel umschalten', 'meit' ); ?>" hidden>
+			<button class="site-header__scheme" type="button" data-scheme-toggle data-scheme-mode="<?php echo esc_attr( meit_scheme_mode() ); ?>" data-scheme-hours="<?php echo esc_attr( implode( ',', meit_dark_hours() ) ); ?>" aria-pressed="false" aria-label="<?php esc_attr_e( 'Dunkle Ansicht', 'meit' ); ?>" title="<?php esc_attr_e( 'Hell/Dunkel umschalten', 'meit' ); ?>" hidden>
 				<?php echo meit_icon( 'moon', 'site-header__moon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<?php echo meit_icon( 'sun', 'site-header__sun' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			</button>
@@ -75,6 +74,21 @@ defined( 'ABSPATH' ) || exit;
 			<span class="screen-reader-text"><?php esc_html_e( 'Menü', 'meit' ); ?></span>
 		</button>
 	</div>
+	<?php
+	if ( in_array( meit_scheme_mode(), array( 'auto', 'time' ), true ) ) :
+		list( $meit_from, $meit_to ) = meit_dark_hours();
+		$meit_auto_note              = 'time' === meit_scheme_mode()
+			/* translators: 1: Stunde, ab der es dunkel ist, 2: Stunde, ab der es hell ist */
+			? sprintf( __( 'Von %1$d bis %2$d Uhr dunkel', 'meit' ), $meit_from, $meit_to )
+			: __( 'Wie am Gerät eingestellt', 'meit' );
+		?>
+		<div class="scheme-menu" id="scheme-menu" role="group" aria-label="<?php esc_attr_e( 'Ansicht wählen', 'meit' ); ?>" data-scheme-menu hidden>
+			<button type="button" data-scheme-set="auto" aria-pressed="true"><?php echo meit_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Automatisch', 'meit' ); ?><small><?php echo esc_html( $meit_auto_note ); ?></small></span></button>
+			<button type="button" data-scheme-set="light" aria-pressed="false"><?php echo meit_icon( 'sun' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Hell', 'meit' ); ?></span></button>
+			<button type="button" data-scheme-set="dark" aria-pressed="false"><?php echo meit_icon( 'moon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><span><?php esc_html_e( 'Dunkel', 'meit' ); ?></span></button>
+		</div>
+		<p class="scheme-tip" data-scheme-tip hidden><?php echo esc_html( 'time' === meit_scheme_mode() ? __( 'Tagsüber hell, abends dunkel. Hier können Sie es selbst einstellen.', 'meit' ) : __( 'Hell oder dunkel: Hier können Sie es selbst einstellen.', 'meit' ) ); ?></p>
+	<?php endif; ?>
 	<?php // Nur im Ausdruck sichtbar (assets/css/print.css): Kontakt neben dem Logo, z. B. auf der ausgedruckten Notfall-Checkliste. ?>
 	<p class="print-contact" hidden>
 		<strong><?php echo esc_html( meit_opt( 'company' ) ); ?></strong>

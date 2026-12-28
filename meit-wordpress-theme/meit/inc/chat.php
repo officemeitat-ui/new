@@ -180,6 +180,11 @@ function meit_chat_build_knowledge() {
 	$out[] = '- Telefon: ' . meit_opt( 'phone' ) . ' (Link: ' . meit_phone_href() . ')';
 	$out[] = '- E-Mail: ' . meit_opt( 'email' ) . ' (Link: mailto:' . meit_opt( 'email' ) . ')';
 	$out[] = '- Öffnungszeiten: ' . str_replace( "\n", ', ', (string) meit_opt( 'hours_text' ) );
+	$zu    = array();
+	foreach ( meit_schliesstage() as $e ) {
+		$zu[] = meit_schliess_text( $e[0], $e[1] ) . ' (' . $e[2] . ')';
+	}
+	$out[] = '- Geschlossen (Feiertage und Urlaub): ' . implode( '; ', $zu );
 	$out[] = '- Einzugsgebiet: ' . meit_opt( 'area_served' );
 	if ( meit_opt( 'remote_support_url' ) ) {
 		$out[] = '- Fernwartung: Support-Programm unter ' . meit_opt( 'remote_support_url' ) . ' (nur nach telefonischer Absprache starten)';

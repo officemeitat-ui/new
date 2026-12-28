@@ -904,6 +904,23 @@
 			);
 		});
 
+	dynamicBlock('meit/kurz-check', 'Kurz-Check (sechs Fragen)', 'yes-alt',
+		'Links Überschrift und Text, rechts sechs kurze Fragen aus dem IT-Sicherheits-Check mit sofortigem Ergebnis. Steht der Mini-Check schon im Seitenkopf der Startseite, bleibt dieser Block dort leer.',
+		{
+			title: { type: 'string', default: 'Wie gut ist Ihr Betrieb geschützt?' },
+			intro: { type: 'string', default: 'Sechs kurze Fragen aus unserem IT-Sicherheits-Check. Das Ergebnis sehen Sie sofort.' },
+			align: { type: 'string', default: 'wide' }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.TextControl, { label: 'Überschrift', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, { label: 'Text darunter', value: a.intro, onChange: set('intro') })
+			);
+		},
+		{ html: false, align: ['wide'] });
+
 	dynamicBlock('meit/geraet', 'Gerät im Detail (zerlegt sich beim Scrollen)', 'laptop',
 		'Der Abschnitt bleibt beim Scrollen stehen, das Gerät zerlegt sich in seine Bauteile, daneben steht zu jedem Teil, worauf es ankommt. Im Editor sehen Sie das zerlegte Gerät als stehendes Bild.',
 		{

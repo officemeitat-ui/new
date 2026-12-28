@@ -936,7 +936,7 @@ function meit_content_posts() {
 	$posts['microsoft-365-backup'] = array(
 		'title'    => 'Microsoft 365 sichern: Warum Papierkorb und Cloud kein Backup sind',
 		'category' => array( 'Datensicherung', 'datensicherung' ),
-		'image'    => 'cloud-backup-veeam',
+		'image'    => 'backup-server-nas',
 		'excerpt'  => 'Mails und Dateien liegen bei Microsoft in der Cloud. Sind sie damit gesichert? Nur zum Teil. Was Microsoft abdeckt, welche Fristen gelten und was ein gutes Microsoft-365-Backup können muss.',
 		'meta'     => array(
 			'_meit_seo_title' => 'Microsoft 365 Backup: Ist die Cloud schon gesichert? | ME-IT',

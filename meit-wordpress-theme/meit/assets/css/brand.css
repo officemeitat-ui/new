@@ -23,6 +23,11 @@
 	--cyan-2: #00ced4;
 	--wp--preset--color--cyan: var(--cyan);
 	--tq-rgb: 0, 188, 212;
+	--orange: #f79007;
+	--orange-rgb: 247, 144, 7;
+	--box-bg: #00bcd4;
+	--box-fg: #0a1220;
+	--box-line: rgba(10, 18, 32, 0.2);
 	--brand-head: #0097a7;
 	--brand-head-small: #007c89;
 }

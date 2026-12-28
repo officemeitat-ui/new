@@ -61,18 +61,19 @@ function meit_defaults() {
 		'brand_colors'   => 'soft',
 		'look'           => 'natural',
 		'hero_pattern'   => 'contour',
-		'color_switch'   => 'switch',
+		'color_switch'   => 'time',
+		'dark_from'      => 19,
+		'dark_to'        => 7,
 		'effects'        => true,
 		'smooth_scroll'  => true,
 		'cursor'         => true,
 		'intro'          => true,
-		'decode'         => true,
 		'lexikon_tips'   => true,
 		'tdm_reserve'    => false,
-		'closed_dates'   => '',
+		'closed_dates'   => '', // Bis 2.52.0; seither ME-IT Baukasten → Urlaub & Feiertage (inc/schliesstage.php).
 		'hero_video'     => 0,
 		'logo_video'     => 0,
-		'hero_card'      => 'check',
+		'hero_card'      => 'linien',
 		'og_image'       => '',
 	);
 }
@@ -132,13 +133,23 @@ function meit_hero_pattern() {
 }
 
 /**
- * Hell/Dunkel-Schalter für Besucher: 'off', 'switch' oder 'auto' (folgt ohne eigene Wahl dem Gerät).
+ * Hell/Dunkel für Besucher: 'off', 'switch', 'auto' (folgt ohne eigene Wahl dem Gerät) oder
+ * 'time' (ohne eigene Wahl tagsüber hell und abends dunkel, nach der Uhr des Besuchers).
  *
  * @return string
  */
 function meit_scheme_mode() {
 	$mode = (string) apply_filters( 'meit_color_switch', meit_opt( 'color_switch' ) );
-	return in_array( $mode, array( 'off', 'switch', 'auto' ), true ) ? $mode : 'switch';
+	return in_array( $mode, array( 'off', 'switch', 'auto', 'time' ), true ) ? $mode : 'time';
+}
+
+/**
+ * Stunden, in denen die Website bei „Tag und Nacht“ dunkel ist.
+ *
+ * @return int[] Von, bis (0–23).
+ */
+function meit_dark_hours() {
+	return array( min( 23, absint( meit_opt( 'dark_from' ) ) ), min( 23, absint( meit_opt( 'dark_to' ) ) ) );
 }
 
 /**
@@ -222,23 +233,6 @@ add_action(
 		}
 
 		$wp_customize->add_setting(
-			'meit_closed_dates',
-			array(
-				'default'           => '',
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-		$wp_customize->add_control(
-			'meit_closed_dates',
-			array(
-				'label'       => __( 'Zusätzlich geschlossen (Betriebsurlaub)', 'meit' ),
-				'description' => __( 'Für die Anzeige „Jetzt erreichbar“. Einzelne Tage oder Zeiträume, mit Komma getrennt, z. B. „24.12.2026–06.01.2027, 14.02.2027“. Österreichische Feiertage sind schon eingerechnet.', 'meit' ),
-				'section'     => 'meit_company',
-				'type'        => 'text',
-			)
-		);
-
-		$wp_customize->add_setting(
 			'meit_hero_video',
 			array(
 				'default'           => 0,
@@ -303,7 +297,6 @@ add_action(
 			'smooth_scroll' => __( 'Weiches Scrollen am Computer (Maus/Trackpad; am Handy bleibt das normale Scrollen)', 'meit' ),
 			'cursor'       => __( 'Cursor-Begleiter am Computer (Kreis folgt der Maus, Hinweise wie „Ansehen“)', 'meit' ),
 			'intro'        => __( 'Intro-Animation beim ersten Besuch (Logo, ca. 1,5 Sekunden, einmal pro Sitzung)', 'meit' ),
-			'decode'       => __( 'Dachzeilen „entschlüsseln“ sich beim Erscheinen (Cyber-Effekt)', 'meit' ),
 			'lexikon_tips' => __( 'Fachbegriffe im Text erklären: Begriffe aus dem IT-Lexikon beim ersten Vorkommen unterstreichen, Klick zeigt die Kurz-Erklärung', 'meit' ),
 			'lang_at'      => __( 'Sprache als Deutsch (Österreich) kennzeichnen (lang="de-AT", og:locale de_AT)', 'meit' ),
 			'quick_contact' => __( 'Schwebender Kontakt-Button unten rechts (Anrufen, WhatsApp, E-Mail) – ersetzt Plugins wie Chaty', 'meit' ),
@@ -449,7 +442,7 @@ add_action(
 			'meit_hero_pattern',
 			array(
 				'label'       => __( 'Muster im Seitenkopf der Startseite', 'meit' ),
-				'description' => __( 'Höhenlinien: ruhiges Gelände wie auf einer Wanderkarte, das langsam wandert; unter dem Mauszeiger hebt sich eine kleine Kuppe. Netzwerk: Punkte und Linien wie bis Version 2.44. Gilt auch für die Fehlerseite (404).', 'meit' ),
+				'description' => __( 'Höhenlinien: ruhiges Gelände wie auf einer Wanderkarte, das langsam wandert; unter dem Mauszeiger hebt sich eine kleine Kuppe. Netzwerk: Punkte und Linien wie bis Version 2.44. Gilt für die Fehlerseite (404) und für die Startseite, wenn dort der Mini-Check oder die Status-Karte im Seitenkopf steht.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
@@ -464,7 +457,7 @@ add_action(
 			array(
 				'default'           => $defaults['color_switch'],
 				'sanitize_callback' => static function ( $value ) {
-					return in_array( $value, array( 'off', 'switch', 'auto' ), true ) ? $value : 'switch';
+					return in_array( $value, array( 'off', 'switch', 'auto', 'time' ), true ) ? $value : 'time';
 				},
 			)
 		);
@@ -472,16 +465,43 @@ add_action(
 			'meit_color_switch',
 			array(
 				'label'       => __( 'Hell/Dunkel für Besucher', 'meit' ),
-				'description' => __( 'Schalter mit Sonne/Mond im Seitenkopf und „Dunkle Ansicht“ in der Fußzeile. Die Wahl merkt sich der Browser. Ohne Wahl gilt der Farbstil oben – oder, mit „automatisch“, die Einstellung am Handy bzw. PC.', 'meit' ),
+				'description' => __( 'Sonne/Mond im Seitenkopf und „Dunkle Ansicht“ in der Fußzeile. Wer selbst wählt, behält seine Wahl. Ohne Wahl entscheidet die Einstellung hier.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
-					'switch' => __( 'Schalter anzeigen (empfohlen)', 'meit' ),
+					'time'   => __( 'Tag und Nacht: tagsüber hell, abends dunkel (empfohlen)', 'meit' ),
+					'switch' => __( 'Nur Schalter: ohne Wahl gilt der Farbstil oben', 'meit' ),
 					'auto'   => __( 'Schalter anzeigen und automatisch der Geräte-Einstellung folgen', 'meit' ),
 					'off'    => __( 'Kein Schalter', 'meit' ),
 				),
 			)
 		);
+		foreach ( array(
+			'dark_from' => __( 'Tag und Nacht: dunkel ab (Stunde, 0–23)', 'meit' ),
+			'dark_to'   => __( 'Tag und Nacht: wieder hell ab (Stunde, 0–23)', 'meit' ),
+		) as $key => $label ) {
+			$wp_customize->add_setting(
+				'meit_' . $key,
+				array(
+					'default'           => $defaults[ $key ],
+					'sanitize_callback' => static function ( $value ) {
+						return min( 23, absint( $value ) );
+					},
+				)
+			);
+			$wp_customize->add_control(
+				'meit_' . $key,
+				array(
+					'label'       => $label,
+					'section'     => 'meit_features',
+					'type'        => 'number',
+					'input_attrs' => array(
+						'min' => 0,
+						'max' => 23,
+					),
+				)
+			);
+		}
 
 		foreach ( array(
 			'color_accent' => array( __( 'Markenfarbe (Akzent)', 'meit' ), '#00bcd4' ),

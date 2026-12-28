@@ -92,6 +92,7 @@ function meit_baukasten_actions() {
 	}
 	if ( current_user_can( 'edit_theme_options' ) ) {
 		$actions[] = array( 'brush', __( 'Logo, Farben & Firmendaten', 'meit' ), __( 'Telefon, Adresse, Öffnungszeiten, Logo und Markenfarbe.', 'meit' ), admin_url( 'customize.php?autofocus[section]=meit_company' ) );
+		$actions[] = array( 'calendar', __( 'Urlaub & Feiertage', 'meit' ), __( 'Freie Tage eintragen. Sie erscheinen auf der Kontaktseite und bei „Jetzt erreichbar“.', 'meit' ), admin_url( 'admin.php?page=meit-schliesstage' ) );
 		$actions[] = array( 'sparkles', __( 'Effekte & Animationen', 'meit' ), __( 'Intro, weiches Scrollen, Cursor, Video und weitere Effekte ein- oder ausschalten.', 'meit' ), admin_url( 'customize.php?autofocus[section]=meit_features' ) );
 		$actions[] = array( 'menu', __( 'Menü bearbeiten', 'meit' ), __( 'Reihenfolge und Einträge im Hauptmenü und in der Fußzeile.', 'meit' ), admin_url( 'nav-menus.php' ) );
 		$actions[] = array( 'refresh', __( 'Inhalte einrichten', 'meit' ), __( 'Fertige Seiten, Bilder, Menüs und Artikel einspielen oder auffrischen.', 'meit' ), admin_url( 'themes.php?page=meit-import' ) );
@@ -114,6 +115,7 @@ function meit_baukasten_icon( $name ) {
 		'brush'    => '<circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 20.5c-1.5 0-2-1-2-2s1-1.5 2.5-1.5h2"/>',
 		'sparkles' => '<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
 		'menu'     => '<path d="M4 7h16M4 12h16M4 17h10"/>',
+		'calendar' => '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
 		'refresh'  => '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/>',
 		'drag'     => '<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',
 		'eye'      => '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -185,6 +187,7 @@ function meit_render_baukasten() {
 		'meit/werkzeuge'         => __( 'Werkzeug-Vitrine mit Live-Vorschau', 'meit' ),
 		'meit/szene'             => __( 'Szene (animierte Grafik je Leistung)', 'meit' ),
 		'meit/scroll-story'      => __( 'Scroll-Story', 'meit' ),
+		'meit/kurz-check'        => __( 'Kurz-Check (sechs Fragen)', 'meit' ),
 		'meit/geraet'            => __( 'Gerät im Detail (zerlegt sich beim Scrollen)', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();

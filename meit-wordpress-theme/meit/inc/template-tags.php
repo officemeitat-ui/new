@@ -842,18 +842,10 @@ function meit_open_config() {
 		$p = array_map( 'trim', explode( '-', (string) $v ) );
 		return 2 === count( $p ) && preg_match( '/^\d{1,2}:\d{2}$/', $p[0] ) && preg_match( '/^\d{1,2}:\d{2}$/', $p[1] ) ? $p : null;
 	};
-	$closed = array();
-	foreach ( array_filter( array_map( 'trim', explode( ',', (string) meit_opt( 'closed_dates' ) ) ) ) as $part ) {
-		if ( preg_match_all( '/(\d{1,2})\.(\d{1,2})\.(\d{4})/', $part, $m, PREG_SET_ORDER ) ) {
-			$from = sprintf( '%04d-%02d-%02d', $m[0][3], $m[0][2], $m[0][1] );
-			$to   = isset( $m[1] ) ? sprintf( '%04d-%02d-%02d', $m[1][3], $m[1][2], $m[1][1] ) : $from;
-			$closed[] = array( $from, $to );
-		}
-	}
 	$mo_th = $parse( meit_opt( 'hours_mo_th' ) );
 	$fr    = $parse( meit_opt( 'hours_fr' ) );
 	return array(
 		'days'   => array( null, $mo_th, $mo_th, $mo_th, $mo_th, $fr, null ),
-		'closed' => $closed,
+		'closed' => meit_schliess_eigene(), // Urlaub und jährliche Tage; die Feiertage rechnet main.js.
 	);
 }

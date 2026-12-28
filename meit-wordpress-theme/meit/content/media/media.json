@@ -79,9 +79,9 @@
   "width": 1600,
   "height": 800
  },
- "hero-firewall": {
-  "file": "securepoint-firewall-it-sicherheit.webp",
-  "alt": "Rote Securepoint-Firewall in einem Serverschrank (Symbolbild)",
+ "hero-firewall-schrank": {
+  "file": "firewall-serverschrank-buero.webp",
+  "alt": "Firewall und Server in einem Serverschrank, daneben ein Büro (Symbolbild)",
   "title": "Firewall und IT-Sicherheit",
   "symbolbild": true,
   "width": 1600,
@@ -159,26 +159,10 @@
   "width": 1536,
   "height": 1024
  },
- "firewall-securepoint": {
-  "file": "securepoint-firewall-appliance.webp",
-  "alt": "Rote Securepoint-Firewall-Appliance, in der Hand gehalten, vor einem Serverschrank (Symbolbild)",
-  "title": "Securepoint Firewall",
-  "symbolbild": true,
-  "width": 1254,
-  "height": 1254
- },
- "firewall-blackdwarf": {
-  "file": "securepoint-black-dwarf-g5-firewall.webp",
-  "alt": "Securepoint Black Dwarf G5 Firewall auf einem Bürotisch (Symbolbild)",
-  "title": "Securepoint Black Dwarf G5",
-  "symbolbild": true,
-  "width": 1024,
-  "height": 1024
- },
- "eset": {
-  "file": "eset-protect-endpoint-security.webp",
-  "alt": "Verpackung von ESET PROTECT Advanced neben einem Laptop mit Sicherheitskonsole (Symbolbild)",
-  "title": "ESET Endpoint Security",
+ "firewall-geraet": {
+  "file": "firewall-geraet-buero.webp",
+  "alt": "Schwarze Firewall mit zwei Antennen auf einem Bürotisch (Symbolbild)",
+  "title": "Firewall im Büro",
   "symbolbild": true,
   "width": 1254,
   "height": 1254
@@ -199,10 +183,10 @@
   "width": 1536,
   "height": 1024
  },
- "cloud-backup-veeam": {
-  "file": "backup-veeam-nas-hornetsecurity.webp",
-  "alt": "Laptop mit Veeam-Oberfläche, NAS-Speicher und Hornetsecurity 365 Total Protection (Symbolbild)",
-  "title": "Backup mit Veeam und NAS",
+ "backup-server-nas": {
+  "file": "backup-server-nas-speicher.webp",
+  "alt": "Server im Serverschrank, daneben NAS-Speicher und Festplatten (Symbolbild)",
+  "title": "Backup mit Server und NAS",
   "symbolbild": true,
   "width": 1536,
   "height": 1024
@@ -335,7 +319,11 @@
   "title": "Zwei-Faktor-Anmeldung mit Zahlenabgleich",
   "width": 1600,
   "grafik": true,
-  "karte": [48, 22.3, 52]
+  "karte": [
+   48,
+   22.3,
+   52
+  ]
  },
  "ratgeber-offboarding": {
   "file": "it-offboarding-zugaenge-sperren.webp",
@@ -353,7 +341,11 @@
   "width": 1600,
   "height": 1000,
   "grafik": true,
-  "karte": [41.5, 17, 58.5]
+  "karte": [
+   41.5,
+   17,
+   58.5
+  ]
  },
  "ratgeber-ceo-fraud": {
   "file": "ceo-fraud-rechnungsbetrug-rueckruf.webp",
@@ -363,7 +355,11 @@
   "width": 1600,
   "height": 1000,
   "grafik": true,
-  "karte": [41.2, 15.7, 58]
+  "karte": [
+   41.2,
+   15.7,
+   58
+  ]
  },
  "ratgeber-windows-server-2016": {
   "file": "windows-server-2016-support-ende-optionen.webp",
@@ -373,7 +369,11 @@
   "width": 1600,
   "height": 1000,
   "grafik": true,
-  "karte": [41.5, 16.7, 58.5]
+  "karte": [
+   41.5,
+   16.7,
+   58.5
+  ]
  },
  "ratgeber-it-jahrescheck": {
   "file": "it-jahrescheck-checkliste-10-punkte.webp",
@@ -383,6 +383,10 @@
   "width": 1600,
   "height": 1000,
   "grafik": true,
-  "karte": [41.5, 18, 58.5]
+  "karte": [
+   41.5,
+   18,
+   58.5
+  ]
  }
 }

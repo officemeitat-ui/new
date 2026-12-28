@@ -205,7 +205,7 @@ function meit_szenen() {
 				'eyebrow' => 'So schützt die Firewall',
 				'title'   => 'Was hinein darf, entscheidet die Firewall',
 				'steps'   => array(
-					array( 'Grenze ziehen', 'Die Securepoint-Firewall kontrolliert, was in Ihr Netzwerk hinein und hinaus darf.' ),
+					array( 'Grenze ziehen', 'Die Firewall kontrolliert, was in Ihr Netzwerk hinein und hinaus darf.' ),
 					array( 'Filtern', 'Schadsoftware und Spam werden ausgefiltert, bevor sie ein Gerät erreichen.' ),
 					array( 'Sicher von außen', 'Wer im Homeoffice arbeitet, verbindet sich über einen verschlüsselten VPN-Zugang.' ),
 					array( 'Jedes Gerät schützen', 'Virenschutz auf jedem Gerät, Updates per Fernzugriff und ein Team, das Phishing erkennt.' ),
@@ -538,7 +538,7 @@ function meit_sz_art_ki() {
 function meit_sz_art_firewall() {
 	$o  = meit_sz_g( '', meit_sz_wire( 'M124 157H170' ) . meit_sz_wire( 'M250 157H270V74H290' ) . meit_sz_wire( 'M250 157H290' ) . meit_sz_wire( 'M250 157H270V240H290' ) );
 	$o .= meit_sz_g( '', meit_sz_node( 14, 133, 110, 48, 'globe', 'Internet' ) );
-	$fw  = '<g transform="translate(170 24)"><rect class="sz-card sz-fw" width="80" height="266" rx="16"/><rect class="sz-tile" x="16" y="96" width="48" height="48" rx="14"/>' . meit_sz_ico( 'shield', 26, 106, 28 ) . meit_sz_t( 40, 168, 'Firewall', 'sz-label', 'middle' ) . meit_sz_t( 40, 184, 'Securepoint', 'sz-sub', 'middle' ) . '</g>';
+	$fw  = '<g transform="translate(170 24)"><rect class="sz-card sz-fw" width="80" height="266" rx="16"/><rect class="sz-tile" x="16" y="96" width="48" height="48" rx="14"/>' . meit_sz_ico( 'shield', 26, 106, 28 ) . meit_sz_t( 40, 168, 'Firewall', 'sz-label', 'middle' ) . '</g>';
 	$o  .= $fw;
 	$devices = array( array( 52, 'laptop', 'Laptop' ), array( 135, 'monitor', 'PC' ), array( 218, 'printer', 'Drucker' ) );
 	foreach ( $devices as $d ) {

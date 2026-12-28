@@ -1,12 +1,12 @@
 <?php
 /**
- * Mini-Check im Startbild: Statt der IT-Status-Karte steht im Seitenkopf der Startseite ein kurzer
- * Sicherheits-Check mit sechs Fragen. Fragen, Gewichtung und Empfehlungen kommen aus dem großen
+ * Kurz-Check: ein kurzer Sicherheits-Check mit sechs Fragen, als Block „meit/kurz-check“ (Startseite,
+ * vor den Selbsttests) oder auf Wunsch als Karte im Seitenkopf der Startseite. Fragen, Gewichtung und Empfehlungen kommen aus dem großen
  * IT-Sicherheits-Check (inc/check.php) – hier stehen nur kürzere Formulierungen für die kleine Karte.
  *
  * Auswertung nur im Browser (assets/js/herocheck.js), es wird nichts gespeichert oder übertragen.
  * Ohne JavaScript zeigt die Karte einen Link zum ausführlichen Check.
- * Customizer → ME-IT Funktionen → „Startseite: Karte im Seitenkopf“ schaltet zurück auf die Status-Karte.
+ * Customizer → ME-IT Funktionen → „Startseite: rechts im Seitenkopf“ wählt Logo mit Höhenlinien, Mini-Check oder Status-Karte.
  *
  * @package meit
  */
@@ -14,12 +14,14 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Welche Karte steht im Seitenkopf der Startseite? 'check' (Mini-Check) oder 'status' (IT-Status-Karte).
+ * Was steht rechts im Seitenkopf der Startseite? 'linien' (ganzes Logo, rundherum Höhenlinien), 'check' (Mini-Check)
+ * oder 'status' (IT-Status-Karte).
  *
  * @return string
  */
 function meit_hero_card() {
-	return 'status' === meit_opt( 'hero_card' ) ? 'status' : 'check';
+	$card = (string) meit_opt( 'hero_card' );
+	return in_array( $card, array( 'check', 'status' ), true ) ? $card : 'linien';
 }
 
 /**
@@ -69,9 +71,11 @@ add_action(
 );
 
 /**
- * Karte ausgeben (template-parts/hero-home.php).
+ * Karte ausgeben (template-parts/hero-home.php und Block „meit/kurz-check“).
+ *
+ * @param string $title_id ID einer Überschrift außerhalb der Karte; leer = die Karte bringt ihre eigene mit.
  */
-function meit_herocheck_html() {
+function meit_herocheck_html( $title_id = '' ) {
 	$questions = meit_herocheck_questions();
 	if ( count( $questions ) < 3 ) {
 		return;
@@ -100,14 +104,16 @@ function meit_herocheck_html() {
 		<div class="status-panel__head">
 			<span><?php esc_html_e( 'Kurz-Check', 'meit' ); ?><span class="hero-check__opt"> · <?php esc_html_e( 'ohne Anmeldung', 'meit' ); ?></span></span>
 		</div>
-		<h2 class="hero-check__title" id="<?php echo esc_attr( $uid ); ?>-t"><?php esc_html_e( 'Wie gut ist Ihr Betrieb geschützt?', 'meit' ); ?></h2>
+		<?php if ( ! $title_id ) : ?>
+			<h2 class="hero-check__title" id="<?php echo esc_attr( $uid ); ?>-t"><?php esc_html_e( 'Wie gut ist Ihr Betrieb geschützt?', 'meit' ); ?></h2>
+		<?php endif; ?>
 		<p class="hero-check__nojs">
 			<?php esc_html_e( 'Zehn Fragen, rund zwei Minuten. Danach sehen Sie, wo Ihr Betrieb steht.', 'meit' ); ?>
 			<?php if ( $full ) : ?>
 				<a href="<?php echo esc_url( get_permalink( $full ) ); ?>"><?php esc_html_e( 'Zum IT-Sicherheits-Check', 'meit' ); ?> <?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></a>
 			<?php endif; ?>
 		</p>
-		<form class="hero-check__form" aria-labelledby="<?php echo esc_attr( $uid ); ?>-t" novalidate>
+		<form class="hero-check__form" aria-labelledby="<?php echo esc_attr( $title_id ? $title_id : $uid . '-t' ); ?>" novalidate>
 			<?php foreach ( $questions as $i => $q ) : ?>
 				<fieldset class="hero-check__q" data-weight="<?php echo esc_attr( (string) $q['weight'] ); ?>" data-rec="<?php echo esc_attr( $q['rec'] ); ?>"<?php echo $i ? ' hidden' : ''; ?>>
 					<legend><?php echo esc_html( $q['short'] ); ?></legend>
@@ -139,6 +145,64 @@ function meit_herocheck_html() {
 }
 
 /**
+ * Block „meit/kurz-check“: Überschrift und Text links, die Karte mit den sechs Fragen rechts.
+ */
+add_action(
+	'init',
+	function () {
+		register_block_type(
+			'meit/kurz-check',
+			array(
+				'editor_script'   => 'meit-editor',
+				'attributes'      => array(
+					'title' => array(
+						'type'    => 'string',
+						'default' => 'Wie gut ist Ihr Betrieb geschützt?',
+					),
+					'intro' => array(
+						'type'    => 'string',
+						'default' => 'Sechs kurze Fragen aus unserem IT-Sicherheits-Check. Das Ergebnis sehen Sie sofort.',
+					),
+					'align' => array(
+						'type'    => 'string',
+						'default' => 'wide',
+					),
+				),
+				'supports'        => array(
+					'html'  => false,
+					'align' => array( 'wide' ),
+				),
+				'render_callback' => 'meit_render_kurz_check',
+			)
+		);
+	}
+);
+
+/**
+ * Block „meit/kurz-check“ ausgeben. Steht der Mini-Check schon im Seitenkopf, bleibt der Block dort leer.
+ *
+ * @param array $atts Attribute.
+ * @return string
+ */
+function meit_render_kurz_check( $atts ) {
+	if ( is_front_page() && 'check' === meit_hero_card() ) {
+		return '';
+	}
+	$id = wp_unique_id( 'kurz-check-' );
+	ob_start();
+	meit_herocheck_html( $id );
+	$card = ob_get_clean();
+	if ( '' === trim( $card ) ) {
+		return '';
+	}
+	return meit_block_wrap(
+		'<div class="kurz-check__text"><h2 id="' . esc_attr( $id ) . '">' . esc_html( $atts['title'] ) . '</h2>'
+		. ( $atts['intro'] ? '<p>' . esc_html( $atts['intro'] ) . '</p>' : '' ) . '</div>' . $card,
+		'kurz-check'
+	);
+}
+
+/**
  * Customizer: Karte im Seitenkopf der Startseite wählen.
  */
 add_action(
@@ -147,22 +211,23 @@ add_action(
 		$wp_customize->add_setting(
 			'meit_hero_card',
 			array(
-				'default'           => 'check',
+				'default'           => 'linien',
 				'sanitize_callback' => static function ( $value ) {
-					return 'status' === $value ? 'status' : 'check';
+					return in_array( $value, array( 'check', 'status' ), true ) ? $value : 'linien';
 				},
 			)
 		);
 		$wp_customize->add_control(
 			'meit_hero_card',
 			array(
-				'label'       => __( 'Startseite: Karte im Seitenkopf', 'meit' ),
-				'description' => __( 'Mini-Check: sechs kurze Fragen aus dem IT-Sicherheits-Check, Ergebnis sofort, Link zum ausführlichen Check. IT-Status-Karte: die bisherige Grafik (nur zum Ansehen).', 'meit' ),
+				'label'       => __( 'Startseite: rechts im Seitenkopf', 'meit' ),
+				'description' => __( 'Logo mit Höhenlinien: Das ganze Logo, rundherum Linien wie auf einer Wanderkarte; beim Laden läuft einmal eine Lichtwelle durch. Mini-Check: sechs kurze Fragen aus dem IT-Sicherheits-Check, Ergebnis sofort, Link zum ausführlichen Check. Steht er im Seitenkopf, zeigt ihn der Block „Kurz-Check“ weiter unten auf der Startseite nicht noch einmal. IT-Status-Karte: Grafik nur zum Ansehen.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
-					'check'  => __( 'Mini-Check zum Mitmachen (empfohlen)', 'meit' ),
-					'status' => __( 'IT-Status-Karte', 'meit' ),
+					'linien' => __( 'Logo mit Höhenlinien (empfohlen)', 'meit' ),
+					'check'      => __( 'Mini-Check zum Mitmachen', 'meit' ),
+					'status'     => __( 'IT-Status-Karte', 'meit' ),
 				),
 			)
 		);
