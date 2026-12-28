@@ -83,6 +83,11 @@ return array(
 				meit_b_logos( array( 'logo-stangl', 'logo-cleanos' ) ),
 			)
 		),
+		// Großer Satz, der sich beim Scrollen füllt (bis 2.55 auf der Startseite).
+		meit_b_statement(
+			'',
+			'Mit Servern, Backup und Microsoft 365 müssen Sie sich nicht auskennen. <em>Wir schon.</em> Und wenn doch einmal etwas klemmt, rufen Sie direkt bei uns an statt bei einer Hotline.'
+		),
 		meit_b_section(
 			array(
 				meit_b_head( '', 'Aus Hallein für den Tennengau und die Stadt Salzburg', 'Kurze Wege, wenn es vor Ort sein muss, und sichere Fernwartung für alles andere.', 'center' ),

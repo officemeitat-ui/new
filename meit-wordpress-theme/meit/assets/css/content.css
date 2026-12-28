@@ -3331,6 +3331,53 @@ ul.is-style-todo > li::before {
 	}
 }
 
+/* Kasten ohne Video daneben (seit 2.56.0): volle Breite, links der Text, rechts die Leistungen. */
+.entry-content > section > .meit-brandbox {
+	width: 100%;
+	max-width: var(--wp--style--global--wide-size, 77.5rem) !important;
+}
+@media (min-width: 60em) {
+	.entry-content > section > .meit-brandbox {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		column-gap: clamp(2.5rem, 6vw, 5.5rem);
+	}
+	.entry-content > section > .meit-brandbox > * {
+		grid-column: 1;
+	}
+	.entry-content > section > .meit-brandbox > .meit-brandbox__sub {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: end;
+		margin-top: 0 !important;
+		padding-top: 0;
+		border-top: 0;
+	}
+	.entry-content > section > .meit-brandbox > .meit-brandbox__list {
+		grid-column: 2;
+		grid-row: 2 / span 2;
+	}
+}
+
+/* Häufige Fragen auf der Startseite: links Überschrift und Logo-Video, rechts die Fragen. */
+.meit-fragen.wp-block-columns {
+	gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+.meit-fragen .meit-logovideo {
+	margin-top: 1.5rem;
+}
+.meit-fragen .meit-faq {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+/* Der Kurz-Check steht im Seitenkopf: sein leerer Abschnitt weiter unten nimmt keinen Platz ein. */
+.entry-content > section:empty {
+	display: none;
+}
+
 /* ---------- Abschnitt mit Kundenlogos („Was Sie von ME-IT erwarten können“), seit 2.48.0 ----------
    Am PC stehen Überschrift, Text, Knopf und Logos links, die vier Punkte rechts als 2 × 2 ohne Kästen.
    So wiederholt sich die Reihe aus vier gleichen Karten nicht mehrmals auf einer Seite.

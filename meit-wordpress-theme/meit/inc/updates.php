@@ -300,10 +300,128 @@ function meit_update_mdr_packages() {
 }
 
 /**
+ * 2.56.0: Auf der Startseite rückt das Logo-Video vom Anfang hinunter zu den häufigen Fragen.
+ * Greift nur, wenn beide Stellen noch so aufgebaut sind wie im Theme; geänderte Texte bleiben stehen.
+ */
+function meit_update_home_video() {
+	global $wpdb;
+	$page = get_post( (int) get_option( 'page_on_front' ) );
+	if ( ! $page || 1 !== substr_count( $page->post_content, '<!-- wp:meit/logo-video' ) ) {
+		return;
+	}
+	$html = preg_replace(
+		'#<!-- wp:columns \{[^\n]*"meit-brandintro"\} -->\s*<div class="wp-block-columns[^"]*">\s*<!-- wp:column [^\n]*-->\s*<div class="wp-block-column[^>]*>\s*<!-- wp:meit/logo-video /-->\s*</div>\s*<!-- /wp:column -->\s*<!-- wp:column [^\n]*-->\s*<div class="wp-block-column[^>]*>(<!-- wp:group \{"className":"meit-brandbox"\} -->(?:(?!<!-- /?wp:group).)*<!-- /wp:group -->)\s*</div>\s*<!-- /wp:column -->\s*</div>\s*<!-- /wp:columns -->#su',
+		'$1',
+		$page->post_content,
+		1,
+		$oben
+	);
+	$html = preg_replace(
+		'#<!-- wp:group \{[^\n]*"meit-head"[^\n]*\} -->\s*<div class="wp-block-group[^"]*meit-head[^"]*">\s*<!-- wp:heading [^\n]*-->\s*<h2[^>]*>Häufige Fragen</h2>\s*<!-- /wp:heading -->\s*</div>\s*<!-- /wp:group -->\s*(<!-- wp:group \{"className":"meit-faq"\} -->(?:(?!<!-- /?wp:group).)*<!-- /wp:group -->)#su',
+		'<!-- wp:columns {"verticalAlignment":"top","align":"wide","className":"meit-fragen"} -->' . "\n"
+		. '<div class="wp-block-columns alignwide are-vertically-aligned-top meit-fragen"><!-- wp:column {"verticalAlignment":"top","width":"42%"} -->' . "\n"
+		. '<div class="wp-block-column is-vertically-aligned-top" style="flex-basis:42%"><!-- wp:heading -->' . "\n"
+		. '<h2 class="wp-block-heading">Häufige Fragen</h2>' . "\n"
+		. '<!-- /wp:heading -->' . "\n\n"
+		. '<!-- wp:meit/logo-video /--></div>' . "\n"
+		. '<!-- /wp:column -->' . "\n\n"
+		. '<!-- wp:column {"verticalAlignment":"top","width":"58%"} -->' . "\n"
+		. '<div class="wp-block-column is-vertically-aligned-top" style="flex-basis:58%">$1</div>' . "\n"
+		. '<!-- /wp:column --></div>' . "\n"
+		. '<!-- /wp:columns -->',
+		(string) $html,
+		1,
+		$unten
+	);
+	if ( 1 === $oben && 1 === $unten && is_string( $html ) ) {
+		// Direkt in der Tabelle: keine neue Revision, das Änderungsdatum bleibt.
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $html ), array( 'ID' => (int) $page->ID ), array( '%s' ), array( '%d' ) );
+		clean_post_cache( (int) $page->ID );
+	}
+}
+
+/**
+ * 2.56.0: Kürzere Startseite. Sechs Abschnitte entfallen dort; drei davon stehen danach auf einer Unterseite,
+ * Selbsttests und Warnungen haben schon ihre eigene Seite, die vier Schritte stehen ähnlich auf „Dienstleistungen“.
+ * Entfernt nur Abschnitte, die noch wortgleich dem Theme entsprechen, und erst, wenn die Unterseite sie hat.
+ */
+function meit_update_home_kurz() {
+	global $wpdb;
+	$home = get_post( (int) get_option( 'page_on_front' ) );
+	if ( ! $home ) {
+		return;
+	}
+	$save = function ( $id, $html ) use ( $wpdb ) {
+		// Direkt in der Tabelle: keine neue Revision, das Änderungsdatum bleibt.
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $html ), array( 'ID' => (int) $id ), array( '%s' ), array( '%d' ) );
+		clean_post_cache( (int) $id );
+	};
+	$text = function ( $block ) {
+		return trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( serialize_block( $block ) ) ) );
+	};
+	// Abschnitt der Startseite => Unterseite, die Stelle davor ('' = ans Ende) und die Hintergrundfläche dort.
+	$ziele = array(
+		'meit/schutzschichten' => array( 'edr-mdr-soc', 'Ransomware schläft nicht.', '' ),
+		'meit/wort-der-woche'  => array( 'it-lexikon', '', 'is-style-section-mist' ),
+		'satz'                 => array( 'about', 'Aus Hallein für den Tennengau und die Stadt Salzburg', '' ),
+	);
+	$rest  = array();
+	$weg   = false;
+	foreach ( parse_blocks( $home->post_content ) as $block ) {
+		$inner = isset( $block['innerBlocks'] ) ? $block['innerBlocks'] : array();
+		$key   = 1 === count( $inner ) ? $inner[0]['blockName'] : '';
+		if ( 'core/group' === $key && 0 === strpos( $text( $block ), 'Mit Servern, Backup und Microsoft 365 müssen Sie sich nicht auskennen. Wir schon. Und wenn doch einmal etwas klemmt,' ) ) {
+			$key = 'satz';
+		} elseif ( 'So starten wir Kennenlernen Ein kurzes Gespräch, telefonisch oder bei Ihnen: Was läuft, was nervt, was ist geplant? IT-Check vor Ort Wir sehen uns Geräte, Netzwerk, Sicherung und Lizenzen an. Unverbindlich. Klares Angebot Schriftlich: was wir übernehmen, was ersetzt gehört und was es monatlich kostet. Laufende Betreuung Monitoring, Updates, Support und ein Ansprechpartner, der Ihre IT kennt.' === $text( $block ) ) {
+			$weg = true;
+			continue;
+		}
+		if ( in_array( $key, array( 'meit/werkzeuge', 'meit/warnungen' ), true ) ) {
+			$weg = true;
+			continue;
+		}
+		if ( ! isset( $ziele[ $key ] ) ) {
+			$rest[] = $block;
+			continue;
+		}
+		list( $slug, $vor, $flaeche ) = $ziele[ $key ];
+		$page = get_page_by_path( $slug );
+		if ( ! $page ) {
+			$rest[] = $block;
+			continue;
+		}
+		$da = 'satz' === $key ? false !== strpos( $page->post_content, 'müssen Sie sich nicht auskennen.' ) : has_block( $key, $page );
+		if ( ! $da ) {
+			$neu = serialize_block( $block );
+			if ( $flaeche ) {
+				$neu = preg_replace( '/is-style-section(?=[" ])/', $flaeche, $neu );
+			}
+			$html = array();
+			$drin = false;
+			foreach ( parse_blocks( $page->post_content ) as $b ) {
+				if ( $vor && ! $drin && $b['blockName'] && 0 === strpos( $text( $b ), $vor ) ) {
+					$html[] = $neu . "\n\n";
+					$drin   = true;
+				}
+				$html[] = serialize_block( $b );
+			}
+			if ( ! $drin ) {
+				$html[] = "\n\n" . $neu;
+			}
+			$save( $page->ID, implode( '', $html ) );
+		}
+		$weg = true;
+	}
+	if ( $weg ) {
+		$save( $home->ID, trim( (string) preg_replace( '/\n{3,}/', "\n\n", serialize_blocks( $rest ) ) ) );
+	}
+}
+
+/**
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.55.1';
+	$stand = '2.56.0';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
 	}
@@ -343,6 +461,8 @@ function meit_run_content_updates() {
 	}
 	meit_update_neutral_texts();
 	meit_update_mdr_packages();
+	meit_update_home_video();
+	meit_update_home_kurz();
 	if ( ! meit_update_neutral_media() ) {
 		return;
 	}

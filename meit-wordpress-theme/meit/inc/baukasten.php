@@ -160,7 +160,7 @@ function meit_render_baukasten() {
 		'meit/ansprechpartner'   => __( 'Ansprechpartner', 'meit' ),
 		'meit/kontakt'           => __( 'Kontaktkarte', 'meit' ),
 		'meit/formular'          => __( 'Kontaktformular', 'meit' ),
-		'meit/anfrage'           => __( 'Anfrage-Assistent', 'meit' ),
+		'meit/anfrage'           => __( 'Kontaktformular (Anfrage)', 'meit' ),
 		'meit/google'            => __( 'Google-Bewertungen', 'meit' ),
 		'meit/impressum'         => __( 'Impressum-Angaben', 'meit' ),
 		'meit/urheberrecht'      => __( 'Urheberrecht und Nutzungsrechte', 'meit' ),

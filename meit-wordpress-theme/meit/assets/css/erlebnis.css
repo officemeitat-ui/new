@@ -544,9 +544,11 @@ html:not(.js) .meit-sch__tabs {
 	translate: -50% -50%;
 }
 .meit-rund__logo {
-	width: 44%;
+	width: 66%;
 	height: auto;
-	color: #00bcd4;
+}
+.meit-rund__logo--dunkel {
+	display: none;
 }
 .meit-rund__center-text {
 	max-width: 80%;

@@ -1388,6 +1388,16 @@ meit-nw {
 	-webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 12%, rgba(0, 0, 0, 0.2) 50%, #000 68%);
 	mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.1) 12%, rgba(0, 0, 0, 0.2) 50%, #000 68%);
 }
+/* Startseite mit Kurz-Check: ruhige Fläche, ohne Logo und Linien im Hintergrund (seit 2.56.0) */
+.hero--home.hero--ruhig:not(.hero--light) {
+	padding-bottom: clamp(4.5rem, 8vw, 7rem);
+}
+.hero--home.hero--ruhig .hero__title {
+	font-size: clamp(min(2.6rem, 13vw), 4.7vw, 4.4rem);
+}
+.hero--ruhig .hero__visual--check {
+	align-self: center;
+}
 @media screen {
 	html[data-scheme="dark"] .hero--home.hero--linien {
 		--linie: 95, 205, 218;

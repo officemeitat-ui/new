@@ -216,6 +216,8 @@ return array(
 			'mist'
 		),
 
+		// Schutzschichten-Ring (bis 2.55 auf der Startseite).
+		meit_b_section( meit_b_dynamic( 'meit/schutzschichten', array( 'align' => 'wide' ) ) ),
 		// 4. Zoom-Statement.
 		meit_b_zoom(
 			'Ransomware schläft nicht. <em>Ihr Schutz auch nicht.</em>',

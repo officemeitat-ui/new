@@ -1,7 +1,8 @@
 <?php
 /**
- * Seitenkopf der Startseite: großes Statement, ganzes Logo mit Höhenlinien rundherum (assets/js/linien.js). Im Customizer
- * stattdessen wählbar: Mini-Check oder Status-Karte vor einem Hintergrund, der beim Scrollen heranzoomt (Höhenlinien oder Netzwerk).
+ * Seitenkopf der Startseite: großes Statement, daneben der Kurz-Check auf ruhiger Fläche (seit 2.56.0). Im Customizer
+ * stattdessen wählbar: ganzes Logo mit Höhenlinien (assets/js/linien.js) oder Status-Karte vor einem Hintergrund, der beim
+ * Scrollen heranzoomt (Höhenlinien oder Netzwerk).
  * Dort steht das ruhende Bild sofort da; motion.js blendet die bewegte Fassung darüber ein.
  *
  * @package meit
@@ -10,22 +11,25 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$meit_card   = function_exists( 'meit_hero_card' ) ? meit_hero_card() : 'linien';
+$meit_card   = function_exists( 'meit_hero_card' ) ? meit_hero_card() : 'check';
+$meit_ruhig  = 'check' === $meit_card; // Kurz-Check: kein Logo und keine Linien im Hintergrund.
 $meit_linien = 'linien' === $meit_card; // Ganzes Logo als Gipfel; alles andere tritt zurück.
 if ( $meit_linien ) {
 	wp_enqueue_script( 'meit-linien', MEIT_URI . '/assets/js/linien.js', array(), meit_asset_version( 'assets/js/linien.js' ), array( 'strategy' => 'defer', 'in_footer' => true ) );
 }
 ?>
-<section class="hero hero--home<?php echo $meit_linien ? ' hero--linien' : ''; ?>" data-hero>
+<section class="hero hero--home<?php echo $meit_linien ? ' hero--linien' : ( $meit_ruhig ? ' hero--ruhig' : '' ); ?>" data-hero>
 	<div class="hero__bg" data-zoom-scroll aria-hidden="true">
+		<?php if ( ! $meit_ruhig ) : ?>
 		<div class="hero__grid"></div>
+		<?php endif; ?>
 		<?php
 		$meit_video = meit_opt( 'hero_video' ) ? wp_get_attachment_url( (int) meit_opt( 'hero_video' ) ) : '';
 		if ( $meit_video ) :
 			?>
 			<video class="hero__video" data-src="<?php echo esc_url( $meit_video ); ?>" muted loop playsinline preload="none" tabindex="-1"></video>
 		<?php endif; ?>
-		<?php if ( ! $meit_linien ) : ?>
+		<?php if ( ! $meit_linien && ! $meit_ruhig ) : ?>
 		<?php $meit_pattern = meit_hero_pattern(); ?>
 		<canvas class="hero__canvas" data-net="<?php echo esc_attr( $meit_pattern ); ?>" aria-hidden="true"></canvas>
 		<div class="hero__ring"><?php echo meit_logo_mark( 'hero__ring-svg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
@@ -64,7 +68,7 @@ if ( $meit_linien ) {
 
 	<div class="hero__inner">
 		<div class="hero__copy">
-			<?php if ( $hero['kicker'] && ! $meit_linien ) : ?>
+			<?php if ( $hero['kicker'] && ! $meit_linien && ! $meit_ruhig ) : ?>
 				<p class="hero__kicker"><span class="pulse-dot" aria-hidden="true"></span><?php echo esc_html( $hero['kicker'] ); ?></p>
 			<?php endif; ?>
 			<h1 class="hero__title" aria-label="<?php echo esc_attr( wp_strip_all_tags( $hero['title'] ) ); ?>"><?php echo meit_hero_title_html( $hero['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
@@ -72,7 +76,7 @@ if ( $meit_linien ) {
 				<p class="hero__lead"><?php echo esc_html( $hero['lead'] ); ?></p>
 			<?php endif; ?>
 			<?php meit_buttons( $hero['buttons'] ); ?>
-			<?php if ( $meit_linien ) : ?>
+			<?php if ( $meit_linien || $meit_ruhig ) : ?>
 				<p class="kopf-status"><?php echo meit_open_status(); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
 			<?php else : ?>
 			<ul class="hero__trust" aria-label="<?php esc_attr_e( 'Unsere Stärken', 'meit' ); ?>">

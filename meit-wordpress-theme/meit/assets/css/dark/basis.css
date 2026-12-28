@@ -244,4 +244,12 @@
 			background: none;
 		}
 	}
+
+	/* Startseite: Logo in der Mitte des Leistungskreises (erlebnis.css) */
+	html[data-scheme="dark"] .meit-rund__logo--hell {
+		display: none;
+	}
+	html[data-scheme="dark"] .meit-rund__logo--dunkel {
+		display: block;
+	}
 }

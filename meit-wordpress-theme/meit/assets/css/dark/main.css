@@ -68,6 +68,9 @@
 :where(html[data-scheme="dark"]) .hero--light .breadcrumbs a {
 	color: #a2acbe;
 }
+:where(html[data-scheme="dark"]) .meit-light .hero--linien {
+	--himmel: linear-gradient(120deg, #1c2a2f 0%, #22383e 100%);
+}
 :where(html[data-scheme="dark"]) .radar {
 	background: radial-gradient(circle, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(255, 255, 255, 0.22) 70%);
 }
@@ -328,6 +331,18 @@ html:where([data-scheme="dark"]).intro .meit-intro {
 :where(html[data-scheme="dark"]).js .site-header__scheme:not([hidden]) {
 	border: 1px solid rgba(255, 255, 255, 0.168);
 	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .scheme-menu,
+:where(html[data-scheme="dark"]) .scheme-tip {
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: #161e2a;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .scheme-menu button:hover {
+	background: rgba(255, 255, 255, 0.055);
+}
+:where(html[data-scheme="dark"]) .scheme-tip::before {
+	border: 1px solid rgba(255, 255, 255, 0.12);
 }
 :where(html[data-scheme="dark"]) .legal__print {
 	color: #a2acbe;

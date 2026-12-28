@@ -1402,11 +1402,15 @@ function meit_content_pages() {
 			'_meit_seo_title'  => 'IT-Lexikon: Sicherheit, Backup & Netzwerk erklärt | ME-IT',
 			'_meit_meta_desc'  => 'Was ist EDR, was regelt NIS2, wozu dient ein VLAN? Das IT-Lexikon von ME-IT erklärt über 70 Begriffe aus IT-Sicherheit, Backup, Netzwerk und Microsoft 365.',
 		),
-		'content' => meit_b_section(
+		'content' => meit_b_join(
+			meit_b_section(
 			array(
 				meit_b_answer( 'Das IT-Lexikon von ME-IT erklärt die wichtigsten Begriffe aus IT-Sicherheit, Datensicherung, Netzwerk und Microsoft 365, und zwar so, wie wir sie auch im Gespräch mit Betrieben und Privatkunden in Hallein, Salzburg und im Tennengau erklären. Fehlt ein Begriff oder bleibt etwas unklar? Fragen Sie einfach nach.' ),
 				meit_b_dynamic( 'meit/lexikon', array( 'align' => 'wide' ) ),
 			)
+			),
+			// IT-Wort der Woche (bis 2.55 auf der Startseite).
+			meit_b_section( meit_b_dynamic( 'meit/wort-der-woche', array( 'align' => 'wide' ) ), 'mist' )
 		),
 	);
 

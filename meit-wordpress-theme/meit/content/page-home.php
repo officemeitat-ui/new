@@ -22,36 +22,25 @@ return array(
 	'content' => meit_b_join(
 		// Laufschrift direkt unter dem Seitenkopf.
 		meit_b_ticker( 'IT-Betreuung · Cyber Security · Backup & Recovery · Microsoft 365 · Netzwerk & WLAN · Telefonie · Hallein · Tennengau · Salzburg' ),
-		// Logo-Video der bisherigen meit.at neben dem türkisen ME-IT-Kasten mit „Kurz gesagt“ und den Leistungen (seit 2.40).
+		// Türkiser ME-IT-Kasten mit „Kurz gesagt“ und den Leistungen. Das Logo-Video steht seit 2.56.0 weiter unten bei den Fragen.
 		// Die Problem-Karten („IT-Probleme kosten mehr, als man denkt“) stehen seit 2.26.5 auf „Dienstleistungen“.
 		meit_b_section(
-			array(
-				meit_b_columns(
-					array(
-						array( meit_b_dynamic( 'meit/logo-video' ), '48%' ),
-						array(
-							meit_b_brandbox(
-								'Ihr IT-Dienstleister aus Hallein',
-								'ME-IT ist ein IT-Dienstleister aus Hallein. Wir betreuen die IT von kleinen und mittleren Betrieben, Ordinationen und Privatkunden in Salzburg und im Tennengau, mit einem festen Ansprechpartner statt einer Hotline.',
-								// Die Leistungen wie im Kasten der bisherigen meit.at, jeweils mit Link zur Seite.
-								array(
-									array( 'IT-Betreuung & IT-Support', meit_c_url( 'services' ) ),
-									array( 'IT-Sicherheit & Firewall', meit_c_url( 'securepoint-firewall-it-security' ) ),
-									array( 'EDR, MDR & SOC', meit_c_url( 'edr-mdr-soc' ) ),
-									array( 'Microsoft 365 & Cloud', meit_c_url( 'windows-server-office-365' ) ),
-									array( 'Backup & Datensicherung', meit_c_url( 'cloud-backup-disaster-recovery' ) ),
-									array( 'Server & Virtualisierung', meit_c_url( 'virtualisierung' ) ),
-									array( 'Netzwerk & WLAN', meit_c_url( 'netzwerk-wlan-loesungen' ) ),
-									array( 'Telefonanlagen & VoIP', meit_c_url( 'voip-video-kommunikation' ) ),
-									array( 'Drucker & Plotter', meit_c_url( 'drucker-plotter-service-hallein-salzburg' ) ),
-									array( 'Videoüberwachung', meit_c_url( 'videoueberwachung-zuhause' ) ),
-								)
-							),
-							'52%',
-						),
-					),
-					'meit-brandintro'
-				),
+			meit_b_brandbox(
+				'Ihr IT-Dienstleister aus Hallein',
+				'ME-IT ist ein IT-Dienstleister aus Hallein. Wir betreuen die IT von kleinen und mittleren Betrieben, Ordinationen und Privatkunden in Salzburg und im Tennengau, mit einem festen Ansprechpartner statt einer Hotline.',
+				// Die Leistungen wie im Kasten der bisherigen meit.at, jeweils mit Link zur Seite.
+				array(
+					array( 'IT-Betreuung & IT-Support', meit_c_url( 'services' ) ),
+					array( 'IT-Sicherheit & Firewall', meit_c_url( 'securepoint-firewall-it-security' ) ),
+					array( 'EDR, MDR & SOC', meit_c_url( 'edr-mdr-soc' ) ),
+					array( 'Microsoft 365 & Cloud', meit_c_url( 'windows-server-office-365' ) ),
+					array( 'Backup & Datensicherung', meit_c_url( 'cloud-backup-disaster-recovery' ) ),
+					array( 'Server & Virtualisierung', meit_c_url( 'virtualisierung' ) ),
+					array( 'Netzwerk & WLAN', meit_c_url( 'netzwerk-wlan-loesungen' ) ),
+					array( 'Telefonanlagen & VoIP', meit_c_url( 'voip-video-kommunikation' ) ),
+					array( 'Drucker & Plotter', meit_c_url( 'drucker-plotter-service-hallein-salzburg' ) ),
+					array( 'Videoüberwachung', meit_c_url( 'videoueberwachung-zuhause' ) ),
+				)
 			),
 			'',
 			'',
@@ -59,11 +48,6 @@ return array(
 		),
 		// Satz-Wegweiser: „Ich suche IT-Hilfe für … und brauche …“ (neu in 2.37).
 		meit_b_section( meit_b_dynamic( 'meit/wegweiser', array( 'align' => 'wide' ) ) ),
-		// Statement: wird dunkel, bleibt stehen, Text füllt sich.
-		meit_b_statement(
-			'',
-			'Mit Servern, Backup und Microsoft 365 müssen Sie sich nicht auskennen. <em>Wir schon.</em> Und wenn doch einmal etwas klemmt, rufen Sie direkt bei uns an statt bei einer Hotline.'
-		),
 		// Leistungen als große Liste.
 		meit_b_section(
 			array(
@@ -126,8 +110,6 @@ return array(
 			),
 			'dark'
 		),
-		// Schutzschichten-Ring (neu in 2.37).
-		meit_b_section( meit_b_dynamic( 'meit/schutzschichten', array( 'align' => 'wide' ) ) ),
 		// Für wen wir arbeiten: Horizontal-Scroll.
 		meit_b_hscroll(
 			array(
@@ -173,38 +155,8 @@ return array(
 				meit_b_logos( array( 'logo-stangl', 'logo-cleanos' ) ),
 			)
 		),
-		// Kurz-Check mit sechs Fragen (bis 2.53 im Seitenkopf), gleich darunter die ausführlichen Selbsttests.
+		// Kurz-Check mit sechs Fragen: nur sichtbar, wenn er nicht schon im Seitenkopf steht.
 		meit_b_section( meit_b_dynamic( 'meit/kurz-check', array( 'align' => 'wide' ) ) ),
-		// Vier Selbsttests als Reihe (alle Werkzeuge auf „IT-Sicherheit selbst testen“).
-		meit_c_tools_row( 'check,mail,backup,phish', 'Wo steht Ihre IT? Finden Sie es selbst heraus.', 'mist' ),
-		// Sicherheitslage live: die drei neuesten Warnungen von CERT.at (neu in 2.26.5).
-		meit_b_section(
-			meit_b_dynamic(
-				'meit/warnungen',
-				array(
-					'align' => 'wide',
-					'style' => 'compact',
-					'count' => 3,
-					'title' => 'Gerade aktuell: Warnungen von CERT.at',
-				)
-			)
-		),
-		meit_b_section(
-			array(
-				meit_b_head( '', 'So starten wir' ),
-				meit_b_steps(
-					array(
-						array( 'Kennenlernen', 'Ein kurzes Gespräch, telefonisch oder bei Ihnen: Was läuft, was nervt, was ist geplant?' ),
-						array( 'IT-Check vor Ort', 'Wir sehen uns Geräte, Netzwerk, Sicherung und Lizenzen an. Unverbindlich.' ),
-						array( 'Klares Angebot', 'Schriftlich: was wir übernehmen, was ersetzt gehört und was es monatlich kostet.' ),
-						array( 'Laufende Betreuung', 'Monitoring, Updates, Support und ein Ansprechpartner, der Ihre IT kennt.' ),
-					)
-				),
-			),
-			'mist'
-		),
-		// IT-Wort der Woche (neu in 2.37).
-		meit_b_section( meit_b_dynamic( 'meit/wort-der-woche', array( 'align' => 'wide' ) ) ),
 		// Erscheint erst, wenn Ratgeber-Artikel veröffentlicht sind.
 		meit_b_dynamic(
 			'meit/ratgeber',
@@ -217,16 +169,33 @@ return array(
 		),
 		meit_b_section(
 			array(
-				meit_b_head( '', 'Häufige Fragen', '', 'center' ),
-				meit_b_faq(
+				// Links Überschrift und Logo-Video (bis 2.55 gleich unter dem Seitenkopf), rechts die Fragen.
+				meit_b_columns(
 					array(
-						array( 'Für welche Unternehmen ist ME-IT der richtige Partner?', 'Für kleine und mittlere Betriebe, Ordinationen, Kanzleien, Handwerks- und Gewerbebetriebe sowie Gründer in Hallein, Salzburg und im Tennengau, die keine eigene IT-Abteilung haben oder ihre IT-Abteilung entlasten wollen. Privatkunden helfen wir ebenso: mit PC- und Laptop-Service, WLAN, Backups und Videoüberwachung.' ),
-						array( 'Woran erkenne ich einen guten IT-Dienstleister?', 'Er ist erreichbar, wenn etwas steht. Er hält schriftlich fest, was betreut wird und welche Reaktionszeiten gelten. Er prüft Backups, indem er etwas zurückspielt. Und er erklärt Ihnen verständlich, was er tut und warum. Diese Punkte können Sie bei jedem Anbieter abfragen, auch bei uns.' ),
-						array( 'Was kostet IT-Betreuung in Salzburg?', 'Laufende Betreuung wird meist als monatliche Pauschale pro Arbeitsplatz und Server abgerechnet, Projekte nach Aufwand. Bei uns erhalten Sie nach einem kurzen IT-Check ein schriftliches Angebot mit klar definierten Leistungen. So wissen Sie vorher, was es kostet.' ),
-						array( 'In welchen Orten sind Sie vor Ort?', 'Unser Sitz ist in Hallein. Wir betreuen Kunden im ganzen Tennengau, etwa in Oberalm, Puch, Adnet, Bad Vigaun, Kuchl, Golling und Abtenau, und in der Stadt Salzburg und Umgebung. Vieles erledigen wir zusätzlich per sicherer Fernwartung. Alle Orte finden Sie auf der Seite <a href="' . meit_c_url( 'it-betreuung-tennengau' ) . '">Einsatzgebiet</a>.' ),
-						array( 'Wie schnell helfen Sie bei einer Störung?', 'Sie erreichen uns direkt telefonisch. Viele Störungen lösen wir sofort per Fernwartung; für Einsätze vor Ort sind die Wege im Tennengau kurz. Verbindliche Reaktionszeiten legen wir im Wartungsvertrag fest.' ),
-						array( 'Verkaufen Sie auch Hardware?', 'Ja. Wir beraten Sie, besorgen PCs, Laptops, Server, NAS und Netzwerktechnik und richten alles so ein, dass es zu Ihrer bestehenden IT passt und vom ersten Tag an betreut wird.' ),
-					)
+						array(
+							array(
+								meit_b_h( 'Häufige Fragen' ),
+								meit_b_dynamic( 'meit/logo-video' ),
+							),
+							'42%',
+						),
+						array(
+							meit_b_faq(
+								array(
+									array( 'Für welche Unternehmen ist ME-IT der richtige Partner?', 'Für kleine und mittlere Betriebe, Ordinationen, Kanzleien, Handwerks- und Gewerbebetriebe sowie Gründer in Hallein, Salzburg und im Tennengau, die keine eigene IT-Abteilung haben oder ihre IT-Abteilung entlasten wollen. Privatkunden helfen wir ebenso: mit PC- und Laptop-Service, WLAN, Backups und Videoüberwachung.' ),
+									array( 'Woran erkenne ich einen guten IT-Dienstleister?', 'Er ist erreichbar, wenn etwas steht. Er hält schriftlich fest, was betreut wird und welche Reaktionszeiten gelten. Er prüft Backups, indem er etwas zurückspielt. Und er erklärt Ihnen verständlich, was er tut und warum. Diese Punkte können Sie bei jedem Anbieter abfragen, auch bei uns.' ),
+									array( 'Was kostet IT-Betreuung in Salzburg?', 'Laufende Betreuung wird meist als monatliche Pauschale pro Arbeitsplatz und Server abgerechnet, Projekte nach Aufwand. Bei uns erhalten Sie nach einem kurzen IT-Check ein schriftliches Angebot mit klar definierten Leistungen. So wissen Sie vorher, was es kostet.' ),
+									array( 'In welchen Orten sind Sie vor Ort?', 'Unser Sitz ist in Hallein. Wir betreuen Kunden im ganzen Tennengau, etwa in Oberalm, Puch, Adnet, Bad Vigaun, Kuchl, Golling und Abtenau, und in der Stadt Salzburg und Umgebung. Vieles erledigen wir zusätzlich per sicherer Fernwartung. Alle Orte finden Sie auf der Seite <a href="' . meit_c_url( 'it-betreuung-tennengau' ) . '">Einsatzgebiet</a>.' ),
+									array( 'Wie schnell helfen Sie bei einer Störung?', 'Sie erreichen uns direkt telefonisch. Viele Störungen lösen wir sofort per Fernwartung; für Einsätze vor Ort sind die Wege im Tennengau kurz. Verbindliche Reaktionszeiten legen wir im Wartungsvertrag fest.' ),
+									array( 'Verkaufen Sie auch Hardware?', 'Ja. Wir beraten Sie, besorgen PCs, Laptops, Server, NAS und Netzwerktechnik und richten alles so ein, dass es zu Ihrer bestehenden IT passt und vom ersten Tag an betreut wird.' ),
+								)
+							),
+							'58%',
+						),
+					),
+					'meit-fragen',
+					'wide',
+					'top'
 				),
 			)
 		)

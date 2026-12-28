@@ -544,7 +544,7 @@ function meit_legacy_plugin_notice() {
 	$replaced = array(
 		'chaty/'                       => __( 'Chaty – der Kontakt-Knopf ist jetzt im Theme, sonst erscheinen zwei Knöpfe', 'meit' ),
 		'colibri-page-builder'         => __( 'Colibri Page Builder – die Seiten bestehen jetzt aus Blöcken des Theme-Baukastens', 'meit' ),
-		'contact-form-7/'              => __( 'Contact Form 7 – das Kontaktformular (Anfrage-Assistent) ist jetzt im Theme', 'meit' ),
+		'contact-form-7/'              => __( 'Contact Form 7 – das Kontaktformular ist jetzt im Theme', 'meit' ),
 	);
 	if ( 'cf7' === meit_opt( 'form_engine' ) ) {
 		unset( $replaced['contact-form-7/'] ); // bewusst als Kontaktformular gewählt

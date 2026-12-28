@@ -694,7 +694,9 @@ function meit_render_rundum( $a ) {
 				<circle class="meit-rund__orbit meit-rund__orbit--in" cx="100" cy="100" r="52" />
 			</svg>
 			<div class="meit-rund__center">
-				<?php echo meit_logo_mark( 'meit-rund__logo' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php // Das ganze Original-Logo mit Schriftzug, für die dunkle Ansicht als Negativ. ?>
+				<img class="meit-rund__logo meit-rund__logo--hell" src="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-400.png' ); ?>" srcset="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-400.png' ); ?> 1x, <?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-800.png' ); ?> 2x" width="400" height="293" alt="" loading="lazy" decoding="async">
+				<img class="meit-rund__logo meit-rund__logo--dunkel" src="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-dunkel-400.png' ); ?>" srcset="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-dunkel-400.png' ); ?> 1x, <?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-dunkel-800.png' ); ?> 2x" width="400" height="293" alt="" loading="lazy" decoding="async">
 				<?php if ( '' !== trim( (string) $a['center'] ) ) : ?>
 					<span class="meit-rund__center-text"><?php echo esc_html( $a['center'] ); ?></span>
 				<?php endif; ?>

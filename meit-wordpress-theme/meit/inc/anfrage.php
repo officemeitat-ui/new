@@ -1,10 +1,11 @@
 <?php
 /**
- * Anfrage-Assistent: Kontaktformular in drei kurzen Schritten (Thema → Situation → Kontakt).
+ * Kontaktformular auf einen Blick: Name, E-Mail und Nachricht, dazu freiwillig Telefon, Firma und Thema.
+ * (Bis 2.55 ein Assistent in drei Schritten; die Namen im Code heißen deshalb weiter „anfrage“.)
  *
  * - Eingebaut, kein Plugin nötig. Die Anfrage kommt per E-Mail an die Firmenadresse (Customizer),
  *   mit „Antworten an“ = Besucher. Auf der Website wird nichts gespeichert.
- * - Mit JavaScript: Schritte mit Fortschritt, Prüfung je Schritt, Senden ohne Neuladen.
+ * - Mit JavaScript: Prüfung vor dem Absenden, Senden ohne Neuladen.
  *   Ohne JavaScript: ein normales Formular, das ganz klassisch abgeschickt wird.
  * - Schutz vor Spam ohne Captcha: verstecktes Feld, Zeitfalle, Begrenzung pro IP und Stunde.
  * - Vorauswahl des Themas: Block-Einstellung, Adresse mit ?thema=backup oder automatisch nach
@@ -17,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Themen zur Auswahl (Filter `meit_anfrage_topics`).
- * Je Thema: Titel, Kurzbeschreibung, Symbol und Wortteile von Seitenadressen für die automatische Vorauswahl.
+ * Je Thema: Titel und Wortteile von Seitenadressen für die automatische Vorauswahl.
  *
  * @return array
  */
@@ -78,7 +79,8 @@ function meit_anfrage_topics() {
 }
 
 /**
- * Auswahl-Listen der zweiten Stufe.
+ * Auswahl-Listen. Das Formular schickt nur noch „eile = heute“; der Rest bleibt für Formulare gültig,
+ * die noch in einem Seiten-Cache oder in einem offenen Browser-Tab stehen.
  *
  * @return array
  */
@@ -146,7 +148,6 @@ function meit_render_anfrage( $a = array() ) {
 		)
 	);
 	$topics  = meit_anfrage_topics();
-	$choices = meit_anfrage_choices();
 	$uid     = wp_unique_id( 'meitaf-' );
 	$tag     = 3 === (int) $a['level'] ? 'h3' : 'h2';
 
@@ -232,7 +233,7 @@ function meit_render_anfrage( $a = array() ) {
 				<?php
 				printf(
 					/* translators: %s: Telefonnummer */
-					esc_html__( 'Die Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Name, E-Mail und die Einwilligung. Sie können uns auch anrufen: %s.', 'meit' ),
+					esc_html__( 'Die Anfrage konnte nicht gesendet werden. Bitte prüfen Sie Name, E-Mail, Nachricht und die Einwilligung. Sie können uns auch anrufen: %s.', 'meit' ),
 					'<a href="' . esc_url( $phone_url ) . '">' . esc_html( $phone ) . '</a>' // phpcs:ignore WordPress.Security.EscapeOutput
 				);
 				?>
@@ -247,130 +248,74 @@ function meit_render_anfrage( $a = array() ) {
 				<label><?php esc_html_e( 'Website (bitte leer lassen)', 'meit' ); ?> <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
 			</div>
 
-			<div class="meit-anfrage__progress" aria-hidden="true">
-				<ol class="meit-anfrage__steps">
-					<li data-af-dot="1"><span>1</span> <?php esc_html_e( 'Thema', 'meit' ); ?></li>
-					<li data-af-dot="2"><span>2</span> <?php esc_html_e( 'Situation', 'meit' ); ?></li>
-					<li data-af-dot="3"><span>3</span> <?php esc_html_e( 'Kontakt', 'meit' ); ?></li>
-				</ol>
-				<span class="meit-anfrage__bar"><i data-af-bar></i></span>
-			</div>
 			<p class="screen-reader-text" aria-live="polite" data-af-live></p>
 
-			<fieldset class="meit-anfrage__step" data-af-step="1">
-				<legend class="meit-anfrage__legend"><?php esc_html_e( 'Worum geht es?', 'meit' ); ?></legend>
-				<p class="meit-anfrage__hint" id="<?php echo $id( 'thema-hint' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Mehrfachauswahl möglich.', 'meit' ); ?> <span data-af-auto hidden><?php esc_html_e( 'Passend zur Seite, von der Sie kommen, schon ausgewählt.', 'meit' ); ?></span></p>
-				<div class="meit-anfrage__tiles">
-					<?php foreach ( $topics as $slug => $t ) : ?>
-						<label class="meit-anfrage__tile">
-							<input type="checkbox" name="thema[]" value="<?php echo esc_attr( $slug ); ?>"<?php checked( $preset, $slug ); ?> aria-describedby="<?php echo $id( 'thema-hint' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo $id( 'err-thema' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-							<span class="meit-anfrage__tile-icon" aria-hidden="true"><?php echo meit_icon( $t['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-							<span class="meit-anfrage__tile-title"><?php echo esc_html( $t['label'] ); ?></span>
-							<?php if ( ! empty( $t['desc'] ) ) : ?>
-								<span class="meit-anfrage__tile-desc"><?php echo esc_html( $t['desc'] ); ?></span>
-							<?php endif; ?>
-						</label>
-					<?php endforeach; ?>
-				</div>
-				<p class="meit-anfrage__err" id="<?php echo $id( 'err-thema' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="thema" hidden></p>
-			</fieldset>
-
-			<fieldset class="meit-anfrage__step" data-af-step="2">
-				<legend class="meit-anfrage__legend"><?php esc_html_e( 'Ihre Situation', 'meit' ); ?></legend>
-
-				<div class="meit-anfrage__row" role="radiogroup" aria-labelledby="<?php echo $id( 'wer' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" aria-describedby="<?php echo $id( 'err-wer' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-					<p class="meit-anfrage__label" id="<?php echo $id( 'wer' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Für wen?', 'meit' ); ?></p>
-					<div class="meit-anfrage__pills">
-						<?php foreach ( $choices['wer'] as $v => $l ) : ?>
-							<label class="meit-anfrage__pill"><input type="radio" name="wer" value="<?php echo esc_attr( $v ); ?>" required> <span><?php echo esc_html( $l ); ?></span></label>
-						<?php endforeach; ?>
-					</div>
-					<p class="meit-anfrage__err" id="<?php echo $id( 'err-wer' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="wer" hidden></p>
-				</div>
-
-				<div class="meit-anfrage__row" role="radiogroup" aria-labelledby="<?php echo $id( 'groesse' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-size>
-					<p class="meit-anfrage__label" id="<?php echo $id( 'groesse' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Wie viele Arbeitsplätze?', 'meit' ); ?> <span class="meit-anfrage__opt"><?php esc_html_e( '(freiwillig)', 'meit' ); ?></span></p>
-					<div class="meit-anfrage__pills">
-						<?php foreach ( $choices['groesse'] as $v => $l ) : ?>
-							<label class="meit-anfrage__pill"><input type="radio" name="groesse" value="<?php echo esc_attr( $v ); ?>"> <span><?php echo esc_html( $l ); ?></span></label>
-						<?php endforeach; ?>
-					</div>
-				</div>
-
-				<div class="meit-anfrage__row" role="radiogroup" aria-labelledby="<?php echo $id( 'eile' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" aria-describedby="<?php echo $id( 'err-eile' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-					<p class="meit-anfrage__label" id="<?php echo $id( 'eile' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Wie dringend ist es?', 'meit' ); ?></p>
-					<div class="meit-anfrage__pills meit-anfrage__pills--wide">
-						<?php foreach ( $choices['eile'] as $v => $l ) : ?>
-							<label class="meit-anfrage__pill meit-anfrage__pill--<?php echo esc_attr( $v ); ?>"><input type="radio" name="eile" value="<?php echo esc_attr( $v ); ?>" required> <span><strong><?php echo esc_html( $l[0] ); ?></strong> <small><?php echo esc_html( $l[1] ); ?></small></span></label>
-						<?php endforeach; ?>
-					</div>
-					<p class="meit-anfrage__err" id="<?php echo $id( 'err-eile' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="eile" hidden></p>
-				</div>
-
-				<div class="meit-anfrage__urgent" data-af-urgent hidden>
-					<span class="meit-anfrage__urgent-icon" aria-hidden="true"><?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-					<div>
-						<p><strong><?php esc_html_e( 'Steht etwas still? Anrufen ist am schnellsten.', 'meit' ); ?></strong> <?php echo meit_open_status( 'meit-anfrage__open' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
-						<p class="meit-anfrage__urgent-links">
-							<a class="meit-anfrage__call" href="<?php echo esc_url( $phone_url ); ?>"><?php echo esc_html( $phone ); ?></a>
-							<?php if ( $remote ) : ?>
-								<a href="<?php echo esc_url( $remote ); ?>" rel="noopener"><?php esc_html_e( 'Fernwartung starten', 'meit' ); ?></a>
-							<?php endif; ?>
-						</p>
-						<p class="meit-anfrage__urgent-note"><?php esc_html_e( 'Sie können die Anfrage trotzdem schicken. Dann haben wir alle Details gleich vor uns.', 'meit' ); ?></p>
-					</div>
-				</div>
-
+			<div class="meit-anfrage__grid">
 				<div class="meit-anfrage__field">
-					<label for="<?php echo $id( 'nachricht' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Ihre Nachricht', 'meit' ); ?> <span class="meit-anfrage__opt"><?php esc_html_e( '(freiwillig)', 'meit' ); ?></span></label>
-					<textarea id="<?php echo $id( 'nachricht' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" name="nachricht" rows="4" maxlength="3000" placeholder="<?php esc_attr_e( 'z. B. „Server seit heute früh sehr langsam“ oder „Angebot für 8 neue Laptops mit Microsoft 365“', 'meit' ); ?>" data-af-message></textarea>
+					<label for="<?php echo $id( 'name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Name', 'meit' ); ?></label>
+					<input id="<?php echo $id( 'name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="text" name="name" autocomplete="name" maxlength="80" required aria-describedby="<?php echo $id( 'err-name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
+					<p class="meit-anfrage__err" id="<?php echo $id( 'err-name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="name" hidden></p>
 				</div>
-			</fieldset>
-
-			<fieldset class="meit-anfrage__step" data-af-step="3">
-				<legend class="meit-anfrage__legend"><?php esc_html_e( 'Wie erreichen wir Sie?', 'meit' ); ?></legend>
-				<div class="meit-anfrage__grid">
-					<div class="meit-anfrage__field">
-						<label for="<?php echo $id( 'name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Name', 'meit' ); ?></label>
-						<input id="<?php echo $id( 'name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="text" name="name" autocomplete="name" maxlength="80" required aria-describedby="<?php echo $id( 'err-name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-						<p class="meit-anfrage__err" id="<?php echo $id( 'err-name' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="name" hidden></p>
-					</div>
-					<div class="meit-anfrage__field" data-af-company>
-						<label for="<?php echo $id( 'firma' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Firma oder Ordination', 'meit' ); ?> <span class="meit-anfrage__opt"><?php esc_html_e( '(freiwillig)', 'meit' ); ?></span></label>
-						<input id="<?php echo $id( 'firma' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="text" name="firma" autocomplete="organization" maxlength="120">
-					</div>
-					<div class="meit-anfrage__field">
-						<label for="<?php echo $id( 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'E-Mail', 'meit' ); ?></label>
-						<input id="<?php echo $id( 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="<?php echo $id( 'err-email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-						<p class="meit-anfrage__err" id="<?php echo $id( 'err-email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="email" hidden></p>
-					</div>
-					<div class="meit-anfrage__field">
-						<label for="<?php echo $id( 'tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Telefon', 'meit' ); ?> <span class="meit-anfrage__opt" data-af-tel-opt><?php esc_html_e( '(freiwillig)', 'meit' ); ?></span></label>
-						<input id="<?php echo $id( 'tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="tel" name="tel" autocomplete="tel" maxlength="30" aria-describedby="<?php echo $id( 'err-tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-						<p class="meit-anfrage__err" id="<?php echo $id( 'err-tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="tel" hidden></p>
-					</div>
+				<div class="meit-anfrage__field">
+					<label for="<?php echo $id( 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'E-Mail', 'meit' ); ?></label>
+					<input id="<?php echo $id( 'email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="<?php echo $id( 'err-email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
+					<p class="meit-anfrage__err" id="<?php echo $id( 'err-email' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="email" hidden></p>
 				</div>
-
-				<div class="meit-anfrage__row" role="radiogroup" aria-labelledby="<?php echo $id( 'weg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-					<p class="meit-anfrage__label" id="<?php echo $id( 'weg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Wie sollen wir uns melden?', 'meit' ); ?></p>
-					<div class="meit-anfrage__pills">
-						<?php foreach ( $choices['weg'] as $v => $l ) : ?>
-							<label class="meit-anfrage__pill"><input type="radio" name="weg" value="<?php echo esc_attr( $v ); ?>"<?php checked( 'email', $v ); ?>> <span><?php echo esc_html( $l ); ?></span></label>
-						<?php endforeach; ?>
-					</div>
+				<div class="meit-anfrage__field">
+					<label for="<?php echo $id( 'tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Telefon', 'meit' ); ?> <span class="meit-anfrage__opt"><?php esc_html_e( '(freiwillig)', 'meit' ); ?></span></label>
+					<input id="<?php echo $id( 'tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="tel" name="tel" autocomplete="tel" maxlength="30" aria-describedby="<?php echo $id( 'err-tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
+					<p class="meit-anfrage__err" id="<?php echo $id( 'err-tel' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="tel" hidden></p>
 				</div>
+				<div class="meit-anfrage__field">
+					<label for="<?php echo $id( 'firma' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Firma oder Ordination', 'meit' ); ?> <span class="meit-anfrage__opt"><?php esc_html_e( '(freiwillig)', 'meit' ); ?></span></label>
+					<input id="<?php echo $id( 'firma' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" type="text" name="firma" autocomplete="organization" maxlength="120">
+				</div>
+			</div>
 
-				<label class="meit-anfrage__consent">
-					<input type="checkbox" name="consent" value="1" required aria-describedby="<?php echo $id( 'err-consent' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
-					<span>
-						<?php esc_html_e( 'Ich bin einverstanden, dass ME-IT meine Angaben zur Bearbeitung dieser Anfrage verwendet.', 'meit' ); ?>
-						<?php if ( $privacy ) : ?>
-							<a href="<?php echo esc_url( $privacy ); ?>"><?php esc_html_e( 'Datenschutz', 'meit' ); ?></a>
+			<div class="meit-anfrage__field">
+				<label for="<?php echo $id( 'thema' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Worum geht es?', 'meit' ); ?> <span class="meit-anfrage__opt"><?php esc_html_e( '(freiwillig)', 'meit' ); ?></span></label>
+				<select id="<?php echo $id( 'thema' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" name="thema[]" data-af-topic>
+					<option value=""><?php esc_html_e( 'Bitte wählen', 'meit' ); ?></option>
+					<?php foreach ( $topics as $slug => $t ) : ?>
+						<option value="<?php echo esc_attr( $slug ); ?>"<?php selected( $preset, $slug ); ?>><?php echo esc_html( $t['label'] ); ?></option>
+					<?php endforeach; ?>
+				</select>
+			</div>
+
+			<div class="meit-anfrage__field">
+				<label for="<?php echo $id( 'nachricht' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>"><?php esc_html_e( 'Ihre Nachricht', 'meit' ); ?></label>
+				<textarea id="<?php echo $id( 'nachricht' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" name="nachricht" rows="5" maxlength="3000" required aria-describedby="<?php echo $id( 'err-nachricht' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" placeholder="<?php esc_attr_e( 'z. B. „Server seit heute früh sehr langsam“ oder „Angebot für 8 neue Laptops mit Microsoft 365“', 'meit' ); ?>" data-af-message></textarea>
+				<p class="meit-anfrage__err" id="<?php echo $id( 'err-nachricht' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="nachricht" hidden></p>
+			</div>
+
+			<label class="meit-anfrage__consent">
+				<input type="checkbox" name="eile" value="heute" data-af-eile>
+				<span><?php esc_html_e( 'Es ist dringend, bei uns steht etwas still.', 'meit' ); ?></span>
+			</label>
+			<div class="meit-anfrage__urgent" data-af-urgent hidden>
+				<span class="meit-anfrage__urgent-icon" aria-hidden="true"><?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				<div>
+					<p><strong><?php esc_html_e( 'Steht etwas still? Anrufen ist am schnellsten.', 'meit' ); ?></strong> <?php echo meit_open_status( 'meit-anfrage__open' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+					<p class="meit-anfrage__urgent-links">
+						<a class="meit-anfrage__call" href="<?php echo esc_url( $phone_url ); ?>"><?php echo esc_html( $phone ); ?></a>
+						<?php if ( $remote ) : ?>
+							<a href="<?php echo esc_url( $remote ); ?>" rel="noopener"><?php esc_html_e( 'Fernwartung starten', 'meit' ); ?></a>
 						<?php endif; ?>
-					</span>
-				</label>
-				<p class="meit-anfrage__err" id="<?php echo $id( 'err-consent' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="consent" hidden></p>
-			</fieldset>
+					</p>
+					<p class="meit-anfrage__urgent-note"><?php esc_html_e( 'Sie können die Anfrage trotzdem schicken. Dann haben wir alle Details gleich vor uns.', 'meit' ); ?></p>
+				</div>
+			</div>
+
+			<label class="meit-anfrage__consent">
+				<input type="checkbox" name="consent" value="1" required aria-describedby="<?php echo $id( 'err-consent' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>">
+				<span>
+					<?php esc_html_e( 'Ich bin einverstanden, dass ME-IT meine Angaben zur Bearbeitung dieser Anfrage verwendet.', 'meit' ); ?>
+					<?php if ( $privacy ) : ?>
+						<a href="<?php echo esc_url( $privacy ); ?>"><?php esc_html_e( 'Datenschutz', 'meit' ); ?></a>
+					<?php endif; ?>
+				</span>
+			</label>
+			<p class="meit-anfrage__err" id="<?php echo $id( 'err-consent' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>" data-af-err="consent" hidden></p>
 
 			<?php if ( function_exists( 'meit_turnstile_active' ) && meit_turnstile_active() ) : ?>
 				<div class="meit-anfrage__ts" data-af-ts></div>
@@ -390,8 +335,6 @@ function meit_render_anfrage( $a = array() ) {
 			<p class="meit-anfrage__alert" role="alert" data-af-alert hidden></p>
 
 			<div class="meit-anfrage__nav">
-				<button type="button" class="btn btn--ghost meit-anfrage__back" data-af-back><?php esc_html_e( 'Zurück', 'meit' ); ?></button>
-				<button type="button" class="btn btn--primary meit-anfrage__next" data-af-next><?php esc_html_e( 'Weiter', 'meit' ); ?> <?php echo meit_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 				<button type="submit" class="btn btn--primary meit-anfrage__send" data-af-send><?php esc_html_e( 'Anfrage senden', 'meit' ); ?> <?php echo meit_icon( 'send' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 			</div>
 			<p class="meit-anfrage__fineprint">
@@ -458,7 +401,6 @@ function meit_anfrage_handle( array $in ) {
 	$groesse = $get( 'groesse', $choices['groesse'] );
 	$eile    = $get( 'eile', $choices['eile'] );
 	$weg     = $get( 'weg', $choices['weg'] );
-	$weg     = $weg ? $weg : 'email';
 	$name    = mb_substr( sanitize_text_field( meit_scalar( isset( $in['name'] ) ? $in['name'] : '' ) ), 0, 80 );
 	$firma   = mb_substr( sanitize_text_field( meit_scalar( isset( $in['firma'] ) ? $in['firma'] : '' ) ), 0, 120 );
 	$email   = sanitize_email( meit_scalar( isset( $in['email'] ) ? $in['email'] : '' ) );
@@ -467,15 +409,6 @@ function meit_anfrage_handle( array $in ) {
 	$consent = ! empty( $in['consent'] ) && is_scalar( $in['consent'] ) && '0' !== (string) $in['consent'] && 'false' !== (string) $in['consent'];
 
 	$errors = array();
-	if ( ! $picked ) {
-		$errors['thema'] = 'Bitte wählen Sie mindestens ein Thema oder „Etwas anderes“.';
-	}
-	if ( ! $wer ) {
-		$errors['wer'] = 'Bitte wählen Sie, für wen die Anfrage ist.';
-	}
-	if ( ! $eile ) {
-		$errors['eile'] = 'Bitte sagen Sie uns, wie dringend es ist.';
-	}
 	if ( mb_strlen( $name ) < 2 ) {
 		$errors['name'] = 'Bitte geben Sie Ihren Namen an.';
 	}
@@ -490,6 +423,10 @@ function meit_anfrage_handle( array $in ) {
 	}
 	if ( ! $consent ) {
 		$errors['consent'] = 'Bitte bestätigen Sie die Einwilligung.';
+	}
+	// „wer“ gab es nur im früheren Formular, dort war die Nachricht freiwillig.
+	if ( ! $wer && mb_strlen( trim( $text ) ) < 3 ) {
+		$errors['nachricht'] = 'Bitte schreiben Sie uns kurz, worum es geht.';
 	}
 	if ( preg_match_all( '#https?://#i', $text ) > 3 ) {
 		$errors['nachricht'] = 'Bitte schicken Sie höchstens drei Links mit.';
@@ -523,8 +460,8 @@ function meit_anfrage_handle( array $in ) {
 		);
 	}
 
-	$wer_text = $choices['wer'][ $wer ] . ( $groesse && 'privat' !== $wer ? ' (' . $choices['groesse'][ $groesse ] . ' Arbeitsplätze)' : '' );
-	$eile_txt = $choices['eile'][ $eile ][0] . ' – ' . $choices['eile'][ $eile ][1];
+	$wer_text = ! $wer ? '' : $choices['wer'][ $wer ] . ( $groesse && 'privat' !== $wer ? ' (' . $choices['groesse'][ $groesse ] . ' Arbeitsplätze)' : '' );
+	$eile_txt = ! $eile ? '' : $choices['eile'][ $eile ][0] . ' – ' . $choices['eile'][ $eile ][1];
 	$page     = isset( $in['page'] ) ? esc_url_raw( meit_scalar( $in['page'] ) ) : '';
 	if ( $page && strtolower( (string) wp_parse_url( $page, PHP_URL_HOST ) ) !== strtolower( (string) wp_parse_url( home_url(), PHP_URL_HOST ) ) ) {
 		$page = '';
@@ -533,9 +470,13 @@ function meit_anfrage_handle( array $in ) {
 	$lines   = array();
 	$lines[] = 'Neue Anfrage über die Website';
 	$lines[] = '';
-	$lines[] = 'Thema: ' . implode( ', ', $picked );
-	$lines[] = 'Für: ' . $wer_text;
-	$lines[] = 'Dringlichkeit: ' . $eile_txt;
+	$lines[] = 'Thema: ' . ( $picked ? implode( ', ', $picked ) : '–' );
+	if ( $wer_text ) {
+		$lines[] = 'Für: ' . $wer_text;
+	}
+	if ( $eile_txt ) {
+		$lines[] = 'Dringlichkeit: ' . $eile_txt;
+	}
 	$lines[] = '';
 	$lines[] = 'Nachricht:';
 	$lines[] = '' !== $text ? $text : '–';
@@ -546,7 +487,9 @@ function meit_anfrage_handle( array $in ) {
 	}
 	$lines[] = 'E-Mail: ' . $email;
 	$lines[] = 'Telefon: ' . ( '' !== $tel ? $tel : '–' );
-	$lines[] = 'Bitte melden per: ' . $choices['weg'][ $weg ];
+	if ( $weg ) {
+		$lines[] = 'Bitte melden per: ' . $choices['weg'][ $weg ];
+	}
 	$lines[] = '';
 	if ( $page ) {
 		$lines[] = 'Gesendet von: ' . $page;
@@ -560,7 +503,7 @@ function meit_anfrage_handle( array $in ) {
 	$subject = sprintf(
 		'%sAnfrage: %s – %s',
 		'heute' === $eile ? '[Dringend] ' : '',
-		implode( ', ', $picked ),
+		$picked ? implode( ', ', $picked ) : 'Kontaktformular',
 		'' !== $firma && 'privat' !== $wer ? $firma : $name
 	);
 	$headers = array(
@@ -588,7 +531,9 @@ function meit_anfrage_handle( array $in ) {
 		),
 		'next'   => 'telefon' === $weg
 			? sprintf( 'Wir rufen Sie innerhalb der Öffnungszeiten unter %s zurück.', $tel )
-			: sprintf( 'Wir melden uns innerhalb der Öffnungszeiten per E-Mail an %s.', $email ),
+			: ( '' !== $tel
+				? sprintf( 'Wir melden uns innerhalb der Öffnungszeiten telefonisch unter %1$s oder per E-Mail an %2$s.', $tel, $email )
+				: sprintf( 'Wir melden uns innerhalb der Öffnungszeiten per E-Mail an %s.', $email ) ),
 	);
 }
 

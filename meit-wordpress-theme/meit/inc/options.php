@@ -73,7 +73,7 @@ function meit_defaults() {
 		'closed_dates'   => '', // Bis 2.52.0; seither ME-IT Baukasten → Urlaub & Feiertage (inc/schliesstage.php).
 		'hero_video'     => 0,
 		'logo_video'     => 0,
-		'hero_card'      => 'linien',
+		'hero_card'      => 'check',
 		'og_image'       => '',
 	);
 }
@@ -350,11 +350,11 @@ add_action(
 			'meit_form_engine',
 			array(
 				'label'       => __( 'Kontaktformular', 'meit' ),
-				'description' => __( 'Der Anfrage-Assistent ist eingebaut (kein Plugin nötig): drei kurze Schritte, die Anfrage kommt per E-Mail an die Firmenadresse. Contact Form 7 nur wählen, wenn das Plugin schon eingerichtet ist.', 'meit' ),
+				'description' => __( 'Das Kontaktformular ist eingebaut (kein Plugin nötig): Name, E-Mail und Nachricht auf einen Blick, die Anfrage kommt per E-Mail an die Firmenadresse. Contact Form 7 nur wählen, wenn das Plugin schon eingerichtet ist.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(
-					'meit' => __( 'ME-IT Anfrage-Assistent (empfohlen)', 'meit' ),
+					'meit' => __( 'ME-IT Kontaktformular (empfohlen)', 'meit' ),
 					'cf7'  => __( 'Contact Form 7 (Plugin)', 'meit' ),
 				),
 			)

@@ -1099,8 +1099,8 @@
 			);
 		});
 
-	dynamicBlock('meit/anfrage', 'Anfrage-Assistent', 'email-alt',
-		'Kontaktformular in drei kurzen Schritten (Thema, Situation, Kontakt). Die Anfrage kommt per E-Mail an die Firmenadresse – ohne Plugin.',
+	dynamicBlock('meit/anfrage', 'Kontaktformular (Anfrage)', 'email-alt',
+		'Kontaktformular mit Name, E-Mail und Nachricht, dazu freiwillig Telefon, Firma und Thema. Die Anfrage kommt per E-Mail an die Firmenadresse – ohne Plugin.',
 		{
 			title: { type: 'string', default: '' },
 			intro: { type: 'string', default: '' },

@@ -39,7 +39,7 @@
  * - inc/werkzeuge.php    Werkzeug-Vitrine: alle Selbsttests als Kacheln mit Live-Vorschau (Block)
  * - inc/szene.php        Szene: animierte Grafik je Leistung, Schritt für Schritt (Block)
  * - inc/geraet.php       Gerät im Detail: zerlegt sich beim Scrollen in seine Bauteile (Block)
- * - inc/anfrage.php      Anfrage-Assistent: Kontaktformular in drei Schritten (Block, ohne Plugin)
+ * - inc/anfrage.php      Kontaktformular mit Name, E-Mail und Nachricht (Block, ohne Plugin)
  * - inc/cloudflare.php   Spam-Schutz mit Cloudflare Turnstile, echte Besucher-IP hinter Cloudflare
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
  *
@@ -48,7 +48,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.55.1' );
+define( 'MEIT_VERSION', '2.56.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
