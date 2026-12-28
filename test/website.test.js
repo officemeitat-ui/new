@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os'
 import { join, relative, sep } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { adresseVon, baue, bewertungsLink, dateiVon, googleBewertung, einstellungenPhp, feinsatz, fragenAus, htaccessFuer, leseSeite, nurText, QUELLE, vorschauServer } from '../scripts/website.js'
+import { adresseVon, baue, bewertungsLink, cssTeile, dateiVon, googleBewertung, einstellungenPhp, feinsatz, fragenAus, htaccessFuer, leseSeite, nurText, QUELLE, vorschauServer } from '../scripts/website.js'
 import { reihenfolge, websiteZugang, zielPruefen } from '../scripts/website-hochladen.js'
 import { karteHtml, qrPng, qrRaster, qrSvg } from '../scripts/website-bewertung.js'
 import { MARKE as APP_MARKE } from '../scripts/htaccess.js'
@@ -71,11 +71,19 @@ test('Website: jede Seite mit Titel, Beschreibung, einer h1, Sprache und passend
 test('Website: keine fremden Quellen, kein Skript, kein style-Attribut, Bilder mit Maßen und alt', () => {
   for (const { url } of ergebnis.seiten) {
     const h = html(url)
-    assert.doesNotMatch(h, /<script(?![^>]*application\/ld\+json)/, `${url}: Skript`)
+    // erlaubt: Daten für Suchmaschinen und die Regeln zum Vorladen eigener Seiten (beides kein JavaScript)
+    assert.doesNotMatch(h, /<script(?! type="(application\/ld\+json|speculationrules)")/, `${url}: Skript`)
+    const regeln = [...h.matchAll(/<script type="speculationrules">([\s\S]*?)<\/script>/g)]
+    assert.equal(regeln.length, 1, `${url}: Vorlade-Regeln`)
+    const r = JSON.parse(regeln[0][1])
+    assert.deepEqual(Object.keys(r), ['prerender'], url)
+    assert.equal(r.prerender[0].eagerness, 'moderate')
+    // nur eigene Seiten, nie das Formular-Skript, den privaten Ordner oder die Weiterleitung zu Google
+    assert.deepEqual(r.prerender[0].where.and[1].not.href_matches, ['/anfrage.php', '/privat/*', '/bewertung/*'])
     assert.doesNotMatch(h, /\sstyle="/, `${url}: style-Attribut (CSP)`)
     assert.doesNotMatch(h, /\s(src|srcset)="(https?:)?\/\//, `${url}: fremde Quelle`)
     assert.doesNotMatch(h, /<link[^>]+href="https?:\/\/(?!www\.cleanos\.at)/, `${url}: fremdes Stylesheet/Font`)
-    assert.doesNotMatch(h.replace(/<style>[\s\S]*?<\/style>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g, ''), /\{\{|\}\}|<bild\s/, `${url}: Platzhalter nicht ersetzt`)
+    assert.doesNotMatch(h.replace(/<style>[\s\S]*?<\/style>|<script type="(application\/ld\+json|speculationrules)">[\s\S]*?<\/script>/g, ''), /\{\{|\}\}|<bild\s/, `${url}: Platzhalter nicht ersetzt`)
     for (const img of h.match(/<img [^>]+>/g) || []) {
       assert.match(img, / width="\d+" height="\d+"/, `${url}: ${img}`)
       assert.match(img, / alt="/, `${url}: ${img}`)
@@ -314,15 +322,64 @@ test('Website: Kopffoto am Handy hochkant als quadratischer Ausschnitt, gleicher
   assert.doesNotMatch(html('/'), /class="fokus-/)
 })
 
-test('Website: CSP erlaubt genau das eingebettete Stylesheet (Hash stimmt)', () => {
+test('Website: Übergänge nur ohne „Bewegung reduzieren“, Leseleiste nur in Artikeln', () => {
+  // Blöcke @media (prefers-reduced-motion:no-preference){…} herausnehmen; im Rest darf keine Bewegung stehen.
+  // (::details-content fängt die Regel *::before im reduce-Block nicht ein, darum muss das hier stimmen.)
+  const ohneBewegung = (css) => {
+    let aus = ''
+    let i = 0
+    const marke = '@media(prefers-reduced-motion:no-preference){'
+    while (i < css.length) {
+      const j = css.indexOf(marke, i)
+      if (j < 0) { aus += css.slice(i); break }
+      aus += css.slice(i, j)
+      let tiefe = 1
+      let k = j + marke.length
+      for (; k < css.length && tiefe; k++) tiefe += css[k] === '{' ? 1 : css[k] === '}' ? -1 : 0
+      i = k
+    }
+    return aus
+  }
+  for (const { url } of ergebnis.seiten) {
+    const css = /<style>([\s\S]*?)<\/style>/.exec(html(url))[1]
+    const rest = ohneBewegung(css)
+    assert.match(css, /@view-transition\{navigation:auto\}/, `${url}: Seitenwechsel`)
+    assert.doesNotMatch(rest, /@view-transition|view-transition-name|::view-transition/, `${url}: Seitenwechsel außerhalb`)
+    assert.doesNotMatch(rest, /::details-content\{[^}]*transition/, `${url}: Aufklappen außerhalb`)
+    assert.doesNotMatch(rest, /animation:abdunkeln/, `${url}: Abdunkeln außerhalb`)
+    const artikel = url.startsWith('/ratgeber/') && url !== '/ratgeber/'
+    assert.equal(html(url).includes('class="leise stand"'), artikel, `${url}: Stand-Zeile`)
+    assert.equal(css.includes('animation-timeline:scroll(root)'), artikel, `${url}: Leseleiste`)
+  }
+})
+
+test('Website: CSP erlaubt genau die eingebetteten Stylesheets (Hash je Seite), jede Seite nur mit dem CSS, das sie braucht', () => {
   const ht = readFileSync(join(ziel, '.htaccess'), 'utf8')
-  const css = html('/').match(/<style>([\s\S]*?)<\/style>/)[1]
-  const hash = `sha256-${createHash('sha256').update(css).digest('base64')}`
-  assert.ok(ht.includes(`style-src '${hash}'`), 'Hash in .htaccess passt nicht zum CSS')
+  const erlaubt = ht.match(/style-src ([^;"]+)/)[1].trim().split(/\s+/).map((h) => h.replace(/'/g, ''))
+  const css = (url) => html(url).match(/<style>([\s\S]*?)<\/style>/)[1]
+  const benutzt = new Set()
+  for (const { url } of ergebnis.seiten) {
+    const hash = `sha256-${createHash('sha256').update(css(url)).digest('base64')}`
+    assert.ok(erlaubt.includes(hash), `${url}: Hash fehlt in der .htaccess`)
+    benutzt.add(hash)
+  }
+  assert.equal(erlaubt.length, benutzt.size, 'keine Hashes für CSS, das keine Seite hat')
   assert.match(ht, /default-src 'none'/)
   assert.match(ht, /form-action 'self'/)
-  // Alle Seiten haben dasselbe CSS (ein Hash für alle)
-  for (const { url } of ergebnis.seiten) assert.equal(html(url).match(/<style>([\s\S]*?)<\/style>/)[1], css, url)
+  // Skripte: nur die Vorlade-Regeln, kein JavaScript (kein 'self', kein Hash, kein 'unsafe-inline')
+  assert.match(ht, /script-src 'inline-speculation-rules';/)
+  // Blöcke nur, wo sie gebraucht werden
+  assert.match(css('/kontakt/'), /\.formular\{display/)
+  assert.doesNotMatch(css('/ratgeber/reinigungsarten/'), /\.formular\{display|\.person\{background|\.gruenbox\{position/)
+  assert.match(css('/'), /\.gruenbox\{position/)
+  assert.doesNotMatch(css('/'), /\.person\{background/)
+  assert.match(css('/unternehmen/'), /\.person\{background/)
+  assert.match(css('/ratgeber/reinigungsqualitaet/'), /\.tabelle\{/)
+  // alles, was immer gebraucht wird, steht überall (Kopf, Menü, Fuß)
+  for (const { url } of ergebnis.seiten) assert.match(css(url), /\.menue[^{]*\{[\s\S]*\.fuss-leiste\{/, url)
+  // eine Regel, die keine Klasse des Blocks braucht, bricht den Bau ab
+  assert.throws(() => cssTeile('a{color:red}/* nur mit: .team */.team{x:1}.person{y:2}/* ende */'), /\.person/)
+  assert.equal(cssTeile('a{}/* nur mit: .team .person */.team{}@media (max-width: 9px){.person{}}/* ende */b{}').length, 3)
 })
 
 test('Website: .htaccess leitet alte WordPress-Adressen weiter, nur für die eigene Domain', () => {

@@ -6,7 +6,9 @@
    „Wir freuen uns, von Ihnen zu hören!“. Schrift Open Sans (selbst ausgeliefert, nichts von Google).
    Lesbarkeit: Text mindestens 4,5:1 – deshalb dunkle Schrift auf den grünen Knöpfen, ein etwas
    kräftigeres Blau im Band und ein dunkleres Grün für Überschriften auf Weiß.
-   Keine style="…"-Attribute im HTML: Die CSP erlaubt nur dieses eine eingebettete Stylesheet. */
+   Keine style="…"-Attribute im HTML: Die CSP erlaubt nur die eingebetteten Stylesheets.
+   Blöcke „/* nur mit: .klasse */ … /* ende */“ kommen nur in Seiten, in denen eine dieser Klassen vorkommt
+   (der Bau prüft, dass jede Regel darin eine davon braucht). */
 
 @font-face { font-family: 'Open Sans'; src: url({{schrift:open-sans.woff2}}) format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
 /* Ersatzschrift mit den Maßen von Open Sans: kein Springen, wenn die Schrift nachlädt */
@@ -32,6 +34,7 @@
   --rand: 5px;
   --karte: 4px;
   --schatten: 0 2px 6px rgb(0 0 0 / 0.08), 0 12px 28px rgb(0 0 0 / 0.14);
+  --weich: cubic-bezier(0.2, 0.7, 0.2, 1);
   --breite: 75rem;
   --seitenrand: max(1.25rem, calc((100% - var(--breite)) / 2 + 1.25rem));
   --schrift: 'Open Sans', 'Open Sans Ersatz', Arial, sans-serif;
@@ -105,7 +108,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .menue nav a:not(.knopf):hover, .menue nav a[aria-current], .gruppe > :hover, .gruppe > .aktiv { color: var(--blau); }
 /* aufklappbare Gruppen (Leistungen, Einsatzgebiet): Pfeil dreht beim Öffnen */
 .gruppe > summary { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-.gruppe > summary::after { content: ''; width: 0.5rem; height: 0.5rem; margin: 0 0.4rem 0.3rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gruppe > summary::after { content: ''; width: 0.5rem; height: 0.5rem; margin: 0 0.4rem 0.3rem; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s var(--weich), margin 0.3s var(--weich); }
 .gruppe[open] > summary::after { transform: rotate(225deg); margin-bottom: -0.2rem; }
 .gruppe a { padding: 0.6rem 0 0.6rem 1rem; font-weight: 400; font-size: 0.98rem; }
 .menue nav .knopf { margin-top: 1.25rem; width: 100%; padding-inline: 0.5rem; }
@@ -161,6 +164,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .haken svg { width: 1.35rem; height: 1.35rem; margin-top: 0.15rem; color: var(--gruen-dunkel); }
 
 /* Start: grüner Kasten mit den Leistungen, halb über dem Foto */
+/* nur mit: .start-leistungen .gruenbox .ueber-karte .text-karte .strich .siegel-reihe */
 .start-leistungen { padding: 0 0 clamp(3rem, 2rem + 4vw, 5rem); }
 .gruenbox { position: relative; margin-top: -7rem; background: rgb(161 200 84 / 0.6); padding: clamp(1rem, 0.5rem + 2vw, 2.25rem); box-shadow: 0 10px 30px rgb(0 0 0 / 0.12); }
 
@@ -181,14 +185,17 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
   .ueber-karte > picture { margin: -1.5rem 1.25rem 0; }
   .ueber-karte > picture img { aspect-ratio: 3 / 2; }
 }
+/* ende */
 
 /* Zahlen */
+/* nur mit: .zahlen */
 .zahlen { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; }
 .zahlen div { display: flex; flex-direction: column; background: #fff; border-top: 4px solid var(--gruen); border-radius: var(--karte); padding: 1.1rem 1.25rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
 .zahlen dt { color: var(--leise); font-size: 0.95rem; }
 .zahlen dd { margin: 0; order: -1; font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); font-weight: 700; color: var(--blau); line-height: 1.25; }
 @media (max-width: 960px) { .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .zahlen { grid-template-columns: 1fr; } }
+/* ende */
 
 /* Karten */
 .raster { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
@@ -197,6 +204,7 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 /* zwei Spalten (Tablet) und eine Karte bleibt übrig: die steht mittig darunter, nicht allein links */
 @media (min-width: 672px) and (max-width: 999px) { .raster.drei > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.75rem); } }
 @media (min-width: 544px) and (max-width: 807px) { .team > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.75rem); } }
+/* nur mit: .karte */
 .karte { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--karte); overflow: hidden; box-shadow: 0 3px 12px rgb(0 0 0 / 0.14); transition: box-shadow 0.15s; }
 .karte:hover { box-shadow: 0 10px 28px rgb(0 0 0 / 0.22); }
 .karte img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; background: var(--grau); }
@@ -208,14 +216,18 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .karte .mehr svg { width: 1.1em; height: 1.1em; transition: transform 0.15s; }
 .karte:hover .mehr svg { transform: translateX(3px); }
 .karte:has(.mehr:focus-visible) { outline: 3px solid var(--blau); outline-offset: 2px; }
+/* ende */
+/* nur mit: .kachel */
 .kachel { background: #fff; border-top: 4px solid var(--gruen); border-radius: var(--karte); padding: 1.35rem; box-shadow: 0 2px 10px rgb(0 0 0 / 0.07); }
 .kachel h3 { display: flex; gap: 0.6rem; align-items: center; }
 .kachel h3 svg { width: 1.6rem; height: 1.6rem; color: var(--blau); }
 .kachel p:last-child, .kachel ul:last-child { margin-bottom: 0; }
 .blau .kachel { background: rgb(255 255 255 / 0.09); border-top-color: var(--gruen); box-shadow: none; }
 .blau .kachel h3 svg { color: var(--gruen); }
+/* ende */
 
 /* Zweispaltig mit Bild: grüne Überschrift mit Strich wie bisher */
+/* nur mit: .zwei */
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; }
 .zwei + .zwei { margin-top: clamp(2.5rem, 2rem + 3vw, 5rem); }
 .zwei.umgekehrt > :first-child { order: 2; }
@@ -223,8 +235,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .zwei h2::after { content: ''; display: block; width: 6rem; height: 2px; margin-top: 0.8rem; background: var(--gruen); }
 .zwei picture img { border-radius: var(--karte); aspect-ratio: 3 / 2; object-fit: cover; width: 100%; box-shadow: var(--schatten); background: var(--grau); }
 @media (max-width: 860px) { .zwei { grid-template-columns: 1fr; } .zwei.umgekehrt > :first-child { order: 0; } .zwei > div { max-width: 42rem; } }
+/* ende */
 
 /* Ablauf */
+/* nur mit: .schritte */
 .schritte { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; counter-reset: s; }
 .schritte li { counter-increment: s; background: #fff; border-radius: var(--karte); padding: 1.35rem; box-shadow: 0 2px 10px rgb(0 0 0 / 0.07); }
 .schritte li::before { content: counter(s); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--gruen); color: var(--nacht); font-weight: 700; margin-bottom: 0.8rem; }
@@ -235,8 +249,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
   .schritte li::before { grid-row: span 2; margin: 0; }
   .schritte h3 { margin: 0.4rem 0 0.3rem; }
 }
+/* ende */
 
 /* Leistungsliste */
+/* nur mit: .liste */
 .liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; list-style: none; padding: 0; }
 /* genau vier Punkte: zwei mal zwei statt drei und einer allein */
 @media (min-width: 700px) { .liste:has(> li:last-child:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -246,9 +262,13 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .liste li > a { display: block; color: inherit; text-decoration: none; }
 .liste li > a:hover strong { text-decoration: underline; }
 .liste li:has(> a:hover) { box-shadow: 0 6px 18px rgb(0 0 0 / 0.12); }
+/* ende */
 /* Orte und Gebiete */
+/* nur mit: .orte */
 .orte { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .orte li { background: #fff; border: 1px solid var(--linie); border-left: 4px solid var(--gruen); border-radius: var(--rand); padding: 0.45rem 0.85rem; font-weight: 600; }
+/* ende */
+/* nur mit: .gebiete .region */
 .gebiete { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .gebiete a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.65rem 1.15rem; background: #fff; border-radius: var(--rand); box-shadow: 0 2px 8px rgb(0 0 0 / 0.08); font-weight: 700; text-decoration: none; }
 .gebiete a:hover { box-shadow: 0 6px 18px rgb(0 0 0 / 0.14); }
@@ -259,13 +279,23 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .region:hover { box-shadow: 0 8px 22px rgb(0 0 0 / 0.14); }
 .region:has(a:focus-visible) { outline: 3px solid var(--blau); outline-offset: 2px; }
 .region p { color: var(--leise); }
+/* ende */
 /* Häufige Fragen: aufklappbar ohne JavaScript */
+/* nur mit: .fragen */
 .fragen details { background: #fff; border: 1px solid var(--linie); border-radius: var(--karte); margin-bottom: 0.75rem; }
 .fragen summary { display: block; position: relative; padding: 1rem 3rem 1rem 1.25rem; font-weight: 600; cursor: pointer; list-style: none; text-wrap: balance; }
 .fragen summary::-webkit-details-marker { display: none; }
 .fragen summary::after { content: '+'; position: absolute; top: 1.15rem; right: 1.25rem; color: var(--blau); font-weight: 700; font-size: 1.3rem; line-height: 1; }
 .fragen details[open] summary::after { content: '–'; }
 .fragen details p { margin: 0; padding: 0 1.25rem 1.1rem; }
+@media (prefers-reduced-motion: no-preference) {
+@supports selector(::details-content) {
+  .fragen details { interpolate-size: allow-keywords; }
+  .fragen details::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s var(--weich), content-visibility 0.3s allow-discrete; }
+  .fragen details[open]::details-content { block-size: auto; }
+}
+}
+/* ende */
 .text { max-width: 46rem; }
 .huelle.text.buendig { max-width: var(--breite); }
 .buendig > * { max-width: 43.5rem; }
@@ -276,24 +306,33 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .text > :first-child { margin-top: 0; }
 .text h2 { margin-top: 2.5rem; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
 .text h3 { margin-top: 1.5rem; }
+/* nur mit: .daten */
 .daten { display: grid; grid-template-columns: 13.5rem 1fr; gap: 0.4rem 1.5rem; margin: 0 0 1em; }
 .daten dt { color: var(--leise); }
 .daten dd { margin: 0; }
 @media (max-width: 560px) { .daten { grid-template-columns: 1fr; gap: 0; } .daten dt { font-size: 0.9rem; margin-top: 0.65rem; } .daten dt:first-child { margin-top: 0; } }
+/* ende */
 /* eigene Grafiken (scripts/website-grafiken.js): am Handy die schmale Fassung, nie größer als nötig */
+/* nur mit: .grafik .quelle .tabelle */
 .grafik { margin: 2rem 0; }
 .grafik img { display: block; width: 100%; height: auto; border: 1px solid var(--linie); border-radius: var(--karte); }
 .grafik figcaption, .tabelle caption { margin: 0.6rem 0; font-size: 0.95rem; color: var(--leise); text-align: left; }
 .quelle { display: block; font-size: 0.85rem; }
 @media (max-width: 640px) { .grafik img { max-width: 27rem; } }
+/* ende */
+/* nur mit: .zahlen */
 .zahlen { margin: -1rem 0 2rem; }
 .zahlen summary { cursor: pointer; color: var(--blau); font-weight: 600; }
+/* ende */
+/* nur mit: .tabelle */
 .tabelle { border-collapse: collapse; width: 100%; }
 .tabelle th, .tabelle td { padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--linie); text-align: right; }
 .tabelle th[scope=row] { text-align: left; padding-left: 0; }
+/* ende */
 .hinweis { border-left: 4px solid var(--gruen-dunkel); background: #eef6e2; padding: 1rem 1.25rem; border-radius: 0 var(--rand) var(--rand) 0; }
 
 /* Team: Name auf Blau bzw. Grün wie bisher */
+/* nur mit: .team .person */
 .team { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; }
 .person { background: #fff; border-radius: var(--karte); overflow: hidden; box-shadow: var(--schatten); display: flex; flex-direction: column; }
 .person img, .person .initialen { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
@@ -304,8 +343,10 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .person a { display: block; color: inherit; font-size: 0.85rem; line-height: 1.9; }
 .person:nth-child(even) div:not(.initialen) { background: var(--gruen); color: var(--nacht); }
 .person:nth-child(even) p { border-color: var(--blau); }
+/* ende */
 
 /* Formulare */
+/* nur mit: .formular .feld .wahl .honig .kasten .kontakt-raster .kontakt-daten */
 .formular { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
 .formular .ganz { grid-column: 1 / -1; }
 .feld label, .feld legend { display: block; font-weight: 600; margin-bottom: 0.35rem; }
@@ -329,6 +370,7 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 .kontakt-daten a, .kontakt-daten p { display: flex; gap: 0.75rem; align-items: flex-start; margin: 0; }
 .kontakt-daten svg { width: 1.35rem; height: 1.35rem; color: var(--blau); margin-top: 0.2rem; }
 @media (max-width: 860px) { .formular { grid-template-columns: 1fr; } .kontakt-raster { grid-template-columns: 1fr; } }
+/* ende */
 
 /* Ende jeder Seite: Rasenfoto, gelbe Linien, Adresse, Telefon und E-Mail wie bisher */
 .aufruf { position: relative; isolation: isolate; color: #fff; text-align: center; padding: clamp(4.5rem, 3rem + 4vw, 6.5rem) 0 clamp(3.5rem, 2.5rem + 4vw, 6rem); background: #4a6a33; }
@@ -402,3 +444,49 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 .abstand-oben { margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
 /* Der letzte Block eines Abschnitts bringt keinen eigenen Abstand mit: oben und unten gleich viel Luft */
 .huelle > :last-child, .text > :last-child, .zwei > div > :last-child, .fragen > :last-child { margin-bottom: 0; }
+
+/* Bewegung nur als Antwort auf eine Handlung: Seite wechseln, aufklappen, Menü öffnen, lesen.
+   Wo der Browser es nicht kann, bleibt alles wie bisher; bei „Bewegung reduzieren“ gibt es keine Übergänge
+   (::details-content fängt die Regel oben mit *::before nicht ein, darum stehen die Aufklapp-Übergänge in eigenen Abfragen). */
+/* Seitenwechsel ganz oben: Kopf mit Logo bleibt stehen, das Foto geht ins nächste über, das blaue Band mit
+   dem Titel wächst oder schrumpft, der Rest blendet von unten ein. Weiter unten (Foto nicht zu sehen) blendet
+   die ganze Seite ruhig über, sonst flögen Kopf und Foto von oben herein. Die Leiste unten am Handy bleibt stehen. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  html { container-type: scroll-state; }
+  @container not scroll-state(scrollable: top) {
+    .kopf { view-transition-name: kopf; }
+    .held > picture, .seitenkopf > picture { view-transition-name: foto; }
+    .held > .huelle, .seitenkopf > .huelle { view-transition-name: band; }
+  }
+  ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: var(--weich); }
+  .schnell { view-transition-name: schnell; }
+  ::view-transition-group(kopf), ::view-transition-group(schnell) { z-index: 1; }
+  ::view-transition-old(foto), ::view-transition-new(foto) { height: 100%; object-fit: cover; }
+  ::view-transition-old(root) { animation: 0.2s ease-out both ausblenden; }
+  ::view-transition-new(root) { animation: 0.45s var(--weich) both auftauchen; }
+  .menue[open] > summary { animation: abdunkeln 0.3s; }
+}
+@keyframes ausblenden { to { opacity: 0; } }
+@keyframes auftauchen { from { opacity: 0; translate: 0 1.25rem; } }
+/* Menü: Leiste fährt von rechts herein und wieder hinaus (der Rest dunkelt ab, siehe oben), Gruppen klappen weich auf */
+.menue nav { translate: 100% 0; transition: translate 0.3s var(--weich); }
+.menue[open] nav { translate: none; }
+@keyframes abdunkeln { from { background-color: transparent; } }
+@starting-style { .menue[open] nav { translate: 100% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+@supports selector(::details-content) {
+  .menue::details-content { transition: content-visibility 0.3s allow-discrete; }
+  .gruppe { interpolate-size: allow-keywords; }
+  .gruppe::details-content { block-size: 0; overflow: clip; transition: block-size 0.3s var(--weich), content-visibility 0.3s allow-discrete; }
+  .gruppe[open]::details-content { block-size: auto; }
+}
+}
+.knopf:active { translate: 0 1px; }
+/* nur mit: .stand */
+/* Ratgeber: dünne grüne Leiste oben zeigt, wie weit man gelesen hat */
+@supports (animation-timeline: scroll()) {
+  .stand::before { content: ''; position: fixed; top: 0; left: 0; z-index: 15; width: 100%; height: 4px; background: var(--gruen); transform-origin: 0 50%; animation: lesen linear both; animation-timeline: scroll(root); }
+}
+@keyframes lesen { from { transform: scaleX(0); } }
+/* ende */

@@ -28,11 +28,14 @@ Die neuen Werte stammen aus der Vorschau auf dem eigenen Rechner. Am Webspace ko
 Servers dazu; die ist bei fertigen HTML-Dateien deutlich kürzer als bei WordPress (bisher 0,4–0,9 s je Seite).
 
 Warum: Jede Seite ist eine fertige HTML-Datei (kein PHP, keine Datenbank). Das CSS steckt in der Seite
-(keine zusätzliche Anfrage), es gibt kein JavaScript und nichts von fremden Servern. Die Schrift Open Sans
+(keine zusätzliche Anfrage), und zwar nur der Teil, den die Seite braucht (16 bis 22 KB statt 27 KB für alles).
+Es gibt kein JavaScript und nichts von fremden Servern. Die Schrift Open Sans
 (eine Datei, 37 KB, Stärken 300 bis 700, auf die verwendeten Zeichen gekürzt) kommt vom eigenen Webspace statt von Google; bis sie da ist, steht der
 Text in einer gleich großen Ersatzschrift, nichts springt. Fotos kommen als AVIF bzw. WebP in passender
 Größe, unter dem sichtbaren Bereich erst beim Scrollen. Bilder und Schrift haben einen Hash im Namen und
-dürfen ein Jahr im Browser bleiben.
+dürfen ein Jahr im Browser bleiben. Zeigt man auf einen Link zu einer eigenen Seite (am Handy: Finger drauf),
+lädt der Browser sie schon im Hintergrund fertig; der Klick öffnet sie dann ohne Wartezeit (Speculation Rules
+in Chrome und Edge, ohne JavaScript; andere Browser laden ganz normal).
 
 Nebenbei: keine Cookies, kein Tracking, deshalb kein Cookie-Banner. Google Analytics (bisher über
 Site Kit) fällt weg. Wer Besucherzahlen braucht: die Statistik im Kundenbereich des Webspace oder die
@@ -47,7 +50,7 @@ Google Search Console (Bestätigung per DNS, ohne Skript auf der Seite).
 | `seiten/` | die Seiten; Dateiname = Adresse (`leistungen/winterdienst.html` → `/leistungen/winterdienst/`) |
 | `vorlage/seite.html` | Rahmen jeder Seite: Kopf, Menü, Fußzeile |
 | `vorlage/teile/` | wiederkehrende Abschnitte (Aufruf, Ablauf, „Warum Cleanos“, Formulare) |
-| `vorlage/stil.css` | Gestaltung wie die bisherige Seite (Farben, Schräge, Band, Knöpfe) |
+| `vorlage/stil.css` | Gestaltung wie die bisherige Seite (Farben, Schräge, Band, Knöpfe). Blöcke `/* nur mit: .klasse */ … /* ende */` kommen nur in Seiten, die eine der Klassen verwenden; der Bau prüft, dass jede Regel darin dazupasst |
 | `vorlage/symbole.js` | Symbole als SVG |
 | `bilder/` | fertige Bilder (AVIF, WebP, Logo als PNG) und `bilder.json`; erzeugt mit `werkzeug/bilder.py` |
 | `schrift/` | Open Sans (woff2, freie Lizenz SIL OFL, `OFL.txt`) |
@@ -309,8 +312,9 @@ schaden, Weiterleitungen nur für `cleanos.at`), sauberer ist trotzdem der eigen
 
 ## Technik
 
-- **Sicherheit** (`.htaccess`): Content-Security-Policy ohne Skripte, nur das eingebettete Stylesheet
-  (per Hash), eigene Bilder und die eigene Schrift; HTTPS erzwungen (mit HSTS), `cleanos.at` → `www.cleanos.at`,
+- **Sicherheit** (`.htaccess`): Content-Security-Policy ohne Skripte, nur die eingebetteten Stylesheets
+  (per Hash, einer je CSS-Zuschnitt), eigene Bilder und die eigene Schrift; `script-src 'inline-speculation-rules'`
+  erlaubt allein die Vorlade-Regeln (Daten, kein ausführbarer Code), alle anderen Skripte blockiert der Browser; HTTPS erzwungen (mit HSTS), `cleanos.at` → `www.cleanos.at`,
   nosniff, Referrer- und Permissions-Policy. Alte WordPress-Pfade (`/wp-admin`, `/wp-login.php`,
   `/xmlrpc.php` …) antworten mit „410 Gone“.
 - **Formular** (`anfrage.php`, PHP ab 7.4): schickt eine Text-Mail an die Empfänger aus `firma.json`,
@@ -327,3 +331,8 @@ schaden, Weiterleitungen nur für `cleanos.at`), sauberer ist trotzdem der eigen
 - **Barrierefreiheit:** echte Überschriften-Reihenfolge, „Zum Inhalt springen“, sichtbarer Fokus,
   Formularfelder mit Beschriftung, Kontrast mindestens 4,5:1 (große Überschriften 3:1), Menü ohne JavaScript (`<details>`,
   ein Tipp neben die Menüleiste schließt sie), „Bewegung reduzieren“ wird beachtet.
+- **Bewegung** (nur CSS, nur als Antwort auf eine Handlung): Beim Seitenwechsel bleibt der Kopf mit dem Logo
+  stehen, das Foto geht ins nächste über und das blaue Band mit dem Titel wächst oder schrumpft; ist man
+  weiter unten, blendet die Seite ruhig über. Fragen und Menügruppen gleiten auf, das Menü fährt von rechts
+  herein. In Ratgeber-Artikeln zeigt eine dünne grüne Leiste oben, wie weit man gelesen hat. Browser, die das
+  nicht können, zeigen alles wie bisher ohne Übergang; bei „Bewegung reduzieren“ gibt es keine Übergänge.

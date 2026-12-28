@@ -255,6 +255,60 @@ async function minimiereCss(css) {
   }
 }
 
+// ---------- Sofort-Navigation ----------
+// Speculation Rules: Zeigt jemand auf einen Link zu einer eigenen Seite (am Handy: Finger drauf), lädt der Browser
+// sie schon im Hintergrund fertig; der Klick öffnet sie dann ohne Wartezeit. Kein JavaScript: die CSP erlaubt
+// mit 'inline-speculation-rules' nur genau diese Regeln. Browser ohne Unterstützung laden ganz normal.
+export const SOFORT = {
+  prerender: [{ where: { and: [{ href_matches: '/*' }, { not: { href_matches: ['/anfrage.php', '/privat/*', '/bewertung/*'] } }] }, eagerness: 'moderate' }],
+}
+
+// ---------- CSS je Seite ----------
+// stil.css hat Blöcke „/* nur mit: .a .b */ … /* ende */“: Sie kommen nur in Seiten, in denen eine dieser
+// Klassen vorkommt (Formulare, Team, Startseiten-Kästen, Grafiken …). Die Reihenfolge bleibt wie in der Datei.
+const CSS_BLOCK = /\/\* nur mit: ([^*]+?) \*\/([\s\S]*?)\/\* ende \*\//g
+export const CSS_MARKE = '/*@css@*/'
+
+/** stil.css in Teile zerlegen: { text } immer, { wenn: [Klassen], text } nur auf passenden Seiten */
+export function cssTeile(css) {
+  const teile = []
+  let pos = 0
+  for (const m of css.matchAll(CSS_BLOCK)) {
+    const wenn = m[1].trim().split(/\s+/).map((k) => k.replace(/^\./, ''))
+    // jede Regel im Block muss eine der Klassen brauchen, sonst fehlte sie auf Seiten ohne diese Klassen
+    const ohneKommentar = m[2].replace(/\/\*[\s\S]*?\*\//g, '')
+    for (const [, sel] of ohneKommentar.matchAll(/([^{}]+)\{/g)) {
+      if (sel.trim().startsWith('@') || /^\s*(from|to|\d+%)(\s*,\s*(from|to|\d+%))*\s*$/.test(sel)) continue
+      for (const einzeln of sel.split(/,(?![^(]*\))/)) {
+        if (!wenn.some((k) => new RegExp(`\\.${k}(?![\\w-])`).test(einzeln))) throw new Error(`stil.css: „${einzeln.trim()}“ steht im Block „nur mit: ${m[1].trim()}“, braucht aber keine dieser Klassen`)
+      }
+    }
+    teile.push({ text: css.slice(pos, m.index) }, { wenn, text: m[2] })
+    pos = m.index + m[0].length
+  }
+  teile.push({ text: css.slice(pos) })
+  if (teile.some((t) => /nur mit:|\/\* ende \*\//.test(t.text))) throw new Error('stil.css: „nur mit:“ und „ende“ passen nicht zusammen (verschachtelt?)')
+  return teile
+}
+
+/** alle Klassen, die in einer Seite vorkommen */
+export const klassenIn = (html) => new Set([...html.matchAll(/\bclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter(Boolean))
+
+/** CSS-Lieferant für den Bau: je Auswahl von Blöcken einmal minimiert, mit Hash für die CSP */
+function cssLieferant(css) {
+  const teile = cssTeile(css)
+  const fertig = new Map()
+  return async (klassen) => {
+    const auswahl = teile.map((t) => !t.wenn || !klassen || t.wenn.some((k) => klassen.has(k)))
+    const schluessel = auswahl.map(Number).join('')
+    if (!fertig.has(schluessel)) {
+      const min = await minimiereCss(teile.filter((_, i) => auswahl[i]).map((t) => t.text).join(''))
+      fertig.set(schluessel, { min, hash: `sha256-${createHash('sha256').update(min).digest('base64')}` })
+    }
+    return fertig.get(schluessel)
+  }
+}
+
 const jahr = () => new Date().getFullYear()
 
 /** Lesbarer Name eines Firmenprofils aus seiner Adresse */
@@ -401,6 +455,7 @@ function bausteine(ctx, seite) {
   const zahl = (dd, dt) => `<div><dt>${esc(dt)}</dt><dd>${esc(dd)}</dd></div>`
   return {
     css: () => ctx.cssMin,
+    sofort: () => `<script type="speculationrules">${JSON.stringify(SOFORT)}</script>`,
     kanonisch: () => (seite.meta.noindex ? '' : `<link rel="canonical" href="${esc(seite.voll)}">`),
     jsonld: () => jsonld.map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n'),
     schriftVorladen: () => `<link rel="preload" href="/${ctx.schriften['open-sans.woff2']}" as="font" type="font/woff2" crossorigin>`,
@@ -473,7 +528,7 @@ function bausteine(ctx, seite) {
     artikelStand: () => {
       const a = seite.meta.artikel
       const tag = a.geaendert || a.veroeffentlicht
-      return `<p class="leise">Stand: <time datetime="${esc(tag)}">${esc(datumLang(tag))}</time> · ${esc(firma.name)}, Meisterbetrieb für Gebäudereinigung in ${esc(firma.adresse.ort)}</p>`
+      return `<p class="leise stand">Stand: <time datetime="${esc(tag)}">${esc(datumLang(tag))}</time> · ${esc(firma.name)}, Meisterbetrieb für Gebäudereinigung in ${esc(firma.adresse.ort)}</p>`
     },
     // Unternehmen: die wichtigsten Fakten auf einen Blick (für Leser, Suchmaschinen und KI-Suchen gleich)
     steckbrief: () => {
@@ -700,6 +755,8 @@ export function rendereSeite(ctx, seite) {
 const muster = (von) => `^${von.replace(/^\//, '').replace(/\/$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`
 
 export function htaccessFuer({ cssHash, weiterleitungen, domain, bewertung = '' }) {
+  // cssHash: ein Hash oder eine Liste (jede Seite bekommt nur das CSS, das sie braucht)
+  const styleHashes = [].concat(cssHash).map((h) => `'${h}'`).join(' ')
   const host = new URL(domain).host
   const ohneWww = host.replace(/^www\./, '')
   const hostMuster = `^(www\\.)?${ohneWww.replace(/\./g, '\\.')}$`
@@ -723,7 +780,8 @@ export function htaccessFuer({ cssHash, weiterleitungen, domain, bewertung = '' 
   const anzahl = nurHier.filter((z) => z.trim().startsWith('RewriteRule')).length
   const csp = [
     "default-src 'none'",
-    `style-src '${cssHash}'`,
+    "script-src 'inline-speculation-rules'",
+    `style-src ${styleHashes}`,
     "img-src 'self'",
     "font-src 'self'",
     "form-action 'self'",
@@ -759,7 +817,7 @@ ${nurHier.join('\n')}
 </IfModule>
 
 <IfModule mod_headers.c>
-  # Nur das eingebettete Stylesheet (Hash), eigene Bilder und die eigene Schrift; keine Skripte, keine fremden Quellen
+  # Nur die eingebetteten Stylesheets (Hash), eigene Bilder, die eigene Schrift und die Regeln zum Vorladen eigener Seiten; keine Skripte, keine fremden Quellen
   Header always set Content-Security-Policy "${csp}"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -909,10 +967,10 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
   const q = ladeQuellen(quelle)
   const plan = bilderPlan(quelle, q.bildtexte)
   const schriften = schriftPlan(quelle)
-  const cssMin = await minimiereCss(schriftenEinsetzen(q.css, schriften))
-  const cssHash = `sha256-${createHash('sha256').update(cssMin).digest('base64')}`
+  const cssFuer = cssLieferant(schriftenEinsetzen(q.css, schriften))
+  const cssGesamt = (await cssFuer(null)).min
   const grafiken = grafikPlan()
-  const ctx = { ...q, plan, schriften, cssMin, grafiken }
+  const ctx = { ...q, plan, schriften, cssMin: CSS_MARKE, grafiken }
 
   rmSync(ziel, { recursive: true, force: true })
   mkdirSync(ziel, { recursive: true })
@@ -925,12 +983,16 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
   const offen = new Map()
   const seiten = []
   const bilderJeSeite = {}
+  const cssHashes = new Set()
   for (const seite of q.seiten) {
-    const html = rendereSeite(ctx, seite)
+    const roh = rendereSeite(ctx, seite)
+    const css = await cssFuer(klassenIn(roh))
+    const html = roh.replace(CSS_MARKE, () => css.min)
+    cssHashes.add(css.hash)
     const datei = dateiVon(seite.url)
     schreibe(datei, html)
     bilderJeSeite[seite.url] = bilderDerSeite(html)
-    seiten.push({ url: seite.url, datei, bytes: Buffer.byteLength(html), gzip: gzipSync(html).length })
+    seiten.push({ url: seite.url, datei, bytes: Buffer.byteLength(html), gzip: gzipSync(html).length, css: Buffer.byteLength(css.min) })
     for (const m of html.matchAll(PLATZHALTER)) offen.set(m[0], [...(offen.get(m[0]) || []), seite.url])
   }
 
@@ -942,7 +1004,7 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
   for (const [von, nach] of Object.entries(schriften)) copyFileSync(join(quelle, 'schrift', von), join(ziel, ...nach.split('/')))
   copyFileSync(join(quelle, 'schrift', 'OFL.txt'), join(ziel, 'schrift', 'OFL.txt'))
 
-  schreibe('.htaccess', htaccessFuer({ cssHash, weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain, bewertung: googleBewertung(q.firma) }))
+  schreibe('.htaccess', htaccessFuer({ cssHash: [...cssHashes], weiterleitungen: q.firma.weiterleitungen, domain: q.firma.domain, bewertung: googleBewertung(q.firma) }))
   schreibe('sitemap.xml', sitemapFuer(q.firma, q.seiten, datum, quelle, bilderJeSeite))
   const llms = llmsTxt(q, datum)
   for (const m of llms.matchAll(PLATZHALTER)) offen.set(m[0], [...(offen.get(m[0]) || []), '/llms.txt'])
@@ -952,11 +1014,11 @@ export async function baue({ quelle = QUELLE, ziel = ZIEL, streng = false, leise
   schreibe('privat/einstellungen.php', einstellungenPhp(q.firma))
   schreibe('privat/.htaccess', HTACCESS_PRIVAT)
 
-  const ergebnis = { ziel, seiten, offen: [...offen].map(([text, urls]) => ({ text, seiten: [...new Set(urls)] })), cssHash, cssBytes: Buffer.byteLength(cssMin) }
+  const ergebnis = { ziel, seiten, offen: [...offen].map(([text, urls]) => ({ text, seiten: [...new Set(urls)] })), cssHashes: [...cssHashes], cssBytes: Math.max(...seiten.map((s) => s.css)), cssGesamt: Buffer.byteLength(cssGesamt) }
   if (!leise) {
     const kb = (n) => `${(n / 1024).toFixed(1)} KB`
-    console.log(`Website gebaut: ${seiten.length} Seiten nach ${relative(root, ziel) || ziel}/ (CSS ${kb(ergebnis.cssBytes)} eingebettet)`)
-    for (const s of seiten) console.log(`  ${s.url.padEnd(42)} ${kb(s.bytes).padStart(9)}  gzip ${kb(s.gzip).padStart(8)}`)
+    console.log(`Website gebaut: ${seiten.length} Seiten nach ${relative(root, ziel) || ziel}/ (CSS je Seite ${kb(Math.min(...seiten.map((s) => s.css)))} bis ${kb(ergebnis.cssBytes)} eingebettet, alles zusammen ${kb(ergebnis.cssGesamt)})`)
+    for (const s of seiten) console.log(`  ${s.url.padEnd(42)} ${kb(s.bytes).padStart(9)}  gzip ${kb(s.gzip).padStart(8)}  CSS ${kb(s.css).padStart(8)}`)
     if (ergebnis.offen.length) {
       console.log('\nNoch offen (in website/firma.json eintragen):')
       for (const o of ergebnis.offen) console.log(`  ${o.text}  auf ${o.seiten.join(', ')}`)
