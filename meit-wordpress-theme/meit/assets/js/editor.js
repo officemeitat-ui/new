@@ -904,6 +904,33 @@
 			);
 		});
 
+	dynamicBlock('meit/geraet', 'Gerät im Detail (zerlegt sich beim Scrollen)', 'laptop',
+		'Der Abschnitt bleibt beim Scrollen stehen, das Gerät zerlegt sich in seine Bauteile, daneben steht zu jedem Teil, worauf es ankommt. Im Editor sehen Sie das zerlegte Gerät als stehendes Bild.',
+		{
+			geraet: { type: 'string', default: 'notebook' },
+			title: { type: 'string', default: '' },
+			steps: { type: 'string', default: '' },
+			align: { type: 'string', default: 'full' }
+		},
+		function (props) {
+			var a = props.attributes;
+			var set = function (k) { return function (v) { var o = {}; o[k] = v; props.setAttributes(o); }; };
+			return el(Fragment, null,
+				el(c.SelectControl, {
+					label: 'Gerät', value: a.geraet,
+					options: [{ label: 'Notebook', value: 'notebook' }, { label: 'Server', value: 'server' }],
+					onChange: set('geraet')
+				}),
+				el(c.TextControl, { label: 'Überschrift (leer = Standard)', value: a.title, onChange: set('title') }),
+				el(c.TextareaControl, {
+					label: 'Eigene Texte (optional)', rows: 6, value: a.steps,
+					help: 'Eine Zeile je Bauteil, in der Reihenfolge der Grafik: Titel | Text. Leer = Standardtexte.',
+					onChange: set('steps')
+				})
+			);
+		},
+		{ html: false, align: ['full'] });
+
 	dynamicBlock('meit/szene', 'Szene (animierte Grafik in Schritten)', 'video-alt3',
 		'Zeigt Schritt für Schritt, wie eine Leistung abläuft – z. B. wie ein Netzwerk entsteht oder wie aus drei Servern einer wird. Spielt sich von selbst ab, solange sie im Bild ist.',
 		{

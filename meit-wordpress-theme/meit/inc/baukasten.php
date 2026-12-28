@@ -185,6 +185,7 @@ function meit_render_baukasten() {
 		'meit/werkzeuge'         => __( 'Werkzeug-Vitrine mit Live-Vorschau', 'meit' ),
 		'meit/szene'             => __( 'Szene (animierte Grafik je Leistung)', 'meit' ),
 		'meit/scroll-story'      => __( 'Scroll-Story', 'meit' ),
+		'meit/geraet'            => __( 'Gerät im Detail (zerlegt sich beim Scrollen)', 'meit' ),
 	);
 	$registry = WP_Block_Type_Registry::get_instance();
 	$blocks   = array();

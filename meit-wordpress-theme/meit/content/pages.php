@@ -175,7 +175,7 @@ function meit_c_sources_section( $sources, $note ) {
 /**
  * Standard-Leistungsseite: Einleitung + Leistungsliste, Vorteile, optional Ablauf/FAQ, Querverweise.
  *
- * @param array $p intro_eyebrow, intro_title, intro (Absätze), list_title, list, benefits_title, benefits (Karten), extra (Blöcke), faq, related.
+ * @param array $p intro_eyebrow, intro_title, intro (Absätze), list_title, list, benefits_title, benefits (Karten), geraet (Gerät im Detail), extra (Blöcke), faq, related.
  */
 function meit_c_service_page( $p ) {
 	$intro = array();
@@ -221,6 +221,17 @@ function meit_c_service_page( $p ) {
 			),
 		)
 	);
+
+	// Gerät, das sich beim Scrollen in seine Bauteile zerlegt (Block meit/geraet).
+	if ( ! empty( $p['geraet'] ) ) {
+		$parts[] = meit_b_dynamic(
+			'meit/geraet',
+			array(
+				'geraet' => $p['geraet'],
+				'align'  => 'full',
+			)
+		);
+	}
 
 	// Szene: Schritt für Schritt, wie die Leistung abläuft.
 	$more = meit_c_page_more( isset( $p['slug'] ) ? $p['slug'] : '' );
@@ -658,6 +669,7 @@ function meit_content_pages() {
 		'content' => meit_c_service_page(
 			array(
 				'slug'           => 'windows-server-office-365',
+				'geraet'         => 'server',
 				'intro_eyebrow'  => '',
 				'intro_title'    => 'Zuverlässig und passend für Ihr Unternehmen',
 				'intro'          => array(
@@ -1010,6 +1022,7 @@ function meit_content_pages() {
 		'content' => meit_c_service_page(
 			array(
 				'slug'           => 'hardware-verkauf',
+				'geraet'         => 'notebook',
 				'intro_eyebrow'  => '',
 				'intro_title'    => 'Kaufen, einrichten, betreuen: ohne Umweg über den Elektronikmarkt',
 				'intro'          => array(

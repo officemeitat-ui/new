@@ -210,6 +210,7 @@ eine klare Erlaubnis in der `robots.txt` und Quellenangaben im Schema. Dazu: Der
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Anfrage-Assistent (Kontaktformular in drei Schritten), Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.52.0 | **Notebook und Server zerlegen sich beim Scrollen** (Block `meit/geraet`, `inc/geraet.php`): Der Abschnitt bleibt stehen, das Gerät geht in seine Bauteile auseinander, zu jedem Teil führt eine Linie vom Text, worauf es beim Kauf ankommt. **Hardware-Verkauf** zeigt das Notebook (Bildschirm, Tastatur, Speicher, Akku), **Windows Server & Microsoft 365** den Server (Arbeitsspeicher, Lüfter, Netzteil, Laufwerke). Allgemeine Kauftipps ohne Marken, Zahlen oder Versprechen. Eigene 3D-Modelle, je Bauteil ein kleines WebP-Bild; Modelle und Render-Skripte liegen in `entwuerfe/`. *Ohne Animationen, ohne JavaScript, mit „Bewegung reduzieren“, bei sehr niedrigen Bildschirmen und im Druck* steht das zerlegte Gerät still neben dem ganzen Text. *Editor:* Gerät wählbar, Überschrift und Texte änderbar. Geprüft mit Chrome am PC, in Tablet- und Handygröße, hell und dunkel; Safari, Firefox und echte Handys noch nicht. |
 | Neu in 2.51.1 | **Nachprüfung der KI-Seite, 13 Funde behoben** (Seitentexte unverändert, kein eigener Import nötig). *Handy-Menü:* Bei sehr großer Browser-Schrift fehlten unter „Firmenkunden“ die letzten Einträge. *Druck/PDF:* Schritt-Grafiken zerfallen nicht mehr und zeigen den fertigen Zustand; häufige Fragen mit Abstand zum Rahmen; die Hauptüberschrift fehlt nicht mehr, wenn vorher gescrollt wurde; Selbsttest-Karten ohne Vorschau-Reste; Webadressen liegen bei den Sicherheitswarnungen nicht mehr über dem Datum. *Lexikon:* Begriffe werden nur noch dort markiert, wo man sie auch antippen kann. *Dunkle Ansicht ohne Bewegung:* Symbol im letzten Schritt wieder sichtbar. *Ohne JavaScript:* Vergleichstabellen am Handy als scrollbare Tabelle. *Editor:* Szene „KI im Betrieb“ wählbar; falsches „(neu)“ in der Import-Liste entfernt. *KI-Assistent:* Reihenfolge des Wissens verfeinert, Kostenangaben berichtigt. |
 | Neu in 2.51.0 | **Neue Leistungsseite „KI im Betrieb“** (`/ki-im-betrieb/`, `content/page-ki-im-betrieb.php`): „Wir unterstützen Sie bei KI“, ohne Partner- oder Zertifikats-Behauptung. Kurze Antwort, Leistungsliste, eigene Schritt-Grafik (Szene `ki`) und eigene Grafik im Seitenkopf (`hero-visual-ki.php`), Vergleich Copilot Chat / Microsoft 365 Copilot / ChatGPT, Tabelle „Was darf in die KI hinein?“, Rechtliches in vier Karten, fünf Fragen, 13 Quellen (Stand Dezember 2026, im Kopf der Datei dokumentiert). Eingebunden in Menü, Fußzeile, Dienstleistungen, Leistungsliste der Startseite, Kontaktformular, Ratgeber-Hinweise und `llms.txt`. *Lexikon:* sechs neue Begriffe (KI, KI-Kompetenz, Copilot, Sprachmodell, Prompt, Halluzination). *KI-Assistent (Chat):* Leistungsseiten kommen beim Wissen jetzt vor den Selbsttests und Rechtstexten; vorher war der Platz bei alphabetisch späten Seiten (Virtualisierung, VoIP, Windows Server) schon verbraucht. **2027 nachsehen:** österreichisches Durchführungsgesetz zur KI-Verordnung, Lizenznamen bei Microsoft. |
 | Neu in 2.50.0 | **Große Fehler-Runde: 42 geprüfte Funde behoben** (Seitentexte unverändert, kein Import nötig). *Bedienung:* Antworten in allen Selbsttests und im Kontaktformular stimmen nach „Zurück“ im Browser wieder mit dem Ergebnis überein, Enter auf der Notfall-Telefonnummer wählt statt weiterzuschalten, schnelles Klicken überspringt keine Frage mehr. *Prüfungen:* Der Website-Check erkennt Seiten, die von https auf http zurückleiten; der E-Mail-Check meldet bei ausgefallener DNS-Antwort „nicht geprüft“ statt „fehlt“; der Backup-Check bewertet unregelmäßige Sicherungen strenger. *Darstellung:* Szenen-Grafiken in der dunklen Ansicht lesbar, Überschriften in Artikeln am Tablet ohne Einzug, FAQ und Logos am Seitenraster, drei Artikel-Karten und drei Kennzahlen am Tablet in einer Reihe, Symbole auf farbigen Schildern sauber gezeichnet, Handy-Menü und Suche aufgeräumt. *SEO/GEO:* saubere Canonical-Adressen auch mit Werbe-Zusätzen, echte Zeichen in den strukturierten Daten, festes Firmenbild, Lexikon-Begriffe in `llms-full.txt`, Cyberversicherungs-Check bei den Werkzeugen. *Sicherheit:* Der Anmeldename steht nicht mehr öffentlich in Weiterleitung, Schnittstelle, Feed und Einbettung. *Bild:* Arbeitsnotiz aus der Ordinationen-Grafik entfernt; das Theme tauscht die Datei in der Mediathek selbst aus. |
@@ -337,6 +338,11 @@ Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will
 **Farbstil** → „Dunkel“. Für Entwickler: Filter `meit_light_style` (true/false) überstimmt die Einstellung, die Farben des hellen
 Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
 Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
+
+**Update auf 2.52.0:** ZIP hochladen („Aktuelle Version ersetzen“), dann **Design → ME-IT Inhalte** öffnen: bei den Seiten auf „keine“ klicken und nur
+**Hardware-Verkauf** (`hardware-verkauf`) und **Windows Server & Microsoft 365** (`windows-server-office-365`) anhaken. „Vorhandene Seiten … überschreiben“
+einschalten, es gilt nur für die angehakten Seiten. Hauptmenü und IT-Lexikon brauchen keinen Haken. Starten, danach den Seiten-Cache leeren. *Selbst geändert?*
+Eigene Änderungen an diesen zwei Seiten werden dabei ersetzt; dann nicht einspielen, sondern im Editor den Block „Gerät im Detail“ (Kategorie „ME-IT Baukasten“) selbst einfügen.
 
 **Update auf 2.51.1:** ZIP hochladen, Seiten-Cache leeren. Ist 2.51.0 noch nicht eingespielt, zusätzlich die Schritte unter 2.51.0 machen.
 
@@ -951,6 +957,7 @@ meit/
                     lifecycle (Support-Ende-Check: Termine, Block), warnungen (CERT.at-Warnungen: Abruf, Cache, Block),
                     backup (Backup-Check: Speicherorte, Fragen, Block), profil (Sicherheitsprofil: Block, Texte),
                     story (Scroll-Story: stehende Grafik, Schritte ziehen vorbei),
+                    geraet (Gerät im Detail: Notebook und Server zerlegen sich beim Scrollen, Block),
                     logo3d (Logo-Szene: ME-IT-Logo als 3D-Partikelwolke beim Scrollen, Block),
                     werkzeuge (Werkzeug-Vitrine: alle Selbsttests als Kacheln mit Live-Vorschau, Block),
                     fragebogen (gemeinsamer Fragebogen), cyber (Cyberversicherungs-Check), m365 (Microsoft-365-Check),
@@ -960,11 +967,11 @@ meit/
   content/          Seiteninhalte als Blöcke: pages.php, page-*.php, posts.php (Ratgeber-Artikel), extras.php (Kurz gesagt/Tipps/Bilder),
                     legal.php (Impressum-Entwurf, Datenschutz-Baustein), templates.php (Seitenvorlagen), glossary.php (IT-Lexikon),
                     helpers.php, media/ (WebP + media.json)
-  assets/           css (content, main, motion, light [heller Farbstil], editor, chat, admin, frontend-edit, lexikon, tools, profil, story, werkzeuge, logo3d, erlebnis),
+  assets/           css (content, main, motion, light [heller Farbstil], editor, chat, admin, frontend-edit, lexikon, tools, profil, story, werkzeuge, logo3d, erlebnis, geraet),
                     css/dark/ (dunkle Ansicht: je Stildatei eine Ergänzung + basis.css, erzeugt mit qa-werkzeuge/dark_css.py),
                     js (main, motion, editor, editor-checks, frontend-edit, chat, check, search, lexikon, ausfall,
                         phishing, passwort, nis2, mailcheck [auch für den Website-Check], lifecycle, warnungen, backup, profil, story, logo3d,
-                        herocheck, erlebnis, vendor/lenis),
+                        herocheck, erlebnis, geraet, vendor/lenis),
                     fonts, icons, img
 ```
 

@@ -38,6 +38,7 @@
  * - inc/logovideo.php    Logo-Video der bisherigen meit.at aus der Mediathek (Block)
  * - inc/werkzeuge.php    Werkzeug-Vitrine: alle Selbsttests als Kacheln mit Live-Vorschau (Block)
  * - inc/szene.php        Szene: animierte Grafik je Leistung, Schritt für Schritt (Block)
+ * - inc/geraet.php       Gerät im Detail: zerlegt sich beim Scrollen in seine Bauteile (Block)
  * - inc/anfrage.php      Anfrage-Assistent: Kontaktformular in drei Schritten (Block, ohne Plugin)
  * - inc/cloudflare.php   Spam-Schutz mit Cloudflare Turnstile, echte Besucher-IP hinter Cloudflare
  * - inc/importer.php     Design → ME-IT Inhalte: alle Seiten und das Menü anlegen
@@ -47,7 +48,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.51.1' );
+define( 'MEIT_VERSION', '2.52.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -94,6 +95,7 @@ require MEIT_DIR . '/inc/logo3d.php';
 require MEIT_DIR . '/inc/logovideo.php';
 require MEIT_DIR . '/inc/werkzeuge.php';
 require MEIT_DIR . '/inc/szene.php';
+require MEIT_DIR . '/inc/geraet.php';
 require MEIT_DIR . '/inc/cloudflare.php';
 require MEIT_DIR . '/inc/anfrage.php';
 require MEIT_DIR . '/inc/jahrescheck.php';
