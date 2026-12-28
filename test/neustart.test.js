@@ -307,3 +307,11 @@ test('Abruf vom Webspace erst ab dem Neubeginn, andere Geräte merken den Neubeg
   assert.ok(!neuVeraltet(null, ''))
   assert.ok(!neuVeraltet({}, at))
 })
+
+test('Wasserzähler sind live: kein Pfad der Wasserzähler-Ablesung wird angefasst, auch wenn nichts behalten wird', () => {
+  const wz = ['wasserzaehler/ablesungen.json', 'wasserzaehler/2026/q1.json', 'Wasserzaehler/zaehler.json', 'werkzeuge/wasserzaehler/daten.json', 'wasserablesung/2026.json', 'zaehler/staende.json', 'wasserzaehler/fotos/a.jpg']
+  const p = neuPlan({ dateien: [...wz, 'plaene/2026/2026-12-07.json'].map((path) => ({ path, etag: 'e' })), docs: {}, behalten: new Set(), optionen: UHR })
+  const angefasst = [...p.schreiben, ...p.leeren, ...p.loeschen].map((x) => x.path)
+  assert.deepEqual(angefasst, ['plaene/2026/2026-12-07.json'])
+  assert.ok(NEU_BEREICHE.find((b) => b.id === 'zaehler').fest, 'Wasserzähler nicht abwählbar')
+})
