@@ -331,8 +331,10 @@ schaden, Weiterleitungen nur für `cleanos.at`), sauberer ist trotzdem der eigen
 - **Barrierefreiheit:** echte Überschriften-Reihenfolge, „Zum Inhalt springen“, sichtbarer Fokus,
   Formularfelder mit Beschriftung, Kontrast mindestens 4,5:1 (große Überschriften 3:1), Menü ohne JavaScript (`<details>`,
   ein Tipp neben die Menüleiste schließt sie), „Bewegung reduzieren“ wird beachtet.
-- **Bewegung** (nur CSS, nur als Antwort auf eine Handlung): Beim Seitenwechsel bleibt der Kopf mit dem Logo
-  stehen, das Foto geht ins nächste über und das blaue Band mit dem Titel wächst oder schrumpft; ist man
-  weiter unten, blendet die Seite ruhig über. Fragen und Menügruppen gleiten auf, das Menü fährt von rechts
-  herein. In Ratgeber-Artikeln zeigt eine dünne grüne Leiste oben, wie weit man gelesen hat. Browser, die das
-  nicht können, zeigen alles wie bisher ohne Übergang; bei „Bewegung reduzieren“ gibt es keine Übergänge.
+- **Bewegung** (nur CSS): Beim Laden jeder Seite zoomt das Kopffoto langsam zurück, das blaue Band wischt mit
+  schräger Kante (wie die Schräge oben) herein, danach heben sich Titel und Knopf ins Bild; das Foto bleibt dabei
+  immer sichtbar, die Ladezeit ändert sich nicht. Beim Scrollen bleibt das Kopffoto hinter dem Band zurück, Fotos
+  im Inhalt decken sich mit schräger Kante auf. Beim Seitenwechsel bleiben Kopf, Logo und am Handy die Leiste
+  unten stehen. Fragen und Menügruppen gleiten auf, das Menü fährt von rechts herein. In Ratgeber-Artikeln zeigt
+  eine dünne grüne Leiste oben, wie weit man gelesen hat. Browser, die das nicht können, zeigen alles wie bisher;
+  bei „Bewegung reduzieren“ gibt es keine Bewegung.

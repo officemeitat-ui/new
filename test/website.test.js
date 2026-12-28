@@ -322,7 +322,7 @@ test('Website: Kopffoto am Handy hochkant als quadratischer Ausschnitt, gleicher
   assert.doesNotMatch(html('/'), /class="fokus-/)
 })
 
-test('Website: Übergänge nur ohne „Bewegung reduzieren“, Leseleiste nur in Artikeln', () => {
+test('Website: Bewegung nur ohne „Bewegung reduzieren“, Kopffoto nie ausgeblendet, Leseleiste nur in Artikeln', () => {
   // Blöcke @media (prefers-reduced-motion:no-preference){…} herausnehmen; im Rest darf keine Bewegung stehen.
   // (::details-content fängt die Regel *::before im reduce-Block nicht ein, darum muss das hier stimmen.)
   const ohneBewegung = (css) => {
@@ -346,10 +346,12 @@ test('Website: Übergänge nur ohne „Bewegung reduzieren“, Leseleiste nur in
     assert.match(css, /@view-transition\{navigation:auto\}/, `${url}: Seitenwechsel`)
     assert.doesNotMatch(rest, /@view-transition|view-transition-name|::view-transition/, `${url}: Seitenwechsel außerhalb`)
     assert.doesNotMatch(rest, /::details-content\{[^}]*transition/, `${url}: Aufklappen außerhalb`)
-    assert.doesNotMatch(rest, /animation:abdunkeln/, `${url}: Abdunkeln außerhalb`)
+    assert.doesNotMatch(rest, /animation:[^;}]*\b(abdunkeln|einschweben|wischen|heben|zurueckbleiben|aufdecken)\b/, `${url}: Bewegung außerhalb`)
+    // Auftritt: das Kopffoto wird nur gezoomt, nie ausgeblendet (es ist das größte Element der Seite)
+    assert.doesNotMatch(css, /@keyframes einschweben\{[^}]*opacity/, `${url}: Foto ausgeblendet`)
     const artikel = url.startsWith('/ratgeber/') && url !== '/ratgeber/'
     assert.equal(html(url).includes('class="leise stand"'), artikel, `${url}: Stand-Zeile`)
-    assert.equal(css.includes('animation-timeline:scroll(root)'), artikel, `${url}: Leseleiste`)
+    assert.equal(/\.stand:+before\{[^}]*animation:lesen/.test(css), artikel, `${url}: Leseleiste`)
   }
 })
 

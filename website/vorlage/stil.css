@@ -208,6 +208,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .karte { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: var(--karte); overflow: hidden; box-shadow: 0 3px 12px rgb(0 0 0 / 0.14); transition: box-shadow 0.15s; }
 .karte:hover { box-shadow: 0 10px 28px rgb(0 0 0 / 0.22); }
 .karte img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; background: var(--grau); }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .karte img { animation: aufdecken linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+} }
 .karte .inhalt { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
 .karte h3 { margin-bottom: 0.5rem; color: var(--blau); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .karte p { color: var(--leise); }
@@ -234,6 +237,9 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .zwei h2 { font-size: min(clamp(1.5rem, 1.2rem + 1vw, 2rem), 6.1vw); letter-spacing: 0.05em; text-transform: uppercase; }
 .zwei h2::after { content: ''; display: block; width: 6rem; height: 2px; margin-top: 0.8rem; background: var(--gruen); }
 .zwei picture img { border-radius: var(--karte); aspect-ratio: 3 / 2; object-fit: cover; width: 100%; box-shadow: var(--schatten); background: var(--grau); }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .zwei picture img { animation: aufdecken linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+} }
 @media (max-width: 860px) { .zwei { grid-template-columns: 1fr; } .zwei.umgekehrt > :first-child { order: 0; } .zwei > div { max-width: 42rem; } }
 /* ende */
 
@@ -445,30 +451,46 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 /* Der letzte Block eines Abschnitts bringt keinen eigenen Abstand mit: oben und unten gleich viel Luft */
 .huelle > :last-child, .text > :last-child, .zwei > div > :last-child, .fragen > :last-child { margin-bottom: 0; }
 
-/* Bewegung nur als Antwort auf eine Handlung: Seite wechseln, aufklappen, Menü öffnen, lesen.
+/* Bewegung: ein Auftritt beim Laden jeder Seite, sonst nur als Antwort auf eine Handlung (Seite wechseln, scrollen,
+   aufklappen, Menü öffnen, lesen).
    Wo der Browser es nicht kann, bleibt alles wie bisher; bei „Bewegung reduzieren“ gibt es keine Übergänge
    (::details-content fängt die Regel oben mit *::before nicht ein, darum stehen die Aufklapp-Übergänge in eigenen Abfragen). */
-/* Seitenwechsel ganz oben: Kopf mit Logo bleibt stehen, das Foto geht ins nächste über, das blaue Band mit
-   dem Titel wächst oder schrumpft, der Rest blendet von unten ein. Weiter unten (Foto nicht zu sehen) blendet
-   die ganze Seite ruhig über, sonst flögen Kopf und Foto von oben herein. Die Leiste unten am Handy bleibt stehen. */
+/* Auftritt beim Laden jeder Seite: Das Kopffoto zoomt langsam zurück, das blaue Band wischt mit schräger Kante
+   (wie die Schräge oben) von links herein, danach heben sich Brotkrumen, Titel und Knopf nacheinander ins Bild.
+   Das Foto bleibt dabei immer ganz sichtbar (nur Zoom), so zählt es sofort als größtes Element. */
 @media (prefers-reduced-motion: no-preference) {
+  .held > picture, .seitenkopf > picture { overflow: clip; }
+  .held > picture img, .seitenkopf > picture img { animation: 2.2s var(--weich) backwards einschweben; }
+  .held > .huelle, .seitenkopf > .huelle { animation: 0.9s 0.15s cubic-bezier(0.65, 0, 0.35, 1) backwards wischen; }
+  .held > .huelle > *, .seitenkopf > .huelle > *, .h1-zusatz { animation: 0.8s 0.55s var(--weich) backwards heben; }
+  .held > .huelle > .pfad, .seitenkopf > .huelle > .pfad { animation-delay: 0.45s; }
+  .held .h1-zusatz { animation-delay: 0.8s; }
+  .held > .huelle > .knopf, .seitenkopf > .huelle > .knopf { animation-delay: 1s; }
+  /* Beim Scrollen bleibt das Foto hinter dem Band zurück */
+  @supports (animation-timeline: scroll()) {
+    .held, .seitenkopf { overflow: clip; }
+    .held > picture, .seitenkopf > picture { animation: zurueckbleiben linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
+  }
+  /* Seitenwechsel: Kopf mit Logo und die Leiste unten am Handy bleiben stehen, der Rest blendet über,
+     dann folgt der Auftritt der neuen Seite. Ist man weiter unten, blendet auch der Kopf, sonst flöge er
+     von oben herein. */
   @view-transition { navigation: auto; }
   html { container-type: scroll-state; }
-  @container not scroll-state(scrollable: top) {
-    .kopf { view-transition-name: kopf; }
-    .held > picture, .seitenkopf > picture { view-transition-name: foto; }
-    .held > .huelle, .seitenkopf > .huelle { view-transition-name: band; }
-  }
-  ::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: var(--weich); }
+  @container not scroll-state(scrollable: top) { .kopf { view-transition-name: kopf; } }
   .schnell { view-transition-name: schnell; }
   ::view-transition-group(kopf), ::view-transition-group(schnell) { z-index: 1; }
-  ::view-transition-old(foto), ::view-transition-new(foto) { height: 100%; object-fit: cover; }
-  ::view-transition-old(root) { animation: 0.2s ease-out both ausblenden; }
-  ::view-transition-new(root) { animation: 0.45s var(--weich) both auftauchen; }
+  ::view-transition-old(root) { animation: 0.25s ease-out both ausblenden; }
+  ::view-transition-new(root) { animation: 0.25s ease-out both einblenden; }
   .menue[open] > summary { animation: abdunkeln 0.3s; }
 }
+@keyframes einschweben { from { scale: 1.15; } }
+@keyframes wischen { from { clip-path: polygon(-15% 0, 0 0, -15% 100%, -15% 100%); } to { clip-path: polygon(-15% 0, 115% 0, 100% 100%, -15% 100%); } }
+@keyframes heben { from { opacity: 0; translate: 0 1.5rem; } }
+@keyframes zurueckbleiben { to { translate: 0 40vh; } }
 @keyframes ausblenden { to { opacity: 0; } }
-@keyframes auftauchen { from { opacity: 0; translate: 0 1.25rem; } }
+@keyframes einblenden { from { opacity: 0; } }
+/* Fotos im Inhalt decken sich beim Hereinscrollen mit schräger Kante auf (an das Scrollen gebunden) */
+@keyframes aufdecken { from { clip-path: polygon(-30% -10%, -10% -10%, -30% 110%, -30% 110%); } to { clip-path: polygon(-30% -10%, 130% -10%, 110% 110%, -30% 110%); } }
 /* Menü: Leiste fährt von rechts herein und wieder hinaus (der Rest dunkelt ab, siehe oben), Gruppen klappen weich auf */
 .menue nav { translate: 100% 0; transition: translate 0.3s var(--weich); }
 .menue[open] nav { translate: none; }
