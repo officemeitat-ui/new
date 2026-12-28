@@ -31,7 +31,7 @@ return array(
 				// Die Leistungen wie im Kasten der bisherigen meit.at, jeweils mit Link zur Seite.
 				array(
 					array( 'IT-Betreuung & IT-Support', meit_c_url( 'services' ) ),
-					array( 'IT-Sicherheit & Firewall', meit_c_url( 'securepoint-firewall-it-security' ) ),
+					array( 'IT-Sicherheit & Firewall', meit_c_url( 'firewall-it-security' ) ),
 					array( 'EDR, MDR & SOC', meit_c_url( 'edr-mdr-soc' ) ),
 					array( 'Microsoft 365 & Cloud', meit_c_url( 'windows-server-office-365' ) ),
 					array( 'Backup & Datensicherung', meit_c_url( 'cloud-backup-disaster-recovery' ) ),

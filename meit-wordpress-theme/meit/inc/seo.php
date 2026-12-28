@@ -924,7 +924,7 @@ add_action(
 function meit_llms_groups() {
 	$tools  = function_exists( 'meit_tool_slugs' ) ? meit_tool_slugs() : array();
 	$groups = array(
-		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'ki-im-betrieb', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
+		'Leistungen für Unternehmen' => array( 'services', 'it-notfall', 'edr-mdr-soc', 'it-risikoanalyse-fuer-unternehmen', 'hardware-verkauf', 'firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'ki-im-betrieb', 'netzwerk-wlan-loesungen', 'virtualisierung', 'voip-video-kommunikation', 'drucker-plotter-service-hallein-salzburg', 'it-fuer-ordinationen', 'neugruender' ),
 		'Leistungen für Privatkunden' => array( 'privatkunden', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ),
 		'Kostenlose Selbsttests und Werkzeuge (ohne Anmeldung)' => array_merge( array( 'it-sicherheit-testen' ), $tools, array( 'sicherheitswarnungen' ) ),
 		'Wissen'                     => array( 'it-lexikon' ),

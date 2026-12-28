@@ -161,6 +161,6 @@ return array(
 				),
 			)
 		),
-		meit_c_related( array( 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen' ), 'Womit wir Betrieben in der Region helfen' )
+		meit_c_related( array( 'firewall-it-security', 'cloud-backup-disaster-recovery', 'windows-server-office-365', 'netzwerk-wlan-loesungen' ), 'Womit wir Betrieben in der Region helfen' )
 	),
 );

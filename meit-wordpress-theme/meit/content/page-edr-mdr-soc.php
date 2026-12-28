@@ -416,6 +416,6 @@ return array(
 		),
 
 		// 11. Querverweise.
-		meit_c_related( array( 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery', 'it-fuer-ordinationen' ) )
+		meit_c_related( array( 'firewall-it-security', 'cloud-backup-disaster-recovery', 'it-fuer-ordinationen' ) )
 	),
 );

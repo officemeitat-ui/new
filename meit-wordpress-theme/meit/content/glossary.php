@@ -233,7 +233,7 @@ function meit_content_glossary() {
 			'also'  => 'Firewalls, UTM-Firewall',
 			'short' => 'Die Schutzmauer zwischen Ihrem Netzwerk und dem Internet: Sie entscheidet, welche Verbindungen hinein und hinaus dürfen.',
 			'text'  => 'Eine Firewall für Unternehmen kann mehr als Verbindungen erlauben oder sperren. Sie prüft den Datenverkehr auf Schadsoftware, filtert gefährliche Webseiten, stellt VPN-Zugänge für das Homeoffice bereit und trennt Netzbereiche voneinander. Solche Geräte heißen oft UTM-Firewall (Unified Threat Management), weil sie mehrere Schutzfunktionen in einem Gerät vereinen.',
-			'link'  => 'securepoint-firewall-it-security',
+			'link'  => 'firewall-it-security',
 		),
 		'gaeste-wlan'                  => array(
 			'title' => 'Gäste-WLAN',
@@ -304,7 +304,7 @@ function meit_content_glossary() {
 			'also'  => 'Schadsoftware, Schadprogramm, Schadprogramme',
 			'short' => 'Oberbegriff für jede Software, die Schaden anrichten soll: Viren, Trojaner, Spionageprogramme oder Erpressungstrojaner.',
 			'text'  => 'Malware gelangt über E-Mail-Anhänge, manipulierte Webseiten, infizierte USB-Sticks oder Sicherheitslücken auf die Geräte. Manche richtet sofort sichtbaren Schaden an, andere bleibt lange unbemerkt und sammelt Passwörter oder Daten. Gegen bekannte Malware hilft ein Virenschutz, gegen neue und gezielte Angriffe zusätzlich die Verhaltenserkennung von EDR.',
-			'link'  => 'securepoint-firewall-it-security',
+			'link'  => 'firewall-it-security',
 		),
 		'managed-services'             => array(
 			'title' => 'Managed Services',
@@ -437,7 +437,7 @@ function meit_content_glossary() {
 			'also'  => 'RDP, Remotedesktop, Remote Desktop, Remotedesktopverbindung',
 			'short' => 'Eine Windows-Funktion, mit der sich ein PC oder Server aus der Ferne bedienen lässt, als säße man davor.',
 			'text'  => 'Praktisch für Homeoffice und Wartung, aber ein beliebtes Angriffsziel. Ist der Remotedesktop direkt aus dem Internet erreichbar, probieren Angreifer dort automatisiert Passwörter durch. Der Zugang gehört deshalb hinter ein VPN und mit Zwei-Faktor-Anmeldung abgesichert, nie als offene Freigabe ins Internet.',
-			'link'  => 'securepoint-firewall-it-security',
+			'link'  => 'firewall-it-security',
 		),
 		'router'                       => array(
 			'title' => 'Router',
@@ -458,7 +458,7 @@ function meit_content_glossary() {
 			'also'  => 'Awareness-Schulung, Awareness-Schulungen, Awareness-Training, Awareness',
 			'short' => 'Schulungen, die Mitarbeitende für Gefahren wie Phishing sensibilisieren, damit sie Betrugsversuche erkennen und richtig reagieren.',
 			'text'  => 'Die meisten Angriffe beginnen mit einer Nachricht, die jemand öffnet. Gute Awareness-Schulungen sind kurz, praxisnah und werden wiederholt: echte Beispiele, simulierte Phishing-Mails und eine klare Antwort auf die Frage, was im Ernstfall zu tun ist. Ziel ist nicht Angst, sondern Sicherheit im Umgang.',
-			'link'  => 'securepoint-firewall-it-security',
+			'link'  => 'firewall-it-security',
 		),
 		'sharepoint'                   => array(
 			'title' => 'SharePoint',
@@ -500,7 +500,7 @@ function meit_content_glossary() {
 			'also'  => '',
 			'short' => 'Angriffe, die nicht die Technik, sondern Menschen austricksen: mit Hilfsbereitschaft, Zeitdruck oder vorgetäuschter Autorität.',
 			'text'  => 'Ein Anruf vom angeblichen IT-Support, der kurz das Passwort braucht. Eine E-Mail vom Chef, der dringend eine Zahlung will. Ein USB-Stick, der auf dem Parkplatz liegt. Phishing und CEO-Fraud sind die bekanntesten Formen. Am besten schützen klare Abläufe und Mitarbeitende, die wissen, dass sie bei Unsicherheit nachfragen dürfen.',
-			'link'  => 'securepoint-firewall-it-security',
+			'link'  => 'firewall-it-security',
 		),
 		'sprachmodell'                 => array(
 			'title' => 'Sprachmodell (LLM)',
@@ -577,7 +577,7 @@ function meit_content_glossary() {
 			'also'  => 'VPN-Verbindung, VPN-Zugang',
 			'short' => 'Eine verschlüsselte Verbindung über das Internet, mit der Sie von unterwegs oder aus dem Homeoffice sicher auf das Firmennetzwerk zugreifen.',
 			'text'  => 'Ein VPN (Virtual Private Network) baut einen geschützten Tunnel zwischen Ihrem Gerät und dem Büro auf. Was durch diesen Tunnel läuft, kann unterwegs niemand mitlesen, auch nicht im Hotel- oder Café-WLAN. Ebenso lassen sich zwei Standorte dauerhaft verbinden. Der Zugang sollte immer zusätzlich mit Zwei-Faktor-Anmeldung geschützt sein.',
-			'link'  => 'securepoint-firewall-it-security',
+			'link'  => 'firewall-it-security',
 		),
 		'wartungsvertrag'              => array(
 			'title' => 'Wartungsvertrag',

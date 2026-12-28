@@ -97,6 +97,9 @@ function meit_run_import( $args ) {
 	$log  = array();
 	$home = untrailingslashit( home_url() );
 
+	// Seiten mit früherer Adresse zuerst umstellen, sonst entstünden sie doppelt.
+	meit_update_slugs();
+
 	// Bilder zuerst, damit die Seiteninhalte sie einbinden können.
 	if ( $args['media'] ) {
 		$log = array_merge( $log, meit_import_media() );

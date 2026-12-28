@@ -270,7 +270,7 @@ function meit_page_guides_map() {
 		'services'                          => array( 'it-betreuer-finden', 'it-jahrescheck', 'windows-server-2016-support-ende' ),
 		'windows-server-office-365'         => array( 'windows-server-2016-support-ende', 'microsoft-365-absichern', 'microsoft-365-backup' ),
 		'ki-im-betrieb'                     => array( 'microsoft-365-absichern', 'ceo-fraud-rechnungsbetrug', 'it-offboarding-checkliste' ),
-		'securepoint-firewall-it-security'  => array( 'phishing-erkennen', 'zwei-faktor-anmeldung', 'ceo-fraud-rechnungsbetrug' ),
+		'firewall-it-security'              => array( 'phishing-erkennen', 'zwei-faktor-anmeldung', 'ceo-fraud-rechnungsbetrug' ),
 		'edr-mdr-soc'                       => array( 'phishing-erkennen', 'ceo-fraud-rechnungsbetrug', 'zwei-faktor-anmeldung' ),
 		'cloud-backup-disaster-recovery'    => array( 'backup-3-2-1-regel', 'microsoft-365-backup', 'windows-server-2016-support-ende' ),
 		'virtualisierung'                   => array( 'windows-server-2016-support-ende', 'backup-3-2-1-regel', 'it-betreuer-finden' ),

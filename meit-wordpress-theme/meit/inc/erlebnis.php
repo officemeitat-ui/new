@@ -103,8 +103,8 @@ function meit_ex_default_layers() {
 	return implode(
 		"\n",
 		array(
-			'Menschen | ' . $pick( 'awareness', 'hint' ) . ' | ' . $pick( 'awareness', 'rec' ) . ' | securepoint-firewall-it-security | phishing-test',
-			'Netzwerk & Firewall | ' . $risk_firewall . ' | ' . $pick( 'firewall', 'rec' ) . ' | securepoint-firewall-it-security | netzwerk-check',
+			'Menschen | ' . $pick( 'awareness', 'hint' ) . ' | ' . $pick( 'awareness', 'rec' ) . ' | firewall-it-security | phishing-test',
+			'Netzwerk & Firewall | ' . $risk_firewall . ' | ' . $pick( 'firewall', 'rec' ) . ' | firewall-it-security | netzwerk-check',
 			'Konten & Anmeldung | ' . $pick( 'mfa', 'hint' ) . ' | ' . $pick( 'mfa', 'rec' ) . ' | windows-server-office-365 | microsoft-365-check',
 			'Geräte & Server | ' . $risk_edr . ' | ' . $pick( 'edr', 'rec' ) . ' | edr-mdr-soc | it-sicherheitscheck',
 			'Datensicherung | ' . $pick( 'backup', 'hint' ) . ' | ' . $pick( 'backup', 'rec' ) . ' | cloud-backup-disaster-recovery | backup-check',
@@ -122,7 +122,7 @@ function meit_ex_default_orbit() {
 		"\n",
 		array(
 			'Cyber Security | edr-mdr-soc | radar',
-			'Firewall | securepoint-firewall-it-security | shield',
+			'Firewall | firewall-it-security | shield',
 			'Backup | cloud-backup-disaster-recovery | backup',
 			'Microsoft 365 | windows-server-office-365 | cloud',
 			'Netzwerk & WLAN | netzwerk-wlan-loesungen | network',

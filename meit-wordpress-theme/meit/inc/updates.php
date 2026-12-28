@@ -131,7 +131,7 @@ function meit_update_media_files() {
 /**
  * 2.55.0: Die Website nennt keine Hersteller von Sicherheits- und Backup-Lösungen mehr.
  * Suchmuster => Ersatz für Titel, Auszug, Inhalt und Seitenfelder. Ersetzt nur die Formulierungen
- * des Themes; die Adresse der Firewall-Seite bleibt gleich.
+ * des Themes; die Adresse der Firewall-Seite stellt meit_update_slugs() um.
  *
  * @return array<string,string>
  */
@@ -418,10 +418,89 @@ function meit_update_home_kurz() {
 }
 
 /**
+ * Seiten, deren Adresse sich mit einem Update geändert hat. Alt => neu.
+ * Die alten Adressen müssen hier stehen bleiben: Suchmaschinen und Links von außen kennen sie.
+ *
+ * @return array<string,string>
+ */
+function meit_moved_slugs() {
+	return array(
+		'securepoint-firewall-it-security' => 'firewall-it-security',
+	);
+}
+
+/**
+ * 2.56.1: Stellt bestehende Seiten auf die neue Adresse um, samt Links in Seiten, Artikeln, Menüs und Seitenfeldern.
+ */
+function meit_update_slugs() {
+	global $wpdb;
+	foreach ( meit_moved_slugs() as $old => $new ) {
+		$page = meit_find_page( $old );
+		if ( $page ) {
+			// Ist die neue Adresse schon vergeben, bleibt alles, wie es ist.
+			if ( wp_unique_post_slug( $new, $page->ID, 'publish', 'page', $page->post_parent ) !== $new ) {
+				continue;
+			}
+			// Direkt in der Tabelle: keine neue Revision, das Änderungsdatum bleibt.
+			$wpdb->update( $wpdb->posts, array( 'post_name' => $new ), array( 'ID' => (int) $page->ID ), array( '%s' ), array( '%d' ) );
+			clean_post_cache( (int) $page->ID );
+		} elseif ( ! meit_find_page( $new ) ) {
+			continue;
+		}
+		// Nur die ganze Adresse, nicht Dateinamen wie „…-security.webp“.
+		$find = '#(?<![\w-])' . preg_quote( $old, '#' ) . '(?![\w.-])#';
+		$like = '%' . $wpdb->esc_like( $old ) . '%';
+		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','attachment') AND post_content LIKE %s", $like ) ) as $p ) {
+			$html = preg_replace( $find, $new, $p->post_content );
+			if ( is_string( $html ) && $html !== $p->post_content ) {
+				$wpdb->update( $wpdb->posts, array( 'post_content' => $html ), array( 'ID' => (int) $p->ID ), array( '%s' ), array( '%d' ) );
+				clean_post_cache( (int) $p->ID );
+			}
+		}
+		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT post_id, meta_key, meta_value FROM {$wpdb->postmeta} WHERE ( meta_key LIKE %s OR meta_key = '_menu_item_url' ) AND meta_value LIKE %s", $wpdb->esc_like( '_meit_' ) . '%', $like ) ) as $m ) {
+			$text = is_serialized( $m->meta_value ) ? null : preg_replace( $find, $new, $m->meta_value );
+			if ( is_string( $text ) && $text !== $m->meta_value ) {
+				update_post_meta( (int) $m->post_id, $m->meta_key, wp_slash( $text ), $m->meta_value );
+			}
+		}
+	}
+	// Suchindex, Chat-Wissen, llms.txt und Lexikon enthalten Links: neu aufbauen lassen.
+	foreach ( array( 'meit_search_flush', 'meit_chat_flush_knowledge', 'meit_llms_full_flush', 'meit_lexikon_flush' ) as $flush ) {
+		if ( function_exists( $flush ) ) {
+			$flush();
+		}
+	}
+}
+
+/**
+ * Alte Adressen dauerhaft (301) auf die neuen weiterleiten, mit allem hinter dem Fragezeichen (z. B. aus Anzeigen).
+ * Bis die Umstellung im Admin-Bereich gelaufen ist, führt umgekehrt die neue Adresse vorübergehend zur alten Seite.
+ */
+function meit_redirect_moved() {
+	if ( ! is_404() || empty( $_SERVER['REQUEST_URI'] ) ) {
+		return;
+	}
+	$uri  = (string) wp_unslash( $_SERVER['REQUEST_URI'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- nur Vergleich, Ziel wird unten bereinigt.
+	$path = trim( substr( strtok( $uri, '?' ), strlen( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) ) - 1 ), '/' );
+	foreach ( meit_moved_slugs() as $old => $new ) {
+		if ( $path !== $old && $path !== $new ) {
+			continue;
+		}
+		$page = meit_find_page( $path === $old ? $new : $old, true );
+		if ( $page ) {
+			$query = (string) wp_parse_url( $uri, PHP_URL_QUERY );
+			wp_safe_redirect( get_permalink( $page ) . ( '' !== $query ? '?' . $query : '' ), $path === $old ? 301 : 302 );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'meit_redirect_moved', 1 );
+
+/**
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.56.0';
+	$stand = '2.56.1';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
 	}
@@ -459,6 +538,7 @@ function meit_run_content_updates() {
 			clean_post_cache( (int) $id );
 		}
 	}
+	meit_update_slugs();
 	meit_update_neutral_texts();
 	meit_update_mdr_packages();
 	meit_update_home_video();

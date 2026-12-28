@@ -141,7 +141,7 @@ return array(
 					array( 'Brauchen wir für Copilot eine eigene Lizenz?', 'Copilot Chat ist in passenden Microsoft-365-Lizenzen schon enthalten. Damit Copilot von sich aus auch Ihre Mails, Dateien und Termine einbezieht, braucht es die Zusatzlizenz Microsoft 365 Copilot. Wir schauen nach, was Sie schon haben und wer im Team die Zusatzlizenz wirklich braucht.' ),
 					array( 'Können wir uns auf die Antworten verlassen?', 'Nein, nicht blind. Eine KI kann falsche Zahlen oder erfundene Quellen liefern und klingt dabei überzeugend. Auch Microsoft schreibt, dass die Antworten nicht garantiert stimmen. In Ihre Regeln gehört deshalb der Satz: Ein Mensch liest drüber, bevor etwas hinausgeht.' ),
 				),
-				'related'        => array( 'windows-server-office-365', 'it-risikoanalyse-fuer-unternehmen', 'securepoint-firewall-it-security' ),
+				'related'        => array( 'windows-server-office-365', 'it-risikoanalyse-fuer-unternehmen', 'firewall-it-security' ),
 			)
 		),
 		meit_c_sources_section( $meit_sources, 'Stand der Angaben: Dezember 2026. Keine Rechtsberatung.' )

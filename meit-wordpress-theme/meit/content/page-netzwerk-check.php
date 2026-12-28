@@ -120,6 +120,6 @@ return array(
 			'quellen'
 		),
 		meit_c_tools_row( 'check,pass,eol', 'Nach dem Check: weiter selbst prüfen', 'mist' ),
-		meit_c_related( array( 'netzwerk-wlan-loesungen', 'securepoint-firewall-it-security', 'wlan-heimnetzwerke' ) )
+		meit_c_related( array( 'netzwerk-wlan-loesungen', 'firewall-it-security', 'wlan-heimnetzwerke' ) )
 	),
 );

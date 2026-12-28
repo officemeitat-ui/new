@@ -47,7 +47,7 @@ return array(
 				meit_b_buttons(
 					array(
 						array( 'Schulung anfragen', $meit_contact ),
-						array( 'Firewall & IT-Security', meit_c_url( 'securepoint-firewall-it-security' ), 'outline' ),
+						array( 'Firewall & IT-Security', meit_c_url( 'firewall-it-security' ), 'outline' ),
 					)
 				),
 			)

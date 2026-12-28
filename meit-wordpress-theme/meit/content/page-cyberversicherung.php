@@ -101,7 +101,7 @@ return array(
 						meit_b_card( 'key', 'Zwei-Faktor-Anmeldung', array( 'Für E-Mail, Microsoft 365, Fernzugänge und Admin-Konten. Ein gestohlenes Passwort allein reicht dann nicht mehr.' ), 'Microsoft 365 absichern', meit_c_url( 'windows-server-office-365' ) ),
 						meit_b_card( 'backup', 'Backup mit Löschschutz', array( 'Täglich und automatisch, eine Kopie außer Haus und gegen Löschen geschützt. Die Wiederherstellung wird getestet.' ), 'Zur Datensicherung', meit_c_url( 'cloud-backup-disaster-recovery' ) ),
 						meit_b_card( 'radar', 'EDR auf allen Geräten', array( 'Moderner Endpunktschutz erkennt Angriffe am Verhalten. Auf Wunsch mit Analysten, die rund um die Uhr reagieren.' ), 'Zu EDR, MDR & SOC', meit_c_url( 'edr-mdr-soc' ) ),
-						meit_b_card( 'shield', 'Firewall und Updates', array( 'Eine gewartete Firewall am Übergang ins Internet und Sicherheitsupdates, die zentral und zeitnah eingespielt werden.' ), 'Zu Firewall & IT-Security', meit_c_url( 'securepoint-firewall-it-security' ) ),
+						meit_b_card( 'shield', 'Firewall und Updates', array( 'Eine gewartete Firewall am Übergang ins Internet und Sicherheitsupdates, die zentral und zeitnah eingespielt werden.' ), 'Zu Firewall & IT-Security', meit_c_url( 'firewall-it-security' ) ),
 						meit_b_card( 'hook', 'Schulung gegen Phishing', array( 'Kurz, regelmäßig und mit Beispielen aus Ihrem Alltag. Zum Einstieg eignet sich unser Phishing-Test fürs ganze Team.' ), 'Phishing-Test starten', meit_c_url( 'phishing-test' ) ),
 						meit_b_card( 'alert', 'Notfallplan', array( 'Wer tut was, wen rufen Sie an, welche Meldefristen laufen? Ein kurzer Plan spart im Ernstfall die wichtigsten Stunden.' ), 'Zum IT-Notfall', meit_c_url( 'it-notfall' ) ),
 					),

@@ -255,7 +255,7 @@ function meit_content_posts() {
 				)
 			),
 			meit_b_h( '7. Firewall, Fernzugriff und WLAN' ),
-			meit_b_p( 'Was vor Jahren einmal schnell freigeschaltet wurde, ist oft noch offen. Jede Freigabe von außen gehört einmal im Jahr hinterfragt. Der Remotedesktop (RDP) darf nie direkt aus dem Internet erreichbar sein. Fernzugriff läuft über ein VPN. Die wichtigsten Punkte zu Router, WLAN und Fernzugriff fragt der kostenlose <a href="' . $home . '/netzwerk-check/">Netzwerk- &amp; WLAN-Check</a> ab. Mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Security</a> und <a href="' . $home . '/netzwerk-wlan-loesungen/">Netzwerk &amp; WLAN</a>.' ),
+			meit_b_p( 'Was vor Jahren einmal schnell freigeschaltet wurde, ist oft noch offen. Jede Freigabe von außen gehört einmal im Jahr hinterfragt. Der Remotedesktop (RDP) darf nie direkt aus dem Internet erreichbar sein. Fernzugriff läuft über ein VPN. Die wichtigsten Punkte zu Router, WLAN und Fernzugriff fragt der kostenlose <a href="' . $home . '/netzwerk-check/">Netzwerk- &amp; WLAN-Check</a> ab. Mehr dazu unter <a href="' . $home . '/firewall-it-security/">Firewall &amp; IT-Security</a> und <a href="' . $home . '/netzwerk-wlan-loesungen/">Netzwerk &amp; WLAN</a>.' ),
 			$todo(
 				array(
 					'Freigaben und Portweiterleitungen an der Firewall durchgehen und Unnötiges schließen',
@@ -447,7 +447,7 @@ function meit_content_posts() {
 			meit_b_list(
 				array(
 					'Den Server für die Zusatz-Updates (ESU) anmelden, wenn die Lizenz das erlaubt.',
-					'Zugriffe aus dem Internet schließen: Den Remotedesktop (RDP) nie direkt ins Internet freigeben, Fernzugriff nur über ein VPN (mehr dazu unter <a href="' . $home . '/securepoint-firewall-it-security/">Firewall &amp; IT-Security</a>).',
+					'Zugriffe aus dem Internet schließen: Den Remotedesktop (RDP) nie direkt ins Internet freigeben, Fernzugriff nur über ein VPN (mehr dazu unter <a href="' . $home . '/firewall-it-security/">Firewall &amp; IT-Security</a>).',
 					'Den Server im Netzwerk abschotten: Erreichbar soll nur sein, was wirklich gebraucht wird.',
 					'Backups täglich prüfen und eine Kopie so aufbewahren, dass ein Angreifer sie nicht löschen kann. Wie gut Ihre Sicherung aufgestellt ist, zeigt der <a href="' . $home . '/backup-check/">Backup-Check</a>.',
 					'Den Server überwachen lassen, damit Auffälligkeiten rasch bemerkt werden, etwa mit <a href="' . $home . '/edr-mdr-soc/">EDR und einem Sicherheitsteam im Hintergrund</a>.',

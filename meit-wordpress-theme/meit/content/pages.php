@@ -88,7 +88,7 @@ function meit_c_page_more( $slug ) {
 		'windows-server-office-365'               => array( 'm365', 'm365,mail,eol', 'Microsoft 365, E-Mail und Server selbst prüfen' ),
 		'ki-im-betrieb'                           => array( 'ki', 'm365,pass,phish', 'Vor dem KI-Start: Konten und Freigaben selbst prüfen' ),
 		'virtualisierung'                         => array( 'virt', 'eol,backup,cost', 'Wie lange laufen Ihre Server noch?' ),
-		'securepoint-firewall-it-security'        => array( 'firewall', 'check,netz,phish', 'Wie gut ist Ihr Betrieb geschützt?' ),
+		'firewall-it-security'                    => array( 'firewall', 'check,netz,phish', 'Wie gut ist Ihr Betrieb geschützt?' ),
 		'cloud-backup-disaster-recovery'          => array( 'backup', 'backup,cost,check', 'Hält Ihre Sicherung, was sie verspricht?' ),
 		'voip-video-kommunikation'                => array( 'voip', 'check,cost', 'Ihre IT im Schnell-Check' ),
 		'drucker-plotter-service-hallein-salzburg' => array( 'drucker', 'check,eol', 'Ihre IT im Schnell-Check' ),
@@ -312,7 +312,7 @@ function meit_content_pages() {
 							meit_b_card( 'graduation', 'IT-Beratung & Planung', array( 'Analyse Ihrer bestehenden IT, Strategie und Budgetplanung, Auswahl passender Technologien und Begleitung von IT-Projekten von der Idee bis zur Übergabe.' ) ),
 							meit_b_card( 'network', 'Netzwerk & Infrastruktur', array( 'Netzwerkdesign, Switches, WLAN, Firewall und Server, geplant für Ihren Betrieb und laufend gewartet.' ), 'Netzwerk & WLAN', meit_c_url( 'netzwerk-wlan-loesungen' ) ),
 							meit_b_card( 'cloud', 'Cloud & Microsoft 365', array( 'Migration in die Cloud, Verwaltung von Microsoft 365, Entra ID und Lizenzen, sichere Freigaben mit Teams und SharePoint.' ), 'Microsoft 365 & Server', meit_c_url( 'windows-server-office-365' ) ),
-							meit_b_card( 'shield', 'IT-Security', array( 'Firewall, Virenschutz, E-Mail-Sicherheit, Mehr-Faktor-Anmeldung, Penetrationstests zum Aufspüren und Schließen von Sicherheitslücken sowie Awareness-Schulungen für Ihr Team.' ), 'Firewall & IT-Security', meit_c_url( 'securepoint-firewall-it-security' ) ),
+							meit_b_card( 'shield', 'IT-Security', array( 'Firewall, Virenschutz, E-Mail-Sicherheit, Mehr-Faktor-Anmeldung, Penetrationstests zum Aufspüren und Schließen von Sicherheitslücken sowie Awareness-Schulungen für Ihr Team.' ), 'Firewall & IT-Security', meit_c_url( 'firewall-it-security' ) ),
 							meit_b_card( 'file-check', 'Datenschutz & Compliance', array( 'Technische Maßnahmen, mit denen Ihre IT gesetzliche und branchenspezifische Vorgaben wie DSGVO und NIS2 einhält. Wir setzen sie um und dokumentieren sie nachvollziehbar.' ), 'NIS2-Check', meit_c_url( 'nis2-check' ) ),
 							meit_b_card( 'radar', 'Managed Detection & Response', array( 'EDR auf allen Geräten und 24/7-Überwachung durch ein Security Operations Center, inklusive Reaktion auf Angriffe.' ), 'EDR, MDR & SOC', meit_c_url( 'edr-mdr-soc' ) ),
 							meit_b_card( 'backup', 'Backup & Disaster Recovery', array( 'Mehrstufige Sicherung mit Kopie außer Haus, Wiederanlaufpläne und regelmäßige Wiederherstellungstests.' ), 'Cloud Backup', meit_c_url( 'cloud-backup-disaster-recovery' ) ),
@@ -383,7 +383,7 @@ function meit_content_pages() {
 			meit_b_section(
 				array(
 					meit_b_head( '', 'Alle Leistungen auf einen Blick', 'Jede Zeile führt zur passenden Seite mit Ablauf, Vorteilen und häufigen Fragen.' ),
-					meit_b_biglist( 'edr-mdr-soc, it-risikoanalyse-fuer-unternehmen, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, ki-im-betrieb, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg' ),
+					meit_b_biglist( 'edr-mdr-soc, it-risikoanalyse-fuer-unternehmen, firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, ki-im-betrieb, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg' ),
 				)
 			),
 			meit_b_section(
@@ -649,7 +649,7 @@ function meit_content_pages() {
 					array( 'Microsoft 365 oder Google Workspace?', 'Beides kann passen. Wir schauen, mit wem Sie zusammenarbeiten, welche Software Ihre Branche nutzt und was Sie schon kennen. Dann empfehlen wir, was wirklich passt.' ),
 					array( 'Was kostet das Startpaket?', 'Das hängt davon ab, was Sie brauchen. Nach einem kurzen Gespräch bekommen Sie ein Angebot mit fixen Positionen und ohne versteckte Kosten.' ),
 				),
-				'related'        => array( 'windows-server-office-365', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery' ),
+				'related'        => array( 'windows-server-office-365', 'firewall-it-security', 'cloud-backup-disaster-recovery' ),
 			)
 		),
 	);
@@ -745,7 +745,7 @@ function meit_content_pages() {
 					array( 'Warum ist unser WLAN langsam, obwohl das Internet schnell ist?', 'Häufige Ursachen sind ungünstig platzierte Access Points, überlastete Kanäle oder zu viele Geräte an einem Punkt. Mit einer Messung vor Ort finden wir die Ursache.' ),
 					array( 'Was bringt ein Gäste-WLAN?', 'Besucher und private Geräte bekommen Internet, aber keinen Zugriff auf Ihre Server, Drucker oder Kassensysteme. Das ist ein einfacher, aber wirksamer Sicherheitsgewinn.' ),
 				),
-				'related'        => array( 'securepoint-firewall-it-security', 'voip-video-kommunikation', 'edr-mdr-soc' ),
+				'related'        => array( 'firewall-it-security', 'voip-video-kommunikation', 'edr-mdr-soc' ),
 			)
 		),
 	);
@@ -834,7 +834,7 @@ function meit_content_pages() {
 
 	/* ------------------------------------------------------------------ Firewall & IT-Security */
 
-	$pages['securepoint-firewall-it-security'] = array(
+	$pages['firewall-it-security'] = array(
 		'title'   => 'Firewall & IT-Security',
 		'excerpt' => 'Firewall, Endpoint-Schutz und E-Mail-Sicherheit für Unternehmen: ME-IT schützt Ihre IT in mehreren Schichten. Ihr Team lernt bei uns, Phishing zu erkennen.',
 		'meta'    => array(
@@ -846,7 +846,7 @@ function meit_content_pages() {
 		),
 		'content' => meit_c_service_page(
 			array(
-				'slug'           => 'securepoint-firewall-it-security',
+				'slug'           => 'firewall-it-security',
 				'intro_eyebrow'  => '',
 				'intro_title'    => 'Sicherheit beginnt an der Grenze Ihres Netzwerks',
 				'intro'          => array(

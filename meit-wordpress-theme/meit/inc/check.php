@@ -56,7 +56,7 @@ function meit_check_questions() {
 			'hint'   => 'Eine Firmen-Firewall filtert Schadsoftware, trennt Netzbereiche und meldet Auffälligkeiten.',
 			'weight' => 2,
 			'rec'    => 'Eine gewartete Firewall mit Virenfilter und getrennten Netzbereichen (z. B. Gäste-WLAN) einsetzen.',
-			'slug'   => 'securepoint-firewall-it-security',
+			'slug'   => 'firewall-it-security',
 		),
 		array(
 			'id'     => 'edr',
@@ -88,7 +88,7 @@ function meit_check_questions() {
 			'hint'   => 'Gefälschte Rechnungen und angebliche „Chef-Mails“ gehören zu den häufigsten Betrugsmaschen gegen Betriebe.',
 			'weight' => 2,
 			'rec'    => 'Kurze, regelmäßige Schulungen zu Phishing und Betrugsmaschen, mit Beispielen aus dem eigenen Alltag.',
-			'slug'   => 'securepoint-firewall-it-security',
+			'slug'   => 'firewall-it-security',
 		),
 		array(
 			'id'     => 'plan',

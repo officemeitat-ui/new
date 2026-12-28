@@ -60,7 +60,7 @@ function meit_menu_structure() {
 					'url'      => '#',
 					'children' => array(
 						array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC', 'classes' => 'icon-radar badge-neu', 'desc' => 'Angriffe rund um die Uhr erkennen und stoppen' ),
-						array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security', 'classes' => 'icon-shield', 'desc' => 'VPN, Virenschutz, Awareness' ),
+						array( 'slug' => 'firewall-it-security', 'title' => 'Firewall & IT-Security', 'classes' => 'icon-shield', 'desc' => 'VPN, Virenschutz, Awareness' ),
 						array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery', 'classes' => 'icon-backup', 'desc' => 'In Stunden wieder arbeitsfähig' ),
 						array( 'slug' => 'backup-check', 'title' => 'Backup-Check', 'classes' => 'icon-backup badge-neu', 'desc' => 'Übersteht Ihr Backup den Ernstfall?' ),
 						array( 'slug' => 'nis2-check', 'title' => 'NIS2-Check', 'classes' => 'icon-file-check', 'desc' => 'Betrifft Sie das NISG 2026? In 2 Minuten prüfen' ),
@@ -150,7 +150,7 @@ function meit_footer_structure( $location ) {
 	return array(
 		array( 'slug' => 'it-notfall', 'title' => 'IT-Notfall: Sofort-Hilfe' ),
 		array( 'slug' => 'edr-mdr-soc', 'title' => 'EDR, MDR & SOC' ),
-		array( 'slug' => 'securepoint-firewall-it-security', 'title' => 'Firewall & IT-Security' ),
+		array( 'slug' => 'firewall-it-security', 'title' => 'Firewall & IT-Security' ),
 		array( 'slug' => 'cloud-backup-disaster-recovery', 'title' => 'Cloud Backup & Recovery' ),
 		array( 'slug' => 'windows-server-office-365', 'title' => 'Windows Server & Microsoft 365' ),
 		array( 'slug' => 'ki-im-betrieb', 'title' => 'KI im Betrieb' ),

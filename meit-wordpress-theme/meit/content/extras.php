@@ -67,7 +67,7 @@ function meit_content_extras() {
 			'answer' => 'ME-IT berät beim Kauf von Druckern, Multifunktionsgeräten und Plottern, liefert und richtet sie im Netzwerk ein, unabhängig vom Hersteller. Reparatur und Wartung übernehmen wir speziell für HP-DesignJet- und andere HP-Großformatplotter, in Hallein, Salzburg und Umgebung.',
 			'tip'    => 'Rechnen Sie beim Druckerkauf nicht nur den Gerätepreis, sondern die Kosten pro Seite über drei bis fünf Jahre. Ein billiges Gerät mit teuren Patronen ist am Ende fast immer die teuerste Lösung.',
 		),
-		'securepoint-firewall-it-security'         => array(
+		'firewall-it-security'                     => array(
 			'hero'   => 'hero-firewall-schrank',
 			'img'    => 'firewall-geraet',
 			'answer' => 'ME-IT schützt die IT von Unternehmen in Salzburg und im Tennengau mehrschichtig: Firewall am Internetzugang, zentral überwachter Virenschutz auf jedem Gerät, abgesicherte E-Mails und Schulungen, damit Ihr Team Phishing erkennt. Für Rund-um-die-Uhr-Überwachung gibt es EDR, MDR und SOC.',

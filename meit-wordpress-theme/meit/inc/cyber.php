@@ -44,7 +44,7 @@ function meit_cyber_groups() {
 					'q'     => 'Brauchen Fernzugänge (VPN, Fernwartung) und Administrator-Konten ebenfalls einen zweiten Faktor?',
 					'why'   => 'Über Fernzugänge und Admin-Konten erreicht ein Angreifer alles auf einmal. Viele Fragebögen fragen das eigens ab.',
 					'rec'   => 'VPN, Fernwartung und Admin-Konten zusätzlich mit einem zweiten Faktor absichern.',
-					'slug'  => 'securepoint-firewall-it-security',
+					'slug'  => 'firewall-it-security',
 					'core'  => true,
 				),
 				array(
@@ -128,7 +128,7 @@ function meit_cyber_groups() {
 					'q'     => 'Schützt eine gewartete Firewall den Übergang ins Internet, nicht nur der Router vom Provider?',
 					'why'   => 'Eine Firmen-Firewall filtert Schadsoftware, trennt Netzbereiche und meldet Auffälliges.',
 					'rec'   => 'Eine gewartete Firewall mit Virenfilter und getrennten Netzbereichen einsetzen.',
-					'slug'  => 'securepoint-firewall-it-security',
+					'slug'  => 'firewall-it-security',
 					'core'  => false,
 				),
 			),

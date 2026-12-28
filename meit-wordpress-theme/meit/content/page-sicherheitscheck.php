@@ -67,6 +67,6 @@ return array(
 			),
 			'mist'
 		),
-		meit_c_related( array( 'edr-mdr-soc', 'securepoint-firewall-it-security', 'cloud-backup-disaster-recovery' ) )
+		meit_c_related( array( 'edr-mdr-soc', 'firewall-it-security', 'cloud-backup-disaster-recovery' ) )
 	),
 );

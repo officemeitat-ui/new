@@ -555,7 +555,7 @@ function meit_service_catalog() {
 		'passwort-check'                           => array( 'Passwort-Check', 'key', 'Wie lange bräuchte ein Angreifer für Ihr Passwort? Mit Generator für sichere Passphrasen.' ),
 		'it-lexikon'                               => array( 'IT-Lexikon', 'book', 'Fachbegriffe von 3-2-1-Regel bis Zero-Day, kurz und verständlich erklärt.' ),
 		'it-risikoanalyse-fuer-unternehmen'        => array( 'IT-Risikoanalyse', 'search', 'Schwachstellen bei Microsoft 365, Firewall, Backup und E-Mail finden, bevor etwas passiert.' ),
-		'securepoint-firewall-it-security'         => array( 'Firewall & IT-Security', 'shield', 'Firewalls, Virenschutz, E-Mail-Sicherheit und Awareness-Schulungen.' ),
+		'firewall-it-security'                     => array( 'Firewall & IT-Security', 'shield', 'Firewalls, Virenschutz, E-Mail-Sicherheit und Awareness-Schulungen.' ),
 		'cloud-backup-disaster-recovery'           => array( 'Cloud Backup & Disaster Recovery', 'backup', 'Mehrstufige Sicherung mit Kopie außer Haus und getesteter Wiederherstellung.' ),
 		'windows-server-office-365'                => array( 'Windows Server & Microsoft 365', 'server', 'Einrichtung, Migration und Betreuung von Server, E-Mail, Teams und SharePoint.' ),
 		'ki-im-betrieb'                            => array( 'KI im Betrieb', 'message', 'Copilot oder ChatGPT im Firmenalltag: Rechte aufräumen, Regeln festlegen, einrichten, einschulen.' ),
@@ -582,7 +582,7 @@ function meit_service_catalog() {
  * @return string
  */
 function meit_biglist_default() {
-	return 'edr-mdr-soc, securepoint-firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, ki-im-betrieb, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen';
+	return 'edr-mdr-soc, firewall-it-security, cloud-backup-disaster-recovery, windows-server-office-365, ki-im-betrieb, netzwerk-wlan-loesungen, virtualisierung, voip-video-kommunikation, hardware-verkauf, drucker-plotter-service-hallein-salzburg, it-risikoanalyse-fuer-unternehmen';
 }
 
 /**
