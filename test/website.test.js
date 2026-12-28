@@ -346,7 +346,7 @@ test('Website: Bewegung nur ohne „Bewegung reduzieren“, Kopffoto nie ausgebl
     assert.match(css, /@view-transition\{navigation:auto\}/, `${url}: Seitenwechsel`)
     assert.doesNotMatch(rest, /@view-transition|view-transition-name|::view-transition/, `${url}: Seitenwechsel außerhalb`)
     assert.doesNotMatch(rest, /::details-content\{[^}]*transition/, `${url}: Aufklappen außerhalb`)
-    assert.doesNotMatch(rest, /animation:[^;}]*\b(abdunkeln|einschweben|wischen|heben|zurueckbleiben|aufdecken)\b/, `${url}: Bewegung außerhalb`)
+    assert.doesNotMatch(rest, /animation:[^;}]*\b(abdunkeln|einschweben|wischen|heben|zurueckbleiben|aufdecken|glanz|vorbeiziehen|tupfen)\b/, `${url}: Bewegung außerhalb`)
     // Auftritt: das Kopffoto wird nur gezoomt, nie ausgeblendet (es ist das größte Element der Seite)
     assert.doesNotMatch(css, /@keyframes einschweben\{[^}]*opacity/, `${url}: Foto ausgeblendet`)
     const artikel = url.startsWith('/ratgeber/') && url !== '/ratgeber/'

@@ -193,6 +193,12 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .zahlen div { display: flex; flex-direction: column; background: #fff; border-top: 4px solid var(--gruen); border-radius: var(--karte); padding: 1.1rem 1.25rem; box-shadow: 0 2px 8px rgb(0 0 0 / 0.06); }
 .zahlen dt { color: var(--leise); font-size: 0.95rem; }
 .zahlen dd { margin: 0; order: -1; font-size: clamp(1.2rem, 1rem + 1vw, 1.55rem); font-weight: 700; color: var(--blau); line-height: 1.25; }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  dl.zahlen > div { animation: heben linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  dl.zahlen > div:nth-child(2) { animation-range: entry 15% entry 85%; }
+  dl.zahlen > div:nth-child(3) { animation-range: entry 30% entry 100%; }
+  dl.zahlen > div:nth-child(4) { animation-range: entry 45% cover 55%; }
+} }
 @media (max-width: 960px) { .zahlen { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .zahlen { grid-template-columns: 1fr; } }
 /* ende */
@@ -209,7 +215,11 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .karte:hover { box-shadow: 0 10px 28px rgb(0 0 0 / 0.22); }
 .karte img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; background: var(--grau); }
 @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
-  .karte img { animation: aufdecken linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  /* die Karte schneidet ab (overflow: hidden) und wäre sonst selbst der Bezug: Zeitleiste der Karte im Fenster */
+  .karte { view-timeline: --karte; }
+  .karte img { animation: aufdecken linear backwards; animation-timeline: --karte; animation-range: entry 0% entry 45%; }
+  .karte picture { position: relative; }
+  .karte picture::after { content: ''; position: absolute; inset: 0; background: var(--glanz); animation: glanz linear both; animation-timeline: --karte; animation-range: entry 70% cover 50%; pointer-events: none; }
 } }
 .karte .inhalt { padding: 1.25rem 1.35rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
 .karte h3 { margin-bottom: 0.5rem; color: var(--blau); font-size: 1rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -239,6 +249,8 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .zwei picture img { border-radius: var(--karte); aspect-ratio: 3 / 2; object-fit: cover; width: 100%; box-shadow: var(--schatten); background: var(--grau); }
 @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
   .zwei picture img { animation: aufdecken linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  .zwei picture { position: relative; }
+  .zwei picture::after { content: ''; position: absolute; inset: 0; border-radius: var(--karte); background: var(--glanz); animation: glanz linear both; animation-timeline: view(); animation-range: cover 35% cover 60%; pointer-events: none; }
 } }
 @media (max-width: 860px) { .zwei { grid-template-columns: 1fr; } .zwei.umgekehrt > :first-child { order: 0; } .zwei > div { max-width: 42rem; } }
 /* ende */
@@ -249,6 +261,15 @@ ul, ol { margin: 0 0 1em; padding-left: 1.2em; }
 .schritte li { counter-increment: s; background: #fff; border-radius: var(--karte); padding: 1.35rem; box-shadow: 0 2px 10px rgb(0 0 0 / 0.07); }
 .schritte li::before { content: counter(s); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--gruen); color: var(--nacht); font-weight: 700; margin-bottom: 0.8rem; }
 .schritte p { margin: 0; color: var(--leise); }
+@media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) {
+  .schritte li { animation: heben linear both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+  .schritte li:nth-child(2) { animation-range: entry 30% entry 100%; }
+  .schritte li:nth-child(3) { animation-range: entry 50% cover 55%; }
+  .schritte li::before { animation: tupfen linear both; animation-timeline: view(); animation-range: entry 70% cover 55%; }
+  .schritte li:nth-child(2)::before { animation-range: entry 90% cover 60%; }
+  .schritte li:nth-child(3)::before { animation-range: cover 45% cover 65%; }
+} }
+@keyframes tupfen { from { scale: 0; } 70% { scale: 1.2; } }
 @media (max-width: 960px) {
   .schritte { grid-template-columns: 1fr; max-width: 40rem; margin: 0 auto; gap: 1rem; }
   .schritte li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: start; }
@@ -489,6 +510,24 @@ fieldset.feld { border: 0; padding: 0; margin: 0; min-width: 0; }
 @keyframes zurueckbleiben { to { translate: 0 40vh; } }
 @keyframes ausblenden { to { opacity: 0; } }
 @keyframes einblenden { from { opacity: 0; } }
+/* Glanz wie auf frisch geputztem Glas: zieht über Fotos (beim Scrollen) und Knöpfe (beim Darüberfahren) */
+:root { --glanz: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.7) 44%, transparent 48%, transparent 51%, rgb(255 255 255 / 0.45) 54%, transparent 57%) 100% 0 / 250% 100% no-repeat; }
+@keyframes glanz { to { background-position: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) {
+    .knopf { position: relative; isolation: isolate; overflow: hidden; }
+    .knopf::after { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glanz); pointer-events: none; }
+    .knopf:hover::after { animation: glanz 0.8s var(--weich) both; }
+  }
+  /* Abschluss jeder Seite: das Foto zieht langsamer vorbei, Überschrift und Kontaktzeile heben sich herein */
+  @supports (animation-timeline: view()) {
+    .aufruf { overflow: clip; view-timeline: --aufruf; }
+    .aufruf > picture { animation: vorbeiziehen linear both; animation-timeline: --aufruf; }
+    .aufruf h2, .aufruf .linien { animation: heben linear both; animation-timeline: --aufruf; animation-range: entry 15% entry 75%; }
+    .aufruf .linien { animation-range: entry 35% entry 95%; }
+  }
+}
+@keyframes vorbeiziehen { from { translate: 0 -12%; scale: 1.25; } to { translate: 0 12%; scale: 1.25; } }
 /* Fotos im Inhalt decken sich beim Hereinscrollen mit schräger Kante auf (an das Scrollen gebunden) */
 @keyframes aufdecken { from { clip-path: polygon(-30% -10%, -10% -10%, -30% 110%, -30% 110%); } to { clip-path: polygon(-30% -10%, 130% -10%, 110% 110%, -30% 110%); } }
 /* Menü: Leiste fährt von rechts herein und wieder hinaus (der Rest dunkelt ab, siehe oben), Gruppen klappen weich auf */

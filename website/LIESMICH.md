@@ -334,7 +334,10 @@ schaden, Weiterleitungen nur für `cleanos.at`), sauberer ist trotzdem der eigen
 - **Bewegung** (nur CSS): Beim Laden jeder Seite zoomt das Kopffoto langsam zurück, das blaue Band wischt mit
   schräger Kante (wie die Schräge oben) herein, danach heben sich Titel und Knopf ins Bild; das Foto bleibt dabei
   immer sichtbar, die Ladezeit ändert sich nicht. Beim Scrollen bleibt das Kopffoto hinter dem Band zurück, Fotos
-  im Inhalt decken sich mit schräger Kante auf. Beim Seitenwechsel bleiben Kopf, Logo und am Handy die Leiste
+  im Inhalt decken sich mit schräger Kante auf, danach zieht ein Glanz wie auf frisch geputztem Glas darüber
+  (am PC auch über einen Knopf, wenn man mit der Maus darauf zeigt). Im grünen Abschluss jeder Seite zieht das
+  Foto langsamer vorbei, Überschrift und Kontaktzeile heben sich herein; Ablauf-Schritte und die Zahlen auf der
+  Startseite kommen der Reihe nach. Beim Seitenwechsel bleiben Kopf, Logo und am Handy die Leiste
   unten stehen. Fragen und Menügruppen gleiten auf, das Menü fährt von rechts herein. In Ratgeber-Artikeln zeigt
   eine dünne grüne Leiste oben, wie weit man gelesen hat. Browser, die das nicht können, zeigen alles wie bisher;
   bei „Bewegung reduzieren“ gibt es keine Bewegung.
