@@ -150,7 +150,7 @@ return array(
 						meit_b_card( 'shield-alert', 'Lücken in Firewall, VPN & Servern', array( 'Das Ausnutzen von Schwachstellen ist der häufigste Einstiegsweg bei Datenpannen (31 %) ' . $meit_src( 5 ) . '. Diese Zahl gilt für Datenpannen insgesamt. Bei Ransomware lagen laut einer anderen Studie verseuchte E-Mails und Phishing vorn, ausgenutzte Schwachstellen kamen auf 18 % ' . $meit_src( 7 ) . '.', '<strong>Was hilft:</strong> konsequentes Patchmanagement und regelmäßige Schwachstellen-Scans.' ) ),
 						meit_b_card( 'users', 'Angriffe über Lieferanten', array( 'Angreifer nutzen das schwächste Glied in der Kette: Wird ein Dienstleister oder Lieferant angegriffen, trifft es oft auch seine Kunden. 22 % der befragten Unternehmen in Österreich wurden auf diesem Weg angegriffen ' . $meit_src( 3 ) . '.', '<strong>Was hilft:</strong> Zugänge beschränken, Zwei-Faktor-Anmeldung und Protokollierung.' ) ),
 						meit_b_card( 'clock', 'Angriffe außerhalb der Arbeitszeit', array( 'Angreifer wählen Zeiten, in denen niemand reagiert: 88 % der Ransomware wurde außerhalb der Geschäftszeiten ausgelöst, verteilt über alle Wochentage ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> MDR mit Security-Analysten, die rund um die Uhr eingreifen.' ) ),
-						meit_b_card( 'eye', 'Unentdeckte Eindringlinge', array( 'Im Schnitt dauert es 247 Tage, bis eine Datenpanne erkannt und eingedämmt ist ' . $meit_src( 6 ) . '. Angriffe laufen heute aber oft schneller ab: In den von Sophos untersuchten Fällen blieben Angreifer im Mittel drei Tage unentdeckt, die Server mit den Benutzerkonten (Active Directory) nahmen sie im Mittel schon nach 3,4 Stunden ins Visier ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> EDR-Aufzeichnung und aktive Suche nach Angreifern (Threat Hunting).' ) ),
+						meit_b_card( 'eye', 'Unentdeckte Eindringlinge', array( 'Im Schnitt dauert es 247 Tage, bis eine Datenpanne erkannt und eingedämmt ist ' . $meit_src( 6 ) . '. Angriffe laufen heute aber oft schneller ab: In den von Sophos untersuchten Fällen blieben Angreifer im Mittel drei Tage unentdeckt, die Server mit den Benutzerkonten (Active Directory) nahmen sie im Mittel schon nach 3,4 Stunden ins Visier ' . $meit_src( 8 ) . '.', '<strong>Was hilft:</strong> EDR, das auffälliges Verhalten aufzeichnet, und Security-Analysten, die jeden Alarm prüfen.' ) ),
 					),
 					'17rem'
 				),
@@ -185,7 +185,7 @@ return array(
 							'building',
 							'SOC (Security Operations Center)',
 							array(
-								'Das Team und die Plattform dahinter: Ein SOC überwacht viele Datenquellen gleichzeitig (Endgeräte, Microsoft 365, Firewall, E-Mail) und erkennt Zusammenhänge, die ein einzelnes System übersieht.',
+								'Das Team und die Plattform dahinter: Im SOC laufen die Alarme zusammen. Security-Analysten werten sie rund um die Uhr aus und entscheiden, was ein echter Angriff ist.',
 								'<strong>Für Sie:</strong> Überwachung durch Security-Analysten, ohne eigenes Security-Team aufbauen zu müssen.',
 							)
 						),
@@ -200,17 +200,15 @@ return array(
 			array(
 				meit_b_head( '', 'Was leistet welcher Schutz?' ),
 				meit_b_table(
-					array( 'Fähigkeit', 'Virenschutz', 'EDR', 'MDR', 'SOC / XDR' ),
+					array( 'Fähigkeit', 'Virenschutz', 'EDR', 'MDR' ),
 					array(
-						array( 'Erkennt bekannte Schadsoftware', '✓', '✓', '✓', '✓' ),
-						array( 'Erkennt verdächtiges Verhalten (z. B. Verschlüsselung, PowerShell-Missbrauch)', '–', '✓', '✓', '✓' ),
-						array( 'Zeichnet Ereignisse für die Analyse auf', '–', '✓', '✓', '✓' ),
-						array( 'Automatische Isolation eines Geräts', '–', '✓', '✓', '✓' ),
-						array( 'Security-Analysten prüfen jeden Alarm', '–', '–', '✓', '✓' ),
-						array( 'Reaktion rund um die Uhr (24/7)', '–', '–', '✓', '✓' ),
-						array( 'Aktive Suche nach versteckten Angreifern (Threat Hunting)', '–', '–', '✓', '✓' ),
-						array( 'Bezieht Microsoft 365, Firewall und Server-Logs mit ein', '–', '–', 'teilweise', '✓' ),
-						array( 'Berichte für Geschäftsführung, Versicherung und Audits', '–', 'einfach', '✓', '✓' ),
+						array( 'Erkennt bekannte Schadsoftware', '✓', '✓', '✓' ),
+						array( 'Erkennt verdächtiges Verhalten (z. B. Verschlüsselung, PowerShell-Missbrauch)', '–', '✓', '✓' ),
+						array( 'Zeichnet Ereignisse für die Analyse auf', '–', '✓', '✓' ),
+						array( 'Automatische Isolation eines Geräts', '–', '✓', '✓' ),
+						array( 'Security-Analysten prüfen jeden Alarm', '–', '–', '✓' ),
+						array( 'Reaktion rund um die Uhr (24/7)', '–', '–', '✓' ),
+						array( 'Berichte für Geschäftsführung, Versicherung und Audits', '–', 'einfach', 'je nach Paket' ),
 					),
 					'Je nach eingesetzter Lösung können einzelne Funktionen abweichen. Wir beraten Sie, welche Stufe zu Ihrem Risiko passt.'
 				),
@@ -277,7 +275,6 @@ return array(
 										'Alles aus EDR Protect',
 										'24/7-Überwachung durch Security-Analysten (SOC)',
 										'Eindämmung rund um die Uhr nach vereinbartem Ablauf',
-										'Threat Hunting: aktive Suche nach versteckten Angreifern',
 										'Bereinigung und Wiederherstellung durch ME-IT',
 										'Quartals-Review mit Empfehlungen',
 									),
@@ -292,14 +289,12 @@ return array(
 						),
 						meit_b_group(
 							array(
-								meit_b_h( 'SOC / XDR', 3 ),
-								meit_b_p( 'Das ganze Unternehmen im Blick', 'price-note' ),
+								meit_b_h( 'MDR Plus', 3 ),
+								meit_b_p( 'Mit Notfallplan und Berichten', 'price-note' ),
 								meit_b_p( 'Für Betriebe mit höheren Anforderungen, NIS2-Bezug oder mehreren Standorten.' ),
 								meit_b_list(
 									array(
 										'Alles aus MDR 24/7',
-										'Einbindung von Microsoft 365 / Entra ID, Firewall und E-Mail',
-										'Korrelation über alle Quellen (XDR / SIEM)',
 										'Regelmäßige Schwachstellen-Scans',
 										'Notfallplan und Übung für den Ernstfall',
 										'Berichte für Geschäftsführung, Audits und Versicherung',
@@ -393,7 +388,7 @@ return array(
 						array( 'Was passiert nachts, wenn ein Alarm ausgelöst wird?', 'Security-Analysten prüfen den Alarm. Ist es ein echter Angriff, wird er nach dem vereinbarten Ablauf eingedämmt, zum Beispiel durch Isolation des Geräts. Sie und ME-IT werden informiert; Bereinigung und Wiederherstellung übernehmen wir.' ),
 						array( 'Darf ein Gerät ohne Rückfrage isoliert werden?', 'Das legen wir vorab gemeinsam fest. Üblich ist, dass Arbeitsplätze bei eindeutigen Angriffen sofort isoliert werden dürfen, während bei kritischen Servern zuerst eine Ansprechperson angerufen wird.' ),
 						array( 'Macht EDR die Computer langsamer?', 'Moderne EDR-Sensoren sind auf geringen Ressourcenverbrauch ausgelegt. In der Lernphase stimmen wir Ausnahmen für Ihre Branchensoftware ab, damit nichts ausgebremst oder fälschlich blockiert wird.' ),
-						array( 'Welche Geräte werden geschützt?', 'Windows-Arbeitsplätze und Windows-Server sind der Kern. Je nach eingesetzter Lösung lassen sich auch macOS, Linux und Cloud-Dienste wie Microsoft 365 einbinden. Das klären wir beim Security-Check.' ),
+						array( 'Welche Geräte werden geschützt?', 'Windows-Arbeitsplätze und Windows-Server sind der Kern. Ob sich auch Geräte mit macOS oder Linux einbinden lassen, klären wir beim Security-Check.' ),
 						array( 'Gilt NIS2 auch für meinen kleinen Betrieb?', 'Das österreichische NISG 2026 ist seit 1. Oktober 2026 in Kraft und gilt grundsätzlich für mittlere und große Unternehmen (ab 50 Beschäftigten oder mehr als 10 Mio. Euro Umsatz und Bilanzsumme) in bestimmten Sektoren. Kleine Betriebe sind meist nicht direkt betroffen, aber oft indirekt über Verträge mit Kunden, die darunterfallen. Einen schnellen Überblick gibt unser <a href="' . esc_attr( meit_c_url( 'nis2-check' ) ) . '">NIS2-Check</a>; im Zweifel klären wir es beim Security-Check.' ),
 						array( 'Hilft MDR bei NIS2 oder der Cyberversicherung?', 'MDR deckt wichtige Anforderungen ab: Erkennung von Vorfällen, rasche Reaktion und Dokumentation. Es ersetzt aber kein vollständiges Sicherheitskonzept. Wir helfen Ihnen, die Nachweise für Versicherung oder Kunden zusammenzustellen. Welche Schutzmaßnahmen Versicherer vor dem Abschluss typischerweise abfragen, zeigt unser <a href="' . esc_attr( meit_c_url( 'cyberversicherung' ) ) . '">Cyberversicherungs-Check</a>.' ),
 						array( 'Ersetzt MDR das Backup?', 'Nein. MDR soll Angriffe stoppen, bevor Schaden entsteht. Gelingt einem Angreifer trotzdem etwas, brauchen Sie ein geprüftes Backup, idealerweise mit einer Kopie, die nicht mitverschlüsselt werden kann.' ),

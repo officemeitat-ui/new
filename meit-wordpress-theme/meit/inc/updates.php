@@ -252,10 +252,58 @@ function meit_update_neutral_texts() {
 }
 
 /**
+ * 2.55.1: Die Pakete auf der Seite „EDR, MDR & SOC“ nennen nur noch Leistungen, die belegt sind.
+ * Ändert nur unveränderte Texte des Themes; eigene Formulierungen bleiben stehen.
+ */
+function meit_update_mdr_packages() {
+	global $wpdb;
+	$page = get_page_by_path( 'edr-mdr-soc' );
+	if ( ! $page ) {
+		return;
+	}
+	$html = strtr(
+		$page->post_content,
+		array(
+			'Das Team und die Plattform dahinter: Ein SOC überwacht viele Datenquellen gleichzeitig (Endgeräte, Microsoft 365, Firewall, E-Mail) und erkennt Zusammenhänge, die ein einzelnes System übersieht.'
+				=> 'Das Team und die Plattform dahinter: Im SOC laufen die Alarme zusammen. Security-Analysten werten sie rund um die Uhr aus und entscheiden, was ein echter Angriff ist.',
+			'EDR-Aufzeichnung und aktive Suche nach Angreifern (Threat Hunting).'
+				=> 'EDR, das auffälliges Verhalten aufzeichnet, und Security-Analysten, die jeden Alarm prüfen.',
+			'Je nach eingesetzter Lösung lassen sich auch macOS, Linux und Cloud-Dienste wie Microsoft 365 einbinden. Das klären wir beim Security-Check.'
+				=> 'Ob sich auch Geräte mit macOS oder Linux einbinden lassen, klären wir beim Security-Check.',
+			'>SOC / XDR</h3>'                 => '>MDR Plus</h3>',
+			'>Das ganze Unternehmen im Blick<' => '>Mit Notfallplan und Berichten<',
+		)
+	);
+	foreach ( array(
+		'Threat Hunting: aktive Suche nach versteckten Angreifern',
+		'Einbindung von Microsoft 365 / Entra ID, Firewall und E-Mail',
+		'Korrelation über alle Quellen (XDR / SIEM)',
+	) as $item ) {
+		$li   = '<li>' . preg_quote( $item, '#' ) . '</li>';
+		$html = preg_replace( '#<!-- wp:list-item -->\s*' . $li . '\s*<!-- /wp:list-item -->\s*|' . $li . '#u', '', $html );
+	}
+	// Vergleichstabelle: zwei Zeilen und die Spalte „SOC / XDR“, die danach der Spalte „MDR“ gliche.
+	$html = preg_replace_callback(
+		'#<table[^>]*>(?:(?!</table>).)*<th[^>]*>SOC / XDR</th></tr></thead>(?:(?!</table>).)*</table>#su',
+		function ( $m ) {
+			$t = preg_replace( '#<tr><td[^>]*>(?:Aktive Suche nach versteckten Angreifern \(Threat Hunting\)|Bezieht Microsoft 365, Firewall und Server-Logs mit ein)</td>(?:<td[^>]*>[^<]*</td>)*</tr>#u', '', $m[0] );
+			$t = preg_replace( '#(<tr>(?:<(t[hd])[^>]*>(?:(?!</?t[rhd]\b).)*</\2>){4})<\2[^>]*>(?:(?!</?t[rhd]\b).)*</\2></tr>#su', '$1</tr>', $t );
+			return str_replace( '<td>einfach</td><td>✓</td></tr>', '<td>einfach</td><td>je nach Paket</td></tr>', $t );
+		},
+		(string) $html
+	);
+	if ( is_string( $html ) && '' !== $html && $html !== $page->post_content ) {
+		// Direkt in der Tabelle: keine neue Revision, das Änderungsdatum bleibt.
+		$wpdb->update( $wpdb->posts, array( 'post_content' => $html ), array( 'ID' => (int) $page->ID ), array( '%s' ), array( '%d' ) );
+		clean_post_cache( (int) $page->ID );
+	}
+}
+
+/**
  * Führt ausstehende Aktualisierungen einmal aus.
  */
 function meit_run_content_updates() {
-	$stand = '2.55.0';
+	$stand = '2.55.1';
 	if ( version_compare( (string) get_option( 'meit_content_updates', '0' ), $stand, '>=' ) ) {
 		return;
 	}
@@ -294,6 +342,7 @@ function meit_run_content_updates() {
 		}
 	}
 	meit_update_neutral_texts();
+	meit_update_mdr_packages();
 	if ( ! meit_update_neutral_media() ) {
 		return;
 	}
