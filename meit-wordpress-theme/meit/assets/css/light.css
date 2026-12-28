@@ -1674,11 +1674,13 @@ body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
 	--orange-deep: #0b5563;
 	--calm-mark: linear-gradient(transparent 62%, rgba(var(--orange-rgb), 0.45) 62%, rgba(var(--orange-rgb), 0.45) 92%, transparent 92%);
 }
-.meit-light:not(.meit-brand) :is(.btn--primary, .btn:not([class*="btn--"], .meit-btn-line)) {
+/* Knöpfe: gelten auch bei den ME-IT-Farben, dort setzt brand.css Ton und Schrift (--petrol, --petrol-fg).
+   .meit-light steht doppelt, damit die Regeln über den Grundregeln der Knöpfe liegen. */
+.meit-light.meit-light :is(.btn--primary, .btn:not([class*="btn--"], .meit-btn-line)) {
 	--btn-bg: var(--petrol);
-	--btn-fg: #fff;
+	--btn-fg: var(--petrol-fg, #fff);
 }
-.meit-light:not(.meit-brand) :is(
+.meit-light.meit-light :is(
 	.wp-block-button:not(.is-style-outline) > .wp-block-button__link,
 	.site-nav .menu > .menu-cta > .menu-link,
 	.quick-contact__toggle,
@@ -1692,14 +1694,14 @@ body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
 	.meit-pricing > .is-featured .badge
 ) {
 	background: var(--petrol);
-	color: #fff;
+	color: var(--petrol-fg, #fff);
 }
-.meit-light:not(.meit-brand) :is(.hero-check__a, .meit-pw__seps) input:checked + span {
+.meit-light.meit-light :is(.hero-check__a, .meit-pw__seps) input:checked + span {
 	border-color: var(--petrol);
 	background: var(--petrol);
-	color: #fff;
+	color: var(--petrol-fg, #fff);
 }
-.meit-light:not(.meit-brand) :is(
+.meit-light.meit-light :is(
 	.btn--primary,
 	.btn:not([class*="btn--"], .meit-btn-line),
 	.wp-block-button:not(.is-style-outline) > .wp-block-button__link,
@@ -1713,13 +1715,14 @@ body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
 	.meit-pw__btn--main
 ):hover {
 	--btn-bg: var(--ink);
+	--btn-fg: #fff;
 	background: var(--ink);
 	color: #fff;
 }
-.meit-light:not(.meit-brand) .cta-band .btn--primary {
+.meit-light.meit-light .cta-band .btn--primary {
 	background: var(--petrol);
-	color: #fff;
+	color: var(--petrol-fg, #fff);
 }
-.meit-light:not(.meit-brand) .cta-band .btn--primary:hover {
+.meit-light.meit-light .cta-band .btn--primary:hover {
 	background: var(--ink);
 }

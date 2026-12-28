@@ -6,7 +6,7 @@
 	--af-line: rgba(255, 255, 255, 0.144);
 	--af-accent-text: #5fe5f2;
 	--af-bad: #e17074;
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-anfrage__title {
@@ -28,11 +28,11 @@
 :where(html[data-scheme="dark"]) .meit-anfrage__field select,
 :where(html[data-scheme="dark"]) .meit-anfrage__field textarea {
 	border: 1.5px solid rgba(255, 255, 255, 0.192);
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-anfrage__field select {
-	background: #161e2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300727d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 1.1rem;
+	background: #1b2d34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2300727d' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 1.1rem;
 }
 :where(html[data-scheme="dark"]) .meit-anfrage__field input::placeholder,
 :where(html[data-scheme="dark"]) .meit-anfrage__field textarea::placeholder {
@@ -59,7 +59,7 @@
 	color: #a2acbe !important;
 }
 :where(html[data-scheme="dark"]) .meit-anfrage__summary {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .meit-anfrage__summary li span {
 	color: #a2acbe;

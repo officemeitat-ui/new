@@ -241,7 +241,7 @@ add_action(
 				esc_url( MEIT_URI . '/assets/fonts/' . $font )
 			);
 		}
-		echo '<meta name="theme-color" content="' . ( meit_is_light() ? '#ffffff' : '#0a1220' ) . '">' . "\n";
+		echo '<meta name="theme-color" content="' . ( meit_is_light() ? '#ffffff' : '#17252a' ) . '">' . "\n";
 	},
 	1
 );
@@ -400,7 +400,7 @@ add_action(
 		if ( 'off' === meit_scheme_mode() ) {
 			return;
 		}
-		echo "<script>(function(h,b){var s=h.getAttribute('data-scheme');if(!s){return}b.classList.toggle('meit-light',s==='light');var m=document.querySelector('meta[name=\"theme-color\"]');if(m){m.setAttribute('content',s==='dark'?'#0a1220':'#ffffff')}})(document.documentElement,document.body);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		echo "<script>(function(h,b){var s=h.getAttribute('data-scheme');if(!s){return}b.classList.toggle('meit-light',s==='light');var m=document.querySelector('meta[name=\"theme-color\"]');if(m){m.setAttribute('content',s==='dark'?'#17252a':'#ffffff')}})(document.documentElement,document.body);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 	},
 	1
 );

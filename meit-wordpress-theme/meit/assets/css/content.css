@@ -1584,7 +1584,7 @@ ul.meit-timeline::before {
 .meit-person__quote {
 	margin: 1.4rem 0 0 !important;
 	padding: 0 0 0 1.2rem;
-	border-left: 3px solid var(--cyan);
+	border-left: 3px solid var(--orange);
 	font-size: clamp(1.05rem, 1.5vw, 1.2rem);
 	line-height: 1.6;
 	color: var(--slate);
@@ -3334,22 +3334,40 @@ ul.is-style-todo > li::before {
 /* Kasten ohne Video daneben: volle Breite, links der Text, rechts „Unsere Leistungen“ auf eigener Farbfläche (seit 2.58.0). */
 .entry-content > section > .meit-brandbox {
 	--bb-pad: clamp(1.6rem, 4vw, 2.75rem);
-	--bb-bg: #00bcd4;
-	--bb-fg: #0a1220;
-	--bb-line: rgba(10, 18, 32, 0.2);
+	--bb-bg: #62d6da;
+	--bb-fg: #0f2a2c;
+	--bb-line: rgba(15, 42, 44, 0.2);
+	--box-fg: #545656;
 	width: 100%;
 	max-width: var(--wp--style--global--wide-size, 77.5rem) !important;
-	background: #4a4646;
+	border: 1px solid #62d6da;
+	background: #fff;
 }
 @media screen {
 	html[data-scheme="dark"] .entry-content > section > .meit-brandbox {
-		--bb-bg: #1aa9b9;
-		--bb-line: rgba(8, 19, 28, 0.25);
-		background: #3a3737;
+		--bb-bg: #24434a;
+		--bb-fg: #fff;
+		--bb-line: rgba(255, 255, 255, 0.16);
+		--box-fg: #fff;
+		border-color: #3a565d;
+		background: #1c2c32;
 	}
 }
 .entry-content > section > .meit-brandbox::after {
 	content: none;
+}
+/* Kurzer oranger Strich unter der Überschrift (seit 2.58.1) */
+.entry-content > section > .meit-brandbox > h2::after {
+	content: "" !important;
+	position: static;
+	display: block;
+	width: 3.2rem;
+	height: 4px;
+	margin-top: 0.8rem;
+	border-radius: 2px;
+	background: var(--orange);
+	opacity: 1;
+	transform: none;
 }
 .entry-content > section > .meit-brandbox > .meit-brandbox__sub {
 	margin: var(--bb-pad) calc(-1 * var(--bb-pad)) 0 !important;
@@ -3402,7 +3420,7 @@ ul.is-style-todo > li::before {
 	.entry-content > section > .meit-brandbox > .meit-brandbox__sub {
 		grid-column: 2;
 		grid-row: 1;
-		align-self: end;
+		align-self: start;
 		margin: 0 !important;
 		padding: 0;
 		background: none;
@@ -3417,6 +3435,15 @@ ul.is-style-todo > li::before {
 }
 
 /* Häufige Fragen auf der Startseite: links Überschrift und Logo-Video, rechts die Fragen. */
+.meit-fragen h2::after {
+	content: "";
+	display: block;
+	width: 3.2rem;
+	height: 4px;
+	margin-top: 0.9rem;
+	border-radius: 2px;
+	background: var(--orange);
+}
 .meit-fragen.wp-block-columns {
 	gap: clamp(1.75rem, 5vw, 4.5rem);
 }

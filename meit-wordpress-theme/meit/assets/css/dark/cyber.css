@@ -14,10 +14,10 @@
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__form {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__gicon {
-	background: #1c3e43;
+	background: #20484e;
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__num {
@@ -28,7 +28,7 @@
 }
 :where(html[data-scheme="dark"]) .meit-cyb__a span {
 	border: 1.5px solid rgba(255, 255, 255, 0.168);
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__a--2 input:checked + span {
 	color: #c4d6cf;
@@ -44,14 +44,14 @@
 }
 @media (max-width: 56.25em) {
 :where(html[data-scheme="dark"]) .meit-cyb.is-js .meit-cyb__mini {
-	background: rgba(22, 30, 42, 0.94);
+	background: rgba(27, 45, 52, 0.94);
 }
 }
 :where(html[data-scheme="dark"]) .meit-cyb__mini a {
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__card {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__plabel {
 	color: #5fe4f2;
@@ -72,7 +72,7 @@
 	color: #db767a;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__gaps li {
-	background: #1c2b32;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__gaps .is-no .meit-cyb__gstate {
 	color: #de727a;
@@ -87,11 +87,11 @@
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__btn {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__partner {
 	background: radial-gradient(120% 120% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 60%),
-		#173437;
+		#1b3e42;
 }
 :where(html[data-scheme="dark"]) .meit-cyb__partner a {
 	color: #5fe4f2;
@@ -102,13 +102,13 @@
 @media print {
 :where(html[data-scheme="dark"]) .meit-cyb-printing body,
 :where(html[data-scheme="dark"]) .meit-cyb-printing body *:has(.meit-cyb.is-printing) {
-	background: #161e2a !important;
+	background: #1b2d34 !important;
 }
 }
 @media print {
 :where(html[data-scheme="dark"]) .meit-cyb.is-printing .meit-cyb__form,
 :where(html[data-scheme="dark"]) .meit-cyb.is-printing .meit-cyb__card {
-	background: #161e2a;
+	background: #1b2d34;
 }
 }
 }

@@ -499,7 +499,7 @@ body.admin-bar .site-header {
 		padding: 0.6rem;
 		border: 1px solid rgba(255, 255, 255, 0.09);
 		border-radius: 18px;
-		background: rgba(12, 22, 38, 0.97);
+		background: rgba(28, 44, 50, 0.97);
 		-webkit-backdrop-filter: blur(18px);
 		backdrop-filter: blur(18px);
 		box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7);
@@ -811,7 +811,7 @@ body.admin-bar .site-header {
 	padding: calc(var(--header-space) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(3.5rem, 7vw, 5.5rem);
 	overflow: hidden;
 	isolation: isolate;
-	background: var(--ink) radial-gradient(120% 120% at 80% 0%, #10304a 0%, var(--ink) 55%);
+	background: var(--ink) radial-gradient(120% 120% at 80% 0%, #24434a 0%, var(--ink) 55%);
 	color: #c3cddb;
 }
 .hero--home {
@@ -1078,14 +1078,14 @@ meit-nw {
 }
 .hero--default.has-image .hero__glow {
 	background:
-		linear-gradient(90deg, rgba(10, 18, 32, 0.94) 0%, rgba(10, 18, 32, 0.75) 45%, rgba(10, 18, 32, 0.35) 100%),
+		linear-gradient(90deg, rgba(23, 37, 42, 0.94) 0%, rgba(23, 37, 42, 0.75) 45%, rgba(23, 37, 42, 0.35) 100%),
 		radial-gradient(40% 50% at 75% 35%, rgba(var(--tq-rgb, 0, 188, 212), 0.25), transparent 70%);
 	animation: none;
 }
 
 /* Foto-Kopf: eigenes Foto statt Symbolbild – rechts frei, kein Symbol darüber */
 .hero--default.has-photo .hero__glow {
-	background: linear-gradient(90deg, rgba(10, 18, 32, 0.94) 0%, rgba(10, 18, 32, 0.84) 38%, rgba(10, 18, 32, 0.3) 62%, rgba(10, 18, 32, 0) 82%);
+	background: linear-gradient(90deg, rgba(23, 37, 42, 0.94) 0%, rgba(23, 37, 42, 0.84) 38%, rgba(23, 37, 42, 0.3) 62%, rgba(23, 37, 42, 0) 82%);
 }
 @media (max-width: 60em) {
 	/* Am Handy: Text oben, darunter das ganze Foto als Bildstreifen (16:9) */
@@ -1152,7 +1152,7 @@ meit-nw {
 	padding: 1.3rem;
 	border: 1px solid rgba(255, 255, 255, 0.1);
 	border-radius: 22px;
-	background: linear-gradient(160deg, rgba(22, 38, 61, 0.85), rgba(10, 18, 32, 0.9));
+	background: linear-gradient(160deg, rgba(36, 58, 66, 0.85), rgba(23, 37, 42, 0.9));
 	-webkit-backdrop-filter: blur(14px);
 	backdrop-filter: blur(14px);
 	box-shadow:
@@ -1276,7 +1276,7 @@ meit-nw {
 	padding: 0.6rem 0.95rem;
 	border: 1px solid rgba(255, 255, 255, 0.12);
 	border-radius: 999px;
-	background: rgba(16, 32, 58, 0.85);
+	background: rgba(28, 44, 50, 0.85);
 	-webkit-backdrop-filter: blur(10px);
 	backdrop-filter: blur(10px);
 	color: #fff;
@@ -1350,7 +1350,7 @@ meit-nw {
 	stroke: #19e3ee;
 }
 .meit-light .kopf__schein {
-	--an: 0.8;
+	--an: 0.75;
 	stroke: #00cfdc;
 }
 .kopf__schein-weit {
@@ -1402,7 +1402,7 @@ meit-nw {
 	html[data-scheme="dark"] .hero--home.hero--linien {
 		--linie: 95, 205, 218;
 		--welle: 120, 240, 250;
-		--himmel: linear-gradient(120deg, #0a1420 0%, #10283a 100%);
+		--himmel: #17252a;
 	}
 	html[data-scheme="dark"] .hero--linien .kopf__schein {
 		--an: 0.95;
@@ -1930,7 +1930,7 @@ html:not(.js) .hero-check__note {
 	padding: 1rem;
 	border: 1px solid rgba(255, 255, 255, 0.1);
 	border-radius: 18px;
-	background: rgba(12, 22, 38, 0.9);
+	background: rgba(28, 44, 50, 0.9);
 	-webkit-backdrop-filter: blur(12px);
 	backdrop-filter: blur(12px);
 	box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8);
@@ -6067,7 +6067,7 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 	inset: 0;
 	z-index: 1;
 	background:
-		linear-gradient(90deg, rgba(10, 18, 32, 0.88) 0%, rgba(10, 18, 32, 0.55) 50%, rgba(10, 18, 32, 0.25) 100%),
+		linear-gradient(90deg, rgba(23, 37, 42, 0.88) 0%, rgba(23, 37, 42, 0.55) 50%, rgba(23, 37, 42, 0.25) 100%),
 		linear-gradient(180deg, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(10, 18, 32, 0.35));
 	pointer-events: none;
 }
@@ -6487,7 +6487,7 @@ html.intro.fx .hero__trust { animation-delay: 1.55s; }
 @media screen {
 	html[data-scheme="dark"] :is(.scheme-menu, .scheme-tip) {
 		border-color: rgba(255, 255, 255, 0.14);
-		background: #16202f;
+		background: #1f3138;
 		color: #eef3f8;
 	}
 	html[data-scheme="dark"] .scheme-tip::before {

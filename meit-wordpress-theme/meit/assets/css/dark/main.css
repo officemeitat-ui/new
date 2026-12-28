@@ -6,7 +6,7 @@
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .btn--ghost:hover {
-	border-color: #263140;
+	border-color: #263940;
 }
 :where(html[data-scheme="dark"]) .hero--light .btn--ghost,
 :where(html[data-scheme="dark"]) .cta-band .btn--ghost-dark {
@@ -18,7 +18,7 @@
 }
 :where(html[data-scheme="dark"]) .site-header__bar {
 	border: 1px solid rgba(255, 255, 255, 0.072);
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .site-header__phone {
 	border: 1px solid rgba(255, 255, 255, 0.168);
@@ -56,7 +56,7 @@
 }
 }
 :where(html[data-scheme="dark"]) .hero--light {
-	background: #161e2a linear-gradient(180deg, #1b2934, #161e2a);
+	background: #1b2d34 linear-gradient(180deg, #20363e, #1b2d34);
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .hero--light .hero__kicker {
@@ -69,13 +69,13 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-light .hero--linien {
-	--himmel: linear-gradient(120deg, #1c2a2f 0%, #22383e 100%);
+	--himmel: linear-gradient(120deg, #1f343b 0%, #26404a 100%);
 }
 :where(html[data-scheme="dark"]) .radar {
 	background: radial-gradient(circle, rgba(var(--tq-rgb, 0, 188, 212), 0.12), rgba(255, 255, 255, 0.22) 70%);
 }
 :where(html[data-scheme="dark"]) .radar__core {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .hv-bk__rule li::after {
 	color: #dde1e8;
@@ -84,15 +84,15 @@
 	background: radial-gradient(circle, rgba(var(--tq-rgb, 0, 188, 212), 0.17), rgba(255, 255, 255, 0.165) 72%);
 }
 :where(html[data-scheme="dark"]) .hv-geo__home {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .cta-band__circle:hover {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .site-footer {
 	background: radial-gradient(60% 80% at 100% 0%, rgba(var(--tq-rgb, 0, 206, 212), 0.07), transparent 60%),
-		#1d2930;
+		#1f353d;
 	color: #a2acbd;
 }
 :where(html[data-scheme="dark"]) .site-footer__title {
@@ -124,7 +124,7 @@
 	background: rgba(255, 255, 255, 0.198);
 }
 :where(html[data-scheme="dark"]) .fx-switch__thumb {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .fx-switch:hover {
 	color: #5fe4f2;
@@ -143,17 +143,17 @@
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .post-topics a span {
-	background: #1b2934;
+	background: #20363e;
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .post-topics a[aria-current] {
 	border-color: #3e495b;
 }
 :where(html[data-scheme="dark"]) .post-card {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .post-card__media {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .post-card__meta {
 	color: #a2acbe;
@@ -193,7 +193,7 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .article__toc {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .article__toc a {
 	color: #a2acbe;
@@ -206,7 +206,7 @@
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .article-author {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .article-author p {
 	color: #a2acbe;
@@ -235,7 +235,7 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .search-term {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .search-term__kicker {
 	color: #5fe4f2;
@@ -247,11 +247,11 @@
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .search-hit {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .search-hit__icon,
 :where(html[data-scheme="dark"]) .search-hit__thumb {
-	background: #1b2934;
+	background: #20363e;
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .search-hit__kind {
@@ -270,7 +270,7 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .search-empty__links a {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .search-empty__links strong {
@@ -293,7 +293,7 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-face {
-	background: #2a3742;
+	background: #2a4751;
 }
 :where(html[data-scheme="dark"]) .author-box strong {
 	color: #dde1e8;
@@ -302,7 +302,7 @@
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .quick-contact__item {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .quick-contact__item:hover {
@@ -313,7 +313,7 @@
 }
 html:where([data-scheme="dark"]).intro .meit-intro {
 	background: radial-gradient(45% 55% at 50% 48%, rgba(var(--tq-rgb, 0, 206, 212), 0.12), transparent 70%),
-		#161e2a;
+		#1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-intro__bar {
 	background: rgba(255, 255, 255, 0.088);
@@ -335,7 +335,7 @@ html:where([data-scheme="dark"]).intro .meit-intro {
 :where(html[data-scheme="dark"]) .scheme-menu,
 :where(html[data-scheme="dark"]) .scheme-tip {
 	border: 1px solid rgba(255, 255, 255, 0.12);
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .scheme-menu button:hover {

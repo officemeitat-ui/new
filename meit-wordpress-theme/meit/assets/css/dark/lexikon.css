@@ -3,14 +3,14 @@
  * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
 @media screen {
 :where(html[data-scheme="dark"]) .meit-lex__bar {
-	background: rgba(22, 30, 42, 0.88);
+	background: rgba(27, 45, 52, 0.88);
 }
 :where(html[data-scheme="dark"]) .meit-lex__search .meit-svg {
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-lex .meit-lex__search input[type="search"] {
 	border: 1px solid rgba(255, 255, 255, 0.168);
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-lex .meit-lex__search input[type="search"]::placeholder {
@@ -27,7 +27,7 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-lex__none {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .meit-lex__none a {
 	color: #5fe4f2;

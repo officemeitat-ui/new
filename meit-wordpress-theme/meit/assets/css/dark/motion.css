@@ -7,7 +7,7 @@
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]).fx .is-style-switch-dark.has-tone {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]).fx .is-style-switch-dark.has-tone .eyebrow {
@@ -22,7 +22,7 @@
 }
 :where(html[data-scheme="dark"]) .meit-hs__btn {
 	border: 1px solid rgba(255, 255, 255, 0.192);
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .is-pinned::after {
@@ -38,10 +38,10 @@
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 20%, rgba(10, 18, 32, 0.92) 78%);
 }
 :where(html[data-scheme="dark"]) .meit-stack-card {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-stack-card:nth-child(3n + 2) {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .meit-stack-card__num {
 	color: #5fe4f2;
@@ -59,10 +59,10 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) body.has-footer-reveal .site-main {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-ticker-band {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]).fx .is-style-switch-dark.has-tone:not(.is-dark) .wp-block-button.is-style-outline > .wp-block-button__link {
 	color: #dde1e8;

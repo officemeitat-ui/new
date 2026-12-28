@@ -13,7 +13,7 @@
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-pf-offer__icon {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-pf-offer__text {
@@ -23,7 +23,7 @@
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-pf-offer__btn {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-pf-offer.is-saved .meit-pf-offer__icon {
@@ -36,7 +36,7 @@
 	color: #60f1c0;
 }
 :where(html[data-scheme="dark"]) .meit-pf {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-pf__eyebrow {
@@ -75,8 +75,8 @@
 }
 :where(html[data-scheme="dark"]) .meit-pf__tool {
 	--tone: rgba(221, 225, 232, 0.25);
-	--tone-soft: #1f2930;
-	background: #161e2a;
+	--tone-soft: #20363e;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-pf__tool[data-level="good"] {
 	--tone: #60f1c0;
@@ -113,7 +113,7 @@
 }
 :where(html[data-scheme="dark"]) .meit-pf__todo-list li {
 	--tone: #5fe4f2;
-	background: #1e2a2e;
+	background: #1f353c;
 }
 :where(html[data-scheme="dark"]) .meit-pf__todo-list li[data-level="bad"] {
 	--tone: #de7277;
@@ -154,7 +154,7 @@
 @media print {
 :where(html[data-scheme="dark"]) .meit-pf-printing body,
 :where(html[data-scheme="dark"]) .meit-pf-printing body *:has(.meit-pf) {
-	background: #161e2a !important;
+	background: #1b2d34 !important;
 }
 }
 }

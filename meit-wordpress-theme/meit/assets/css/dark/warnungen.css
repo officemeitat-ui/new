@@ -5,7 +5,7 @@
 :where(html[data-scheme="dark"]) .meit-cw {
 	--bad: #e9676b;
 	--good: #61f0bf;
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-cw__eyebrow {
@@ -30,15 +30,15 @@
 }
 :where(html[data-scheme="dark"]) .meit-cw__stats li {
 	--c: #dde1e8;
-	background: #1b2934;
+	background: #20363e;
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-cw__chip {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-cw__chip span {
-	background: #1b2934;
+	background: #20363e;
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-cw__chip[aria-pressed="true"] {
@@ -46,7 +46,7 @@
 }
 :where(html[data-scheme="dark"]) .meit-cw__item {
 	--c: #5fe4f2;
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-cw__item:hover,
 :where(html[data-scheme="dark"]) .meit-cw__item:focus-within {
@@ -60,7 +60,7 @@
 }
 :where(html[data-scheme="dark"]) .meit-cw__type,
 :where(html[data-scheme="dark"]) .meit-cw__new {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .meit-cw__new {
 	color: #5fe4f2;
@@ -73,7 +73,7 @@
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .meit-cw__tag {
-	--c-soft: #1b2934;
+	--c-soft: #20363e;
 	--c-text: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-cw__tag.is-bad {
@@ -95,7 +95,7 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-cw__empty {
-	background: #1b2934;
+	background: #20363e;
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-cw__all {
@@ -105,7 +105,7 @@
 	color: #a2acbe;
 }
 :where(html[data-scheme="dark"]) .meit-cw__fallback {
-	background: #1b2934;
+	background: #20363e;
 }
 :where(html[data-scheme="dark"]) .meit-cw__fallback > .meit-svg {
 	color: #5fe4f2;

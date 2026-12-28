@@ -835,7 +835,7 @@
 				sw.setAttribute('aria-checked', dark ? 'true' : 'false');
 			}
 			var meta = $('meta[name="theme-color"]');
-			if (meta) { meta.setAttribute('content', dark ? '#0a1220' : '#ffffff'); }
+			if (meta) { meta.setAttribute('content', dark ? '#17252a' : '#ffffff'); }
 		}
 
 		function apply(dark) {

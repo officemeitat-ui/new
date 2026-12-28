@@ -242,14 +242,14 @@
 	html[data-scheme="dark"] .geraet {
 		--g-linie: #5cc9cf;
 		--g-text: #b9c6cc;
-		background: #0d161c;
+		background: #141f23;
 		color: #eef4f5;
 	}
 	html[data-scheme="dark"] .geraet__schatten {
 		background: radial-gradient(closest-side, rgba(0, 0, 0, 0.7), transparent);
 	}
 	html[data-scheme="dark"] .geraet__linien circle {
-		fill: #0d161c;
+		fill: #141f23;
 	}
 }
 

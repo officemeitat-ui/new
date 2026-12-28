@@ -13,8 +13,19 @@
 		color-scheme: dark;
 	}
 	html[data-scheme="dark"] body {
-		background-color: #0a1220;
+		background-color: #17252a;
 		color: #aab6c7;
+	}
+	/* ME-IT-Farben bei Nacht: Türkis sanfter, dunkle Bereiche im selben Grundton wie die Seite */
+	html[data-scheme="dark"] body.meit-brand {
+		--cyan: #66cbd0;
+		--cyan-2: #66cbd0;
+		--wp--preset--color--cyan: #66cbd0;
+		--tq-rgb: 102, 203, 208;
+		--orange: #f8b765;
+		--orange-rgb: 248, 183, 101;
+		--ink: #17252a;
+		--navy: #1c2c32;
 	}
 	/* Trennlinien-Farbe der Bausteine (content.css :root) – sonst dunkel auf dunkel und unsichtbar */
 	html[data-scheme="dark"] {
@@ -35,15 +46,15 @@
 	html[data-scheme="dark"] .wp-element-button:hover,
 	html[data-scheme="dark"] .wp-block-button__link:hover {
 		background-color: #fff;
-		color: #0a1220;
+		color: #17252a;
 	}
 
 	/* Farb-Klassen aus dem Editor (falls im Baukasten Farben gewählt werden) */
 	html[data-scheme="dark"] .has-white-background-color {
-		background-color: #142032 !important;
+		background-color: #1f3138 !important;
 	}
 	html[data-scheme="dark"] .has-mist-background-color {
-		background-color: #0f1929 !important;
+		background-color: #1c2c32 !important;
 	}
 	html[data-scheme="dark"] .has-ink-color,
 	html[data-scheme="dark"] .has-navy-color {
@@ -64,11 +75,11 @@
 	html[data-scheme="dark"] .meit-shape,
 	html[data-scheme="dark"] :has(+ .is-style-section) > .meit-shape--bottom,
 	html[data-scheme="dark"] .is-style-section + * > .meit-shape--top {
-		color: #0a1220;
+		color: #17252a;
 	}
 	html[data-scheme="dark"] :has(+ .is-style-section-mist) > .meit-shape--bottom,
 	html[data-scheme="dark"] .is-style-section-mist + * > .meit-shape--top {
-		color: #1b2934;
+		color: #20363e;
 	}
 	html[data-scheme="dark"] :has(+ .is-style-section-dark) > .meit-shape--bottom,
 	html[data-scheme="dark"] :has(+ .meit-zoom-statement) > .meit-shape--bottom,
@@ -99,16 +110,16 @@
 
 	/* Seitengrund: Hauptbereich wie der Seitenhintergrund (beim Fußzeilen-Aufdecken braucht er eine eigene Fläche) */
 	html[data-scheme="dark"] body.has-footer-reveal .site-main {
-		background-color: #0a1220;
+		background-color: #17252a;
 	}
 
 	/* Formularfelder: dunkle Felder, helle Schrift */
 	html[data-scheme="dark"] :where(input, select, textarea) {
 		color: #eef3f8;
 	}
-	/* Felder ohne eigene Farbe: nicht das Browser-Grau, sondern Nachtblau (ohne Gewicht, eigene Regeln gewinnen) */
+	/* Felder ohne eigene Farbe: nicht das Browser-Grau, sondern Dunkelton (ohne Gewicht, eigene Regeln gewinnen) */
 	:where(html[data-scheme="dark"]) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="submit"], [type="button"]), select, textarea) {
-		background-color: #0f1929;
+		background-color: #1c2c32;
 	}
 	html[data-scheme="dark"] ::placeholder {
 		color: #7d8aa0;
@@ -123,15 +134,15 @@
 		background: #5fe4f2;
 	}
 
-	/* Schutzschichten-Ring (erlebnis.css): Ringe als nachtblaue Bänder, gewählte Schicht türkis mit dunkler Schrift */
+	/* Schutzschichten-Ring (erlebnis.css): Ringe als dunkle Bänder, gewählte Schicht türkis mit dunkler Schrift */
 	html[data-scheme="dark"] .meit-sch__track {
-		stroke: #12304a;
+		stroke: #24434a;
 	}
 	html[data-scheme="dark"] .meit-sch__ring:nth-child(odd) .meit-sch__track {
-		stroke: #163a52;
+		stroke: #2a4c54;
 	}
 	html[data-scheme="dark"] .meit-sch__ring:hover .meit-sch__track {
-		stroke: #1d4c66;
+		stroke: #33595f;
 	}
 	html[data-scheme="dark"] .meit-sch__ring.is-active .meit-sch__track {
 		stroke: #00a3b5;
@@ -143,7 +154,7 @@
 		fill: #04141c;
 	}
 	html[data-scheme="dark"] .meit-sch__core {
-		fill: #0f1d2e;
+		fill: #1c2c32;
 	}
 	html[data-scheme="dark"] .meit-sch__core-text {
 		fill: #eef3f8;
@@ -158,7 +169,7 @@
 	html[data-scheme="dark"] .sz {
 		--sz-tile: #1a393f;
 		--sz-line: #2c5560;
-		--sz-auf: #0a1220;
+		--sz-auf: #17252a;
 	}
 	html[data-scheme="dark"] .sz-card,
 	html[data-scheme="dark"] .sz-pill > rect,
@@ -168,7 +179,7 @@
 	html[data-scheme="dark"] .sz-cbox,
 	html[data-scheme="dark"] .sz-cam-mount,
 	html[data-scheme="dark"] .sz-live rect {
-		fill: #161e2a;
+		fill: #1c2c32;
 	}
 	html[data-scheme="dark"] .sz-pill--acc > rect {
 		fill: #5fe4f2;
@@ -176,10 +187,10 @@
 	html[data-scheme="dark"] .sz-ghost,
 	html[data-scheme="dark"] .sz-host,
 	html[data-scheme="dark"] .sz-house--body {
-		fill: rgba(22, 30, 42, 0.55);
+		fill: rgba(28, 44, 50, 0.55);
 	}
 	html[data-scheme="dark"] .sz-screen {
-		fill: #0f2430;
+		fill: #1f3a41;
 	}
 	html[data-scheme="dark"] .sz-cam,
 	html[data-scheme="dark"] .sz-photo,
@@ -230,6 +241,42 @@
 	/* Szene ohne Animation: Symbol-Kachel im letzten Schritt wieder dunkel, sonst Türkis auf Türkis */
 	html[data-scheme="dark"] .sz:not(.is-js) :is(.h1, .h2, .h3, .h4, .h5) .sz-tile {
 		fill: var(--sz-tile);
+	}
+
+	/* Orange Striche wie am Tag (light.css): Kennzahlen, Leistungsliste, Häufige Fragen */
+	html[data-scheme="dark"] .meit-stat {
+		border-top: 0 !important;
+	}
+	html[data-scheme="dark"] .meit-stat::before {
+		content: "";
+		display: block;
+		width: 2.25rem;
+		height: 4px;
+		margin-bottom: 1.1rem;
+		border-radius: 2px;
+		background: var(--orange);
+	}
+	html[data-scheme="dark"] .wp-block-column > .is-style-card:has(> .meit-checklist) {
+		position: relative;
+	}
+	html[data-scheme="dark"] .wp-block-column > .is-style-card:has(> .meit-checklist)::before {
+		content: "";
+		position: absolute;
+		left: 1.6rem;
+		top: -1px;
+		width: 2.25rem;
+		height: 4px;
+		border-radius: 0 0 3px 3px;
+		background: var(--orange);
+	}
+	html[data-scheme="dark"] .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head h2::after {
+		content: "";
+		display: block;
+		width: 2.25rem;
+		height: 4px;
+		margin-top: 1.2rem;
+		border-radius: 2px;
+		background: var(--orange);
 	}
 
 	/* Markierter Text */

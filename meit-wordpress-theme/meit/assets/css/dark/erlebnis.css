@@ -10,9 +10,9 @@
 	--x-ink: #dde1e8;
 	--x-text: #a2acbe;
 	--x-line: rgba(255, 255, 255, 0.12);
-	--x-card: #161e2a;
-	--x-tint: #1a2e32;
-	--x-tint-2: #1e363b;
+	--x-card: #1b2d34;
+	--x-tint: #1f383d;
+	--x-tint-2: #233f45;
 	--x-acc: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-weg__pick select {
@@ -20,13 +20,13 @@
 }
 :where(html[data-scheme="dark"]) .meit-weg__pick select option {
 	color: #dde1e8;
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-weg__pick .meit-svg {
 	color: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-weg__icon {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-weg__more {
@@ -48,17 +48,17 @@
 	fill: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-sch__tab {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-sch__num {
-	background: #1d3a41;
+	background: #21444b;
 	color: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-sch__tab[aria-expanded="true"] .meit-sch__num {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-sch__panel {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-sch__link {
 	color: #5fe5f2;
@@ -70,7 +70,7 @@
 	stroke: rgba(95, 228, 242, 0.18);
 }
 :where(html[data-scheme="dark"]) .meit-rund__center {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-rund__center-text {
 	color: #dde1e8;
@@ -79,30 +79,30 @@
 	color: #dde1e8;
 }
 :where(html[data-scheme="dark"]) .meit-rund__icon {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-rund__label {
-	background: rgba(22, 30, 42, 0.85);
+	background: rgba(27, 45, 52, 0.85);
 }
 :where(html[data-scheme="dark"]) a.meit-rund__bubble:hover .meit-rund__label {
 	color: #5fe5f2;
 }
 @media (max-width: 37.5em) {
 :where(html[data-scheme="dark"]) .meit-rund__bubble {
-	background: #161e2a;
+	background: #1b2d34;
 }
 }
 :where(html[data-scheme="dark"]) .meit-wort {
 	background: linear-gradient(90deg, rgba(0, 151, 167, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
 		linear-gradient(rgba(0, 151, 167, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
-		#161e2a;
+		#1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-wort::after {
 	color: rgba(95, 228, 242, 0.1);
 }
 :where(html[data-scheme="dark"]) .meit-wort__next {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-wort__next:hover {
 	color: #5fe5f2;
@@ -114,10 +114,10 @@
 	color: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-case {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .meit-case__icon {
-	background: #161e2a;
+	background: #1b2d34;
 	color: #5fe5f2;
 }
 :where(html[data-scheme="dark"]) .meit-case__more a {

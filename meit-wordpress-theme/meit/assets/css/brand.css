@@ -1,15 +1,15 @@
 /*
  * ME-IT – Farben aus dem Logo: Türkis und Grau (seit 2.58.0 Standard; Customizer → „ME-IT SEO & Effekte“ → „Farbstärke“).
- * Liegt über dem hellen Farbstil: türkise Knöpfe, Überschriften im Logo-Grau, türkiser Abschluss
- * und versetzte türkise Rahmen um Fotos.
+ * Liegt über dem hellen Farbstil: Knöpfe im Logo-Türkis mit dunkler Schrift, „Unsere Leistungen“ und Abschluss
+ * in einem weicheren Türkis (#62d6da), Überschriften in Grau, feine versetzte Rahmen um Fotos (seit 2.58.1).
  *
  * Alle Regeln hängen an .meit-light.meit-brand (beides Klassen am <body>). In der dunklen Ansicht
  * greift nichts davon. Im Block-Editor wird .meit-light.meit-brand durch .editor-styles-wrapper ersetzt.
  *
  * Lesbarkeit (WCAG AA):
- * - Logo-Grau #4a4646 auf Weiß 9,3 : 1, kleine Schrift in #5a5656 7,2 : 1.
- * - Türkise Schrift nur in #007c89: 5,0 : 1 auf Weiß.
- * - Auf Türkis-Flächen steht dunkle Schrift (8 : 1), nie weiße (2,3 : 1).
+ * - Überschriften #545656 auf Weiß 7,4 : 1, kleine Schrift in #5a5656 7,2 : 1.
+ * - Türkise Schrift nur in #00757c: 5,5 : 1 auf Weiß.
+ * - Auf Türkis steht dunkle Schrift (#0f2527 auf #16c8ce 7,6 : 1, auf #62d6da 9 : 1), nie weiße.
  */
 
 
@@ -18,26 +18,39 @@
 	--cyan-2: #00ced4;
 	--wp--preset--color--cyan: var(--cyan);
 	--tq-rgb: 0, 188, 212;
-	--grau: #4a4646;
-	--orange: #00bcd4;
-	--orange-rgb: 0, 188, 212;
-	--orange-text: #007c89;
+	--grau: #545656;
+	--petrol: #16c8ce;
+	--petrol-fg: #0f2527;
+	/* Hell-Orange für Striche und Leuchtstift, nie als Schriftfarbe */
+	--orange: #f8b765;
+	--orange-rgb: 248, 183, 101;
+	--orange-text: #00757c;
 	--orange-deep: #5a5656;
-	--box-bg: #4a4646;
-	--box-fg: #fff;
-	--box-line: rgba(255, 255, 255, 0.25);
-	--brand-head: #4a4646;
-	--brand-head-small: #4a4646;
+	--box-bg: #62d6da;
+	--box-fg: #0f2a2c;
+	--box-line: rgba(15, 42, 44, 0.2);
+	--brand-head: #545656;
+	--brand-head-small: #545656;
 }
 
 /* ---------- Seitenkopf: Hervorhebung heller, näher am Logo-Türkis ---------- */
 
 .meit-light.meit-brand .hero__title em .wi,
 .meit-light.meit-brand .hero__title .hl {
-	background-image: linear-gradient(100deg, #00818f 10%, #0097a7 50%, #00818f 90%);
+	background-image: linear-gradient(100deg, #077c83 10%, #0b8a92 50%, #077c83 90%);
 }
 
-/* ---------- Überschriften: Logo-Grau ---------- */
+/* Helle Flächen einheitlich mit den Nebel-Abschnitten (doppelte Klasse: vor den Tönen aus natur.css) */
+.meit-light.meit-light.meit-brand {
+	--tint: #eaf8f9;
+	--tint-soft: #f7fcfd;
+}
+.meit-light.meit-light.meit-brand .hero--home.hero--linien {
+	--himmel: #fafefe;
+	background: var(--himmel);
+}
+
+/* ---------- Überschriften: Grau ---------- */
 
 .meit-light.meit-brand .hero:not(.has-photo) .hero__title,
 .meit-light.meit-brand.meit-natur .is-style-section-dark h2,
@@ -54,9 +67,11 @@ body.meit-light.meit-brand .entry-content :is(h2.meit-weg__title, h2.meit-cw__ti
 body.meit-light.meit-brand .entry--legal .entry-content h2 {
 	color: var(--brand-head-small);
 }
-/* Hervorgehobene Wörter in diesen Überschriften: Türkis ohne Verlauf. */
+/* Hervorgehobene Wörter in diesen Überschriften: Türkis, darunter ein oranger Strich. */
 .meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-zoom-statement, .cta-band) h2) em {
-	background: none;
+	background: linear-gradient(transparent 91%, var(--orange) 91%);
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
 	color: var(--orange-text);
 	-webkit-text-fill-color: currentColor;
 }
@@ -75,7 +90,7 @@ body.meit-light.meit-brand .entry--legal .entry-content h2 {
 }
 @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
 	.meit-light.meit-brand [class*="meit-icon-"]::before {
-		background-image: linear-gradient(135deg, #00c9dc, #00a9be);
+		background-image: linear-gradient(135deg, #16c8ce, #0fb0b6);
 	}
 }
 
@@ -105,7 +120,7 @@ body.meit-light.meit-brand .entry--legal .entry-content h2 {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	border: 3px solid var(--cyan);
+	border: 2px solid #7fd6da;
 	border-radius: var(--radius);
 	transform: translate(14px, 14px);
 	pointer-events: none;
@@ -127,7 +142,7 @@ body.meit-light.meit-brand .entry--legal .entry-content h2 {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	border: 3px solid var(--cyan);
+	border: 2px solid #7fd6da;
 	border-radius: var(--radius);
 	opacity: 0;
 	transform: none;
@@ -146,15 +161,15 @@ html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
 .meit-light.meit-brand .meit-person__media::before {
 	inset: 0;
 	background: none;
-	border: 3px solid var(--cyan);
+	border: 2px solid #7fd6da;
 	opacity: 1;
 	transform: translate(16px, 16px);
 }
 
-/* ---------- Helle Abschnitte: ein Hauch mehr Türkis ---------- */
+/* ---------- Helle Abschnitte: ein Hauch Türkis ---------- */
 
 .meit-light.meit-brand .is-style-section-mist {
-	background-color: #eef8fa;
+	background-color: #eefafb;
 }
 .meit-light.meit-brand .meit-answer {
 	border-color: rgba(0, 188, 212, 0.45);
@@ -164,67 +179,75 @@ html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
 	color: var(--orange-deep);
 }
 
-/* ---------- Abschluss „Reden wir über Ihre IT.“: volles Logo-Türkis ----------
-   Wie die türkisen Kästen der bisherigen meit.at. Schrift und Knöpfe dunkel, Kontaktkarten weiß. */
+/* ---------- Abschluss „Reden wir über Ihre IT.“: weiches Türkis, dunkle Schrift, weiße Knöpfe ---------- */
 
 .meit-light.meit-brand .cta-band {
-	--calm-mark: linear-gradient(transparent 62%, rgba(255, 255, 255, 0.62) 62%, rgba(255, 255, 255, 0.62) 92%, transparent 92%);
-	background: #00bcd4;
-	color: #0a1220;
+	--calm-mark: none;
+	background: #62d6da;
+	color: #15302f;
 }
 .meit-light.meit-brand .cta-band__glow {
-	background:
-		radial-gradient(45% 60% at 85% 8%, rgba(255, 255, 255, 0.3), transparent 70%),
-		radial-gradient(40% 55% at 0% 100%, rgba(0, 120, 135, 0.2), transparent 70%);
+	background: none;
 }
 .meit-light.meit-brand .cta-band__ring {
-	color: rgba(255, 255, 255, 0.38);
+	color: rgba(255, 255, 255, 0.45);
 }
 .meit-light.meit-brand .cta-band .eyebrow,
 .meit-light.meit-brand .cta-band__title,
-.meit-light.meit-brand .cta-band__title em,
 .meit-light.meit-brand .cta-band p {
-	color: #0a1220;
+	color: #15302f;
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light.meit-brand .cta-band .cta-band__title em {
+	background: none;
+	color: #06545a;
 	-webkit-text-fill-color: currentColor;
 }
 .meit-light.meit-brand .cta-band :focus-visible {
-	outline-color: #0a1220;
+	outline-color: #0f2527;
 }
-.meit-light.meit-brand .cta-band__circle:hover {
+.meit-light.meit-brand.meit-light .cta-band .btn--primary,
+.meit-light.meit-brand .cta-band__circle {
+	--btn-bg: #fff;
+	--btn-fg: #0f2527;
 	background: #fff;
-	color: #0a1220;
+	color: #0f2527;
+}
+.meit-light.meit-brand.meit-light .cta-band .btn--primary:hover,
+.meit-light.meit-brand .cta-band__circle:hover {
+	--btn-bg: #0f2527;
+	--btn-fg: #fff;
+	background: #0f2527;
+	color: #fff;
 }
 .meit-light.meit-brand .cta-band .btn--ghost,
 .meit-light.meit-brand .cta-band .btn--ghost-dark {
-	border-color: rgba(10, 18, 32, 0.45);
+	border-color: rgba(15, 37, 39, 0.5);
+	color: #0f2527;
 }
 .meit-light.meit-brand .cta-band .btn--ghost:hover,
 .meit-light.meit-brand .cta-band .btn--ghost-dark:hover {
-	border-color: #0a1220;
-	background: rgba(255, 255, 255, 0.3);
+	border-color: #0f2527;
+	background: rgba(255, 255, 255, 0.35);
 }
 .meit-light.meit-brand .cta-band__facts {
-	border-color: rgba(10, 18, 32, 0.18);
+	border-color: rgba(15, 37, 39, 0.18);
 }
 .meit-light.meit-brand .cta-fact {
 	border-color: transparent;
-	background: rgba(255, 255, 255, 0.94);
-	box-shadow: 0 12px 30px -20px rgba(0, 60, 70, 0.55);
-}
-.meit-light.meit-brand .cta-fact--static {
-	background: rgba(255, 255, 255, 0.82);
-}
-.meit-light.meit-brand a.cta-fact:hover,
-.meit-light.meit-brand button.cta-fact:hover {
-	border-color: #fff;
 	background: #fff;
+	box-shadow: none;
 }
 .meit-light.meit-brand .cta-band__waves i {
-	border-color: rgba(10, 18, 32, 0.35);
+	border-color: rgba(255, 255, 255, 0.55);
 }
 .meit-light.meit-brand .meit-open--cta {
-	border-color: rgba(10, 18, 32, 0.18);
-	background: rgba(255, 255, 255, 0.55);
+	border-color: rgba(15, 37, 39, 0.22);
+	background: rgba(255, 255, 255, 0.35);
+}
+.meit-light.meit-brand .meit-open--cta,
+.meit-light.meit-brand .meit-open--cta .meit-open__text {
+	color: #15302f;
 }
 
 @media (max-width: 48.8125em) {

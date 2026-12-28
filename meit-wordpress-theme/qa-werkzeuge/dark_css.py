@@ -6,7 +6,7 @@ Grundidee: Für jede Regel, die eine helle Fläche oder dunkle Schrift setzt, en
 mit dem Präfix :where(html[data-scheme="dark"]) (zählt nicht zur Gewichtung) und umgerechneten Farben.
 Jede Datei bekommt ihre Ergänzung dark/<datei>.css, die die Website direkt hinter dem Original lädt
 (inc/setup.php, Filter style_loader_tag) – so bleibt die Rangfolge der Regeln wie im Original:
-  - helle Flächen (weiß, Nebel, zarte Tönungen)  -> dunkle Flächen im ME-IT-Nachtblau
+  - helle Flächen (weiß, Nebel, zarte Tönungen)  -> dunkle Flächen im Dunkelton der früheren meit.at (#17252a)
   - dunkle/graue Schrift                          -> helle Schrift, farbige Schrift heller
   - dunkle Linien (rgba(10,18,32,…))               -> helle, durchscheinende Linien
 Türkis, Signalfarben auf Flächen, Schatten, Bilder und bereits dunkle Bereiche bleiben, wie sie sind.
@@ -123,7 +123,8 @@ def luminance(c):
     return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2])
 
 
-NAVY_H = 215 / 360
+# Grundton #17252a (seit 2.58.1): der Dunkelton der früheren meit.at statt Nachtblau.
+NAVY_H = 196 / 360
 
 
 def map_text(c):
@@ -143,11 +144,12 @@ def map_bg(c):
     if l >= 0.8:
         if c[3] < 0.3:
             return c
-        if s <= 0.12:
+        # auch bläuliche Nebeltöne (--mist): sonst stünde ein blauer Abschnitt neben dem Grundton
+        if s <= 0.12 or (l >= 0.9 and 0.53 < h < 0.65):
             h, s2 = NAVY_H, 0.32
         else:
             s2 = min(s, 0.55) * 0.75
-        return from_hls(h, min(0.28, max(0.11, 0.125 + (1 - l) * 0.9)), s2, c[3])
+        return from_hls(h, min(0.28, max(0.11, 0.155 + (1 - l) * 0.9)), s2, c[3])
     if l <= 0.3 and c[3] <= 0.2 and s < 0.6:
         return (255, 255, 255, min(0.5, c[3] * 1.1))
     if 0.55 <= l < 0.8 and s < 0.5 and c[3] > 0.3:

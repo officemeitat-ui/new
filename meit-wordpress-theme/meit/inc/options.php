@@ -396,7 +396,7 @@ add_action(
 			'meit_brand_colors',
 			array(
 				'label'       => __( 'Farbstärke (heller Farbstil)', 'meit' ),
-				'description' => __( 'ME-IT-Farben: Türkis und Grau aus dem Logo, türkise Knöpfe, graue Überschriften, türkiser Abschluss „Reden wir über Ihre IT.“, türkise Rahmen um Fotos. Dezent: Knöpfe und Kästen in Petrol, Türkis nur an wenigen Stellen. Alle Schriften bleiben in beiden Fällen gut lesbar.', 'meit' ),
+				'description' => __( 'ME-IT-Farben: Türkis und Grau aus dem Logo, Knöpfe im Logo-Türkis, „Unsere Leistungen“ und Abschluss in weichem Türkis, graue Überschriften, feine türkise Rahmen um Fotos. Dezent: Knöpfe und Kästen in Petrol, Türkis nur an wenigen Stellen. Alle Schriften bleiben in beiden Fällen gut lesbar.', 'meit' ),
 				'section'     => 'meit_features',
 				'type'        => 'radio',
 				'choices'     => array(

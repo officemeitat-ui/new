@@ -14,23 +14,23 @@
 :where(html[data-scheme="dark"]) .sz__stage {
 	background: radial-gradient(110% 80% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.13), transparent 58%),
 		radial-gradient(90% 70% at 0% 100%, rgba(3, 205, 212, 0.09), transparent 60%),
-		linear-gradient(165deg, #152d32, #1a393f);
+		linear-gradient(165deg, #19373d, #1f424a);
 }
 :where(html[data-scheme="dark"]) .sz__name::before {
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .sz.is-js .sz__step.is-on {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .sz.is-js .sz__step:not(.is-on):hover {
-	background: rgba(22, 30, 42, 0.6);
+	background: rgba(27, 45, 52, 0.6);
 }
 :where(html[data-scheme="dark"]) .sz__pause {
-	background: rgba(22, 30, 42, 0.92);
+	background: rgba(27, 45, 52, 0.92);
 	color: #5fe4f2;
 }
 :where(html[data-scheme="dark"]) .sz__pause:hover {
-	background: #161e2a;
+	background: #1b2d34;
 }
 :where(html[data-scheme="dark"]) .sz[data-step="1"] .h1 .sz-tile,
 :where(html[data-scheme="dark"]) .sz[data-step="2"] .h2 .sz-tile,
