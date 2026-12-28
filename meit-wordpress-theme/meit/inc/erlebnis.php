@@ -641,6 +641,36 @@ function meit_render_schutzschichten( $a ) {
  * ==================================================================== */
 
 /**
+ * Zahl mit Punkt statt Komma, unabhängig von der Spracheinstellung.
+ *
+ * @param float $z Zahl.
+ * @return string
+ */
+function meit_rundum_zahl( $z ) {
+	return number_format( $z, 2, '.', '' );
+}
+
+/**
+ * Umriss eines Feldes der Wählscheibe (Mitte 200/200, Radius 122 bis 196).
+ *
+ * @param int $i Nummer des Feldes, 0 = oben.
+ * @param int $n Anzahl der Felder.
+ * @return string Pfad für SVG.
+ */
+function meit_rundum_feld( $i, $n ) {
+	$halb  = M_PI / $n;
+	$mitte = 2 * M_PI * $i / $n;
+	$p     = array();
+	// Fuge außen und innen gleich breit (6 Einheiten).
+	foreach ( array( array( 196, -1 ), array( 196, 1 ), array( 122, 1 ), array( 122, -1 ) ) as $e ) {
+		$w   = $mitte + $e[1] * ( $halb - asin( 3 / $e[0] ) );
+		$p[] = meit_rundum_zahl( 200 + $e[0] * sin( $w ) ) . ' ' . meit_rundum_zahl( 200 - $e[0] * cos( $w ) );
+	}
+	$gross = $n < 2 ? 1 : 0;
+	return "M{$p[0]}A196 196 0 {$gross} 1 {$p[1]}L{$p[2]}A122 122 0 {$gross} 0 {$p[3]}Z";
+}
+
+/**
  * Block meit/rundum.
  *
  * @param array $a Attribute.
@@ -689,16 +719,27 @@ function meit_render_rundum( $a ) {
 			<?php endif; ?>
 		</div>
 		<div class="meit-rund__stage" style="--n:<?php echo (int) $n; ?>">
-			<svg class="meit-rund__lines" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-				<circle class="meit-rund__orbit" cx="100" cy="100" r="80" />
-				<circle class="meit-rund__orbit meit-rund__orbit--in" cx="100" cy="100" r="52" />
-			</svg>
+			<?php // Scheibe und Symbole sind Schmuck; bedient wird über die Liste darunter. ?>
+			<div class="meit-rund__dial" aria-hidden="true">
+				<svg class="meit-rund__scheibe" viewBox="0 0 400 400" focusable="false">
+					<?php foreach ( $items as $i => $it ) : ?>
+						<path class="meit-rund__feld" data-rund="<?php echo (int) $i; ?>" d="<?php echo esc_attr( meit_rundum_feld( $i, $n ) ); ?>" />
+						<path class="meit-rund__an" d="<?php echo esc_attr( meit_rundum_feld( $i, $n ) ); ?>" />
+					<?php endforeach; ?>
+					<circle class="meit-rund__nabe" cx="200" cy="200" r="114" />
+					<path class="meit-rund__zeiger" d="M200 83l-8 13h16z" />
+				</svg>
+				<?php foreach ( $items as $i => $it ) : ?>
+					<?php $w = 2 * M_PI * $i / $n; ?>
+					<span class="meit-rund__symbol" style="--x:<?php echo esc_attr( meit_rundum_zahl( 50 + 39.8 * sin( $w ) ) ); ?>%;--y:<?php echo esc_attr( meit_rundum_zahl( 50 - 39.8 * cos( $w ) ) ); ?>%"><?php echo meit_icon( $it['icon'] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+				<?php endforeach; ?>
+			</div>
 			<div class="meit-rund__center">
 				<?php // Das ganze Original-Logo mit Schriftzug, für die dunkle Ansicht als Negativ. ?>
 				<img class="meit-rund__logo meit-rund__logo--hell" src="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-400.png' ); ?>" srcset="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-400.png' ); ?> 1x, <?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-800.png' ); ?> 2x" width="400" height="293" alt="" loading="lazy" decoding="async">
 				<img class="meit-rund__logo meit-rund__logo--dunkel" src="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-dunkel-400.png' ); ?>" srcset="<?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-dunkel-400.png' ); ?> 1x, <?php echo esc_url( MEIT_URI . '/assets/img/me-it-logo-dunkel-800.png' ); ?> 2x" width="400" height="293" alt="" loading="lazy" decoding="async">
 				<?php if ( '' !== trim( (string) $a['center'] ) ) : ?>
-					<span class="meit-rund__center-text"><?php echo esc_html( $a['center'] ); ?></span>
+					<p class="meit-rund__satz"><?php echo esc_html( $a['center'] ); ?><?php if ( 'Ein Ansprechpartner' === trim( (string) $a['center'] ) ) : ?><span class="meit-rund__fuer" aria-hidden="true" hidden>für <span class="meit-rund__wort"></span></span><?php endif; ?></p>
 				<?php endif; ?>
 			</div>
 			<ul class="meit-rund__ring">

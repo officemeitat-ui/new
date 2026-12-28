@@ -44,6 +44,60 @@
 		blocks.forEach(function (b) { b.classList.add('is-in'); });
 	}
 
+	/* ---------- Wählscheibe: ein Feld nach dem anderen, Halt bei Maus, Tastatur und Antippen ---------- */
+
+	$$('[data-meit-rund]').forEach(function (root) {
+		var felder = $$('.meit-rund__feld', root);
+		var an = $$('.meit-rund__an', root);
+		var symbole = $$('.meit-rund__symbol', root);
+		var items = $$('.meit-rund__item', root);
+		var zeiger = root.querySelector('.meit-rund__zeiger');
+		var fuer = root.querySelector('.meit-rund__fuer');
+		var wort = root.querySelector('.meit-rund__wort');
+		var n = items.length;
+		var ruhe = window.matchMedia('(prefers-reduced-motion: reduce)');
+		var schmal = window.matchMedia('(max-width: 37.5em)');
+		var idx = -1;
+		var winkel = 0;
+		var halt = false;
+		var pause = 0;
+		if (!n || !zeiger) { return; }
+		var zeig = function (i) {
+			if (i === idx) { return; }
+			var d = idx < 0 ? 0 : (i - idx + n) % n;
+			if (d > n / 2) { d -= n; } // kürzester Weg
+			winkel += d * 360 / n;
+			idx = i;
+			[an, symbole, items].forEach(function (l) {
+				l.forEach(function (e, k) { e.classList.toggle('is-an', k === i); });
+			});
+			zeiger.style.setProperty('--w', winkel + 'deg');
+			if (wort) { wort.textContent = items[i].querySelector('.meit-rund__label').textContent; }
+		};
+		zeig(0);
+		if (fuer) { fuer.hidden = false; }
+		felder.forEach(function (f, i) {
+			f.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { halt = true; zeig(i); } });
+			f.addEventListener('click', function () {
+				var link = items[i].querySelector('a');
+				zeig(i);
+				pause = Date.now() + 7000;
+				// Schmal stehen die Links als Kacheln darunter, die Scheibe wählt dort nur aus.
+				if (link && !schmal.matches) { link.click(); }
+			});
+		});
+		items.forEach(function (el, i) {
+			el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { halt = true; zeig(i); } });
+			el.addEventListener('focusin', function () { halt = true; zeig(i); });
+			el.addEventListener('focusout', function () { halt = false; });
+		});
+		root.querySelector('.meit-rund__stage').addEventListener('pointerleave', function () { halt = false; });
+		window.setInterval(function () {
+			if (halt || Date.now() < pause || doc.hidden || ruhe.matches || root.classList.contains('is-off') || !doc.documentElement.classList.contains('fx')) { return; }
+			zeig((idx + 1) % n);
+		}, 2400);
+	});
+
 	/* ---------- 1. Satz-Wegweiser ---------- */
 
 	$$('[data-meit-weg]').forEach(function (root) {

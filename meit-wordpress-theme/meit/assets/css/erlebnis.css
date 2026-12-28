@@ -501,92 +501,103 @@ html:not(.js) .meit-sch__tabs {
 	width: 1.05em;
 	height: 1.05em;
 }
+/* Wählscheibe: ein Feld je Leistung, in der Mitte das ganze Logo. Breite Ansicht: Leistungen stehen in den Feldern. */
 .meit-rund__stage {
-	--rad: 40cqw;
+	--rad: 39cqw;
 	position: relative;
 	width: 100%;
-	max-width: 560px;
+	max-width: 580px;
 	margin: 0 auto;
-	aspect-ratio: 1;
 	container-type: inline-size;
 }
-.meit-rund__lines {
-	position: absolute;
-	inset: 0;
+.meit-rund__dial {
+	position: relative;
+	aspect-ratio: 1;
+}
+.meit-rund__scheibe {
+	display: block;
 	width: 100%;
 	height: 100%;
 	overflow: visible;
+	filter: drop-shadow(0 14px 22px rgba(0, 98, 110, 0.13));
 }
-.meit-rund__orbit {
-	fill: none;
-	stroke: rgba(0, 151, 167, 0.35);
-	stroke-width: 0.6;
-	stroke-dasharray: 2 3;
+.meit-rund__feld {
+	fill: #fff;
+	stroke: #b9e2e5;
+	stroke-width: 1;
+	cursor: pointer;
 }
-.meit-rund__orbit--in {
-	stroke: rgba(0, 151, 167, 0.18);
-	stroke-dasharray: none;
+.meit-rund__an {
+	fill: var(--petrol, #16c8ce);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.35s ease;
+}
+.meit-rund__an.is-an {
+	opacity: 1;
+}
+.meit-rund__nabe {
+	fill: #fff;
+	stroke: #b9e2e5;
+	stroke-width: 1;
+}
+.meit-rund__zeiger {
+	fill: var(--orange, #f8b765);
+	transform: rotate(var(--w, 0deg));
+	transform-origin: 200px 200px;
+	transition: transform 0.45s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.meit-rund__symbol {
+	display: none;
 }
 .meit-rund__center {
+	text-align: center;
+	pointer-events: none;
+}
+/* In der Mitte steht nur das Logo, der Satz folgt unter der Scheibe. */
+.meit-rund__logo {
 	position: absolute;
 	left: 50%;
-	top: 50%;
-	display: grid;
-	place-items: center;
-	align-content: center;
-	gap: 0.35rem;
-	width: 38cqw;
-	height: 38cqw;
-	border-radius: 50%;
-	background: #fff;
-	box-shadow: 0 20px 50px -20px rgba(0, 98, 110, 0.45), 0 0 0 10px rgba(0, 188, 212, 0.07);
-	text-align: center;
-	translate: -50% -50%;
-}
-.meit-rund__logo {
-	width: 66%;
+	top: 50cqw; /* Mitte der Scheibe */
+	width: 43cqw;
 	height: auto;
+	translate: -50% -50%;
+	filter: drop-shadow(0 0 7px rgba(22, 200, 206, 0.55));
+}
+.meit-rund__logo--hell {
+	display: block;
 }
 .meit-rund__logo--dunkel {
 	display: none;
 }
-.meit-rund__center-text {
-	max-width: 80%;
-	color: #0a1220;
+.meit-rund__satz {
+	margin: 1.6rem 0 0;
+	color: var(--brand-head, #545656);
 	font-family: var(--font-display);
-	font-size: clamp(0.8rem, 3.1cqw, 1rem);
+	font-size: 1.35rem;
+	font-weight: 650;
+	line-height: 1.3;
+}
+.meit-rund__fuer {
+	display: block;
+}
+.meit-rund__fuer[hidden] {
+	display: none;
+}
+.meit-rund__wort {
+	color: var(--x-acc);
 	font-weight: 700;
-	line-height: 1.2;
-}
-.fx .meit-rund__center::before,
-.fx .meit-rund__center::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	border: 1.5px solid rgba(0, 188, 212, 0.4);
-	border-radius: 50%;
-	animation: meit-rund-ping 4s ease-out infinite;
-	pointer-events: none;
-}
-.fx .meit-rund__center::after {
-	animation-delay: 2s;
-}
-@keyframes meit-rund-ping {
-	from {
-		opacity: 0.9;
-		transform: scale(1);
-	}
-	to {
-		opacity: 0;
-		transform: scale(1.55);
-	}
 }
 .meit-rund__ring {
 	position: absolute;
-	inset: 0;
+	top: 0;
+	left: 0;
+	width: 100%;
+	aspect-ratio: 1;
 	margin: 0;
 	padding: 0;
 	list-style: none;
+	pointer-events: none;
 }
 .meit-rund__item {
 	--a: calc(var(--i) * 360deg / var(--n) - 90deg);
@@ -595,91 +606,48 @@ html:not(.js) .meit-sch__tabs {
 	top: 50%;
 	width: 0;
 	height: 0;
+	margin: 0;
 	transform: rotate(var(--a)) translateX(var(--rad)) rotate(calc(-1 * var(--a)));
 }
 .meit-rund__bubble {
 	position: absolute;
 	display: grid;
 	justify-items: center;
-	gap: 0.4rem;
+	gap: 0.35rem;
 	width: max-content;
-	max-width: 24cqw;
+	max-width: 19.5cqw;
+	padding: 0.35rem 0.3rem;
+	border-radius: 8px;
 	translate: -50% -50%;
 	color: #0a1220;
 	text-align: center;
 	text-decoration: none;
+	pointer-events: auto;
+	transition: color 0.35s ease;
 }
 .meit-rund__icon {
 	display: grid;
 	place-items: center;
-	width: clamp(2.6rem, 10.5cqw, 3.5rem);
-	height: clamp(2.6rem, 10.5cqw, 3.5rem);
-	border: 1.5px solid rgba(0, 151, 167, 0.22);
-	border-radius: 50%;
-	background: #fff;
-	box-shadow: 0 10px 24px -12px rgba(0, 98, 110, 0.5);
 	color: var(--tq-deep, #00727d);
-	transition: transform 0.35s var(--ease-expo, ease), background-color 0.25s, color 0.25s, border-color 0.25s;
+	transition: color 0.35s ease;
 }
 .meit-rund__icon .meit-svg {
-	width: 45%;
-	height: 45%;
+	width: 1.6rem;
+	height: 1.6rem;
 }
 .meit-rund__label {
-	padding: 0.15rem 0.5rem;
-	border-radius: 999px;
-	background: rgba(255, 255, 255, 0.85);
-	font-size: clamp(0.78rem, 2.6cqw, 0.92rem);
+	font-size: clamp(0.72rem, 2.4cqw, 0.86rem);
 	font-weight: 600;
-	line-height: 1.25;
-}
-a.meit-rund__bubble:hover .meit-rund__icon,
-a.meit-rund__bubble:focus-visible .meit-rund__icon {
-	border-color: var(--tq-deep, #00727d);
-	background: var(--tq-deep, #00727d);
-	color: #fff;
-	transform: scale(1.1);
-}
-a.meit-rund__bubble:hover .meit-rund__label {
-	color: var(--tq-deep, #00727d);
+	line-height: 1.2;
 }
 a.meit-rund__bubble:focus-visible {
-	outline: none;
+	outline: 2px solid currentColor;
+	outline-offset: 1px;
 }
-a.meit-rund__bubble:focus-visible .meit-rund__label {
-	outline: 3px solid rgba(0, 151, 167, 0.5);
-	outline-offset: 2px;
-}
-/* Langsame Umlaufbahn: der Ring dreht sich, die Blasen bleiben aufrecht. Hält bei Maus oder Fokus an. */
-.fx .meit-rund__ring {
-	animation: meit-rund-spin 110s linear infinite;
-}
-.fx .meit-rund__bubble {
-	animation: meit-rund-spin-back 110s linear infinite;
-}
-.fx .meit-rund__lines .meit-rund__orbit:first-child {
-	transform-origin: 100px 100px;
-	animation: meit-rund-spin-back 160s linear infinite;
-}
-.meit-rund__stage:hover .meit-rund__ring,
-.meit-rund__stage:hover .meit-rund__bubble,
-.meit-rund__stage:focus-within .meit-rund__ring,
-.meit-rund__stage:focus-within .meit-rund__bubble,
-.meit-rund.is-off .meit-rund__ring,
-.meit-rund.is-off .meit-rund__bubble,
-.meit-rund.is-off .meit-rund__orbit,
-.meit-rund.is-off .meit-rund__center::before,
-.meit-rund.is-off .meit-rund__center::after {
-	animation-play-state: paused;
-}
-@keyframes meit-rund-spin {
-	to {
-		rotate: 360deg;
-	}
-}
-@keyframes meit-rund-spin-back {
-	to {
-		rotate: -360deg;
+@media (min-width: 37.5625em) {
+	.meit-rund__item.is-an .meit-rund__bubble,
+	.meit-rund__item.is-an .meit-rund__icon {
+		color: var(--petrol-fg, #0f2527);
 	}
 }
 @media (max-width: 53.75em) {
@@ -687,33 +655,44 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 		grid-template-columns: 1fr;
 	}
 }
-/* Schmale Bildschirme: Logo oben, Leistungen als Raster darunter – ohne Umlauf. */
+/* Schmale Bildschirme: Scheibe nur mit Symbolen, darunter der Satz und die Leistungen als Kacheln. */
 @media (max-width: 37.5em) {
-	.meit-rund__stage {
-		aspect-ratio: auto;
-		container-type: normal;
+	.meit-rund__dial {
+		width: min(100%, 21rem);
+		margin: 0 auto;
 	}
-	.meit-rund__lines {
-		display: none;
+	.meit-rund__symbol {
+		position: absolute;
+		left: var(--x);
+		top: var(--y);
+		display: grid;
+		translate: -50% -50%;
+		color: var(--tq-deep, #00727d);
+		transition: color 0.35s ease;
+		pointer-events: none;
 	}
-	.meit-rund__center {
-		position: relative;
-		left: auto;
-		top: auto;
-		width: 9.5rem;
-		height: 9.5rem;
-		margin: 0 auto 1.5rem;
-		translate: none;
+	.meit-rund__symbol .meit-svg {
+		width: 1.55rem;
+		height: 1.55rem;
 	}
-	.meit-rund__center-text {
-		font-size: 0.85rem;
+	.meit-rund__symbol.is-an {
+		color: var(--petrol-fg, #0f2527);
+	}
+	.meit-rund__logo {
+		top: min(50cqw, 10.5rem);
+		width: 9.4rem;
+	}
+	.meit-rund__satz {
+		margin: 1.1rem 0 1.4rem;
+		font-size: 1.2rem;
 	}
 	.meit-rund__ring {
 		position: static;
 		display: grid;
+		aspect-ratio: auto;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.6rem;
-		animation: none !important;
+		pointer-events: auto;
 	}
 	.meit-rund__item {
 		position: static;
@@ -729,39 +708,35 @@ a.meit-rund__bubble:focus-visible .meit-rund__label {
 		width: 100%;
 		max-width: none;
 		height: 100%;
+		min-height: 3.25rem;
 		padding: 0.55rem 0.7rem;
-		border: 1px solid var(--x-line);
-		border-radius: 14px;
+		border: 1px solid #b9e2e5;
+		border-radius: 12px;
 		background: #fff;
 		text-align: left;
 		translate: none;
-		animation: none !important;
+		transition: border-color 0.35s ease, box-shadow 0.35s ease;
+	}
+	.meit-rund__item.is-an .meit-rund__bubble {
+		border-color: var(--petrol, #16c8ce);
+		box-shadow: inset 0 0 0 1px var(--petrol, #16c8ce);
 	}
 	.meit-rund__icon {
 		flex: none;
-		width: 2.5rem;
-		height: 2.5rem;
-		box-shadow: none;
+	}
+	.meit-rund__icon .meit-svg {
+		width: 1.3rem;
+		height: 1.3rem;
 	}
 	.meit-rund__label {
-		padding: 0;
-		background: none;
 		font-size: 0.9rem;
-	}
-}
-/* Kleine Handys (360–375 px): Kachel etwas kompakter, damit „Microsoft 365“ (bricht nicht um) Platz hat. */
-@media (max-width: 24.0625em) {
-	.meit-rund__bubble {
-		gap: 0.5rem;
-		padding: 0.5rem;
-	}
-	.meit-rund__icon {
-		width: 2.2rem;
-		height: 2.2rem;
 	}
 }
 /* Sehr schmale Handys (320 px): Symbol über dem Text, sonst ragt das Etikett über den Bildschirmrand. */
 @media (max-width: 21.25em) {
+	.meit-rund__logo {
+		width: 8.2rem;
+	}
 	.meit-rund__bubble {
 		flex-direction: column;
 		justify-content: center;
