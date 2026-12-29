@@ -145,7 +145,7 @@ function ordnerView() {
   const tech = techList(id)
   return `${head}
     ${searchBlock(q, data)}
-    <div class="oo-head akte-head"><div><h3>${esc(o.name)}</h3><p class="muted">${esc([o.address, customer ? `Kunde: ${customer.name}` : ''].filter(Boolean).join(' · '))}</p><p class="akte-badges">${badges(areas)}</p></div>
+    <div class="oo-head akte-head" data-object="${esc(id)}"><div><h3>${esc(o.name)}</h3><p class="muted">${esc([o.address, customer ? `Kunde: ${customer.name}` : ''].filter(Boolean).join(' · '))}</p><p class="akte-badges">${badges(areas)}</p></div>
       <div class="actions">${objEditable() ? `<button class="btn small" data-action="obj-edit" data-id="${esc(id)}">Objekt bearbeiten</button>` : ''}${!app.service?.rights || app.service.rights.read('chat/chat.json') ? `<button class="btn small" data-action="cht-for-object" data-object="${esc(id)}">Chat zum Objekt</button>` : ''}</div></div>
     ${objEditable() ? checklistCard(o, data) : ''}
     <div class="oo-grid">

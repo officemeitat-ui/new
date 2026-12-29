@@ -1,4 +1,4 @@
-// Digitaler Objektordner (Objektservice → Objektordner, core/objektordner.js) im SharePoint-Betrieb (Graph-Attrappe) mit den
+// Objektakte (früher Objektordner; Objekte → Übersicht & Planung → Objektakte, core/objektordner.js) im SharePoint-Betrieb (Graph-Attrappe) mit den
 // Demo-Daten, als Objektleitung:
 //  1. Objekt wählen: Übersicht aus den Bereichen (Leistungen); Angaben mit Code → Hinweis; ohne Code gespeichert.
 //  2. Dokument hochladen (Kategorie Sicherheit, gültig bis in 10 Tagen) → objektordner.json und Datei in SharePoint;
@@ -22,8 +22,9 @@ try {
   const doc = () => SP.json('objektordner/objektordner.json') || { files: [], notes: {} }
 
   // ------------------------------------------------ 1. Objekt, Übersicht, Angaben
-  await O.page.waitForSelector('main #oo-obj', { timeout: 30000 })
-  const obj = await O.page.$eval('#oo-obj', (s) => s.value)
+  await O.page.waitForSelector('main .akte-head', { timeout: 30000 })
+  const obj = await O.page.$eval('main .akte-head', (el) => el.dataset.object)
+  const objName = await O.text('main .akte-head h3')
   check('Übersicht aus den Bereichen: Leistungen', /Aus den Bereichen/.test(await O.text('main')) && /Leistungen/.test(await O.text('main .oo-sums')), (await O.text('main')).slice(0, 400))
   await O.page.click('main [data-action="oo-notes"]')
   await O.page.waitForSelector('.modal #oo-n-access')
@@ -66,8 +67,10 @@ try {
   await wait(400)
   check('Handy 390 px: ohne Querscrollen', await O.page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
   const S = await SP.open(browser, APP, { email: 'os@cleanos.at', name: 'Otto Service', errors, hash: '#objektordner' })
-  await S.page.waitForSelector('main #oo-obj', { timeout: 30000 })
-  await S.page.selectOption('#oo-obj', obj)
+  await S.page.waitForSelector('main #oo-q', { timeout: 30000 })
+  await S.page.fill('#oo-q', objName)
+  await S.page.waitForSelector(`main .akte-hit[data-object="${obj}"]`, { timeout: 10000 })
+  await S.page.click(`main .akte-hit[data-object="${obj}"]`)
   await S.waitFor(async () => /Eingang Nord/.test(await S.text('main')), 10000)
   check('Objektservice: liest Angaben, kein Bearbeiten', /Eingang Nord/.test(await S.text('main')) && !(await S.page.$('main [data-action="oo-notes"]')) && !(await S.page.$('main [data-action="oo-upload"]')))
 } catch (err) {
