@@ -35,7 +35,8 @@ try {
   const lieg = nav.find((p) => p[0] === 'liegenschaft')?.[2] || []
   check('Liegenschaft: Innen, Grün, Außen, Winter, Technik', ['lb-innen', 'lb-gruen', 'lb-aussen', 'lb-winter', 'lb-technik'].every((id) => lieg.includes(id)), JSON.stringify(lieg))
   const fac = nav.find((p) => p[0] === 'facility')?.[2] || []
-  check('Facility: Winterdienst und Wasserzähler', fac.includes('wetter') && fac.includes('zaehler'), JSON.stringify(fac))
+  check('Facility: Wasserzähler, Winterdienst nicht mehr dort', fac.includes('zaehler') && !fac.includes('wetter'), JSON.stringify(fac))
+  check('Liegenschaft: Wetter & Winterdienst gleich nach Winterdienst', lieg.indexOf('wetter') === lieg.indexOf('lb-winter') + 1, JSON.stringify(lieg))
 
   // ------------------------------------------------ 2. Grünflächen: Vorlage Rasenschnitt mit Saison
   await O.page.waitForSelector(`main [data-action="task-edit"][data-service="rasen"][data-obj="${L.id}"]`, { timeout: 30000 })

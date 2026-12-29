@@ -118,8 +118,8 @@ export const VIEW_GROUPS = [
  * bestimmt: eine Ansicht kann z. B. zur Einsatzplanung gehören (Rechte), im Menü aber unter
  * „Objektservice“ stehen. Eigene Ansichten geben `section` bei registerView mit.
  */
-// Hauptpunkte im Menü: Objekte (nur Unterpunkte: Übersicht & Planung, Unterhaltsreinigung, Liegenschaftsbetreuung,
-// Facility Service), Mitarbeiter, Unternehmen; oben die Übersicht mit Cleo. Die übrigen Kennungen bleiben für ältere
+// Hauptpunkte im Menü: Objekte (nur Unterpunkte: Übersicht & Planung, Unterhaltsreinigung, Liegenschaftsbetreuung
+// mit Winterdienst, Facility Service mit Wasserzähler und Matten), Mitarbeiter, Unternehmen; oben die Übersicht mit Cleo. Die übrigen Kennungen bleiben für ältere
 // Einstellungen und Ansichten ohne festen Platz: sie stehen als zugeklappter Unterpunkt in ihrem Hauptpunkt
 // (SECTION_MERGE). Die Kennung „personal“ heißt im Menü „Mitarbeiter“, „verwaltung“ heißt „Einstellungen“.
 export const NAV_SECTIONS = [
@@ -154,14 +154,14 @@ const NAV_ORDER = {
     // Unterhaltsreinigung
     'ur-kontakte', 'ur-zutritt', 'ur-leistung', 'ur-intervall', 'reklamationen', 'qualitaet', 'kontrolle', 'zufriedenheit',
     // Liegenschaftsbetreuung
-    'lb-intervall', 'lb-innen', 'lb-gruen', 'lb-aussen', 'lb-winter', 'waste', 'notdienst', 'lb-technik', 'anlagen', 'schluessel', 'schaeden',
+    'lb-intervall', 'lb-innen', 'lb-gruen', 'lb-aussen', 'lb-winter', 'wetter', 'waste', 'notdienst', 'lb-technik', 'anlagen', 'schluessel', 'schaeden',
     // Weitere
     'timeline', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'nachweis', 'kundenbereich', 'formulare', 'objektmappe',
   ],
   personal: ['staff', 'absences', 'bewerber', 'mitteilungen', 'eintritt', 'akte', 'unterweisungen', 'arbeitsschutz', 'akademie', 'subunternehmer'],
   lohn: ['payroll', 'overtime', 'oesterreich'],
-  // Facility Service (Unterpunkt von Objekte): Winterdienst, Wasserzähler, Mattenservice, Regie
-  facility: ['wetter', 'zaehler', 'wz-pruefen', 'mw-uebersicht', 'mw-touren', 'mw-liegeplaetze', 'mw-lieferscheine', 'mw-kalender', 'mw-planung', 'mw-bestand', 'matten', 'regie'],
+  // Facility Service (Unterpunkt von Objekte): Wasserzähler, Mattenservice, Regie (Winterdienst steht unter Liegenschaftsbetreuung)
+  facility: ['zaehler', 'wz-pruefen', 'mw-uebersicht', 'mw-touren', 'mw-liegeplaetze', 'mw-lieferscheine', 'mw-kalender', 'mw-planung', 'mw-bestand', 'matten', 'regie'],
   unternehmen: ['fakturierung', 'einkauf', 'kassenbuch', 'controlling', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'rentabilitaet'],
   betrieb: ['material', 'geraete', 'fahrzeuge', 'nachhaltigkeit'],
   vertrieb: ['vertrieb', 'empfehlungen', 'ausschreibungen'],
@@ -182,7 +182,7 @@ export const NAV_GROUPS = {
   objekte: [
     { id: 'uebersicht', label: 'Übersicht & Planung', fold: false, views: ['sites', 'objektordner', 'objektplanung', 'week', 'coverage', 'termine'] },
     { id: 'unterhalt', label: 'Unterhaltsreinigung', fold: true, views: ['ur-kontakte', 'ur-zutritt', 'ur-leistung', 'ur-intervall', 'reklamationen', 'qualitaet', 'kontrolle', 'zufriedenheit'] },
-    { id: 'liegenschaft', label: 'Liegenschaftsbetreuung', fold: true, views: ['lb-intervall', 'lb-innen', 'lb-gruen', 'lb-aussen', 'lb-winter', 'waste', 'notdienst', 'lb-technik', 'anlagen', 'schluessel', 'schaeden'] },
+    { id: 'liegenschaft', label: 'Liegenschaftsbetreuung', fold: true, views: ['lb-intervall', 'lb-innen', 'lb-gruen', 'lb-aussen', 'lb-winter', 'wetter', 'waste', 'notdienst', 'lb-technik', 'anlagen', 'schluessel', 'schaeden'] },
   ],
 }
 export const MORE_LABEL = 'Weitere'

@@ -80,7 +80,7 @@ function winterView() {
   const ed = editable()
   return page({
     title: 'Winterdienst',
-    text: 'Welche Objekte im Winterdienst sind, welche Flächen geräumt und gestreut werden (Lageplan) und wer fährt. Wetter, Schnee-Alarm und Einsatz-Protokoll stehen unter Facility Service → Wetter & Winterdienst.',
+    text: 'Welche Objekte im Winterdienst sind, welche Flächen geräumt und gestreut werden (Lageplan) und wer fährt. Wetter, Schnee-Alarm und Einsatz-Protokoll: gleich darunter bei „Wetter & Winterdienst“.',
     actions: sees('wetter') ? `<button class="btn" data-action="view" data-view="wetter">Wetter & Winterdienst</button>` : '',
     extraObjects: (app.data.objects || []).filter((o) => o.winter?.active || (o.areas || []).length).map((o) => o.id),
     body: (o) => {
