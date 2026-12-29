@@ -6,7 +6,7 @@ import { absentPerDay, vacationSettings } from '../../core/urlaub.js'
 import { dataRights, DOC } from '../../storage/data-service.js'
 import { addLog, app, closeModal, confirmStep, empName, openModal, persist, registerActions, registerModal, registerView, renderModal, renderNow, toast } from '../context.js'
 import { clearImportUndo, importUndoBanner, recordImportUndo } from '../import-undo.js'
-import { addAbsence } from '../modals/absence.js'
+import { reportAbsenceButton } from '../modals/absence.js'
 import { ABSENCE_CLASS, ABSENCE_TYPES, esc, ICON, modalFrame, uid, val } from '../shared.js'
 import { monthPicker } from './controlling.js'
 import { copyText } from './sheet.js'
@@ -19,6 +19,48 @@ import { filterBar, filteredEmployees } from './week.js'
 export const seesReasons = () => app.data.absencesFull !== false && dataRights(app.access).read(DOC.absences)
 
 const fmtDays = (n) => String(Math.round(n * 100) / 100).replace('.', ',')
+
+// ---------------------------------------------------------------- Beim Mitarbeiter
+
+const span = (a) => `${formatDate(a.from, { year: true })}${a.to !== a.from ? ` – ${formatDate(a.to, { year: true })}` : ''}`
+
+/** Resturlaub einer Person im Jahr; null ohne Recht auf den Grund (dann sieht man nur „abwesend“). */
+export function restOf(emp, year = Number(todayISO().slice(0, 4))) {
+  if (!seesReasons()) return null
+  const v = vacationSummary(emp, app.data.absences || [], year, app.data.extraFreeDays)
+  const total = v.base ? v.base.days : v.entitlement + (v.carry || 0)
+  return { ...v, year, total, text: `${fmtDays(v.rest)} von ${fmtDays(total)}` }
+}
+
+/** Laufende oder nächste Abwesenheit einer Person (für die Liste der Mitarbeitenden). */
+export function nextAbsence(emp, today = todayISO()) {
+  return (app.data.absences || []).filter((a) => a.employeeId === emp.id && a.to >= today).sort((a, b) => a.from.localeCompare(b.from))[0] || null
+}
+
+/** „Urlaub bis Fr 08.01.“ bzw. „Krankenstand ab Mo 11.01.“; ohne Recht auf den Grund nur „abwesend …“. */
+export function absenceLabel(a, today = todayISO()) {
+  if (!a) return ''
+  const what = seesReasons() ? a.type : 'abwesend'
+  return a.from <= today ? `${what} bis ${formatDate(a.to)}` : `${what} ab ${formatDate(a.from)}`
+}
+
+/** Urlaub und Abwesenheiten einer Person: Resturlaub, laufende und geplante, die letzten vergangenen, Knopf zum Eintragen. */
+export function personAbsences(emp, { year, date = '' } = {}) {
+  const today = todayISO()
+  const full = seesReasons()
+  const mine = (app.data.absences || []).filter((a) => a.employeeId === emp.id)
+  const coming = mine.filter((a) => a.to >= today).sort((a, b) => a.from.localeCompare(b.from))
+  const past = mine.filter((a) => a.to < today).sort((a, b) => b.from.localeCompare(a.from))
+  const rest = restOf(emp, year)
+  const item = (a) =>
+    `<li>${full ? `<span class="cal-key ${ABSENCE_CLASS[a.type] || 'abs-sonst'}">${esc(a.type[0])}</span> <strong>${esc(a.type)}</strong>` : '<strong>abwesend</strong>'} ${span(a)}${a.from <= today ? ' <span class="pill warning">läuft</span>' : ''}${full && a.note ? ` <span class="muted">${esc(a.note)}</span>` : ''}</li>`
+  return `<div class="pa-abs">
+    ${rest ? `<p class="tags"><span class="tag ${rest.rest < 0 ? 'warn-tag' : ''}" title="${esc(vacationText(rest))}">Resturlaub ${rest.year}: ${rest.text} Tagen</span></p>` : ''}
+    ${coming.length ? `<ul class="pa-abs-list">${coming.slice(0, 8).map(item).join('')}</ul>` : '<p class="muted">Keine laufende oder geplante Abwesenheit.</p>'}
+    ${past.length ? `<details class="pa-abs-past"><summary>Vergangene (${past.length})</summary><ul class="pa-abs-list">${past.slice(0, 12).map(item).join('')}</ul></details>` : ''}
+    <p>${reportAbsenceButton({ emp: emp.id, date, label: `${ICON.plus} Abwesenheit eintragen`, cls: 'btn small' })}</p>
+  </div>`
+}
 
 function calendar(c, employees, full = true) {
   const from = `${c.month}-01`
@@ -74,16 +116,7 @@ function absencesView(c) {
       <td class="edit-only"><button class="btn small ${app.ui.confirm === `abs-${a.id}` ? 'danger confirm' : 'danger'}" data-action="abs-delete" data-id="${esc(a.id)}">${app.ui.confirm === `abs-${a.id}` ? 'Wirklich?' : 'Löschen'}</button></td></tr>`
     })
     .join('')
-  return `<div class="section-head"><div><h2>Abwesenheiten</h2><p>Urlaub, Krankenstand, Zeitausgleich, auch rückwirkend. Nach dem Eintragen zeigt der Assistent, welche Einsätze und Stunden neu zu planen sind, und übergibt Fixobjekte an eine Vertretung. Stammeinsätze werden der abwesenden Person angerechnet (Ausfallprinzip).</p></div>${monthPicker(c)}</div>
-    <div class="inline-form edit-only">
-      <label class="field"><span>Mitarbeiter:in</span><select id="abs-emp">${c.ctx.employees.map((e) => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join('')}</select></label>
-      <label class="field"><span>Art</span><select id="abs-type">${ABSENCE_TYPES.map((t) => `<option>${t}</option>`).join('')}</select></label>
-      <label class="field"><span>Von</span><input type="date" id="abs-from" value="${c.monday}"></label>
-      <label class="field"><span>Bis</span><input type="date" id="abs-to" value="${c.monday}"></label>
-      <label class="field"><span>Notiz</span><input type="text" id="abs-note" placeholder="optional"></label>
-      <button class="btn primary" data-action="abs-add">${ICON.plus} Eintragen und Vertretung planen</button>
-      <button class="btn" data-action="abs-import-open" title="Urlaubsplan oder Liste der Krankenstände auf einmal einfügen">${ICON.upload} Aus Excel einfügen</button>
-    </div>
+  return `<div class="section-head"><div><h2>Abwesenheiten</h2><p>Alle Urlaube, Krankenstände und Zeitausgleiche auf einen Blick. Eintragen geht direkt beim Mitarbeiter (Mitarbeitende → „Abwesend“) oder hier mit dem Knopf. Danach zeigt der Assistent, welche Einsätze eine Vertretung brauchen.</p></div><div class="actions"><span class="edit-only">${reportAbsenceButton({ label: `${ICON.plus} Abwesenheit eintragen`, cls: 'btn primary' })} <button class="btn" data-action="abs-import-open" title="Urlaubsplan oder Liste der Krankenstände auf einmal einfügen">${ICON.upload} Aus Excel einfügen</button></span>${monthPicker(c)}</div></div>
     ${importUndoBanner('absences')}
     ${filterBar(c, { problems: false })}
     <h3>${MONTH_LONG[m - 1]} ${y}</h3>
@@ -168,12 +201,6 @@ registerView({ id: 'absences', order: 100, label: 'Abwesenheiten', group: 'stamm
 
 registerActions(
   {
-    'abs-add': () => {
-      const from = val('abs-from')
-      const entry = { employeeId: val('abs-emp'), type: val('abs-type'), from, to: val('abs-to') || from }
-      if (val('abs-note').trim()) entry.note = val('abs-note').trim()
-      return addAbsence(entry)
-    },
     'abs-import-open': () => openModal({ type: 'abs-import', text: '', result: null }),
     'abs-imp-template': () => copyText(TEMPLATE.join('\t')),
     'abs-imp-check': async () => {

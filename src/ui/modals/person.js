@@ -9,6 +9,7 @@ import { timeAccount } from '../../core/reports.js'
 import { evaluateCandidate, explain } from '../../core/scheduler.js'
 import { app, mutateAssignments, openModal, persist, recordUndo, registerActions, registerModal, renderModal, renderNow, seesAccount, toast } from '../context.js'
 import { availabilitySummary, dayClass, esc, modalFrame, rhythmText, signed } from '../shared.js'
+import { personAbsences } from '../views/absences.js'
 import { assignRegular } from '../views/assign.js'
 import { struckChip, workChip } from '../views/week.js'
 
@@ -114,6 +115,7 @@ function personModal(c, { empId, objectId }) {
     wide: true,
     body: `<div class="tags"><span class="tag">Vertrag ${h(contract)} h/Woche</span><span class="tag ${free < 0 ? 'warn-tag' : ''}">Stammplan ${h(mine.minutes)} h/Woche · ${free >= 0 ? `${h(free)} h frei` : `${h(-free)} h über Vertrag`}</span><span class="tag">diese Woche ${formatHours(ts.totals.ist)} / ${formatHours(ts.totals.soll)} h</span>${seesAccount() ? `<span class="tag">Zeitkonto ${signed(account)} h</span>` : ''}<span class="tag">${esc(availabilitySummary(emp))}</span></div>
       <section><h3>Woche ${formatDate(c.monday, { weekday: false })}–${formatDate(c.sunday, { weekday: false })}</h3>${weekGrid(c, emp)}</section>
+      <section><h3>Urlaub und Abwesenheiten</h3>${personAbsences(emp, { year: Number(c.monday.slice(0, 4)) })}</section>
       <section><h3>Feste Objekte (Stammplan, jede Woche)</h3>${regularTable(ctx, emp, mine)}</section>
       <section class="pp-assign"><h3>Objekt zuweisen</h3><div class="form-grid">${objectPicker(ctx, emp, objectId)}</div>
         ${objectId ? objectTasks(c, ctx, emp, objectId, load) : '<p class="note">Objekt wählen: Die Leistungen erscheinen mit Zeiten und ob sie zeitlich, vom Vertrag und von der Qualifikation her passen.</p>'}</section>`,

@@ -13,8 +13,18 @@ import { app, canEdit, closeModal, openModal, persist, registerActions, register
 import { clearImportUndo, importUndoBanner, recordImportUndo, setImportUndoLabel } from '../import-undo.js'
 import { availabilitySummary, checkboxes, checked, checkedValues, EMPLOYMENT_TYPES, esc, euro, ICON, menu, modalFrame, num, options, uid, val } from '../shared.js'
 import { portalSettings } from '../staffplan.js'
+import { absenceLabel, nextAbsence, restOf } from './absences.js'
+import { reportAbsenceButton } from '../modals/absence.js'
 import { copyText } from './sheet.js'
 import { filterBar, filteredEmployees } from './week.js'
+
+/** Spalte „Urlaub & Abwesend“: laufende oder nächste Abwesenheit, Resturlaub (nur mit Recht auf den Grund). */
+function absenceCell(e) {
+  const a = nextAbsence(e)
+  const rest = restOf(e)
+  const parts = [a ? `<span class="tag warn-tag">${esc(absenceLabel(a))}</span>` : '', rest ? `<span class="${rest.rest < 0 ? 'err-text' : 'muted'}">Rest ${esc(rest.text)}</span>` : '']
+  return parts.filter(Boolean).join('<br>') || '<span class="muted">–</span>'
+}
 
 function staffView(c) {
   const objName = (id) => app.data.objects.find((o) => o.id === id)?.short || '?'
@@ -28,7 +38,8 @@ function staffView(c) {
       <td><div class="tags">${(e.skills || []).map((s) => `<span class="tag">${esc(s)}</span>`).join('') || '<span class="muted">–</span>'}</div></td>
       <td><div class="tags">${(e.trained || []).slice(0, 6).map((id) => `<span class="tag">${esc(objName(id))}</span>`).join('')}${(e.trained || []).length > 6 ? `<span class="tag">+${e.trained.length - 6}</span>` : ''}</div></td>
       <td>${esc(availabilitySummary(e)) || '<span class="muted">keine</span>'}</td>
-      <td class="edit-only"><button class="btn small" data-action="emp-edit" data-id="${esc(e.id)}">Bearbeiten</button></td></tr>`,
+      <td>${absenceCell(e)}</td>
+      <td class="edit-only"><div class="actions-row"><button class="btn small" data-action="emp-edit" data-id="${esc(e.id)}">Bearbeiten</button>${reportAbsenceButton({ emp: e.id, label: 'Abwesend' })}</div></td></tr>`,
     )
     .join('')
   return `<div class="section-head"><div><h2>Mitarbeitende <span class="muted">(${app.data.employees.length})</span></h2><p>Wochenstunden laut Vertrag (Soll), Revier, Qualifikationen, Einschulung in Objekten (Schlüssel, Alarm, Abläufe) und Verfügbarkeit.</p></div>
@@ -41,7 +52,7 @@ function staffView(c) {
       ],
     })}<button class="btn primary" data-action="emp-edit" data-id="new">${ICON.plus} Mitarbeiter:in anlegen</button></div></div>
     ${importUndoBanner('employees')}${filterBar(c, { problems: false })}
-    ${rows ? `<div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Revier</th><th>Beschäftigung</th><th>Soll</th><th>Qualifikationen</th><th>Eingeschult</th><th>Verfügbar</th><th class="edit-only"></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="empty">${app.data.employees.length ? 'Niemand in dieser Auswahl (Suche oder Revier).' : 'Noch keine Mitarbeitenden angelegt.'}</p>`}`
+    ${rows ? `<div class="table-wrap"><table class="data"><thead><tr><th>Name</th><th>Revier</th><th>Beschäftigung</th><th>Soll</th><th>Qualifikationen</th><th>Eingeschult</th><th>Verfügbar</th><th>Urlaub &amp; Abwesend</th><th class="edit-only"></th></tr></thead><tbody>${rows}</tbody></table></div>` : `<p class="empty">${app.data.employees.length ? 'Niemand in dieser Auswahl (Suche oder Revier).' : 'Noch keine Mitarbeitenden angelegt.'}</p>`}`
 }
 
 // Lohngruppe und Stundenlohn stehen im Zeitkonto (lohn/): ohne Schreibrecht dort (z. B. Personalverwaltung) nicht im

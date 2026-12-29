@@ -451,7 +451,6 @@ export const TOPICS = [
     steps: ['„+ Neu“ → „Abwesenheit (Urlaub, Krankenstand)“ wählen, Taste A, oder im Einsatz „Abwesend“.', 'Person, Art, Von und Bis wählen, optional eine Notiz (keine Diagnose).', '„Eintragen und Vertretung planen“ klicken.', 'Im Assistenten die Einsätze neu vergeben.'],
     tips: ['Am Handy unten der Knopf „Abwesend“.', 'Die abwesende Person bekommt ihre Stammeinsätze angerechnet (Ausfallprinzip).', 'Objektmanagement und Objektleitung sehen nur „abwesend von–bis“, ohne Grund – Krankenstände sind Gesundheitsdaten und bleiben beim Büro.'],
     action: { action: 'open-absence-new', label: 'Abwesenheit eintragen' },
-    spot: 'abs-add',
     related: ['abwesenheits-assistent', 'abwesenheit-rueckwirkend', 'urlaubskalender'],
     roles: 'Vollzugriff (Einsatzplanung und Stammdaten)',
   },
