@@ -1706,7 +1706,6 @@ body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
 	.btn:not([class*="btn--"], .meit-btn-line),
 	.wp-block-button:not(.is-style-outline) > .wp-block-button__link,
 	.site-nav .menu > .menu-cta > .menu-link,
-	.quick-contact__toggle,
 	.search-form button,
 	.search-submit,
 	input[type="submit"],
@@ -1718,6 +1717,13 @@ body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
 	--btn-fg: #fff;
 	background: var(--ink);
 	color: #fff;
+}
+/* Kontakt-Knopf: dunkel nur unter einer echten Maus, am Handy bliebe er nach dem Antippen so stehen. */
+@media (hover: hover) and (pointer: fine) {
+	.meit-light.meit-light .quick-contact__toggle:hover {
+		background: var(--ink);
+		color: #fff;
+	}
 }
 .meit-light.meit-light .cta-band .btn--primary {
 	background: var(--petrol);

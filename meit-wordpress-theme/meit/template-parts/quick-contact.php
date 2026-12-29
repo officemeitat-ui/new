@@ -1,6 +1,6 @@
 <?php
 /**
- * Zwei Zettel am rechten Rand (Anrufen, E-Mail; seit 2.60.1) und schwebender Kontakt-Button: Anrufen, KI-Assistent, Rückruf, WhatsApp, E-Mail,
+ * Schwebender Kontakt-Button (unten rechts) mit ausklappendem Menü: Anrufen, KI-Assistent, Rückruf, WhatsApp, E-Mail,
  * Anfrage, Fernwartung.
  * Ohne externe Skripte, ohne Cookies – ersetzt Plugins wie Chaty.
  * Ohne JavaScript ist der Anruf-Link direkt sichtbar.
@@ -17,16 +17,6 @@ $meit_wa_text = rawurlencode( __( 'Hallo ME-IT, ich habe eine Frage zu meiner IT
 $meit_remote  = meit_opt( 'remote_support_url' );
 ?>
 <div class="quick-contact" data-quick-contact>
-	<div class="quick-contact__notes">
-		<a class="quick-contact__note quick-contact__note--tel" href="<?php echo esc_url( meit_phone_href() ); ?>">
-			<?php echo meit_icon( 'phone' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<span class="quick-contact__note-text"><?php esc_html_e( 'Anrufen', 'meit' ); ?></span>
-		</a>
-		<a class="quick-contact__note" href="mailto:<?php echo esc_attr( $meit_mail ); ?>">
-			<?php echo meit_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-			<span class="quick-contact__note-text"><?php esc_html_e( 'E-Mail', 'meit' ); ?></span>
-		</a>
-	</div>
 	<ul class="quick-contact__list" id="quick-contact-list">
 		<li>
 			<a class="quick-contact__item" href="<?php echo esc_url( meit_phone_href() ); ?>">

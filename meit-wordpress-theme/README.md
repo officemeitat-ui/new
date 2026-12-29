@@ -210,6 +210,8 @@ eine klare Erlaubnis in der `robots.txt` und Quellenangaben im Schema. Dazu: Der
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Anfrage-Assistent (Kontaktformular in drei Schritten), Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.60.4 | **Rechts unten nur noch der Kontakt-Knopf** mit ausklappendem Menü, die zwei Zettel aus 2.60.1 sind wieder weg. Der Knopf bleibt am Handy nach dem Antippen türkis (bisher schwarz). |
+| Neu in 2.60.3 | **Ratgeber geprüft.** Alle 12 Artikel mit ihren Quellen verglichen. Genauer ist jetzt „Videoüberwachung in Österreich“: Verhältnis von DSGVO und Datenschutzgesetz, Angaben auf dem Hinweisschild, Tonaufnahmen, zwei neue Quellen. Ein bereits eingespielter Artikel wird beim ersten Aufruf des Dashboards von selbst angepasst, selbst geänderte Sätze bleiben. |
 | Neu in 2.60.2 | **Kein farbiges Kästchen beim Antippen**: Handy-Browser legen beim Tippen eine blaue Fläche über Links und Schaltflächen, das ist auf der ganzen Website abgeschaltet. Die Markierung für die Bedienung mit der Tastatur bleibt. |
 | Neu in 2.60.1 | **Anrufen und E-Mail als Zettel am rechten Rand** (`template-parts/quick-contact.php`): immer sichtbar über dem Kontakt-Knopf. Der **Kontakt-Knopf** ist jetzt auch am Handy gleich beim Öffnen der Seite da (bisher erst nach dem Scrollen) und steht auch auf der Kontaktseite. Nur die Zettel treten am Handy zur Seite, solange das Anfrage-Formular zu sehen ist. |
 | Neu in 2.60.0 | **Branchen-Karten fahren auch am Handy** (Startseite, `assets/js/motion.js`): Hochkant bleiben die Karten beim Scrollen stehen und laufen nach links, wie am PC; seitlich wischen geht auch. Quer gehalten, bei sehr großer Schrift oder ohne Effekte bleibt die Wischleiste mit Pfeilen. **Kontaktseite** (`inc/kontakt.php`, `assets/css/kontakt.css`): „Kurz gesagt“ mit türkisem Anruf-Feld (Telefon, Status, E-Mail, Route), Formular und Kontaktkarte im Stil der Leistungsseiten; Texte und Formularablauf unverändert. **Haus-Grafiken** (Privatkunden, WLAN) stehen frei im Ring. |
@@ -358,7 +360,7 @@ Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will
 Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
 Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
 
-**Update auf 2.58.0 bis 2.60.2:** ZIP hochladen, einmal den Admin-Bereich öffnen, dann den Seiten-Cache leeren. **Kein Import nötig.**
+**Update auf 2.58.0 bis 2.60.4:** ZIP hochladen, einmal den Admin-Bereich öffnen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 
 **Update auf 2.57.0:** ZIP hochladen, einmal als Administrator den Admin-Bereich öffnen und die Meldung oben lesen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 

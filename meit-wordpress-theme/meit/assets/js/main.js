@@ -277,13 +277,6 @@
 			if (e.target.matches && e.target.matches(typing) && !qc.contains(e.target)) { qc.classList.add('is-typing'); }
 		});
 		doc.addEventListener('focusout', function () { qc.classList.remove('is-typing'); });
-		/* Am Handy machen die Zettel dem Anfrage-Formular Platz. */
-		var qcForm = $('.meit-anfrage');
-		if (qcForm && 'IntersectionObserver' in window) {
-			new IntersectionObserver(function (entries) {
-				qc.classList.toggle('is-form', entries[entries.length - 1].isIntersecting);
-			}).observe(qcForm);
-		}
 	}
 
 	/* ---------- Google-Karte mit 2-Klick-Lösung ---------- */

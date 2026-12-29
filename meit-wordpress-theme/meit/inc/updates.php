@@ -561,3 +561,51 @@ function meit_run_content_updates() {
 	update_option( 'meit_content_updates', $stand, false );
 }
 add_action( 'admin_init', 'meit_run_content_updates' );
+
+/**
+ * 2.60.3: Ratgeber-Artikel „Videoüberwachung“ genauer (DSGVO und Datenschutzgesetz, Hinweisschild, Ton).
+ * Alter Satz => neuer Satz. Ersetzt nur Sätze, die noch wortgleich vom Theme stammen.
+ *
+ * @return array<string,string>
+ */
+function meit_update_article_map() {
+	return array(
+		'das für Bildaufnahmen eigene Regeln enthält (§§ 12 und 13 DSG).'
+			=> 'das für Bildaufnahmen eigene Regeln enthält (§§ 12 und 13 DSG). Wie weit diese eigenen Regeln neben der DSGVO gelten, ist umstritten: Das Bundesverwaltungsgericht hat Teile davon 2019 nicht angewendet, und die Datenschutzbehörde hat 2020 angekündigt, Kameras in der Regel direkt nach der DSGVO zu beurteilen. Wer sich an beides hält, ist auf der vorsichtigen Seite.',
+		'Für Hausbesitzer und Betriebe kommt es fast immer auf den letzten Punkt an.'
+			=> 'Für Hausbesitzer und Betriebe kommt es fast immer auf den letzten Punkt an. In der DSGVO heißt er „berechtigtes Interesse“ (Art. 6 Abs. 1 lit. f).',
+		'außer das ist den Betroffenen ohnehin klar (§ 13 Abs. 5 DSG).'
+			=> 'außer das ist den Betroffenen ohnehin klar (§ 13 Abs. 5 DSG). Die DSGVO verlangt mehr als den Namen: Wer gefilmt wird, muss unter anderem erfahren, warum gefilmt wird (Art. 13 DSGVO). Laut Wirtschaftskammer geht das in zwei Stufen: das Wichtigste gut lesbar auf dem Schild, alles Weitere zum Beispiel über einen QR-Code oder einen Link.',
+		'Das Datenschutzgesetz zählt mitaufgenommenen Ton zur Bildaufnahme (§ 12 Abs. 1 DSG). Für ihn gelten also dieselben Regeln. Brauchen Sie den Ton nicht, schalten Sie das Mikrofon in der App ab.'
+			=> 'Meist nicht. Laut Wirtschaftskammer geht eine Tonaufnahme neben dem Video in der Praxis meist über das hinaus, was für den Zweck nötig ist. Fremde Gespräche abzuhören, kann außerdem strafbar sein (§ 120 StGB). Schalten Sie das Mikrofon in der App am besten ab.',
+		'RIS: Datenschutzgesetz, §§ 1, 12 und 13: <a'
+			=> str_replace( '@@', "\n", 'WKO: Videoüberwachung im Unternehmen: <a href="https://www.wko.at/datenschutz/eu-dsgvo-bildverarbeitung" target="_blank" rel="noopener">wko.at/datenschutz/eu-dsgvo-bildverarbeitung</a></li>@@<!-- /wp:list-item -->@@@@<!-- wp:list-item -->@@<li>Datenschutzbehörde: Newsletter 1/2020 (§§ 12 und 13 DSG und die DSGVO): <a href="https://dsb.gv.at/sites/site0344/media/downloads/newsletter_dsb_1_2020.pdf" target="_blank" rel="noopener">dsb.gv.at/sites/site0344/media/downloads/newsletter_dsb_1_2020.pdf</a></li>@@<!-- /wp:list-item -->@@@@<!-- wp:list-item -->@@<li>RIS: Datenschutzgesetz, §§ 1, 12 und 13: <a' ),
+	);
+}
+
+/**
+ * Setzt die neuen Sätze einmal in den bestehenden Artikel ein (Entwurf oder veröffentlicht). Eigener Merker,
+ * damit die übrigen Aktualisierungen nicht noch einmal laufen.
+ */
+function meit_run_article_updates() {
+	if ( version_compare( (string) get_option( 'meit_article_updates', '0' ), '2.60.3', '>=' ) ) {
+		return;
+	}
+	global $wpdb;
+	$posts = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_content FROM {$wpdb->posts} WHERE post_type = 'post' AND post_name = %s AND post_status NOT IN ('trash','auto-draft')", 'videoueberwachung-erlaubt' ) );
+	foreach ( $posts as $p ) {
+		$text = $p->post_content;
+		foreach ( meit_update_article_map() as $old => $new ) {
+			if ( false === strpos( $text, $new ) ) {
+				$text = str_replace( $old, $new, $text );
+			}
+		}
+		if ( $text !== $p->post_content ) {
+			// Direkt in der Tabelle: keine neue Revision, das Änderungsdatum bleibt.
+			$wpdb->update( $wpdb->posts, array( 'post_content' => $text ), array( 'ID' => (int) $p->ID ) );
+			clean_post_cache( (int) $p->ID );
+		}
+	}
+	update_option( 'meit_article_updates', '2.60.3', false );
+}
+add_action( 'admin_init', 'meit_run_article_updates' );
