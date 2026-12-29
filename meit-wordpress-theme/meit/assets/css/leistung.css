@@ -396,23 +396,34 @@ body.meit-lp :is(.lp-weg, .meit-steps) {
 	--sp: 4;
 	position: relative;
 	display: grid !important;
-	grid-template-columns: repeat(var(--sp), minmax(0, 1fr)) !important;
 	gap: 2rem !important;
 	margin: 3rem 0 0;
 	padding: 0 !important;
 	list-style: none;
 }
+/* Die Kennung #lp-vorrang gibt es nicht; sie hebt nur den Rang über das Karten-Raster (content.css, Tablet: zwei Spalten) */
+body.meit-lp :is(.lp-weg, .meit-steps, #lp-vorrang) {
+	grid-template-columns: repeat(var(--sp), minmax(0, 1fr)) !important;
+}
 body.meit-lp .meit-steps:not(:has(> .is-style-card:nth-of-type(4))) {
 	--sp: 3;
 }
-body.meit-lp :is(.lp-weg, .meit-steps)::before {
+/* Verbindung nur von Kreisrand zu Kreisrand, je Schritt gezeichnet; nach dem letzten keine */
+body.meit-lp .lp-weg > li:not(:last-child)::after,
+body.meit-lp .meit-steps > .is-style-card:has(~ .is-style-card)::after {
 	content: "";
 	position: absolute;
-	top: 27px;
-	left: 28px;
-	width: calc(100% - 100% / var(--sp));
+	z-index: 0;
+	inset: 27px -2rem auto 56px;
+	width: auto;
 	height: 2px;
-	background: var(--lp-linie);
+	padding: 0;
+	border-radius: 0;
+	background: var(--lp-tuerkis);
+	opacity: 0.45;
+	transform: none;
+	-webkit-mask: none;
+	mask: none;
 }
 body.meit-lp .meit-steps > .meit-steps__line {
 	display: none !important;
@@ -427,6 +438,10 @@ body.meit-lp .meit-steps > .is-style-card {
 	background: none;
 	box-shadow: none;
 	grid-column: auto !important;
+	overflow: visible !important;
+}
+body.meit-lp .meit-steps > .is-style-card:hover {
+	transform: none;
 }
 body.meit-lp .lp-weg__icon,
 body.meit-lp .meit-steps > .is-style-card::before {
@@ -439,7 +454,7 @@ body.meit-lp .meit-steps > .is-style-card::before {
 	margin: 0 0 1.1rem;
 	border: 2px solid var(--lp-tuerkis);
 	border-radius: 50%;
-	background: var(--lp-karte);
+	background: var(--lp-karte) !important;
 	color: var(--lp-symbol);
 }
 body.meit-lp .meit-steps > .is-style-card::before {
@@ -448,7 +463,7 @@ body.meit-lp .meit-steps > .is-style-card::before {
 	letter-spacing: 0;
 	-webkit-text-fill-color: currentColor;
 }
-body.meit-lp .meit-steps > .is-style-card::after {
+body.meit-lp .meit-steps > .is-style-card:not(:has(~ .is-style-card))::after {
 	display: none;
 }
 body.meit-lp .lp-weg__icon svg {
@@ -515,6 +530,40 @@ body.meit-lp .lp-liste > .is-style-card > p {
 	grid-column: 2;
 	margin: 0;
 	color: var(--lp-leise);
+}
+
+/* Symbol der Karte im offenen Logo-Ring, wie in der großen Leistungsliste */
+body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"] {
+	--ring: 60px;
+	position: relative;
+	min-height: calc(var(--ring) + 2rem);
+	padding-left: calc(var(--ring) + 1.5rem) !important;
+}
+body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"]::before,
+body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"]::after {
+	content: "";
+	display: block;
+	position: absolute;
+	inset: 50% auto auto 0;
+	z-index: 0;
+	width: var(--ring);
+	height: var(--ring);
+	margin: calc(var(--ring) / -2) 0 0;
+	border-radius: 0;
+	box-shadow: none;
+	opacity: 1;
+	transform: none;
+	transition: none;
+}
+body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"]::before {
+	background: var(--lp-symbol);
+	-webkit-mask: var(--icon) center / 1.6rem 1.6rem no-repeat;
+	mask: var(--icon) center / 1.6rem 1.6rem no-repeat;
+}
+body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"]::after {
+	background: var(--lp-tuerkis);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M57.1 21.2A27.4 27.4 0 1 0 57.1 42.8' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M57.1 21.2A27.4 27.4 0 1 0 57.1 42.8' fill='none' stroke='%23000' stroke-width='4'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 /* Tipp als Zitat mit Foto */
@@ -644,8 +693,20 @@ body.meit-lp .lp-duo .wp-block-button__link {
 		grid-row: auto;
 		grid-column: 1;
 	}
+	body.meit-lp .lp-liste > .is-style-card {
+		padding: 1.5rem 0 !important;
+	}
+	body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"] {
+		--ring: 56px;
+		padding-left: calc(var(--ring) + 1.1rem) !important;
+	}
+	body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"]::before,
+	body.meit-lp .lp-liste > .is-style-card[class*="meit-icon-"]::after {
+		top: 1.5rem;
+		margin-top: 0;
+	}
 	body.meit-lp .lp-liste > .is-style-card > p {
-		margin-top: 0.5rem;
+		margin-top: 0.5rem !important;
 	}
 	body.meit-lp .lp-tipp .meit-tip__photo {
 		width: 62%;
@@ -658,10 +719,9 @@ body.meit-lp .lp-duo .wp-block-button__link {
 		gap: 1.7rem !important;
 		margin-top: 2rem;
 	}
-	body.meit-lp :is(.lp-weg, .meit-steps)::before {
-		top: 20px;
-		bottom: 4.5rem;
-		left: 27px;
+	body.meit-lp .lp-weg > li:not(:last-child)::after,
+	body.meit-lp .meit-steps > .is-style-card:has(~ .is-style-card)::after {
+		inset: 56px auto -1.7rem 27px;
 		width: 2px;
 		height: auto;
 	}
