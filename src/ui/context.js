@@ -126,7 +126,7 @@ export const NAV_SECTIONS = [
   ['start', ''],
   ['objekte', 'Objekte'],
   ['personal', 'Mitarbeiter'],
-  ['unternehmen', 'Unternehmen'],
+  ['unternehmen', 'Unternehmensdaten'],
   // eingegliedert (Unterpunkte)
   ['facility', 'Facility Service'],
   ['planung', 'Planung'],
