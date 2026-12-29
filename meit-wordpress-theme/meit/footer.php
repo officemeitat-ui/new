@@ -90,7 +90,7 @@ if ( meit_show_cta_band() ) {
 </footer>
 
 <?php
-if ( meit_opt( 'quick_contact' ) && ! is_page( 'contact' ) ) {
+if ( meit_opt( 'quick_contact' ) ) {
 	get_template_part( 'template-parts/quick-contact' ); // bringt das Assistenz-Fenster mit.
 } elseif ( meit_assistant_needed() ) {
 	get_template_part( 'template-parts/assistant' ); // Rückruf-Fenster für Kontaktband und Kontakt-Grafik.

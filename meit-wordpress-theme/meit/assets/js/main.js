@@ -277,12 +277,12 @@
 			if (e.target.matches && e.target.matches(typing) && !qc.contains(e.target)) { qc.classList.add('is-typing'); }
 		});
 		doc.addEventListener('focusout', function () { qc.classList.remove('is-typing'); });
-		/* Solange die Knöpfe im Seitenkopf zu sehen sind, braucht es den schwebenden nicht (main.css: am Handy ausgeblendet). */
-		var heroBtns = $('.hero .hero-actions');
-		if (heroBtns && 'IntersectionObserver' in window) {
+		/* Am Handy machen die Zettel dem Anfrage-Formular Platz. */
+		var qcForm = $('.meit-anfrage');
+		if (qcForm && 'IntersectionObserver' in window) {
 			new IntersectionObserver(function (entries) {
-				qc.classList.toggle('is-hero', entries[entries.length - 1].isIntersecting);
-			}).observe(heroBtns);
+				qc.classList.toggle('is-form', entries[entries.length - 1].isIntersecting);
+			}).observe(qcForm);
 		}
 	}
 
