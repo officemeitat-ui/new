@@ -66,7 +66,7 @@ const akteData = () => ({
 })
 // wohin ein Bereich führt (Ansicht)
 const AREA_VIEW = { unterhalt: 'ur-leistung', liegenschaft: 'lb-intervall', innen: 'lb-innen', winter: 'lb-winter', gruen: 'lb-gruen', aussen: 'lb-aussen', muell: 'waste', notdienst: 'notdienst', matten: 'mw-liegeplaetze' }
-const badges = (areas) => areas.map((a) => `<span class="pill akte-area">${esc(BEREICHE[a]?.short || a)}</span>`).join(' ')
+const badges = (areas) => areas.map((a) => `<span class="pill akte-area" data-area="${esc(a)}">${esc(BEREICHE[a]?.short || a)}</span>`).join(' ')
 
 function searchBlock(q, data) {
   const hits = q.trim() ? searchObjects(objects(), q, data).slice(0, 12) : []

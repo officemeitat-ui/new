@@ -136,7 +136,7 @@ export const DEFAULT_STEPS = {
   ],
   brand: [
     'Bei Rauch oder Feuer: Menschen warnen, Gebäude verlassen, Feuerwehr 122 rufen. Nicht selbst löschen, wenn es gefährlich ist.',
-    'Zur Brandmeldezentrale gehen (Ort siehe oben) und ablesen, welcher Melder ausgelöst hat.',
+    'Zur Brandmeldezentrale gehen (wo sie ist, steht unten) und ablesen, welcher Melder ausgelöst hat.',
     'Ist die Feuerwehr alarmiert (Übertragung), auf sie warten und ihr den Weg zeigen.',
     'Alarm nur quittieren oder zurückstellen, wenn ihr dafür eingeschult seid und kein Feuer vorliegt.',
     'Fehlalarm oder Störung: die Firma der Brandmeldeanlage und die Hausverwaltung anrufen.',

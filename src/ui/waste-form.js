@@ -45,7 +45,7 @@ function planBlock(object, w) {
       const id = typeId(type)
       const picked = m.wastePick?.[type] ?? (fromPlan.has(type) || (!have.size && ['Restmüll', 'Biomüll', 'Altpapier', 'Leichtverpackung'].includes(type)))
       const variant = m.wasteVariant?.[type] || fromPlan.get(type) || suggestVariant(variants, { ...object, address: addr })
-      const label = (v) => `${v.addresses.slice(0, 3).join(', ')}${v.addresses.length > 3 ? ` und ${v.addresses.length - 3} weitere` : ''} (${v.count} Termine)`
+      const label = (v) => `${v.addresses.slice(0, 3).join(', ')}${v.addresses.length > 3 ? ` und ${v.addresses.length - 3} weitere` : ''} (${v.count === 1 ? '1 Termin' : `${v.count} Termine`})`
       return `<div class="waste-pick"><label class="check"><input type="checkbox" id="ws-pt-${id}" ${picked ? 'checked' : ''}><span>${esc(type)}</span></label>${
         variants.length > 1 ? `<select id="ws-pv-${id}" aria-label="Termine für ${esc(type)}">${options(variants.map((v) => [v.key, label(v)]), variant)}</select>` : `<span class="muted">${esc(label(variants[0]))}</span><input type="hidden" id="ws-pv-${id}" value="${esc(variants[0].key)}">`
       }</div>`

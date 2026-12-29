@@ -3900,3 +3900,19 @@ table.data.wzp-geraete { min-width: 0; }
 .waste-plans { margin: 0 0 14px; }
 .waste-plan-list { margin: 8px 0; padding-left: 1.2em; }
 .ap-map select { max-width: 16em; }
+
+/* Objektakte als Karten, Bereichs-Abzeichen in Farbe, Telefonnummern zum Antippen */
+.oo-grid > .card, section.card.akte-check { min-width: 0; padding: 14px 16px; background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--card-shadow); }
+section.card.akte-check { margin: 12px 0; }
+.oo-grid > .card .oo-card-head, section.card.akte-check .oo-card-head { margin-bottom: 8px; }
+.oo-grid > .card h3, section.card.akte-check h3 { margin: 0; font-size: 1.05rem; }
+.akte-head { padding: 14px 16px; background: var(--surface); border: 1px solid var(--card-border); border-left: 4px solid var(--brand-primary, var(--accent)); border-radius: var(--radius-card); box-shadow: var(--card-shadow); }
+.pill.akte-area { background: var(--accent-soft); color: var(--accent); }
+.pill.akte-area[data-area='liegenschaft'], .pill.akte-area[data-area='gruen'] { background: var(--ok-soft); color: var(--ok); }
+.pill.akte-area[data-area='winter'], .pill.akte-area[data-area='matten'] { background: var(--info-soft); color: var(--info); }
+.pill.akte-area[data-area='notdienst'] { background: var(--err-soft); color: var(--err); }
+.pill.akte-area[data-area='muell'], .pill.akte-area[data-area='aussen'] { background: var(--warn-soft); color: var(--warn); }
+.pill.akte-area[data-area='sonstiges'] { background: var(--surface-2); color: var(--muted); }
+a[href^='tel:']:not(.btn):not(.pill) { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
+a[href^='tel:']:not(.btn):not(.pill):hover, a[href^='tel:']:not(.btn):not(.pill):focus-visible { text-decoration: underline; }
+.akte-head h3 { margin-top: 0; }
