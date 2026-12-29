@@ -25,6 +25,8 @@
 }
 html {
 	-webkit-text-size-adjust: 100%;
+	/* Kein farbiges Kästchen des Handy-Browsers beim Antippen (vererbt sich auf alles); der Tastatur-Fokus bleibt */
+	-webkit-tap-highlight-color: transparent;
 	scroll-padding-top: calc(var(--header-space) + 1rem);
 }
 /* Weiches Springen zu Ankern erst nach dem Laden (Klasse aus main.js): sonst rollt Chrome nach „Zurück“
