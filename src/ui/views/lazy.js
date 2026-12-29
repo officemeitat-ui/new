@@ -280,25 +280,90 @@ lazy(BUERO, {
     fki-run fki-take fki-damage`,
 })
 
-// objektordner.js: Digitaler Objektordner (Angaben, Dokumente mit „gültig bis“, Übersicht aus den Bereichen). Kürzel oo-
+// objektordner.js: Objektakte (Suche, Stammdatenblatt, Foto-Doku, Angaben, Dokumente, Übersicht aus den Bereichen). Kürzel oo-, sb-, od-
 lazy(BUERO, {
   module: 'objektordner',
   views: [
     {
       id: 'objektordner',
       order: 93,
-      label: 'Objektordner',
+      label: 'Objektakte',
       group: 'service',
       section: 'objekte',
       module: 'objektordner',
       noWeek: true,
       icon: '<path d="M3.5 6.5h6l2 2h9v11h-17z"/><path d="M8 13h8M8 16h5"/>',
-      text: 'Alles zu einem Objekt: Angaben, Dokumente, Übersicht',
+      text: 'Objekt suchen, alles zum Objekt: Stammdaten, Bereiche, Fotos, Dokumente',
     },
   ],
-  modals: 'oo-notes oo-upload',
-  actions: 'oo-obj oo-q oo-goto oo-notes oo-notes-save oo-upload oo-upload-save oo-open oo-del',
+  modals: 'oo-notes oo-upload sb-edit od-new',
+  actions: 'oo-obj oo-q oo-goto oo-area od-area od-photo sb-pdf sb-edit sb-save od-new od-save od-del oo-notes oo-notes-save oo-upload oo-upload-save oo-open oo-del',
   todo: ['objektordner'],
+})
+
+// aussen.js: Liegenschaftsbetreuung → Innenreinigung, Grünflächen, Außenanlagen, Winterdienst, Technische Anlagen. Kürzel lb-, tech-
+lazy(BUERO, {
+  module: 'planung',
+  views: [
+    {
+      id: 'lb-innen',
+      order: 75,
+      label: 'Innenreinigung',
+      group: 'stamm',
+      section: 'objekte',
+      module: 'planung',
+      noWeek: true,
+      icon: '<path d="M4 20V9l8-5 8 5v11z"/><path d="M9 20v-6h6v6"/><path d="M14.5 9.5h2v2h-2z"/>',
+      text: 'Innenreinigung und Fensterreinigung mit Intervall',
+    },
+    {
+      id: 'lb-gruen',
+      order: 76,
+      label: 'Grünflächenbetreuung',
+      group: 'stamm',
+      section: 'objekte',
+      module: 'planung',
+      noWeek: true,
+      icon: '<path d="M12 21v-8"/><path d="M12 13c-4 0-6-3-6-7 4 0 6 3 6 7z"/><path d="M12 15c3.5 0 5.5-2.5 5.5-6-3.5 0-5.5 2.5-5.5 6z"/><path d="M5 21h14"/>',
+      text: 'Rasenschnitt, Heckenschnitt, Unkraut, Lageplan',
+    },
+    {
+      id: 'lb-aussen',
+      order: 77,
+      label: 'Außenanlagenbetreuung',
+      group: 'stamm',
+      section: 'objekte',
+      module: 'planung',
+      noWeek: true,
+      icon: '<path d="M3 20h18"/><path d="M5 20V10l4-3 4 3v10"/><path d="M15 20v-6h4v6"/><path d="M7.5 13h3"/>',
+      text: 'Reinigung, Kanal, Rigolen, Regenrinnen, Müllraum',
+    },
+    {
+      id: 'lb-winter',
+      order: 78,
+      label: 'Winterdienst',
+      group: 'stamm',
+      section: 'objekte',
+      module: 'planung',
+      noWeek: true,
+      icon: '<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="m9.5 4.5 2.5 2 2.5-2M9.5 19.5l2.5-2 2.5 2"/>',
+      text: 'Objekte im Winterdienst, Flächen und Lageplan',
+    },
+    {
+      id: 'lb-technik',
+      order: 79,
+      label: 'Technische Anlagen',
+      group: 'stamm',
+      section: 'objekte',
+      module: 'objektordner',
+      noWeek: true,
+      icon: '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+      text: 'Wo ist welche Anlage, wie bedient man sie',
+    },
+  ],
+  // mit dem Lageplan (ui/lageplan.js)
+  modals: 'tech-edit lp-edit',
+  actions: 'tech-del tech-edit tech-photo tech-save lp-open lp-kind lp-start lp-undo lp-cancel lp-finish lp-label lp-del lp-save',
 })
 
 // schaeden.js: Schadensfälle (Hergang, Fotos, Versicherungsfall, Kosten, Schadensmeldung). Kürzel sch-

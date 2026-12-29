@@ -11,13 +11,15 @@ import { coordsText, parseCoords } from '../../core/geo.js'
 import { wasteSummary } from '../../core/waste.js'
 import { objectKeys } from '../../core/keys.js'
 import { KINDS, kindsOf } from '../../core/objekt-arten.js'
+import { fromTemplate, MONTHS_SHORT, serviceOf, SERVICE_AREAS, SERVICES } from '../../core/leistungsarten.js'
 import { FOREIGN_LANGUAGES, langInfo, staleLanguages, translationRows, updateTranslations } from '../../core/sprachen.js'
 import { locationFor } from '../../core/weather.js'
-import { app, closeModal, empName, onModalRender, openModal, persist, registerActions, registerModal, registerView, renderModal, renderModalKeepingInput, renderNow, toast } from '../context.js'
+import { ACTIONS, app, closeModal, empName, onModalRender, openModal, persist, registerActions, registerModal, registerView, renderModal, renderModalKeepingInput, renderNow, toast } from '../context.js'
 import { importUndoBanner } from '../import-undo.js'
 import { CATEGORY_LABEL, checkboxes, checked, checkedValues, COLOR_NAMES, dayAt, esc, ICON, modalFrame, num, options, rhythmText, uid, val } from '../shared.js'
 import { geocode } from '../geocode.js'
 import { readWaste, wasteSection } from '../waste-form.js'
+import { areasSummary } from '../lageplan.js'
 import { weatherEnabled, weatherLocations, weatherRules } from '../weather.js'
 import { checklistSection, readChecklist } from './checkliste.js'
 import { regionFilter } from './objects.js'
@@ -190,6 +192,7 @@ function winterSection(o) {
       <label class="field"><span>Personen</span><input type="number" id="win-staff" min="1" step="1" value="${esc(w.staff ?? 1)}"></label>
       <label class="field wide"><span>Hinweis (Flächen, Streugut, Schneeräumer)</span><input type="text" id="win-note" value="${esc(w.note || '')}" placeholder="z. B. Streusplitt im Keller, Gehsteig 40 m, Stiege zum Eingang"></label>
     </div>
+    ${o.id !== 'new' ? `<p class="note">Flächen: ${esc(areasSummary(o, 'winter') || 'noch kein Lageplan')}. Einzeichnen unter „Liegenschaftsbetreuung“ → „Winterdienst“ → „Lageplan“.</p>` : ''}
     <p class="note">Winterdienst-Team (wird beim Anlegen eingeteilt, in dieser Reihenfolge nach Personen):</p>
     <div class="form-grid">${people.map((e) => `<label class="check"><input type="checkbox" name="win-team" id="win-team-${esc(e.id)}" value="${esc(e.id)}" ${team.includes(e.id) ? 'checked' : ''}><span>${esc(e.name)}</span></label>`).join('') || '<p class="muted">Noch keine Mitarbeitenden.</p>'}</div>
     <p class="note">Bei Schnee oder Glätte zeigt „Wetter & Winterdienst“ die Objekte an; ein Klick legt die Einsätze an. § 93 StVO: Gehsteige von 6 bis 22 Uhr geräumt und bei Glätte gestreut; wer den Winterdienst vertraglich übernimmt, tritt an die Stelle des Eigentümers (Abs. 5).</p>
@@ -231,9 +234,11 @@ function readKeys() {
   return keys
 }
 
-function taskModal(c, { id, objectId }) {
+function taskModal(c, { id, objectId, preset }) {
   const t =
-    id === 'new'
+    id === 'new' && preset
+      ? { regulars: [], skills: [], ...structuredClone(preset), id: 'new', objectId: objectId || preset.objectId || app.data.objects[0]?.id }
+      : id === 'new'
       ? { id: 'new', objectId: objectId || app.data.objects[0]?.id, label: '', category: 'reinigung', recurrence: { type: 'weekly', weekdays: [1, 2, 3, 4, 5], everyWeeks: 1, anchor: c.monday }, start: '18:00', end: '20:00', staff: 1, regulars: [], skills: [], holidayRule: DEFAULT_HOLIDAY_RULE, breakMin: 0 }
       : app.data.tasks.find((x) => x.id === id)
   if (!t) return null
@@ -250,16 +255,15 @@ function taskModal(c, { id, objectId }) {
         <label class="field"><span>Objekt</span><select id="task-object">${options(app.data.objects.map((o) => [o.id, o.name]), t.objectId)}</select></label>
         <label class="field"><span>Bezeichnung</span><input type="text" id="task-label" value="${esc(t.label)}" placeholder="z. B. Büroreinigung"></label>
         <label class="field"><span>Art</span><select id="task-category">${options(Object.entries(CATEGORY_LABEL), t.category)}</select></label>
-        <label class="field"><span>Rhythmus</span><select id="task-type" data-toggle="rhythm">${options([['weekly', 'wöchentlich / 14-tägig'], ['monthly', 'monatlich / quartalsweise'], ['once', 'einmalig']], type)}</select></label>
+        <label class="field"><span>Leistungsart</span><select id="task-service">${options([['', 'Reinigung (allgemein)'], ...Object.entries(SERVICES).map(([k, x]) => [k, `${SERVICE_AREAS[x.area]}: ${x.label}`])], serviceOf(t))}</select></label>
+        <label class="field"><span>Intervall</span><select id="task-interval" data-toggle="rhythm">${options(INTERVALS, intervalOf(r))}</select></label>
       </div>
-      <div class="form-grid" data-rhythm="weekly" ${type === 'weekly' ? '' : 'hidden'}>
+      <div class="form-grid" data-rhythm="w1 w2 w3 w4" ${type === 'weekly' ? '' : 'hidden'}>
         <div class="field wide"><span>Wochentage</span><div class="weekday-picker">${[1, 2, 3, 4, 5, 6, 7].map((d) => `<label><input type="checkbox" name="task-wd" value="${d}" ${type === 'weekly' && r.weekdays.includes(d) ? 'checked' : ''}>${WEEKDAY_SHORT[d - 1]}</label>`).join('')}</div></div>
-        <label class="field"><span>Intervall</span><select id="task-every">${options([[1, 'jede Woche'], [2, 'alle 2 Wochen (14-tägig)'], [3, 'alle 3 Wochen'], [4, 'alle 4 Wochen']], r.everyWeeks || 1)}</select></label>
         <label class="field"><span>Erstmals in der Woche vom</span><input type="date" id="task-anchor" value="${esc(r.anchor || c.monday)}"></label>
         <label class="field"><span>Gültig bis (optional)</span><input type="date" id="task-until" value="${esc(r.until || '')}"></label>
       </div>
-      <div class="form-grid" data-rhythm="monthly" ${type === 'monthly' ? '' : 'hidden'}>
-        <label class="field"><span>Intervall</span><select id="task-months">${options([[1, 'monatlich'], [2, 'alle 2 Monate'], [3, 'quartalsweise'], [6, 'halbjährlich'], [12, 'jährlich']], monthly.everyMonths || 1)}</select></label>
+      <div class="form-grid" data-rhythm="m1 m2 m3 m6 m12" ${type === 'monthly' ? '' : 'hidden'}>
         <label class="field"><span>Termin</span><select id="task-mmode" data-toggle="mmode">${options([['nth', 'Wochentag im Monat'], ['day', 'fixer Tag im Monat']], monthly.mode)}</select></label>
         <label class="field" data-mmode="nth" ${monthly.mode === 'day' ? 'hidden' : ''}><span>Welcher</span><select id="task-nth">${options(Object.entries(NTH_LABEL).sort((a, b) => (a[0] === '-1') - (b[0] === '-1') || a[0] - b[0]), monthly.nth)}</select></label>
         <label class="field" data-mmode="nth" ${monthly.mode === 'day' ? 'hidden' : ''}><span>Wochentag</span><select id="task-mweekday">${options(WEEKDAY_LONG.map((n, i) => [i + 1, n]), monthly.weekday)}</select></label>
@@ -269,6 +273,9 @@ function taskModal(c, { id, objectId }) {
       </div>
       <div class="form-grid" data-rhythm="once" ${type === 'once' ? '' : 'hidden'}>
         <label class="field"><span>Datum</span><input type="date" id="task-date" value="${esc(type === 'once' ? r.date : c.monday)}"></label>
+      </div>
+      <div class="form-grid" data-rhythm="w1 w2 w3 w4 m1 m2 m3 m6 m12" ${type === 'once' ? 'hidden' : ''}>
+        <div class="field wide"><span>Saison (nur in diesen Monaten, nichts angehakt = ganzjährig)</span><div class="weekday-picker">${MONTHS_SHORT.map((m, i) => `<label><input type="checkbox" name="task-season" value="${i + 1}" ${(r.months || []).includes(i + 1) ? 'checked' : ''}>${m}</label>`).join('')}</div></div>
       </div>
       <div class="form-grid">
         <label class="field"><span>Beginn</span><input type="time" id="task-start" value="${esc(t.start)}"></label>
@@ -288,8 +295,28 @@ function taskModal(c, { id, objectId }) {
   })
 }
 
+// Intervall in einer Auswahl: w1 … w4 = alle 1 … 4 Wochen, m1 … m12 = alle 1 … 12 Monate (quartalsweise = m3,
+// halbjährlich = m6, jährlich = m12), once = einmalig
+const INTERVALS = [
+  ['w1', 'wöchentlich'],
+  ['w2', '14-tägig (alle 2 Wochen)'],
+  ['w3', 'alle 3 Wochen'],
+  ['w4', 'alle 4 Wochen'],
+  ['m1', 'monatlich'],
+  ['m2', 'alle 2 Monate'],
+  ['m3', 'quartalsweise (alle 3 Monate)'],
+  ['m6', 'halbjährlich'],
+  ['m12', 'jährlich'],
+  ['once', 'einmalig'],
+]
+const intervalOf = (r) => (r.type === 'once' ? 'once' : r.type === 'monthly' ? `m${[1, 2, 3, 6, 12].includes(Number(r.everyMonths)) ? Number(r.everyMonths) : 1}` : `w${Math.min(4, Math.max(1, Number(r.everyWeeks) || 1))}`)
+
 function readRecurrence() {
-  const type = val('task-type')
+  const interval = val('task-interval')
+  const type = interval === 'once' ? 'once' : interval.startsWith('m') ? 'monthly' : 'weekly'
+  const every = Number(interval.slice(1)) || 1
+  const months = checkedValues('task-season').map(Number)
+  const season = months.length && months.length < 12 ? { months } : {}
   if (type === 'once') return { type: 'once', date: val('task-date') }
   if (type === 'monthly') {
     const mode = val('task-mmode')
@@ -297,12 +324,13 @@ function readRecurrence() {
       type: 'monthly',
       mode,
       ...(mode === 'day' ? { day: Math.min(31, Math.max(1, Math.round(num('task-mday') || 1))) } : { nth: Number(val('task-nth')) || 1, weekday: Number(val('task-mweekday')) || 1 }),
-      everyMonths: Number(val('task-months')) || 1,
+      everyMonths: every,
       anchor: `${val('task-manchor') || app.cur.monday.slice(0, 7)}-01`,
       ...(val('task-muntil') ? { until: val('task-muntil') } : {}),
+      ...season,
     }
   }
-  return { type: 'weekly', weekdays: checkedValues('task-wd').map(Number), everyWeeks: Number(val('task-every')) || 1, anchor: val('task-anchor') || app.cur.monday, ...(val('task-until') ? { until: val('task-until') } : {}) }
+  return { type: 'weekly', ...season, weekdays: checkedValues('task-wd').map(Number), everyWeeks: every, anchor: val('task-anchor') || app.cur.monday, ...(val('task-until') ? { until: val('task-until') } : {}) }
 }
 
 /**
@@ -325,6 +353,7 @@ function readTaskForm(existing) {
     objectId: val('task-object'),
     label: val('task-label').trim(),
     category: val('task-category'),
+    service: val('task-service') || undefined,
     recurrence,
     start: val('task-start'),
     end: val('task-end'),
@@ -438,6 +467,8 @@ registerActions(
       persist()
       closeModal()
       renderNow()
+      // neues Objekt (egal welcher Art): gleich weiter mit dem Stammdatenblatt und den Ansprechpartnern
+      if (id === 'new' && ACTIONS['sb-edit']) return ACTIONS['sb-edit']({ dataset: { id: obj.id, fresh: '1' } })
       const stale = staleLanguages(obj)
       if (stale.length) toast(`Gespeichert. Übersetzung veraltet (${stale.map((x) => langInfo(x).label).join(', ')}): am Handy steht dazu der deutsche Text. Bitte unter „Übersetzungen für Mitarbeitende“ anpassen.`)
     },
@@ -508,7 +539,9 @@ registerActions(
     },
     'task-edit': (el) => {
       if (!app.data.objects.length) return toast('Bitte zuerst ein Objekt anlegen.')
-      openModal({ type: 'task', id: el.dataset.id, objectId: el.dataset.obj })
+      // Vorlage einer Leistungsart (Rasenschnitt, Rigolen …): data-service vorausfüllen
+      const preset = el.dataset.service ? fromTemplate(el.dataset.service, { objectId: el.dataset.obj, anchor: app.cur.monday }) : undefined
+      openModal({ type: 'task', id: el.dataset.id, objectId: el.dataset.obj, preset })
     },
     'task-save': (el) => {
       const id = el.dataset.id

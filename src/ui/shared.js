@@ -4,6 +4,7 @@ import { addDays, formatDate, formatHours, isoWeek, isoWeekday, mondayOf, MONTH_
 import { rhythmCategory } from '../core/attention.js'
 import { NTH_LABEL } from '../core/plan.js'
 import { explain } from '../core/scheduler.js'
+import { seasonText } from '../core/leistungsarten.js'
 
 export const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch])
 /** Tag (JJJJ-MM-TT) eines Zeitpunkts in Wien – für „am …“ in Anzeigen und Listen (der UTC-Tag wäre zwischen 0 und 1 bzw. 2 Uhr noch gestern). */
@@ -202,9 +203,15 @@ export const reasonsText = (factors) => {
 export function rhythmText(task, today = todayISO()) {
   const r = task.recurrence
   if (r.type === 'once') return `einmalig ${formatDate(r.date)}`
+  const season = seasonText(r.months)
+  return season ? `${baseRhythm(task, today)} (${season})` : baseRhythm(task, today)
+}
+
+function baseRhythm(task, today) {
+  const r = task.recurrence
   if (r.type === 'monthly') {
     const when = r.mode === 'day' ? (r.day >= 31 ? 'am Monatsletzten' : `am ${r.day}.`) : `${NTH_LABEL[r.nth] || '1.'} ${WEEKDAY_LONG[(r.weekday || 1) - 1]}`
-    const from = (r.everyMonths || 1) > 1 && r.anchor ? ` ab ${MONTH_LONG[Number(r.anchor.slice(5, 7)) - 1]}` : ''
+    const from = (r.everyMonths || 1) > 1 && r.anchor && !r.months?.length ? ` ab ${MONTH_LONG[Number(r.anchor.slice(5, 7)) - 1]}` : ''
     return `${when}, ${rhythmCategory(task)}${from}`
   }
   const days = r.weekdays.length === 7 ? 'täglich' : r.weekdays.map((d) => WEEKDAY_SHORT[d - 1]).join(', ')

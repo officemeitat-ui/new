@@ -208,6 +208,11 @@ export const SHORT_LABELS = {
   geraete: 'Geräte',
   mitteilungen: 'Mitteilung',
   'mit-postfach': 'Postfach',
+  'lb-innen': 'Innen',
+  'lb-gruen': 'Grünfläche',
+  'lb-aussen': 'Außen',
+  'lb-winter': 'Winter',
+  'lb-technik': 'Technik',
 }
 /** Diese behalten ihren kurzen Namen immer (so kennt man die Leiste seit jeher). */
 const ALWAYS_SHORT = new Set(['week', 'coverage', 'sheet'])

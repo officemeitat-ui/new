@@ -21,6 +21,32 @@ const worldY = (lat, z) => {
   const s = Math.sin((Math.max(-85, Math.min(85, lat)) * Math.PI) / 180)
   return (0.5 - Math.log((1 + s) / (1 - s)) / (4 * Math.PI)) * TILE * 2 ** z
 }
+// Punkt in Vieleck (Bildschirm-Pixel) und Abstand zu einer Linie – für das Antippen von Flächen im Lageplan
+function inside(x, y, pts) {
+  let hit = false
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i]
+    const [xj, yj] = pts[j]
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi || 1e-9) + xi) hit = !hit
+  }
+  return hit
+}
+function nearLine(x, y, pts, max) {
+  for (let i = 1; i < pts.length; i++) {
+    const [ax, ay] = pts[i - 1]
+    const [bx, by] = pts[i]
+    const l2 = (bx - ax) ** 2 + (by - ay) ** 2 || 1e-9
+    const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / l2))
+    if (Math.hypot(x - (ax + t * (bx - ax)), y - (ay + t * (by - ay))) <= max) return true
+  }
+  return false
+}
+const hexAlpha = (hex, a) => {
+  const m = /^#([0-9a-f]{6})$/i.exec(hex || '')
+  if (!m) return `rgba(239, 68, 68, ${a})`
+  const n = parseInt(m[1], 16)
+  return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a})`
+}
 
 export class RadarMap {
   /** tiles: Schlüssel aus TILE_SOURCES oder { url, attribution, maxZoom } */
@@ -42,6 +68,9 @@ export class RadarMap {
     this.frame = null
     this.marks = []
     this.paths = []
+    this.areas = []
+    /** onTap(lat, lon): Antippen ohne Ziehen (Lageplan: Ecke setzen oder Fläche wählen) */
+    this.onTap = null
     this.#bind()
     this.resizer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(() => this.draw()) : null
     this.resizer?.observe(root)
@@ -80,6 +109,36 @@ export class RadarMap {
   setPaths(paths) {
     this.paths = paths || []
     this.#drawRadar()
+  }
+
+  /** Mitte auf einen Punkt setzen, optional mit Zoomstufe. */
+  center(lat, lon, z = this.z) {
+    this.z = Math.max(MIN_ZOOM, Math.min(this.src.maxZoom, z))
+    this.cx = worldX(lon, this.z)
+    this.cy = worldY(lat, this.z)
+    this.draw()
+  }
+
+  /**
+   * Flächen und Linien (Lageplan): [{ points: [[lat, lon]], color, line, label, selected, draft }] – Flächen halb
+   * durchsichtig gefüllt, Linien dick, der Entwurf gestrichelt mit Eckpunkten.
+   */
+  setAreas(areas) {
+    this.areas = areas || []
+    this.#drawRadar()
+  }
+
+  /** Nummer der Fläche unter dem Punkt (Entwurf ausgenommen) oder null; Linien gelten bis 12 px daneben. */
+  areaAt(lat, lon) {
+    const [x, y] = this.#screen(lat, lon)
+    for (let i = this.areas.length - 1; i >= 0; i--) {
+      const a = this.areas[i]
+      if (a.draft || !a.points?.length) continue
+      const pts = a.points.map(([la, lo]) => this.#screen(la, lo))
+      if (!a.line && pts.length >= 3 && inside(x, y, pts)) return i
+      if (nearLine(x, y, a.line ? pts : [...pts, pts[0]], 12)) return i
+    }
+    return null
   }
 
   /** Radarbild zeigen (oder null). Das Bild wird einmal je Zeitpunkt in Rastergröße gemalt. */
@@ -125,6 +184,65 @@ export class RadarMap {
   #screen(lat, lon) {
     const { w, h } = this.size
     return [worldX(lon, this.z) - this.cx + w / 2, worldY(lat, this.z) - this.cy + h / 2]
+  }
+
+  /** Bildschirm-Pixel → { lat, lon } */
+  #latLon(x, y) {
+    const { w, h } = this.size
+    const n = TILE * 2 ** this.z
+    const wx = this.cx - w / 2 + x
+    const wy = this.cy - h / 2 + y
+    return { lat: (Math.atan(Math.sinh(Math.PI - (2 * Math.PI * wy) / n)) * 180) / Math.PI, lon: (wx / n) * 360 - 180 }
+  }
+
+  #drawAreas(ctx) {
+    ctx.lineJoin = 'round'
+    ctx.lineCap = 'round'
+    for (const a of this.areas) {
+      const pts = (a.points || []).map(([la, lo]) => this.#screen(la, lo))
+      if (!pts.length) continue
+      const trace = (close) => {
+        ctx.beginPath()
+        pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)))
+        if (close) ctx.closePath()
+      }
+      const closed = !a.line && pts.length >= 3
+      if (a.draft) ctx.setLineDash([6, 5])
+      if (closed) {
+        trace(true)
+        ctx.fillStyle = hexAlpha(a.color, a.selected ? 0.5 : 0.32)
+        ctx.fill()
+      }
+      for (const [width, style] of [[a.line ? 9 : a.selected ? 6 : 4, 'rgba(255, 255, 255, 0.9)'], [a.line ? 5 : a.selected ? 3.5 : 2, a.color || '#ef4444']]) {
+        trace(closed)
+        ctx.lineWidth = width
+        ctx.strokeStyle = style
+        ctx.stroke()
+      }
+      ctx.setLineDash([])
+      if (a.draft || a.selected)
+        for (const [x, y] of pts) {
+          ctx.beginPath()
+          ctx.arc(x, y, 5, 0, Math.PI * 2)
+          ctx.fillStyle = '#fff'
+          ctx.fill()
+          ctx.lineWidth = 2
+          ctx.strokeStyle = a.color || '#ef4444'
+          ctx.stroke()
+        }
+      if (a.label && !a.draft) {
+        const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length
+        const cy = pts.reduce((s, p) => s + p[1], 0) / pts.length
+        ctx.font = '600 13px system-ui, sans-serif'
+        ctx.textAlign = 'center'
+        ctx.textBaseline = 'middle'
+        ctx.lineWidth = 4
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)'
+        ctx.strokeText(a.label, cx, cy)
+        ctx.fillStyle = '#111827'
+        ctx.fillText(a.label, cx, cy)
+      }
+    }
   }
 
   #drawTiles() {
@@ -191,6 +309,7 @@ export class RadarMap {
       ctx.strokeRect(x1 + 0.5, y1 + 0.5, x2 - x1 - 1, y2 - y1 - 1)
       ctx.setLineDash([])
     }
+    if (this.areas.length) this.#drawAreas(ctx)
     // Linien (weiß unterlegt, damit sie auf jeder Karte lesbar bleiben)
     for (const path of this.paths) {
       const pts = (path.points || []).map((p) => this.#screen(p.lat, p.lon))
@@ -231,7 +350,7 @@ export class RadarMap {
     el.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button, a')) return
       el.setPointerCapture?.(e.pointerId)
-      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, multi: pointers.size > 0 })
       if (pointers.size === 2) {
         const [a, b] = [...pointers.values()]
         pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) }
@@ -261,6 +380,13 @@ export class RadarMap {
       }
     })
     const up = (e) => {
+      const p = pointers.get(e.pointerId)
+      // Antippen ohne Ziehen (höchstens 6 px, ein Finger)
+      if (e.type === 'pointerup' && p && !p.multi && pointers.size === 1 && this.onTap && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) <= 6) {
+        const r = el.getBoundingClientRect()
+        const { lat, lon } = this.#latLon(e.clientX - r.left, e.clientY - r.top)
+        this.onTap(lat, lon)
+      }
       pointers.delete(e.pointerId)
       if (pointers.size < 2) pinch = null
       if (!pointers.size) el.classList.remove('dragging')
@@ -277,6 +403,7 @@ export class RadarMap {
       { passive: false },
     )
     el.addEventListener('dblclick', (e) => {
+      if (this.onTap) return // beim Einzeichnen setzt jedes Tippen eine Ecke
       const r = el.getBoundingClientRect()
       this.zoomBy(1, e.clientX - r.left, e.clientY - r.top)
     })

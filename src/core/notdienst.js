@@ -3,9 +3,9 @@
 // Reine Funktionen ohne Browser (test/notdienst.test.js); Ansicht: ui/views/notdienst.js, PDF: export/notdienst-pdf.js.
 //
 // Datei notdienst/notdienst.json:
-//   { schema: 1, entries: [{ id, no, objectId, callAt, caller: { name, role, phone }, category, description,
-//       measures, employeeIds, arrivedAt, doneAt, external: { company, note }, followUp, billable, status,
-//       createdAt, createdBy, updatedAt, updatedBy }], settings: {} }
+//   { schema: 1, entries: [{ id, no, objectId, callAt, caller: { name, role, phone }, category, subtype, description,
+//       measures, employeeIds, arrivedAt, doneAt, external: { trade, company, calledAt, orderNo, note }, followUp, billable, status,
+//       createdAt, createdBy, updatedAt, updatedBy }], guides: { [Objekt]: Notfall-Anleitung (core/notfall.js) }, settings: {} }
 //   callAt, arrivedAt, doneAt: „JJJJ-MM-TTTHH:MM“ (Ortszeit); status offen | erledigt
 //   no: ND-<Jahr>-<laufende Nummer>, fortlaufend je Jahr des Anrufs
 
@@ -16,6 +16,8 @@ export const CATEGORIES = {
   strom: 'Strom / Licht',
   tuer: 'Tür, Tor, Schloss',
   lift: 'Lift',
+  brand: 'Brandalarm / Brandmeldeanlage',
+  gas: 'Gasgeruch',
   unwetter: 'Sturm / Unwetter',
   glas: 'Glasbruch',
   einbruch: 'Einbruch / Vandalismus',
@@ -73,16 +75,19 @@ export function prepare(e, { entries = [], now = '', user = '' } = {}) {
     ...e,
     caller: { name: clean(e.caller?.name), role: clean(e.caller?.role), phone: clean(e.caller?.phone) },
     category: CATEGORIES[e.category] ? e.category : 'sonstiges',
+    subtype: clean(e.subtype) || undefined,
     description: clean(e.description),
     measures: clean(e.measures),
     followUp: clean(e.followUp),
-    external: { company: clean(e.external?.company), note: clean(e.external?.note) },
+    // Fachfirma: Art (core/notfall.js TRADES), Firma, wann angerufen, Auftragsnummer
+    external: Object.fromEntries(Object.entries({ trade: clean(e.external?.trade), company: clean(e.external?.company), calledAt: clean(e.external?.calledAt), orderNo: clean(e.external?.orderNo), note: clean(e.external?.note) }).filter(([k, v]) => v || k === 'company' || k === 'note')),
     employeeIds: [...new Set(e.employeeIds || [])],
     billable: !!e.billable,
     status: STATUS[e.status] ? e.status : 'offen',
     updatedAt: now,
     updatedBy: user,
   }
+  if (!out.subtype) delete out.subtype
   if (!out.no) out.no = nextNo(entries.filter((x) => x.id !== e.id), String(e.callAt).slice(0, 4))
   if (!out.createdAt) Object.assign(out, { createdAt: now, createdBy: user })
   return out

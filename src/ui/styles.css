@@ -3825,3 +3825,67 @@ table.data.wzp-geraete { min-width: 0; }
   .zl-board { overflow-x: auto; }
   .zl-row { min-width: 560px; }
 }
+
+/* Liegenschaftsbetreuung: Innenreinigung, Grünflächen, Außenanlagen, Winterdienst, Technische Anlagen (views/aussen.js) */
+.lb-cards { display: grid; gap: 14px; }
+.lb-card > header > span.muted { flex-basis: 100%; order: 3; font-size: 0.85rem; }
+.lb-card > header .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.lb-services { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px 16px; }
+.lb-service { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); }
+.lb-service h4 { margin: 0 0 6px; }
+.lb-service > p { margin: 0 0 8px; }
+.lb-tasks { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 6px; }
+.lb-tasks .muted { font-size: 0.85rem; }
+.lb-areas { margin: 0 0 10px; }
+.tech-item { padding: 10px 0; border-top: 1px solid var(--line); }
+.tech-item:first-of-type { border-top: 0; }
+.tech-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.tech-head h4 { flex: 1 1 auto; margin: 0; }
+.tech-steps { margin: 0; padding-left: 1.3em; }
+.tech-photos { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Lageplan auf dem Luftbild (ui/lageplan.js) */
+.lp-map { height: min(60vh, 520px); margin: 8px 0; }
+.lp-map .lp-map-root { height: 100%; cursor: crosshair; }
+.lp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 6px; }
+.lp-bar.lp-drawing { padding: 8px 10px; border-radius: 10px; background: var(--surface-2); border-left: 4px solid #d97706; }
+.lp-dot { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 3px; margin-right: 6px; vertical-align: -0.05em; }
+.lp-sums { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.lp-list tr.selected td { background: var(--surface-2); }
+.lp-list input[type='text'] { width: 100%; min-width: 8rem; }
+@media (max-width: 640px) { .lb-services { grid-template-columns: 1fr; } .lp-map { height: 55vh; } }
+
+/* Objektakte (views/objektordner.js) und Notfall-Anleitung (views/notdienst.js) */
+.akte-search { margin: 4px 0 16px; max-width: 720px; }
+.akte-search input[type='search'] { width: 100%; font-size: 1.05rem; padding: 10px 12px; }
+.akte-hits { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.akte-hit { width: 100%; display: grid; gap: 2px 12px; grid-template-columns: 1fr auto; align-items: center; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: inherit; font: inherit; cursor: pointer; }
+.akte-hit:hover, .akte-hit:focus-visible { border-color: var(--accent, #1d5fd0); }
+.akte-hit .muted { grid-column: 1; font-size: 0.85rem; }
+.akte-hit .akte-badges { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
+.akte-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: flex-start; }
+.akte-head h3 { margin: 0; }
+.akte-head p { margin: 2px 0; }
+.akte-badges .pill, .akte-area { font-size: 0.78rem; }
+.akte-check { margin: 0 0 14px; }
+.akte-progress { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin: 4px 0 10px; }
+.akte-progress i { display: block; height: 100%; background: var(--ok, #15803d); }
+.akte-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.akte-steps li { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 8px; align-items: center; }
+.akte-steps li.done span:nth-child(2) { color: var(--muted); }
+.akte-tick { display: inline-grid; place-items: center; width: 1.4em; height: 1.4em; border-radius: 50%; border: 2px solid var(--line); font-size: 0.8rem; font-weight: 700; }
+.akte-steps li.done .akte-tick { border-color: var(--ok, #15803d); background: var(--ok, #15803d); color: #fff; }
+.akte-area-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.akte-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.akte-doclist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.akte-doclist li { padding-top: 8px; border-top: 1px solid var(--line); }
+.akte-doclist li:first-child { border-top: 0; padding-top: 0; }
+.akte-doclist p { margin: 4px 0; }
+.nd-guide { margin: 10px 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); border-left: 4px solid #b91c1c; }
+.nd-guide h3 { margin: 0; font-size: 1rem; }
+.nd-guide h4 { margin: 10px 0 4px; font-size: 0.9rem; }
+.nd-calls { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.nd-numbers { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.nd-numbers a { text-decoration: none; }
+.nf-contact { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+@media (max-width: 600px) { .akte-hit { grid-template-columns: 1fr; } .akte-hit .akte-badges { grid-column: 1; grid-row: auto; justify-content: flex-start; } }

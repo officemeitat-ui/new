@@ -118,17 +118,17 @@ export const VIEW_GROUPS = [
  * bestimmt: eine Ansicht kann z. B. zur Einsatzplanung gehören (Rechte), im Menü aber unter
  * „Objektservice“ stehen. Eigene Ansichten geben `section` bei registerView mit.
  */
-// Hauptpunkte im Menü: Objekte (mit Planung und den Unterpunkten Unterhaltsreinigung und Liegenschaftsbetreuung),
-// Mitarbeiter, Facility Service, Unternehmen; oben die Übersicht mit Cleo. Die übrigen Kennungen bleiben für ältere
+// Hauptpunkte im Menü: Objekte (nur Unterpunkte: Übersicht & Planung, Unterhaltsreinigung, Liegenschaftsbetreuung,
+// Facility Service), Mitarbeiter, Unternehmen; oben die Übersicht mit Cleo. Die übrigen Kennungen bleiben für ältere
 // Einstellungen und Ansichten ohne festen Platz: sie stehen als zugeklappter Unterpunkt in ihrem Hauptpunkt
 // (SECTION_MERGE). Die Kennung „personal“ heißt im Menü „Mitarbeiter“, „verwaltung“ heißt „Einstellungen“.
 export const NAV_SECTIONS = [
   ['start', ''],
   ['objekte', 'Objekte'],
   ['personal', 'Mitarbeiter'],
-  ['facility', 'Facility Service'],
   ['unternehmen', 'Unternehmen'],
   // eingegliedert (Unterpunkte)
+  ['facility', 'Facility Service'],
   ['planung', 'Planung'],
   ['lohn', 'Lohn'],
   ['matten', 'Mattenservice'],
@@ -140,7 +140,7 @@ export const NAV_SECTIONS = [
   ['verwaltung', 'Einstellungen'],
 ]
 // eingegliederter Bereich → Hauptpunkt (Unterpunkt dort, zugeklappt). sectionOf bleibt der eigene Bereich.
-export const SECTION_MERGE = { planung: 'objekte', winter: 'objekte', lohn: 'personal', matten: 'facility', finanzen: 'unternehmen', vertrieb: 'unternehmen', betrieb: 'unternehmen', verwaltung: 'unternehmen', ki: 'start' }
+export const SECTION_MERGE = { facility: 'objekte', planung: 'objekte', winter: 'objekte', lohn: 'personal', matten: 'objekte', finanzen: 'unternehmen', vertrieb: 'unternehmen', betrieb: 'unternehmen', verwaltung: 'unternehmen', ki: 'start' }
 export const topSection = (id) => SECTION_MERGE[id] || id
 // frühere Abschnitte eigener Ansichten (section bei registerView) → heutiger Bereich
 const OLD_SECTIONS = { einsatz: 'planung' }
@@ -149,17 +149,19 @@ const SECTION_OF_GROUP = { start: 'start', plan: 'planung', service: 'objekte', 
 const NAV_ORDER = {
   start: ['home', 'kennzahlen', 'aufgaben', 'mit-postfach'],
   objekte: [
-    'sites', 'objektplanung', 'week', 'coverage', 'termine',
-    // Kunde Unterhaltsreinigung
+    // Übersicht & Planung
+    'sites', 'objektordner', 'objektplanung', 'week', 'coverage', 'termine',
+    // Unterhaltsreinigung
     'ur-kontakte', 'ur-zutritt', 'ur-leistung', 'ur-intervall', 'reklamationen', 'qualitaet', 'kontrolle', 'zufriedenheit',
-    // Kunde Liegenschaftsbetreuung
-    'lb-intervall', 'notdienst', 'zaehler', 'wz-pruefen', 'anlagen', 'wetter', 'waste', 'schluessel', 'schaeden',
+    // Liegenschaftsbetreuung
+    'lb-intervall', 'lb-innen', 'lb-gruen', 'lb-aussen', 'lb-winter', 'waste', 'notdienst', 'lb-technik', 'anlagen', 'schluessel', 'schaeden',
     // Weitere
-    'timeline', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'nachweis', 'kundenbereich', 'formulare', 'objektordner', 'objektmappe',
+    'timeline', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'nachweis', 'kundenbereich', 'formulare', 'objektmappe',
   ],
   personal: ['staff', 'absences', 'bewerber', 'mitteilungen', 'eintritt', 'akte', 'unterweisungen', 'arbeitsschutz', 'akademie', 'subunternehmer'],
   lohn: ['payroll', 'overtime', 'oesterreich'],
-  facility: ['mw-uebersicht', 'mw-touren', 'mw-liegeplaetze', 'mw-lieferscheine', 'mw-kalender', 'mw-planung', 'mw-bestand', 'matten', 'regie'],
+  // Facility Service (Unterpunkt von Objekte): Winterdienst, Wasserzähler, Mattenservice, Regie
+  facility: ['wetter', 'zaehler', 'wz-pruefen', 'mw-uebersicht', 'mw-touren', 'mw-liegeplaetze', 'mw-lieferscheine', 'mw-kalender', 'mw-planung', 'mw-bestand', 'matten', 'regie'],
   unternehmen: ['fakturierung', 'einkauf', 'kassenbuch', 'controlling', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'rentabilitaet'],
   betrieb: ['material', 'geraete', 'fahrzeuge', 'nachhaltigkeit'],
   vertrieb: ['vertrieb', 'empfehlungen', 'ausschreibungen'],
@@ -170,16 +172,17 @@ const NAV_ORDER = {
 // eingegliederte Bereiche (zugeklappt), alles Übrige unter „Weitere“ (zugeklappt). Ohne Eintrag in NAV_MAIN steht alles
 // vorne. Sieht eine Rolle nur wenige Ansichten (höchstens 5) oder bliebe unter „Weitere“ nur eine, gibt es kein „Weitere“.
 export const NAV_MAIN = {
-  objekte: ['sites', 'objektplanung', 'week', 'coverage', 'termine'],
+  // Objekte: vorne nichts, alles in Unterpunkten (NAV_GROUPS), Übriges unter „Weitere“
+  objekte: [],
   personal: ['staff', 'absences', 'bewerber', 'mitteilungen'],
-  facility: ['mw-uebersicht', 'mw-touren', 'mw-liegeplaetze', 'mw-lieferscheine', 'regie'],
   unternehmen: ['fakturierung', 'einkauf', 'kassenbuch', 'controlling'],
   ki: ['assistenz', 'chat', 'anleitung'],
 }
 export const NAV_GROUPS = {
   objekte: [
+    { id: 'uebersicht', label: 'Übersicht & Planung', fold: false, views: ['sites', 'objektordner', 'objektplanung', 'week', 'coverage', 'termine'] },
     { id: 'unterhalt', label: 'Unterhaltsreinigung', fold: true, views: ['ur-kontakte', 'ur-zutritt', 'ur-leistung', 'ur-intervall', 'reklamationen', 'qualitaet', 'kontrolle', 'zufriedenheit'] },
-    { id: 'liegenschaft', label: 'Liegenschaftsbetreuung', fold: true, views: ['lb-intervall', 'notdienst', 'zaehler', 'wz-pruefen', 'anlagen', 'wetter', 'waste', 'schluessel', 'schaeden'] },
+    { id: 'liegenschaft', label: 'Liegenschaftsbetreuung', fold: true, views: ['lb-intervall', 'lb-innen', 'lb-gruen', 'lb-aussen', 'lb-winter', 'waste', 'notdienst', 'lb-technik', 'anlagen', 'schluessel', 'schaeden'] },
   ],
 }
 export const MORE_LABEL = 'Weitere'
@@ -191,6 +194,8 @@ export function sectionParts(sectionId, views) {
   const rest = views.filter((v) => !grouped.has(v.id))
   const mainIds = NAV_MAIN[sectionId]
   if (!mainIds || views.length <= 5) return [{ id: '', label: '', views: rest, fold: false }, ...groups].filter((p) => p.views.length)
+  // leere Liste: vorne nichts, nur Unterpunkte und „Weitere“
+  if (!mainIds.length) return [...groups, { id: 'weitere', label: MORE_LABEL, views: rest, fold: true }].filter((p) => p.views.length)
   let main = rest.filter((v) => mainIds.includes(v.id))
   let more = rest.filter((v) => !mainIds.includes(v.id))
   if (more.length === 1 || !main.length) {

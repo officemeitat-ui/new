@@ -11,10 +11,12 @@ export const NTH_LABEL = { 1: '1.', 2: '2.', 3: '3.', 4: '4.', [-1]: 'letzter' }
  *   { type: 'monthly', mode: 'nth', nth, weekday, everyMonths, anchor }   z. B. 1. Samstag, quartalsweise
  *   { type: 'monthly', mode: 'day', day, everyMonths, anchor }            z. B. am 15. (31 = letzter Tag)
  *   { type: 'once', date }
+ * Saison (z. B. Rasenschnitt April bis Oktober): months [4, …, 10] bei wöchentlich und monatlich – außerhalb nie.
  */
 export function taskOccursOn(task, date) {
   const r = task.recurrence
   if (r.type === 'once') return r.date === date
+  if (r.months?.length && !r.months.includes(Number(date.slice(5, 7)))) return false
   if (r.type === 'monthly') return monthlyOccursOn(r, date)
   if (!r.weekdays.includes(isoWeekday(date))) return false
   if (r.from && date < r.from) return false
