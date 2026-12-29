@@ -27,7 +27,11 @@ try {
   // ------------------------------------------------ 1. Leer
   await O.page.waitForSelector('main .aut-templates', { timeout: 30000 })
   check('Ohne Regel: Vorlagen', /Noch keine Regel/.test(await O.text('main')) && /Zahlungserinnerung vorbereiten/.test(await O.text('main .aut-templates')))
-  check('Menü: unter Cleo KI', await O.page.evaluate(() => !!document.querySelector('.sidebar [data-section="ki"] [data-view="automationen"]')))
+  const kiPart = await O.state(async () => {
+    const c = await import('/src/ui/context.js')
+    return c.navSections().flatMap((s) => s.parts || []).find((p) => p.views.some((v) => v.id === 'automationen'))?.label || ''
+  })
+  check('Menü: unter Cleo KI', kiPart === 'Cleo KI' && (await O.page.evaluate(() => !!document.querySelector('.sidebar .sb-sub [data-view="automationen"]'))), kiPart)
   await O.page.click('main .section-head [data-action="aut-edit"]')
   await O.page.waitForSelector('.modal #aut-name')
   await O.page.click('.modal [data-action="aut-save"]')

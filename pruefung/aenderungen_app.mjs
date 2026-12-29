@@ -50,7 +50,7 @@ try {
   await O.waitFor(async () => /Stundenlohn/.test(await O.text('main')) && new RegExp(changed.cust.replace(/[()]/g, '.')).test(await O.text('main')), 15000)
   const main = await O.text('main')
   check('Ansicht: beide Einträge', /Stundenlohn/.test(main) && main.includes(changed.cust), main.slice(0, 600))
-  check('Menü: unter System', await O.page.evaluate(() => !!document.querySelector('.sidebar [data-section="verwaltung"] [data-view="aenderungen"]')))
+  check('Menü: unter Unternehmen → Einstellungen', await O.page.evaluate(() => !!document.querySelector('.sidebar [data-section="unternehmen"] .sb-sub [data-view="aenderungen"]')))
   await O.page.selectOption('#aud-area', 'Lohn')
   await O.waitFor(async () => !(await O.text('main .aud-table')).includes(changed.cust), 5000)
   check('Filter Bereich „Lohn“', /Stundenlohn/.test(await O.text('main .aud-table')) && !(await O.text('main .aud-table')).includes(changed.cust))
