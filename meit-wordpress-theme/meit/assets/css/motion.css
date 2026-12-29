@@ -644,6 +644,47 @@ html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
 	background: linear-gradient(90deg, var(--cyan) calc(var(--hp, 0) * 100%), rgba(255, 255, 255, 0.12) 0);
 }
 
+/* Handy und Tablet hochkant: Einleitung läuft durch, die Karten bleiben stehen und fahren beim Scrollen nach links */
+.is-style-hscroll.is-pinned.is-schmal {
+	padding-top: clamp(3.5rem, 12vw, 5rem) !important;
+}
+.is-schmal.is-pinned::after {
+	display: none;
+}
+.is-schmal > .meit-hs-intro {
+	max-width: 40rem !important;
+	padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.is-schmal > .meit-hs__lane {
+	max-width: none !important;
+	margin: 0 !important;
+}
+.is-schmal .meit-hs__sticky {
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	touch-action: pan-y;
+}
+.is-schmal .meit-hs__track {
+	gap: 1rem;
+	padding: calc(var(--header-space) + 0.5rem) clamp(1rem, 4vw, 2rem) 1.25rem;
+}
+.is-schmal .meit-hs__track > * {
+	flex: 0 0 min(80vw, 400px);
+}
+.is-schmal .meit-hs__track > .meit-spot {
+	min-height: clamp(20rem, calc(100svh - var(--header-space) - 5rem), 38rem);
+}
+.is-schmal .meit-hs__sticky::after {
+	content: "";
+	flex: none;
+	width: calc(100% - 2 * clamp(1rem, 4vw, 2rem));
+	height: 3px;
+	margin: 0 clamp(1rem, 4vw, 2rem);
+	border-radius: 3px;
+	background: linear-gradient(90deg, var(--cyan) calc(8% + var(--hp, 0) * 92%), rgba(var(--tq-rgb, 0, 188, 212), 0.22) 0);
+}
+
 /* Karte im Horizontal-Scroll („Spotlight“) */
 .meit-spot {
 	position: relative;

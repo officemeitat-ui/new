@@ -467,41 +467,67 @@
 
 	/* ------------------------------------------------------------------ Horizontal-Scroll */
 
+	// Breite Bildschirme: ganze Reihe samt Einleitung gepinnt. Handy und Tablet hochkant: Einleitung läuft normal
+	// durch, nur die Karten bleiben stehen und fahren beim Scrollen nach links; seitlich wischen geht auch.
+	// Sonst (Handy quer, sehr große Schrift) bleibt die Wischleiste aus main.js.
 	$$('.is-style-hscroll').forEach(function (el) {
-		var pinned = false;
+		var mode = '';
 		var sticky;
 		var track;
+		var lane;
 		var dist = 0;
+		var tooTall = 0;
+		var touch = null;
 		// Vertikaler Scrollweg je Pixel seitlicher Bewegung: unter 1 = Karten laufen etwas schneller, die Seite wird kürzer.
 		var SPEED = 0.7;
-		var pin = function () {
+		var pin = function (next) {
 			// Wischleiste vom Handy (main.js) erst auflösen.
 			if (el._meitUnrow) { el._meitUnrow(); }
 			track = doc.createElement('div');
 			track.className = 'meit-hs__track';
-			while (el.firstChild) { track.appendChild(el.firstChild); }
+			var intro = next === 'schmal' ? $(':scope > .meit-hs-intro', el) : null;
+			Array.prototype.slice.call(el.childNodes).forEach(function (c) { if (c !== intro) { track.appendChild(c); } });
 			sticky = doc.createElement('div');
 			sticky.className = 'meit-hs__sticky';
 			sticky.appendChild(track);
-			el.appendChild(sticky);
+			lane = el;
+			if (next === 'schmal') {
+				lane = doc.createElement('div');
+				lane.className = 'meit-hs__lane';
+				el.appendChild(lane);
+				el.classList.add('is-schmal');
+			}
+			lane.appendChild(sticky);
 			el.classList.add('is-pinned');
-			pinned = true;
+			mode = next;
 		};
 		var unpin = function () {
 			while (track.firstChild) { el.appendChild(track.firstChild); }
 			sticky.remove();
-			el.classList.remove('is-pinned');
+			if (lane !== el) { lane.remove(); }
+			el.classList.remove('is-pinned', 'is-schmal');
 			el.style.height = '';
-			pinned = false;
+			mode = '';
+			touch = null;
 			if (el._meitRow) { el._meitRow(); }
 		};
+		var pick = function () {
+			if (vw >= 1000) { return 'breit'; }
+			// Ein- und ausfahrende Adressleiste darf nicht hin- und herschalten.
+			return vh > vw && vh >= (mode === 'schmal' ? 440 : 520) && tooTall !== vw ? 'schmal' : '';
+		};
 		var measure = function () {
-			var want = vw >= 1000;
-			if (want && !pinned) { pin(); }
-			if (!want && pinned) { unpin(); }
-			if (!pinned) { return; }
+			var next = pick();
+			if (mode && next !== mode) { unpin(); }
+			if (next && !mode) { pin(next); }
+			if (!mode) { return; }
+			if (mode === 'schmal' && track.offsetHeight > sticky.clientHeight + 2) {
+				tooTall = vw;
+				unpin();
+				return;
+			}
 			dist = Math.max(0, track.scrollWidth - sticky.clientWidth);
-			el.style.height = (vh + dist * SPEED) + 'px';
+			lane.style.height = ((mode === 'schmal' ? sticky.offsetHeight : vh) + dist * SPEED) + 'px';
 		};
 		var init = function () {
 			measure();
@@ -519,21 +545,55 @@
 		} else {
 			whenNear(el, init);
 		}
+		var laneTop = function () { return lane.getBoundingClientRect().top + window.scrollY; };
 		scrollHandlers.push(function () {
-			if (!pinned) { return; }
-			var r = el.getBoundingClientRect();
+			if (!mode) { return; }
+			var r = lane.getBoundingClientRect();
 			var p = dist ? clamp(-r.top / (dist * SPEED), 0, 1) : 0;
 			track.style.transform = 'translate3d(' + (-p * dist).toFixed(1) + 'px,0,0)';
 			el.style.setProperty('--hp', p.toFixed(3));
 		});
+		// Karte, die links steht, als Scroll-Position der Seite.
+		var stops = function () {
+			var kids = Array.prototype.slice.call(track.children);
+			var first = kids[0].offsetLeft;
+			return kids.map(function (c) { return laneTop() + clamp(c.offsetLeft - first, 0, dist) * SPEED; });
+		};
+		// Handy: seitlich wischen bewegt dieselbe Reihe (senkrecht scrollt der Browser selbst).
+		el.addEventListener('touchstart', function (e) {
+			touch = mode === 'schmal' && e.touches.length === 1 && sticky.contains(e.target) ?
+				{ x: e.touches[0].clientX, y: e.touches[0].clientY, side: 0, from: window.scrollY } : null;
+		}, { passive: true });
+		el.addEventListener('touchmove', function (e) {
+			if (!touch) { return; }
+			var dx = e.touches[0].clientX - touch.x;
+			var dy = e.touches[0].clientY - touch.y;
+			if (!touch.side) {
+				if (Math.abs(dx) < 8 && Math.abs(dy) < 8) { return; }
+				if (Math.abs(dy) >= Math.abs(dx)) { touch = null; return; }
+				touch.side = 1;
+			}
+			touch.dx = dx;
+			var top = laneTop();
+			window.scrollTo({ top: clamp(touch.from - dx * SPEED, top, top + dist * SPEED), behavior: 'instant' });
+		}, { passive: true });
+		var release = function () {
+			var t = touch;
+			touch = null;
+			if (!t || !t.side || !mode || Math.abs(t.dx) < 24) { return; }
+			var list = stops().filter(function (s) { return t.dx < 0 ? s > t.from + 4 : s < t.from - 4; });
+			if (list.length) { window.scrollTo({ top: t.dx < 0 ? list[0] : list[list.length - 1], behavior: 'smooth' }); }
+		};
+		el.addEventListener('touchend', release, { passive: true });
+		el.addEventListener('touchcancel', function () { touch = null; }, { passive: true });
 		// Tastatur: fokussierte Karte sichtbar scrollen.
 		el.addEventListener('focusin', function (e) {
-			if (!pinned) { return; }
+			if (!mode) { return; }
 			var panel = e.target.closest('.meit-hs__track > *');
 			if (!panel) { return; }
-			var top = el.getBoundingClientRect().top + window.scrollY;
-			var x = clamp(panel.offsetLeft - 60, 0, dist);
-			window.scrollTo(0, top + x * SPEED);
+			sticky.scrollLeft = 0;
+			var x = clamp(panel.offsetLeft - (mode === 'schmal' ? 16 : 60), 0, dist);
+			window.scrollTo(0, laneTop() + x * SPEED);
 		});
 	});
 

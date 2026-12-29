@@ -231,18 +231,18 @@ function meit_ri_pc() {
 
 /** WLAN zuhause: Mesh-Punkte füllen das ganze Haus. */
 function meit_ri_wlan() {
-	$out = '<clipPath id="ri-dach"><path d="M300 150L424 236V392H176V236Z"/></clipPath><g clip-path="url(#ri-dach)">';
-	$z   = array( array( 300, 206 ), array( 232, 330 ), array( 368, 330 ) );
+	$out = '<clipPath id="ri-dach"><path d="M300 160L396 231V374H204V231Z"/></clipPath><g clip-path="url(#ri-dach)">';
+	$z   = array( array( 300, 210 ), array( 248, 322 ), array( 352, 322 ) );
 	foreach ( $z as $i => $p ) {
 		for ( $k = 0; $k < 2; $k++ ) {
 			$out .= '<circle class="ri-welle" cx="' . $p[0] . '" cy="' . $p[1] . '" r="26" style="--t:4s;--d:' . ( -2 * $k - 0.6 * $i ) . 's;--z:' . ( 1.6 + 0.9 * $k ) . '"/>';
 		}
 	}
-	$out .= '</g><path class="ri-l ri-l--haus" d="M160 246L300 150L440 246M182 232V392H418V232M182 270H418M300 270V392"/><path class="ri-l ri-l--trenn" d="M300 206L232 330H368Z"/>';
+	$out .= '</g><path class="ri-l ri-l--haus" d="M178 246L300 156L422 246M202 228V376H398V228M202 266H398M300 266V376"/><path class="ri-l ri-l--trenn" d="M300 210L248 322H352Z"/>';
 	foreach ( $z as $i => $p ) {
 		$out .= meit_ri_knoten( 'wifi', $p[0], $p[1], '', 26, null, 'u', 'ri-voll' );
 	}
-	return array( 180, $out . meit_ri_punkt( 'M36 280H176L232 330', 5, 0, 24 ) . meit_ri_punkt( 'M232 330L300 206L368 330', 5, -2.5, 60 ) );
+	return array( 180, $out . meit_ri_punkt( 'M36 280H198L248 322', 5, 0, 24 ) . meit_ri_punkt( 'M248 322L300 210L352 322', 5, -2.5, 60 ) );
 }
 
 /** Backup zuhause: Fotos gehen auf die Festplatte und in die Cloud. */
@@ -260,7 +260,7 @@ function meit_ri_fotos() {
 /** Videoüberwachung: Blick nur auf das eigene Grundstück, Bild am Handy. */
 function meit_ri_video() {
 	$out = '<clipPath id="ri-grund"><circle cx="300" cy="280" r="152"/></clipPath><g clip-path="url(#ri-grund)"><g class="ri-blick"><path d="M236 206L560 252L440 470Z"/></g></g>'
-		. '<path class="ri-l ri-l--haus" d="M296 318L352 270L408 318M308 310V368H396V310M342 368V338H362V368"/><path class="ri-l" d="M200 368H424"/>'
+		. '<path class="ri-l ri-l--haus" d="M296 318L352 270L408 318M308 310V368H396V310M342 368V338H362V368"/><path class="ri-l" d="M196 368H408"/>'
 		. meit_ri_linie( 'M224 222Q190 280 108 280' ) . meit_ri_punkt( 'M224 222Q190 280 108 280', 3.6, 0, 40 ) . meit_ri_punkt( 'M224 222Q190 280 108 280', 3.6, -1.8, 80 )
 		. meit_ri_knoten( 'camera', 236, 206, '', 34, null, 'u', 'ri-voll' );
 	return array( 180, $out . meit_ri_knoten( 'handy', 76, 280, 'Live-Bild', 33, array( 3.6, 0 ) ) );
@@ -300,15 +300,14 @@ function meit_ri_ordination() {
 	return array( 180, $out . meit_ri_knoten( 'stethoscope', 258, 212, 'Praxis', 33, array( 5, 0 ) ) . meit_ri_knoten( 'server', 370, 212, 'Server', 33, array( 5, -1.2 ) ) . meit_ri_knoten( 'wifi', 296, 350, 'Patienten-WLAN', 31, array( 5, -2.5 ) ) );
 }
 
-/** Privatkunden: Hilfe für alles, was zuhause läuft. */
+/** Privatkunden: Hilfe für alles, was zuhause läuft. Das Haus steht frei im Ring, die Punkte enden an der Hauswand. */
 function meit_ri_zuhause() {
-	$out = '<path class="ri-l ri-l--haus" d="M168 252L300 156L432 252M190 238V398H410V238"/>' . meit_ri_linie( 'M108 280H190' );
-	$z   = array( array( 'laptop', 250, 276 ), array( 'wifi', 350, 276 ), array( 'backup', 250, 352 ), array( 'camera', 350, 352 ) );
+	$weg = 'M108 280H212';
+	$out = meit_ri_linie( $weg ) . meit_ri_punkt( $weg, 6, 0, 30 ) . meit_ri_punkt( $weg, 6, -3, 72 );
+	$out .= '<path class="ri-l ri-l--haus" d="M192 240L300 158L408 240M216 222V376H384V222"/>';
+	$z   = array( array( 'laptop', 263, 262 ), array( 'wifi', 337, 262 ), array( 'backup', 263, 331 ), array( 'camera', 337, 331 ) );
 	foreach ( $z as $i => $n ) {
-		$out .= meit_ri_punkt( 'M108 280H190L' . $n[1] . ' ' . $n[2], 6, -1.5 * $i, 24 + 14 * $i );
-	}
-	foreach ( $z as $i => $n ) {
-		$out .= meit_ri_knoten( $n[0], $n[1], $n[2], '', 31, array( 6, -1.5 * $i ) );
+		$out .= meit_ri_knoten( $n[0], $n[1], $n[2], '', 28, array( 12, 3 * $i - 12 ) );
 	}
 	return array( 180, $out . meit_ri_knoten( 'headset', 76, 280, 'ME-IT', 33, null, 'u', 'ri-voll' ) );
 }

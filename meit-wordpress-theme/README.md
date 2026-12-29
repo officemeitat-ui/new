@@ -210,6 +210,7 @@ eine klare Erlaubnis in der `robots.txt` und Quellenangaben im Schema. Dazu: Der
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Anfrage-Assistent (Kontaktformular in drei Schritten), Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.60.0 | **Branchen-Karten fahren auch am Handy** (Startseite, `assets/js/motion.js`): Hochkant bleiben die Karten beim Scrollen stehen und laufen nach links, wie am PC; seitlich wischen geht auch. Quer gehalten, bei sehr großer Schrift oder ohne Effekte bleibt die Wischleiste mit Pfeilen. **Kontaktseite** (`inc/kontakt.php`, `assets/css/kontakt.css`): „Kurz gesagt“ mit türkisem Anruf-Feld (Telefon, Status, E-Mail, Route), Formular und Kontaktkarte im Stil der Leistungsseiten; Texte und Formularablauf unverändert. **Haus-Grafiken** (Privatkunden, WLAN) stehen frei im Ring. |
 | Neu in 2.59.3 | **Ablauf-Linie sauber**: Auf den Leistungsseiten läuft die Linie zwischen den Schritten nur noch von Kreisrand zu Kreisrand, nicht mehr durch Kreise und Zahlen. Gilt für nummerierte Schritte und Abläufe mit Symbolen. Die Textlisten auf den Leistungsseiten (z. B. „Was wir übernehmen“) zeigen links das Symbol der Karte im offenen Logo-Ring, mit mehr Abstand zwischen Überschrift und Text. |
 | Neu in 2.59.2 | **Suchtexte neutral**: Auch die in All in One SEO gespeicherten Titel und Beschreibungen nennen keine Hersteller mehr (`inc/aioseo.php`, läuft einmal beim Öffnen des Dashboards; bis dahin tauscht ein Filter die Texte bei der Ausgabe). **Ein Firmen-Eintrag statt zwei**: Ein von Hand eingefügter, veralteter Eintrag `#localbusiness` wird nicht mehr ausgegeben, die Leistungen stehen jetzt im Eintrag des Themes (`inc/seo.php`, Filter `meit_schema_doppelt_entfernen`). |
 | Neu in 2.59.1 | **Leistungsliste einheitlich**: Am Handy und Tablet steht vor jeder Zeile der großen Leistungsliste der offene Logo-Ring mit dem Symbol der Leistung. Bisher kam dort das Beitragsbild der Seite; fehlte es, blieb der Platz leer. Am PC entfällt damit auch das Bild, das der Maus gefolgt ist. |
@@ -355,7 +356,7 @@ Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will
 Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
 Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
 
-**Update auf 2.58.0 bis 2.59.3:** ZIP hochladen, einmal den Admin-Bereich öffnen, dann den Seiten-Cache leeren. **Kein Import nötig.**
+**Update auf 2.58.0 bis 2.60.0:** ZIP hochladen, einmal den Admin-Bereich öffnen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 
 **Update auf 2.57.0:** ZIP hochladen, einmal als Administrator den Admin-Bereich öffnen und die Meldung oben lesen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 
