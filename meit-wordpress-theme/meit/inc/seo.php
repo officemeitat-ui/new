@@ -526,6 +526,29 @@ function meit_schema_graph() {
 	if ( $same_as ) {
 		$local['sameAs'] = $same_as;
 	}
+	// Leistungen mit Adresse der jeweiligen Seite.
+	$offers  = array();
+	$catalog = meit_service_catalog();
+	foreach ( array_merge( array_map( 'trim', explode( ',', meit_biglist_default() ) ), array( 'it-fuer-ordinationen', 'pc-laptop-service', 'wlan-heimnetzwerke', 'backup-datensicherheit', 'videoueberwachung-zuhause' ) ) as $slug ) {
+		$page = isset( $catalog[ $slug ] ) ? meit_page_by_slug( $slug ) : null;
+		if ( $page && 'publish' === $page->post_status ) {
+			$offers[] = array(
+				'@type'       => 'Offer',
+				'itemOffered' => array(
+					'@type' => 'Service',
+					'name'  => $catalog[ $slug ][0],
+					'url'   => get_permalink( $page ),
+				),
+			);
+		}
+	}
+	if ( $offers ) {
+		$local['hasOfferCatalog'] = array(
+			'@type'           => 'OfferCatalog',
+			'name'            => 'IT-Dienstleistungen von ME-IT',
+			'itemListElement' => $offers,
+		);
+	}
 	$graph[] = array_filter( $local );
 
 	// Person hinter dem Unternehmen (E-E-A-T: wer schreibt, wer betreut).
@@ -780,6 +803,53 @@ function meit_aioseo_schema_merge( $graphs ) {
 	return array_values( array_map( $fix, $kept ) );
 }
 add_filter( 'aioseo_schema_output', 'meit_aioseo_schema_merge', 20 );
+
+/**
+ * Nimmt einen zweiten Firmen-Eintrag „…/#localbusiness“ aus dem Seitenkopf, der nicht vom Theme stammt
+ * (auf meit.at früher von Hand eingefügt, mit alten Angaben). Google und KI-Suchen sollen ein Unternehmen
+ * mit einem Stand sehen. Andere strukturierte Daten bleiben unberührt. Abschalten: Filter
+ * `meit_schema_doppelt_entfernen` (false).
+ *
+ * @param string $html Ausgabe von wp_head.
+ * @return string
+ */
+function meit_schema_doppelt( $html ) {
+	if ( false === strpos( $html, '#localbusiness' ) || false === strpos( $html, '#business"' ) ) {
+		return $html;
+	}
+	$out = preg_replace_callback(
+		'#<script(?=\s)[^>]*\stype=["\']application/ld\+json["\'][^>]*>(.*?)</script>\s*#si',
+		function ( $m ) {
+			$data = json_decode( trim( $m[1] ), true );
+			$same = is_array( $data ) && isset( $data['@id'], $data['@type'] ) && home_url( '/' ) . '#localbusiness' === $data['@id'];
+			return $same && array_intersect( (array) $data['@type'], array( 'Organization', 'LocalBusiness', 'ProfessionalService' ) ) ? '' : $m[0];
+		},
+		$html
+	);
+	return is_string( $out ) ? $out : $html;
+}
+add_action(
+	'wp_head',
+	function () {
+		if ( ! meit_opt( 'schema' ) || is_404() || is_search() || ! apply_filters( 'meit_schema_doppelt_entfernen', true ) ) {
+			return;
+		}
+		ob_start( 'meit_schema_doppelt' );
+		$GLOBALS['meit_kopf_puffer'] = ob_get_level();
+	},
+	PHP_INT_MIN
+);
+add_action(
+	'wp_head',
+	function () {
+		// Nur den eigenen Puffer schließen; hat ein Plugin seinen offen gelassen, gibt PHP beide am Seitenende aus.
+		if ( ! empty( $GLOBALS['meit_kopf_puffer'] ) && ob_get_level() === $GLOBALS['meit_kopf_puffer'] ) {
+			ob_end_flush();
+		}
+		unset( $GLOBALS['meit_kopf_puffer'] );
+	},
+	PHP_INT_MAX
+);
 
 add_action(
 	'wp_head',

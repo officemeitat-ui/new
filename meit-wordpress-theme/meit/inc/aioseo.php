@@ -182,3 +182,80 @@ add_filter(
 	},
 	20
 );
+
+/* ---------- Seit 2.59.2: auch in AIOSEO keine Hersteller von Sicherheits- und Backup-Lösungen ---------- */
+
+/**
+ * Ersetzt frühere Theme-Texte mit Herstellernamen durch die neutrale Fassung (siehe meit_update_neutral_map()).
+ *
+ * @param mixed $value Text; alles andere bleibt, wie es ist.
+ * @return mixed
+ */
+function meit_aioseo_neutral( $value ) {
+	if ( ! is_string( $value ) || '' === $value || ! function_exists( 'meit_update_neutral_map' ) ) {
+		return $value;
+	}
+	$map = meit_update_neutral_map();
+	// In AIOSEO steht hinter dem Titel oft ein Platzhalter statt „| ME-IT“.
+	$map['/\bS\w{5}p\w{4} Firewall(?= und IT-S)/u'] = 'Firewall';
+	$text = preg_replace( array_keys( $map ), array_values( $map ), $value );
+	return is_string( $text ) ? $text : $value;
+}
+
+/**
+ * Dasselbe für verschachtelte Werte (Social-Media-Angaben, strukturierte Daten).
+ *
+ * @param mixed $value Wert.
+ * @return mixed
+ */
+function meit_aioseo_neutral_deep( $value ) {
+	return is_array( $value ) ? array_map( 'meit_aioseo_neutral_deep', $value ) : meit_aioseo_neutral( $value );
+}
+foreach ( array( 'aioseo_title', 'aioseo_description', 'aioseo_facebook_tags', 'aioseo_twitter_tags', 'aioseo_schema_output' ) as $meit_hook ) {
+	add_filter( $meit_hook, 'meit_aioseo_neutral_deep', 30 );
+}
+unset( $meit_hook );
+
+/**
+ * Berichtigt die gespeicherten AIOSEO-Texte einmal, damit sie auch im Editor und in der llms.txt von AIOSEO
+ * stimmen. Eigene Texte bleiben: geändert wird nur, was die Muster treffen.
+ */
+function meit_aioseo_neutral_update() {
+	if ( ! defined( 'AIOSEO_VERSION' ) || get_option( 'meit_aioseo_neutral' ) ) {
+		return;
+	}
+	global $wpdb;
+	$table    = $wpdb->prefix . 'aioseo_posts';
+	$suppress = $wpdb->suppress_errors( true );
+	$wpdb->last_error = '';
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$rows  = $wpdb->get_results( "SELECT * FROM {$table}", ARRAY_A );
+	$error = $wpdb->last_error;
+	$cols  = array( 'title', 'description', 'og_title', 'og_description', 'twitter_title', 'twitter_description' );
+	foreach ( $error ? array() : (array) $rows as $row ) {
+		$new = array();
+		foreach ( $cols as $col ) {
+			$text = isset( $row[ $col ] ) ? meit_aioseo_neutral( $row[ $col ] ) : null;
+			if ( null !== $text && $text !== $row[ $col ] ) {
+				$new[ $col ] = $text;
+			}
+		}
+		if ( $new && false === $wpdb->update( $table, $new, array( 'id' => (int) $row['id'] ) ) ) {
+			$error = 'update';
+		}
+	}
+	$wpdb->suppress_errors( $suppress );
+	// AIOSEO hält dieselben Texte zusätzlich in Seitenfeldern.
+	foreach ( $cols as $col ) {
+		foreach ( $wpdb->get_results( $wpdb->prepare( "SELECT post_id, meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s", '_aioseo_' . $col ) ) as $m ) {
+			$text = meit_aioseo_neutral( $m->meta_value );
+			if ( $text !== $m->meta_value ) {
+				update_post_meta( (int) $m->post_id, '_aioseo_' . $col, wp_slash( $text ) );
+			}
+		}
+	}
+	if ( ! $error ) {
+		update_option( 'meit_aioseo_neutral', '2.59.2', false );
+	}
+}
+add_action( 'admin_init', 'meit_aioseo_neutral_update', 20 );
