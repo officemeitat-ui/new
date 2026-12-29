@@ -479,8 +479,11 @@ function memoryStorage() {
   return { getItem: (k) => (map.has(k) ? map.get(k) : null), setItem: (k, v) => void map.set(k, String(v)), removeItem: (k) => void map.delete(k), key: (i) => [...map.keys()][i] ?? null, get length() { return map.size } }
 }
 
-function showMessage(html) {
-  document.getElementById('app').innerHTML = `<div class="wrap boot">${html}</div>`
+/** Start- und Fehlerseite vor der App: Karte mit Logo der Marke, beim Laden mit Fortschrittsbalken. */
+function showMessage(html, { loading = false } = {}) {
+  const brand = app.config?.brand || {}
+  const logo = brand.logoOnLight || brand.logo
+  document.getElementById('app').innerHTML = `<div class="boot-screen"><div class="boot boot-card${loading ? ' loading' : ''}">${logo ? `<img class="boot-logo" src="${esc(logo)}" alt="${esc(brand.name || '')}">` : ''}${html}${loading ? '<div class="boot-bar" role="progressbar" aria-label="Wird geladen"></div>' : ''}</div></div>`
 }
 
 async function boot() {
@@ -525,7 +528,7 @@ async function boot() {
       location.replace(`https://${location.host}${location.pathname}${location.search}${location.hash}`)
       return
     }
-    showMessage('<p>Anmeldung bei Microsoft 365 …</p>')
+    showMessage('<p>Anmeldung bei Microsoft 365 …</p>', { loading: true })
     const { memberGroups, scopesFor, signIn } = await import('../auth/msal.js')
     const auth = await signIn({ ...config.sharepoint, scopes: scopesFor(config) })
     app.auth = auth
@@ -548,7 +551,7 @@ async function boot() {
     const rights = dataRights(app.access)
     if (FOLDERS.some(([, , path]) => rights.read(path))) {
       store = new CachedDocStore(new SharePointDocStore({ getToken: auth.getToken, ...config.sharepoint }), local)
-      showMessage('<p>Verbinde mit SharePoint …</p>')
+      showMessage('<p>Verbinde mit SharePoint …</p>', { loading: true })
       // war das Gerät schon verbunden: gleich mit dem gemerkten Laufwerk starten, im Hintergrund prüfen
       await store.init({ quick: true })
     } else {

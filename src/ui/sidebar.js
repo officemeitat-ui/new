@@ -50,7 +50,7 @@ const CHEVRON = svg('<path d="M9 6l6 6-6 6"/>')
 /** Ein Eintrag der Seitenleiste; pin: Knopf zum Anheften (bei Mausbedienung sichtbar beim Darüberfahren). */
 function navItem(c, v, { pinned = false } = {}) {
   const badge = v.badge?.(c)
-  return `<div class="sb-row"><button class="tab sb-item" data-action="view" data-view="${v.id}" title="${esc(v.label)}" ${app.ui.view === v.id ? 'aria-current="page"' : ''}>${navIcon(v)}<span class="sb-label">${esc(v.label)}</span>${badge ? `<span class="flag error">${badge}</span>` : ''}</button><button class="sb-pin" data-action="nav-pin" data-view="${v.id}" aria-pressed="${pinned}" title="${pinned ? 'Nicht mehr anheften' : 'Oben anheften'}" aria-label="${esc(v.label)} ${pinned ? 'nicht mehr anheften' : 'anheften'}">${PIN}</button></div>`
+  return `<div class="sb-row"><button class="tab sb-item" data-action="view" data-view="${v.id}" title="${esc(v.label)}" ${app.ui.view === v.id ? 'aria-current="page"' : ''}>${navIcon(v)}<span class="sb-label">${esc(v.label)}</span>${badge ? `<span class="flag count">${badge}</span>` : ''}</button><button class="sb-pin" data-action="nav-pin" data-view="${v.id}" aria-pressed="${pinned}" title="${pinned ? 'Nicht mehr anheften' : 'Oben anheften'}" aria-label="${esc(v.label)} ${pinned ? 'nicht mehr anheften' : 'anheften'}">${PIN}</button></div>`
 }
 
 /** Ist ein Abschnitt aufgeklappt? Der Abschnitt der offenen Ansicht immer. */
@@ -74,7 +74,7 @@ export function sidebar(c, { foot = '' } = {}) {
     .map(({ id, label, views: items }) => {
       const open = sectionOpen(id)
       const open_ = items.reduce((n, v) => n + (Number(v.badge?.(c)) || 0), 0)
-      return `<div class="sb-group ${open ? '' : 'closed'}" data-section="${id}"><button class="sb-group-head" data-action="nav-section" data-section="${id}" aria-expanded="${open}"><span class="sb-group-label">${esc(label)}</span>${!open && open_ ? `<span class="flag error">${open_}</span>` : ''}${CHEVRON}</button><div class="sb-group-items">${items.map((v) => navItem(c, v, { pinned: pinnedIds.has(v.id) })).join('')}</div></div>`
+      return `<div class="sb-group ${open ? '' : 'closed'}" data-section="${id}"><button class="sb-group-head" data-action="nav-section" data-section="${id}" aria-expanded="${open}"><span class="sb-group-label">${esc(label)}</span>${!open && open_ ? `<span class="flag count">${open_}</span>` : ''}${CHEVRON}</button><div class="sb-group-items">${items.map((v) => navItem(c, v, { pinned: pinnedIds.has(v.id) })).join('')}</div></div>`
     })
     .join('')
   return `<aside class="sidebar" aria-label="Bereiche">

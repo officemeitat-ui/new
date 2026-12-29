@@ -3389,7 +3389,7 @@ body.mobile main .section-head:not(.small) p:not(.open) { display: -webkit-box; 
 .zul-obj > strong { display: block; margin-bottom: 2px; }
 
 /* Cockpit (views/kpi.js, core/cockpit.js): Kacheln mit Ampel, Handlungsbedarf */
-.ck { margin-bottom: 18px; }
+.ck { margin: 22px 0 18px; }
 .ck-tile.ck-rot { border-left: 4px solid var(--err); }
 .ck-tile.ck-gelb { border-left: 4px solid var(--warn); }
 .ck-list { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
@@ -3574,3 +3574,135 @@ table.data.wzp-geraete { min-width: 0; }
   .modal .summary.dp-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; gap: 8px; }
   .modal .dp-tiles .stat { min-width: 0; padding: 10px 12px; }
 }
+
+/* ------------------------------------------------------------------ Übersicht: der heutige Tag
+   Kopf der Übersicht in Nachtblau (Hausfarbe), darin das Tagesband: eingeteilte Personen je halbe
+   Stunde (Grün, auf Dunkel erlaubt), gestrichelt was laut Plan nötig wäre, die Linie „jetzt“.
+   Reinigung passiert früh und abends; das Band zeigt die Form des Tages auf einen Blick. */
+.home-day {
+  --day-bg: var(--brand-night, #0e2433);
+  --day-fg: #ffffff;
+  --day-muted: #b9c7d2;
+  --day-curve: var(--brand-accent, #9cc654);
+  --day-need: rgb(255 255 255 / 0.62);
+  --day-line: rgb(255 255 255 / 0.16);
+  --day-chip: rgb(255 255 255 / 0.07);
+  --day-chip-hover: rgb(255 255 255 / 0.14);
+  --day-hot: #ff9f94;
+  display: grid; gap: 14px; margin: 0 0 18px; padding: 22px 26px 18px;
+  border-radius: var(--radius-card); background: var(--day-bg); color: var(--day-fg);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .home-day { --day-bg: #12304a; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); } }
+:root[data-theme='dark'] .home-day { --day-bg: #12304a; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+/* kräftige Rahmen und schlichte Darstellung: hell mit Linie statt Nachtblau */
+:root:is([data-skin='kontrast'], [data-skin='cleanos-kontrast'], [data-look='schlicht']) .home-day {
+  --day-bg: var(--surface); --day-fg: var(--fg); --day-muted: var(--muted); --day-curve: var(--accent);
+  --day-need: var(--fg); --day-line: var(--line); --day-chip: var(--surface); --day-chip-hover: var(--surface-2); --day-hot: var(--err);
+  border: 1px solid var(--card-border, var(--line-strong)); box-shadow: none;
+}
+.home-day-head { display: flex; align-items: flex-start; gap: 16px; }
+.home-day-text { flex: 1 1 auto; min-width: 0; }
+.home-day-date { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; color: var(--day-muted); font-size: 0.9rem; }
+.home-day-tag { display: inline-block; padding: 1px 8px; border: 1px solid var(--day-line); border-radius: 999px; font-size: 0.78rem; font-weight: 600; color: var(--day-fg); }
+.home-day h2 { margin: 6px 0 0; font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.15rem); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--day-fg); }
+.home-day-sub { margin: 8px 0 0; max-width: 62ch; font-size: 1.02rem; line-height: 1.45; color: var(--day-muted); }
+.home-day-cleo { flex: none; display: grid; place-items: center; width: 104px; height: 104px; margin: -6px -6px 0 0; padding: 0; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.94); cursor: pointer; }
+.home-day-cleo .cleo { width: 88px; height: auto; transition: transform 0.2s; }
+.home-day-cleo:hover .cleo { transform: rotate(-4deg) scale(1.04); }
+.home-day-cleo:focus-visible { outline: 3px solid var(--day-curve); outline-offset: 3px; }
+:root:is([data-skin='kontrast'], [data-skin='cleanos-kontrast'], [data-look='schlicht']) .home-day-cleo { background: var(--surface-2); }
+
+.home-band { margin: 4px 0 0; }
+.home-band-svg { display: block; width: 100%; height: 108px; overflow: visible; }
+.home-band .hb-base { stroke: var(--day-line); stroke-width: 1; }
+.home-band .hb-have { fill: var(--day-curve); }
+.home-band .hb-need { fill: none; stroke: var(--day-need); stroke-width: 1.5; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.home-band .hb-now { stroke: var(--day-fg); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.home-band-axis { position: relative; height: 18px; margin-top: -20px; font-size: 0.75rem; color: var(--day-muted); font-variant-numeric: tabular-nums; }
+.home-band-axis span { position: absolute; top: 0; transform: translateX(-50%); }
+.home-band-axis .hb-now-label { top: -96px; padding: 0 6px; border-radius: 999px; background: var(--day-fg); color: var(--day-bg); font-weight: 700; font-size: 0.72rem; line-height: 1.5; }
+.home-band figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 8px; font-size: 0.82rem; color: var(--day-muted); }
+.hb-key::before { content: ''; display: inline-block; width: 14px; height: 10px; margin-right: 6px; vertical-align: -1px; border-radius: 2px; }
+.hb-key.have::before { background: var(--day-curve); }
+.hb-key.need::before { height: 0; border-top: 2px dashed var(--day-need); vertical-align: 3px; border-radius: 0; }
+.hb-peak { margin-left: auto; color: var(--day-fg); font-weight: 600; }
+
+.home-day-stats { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 14px; border-top: 1px solid var(--day-line); }
+.home-day-stat { display: inline-flex; align-items: baseline; gap: 6px; padding: 7px 14px; border: 1px solid var(--day-line); border-radius: 8px; background: var(--day-chip); color: var(--day-fg); font: inherit; font-size: 0.92rem; cursor: pointer; transition: background-color 0.12s, border-color 0.12s; }
+.home-day-stat b { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.home-day-stat.hot b { color: var(--day-hot); }
+.home-day-stat:hover { background: var(--day-chip-hover); border-color: rgb(255 255 255 / 0.32); }
+.home-day-stat:focus-visible { outline: 3px solid var(--day-curve); outline-offset: 2px; }
+.home-day:not(.has-band) .home-day-stats { border-top: 0; padding-top: 0; }
+@media (max-width: 700px) {
+  .home-day { padding: 18px 16px 14px; }
+  .home-day-cleo { width: 76px; height: 76px; }
+  .home-day-cleo .cleo { width: 64px; }
+  .hb-peak { margin-left: 0; }
+}
+
+/* Zähler ruhig statt Alarm: Rot bleibt für Überfälliges und Fehler („Zu erledigen“, Prüfbericht) */
+.flag.count { background: var(--accent-soft); color: var(--accent); }
+.sb-item[aria-current='page'] .flag.count { background: var(--surface); }
+:root[data-skin='kontrast'] .flag.count, :root[data-skin='cleanos-kontrast'] .flag.count { background: var(--fg); color: var(--surface); }
+
+/* Bereichskarten: Listen mit feinen Linien statt grauer Balken */
+.home-card > header .home-count { background: var(--surface-2); color: var(--muted); font-variant-numeric: tabular-nums; }
+.home-open { gap: 0; }
+.home-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 2px; border: 0; border-bottom: 1px solid var(--line-soft); background: none; color: var(--fg); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.home-open li:last-child .home-row { border-bottom: 0; }
+.home-row-label { margin-right: auto; }
+.home-row .flag { min-width: 26px; height: 20px; padding: 0 7px; border-radius: 10px; font-size: 0.78rem; font-variant-numeric: tabular-nums; }
+.home-row svg { width: 14px; height: 14px; color: var(--muted); }
+.home-row:hover { color: var(--accent); }
+.home-row:hover svg { color: var(--accent); transform: translateX(2px); }
+.home-row svg { transition: transform 0.12s; }
+.home-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .home-row svg, .home-day-stat, .home-day-cleo .cleo { transition: none; } }
+/* Saison-Schmuck nur im oberen Teil, das Tagesband bleibt frei */
+.home-day > .season-deco { bottom: auto; height: 150px; }
+/* Termine und digitale Mitarbeiter: dieselbe ruhige Liste wie die Bereichskarten */
+.home-appts, .home-staff { padding: 14px 18px; border: 1px solid var(--card-border, var(--line)); border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--card-shadow); }
+.home-staff { border-left-width: 1px; }
+.home-appts h3, .home-staff h3 { font-size: 1rem; }
+.home-appts ul { gap: 0; }
+.home-appts .link-row { padding: 9px 2px; border-radius: 0; border-bottom: 1px solid var(--line-soft); background: none; font-weight: 500; }
+.home-appts li:last-child .link-row { border-bottom: 0; }
+.home-appts .link-row .muted { min-width: 6.5rem; font-variant-numeric: tabular-nums; }
+.home-appts .link-row > b { margin-right: auto; }
+.home-appts .link-row:hover { background: none; color: var(--accent); }
+/* weitere Ansichten eines Bereichs: leise Flächen statt Rahmen */
+.home-links .btn, :root[data-look='modern'] .home-links .btn { border-color: transparent; background: var(--surface-2); box-shadow: none; font-weight: 500; color: var(--fg); }
+.home-links .btn:hover, :root[data-look='modern'] .home-links .btn:hover { border-color: transparent; background: var(--accent-soft); color: var(--accent); }
+:root:is([data-skin='kontrast'], [data-skin='cleanos-kontrast']) .home-links .btn { border-color: var(--line); }
+@media (min-width: 701px) { .home-staff + .home-appts, .home-appts + .home-staff { margin-top: 0; } }
+.home-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin: 0 0 18px; }
+.home-pair > * { margin: 0; }
+
+/* Start: Karte mit Logo und Fortschrittsbalken statt nacktem Text (auch für Fehlerseiten vor der App) */
+.boot-screen { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: var(--bg); }
+.boot-card { width: min(100%, 36rem); max-width: none; margin: 0; padding: 32px 32px 28px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow); }
+.boot-card h2 { margin: 0; font-size: 1.35rem; }
+.boot-card p { margin: 0; }
+.boot-card.loading p { color: var(--muted); }
+.boot-logo { justify-self: start; height: 48px; width: auto; max-width: 70%; margin-bottom: 8px; }
+.boot-bar { position: relative; overflow: hidden; height: 3px; margin-top: 6px; border-radius: 2px; background: var(--accent-soft); }
+.boot-bar::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 34%; border-radius: 2px; background: var(--accent); animation: boot-slide 1.15s ease-in-out infinite; }
+@keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .boot-bar::after { animation: none; width: 100%; opacity: 0.45; } }
+.home-staff-note { margin: 10px 0 0; color: var(--muted); font-size: 0.88rem; }
+/* Handy: das Tagesband als eigene Karte unter Cleo */
+.m-day { gap: 6px; margin: 0; padding: 14px 14px 10px; }
+.m-day-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; color: var(--day-muted); font-size: 0.9rem; }
+.m-day-title b { color: var(--day-fg); font-size: 1rem; }
+.m-day .home-band-svg { height: 84px; }
+.m-day .home-band-axis .hb-now-label { top: -72px; }
+.m-day .home-band-axis { margin-top: -15px; }
+
+/* Tabellen: der Name in der ersten Spalte ist der Einstieg – in Textgröße, Linie erst beim Zeigen */
+.data td:first-child > .link-btn { font-size: 1em; text-decoration: none; text-underline-offset: 3px; }
+.data td:first-child > .link-btn:hover, .data td:first-child > .link-btn:focus-visible { text-decoration: underline; }
+.data tbody tr:hover > td { background: color-mix(in srgb, var(--accent-soft) 45%, transparent); }
+.data td { font-variant-numeric: tabular-nums; }
+/* Abschnitts-Überschrift direkt nach dem Einleitungstext: etwas Luft */
+.view-head + h3, .view-intro + h3, main p.muted + h3 { margin-top: 18px; }

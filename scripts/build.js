@@ -164,6 +164,9 @@ const head = [
   brand.icon ? `<link rel="icon" href="${brand.icon}">` : '',
 ].filter(Boolean)
 html = html.replace('</head>', `${head.join('\n')}\n</head>`)
+// Ladebildschirm: das Logo der Marke gleich beim ersten Bild, nicht erst wenn config.json gelesen ist
+const bootLogo = brand.logoOnLight || brand.logo
+if (bootLogo) html = html.replace('<div class="boot boot-card loading">', `<div class="boot boot-card loading"><img class="boot-logo" src="${bootLogo.replace(/["<>&]/g, '')}" alt="${String(brand.name || '').replace(/["<>&]/g, '')}">`)
 await writeFile(join(dist, 'index.html'), html)
 await writeFile(join(dist, 'manifest.webmanifest'), `${JSON.stringify(manifestFor(appConfig), null, 2)}\n`)
 const listFiles = async (dir) => (await readdir(join(dist, dir), { withFileTypes: true }).catch(() => [])).flatMap((d) => (d.isFile() ? [`./${dir}/${d.name}`] : []))
