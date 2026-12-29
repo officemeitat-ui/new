@@ -344,6 +344,7 @@ function meit_hero_visuals() {
 		'cyber'     => __( 'Cyberversicherung: Fragebogen mit Ampel', 'meit' ),
 		'm365'      => __( 'Microsoft-365-Check: Einstellungen mit Ampel', 'meit' ),
 		'netz'      => __( 'Netzwerk- & WLAN-Check: Router, WLAN und Netzbereiche', 'meit' ),
+		'ring'      => __( 'Leistung: eigene Grafik im offenen Logo-Ring', 'meit' ),
 		'ki'        => __( 'KI im Betrieb: Was darf hinein?', 'meit' ),
 		'tools'    => __( 'Werkzeugkasten: alle kostenlosen Tools', 'meit' ),
 		'profil'   => __( 'Über uns: Visitenkarte mit Eckdaten', 'meit' ),
@@ -389,7 +390,9 @@ function meit_hero_visual_setting( $post, $context = 'default' ) {
 			'ratgeber'             => 'ratgeber',
 			'it-lexikon'           => 'lexikon',
 		);
-		$visual = isset( $by_slug[ $post->post_name ] ) ? $by_slug[ $post->post_name ] : '';
+		// Leistungsseiten: eigene Grafik im offenen Logo-Ring (inc/ringbild.php).
+		$ring   = meit_leistung_seiten();
+		$visual = ! empty( $ring[ $post->post_name ] ) ? 'ring' : ( isset( $by_slug[ $post->post_name ] ) ? $by_slug[ $post->post_name ] : '' );
 	}
 	return (string) apply_filters( 'meit_hero_visual', $visual, $post, $context );
 }
@@ -604,6 +607,10 @@ add_filter(
 		$class = isset( $block['attrs']['className'] ) ? (string) $block['attrs']['className'] : '';
 		if ( false === strpos( $class, 'meit-tip__photo' ) || is_admin() ) {
 			return $html;
+		}
+		$gross = meit_ist_leistung() ? meit_lp_portraet() : '';
+		if ( $gross ) {
+			return '<figure class="wp-block-image ' . esc_attr( $class ) . '" data-reveal="none">' . $gross . '</figure>';
 		}
 		$face = meit_face();
 		// data-reveal="none": keine Masken-Animation – sie würde den Ring um das Foto abschneiden.

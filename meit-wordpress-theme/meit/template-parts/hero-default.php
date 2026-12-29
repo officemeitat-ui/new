@@ -13,9 +13,11 @@ defined( 'ABSPATH' ) || exit;
 
 $has_image  = $hero['post'] && has_post_thumbnail( $hero['post'] );
 $is_photo   = $has_image && meit_hero_is_photo( $hero['post'] );
+$is_ring    = 'ring' === meit_hero_visual( $hero['post'], 'default' );
+$has_image  = $has_image && ! $is_ring; // Der Ring ersetzt das blasse Hintergrundbild.
 $has_visual = ! $is_photo && '' !== meit_hero_visual( $hero['post'], 'default' );
 ?>
-<section class="hero hero--default<?php echo $has_image ? ' has-image' : ''; ?><?php echo $is_photo ? ' has-photo' : ''; ?><?php echo $has_visual ? ' has-visual' : ''; ?>" data-hero>
+<section class="hero hero--default<?php echo $has_image ? ' has-image' : ''; ?><?php echo $is_photo ? ' has-photo' : ''; ?><?php echo $has_visual ? ' has-visual' : ''; ?><?php echo $is_ring ? ' hero--ring' : ''; ?>" data-hero>
 	<div class="hero__bg" data-zoom-scroll aria-hidden="true">
 		<?php if ( $has_image ) : ?>
 			<div class="hero__image">
@@ -32,11 +34,13 @@ $has_visual = ! $is_photo && '' !== meit_hero_visual( $hero['post'], 'default' )
 				);
 				?>
 			</div>
-		<?php else : ?>
+		<?php elseif ( ! $is_ring ) : ?>
 			<div class="hero__grid"></div>
 			<div class="hero__ring"><?php echo meit_logo_mark( 'hero__ring-svg' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 		<?php endif; ?>
-		<div class="hero__glow"></div>
+		<?php if ( ! $is_ring ) : ?>
+			<div class="hero__glow"></div>
+		<?php endif; ?>
 	</div>
 
 	<div class="hero__inner">

@@ -436,6 +436,10 @@ add_filter(
 		$count   = &$GLOBALS['meit_edit_count'];
 		$visible = ! empty( $parsed['blockName'] ) || '' !== trim( (string) ( isset( $parsed['innerHTML'] ) ? $parsed['innerHTML'] : '' ) );
 		$parsed['meitEditIndex'] = ( $visible && 0 === $count['depth'] ) ? $count['index']++ : -1;
+		// Auf Leistungsseiten sind die Blöcke bei der Ausgabe neu angeordnet: Dort zählt der gemerkte Platz im Editor.
+		if ( $parsed['meitEditIndex'] >= 0 && isset( $parsed['attrs']['meitLpIndex'] ) ) {
+			$parsed['meitEditIndex'] = (int) $parsed['attrs']['meitLpIndex'];
+		}
 		++$count['depth'];
 		return $parsed;
 	},

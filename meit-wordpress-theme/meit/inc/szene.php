@@ -975,7 +975,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$post = is_singular() ? get_queried_object() : null;
-		if ( $post instanceof WP_Post && has_block( 'meit/szene', $post ) ) {
+		if ( $post instanceof WP_Post && has_block( 'meit/szene', $post ) && ! meit_ist_leistung() ) {
 			wp_enqueue_style( 'meit-szene' );
 		}
 	},
@@ -1025,6 +1025,11 @@ function meit_render_szene( $a ) {
 	$eyebrow = '' !== $a['eyebrow'] ? $a['eyebrow'] : $s['eyebrow'];
 	$title   = '' !== $a['title'] ? $a['title'] : $s['title'];
 	$n       = count( $steps );
+
+	// Leistungsseiten zeigen die Schritte an einer Linie; die Grafik steht dort im Seitenkopf (inc/leistung.php).
+	if ( meit_ist_leistung() ) {
+		return meit_lp_ablauf( $key, $title, $steps, get_block_wrapper_attributes( array( 'class' => 'lp-ablauf' ) ) );
+	}
 
 	if ( ! is_admin() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
 		wp_enqueue_style( 'meit-szene' );
