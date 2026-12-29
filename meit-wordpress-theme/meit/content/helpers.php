@@ -812,7 +812,7 @@ function meit_b_stack( $cards ) {
 }
 
 /**
- * Leistungsliste groß mit Bildvorschau.
+ * Leistungsliste groß.
  *
  * @param string $slugs Slugs mit Komma (leer = Standard).
  */

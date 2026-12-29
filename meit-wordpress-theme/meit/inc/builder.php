@@ -529,7 +529,7 @@ function meit_render_karte( $atts ) {
 	return ob_get_clean();
 }
 
-/* ---------- Leistungen: Katalog und große Liste mit Bildvorschau ---------- */
+/* ---------- Leistungen: Katalog und große Liste ---------- */
 
 /**
  * Kurzinfo zu allen Leistungsseiten (Querverweise, Leistungsliste).
@@ -586,8 +586,7 @@ function meit_biglist_default() {
 }
 
 /**
- * Block „Leistungsliste groß“: große Zeilen, Bildvorschau folgt der Maus (Desktop),
- * kleines Vorschaubild am Handy.
+ * Block „Leistungsliste groß“: große Zeilen mit Nummer (Desktop) oder Symbol im Logo-Ring (Tablet, Handy).
  *
  * @param array $atts Attribute.
  * @return string
@@ -605,22 +604,14 @@ function meit_render_leistungsliste( $atts ) {
 		++$n;
 		$label = isset( $cat[ $slug ] ) ? $cat[ $slug ][0] : html_entity_decode( wp_strip_all_tags( get_the_title( $page ) ), ENT_QUOTES, 'UTF-8' );
 		$desc  = isset( $cat[ $slug ] ) ? $cat[ $slug ][2] : (string) get_post_meta( $page->ID, '_meit_meta_desc', true );
-		$big   = get_the_post_thumbnail_url( $page, 'medium_large' );
-		$thumb = get_the_post_thumbnail_url( $page, 'thumbnail' );
-		// Seiten ohne Beitragsbild (z. B. EDR mit Radar-Grafik) bekommen ein passendes Bild aus dem Theme.
-		$fallback = array(
-			'edr-mdr-soc'         => 'monitoring',
-			'it-sicherheitscheck' => 'risikoanalyse-matrix',
-		);
-		if ( ! $big && isset( $fallback[ $slug ] ) && function_exists( 'meit_media_id' ) && meit_media_id( $fallback[ $slug ] ) ) {
-			$big   = wp_get_attachment_image_url( meit_media_id( $fallback[ $slug ] ), 'medium_large' );
-			$thumb = wp_get_attachment_image_url( meit_media_id( $fallback[ $slug ] ), 'thumbnail' );
-		}
-		$rows .= '<a class="meit-biglist__row" href="' . esc_url( get_permalink( $page ) ) . '"' . ( $big ? ' data-img="' . esc_url( $big ) . '"' : '' ) . ' data-cursor="' . esc_attr__( 'Ansehen', 'meit' ) . '">'
+		// Symbol im offenen Logo-Ring statt Beitragsbild: sieht in jeder Zeile gleich aus, auch wenn Seiten kein Bild haben.
+		$icon = meit_icon( isset( $cat[ $slug ] ) ? $cat[ $slug ][1] : meit_page_icon( $page ) );
+		$icon = $icon ? $icon : meit_icon( 'layers' );
+		$rows .= '<a class="meit-biglist__row" href="' . esc_url( get_permalink( $page ) ) . '" data-cursor="' . esc_attr__( 'Ansehen', 'meit' ) . '">'
 			. '<span class="meit-biglist__num">' . esc_html( sprintf( '%02d', $n ) ) . '</span>'
 			. '<span class="meit-biglist__title">' . esc_html( $label ) . '</span>'
 			. '<span class="meit-biglist__desc">' . esc_html( $desc ) . '</span>'
-			. ( $thumb ? '<span class="meit-biglist__thumb"><img src="' . esc_url( $thumb ) . '" alt="" width="150" height="150" loading="lazy" decoding="async"></span>' : '<span class="meit-biglist__thumb"></span>' )
+			. '<span class="meit-biglist__thumb" aria-hidden="true"><svg class="meit-biglist__ring" viewBox="0 0 64 64" width="64" height="64" fill="none" focusable="false"><path d="M57.1 21.2A27.4 27.4 0 1 0 57.1 42.8"/></svg>' . $icon . '</span>'
 			. '<span class="meit-biglist__arrow" aria-hidden="true">' . meit_icon( 'arrow-right' ) . '</span>'
 			. '</a>';
 	}

@@ -165,7 +165,7 @@ function meit_render_baukasten() {
 		'meit/impressum'         => __( 'Impressum-Angaben', 'meit' ),
 		'meit/urheberrecht'      => __( 'Urheberrecht und Nutzungsrechte', 'meit' ),
 		'meit/datenschutz-technik' => __( 'Datenschutz: Technik dieser Website', 'meit' ),
-		'meit/leistungsliste'    => __( 'Leistungsliste mit Bildvorschau', 'meit' ),
+		'meit/leistungsliste'    => __( 'Leistungsliste groß', 'meit' ),
 		'meit/einzugsgebiet'     => __( 'Einzugsgebiet-Karte', 'meit' ),
 		'meit/ratgeber'          => __( 'Ratgeber-Artikel', 'meit' ),
 		'meit/sicherheitscheck'  => __( 'IT-Sicherheits-Check', 'meit' ),

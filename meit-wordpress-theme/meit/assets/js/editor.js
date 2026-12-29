@@ -289,7 +289,7 @@
 			});
 		});
 
-	dynamicBlock('meit/leistungsliste', 'Leistungsliste groß (mit Bildvorschau)', 'list-view',
+	dynamicBlock('meit/leistungsliste', 'Leistungsliste groß', 'list-view',
 		'Große Zeilen mit Nummer, Titel und Kurztext. Am Computer folgt ein Vorschaubild der Maus, am Handy steht ein kleines Bild daneben. Bilder = Beitragsbilder der Seiten.',
 		{ slugs: { type: 'string', default: '' } },
 		function (props) {

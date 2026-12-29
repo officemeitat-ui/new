@@ -260,7 +260,7 @@ add_action(
 				meit_b_ticker( 'Persönlich · Vorausschauend · Ehrlich · Aus Hallein', 'dark' ),
 			),
 			'leistungsliste'   => array(
-				__( 'Leistungsliste groß mit Bildvorschau', 'meit' ),
+				__( 'Leistungsliste groß', 'meit' ),
 				meit_b_section( array( meit_b_head( 'Unsere Leistungen', 'Alles aus einer Hand' ), meit_b_biglist() ), 'mist' ),
 			),
 			'horizontal'       => array(
