@@ -211,6 +211,9 @@ export function matchScore(place, object) {
   const p = parts(place.address)
   if (!p.words.length) return 0
   const hay = `${object.name || ''} ${object.short || ''} ${object.address || ''} ${object.city || ''}`
+  // anderer Ort: steht in der Adresse des Objekts ein Ort (nach Komma oder Postleitzahl) und nicht der Ort des Plans
+  const addr = `${object.address || ''} ${object.city || ''}`
+  if (place.town && /,\s*\p{L}|\d{4}\s+\p{L}/u.test(addr) && !norm(hay).includes(norm(place.town))) return 0
   const o = parts(hay)
   const street = p.words.filter((w) => o.words.some((x) => x === w || (w.length > 5 && (x.startsWith(w) || w.startsWith(x)))))
   if (street.length < Math.min(1, p.words.length)) return 0

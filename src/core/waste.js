@@ -8,9 +8,13 @@
 // entsteht ein eigener kurzer Einsatz, den die Automatik besetzt.
 //
 // object.waste = {
-//   streams: [{ id, type: 'Restmüll', recurrence: { type: 'weekly', weekdays, everyWeeks, anchor } | { type: 'dates', dates: [] } | monthly }],
+//   streams: [{ id, type: 'Restmüll', recurrence: { type: 'weekly', weekdays, everyWeeks, anchor } | { type: 'dates', dates: [] } | monthly,
+//              moves?: { Abholtag: { out?: Datum, back?: Datum | '' } },   // abweichende Gänge laut Abfuhrplan ('' = nicht rein)
+//              source?: Adresse im Abfuhrplan (core/abfuhrplan.js) }],
 //   outWhen: 'vortag' | 'abholtag',   // rausstellen am Vorabend oder in der Früh
-//   bringBack: true,                   // am Abholtag wieder reinstellen
+//   bringBack: true,                   // nach der Abholung wieder reinstellen
+//   backWhen: 'abholtag' | 'folgetag', // zurück am Abholtag oder am Tag danach (Abfuhrplan der Gemeinde)
+//   place: '',                         // Müllort: wo die Tonnen stehen (z. B. Müllraum Hof)
 //   minutes: 10,                       // Dauer je Gang
 //   responsible: employeeId?,          // für eigene Einsätze (sonst Stammkraft des Objekts)
 //   note: ''                           // z. B. „Müllraum im Hof, Schlüssel 3“
@@ -20,7 +24,7 @@ import { addDays, dayIndex, daysInMonth, eachDay, formatDate, formatTime, isoWee
 import { nextWorkday, taskOccursOn } from './recurrence.js'
 import { fitsAvailability } from './rules.js'
 
-export const WASTE_TYPES = ['Restmüll', 'Biomüll', 'Altpapier', 'Leichtverpackung', 'Glas', 'Metall', 'Sperrmüll', 'Sonstiges']
+export const WASTE_TYPES = ['Restmüll', 'Biomüll', 'Altpapier', 'Leichtverpackung', 'Glas', 'Metall', 'Sondermüll', 'Sperrmüll', 'Sonstiges']
 const TYPE_PATTERNS = [
   [/rest/i, 'Restmüll'],
   [/bio|kompost|grünschnitt/i, 'Biomüll'],
@@ -28,6 +32,7 @@ const TYPE_PATTERNS = [
   [/gelb|leichtverpack|plastik|kunststoff|verpackung|lvp/i, 'Leichtverpackung'],
   [/glas/i, 'Glas'],
   [/metall|dose/i, 'Metall'],
+  [/sonder|problemstoff|gefährlich/i, 'Sondermüll'],
   [/sperr/i, 'Sperrmüll'],
 ]
 export const detectWasteType = (text) => TYPE_PATTERNS.find(([re]) => re.test(text || ''))?.[1] || 'Sonstiges'
@@ -80,7 +85,7 @@ export function wasteSummary(object, today, holidays) {
   const next = collectionDays(object, today, addDays(today, 62), holidays)[0]
   return [
     object.waste.streams.map(streamText).join(' · '),
-    `raus ${s.outWhen === 'abholtag' ? 'in der Früh' : 'am Vorabend'}${s.bringBack ? ', rein am Abholtag' : ''}`,
+    movesText(s),
     next ? `nächste Abfuhr ${formatDate(next.date)}: ${next.types.join(', ')}` : '',
   ]
     .filter(Boolean)
@@ -137,16 +142,36 @@ export function expiringCalendars(objects = [], today, { lead = 42, back = 180, 
   return out.sort((a, b) => a.last.localeCompare(b.last) || String(a.object.name || '').localeCompare(String(b.object.name || ''), 'de'))
 }
 
-/** Gänge (raus/rein) aller Objekte, deren Tag im Zeitraum liegt. */
+/** „raus am Vorabend, zurück am Abholtag“ für Karte und Zusammenfassung. */
+export const movesText = (s) => `raus ${s.outWhen === 'abholtag' ? 'in der Früh' : 'am Vorabend'}${s.bringBack ? `, rein ${s.backWhen === 'folgetag' ? 'am Tag danach' : 'am Abholtag'}` : ''}`
+
+/**
+ * Gänge (raus/rein) aller Objekte, deren Tag im Zeitraum liegt. Raus am Vorabend oder in der Früh, zurück am
+ * Abholtag oder am Tag danach; ein Abfuhrplan kann je Termin und Tonne abweichen (moves). Tonnen mit demselben Gang
+ * am selben Tag sind ein Gang.
+ */
 export function wasteDuties(objects, from, to, holidays) {
   const duties = []
   for (const object of objects) {
-    if (!object.waste?.streams?.length) continue
+    const streams = object.waste?.streams || []
+    if (!streams.length) continue
     const s = wasteSettings(object)
-    for (const day of collectionDays(object, from, addDays(to, 1), holidays)) {
-      const out = { objectId: object.id, action: 'out', window: s.outWhen === 'abholtag' ? 'out-abholtag' : 'out-vortag', date: s.outWhen === 'abholtag' ? day.date : addDays(day.date, -1), collection: day.date, types: day.types, minutes: s.minutes }
-      if (out.date >= from && out.date <= to) duties.push(out)
-      if (s.bringBack && day.date <= to) duties.push({ objectId: object.id, action: 'in', window: 'in', date: day.date, collection: day.date, types: day.types, minutes: s.minutes })
+    for (const day of collectionDays(object, addDays(from, -3), addDays(to, 4), holidays)) {
+      const gaenge = new Map()
+      const add = (action, date, type) => {
+        if (!date || date < from || date > to) return
+        const window = action === 'in' ? 'in' : date === day.date ? 'out-abholtag' : 'out-vortag'
+        const k = `${action}|${date}`
+        const g = gaenge.get(k) || { objectId: object.id, action, window, date, collection: day.date, types: [], minutes: s.minutes }
+        g.types.push(type)
+        gaenge.set(k, g)
+      }
+      for (const type of day.types) {
+        const mv = streams.find((x) => x.type === type && x.moves?.[day.date] && streamOccursOn(x, day.date))?.moves[day.date] || {}
+        add('out', mv.out !== undefined ? mv.out : s.outWhen === 'abholtag' ? day.date : addDays(day.date, -1), type)
+        if (s.bringBack || mv.back) add('in', mv.back !== undefined ? mv.back : s.backWhen === 'folgetag' ? addDays(day.date, 1) : day.date, type)
+      }
+      duties.push(...gaenge.values())
     }
   }
   return duties

@@ -3889,3 +3889,14 @@ table.data.wzp-geraete { min-width: 0; }
 .nd-numbers a { text-decoration: none; }
 .nf-contact { padding: 6px 0; border-bottom: 1px dashed var(--line); }
 @media (max-width: 600px) { .akte-hit { grid-template-columns: 1fr; } .akte-hit .akte-badges { grid-column: 1; grid-row: auto; justify-content: flex-start; } }
+
+/* Müllplan: Abfuhrplan der Gemeinde (ui/waste-form.js, views/waste.js) */
+.waste-plan { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
+.waste-plan h4 { margin: 0 0 8px; }
+.waste-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 4px 0; }
+.waste-pick .check { min-width: 9.5em; }
+.waste-pick select { max-width: 100%; }
+.waste-who-line { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.waste-plans { margin: 0 0 14px; }
+.waste-plan-list { margin: 8px 0; padding-left: 1.2em; }
+.ap-map select { max-width: 16em; }

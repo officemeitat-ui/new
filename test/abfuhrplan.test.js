@@ -129,3 +129,24 @@ test('Abfuhrplan: Ort wählen, Tonnen anhaken (neue Liegenschaft)', () => {
   assert.equal(suggestVariant(variants, neu), 'k2')
   assert.equal(suggestVariant(variants, { address: 'Neue Gasse 1' }), 'k1')
 })
+
+test('Abfuhrplan im Objekt: zurück am Tag danach, abweichende Gänge, Sondermüll', async () => {
+  const { wasteDuties } = await import('../src/core/waste.js')
+  const holidays = new Map()
+  const store = storePlan(emptyStore(), readPlanFile(FILE), { id: 'p1' })
+  const key = placeKey('Bergheim', 'Markt 10–12')
+  const { waste } = applyPicks({}, store, picksOfPlace(store.places[key]), { newId: ids() })
+  assert.equal(waste.backWhen, 'folgetag')
+  const object = { id: 'o1', waste: { ...waste, bringBack: true } }
+  // Abholung Mi 10.02.: raus laut Plan schon am Mo 08.02. (Abend), zurück am Do 11.02.
+  const d = wasteDuties([object], '2027-02-07', '2027-02-14', holidays)
+  assert.deepEqual(d.map((x) => [x.action, x.date, x.window, x.collection]), [['out', '2027-02-08', 'out-vortag', '2027-02-10'], ['in', '2027-02-11', 'in', '2027-02-10']])
+  // „nicht zurück“ ('') an einem Termin: kein Gang rein
+  object.waste.streams[0].moves['2027-02-10'].back = ''
+  assert.deepEqual(wasteDuties([object], '2027-02-07', '2027-02-14', holidays).map((x) => x.action), ['out'])
+  // Ohne Abweichung gilt wie bisher: raus am Vorabend, rein am Abholtag
+  const plain = { id: 'o2', waste: { bringBack: true, streams: [{ type: 'Restmüll', recurrence: { type: 'dates', dates: ['2027-02-10'] } }, { type: 'Biomüll', recurrence: { type: 'dates', dates: ['2027-02-10'] } }] } }
+  const p = wasteDuties([plain], '2027-02-07', '2027-02-14', holidays)
+  assert.deepEqual(p.map((x) => [x.action, x.date, x.types.join('+')]), [['out', '2027-02-09', 'Restmüll+Biomüll'], ['in', '2027-02-10', 'Restmüll+Biomüll']])
+  assert.equal(wasteType('Problemstoffe'), 'Sondermüll')
+})

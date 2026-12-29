@@ -99,6 +99,7 @@ export const NEU_DATEIEN = {
   'objektordner/objektordner.json': { '*': 'objekte' },
   'schaeden/schaeden.json': { '*': 'qualitaet' },
   'notdienst/notdienst.json': { '*': 'qualitaet' },
+  'muellplan/abfuhrplaene.json': { '*': 'objekte' },
   'subunternehmer/subunternehmer.json': { '*': 'kunden' },
   'chat/chat.json': { '*': 'kommunikation' },
 }

@@ -5694,6 +5694,17 @@ export const TOPICS = [
     tips: ['Codes, PINs und Passwörter gehören nicht hinein. Die Prüffristen der Anlagen stehen unter „Anlagen & Prüffristen“.'],
     related: ['notdienst'],
   },
+  {
+    id: 'abfuhrplan-gemeinde',
+    section: 'einsatz',
+    view: 'waste',
+    title: 'Abfuhrplan der Gemeinde einlesen und Objekten zuweisen',
+    q: ['abfuhrplan einlesen', 'müllplan hochladen', 'abfuhrtermine gemeinde', 'tonnen anhaken', 'müllplan neues objekt', 'wer stellt die tonnen raus', 'müllort'],
+    answer: 'Den Abfuhrplan eines Orts liest du einmal ein und weist jede Adresse einem Objekt zu. Die Termine kommen in den Müllplan des Objekts, auch Abweichungen (raus schon am Freitag, zurück am Tag danach). Bei einem neuen Objekt wählst du den Ort und hakst die Tonnen an. Dort legst du auch fest, wer die Tonnen rausstellt.',
+    steps: ['Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Müllplan“ öffnen.', '„Abfuhrplan einlesen“ drücken und die Datei wählen.', 'Je Adresse das Objekt prüfen, dann „Übernehmen“.', 'Beim neuen Objekt im Bereich „Müllplan“ den Ort wählen, Tonnen anhaken und „Termine übernehmen“.', '„Wer stellt die Tonnen raus und zurück?“ und den Müllort eintragen, dann speichern.'],
+    tips: ['Kommt der Plan fürs nächste Jahr, einfach wieder einlesen: alle zugewiesenen Objekte bekommen die neuen Termine.'],
+    related: ['notdienst'],
+  },
 ]
 
 export const GLOSSARY = [
