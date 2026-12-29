@@ -2004,8 +2004,9 @@ tr.muted td { color: var(--muted); }
 :root[data-look='modern'] .section-head h2 { font-size: 1.45rem; font-weight: 700; }
 :root[data-look='modern'] .stat .value, :root[data-look='modern'] .kpi-tile-value { letter-spacing: -0.02em; }
 
-/* Seitenleiste in Cleanos-Nachtblau: helle Schrift, ruhige Symbole, die offene Seite mit grüner Kante (Logo-Grün) */
-:root[data-look='modern'] {
+/* Cleanos-Farbschemata im Aussehen „Modern“: Seitenleiste (und am Handy die Kopfzeile) in Nachtblau, helle Schrift,
+   ruhige Symbole, die offene Seite mit grüner Kante (Logo-Grün). Andere Farbschemata und „Schlicht“ bleiben wie sie sind. */
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) {
   --sb-bg: var(--brand-night, #0e2433);
   --sb-fg: #e9f0f6;
   --sb-muted: #a3b8ca;
@@ -2015,37 +2016,55 @@ tr.muted td { color: var(--muted); }
   --sb-active-fg: #ffffff;
   --sb-marker: var(--brand-accent, #9cc654);
 }
-:root[data-look='modern'] .sidebar { border-right-color: transparent; color-scheme: dark; }
-:root[data-look='modern'] .sb-brand .brand-logo { height: 40px; padding: 3px 6px; border-radius: 10px; background: #ffffff; box-sizing: content-box; }
-:root[data-look='modern'] .sb-brand .brand-logo + .sb-app { border-left: 0; padding-left: 2px; }
-:root[data-look='modern'] .sb-app strong { color: #ffffff; }
-:root[data-look='modern'] .sb-nav .sb-item { border-radius: 8px; transition: background-color 0.12s, color 0.12s; }
-:root[data-look='modern'] .sb-nav .sb-item svg { color: var(--sb-muted); }
-:root[data-look='modern'] .sb-nav .sb-item:hover svg { color: var(--sb-fg); }
-:root[data-look='modern'] .sb-nav .sb-item[aria-current='page'] { background: var(--sb-active-bg); color: var(--sb-active-fg); font-weight: 650; box-shadow: inset 3px 0 0 var(--sb-marker); }
-:root[data-look='modern'] .sb-nav .sb-item[aria-current='page'] svg { color: var(--brand-accent, #9cc654); }
-:root[data-look='modern'] .sb-group-label { color: var(--sb-muted); letter-spacing: 0.01em; }
-:root[data-look='modern'] .sb-group[data-section] > .sb-group-head .sb-group-label { color: var(--sb-fg); font-size: 0.9rem; font-weight: 650; letter-spacing: 0; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar { border-right-color: transparent; color-scheme: dark; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-brand .brand-logo { height: 40px; padding: 3px 6px; border-radius: 10px; background: #ffffff; box-sizing: content-box; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-brand .brand-logo + .sb-app { border-left: 0; padding-left: 2px; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-app strong { color: #ffffff; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-nav .sb-item { border-radius: 8px; transition: background-color 0.12s, color 0.12s; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-nav .sb-item svg { color: var(--sb-muted); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-nav .sb-item:hover svg { color: var(--sb-fg); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-nav .sb-item[aria-current='page'] { background: var(--sb-active-bg); color: var(--sb-active-fg); font-weight: 650; box-shadow: inset 3px 0 0 var(--sb-marker); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-nav .sb-item[aria-current='page'] svg { color: var(--brand-accent, #9cc654); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-group-label { color: var(--sb-muted); letter-spacing: 0.01em; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-group[data-section] > .sb-group-head .sb-group-label { color: var(--sb-fg); font-size: 0.9rem; font-weight: 650; letter-spacing: 0; }
 @media (min-width: 1181px) { :root[data-look='modern'] { --sb-w: 256px; } }
-@media (min-width: 701px) and (max-width: 1180px) { :root[data-look='modern'] .sb-brand .brand-logo { height: auto; width: auto; max-width: 42px; max-height: 30px; padding: 3px; object-fit: contain; border-radius: 8px; } }
-:root[data-look='modern'] .sb-group-head:hover .sb-group-label { color: var(--sb-fg); }
-:root[data-look='modern'] .sb-sub-head { color: var(--sb-fg); }
-:root[data-look='modern'] .sb-sub-items { border-left-color: rgb(255 255 255 / 0.14); }
-:root[data-look='modern'] .sb-jump { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.14); color: var(--sb-muted); }
-:root[data-look='modern'] .sb-jump:hover { background: rgb(255 255 255 / 0.1); color: var(--sb-fg); }
-:root[data-look='modern'] .sb-jump kbd { border-color: rgb(255 255 255 / 0.2); color: var(--sb-muted); }
-:root[data-look='modern'] .sidebar .flag.count { background: rgb(255 255 255 / 0.13); color: #ffffff; }
-:root[data-look='modern'] .sidebar .sb-item[aria-current='page'] .flag.count { background: var(--brand-accent, #9cc654); color: var(--brand-night, #0e2433); }
-:root[data-look='modern'] .sidebar .flag.sub { background: rgb(255 255 255 / 0.13); color: #ffffff; }
-:root[data-look='modern'] .sidebar .flag.info { background: rgb(255 255 255 / 0.13); color: #ffffff; }
-:root[data-look='modern'] .sb-pinned .sb-group-label, :root[data-look='modern'] .sb-pin[aria-pressed='true'] { color: #f0c060; }
-:root[data-look='modern'] .sb-foot { border-top-color: rgb(255 255 255 / 0.12); color: var(--sb-muted); }
-:root[data-look='modern'] .sidebar { --ok: #9cc654; --warn: #f0c060; }
-:root[data-look='modern'] .sidebar .err-text { color: #ff9aa0; }
-:root[data-look='modern'] .sidebar .flag.warning { color: var(--brand-night, #0e2433); }
-:root[data-look='modern'] .sb-tools .btn { background: transparent; color: var(--sb-fg); border-color: rgb(255 255 255 / 0.22); box-shadow: none; }
-:root[data-look='modern'] .sb-tools .btn:hover { background: rgb(255 255 255 / 0.1); }
-:root[data-look='modern'] .sidebar :focus-visible { outline: 2px solid var(--brand-accent, #9cc654); outline-offset: 1px; }
+@media (min-width: 701px) and (max-width: 1180px) { :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-brand .brand-logo { height: auto; width: auto; max-width: 42px; max-height: 30px; padding: 3px; object-fit: contain; border-radius: 8px; } }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-group-head:hover .sb-group-label { color: var(--sb-fg); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-sub-head { color: var(--sb-fg); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-sub-items { border-left-color: rgb(255 255 255 / 0.14); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-jump { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.14); color: var(--sb-muted); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-jump:hover { background: rgb(255 255 255 / 0.1); color: var(--sb-fg); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-jump kbd { border-color: rgb(255 255 255 / 0.2); color: var(--sb-muted); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar .flag.count { background: rgb(255 255 255 / 0.13); color: #ffffff; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar .sb-item[aria-current='page'] .flag.count { background: var(--brand-accent, #9cc654); color: var(--brand-night, #0e2433); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar .flag.sub { background: rgb(255 255 255 / 0.13); color: #ffffff; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar .flag.info { background: rgb(255 255 255 / 0.13); color: #ffffff; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-pinned .sb-group-label, :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-pin[aria-pressed='true'] { color: #f0c060; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-foot { border-top-color: rgb(255 255 255 / 0.12); color: var(--sb-muted); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar { --ok: #9cc654; --warn: #f0c060; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar .err-text { color: #ff9aa0; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar .flag.warning { color: var(--brand-night, #0e2433); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-tools .btn { background: transparent; color: var(--sb-fg); border-color: rgb(255 255 255 / 0.22); box-shadow: none; }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sb-tools .btn:hover { background: rgb(255 255 255 / 0.1); }
+:root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .sidebar :focus-visible { outline: 2px solid var(--brand-accent, #9cc654); outline-offset: 1px; }
+
+/* Handy: Kopfzeile in Nachtblau wie die Seitenleiste; --m-head-bg färbt auch die Statusleiste (theme.js) */
+@media (max-width: 700px) {
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) { --m-head-bg: #0e2433; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar { background: var(--brand-night, #0e2433); border-bottom-color: transparent; color: #ffffff; color-scheme: dark; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) body::before { background: var(--brand-night, #0e2433); }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .brand-logo { height: 34px !important; padding: 3px 6px; border-radius: 10px; background: #ffffff; box-sizing: content-box; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .kw, :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .kw.link-btn { color: #ffffff; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .kw small { color: #b9cad8; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .kw small.kw-status.ok { color: #9cc654; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .kw small.kw-status.warning { color: #f0c060; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .btn { background: rgb(255 255 255 / 0.08); border-color: rgb(255 255 255 / 0.22); color: #ffffff; box-shadow: none; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .btn:hover { background: rgb(255 255 255 / 0.14); color: #ffffff; border-color: rgb(255 255 255 / 0.3); }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar .m-cleo { border-color: transparent; }
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .m-topbar :focus-visible { outline: 2px solid var(--brand-accent, #9cc654); outline-offset: 2px; }
+  /* Plus-Knopf unten in Logo-Grün */
+  :root[data-look='modern']:is([data-skin='cleanos'], [data-skin='cleanos-nacht']) .bn-plus { background: var(--brand-accent, #9cc654); color: var(--brand-night, #0e2433); }
+}
 
 /* Knöpfe: Hauptknopf vollflächig, sonst weiß mit Linie; Druck spürbar, kein Leuchten */
 :root[data-look='modern'] .btn { transition: background-color 0.12s, border-color 0.12s, color 0.12s, box-shadow 0.12s; }

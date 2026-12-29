@@ -60,7 +60,10 @@ export function applyTheme(prefs, brand, root = document.documentElement) {
   root.dataset.look = sober(t.skin) ? 'schlicht' : t.look
   const theme = themeList(brand).find((x) => x.id === t.skin)
   const meta = document.querySelector('meta[name="theme-color"]') || document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }))
-  meta.content = darkNow(t.mode) ? theme?.dark || '#0e141b' : theme?.preview?.header || '#ffffff'
+  // Handy: färbt das Schema die Kopfzeile (--m-head-bg, z. B. Nachtblau), dann die Statusleiste gleich
+  const narrow = globalThis.matchMedia?.('(max-width: 700px)').matches
+  const head = narrow && typeof getComputedStyle === 'function' ? getComputedStyle(root).getPropertyValue('--m-head-bg').trim() : ''
+  meta.content = darkNow(t.mode) ? theme?.dark || '#0e141b' : head || theme?.preview?.header || '#ffffff'
   return t
 }
 
