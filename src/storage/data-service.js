@@ -163,6 +163,8 @@ export const MODULE_DOCS = {
   objektordner: { path: 'objektordner/objektordner.json', empty: () => ({ schema: 1, files: [], notes: {} }) },
   // Schadensfälle (core/schaeden.js): Schaden beim Kunden, Versicherungsfall, Kosten (Fotos und Belege unter schaeden/dateien/)
   schaeden: { path: 'schaeden/schaeden.json', empty: () => ({ schema: 1, cases: [], settings: {} }) },
+  // Notdienstprotokoll (core/notdienst.js): Notrufe der Liegenschaftsbetreuung mit Anruf, Ankunft, Maßnahmen
+  notdienst: { path: 'notdienst/notdienst.json', empty: () => ({ schema: 1, entries: [], settings: {} }) },
   // Subunternehmer (core/subunternehmer.js): Firmen, Nachweise mit Ablauf, Einsätze (Nachweise unter subunternehmer/nachweise/)
   subunternehmer: { path: 'subunternehmer/subunternehmer.json', empty: () => ({ schema: 1, companies: [], settings: {} }) },
   // Interner Chat je Objekt bzw. Thema (core/chat.js): alle Rollen mit App-Ordner lesen und schreiben
@@ -326,6 +328,7 @@ export function dataRights(access) {
     ['formulare/', () => sees('formulare'), () => edits('formulare')],
     ['objektordner/', () => sees('objektordner'), () => edits('objektordner')],
     ['schaeden/', () => sees('schaeden'), () => edits('schaeden')],
+    ['notdienst/', () => sees('notdienst'), () => edits('notdienst')],
     ['subunternehmer/', () => sees('subunternehmer'), () => edits('subunternehmer')],
     // Interner Chat: wie das Postfach der Konten jede Rolle mit App-Ordner (lesen und schreiben); nichts Vertrauliches
     ['chat/', () => appRole(), () => appRole()],
@@ -377,6 +380,7 @@ export const FOLDERS = [
   ['formulare', 'Formulare & Protokolle: Vorlagen, ausgefüllte Formulare, Fotos', MODULE_DOCS.formulare.path],
   ['objektordner', 'Objektordner: Dokumente und Angaben je Objekt', MODULE_DOCS.objektordner.path],
   ['schaeden', 'Schadensfälle: Schäden beim Kunden, Versicherungsfall, Fotos und Belege', MODULE_DOCS.schaeden.path],
+  ['notdienst', 'Notdienstprotokoll: Notrufe der Liegenschaftsbetreuung (Anruf, Ankunft, Maßnahmen)', MODULE_DOCS.notdienst.path],
   ['subunternehmer', 'Subunternehmer: Firmen, Nachweise, Einsätze', MODULE_DOCS.subunternehmer.path],
   ['chat', 'Interner Chat je Objekt bzw. Thema (alle Rollen mit App-Ordner)', MODULE_DOCS.chat.path],
 ]

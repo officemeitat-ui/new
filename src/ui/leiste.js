@@ -150,12 +150,19 @@ export function storeChoice(store, key, list, defaults) {
  * nach dem Zeichnen), damit bei 390 px Breite mit fünf Knöpfen nichts umbricht oder abgeschnitten wird.
  */
 export const SHORT_LABELS = {
+  objektplanung: 'Planung',
   nachhaltigkeit: 'Umwelt',
   'wz-pruefen': 'WZ prüfen',
   empfehlungen: 'Empfehlung',
   ausschreibungen: 'Vergaben',
   subunternehmer: 'Firmen',
   schaeden: 'Schäden',
+  notdienst: 'Notdienst',
+  'ur-kontakte': 'Kontakte',
+  'ur-zutritt': 'Zutritt',
+  'ur-leistung': 'Leistungen',
+  'ur-intervall': 'Intervall',
+  'lb-intervall': 'Intervall',
   objektordner: 'Ordner',
   automationen: 'Regeln',
   aenderungen: 'Protokoll',
@@ -204,7 +211,7 @@ export const SHORT_LABELS = {
 }
 /** Diese behalten ihren kurzen Namen immer (so kennt man die Leiste seit jeher). */
 const ALWAYS_SHORT = new Set(['week', 'coverage', 'sheet'])
-export const SECTION_SHORT = { planung: 'Planung', objekte: 'Objekte', matten: 'Matten', winter: 'Winter', betrieb: 'Material', finanzen: 'Finanzen', verwaltung: 'System' }
+export const SECTION_SHORT = { planung: 'Planung', objekte: 'Objekte', personal: 'Mitarbeiter', facility: 'Facility', unternehmen: 'Unternehmen', matten: 'Matten', winter: 'Winter', betrieb: 'Ausstattung', finanzen: 'Finanzen', verwaltung: 'Einstellung' }
 
 const firstPart = (label) => String(label || '').split(/\s+(?:&|und|–)\s+|\s*\(/)[0]
 const pair = (text, short) => ({ text, short: short && short !== text ? short : null })

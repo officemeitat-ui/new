@@ -118,40 +118,96 @@ export const VIEW_GROUPS = [
  * bestimmt: eine Ansicht kann z. B. zur Einsatzplanung gehören (Rechte), im Menü aber unter
  * „Objektservice“ stehen. Eigene Ansichten geben `section` bei registerView mit.
  */
-// Zwölf Bereiche (Übersicht, Einsatzplanung, Personal, Lohn, Objektservice, Mattenservice, Winterdienst, Betriebsmittel,
-// Finanzen, Vertrieb, Cleo KI, System). Die Kennung „verwaltung“ heißt im Menü „System“ (ältere Einstellungen bleiben).
+// Hauptpunkte im Menü: Objekte (mit Planung und den Unterpunkten Unterhaltsreinigung und Liegenschaftsbetreuung),
+// Mitarbeiter, Facility Service, Unternehmen; oben die Übersicht mit Cleo. Die übrigen Kennungen bleiben für ältere
+// Einstellungen und Ansichten ohne festen Platz: sie stehen als zugeklappter Unterpunkt in ihrem Hauptpunkt
+// (SECTION_MERGE). Die Kennung „personal“ heißt im Menü „Mitarbeiter“, „verwaltung“ heißt „Einstellungen“.
 export const NAV_SECTIONS = [
   ['start', ''],
-  ['planung', 'Einsatzplanung'],
-  ['personal', 'Personal'],
+  ['objekte', 'Objekte'],
+  ['personal', 'Mitarbeiter'],
+  ['facility', 'Facility Service'],
+  ['unternehmen', 'Unternehmen'],
+  // eingegliedert (Unterpunkte)
+  ['planung', 'Planung'],
   ['lohn', 'Lohn'],
-  ['objekte', 'Objektservice'],
   ['matten', 'Mattenservice'],
   ['winter', 'Winterdienst'],
-  ['betrieb', 'Betriebsmittel'],
+  ['betrieb', 'Ausstattung'],
   ['finanzen', 'Finanzen'],
   ['vertrieb', 'Vertrieb'],
   ['ki', 'Cleo KI'],
-  ['verwaltung', 'System'],
+  ['verwaltung', 'Einstellungen'],
 ]
+// eingegliederter Bereich → Hauptpunkt (Unterpunkt dort, zugeklappt). sectionOf bleibt der eigene Bereich.
+export const SECTION_MERGE = { planung: 'objekte', winter: 'objekte', lohn: 'personal', matten: 'facility', finanzen: 'unternehmen', vertrieb: 'unternehmen', betrieb: 'unternehmen', verwaltung: 'unternehmen', ki: 'start' }
+export const topSection = (id) => SECTION_MERGE[id] || id
 // frühere Abschnitte eigener Ansichten (section bei registerView) → heutiger Bereich
 const OLD_SECTIONS = { einsatz: 'planung' }
 const SECTION_OF_GROUP = { start: 'start', plan: 'planung', service: 'objekte', lager: 'betrieb', fuhrpark: 'betrieb', auswertung: 'finanzen', stamm: 'verwaltung' }
 // Reihenfolge im Menü (was man täglich braucht, zuerst); nicht genannte Ansichten kommen ans Ende ihres Abschnitts
 const NAV_ORDER = {
   start: ['home', 'kennzahlen', 'aufgaben', 'mit-postfach'],
-  planung: ['week', 'timeline', 'termine', 'coverage', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'waste'],
-  personal: ['staff', 'absences', 'bewerber', 'eintritt', 'akte', 'unterweisungen', 'mitteilungen', 'arbeitsschutz', 'akademie', 'subunternehmer'],
+  objekte: [
+    'sites', 'objektplanung', 'week', 'coverage', 'termine',
+    // Kunde Unterhaltsreinigung
+    'ur-kontakte', 'ur-zutritt', 'ur-leistung', 'ur-intervall', 'reklamationen', 'qualitaet', 'kontrolle', 'zufriedenheit',
+    // Kunde Liegenschaftsbetreuung
+    'lb-intervall', 'notdienst', 'zaehler', 'wz-pruefen', 'anlagen', 'wetter', 'waste', 'schluessel', 'schaeden',
+    // Weitere
+    'timeline', 'objects', 'assign', 'report', 'zeiten', 'sheet', 'due', 'nachweis', 'kundenbereich', 'formulare', 'objektordner', 'objektmappe',
+  ],
+  personal: ['staff', 'absences', 'bewerber', 'mitteilungen', 'eintritt', 'akte', 'unterweisungen', 'arbeitsschutz', 'akademie', 'subunternehmer'],
   lohn: ['payroll', 'overtime', 'oesterreich'],
-  objekte: ['sites', 'reklamationen', 'nachweis', 'kundenbereich', 'zufriedenheit', 'schluessel', 'anlagen', 'regie', 'qualitaet', 'formulare', 'objektordner', 'schaeden', 'zaehler', 'wz-pruefen', 'kontrolle', 'objektmappe'],
-  matten: ['mw-uebersicht', 'mw-liegeplaetze', 'mw-kalender', 'mw-planung', 'mw-touren', 'mw-lieferscheine', 'mw-bestand', 'matten'],
-  winter: ['wetter'],
+  facility: ['mw-uebersicht', 'mw-touren', 'mw-liegeplaetze', 'mw-lieferscheine', 'mw-kalender', 'mw-planung', 'mw-bestand', 'matten', 'regie'],
+  unternehmen: ['fakturierung', 'einkauf', 'kassenbuch', 'controlling', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'rentabilitaet'],
   betrieb: ['material', 'geraete', 'fahrzeuge', 'nachhaltigkeit'],
-  finanzen: ['fakturierung', 'einkauf', 'kassenbuch', 'umsatzsteuer', 'liquiditaet', 'kalkulation', 'controlling', 'rentabilitaet'],
   vertrieb: ['vertrieb', 'empfehlungen', 'ausschreibungen'],
   ki: ['assistenz', 'automationen', 'chat', 'posteingang', 'anleitung'],
   verwaltung: ['rules', 'berechtigungen', 'aenderungen', 'datenschutz', 'system', 'sicherung', 'neustart'],
 }
+// Menü kurz halten: je Hauptpunkt vorne das Wichtigste (NAV_MAIN), dann benannte Unterpunkte (NAV_GROUPS) und
+// eingegliederte Bereiche (zugeklappt), alles Übrige unter „Weitere“ (zugeklappt). Ohne Eintrag in NAV_MAIN steht alles
+// vorne. Sieht eine Rolle nur wenige Ansichten (höchstens 5) oder bliebe unter „Weitere“ nur eine, gibt es kein „Weitere“.
+export const NAV_MAIN = {
+  objekte: ['sites', 'objektplanung', 'week', 'coverage', 'termine'],
+  personal: ['staff', 'absences', 'bewerber', 'mitteilungen'],
+  facility: ['mw-uebersicht', 'mw-touren', 'mw-liegeplaetze', 'mw-lieferscheine', 'regie'],
+  unternehmen: ['fakturierung', 'einkauf', 'kassenbuch', 'controlling'],
+  ki: ['assistenz', 'chat', 'anleitung'],
+}
+export const NAV_GROUPS = {
+  objekte: [
+    { id: 'unterhalt', label: 'Unterhaltsreinigung', fold: true, views: ['ur-kontakte', 'ur-zutritt', 'ur-leistung', 'ur-intervall', 'reklamationen', 'qualitaet', 'kontrolle', 'zufriedenheit'] },
+    { id: 'liegenschaft', label: 'Liegenschaftsbetreuung', fold: true, views: ['lb-intervall', 'notdienst', 'zaehler', 'wz-pruefen', 'anlagen', 'wetter', 'waste', 'schluessel', 'schaeden'] },
+  ],
+}
+export const MORE_LABEL = 'Weitere'
+
+/** Teile eines Bereichs im Menü: [{ id ('' = vorne), label, views, fold (zugeklappt, solange nicht geöffnet) }]. */
+export function sectionParts(sectionId, views) {
+  const groups = (NAV_GROUPS[sectionId] || []).map((g) => ({ id: g.id, label: g.label, views: views.filter((v) => g.views.includes(v.id)).sort((x, y) => g.views.indexOf(x.id) - g.views.indexOf(y.id)), fold: !!g.fold })).filter((g) => g.views.length)
+  const grouped = new Set(groups.flatMap((g) => g.views.map((v) => v.id)))
+  const rest = views.filter((v) => !grouped.has(v.id))
+  const mainIds = NAV_MAIN[sectionId]
+  if (!mainIds || views.length <= 5) return [{ id: '', label: '', views: rest, fold: false }, ...groups].filter((p) => p.views.length)
+  let main = rest.filter((v) => mainIds.includes(v.id))
+  let more = rest.filter((v) => !mainIds.includes(v.id))
+  if (more.length === 1 || !main.length) {
+    main = [...main, ...more]
+    more = []
+  }
+  return [{ id: '', label: '', views: main, fold: false }, ...groups, { id: 'weitere', label: MORE_LABEL, views: more, fold: true }].filter((p) => p.views.length)
+}
+
+/** Ist eine Untergruppe offen? Die der offenen Ansicht immer, sonst die eigene Wahl, sonst die Vorgabe (Weitere zu). */
+export function partOpen(sectionId, part) {
+  if (!part.id) return true
+  if (part.views.some((v) => v.id === app.ui.view)) return true
+  const own = app.ui.navSub?.[`${sectionId}:${part.id}`]
+  return typeof own === 'boolean' ? own : !part.fold
+}
+
 const SECTION_OF_VIEW = Object.fromEntries(Object.entries(NAV_ORDER).flatMap(([s, ids]) => ids.map((id) => [id, s])))
 /** Menü-Abschnitt einer Ansicht: die zentrale Ordnung zuerst, dann der Abschnitt der Ansicht, dann ihre Gruppe. */
 export const sectionOf = (view) => SECTION_OF_VIEW[view?.id] || OLD_SECTIONS[view?.section] || view?.section || SECTION_OF_GROUP[view?.group] || 'verwaltung'
@@ -162,7 +218,24 @@ export function navSections(views = visibleViews()) {
     const i = (NAV_ORDER[sectionOf(v)] || []).indexOf(v.id)
     return i < 0 ? 1000 + (v.order ?? 100) : i
   }
-  return NAV_SECTIONS.map(([id, label]) => ({ id, label, views: views.filter((v) => sectionOf(v) === id).sort((a, b) => rank(a) - rank(b)) })).filter((s) => s.views.length)
+  const of = (id) => views.filter((v) => sectionOf(v) === id).sort((a, b) => rank(a) - rank(b))
+  return NAV_SECTIONS.filter(([id]) => !SECTION_MERGE[id])
+    .map(([id, label]) => {
+      const parts = sectionParts(id, of(id))
+      // eingegliederte Bereiche: als eigene, zugeklappte Untergruppe vor „Weitere“; eine einzelne Ansicht nach vorne
+      const merged = NAV_SECTIONS.filter(([sub]) => SECTION_MERGE[sub] === id)
+        .map(([sub, subLabel]) => ({ id: sub, label: subLabel, views: of(sub), fold: true }))
+        .filter((p) => p.views.length)
+      for (const m of merged.filter((p) => p.views.length === 1)) {
+        if (parts[0]?.id === '') parts[0] = { ...parts[0], views: [...parts[0].views, ...m.views] }
+        else parts.unshift({ id: '', label: '', views: m.views, fold: false })
+      }
+      const at = parts.findIndex((p) => p.id === 'weitere')
+      parts.splice(at < 0 ? parts.length : at, 0, ...merged.filter((p) => p.views.length > 1))
+      // views: alle Ansichten des Bereichs in der Reihenfolge des Menüs (vorne, Untergruppen, Weitere)
+      return { id, label, parts, views: parts.flatMap((p) => p.views) }
+    })
+    .filter((s) => s.views.length)
 }
 /** Angeheftete Ansichten (Reihenfolge wie angeheftet), nur sichtbare. */
 export function pinnedViews(views = visibleViews()) {
@@ -745,15 +818,17 @@ export function closeModal() {
 let toastTimer = null
 let lastToastAt = 0
 /** Kurze Meldung unten. Direkt nach einer Planänderung mit „Rückgängig“. */
-export function toast(message) {
+/** Meldung unten; button: { label, action, data } = zusätzlicher Knopf (z. B. „An allen Tagen“). */
+export function toast(message, { button = null } = {}) {
   const $toast = document.getElementById('toast')
   const last = undoStack.at(-1)
   const offerUndo = last && Date.now() - last.at < 1500 && !app.readOnly
-  $toast.innerHTML = `<span>${esc(message)}</span>${offerUndo ? '<button class="toast-btn" data-action="undo">Rückgängig</button>' : ''}`
+  const extra = button ? `<button class="toast-btn" data-action="${esc(button.action)}" ${Object.entries(button.data || {}).map(([k, v]) => `data-${esc(k)}="${esc(v)}"`).join(' ')}>${esc(button.label)}</button>` : ''
+  $toast.innerHTML = `<span>${esc(message)}</span>${extra}${offerUndo ? '<button class="toast-btn" data-action="undo">Rückgängig</button>' : ''}`
   $toast.hidden = false
   lastToastAt = Date.now()
   clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => ($toast.hidden = true), offerUndo ? 8000 : 5000)
+  toastTimer = setTimeout(() => ($toast.hidden = true), button ? 10000 : offerUndo ? 8000 : 5000)
 }
 
 // ---------------------------------------------------------------- Rückgängig

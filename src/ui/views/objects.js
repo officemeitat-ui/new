@@ -1,6 +1,7 @@
 // Objektplan: Objekte/Leistungen × Tage.
 
 import { formatDate } from '../../core/dates.js'
+import { objectHours } from '../../core/objektplanung.js'
 import { maxSeverity } from '../../core/rules.js'
 import { streamText } from '../../core/waste.js'
 import { app, registerView } from '../context.js'
@@ -45,6 +46,12 @@ function wasteRow(c, obj) {
 
 function objectsView(c) {
   const region = app.ui.region
+  // je Objekt: Stunden aus fixen Einsatzzeiten, die diese Woche niemand hat (core/objektplanung.js)
+  const hours = objectHours(c.week, c.state)
+  const miss = (id) => {
+    const m = hours.get(id)?.missing || 0
+    return m > 0 ? ` <button class="pill error op-chip" data-action="op-goto" data-obj="${esc(id)}" title="In der Objektplanung einteilen">fehlt ${(Math.round(m / 6) / 10).toLocaleString('de-AT', { maximumFractionDigits: 1 })} h</button>` : ''
+  }
   const blocks = app.data.objects
     .filter((o) => !region || o.region === region)
     .map((obj) => {
@@ -63,7 +70,7 @@ function objectsView(c) {
           return `<tr><th class="name-col"><span class="${task.category === 'sonder' ? 'tag special' : ''}">${esc(task.label)}</span><span class="emp-meta">${esc(rhythmText(task))} · ${task.staff} P.</span></th>${cells}<td class="sum">${regs.length ? esc(regs.join(', ')) : '<span class="muted">keine Stammkraft</span>'}</td></tr>`
         })
         .join('') + waste
-      return `<tr class="obj-row"><th class="name-col"><span class="swatch" style="--obj:var(--o${obj.color})"></span>${esc(obj.name)}</th><td colspan="8" class="muted">${esc([obj.address, obj.region].filter(Boolean).join(' · '))}${obj.onlyTrained ? ' · nur eingeschultes Personal' : ''}</td></tr>${rows}`
+      return `<tr class="obj-row"><th class="name-col"><span class="swatch" style="--obj:var(--o${obj.color})"></span>${esc(obj.name)}${miss(obj.id)}</th><td colspan="8" class="muted">${esc([obj.address, obj.region].filter(Boolean).join(' · '))}${obj.onlyTrained ? ' · nur eingeschultes Personal' : ''}</td></tr>${rows}`
     })
     .join('')
   if (!blocks) return `${regionFilter()}<p class="empty">${app.data.objects.length ? `In dieser Woche keine Einsätze${region ? ` im Revier ${esc(region)}` : ''}.` : 'Noch keine Objekte angelegt (Verwaltung → Objekte & Leistungen).'}</p>`

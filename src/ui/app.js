@@ -17,7 +17,7 @@ import { enterTestMode, guardFetch, testModeOn } from './testbetrieb.js'
 import { portalBlock } from '../core/testbetrieb.js'
 import { applyMandantConfig, mandantPicker, pickMandant, selectMandant } from './mandanten.js'
 import { applyBrand, loadConfig } from './config.js'
-import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, sectionOf, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
+import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, sectionOf, topSection, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
 import { loadTopics } from '../help/lazy.js'
 import { bellButton, refreshBell, showTodoIfNew } from './modals/todo.js'
 import { flowBar } from './flow.js'
@@ -38,6 +38,7 @@ import { startUploads } from './uploads.js'
 import { download, esc, ICON, menu } from './shared.js'
 import { canMailView } from './mailer.js'
 import { bindDragEvents, bindFilterEvents } from './views/week.js'
+import { bindTimelineDrag } from './views/zeitleiste.js'
 
 const PREFS_KEY = 'einsatzplaner.prefs.v2'
 const LEGACY_KEY = 'einsatzplaner.data.v1'
@@ -52,9 +53,9 @@ function readPrefs() {
 
 function writePrefs() {
   // leiste: eigene Wahl der Leiste unten am Handy je Konto ({ 'konto:<E-Mail>': [Plätze] }, mobile.js)
-  const { view, monday, employeeId, team, region, previewRole, skin, mode, scale, look, lastTool, pinned, navOpen, menuOpen, leiste } = app.ui
+  const { view, monday, employeeId, team, region, previewRole, skin, mode, scale, look, lastTool, pinned, navOpen, navSub, menuOpen, leiste } = app.ui
   try {
-    localStorage.setItem(PREFS_KEY, JSON.stringify({ view, monday, employeeId, team, region, previewRole, skin, mode, scale, look, lastTool, pinned, navOpen, menuOpen, leiste }))
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ view, monday, employeeId, team, region, previewRole, skin, mode, scale, look, lastTool, pinned, navOpen, navSub, menuOpen, leiste }))
   } catch {
     /* Browser erlaubt keine Speicherung */
   }
@@ -129,11 +130,13 @@ function moreMenu(plan) {
 
 /** Bereich der Ansicht als Aufklappmenü: springt zu den anderen Ansichten desselben Bereichs. */
 function sectionSwitch(c, view) {
-  const id = sectionOf(view)
+  const id = topSection(sectionOf(view))
   const label = sectionLabel(id)
   if (!label) return ''
-  const views = navSections().find((s) => s.id === id)?.views || []
+  const section = navSections().find((s) => s.id === id)
+  const views = section?.views || []
   if (views.length < 2) return `<span class="crumb-label">${esc(label)}</span>`
+  const row = (v) => ({ label: esc(v.label), icon: navIcon(v), action: 'view', data: { view: v.id }, current: v.id === view.id, flag: v.badge?.(c) || 0 })
   return menu({
     label: esc(label),
     btn: 'ghost small crumb-btn',
@@ -141,8 +144,8 @@ function sectionSwitch(c, view) {
     title: `Andere Ansichten unter „${label}“`,
     single: false,
     items: [
-      { heading: esc(label) },
-      ...views.map((v) => ({ label: esc(v.label), icon: navIcon(v), action: 'view', data: { view: v.id }, current: v.id === view.id, flag: v.badge?.(c) || 0 })),
+      // Untergruppen mit eigener Überschrift (z. B. „Kunde Unterhaltsreinigung“, „Weitere“)
+      ...(section.parts || [{ id: '', views }]).flatMap((p, i) => [{ heading: esc(p.id ? p.label : i === 0 ? label : '') }, ...p.views.map(row)]),
     ],
   })
 }
@@ -449,6 +452,7 @@ function bindEvents() {
   })
   bindFilterEvents(document)
   bindDragEvents(document)
+  bindTimelineDrag(document)
   watchDevice()
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && closeMenus()) return // erst das Menü, beim nächsten Esc der Dialog

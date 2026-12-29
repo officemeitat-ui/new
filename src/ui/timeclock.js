@@ -278,6 +278,9 @@ registerView({
   module: 'planung',
   section: 'einsatz',
   text: 'Ist-Zeiten, Nachträge, Freigabe, Monatsliste',
+  // auf Eis: nur sichtbar, wenn die Zeiterfassung eingeschaltet ist (Plan am Handy → „Zeiterfassung ein“);
+  // die Stunden kommen sonst aus den Wochenplänen
+  available: () => on(),
   badge: () => (on() ? missing().length : 0),
   // Monat je Person: alle Wochen des Monats laden
   range: () => (app.ui.tcTab === 'monat' ? { from: firstOfMonth(`${app.ui.tcMonth || addDays(app.ui.monday, 3).slice(0, 7)}-01`), to: lastOfMonth(`${app.ui.tcMonth || addDays(app.ui.monday, 3).slice(0, 7)}-01`) } : null),

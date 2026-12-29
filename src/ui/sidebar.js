@@ -5,7 +5,7 @@
 // stattdessen Kopfzeile und Leiste unten (mobile.js).
 
 import { appName } from './config.js'
-import { app, navSections, pinnedViews, registerActions, renderNow, sectionOf, VIEWS, visibleViews } from './context.js'
+import { app, navSections, partOpen, pinnedViews, registerActions, renderNow, sectionOf, topSection, VIEWS, visibleViews } from './context.js'
 import { esc } from './shared.js'
 
 const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`
@@ -55,7 +55,7 @@ function navItem(c, v, { pinned = false } = {}) {
 
 /** Ist ein Abschnitt aufgeklappt? Der Abschnitt der offenen Ansicht immer. */
 export function sectionOpen(id) {
-  const current = sectionOf(VIEWS.find((v) => v.id === app.ui.view))
+  const current = topSection(sectionOf(VIEWS.find((v) => v.id === app.ui.view)))
   return id === 'start' || id === current || (app.ui.navOpen || []).includes(id)
 }
 
@@ -68,13 +68,26 @@ export function sidebar(c, { foot = '' } = {}) {
   const pinnedIds = new Set(pinned.map((v) => v.id))
   const pinBlock = pinned.length ? `<div class="sb-group sb-pinned"><span class="sb-group-label">Favoriten</span>${pinned.map((v) => navItem(c, v, { pinned: true })).join('')}</div>` : ''
   const sections = navSections(views)
-  const start = sections.filter((s) => !s.label).map(({ views: items }) => `<div class="sb-group">${items.map((v) => navItem(c, v, { pinned: pinnedIds.has(v.id) })).join('')}</div>`).join('')
+  /** Einträge eines Bereichs: vorne die Hauptpunkte, dann Untergruppen zum Auf- und Zuklappen. */
+  const partsHtml = (id, items, parts) =>
+    (parts || [{ id: '', views: items }])
+        .map((part) => {
+          const rows = part.views.map((v) => navItem(c, v, { pinned: pinnedIds.has(v.id) })).join('')
+          if (!part.id) return rows
+          const subOpen = partOpen(id, part)
+          const n = part.views.reduce((sum, v) => sum + (Number(v.badge?.(c)) || 0), 0)
+          // Untergruppe: Kopf zum Auf- und Zuklappen, darunter eingerückt die Einträge
+          return `<div class="sb-sub${subOpen ? '' : ' closed'}${part.fold ? ' sb-more' : ''}"><button class="sb-sub-head" data-action="nav-sub" data-key="${esc(`${id}:${part.id}`)}" data-open="${subOpen ? '1' : '0'}" aria-expanded="${subOpen}"><span class="sb-sub-label">${esc(part.label)}</span>${!subOpen && n ? `<span class="flag count">${n}</span>` : ''}${CHEVRON}</button><div class="sb-sub-items">${rows}</div></div>`
+        })
+        .join('')
+  const start = sections.filter((s) => !s.label).map(({ id, views: items, parts }) => `<div class="sb-group">${partsHtml(id, items, parts)}</div>`).join('')
   const nav = sections
     .filter((s) => s.label)
-    .map(({ id, label, views: items }) => {
+    .map(({ id, label, views: items, parts }) => {
       const open = sectionOpen(id)
       const open_ = items.reduce((n, v) => n + (Number(v.badge?.(c)) || 0), 0)
-      return `<div class="sb-group ${open ? '' : 'closed'}" data-section="${id}"><button class="sb-group-head" data-action="nav-section" data-section="${id}" aria-expanded="${open}"><span class="sb-group-label">${esc(label)}</span>${!open && open_ ? `<span class="flag count">${open_}</span>` : ''}${CHEVRON}</button><div class="sb-group-items">${items.map((v) => navItem(c, v, { pinned: pinnedIds.has(v.id) })).join('')}</div></div>`
+      const body = partsHtml(id, items, parts)
+      return `<div class="sb-group ${open ? '' : 'closed'}" data-section="${id}"><button class="sb-group-head" data-action="nav-section" data-section="${id}" aria-expanded="${open}"><span class="sb-group-label">${esc(label)}</span>${!open && open_ ? `<span class="flag count">${open_}</span>` : ''}${CHEVRON}</button><div class="sb-group-items">${body}</div></div>`
     })
     .join('')
   return `<aside class="sidebar" aria-label="Bereiche">
@@ -93,6 +106,12 @@ registerActions({
     if (list.has(id)) list.delete(id)
     else list.add(id)
     app.ui.navOpen = [...list]
+    app.savePrefs?.()
+    renderNow()
+  },
+  // Untergruppe (z. B. „Kunde Unterhaltsreinigung“, „Weitere“) auf- oder zuklappen, gemerkt auf diesem Gerät
+  'nav-sub': (el) => {
+    app.ui.navSub = { ...(app.ui.navSub || {}), [el.dataset.key]: el.dataset.open !== '1' }
     app.savePrefs?.()
     renderNow()
   },

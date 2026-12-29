@@ -3,7 +3,7 @@
 // App installieren (Startbildschirm).
 
 import { roleOptions } from '../core/access.js'
-import { app, canEdit, closeModal, keepModalInput, moduleOf, onModalRender, openModal, registerActions, registerModal, navSections, pinnedViews, renderModal, renderNow, saveStatusText, sectionLabel, toast, visibleViews } from './context.js'
+import { app, canEdit, closeModal, keepModalInput, moduleOf, onModalRender, openModal, registerActions, registerModal, navSections, partOpen, pinnedViews, renderModal, renderNow, saveStatusText, sectionLabel, toast, visibleViews } from './context.js'
 import { ABSENCE, accountKey, defaultSlots, leisteSlots, MAX_SLOTS, moveSlot, SEC, sectionLabels, setSlot, storeChoice, viewLabels } from './leiste.js'
 import { cleo } from './mascot.js'
 import { seasonOutfit } from './season.js'
@@ -318,9 +318,6 @@ export function mobileTopbar(c, { brand, week, year, range, status, statusTone =
 /** Ab so vielen Einträgen klappen die Bereiche zu (Vollzugriff sieht über 60); wenige bleiben offen. */
 const COLLAPSE_FROM = 16
 const collapsible = (count) => count >= COLLAPSE_FROM
-/** Untergruppen in einem Bereich: viele zusammengehörige Einträge unter einem eigenen Kopf. */
-const SUBGROUPS = [{ id: 'matten', label: 'Mattenwechsel', match: (v) => v.id === 'matten' || String(v.id).startsWith('mw-') }]
-const subgroupOf = (v) => SUBGROUPS.find((g) => g.match(v)) || null
 /** Offen: der Bereich (bzw. die Untergruppe) der offenen Ansicht, und was die Person aufgeklappt hat. */
 function menuOpen(key, items) {
   if (items.some((v) => v.id === app.ui.view)) return true
@@ -331,38 +328,25 @@ const badgeSum = (c, items) => items.reduce((n, v) => n + (Number(v.badge?.(c)) 
 
 function menuRow(c, v) {
   const badge = v.badge?.(c)
-  return `<button class="m-row more-item" data-action="view" data-view="${v.id}" ${app.ui.view === v.id ? 'aria-current="page"' : ''}><span class="m-row-icon">${navIcon(v)}</span><span class="m-row-label">${esc(v.label)}</span>${badge ? `<span class="flag error">${badge}</span>` : ''}${ICON.right}</button>`
+  return `<button class="m-row more-item" data-action="view" data-view="${v.id}" ${app.ui.view === v.id ? 'aria-current="page"' : ''}><span class="m-row-icon">${navIcon(v)}</span><span class="m-row-label">${esc(v.label)}</span>${badge ? `<span class="flag count">${badge}</span>` : ''}${ICON.right}</button>`
 }
 
 /** Kopf eines Bereichs bzw. einer Untergruppe: Symbol, Name, Anzahl, Zähler (zugeklappt), Pfeil. */
 function menuHead(c, { key, label, items, open, sub = false }) {
   const n = badgeSum(c, items)
-  return `<button class="m-row m-sec-head${sub ? ' m-sub-head' : ''}" data-action="m-sec-toggle" data-sec="${esc(key)}" aria-expanded="${open}"><span class="m-row-icon">${navIcon(items[0] || {})}</span><span class="m-row-label"><strong>${esc(label)}</strong><small class="muted">${items.length} ${items.length === 1 ? 'Eintrag' : 'Einträge'}</small></span>${!open && n ? `<span class="flag error">${n}</span>` : ''}<span class="m-sec-caret">${ICON.caret}</span></button>`
+  return `<button class="m-row m-sec-head${sub ? ' m-sub-head' : ''}" data-action="m-sec-toggle" data-sec="${esc(key)}" aria-expanded="${open}"><span class="m-row-icon">${navIcon(items[0] || {})}</span><span class="m-row-label"><strong>${esc(label)}</strong><small class="muted">${items.length} ${items.length === 1 ? 'Eintrag' : 'Einträge'}</small></span>${!open && n ? `<span class="flag count">${n}</span>` : ''}<span class="m-sec-caret">${ICON.caret}</span></button>`
 }
 
-/** Einträge eines Bereichs, Untergruppen (z. B. Mattenwechsel) als eigener Kopf zum Aufklappen. */
-function menuItems(c, items, fold) {
-  const out = []
-  const done = new Set()
-  for (const v of items) {
-    const g = fold ? subgroupOf(v) : null
-    if (!g) {
-      out.push(menuRow(c, v))
-      continue
-    }
-    if (done.has(g.id)) continue
-    done.add(g.id)
-    const list = items.filter((x) => subgroupOf(x) === g)
-    if (list.length < 3) {
-      out.push(...list.map((x) => menuRow(c, x)))
-      continue
-    }
-    const key = `sub:${g.id}`
-    const open = menuOpen(key, list)
-    out.push(menuHead(c, { key, label: g.label, items: list, open, sub: true }))
-    if (open) out.push(`<div class="m-sub">${list.map((x) => menuRow(c, x)).join('')}</div>`)
-  }
-  return out.join('')
+/** Einträge eines Bereichs: vorne die Hauptpunkte, Untergruppen (z. B. „Kunde Unterhaltsreinigung“, „Weitere“) mit eigenem Kopf. */
+function menuItems(c, sectionId, parts, fold) {
+  return parts
+    .map((part) => {
+      const rows = part.views.map((x) => menuRow(c, x)).join('')
+      if (!part.id || !fold) return part.id ? `<p class="m-sub-title">${esc(part.label)}</p>${rows}` : rows
+      const open = partOpen(sectionId, part)
+      return `${menuHead(c, { key: `${sectionId}:${part.id}`, label: part.label, items: part.views, open, sub: true })}${open ? `<div class="m-sub">${rows}</div>` : ''}`
+    })
+    .join('')
 }
 
 /**
@@ -372,10 +356,11 @@ function menuItems(c, items, fold) {
 function menuSections(c, sections, count) {
   const fold = collapsible(count)
   return sections
-    .map(({ id, label, views: items }) => {
-      if (!fold || !label || id === 'pinned') return `<section class="m-sec"><h3>${esc(label || 'Start')}</h3><div class="m-list">${menuItems(c, items, fold)}</div></section>`
+    .map(({ id, label, views: items, parts }) => {
+      const body = menuItems(c, id, parts || [{ id: '', views: items }], fold)
+      if (!fold || !label || id === 'pinned') return `<section class="m-sec"><h3>${esc(label || 'Start')}</h3><div class="m-list">${body}</div></section>`
       const open = menuOpen(id, items)
-      return `<section class="m-sec m-fold${open ? ' open' : ''}"><div class="m-list">${menuHead(c, { key: id, label, items, open })}${open ? `<div class="m-sec-body">${menuItems(c, items, fold)}</div>` : ''}</div></section>`
+      return `<section class="m-sec m-fold${open ? ' open' : ''}"><div class="m-list">${menuHead(c, { key: id, label, items, open })}${open ? `<div class="m-sec-body">${body}</div>` : ''}</div></section>`
     })
     .join('')
 }
@@ -445,6 +430,13 @@ registerActions({
   // Bereich bzw. Untergruppe im Menü auf- oder zuklappen (gemerkt auf diesem Gerät)
   'm-sec-toggle': (el) => {
     const key = el.dataset.sec
+    // Untergruppe („objekte:unterhalt“): gemeinsam mit der Seitenleiste gemerkt
+    if (key.includes(':')) {
+      const open = el.getAttribute('aria-expanded') === 'true'
+      app.ui.navSub = { ...(app.ui.navSub || {}), [key]: !open }
+      app.savePrefs?.()
+      return renderModal()
+    }
     const list = new Set(app.ui.menuOpen || [])
     if (list.has(key)) list.delete(key)
     else list.add(key)
@@ -455,7 +447,7 @@ registerActions({
   'm-sec-all': (el) => {
     const visible = visibleViews()
     const keys = navSections(visible).filter((s) => s.label).map((s) => s.id)
-    app.ui.menuOpen = el.dataset.open === '1' ? [...keys, ...SUBGROUPS.map((g) => `sub:${g.id}`)] : []
+    app.ui.menuOpen = el.dataset.open === '1' ? keys : []
     app.savePrefs?.()
     renderModal()
   },

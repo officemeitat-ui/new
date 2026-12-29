@@ -42,7 +42,7 @@ export const NEU_BEREICHE = [
   { id: 'lager', label: 'Lagerbewegungen und Bestellungen', text: 'Zu- und Abgänge, Bestellungen, Anforderungen vom Handy; der Bestand je Artikel und Lager bleibt als Übertrag stehen', behalten: false },
   { id: 'fahrten', label: 'Fahrtenbuch', text: 'Fahrten je Fahrzeug und Jahr', behalten: false },
   { id: 'matteneinsaetze', label: 'Matten: Einsätze, Touren, Bestand', text: 'Einsätze je Jahr, gefahrene Touren mit Bestätigungen, Bestand und Wäscherei', behalten: false },
-  { id: 'qualitaet', label: 'Reklamationen, Qualität, Regie, Schäden', text: 'Reklamationen, Messungen, Regieberichte, Vermerke zum Leistungsnachweis, Schadensfälle, ausgefüllte Formulare, Umfragen', behalten: false },
+  { id: 'qualitaet', label: 'Reklamationen, Qualität, Regie, Schäden', text: 'Reklamationen, Messungen, Regieberichte, Vermerke zum Leistungsnachweis, Schadensfälle, Notdienstprotokolle, ausgefüllte Formulare, Umfragen', behalten: false },
   { id: 'vertrieb', label: 'Vertrieb und Termine', text: 'Anfragen, Besichtigungen, Ausschreibungen, Empfehlungen, Termine, Zusatzleistungen', behalten: false },
   { id: 'personal', label: 'Personalakte, Bewerbungen, Unterweisungen', text: 'Vermerke und Gespräche, Bewerbungen, Eintritts-Checklisten, erledigte Unterweisungen und Schulungen', behalten: false },
   { id: 'kommunikation', label: 'Chat, Aufgaben, Mitteilungen, Posteingang', text: 'Nachrichten, interne Aufgaben, Mitteilungen mit Lesebestätigungen, erkannte E-Mails, Entscheidungen zu Vorschlägen', behalten: false },
@@ -98,6 +98,7 @@ export const NEU_DATEIEN = {
   'formulare/formulare.json': { '*': 'qualitaet', templates: 'einstellungen' },
   'objektordner/objektordner.json': { '*': 'objekte' },
   'schaeden/schaeden.json': { '*': 'qualitaet' },
+  'notdienst/notdienst.json': { '*': 'qualitaet' },
   'subunternehmer/subunternehmer.json': { '*': 'kunden' },
   'chat/chat.json': { '*': 'kommunikation' },
 }

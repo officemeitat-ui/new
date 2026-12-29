@@ -6,7 +6,9 @@ import { timeAccount } from '../../core/reports.js'
 import { maxSeverity, SEVERITY_LABEL } from '../../core/rules.js'
 import { rankCandidates } from '../../core/scheduler.js'
 import { dutyText } from '../../core/waste.js'
-import { app, empName, mutateAssignments, registerView, renderNow, seesAccount, toast } from '../context.js'
+import { missingByObject } from '../../core/objektplanung.js'
+import { app, empName, mayEdit, mutateAssignments, registerView, renderNow, seesAccount, toast } from '../context.js'
+import { offerAllDays } from './zeitleiste.js'
 import { isMobile } from '../mobile.js'
 import { byStart, dayClass, dayHeads, esc, ICON, objectOf, options, saldoClass, signed } from '../shared.js'
 
@@ -142,6 +144,19 @@ function mobileWeek(c) {
     </div>`
 }
 
+/** Objekte mit fixen Einsatzzeiten, bei denen in dieser Woche Stunden nicht eingeteilt sind (core/objektplanung.js). */
+function missingHint(c) {
+  const list = missingByObject(c.week, c.state)
+  if (!list.length) return ''
+  const hours = (min) => `${(Math.round(min / 6) / 10).toLocaleString('de-AT', { maximumFractionDigits: 1 })} h`
+  const total = list.reduce((s, r) => s + r.missing, 0)
+  const chips = list
+    .slice(0, 8)
+    .map((r) => `<button class="pill error op-chip" data-action="op-goto" data-obj="${esc(r.objectId)}" title="In der Objektplanung öffnen">${esc(c.ctx.objectsById.get(r.objectId)?.short || c.ctx.objectsById.get(r.objectId)?.name || '?')} ${hours(r.missing)}</button>`)
+    .join(' ')
+  return `<div class="banner warn-banner op-hint"><p><strong>${hours(total)} nicht eingeteilt</strong> in ${list.length} ${list.length === 1 ? 'Objekt' : 'Objekten'}: ${chips}${list.length > 8 ? ` <span class="muted">und ${list.length - 8} weitere</span>` : ''}</p></div>`
+}
+
 function weekView(c) {
   if (c.ctx.employees.length && isMobile()) return mobileWeek(c)
   if (!c.ctx.employees.length) return `<p class="empty">Noch keine Mitarbeitenden angelegt. <button class="btn small" data-action="view" data-view="staff">Mitarbeitende anlegen</button></p>`
@@ -176,7 +191,8 @@ function weekView(c) {
     })
     .join('')
 
-  return `${filterBar(c)}
+  const tools = mayEdit('planung') && !app.readOnly ? `<div class="tlw-tools"><button class="btn small" data-action="tlw-copy-prev" title="Wer letzte Woche im selben Einsatz war, kommt wieder hin (nur wenn frei und erlaubt)">Vorwoche kopieren</button><span class="muted">Einsatz mit der Maus auf eine Person ziehen. Danach „An allen Tagen“ = die ganze Woche.</span></div>` : ''
+  return `${filterBar(c)}${tools}${missingHint(c)}
   <div class="grid-wrap"><table class="grid"><thead><tr><th class="name-col">Mitarbeiter:in <span class="muted">(${employees.length})</span></th>${dayHeads(c)}<th class="sum-col">Woche</th></tr></thead><tbody>${openRow}${externRow}${rows || `<tr><td colspan="9" class="muted">Keine Treffer für den Filter.</td></tr>`}</tbody></table></div>
   <div class="legend">
     <span><span class="flag error">!</span> Verstoß</span><span><span class="flag warning">!</span> prüfen</span><span><span class="flag info">i</span> Hinweis (Zuschlag, Nachtarbeit)</span>
@@ -287,7 +303,8 @@ export function bindDragEvents(target) {
       },
       { date: inst.origDate, text: from ? `${label}: ${empName(from)} → ${empName(to)}` : `${empName(to)} eingeteilt: ${label}` },
     )
-    toast(from ? `${label} an ${empName(to)} übergeben.${why ? ` Prüfen: ${why}` : ''}` : `${empName(to)} eingeteilt: ${label}.${why ? ` Prüfen: ${why}` : ''}`)
+    // danach anbieten: dieselbe Aufgabe an allen Tagen der Woche (Kopieren)
+    offerAllDays(to, inst, from ? `${label} an ${empName(to)} übergeben.${why ? ` Prüfen: ${why}` : ''}` : `${empName(to)} eingeteilt: ${label}.${why ? ` Prüfen: ${why}` : ''}`)
   })
   target.addEventListener('dragend', () => {
     clear()

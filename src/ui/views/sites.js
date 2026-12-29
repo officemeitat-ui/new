@@ -10,6 +10,7 @@ import { DEFAULT_HOLIDAY_RULE, HOLIDAY_RULES, NTH_LABEL } from '../../core/plan.
 import { coordsText, parseCoords } from '../../core/geo.js'
 import { wasteSummary } from '../../core/waste.js'
 import { objectKeys } from '../../core/keys.js'
+import { KINDS, kindsOf } from '../../core/objekt-arten.js'
 import { FOREIGN_LANGUAGES, langInfo, staleLanguages, translationRows, updateTranslations } from '../../core/sprachen.js'
 import { locationFor } from '../../core/weather.js'
 import { app, closeModal, empName, onModalRender, openModal, persist, registerActions, registerModal, registerView, renderModal, renderModalKeepingInput, renderNow, toast } from '../context.js'
@@ -151,12 +152,13 @@ function objectModal(c, { id }) {
         <label class="field"><span>Farbe</span><select id="obj-color">${COLOR_NAMES.map((n, i) => `<option value="${i + 1}" ${o.color === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
         <label class="field"><span>Budget (Sollstunden/Monat)</span><input type="number" id="obj-budget" min="0" step="1" value="${esc(o.budgetHoursMonth ?? '')}" placeholder="laut Kalkulation"></label>
         <label class="check" style="align-self:end"><input type="checkbox" id="obj-trained" ${o.onlyTrained ? 'checked' : ''}><span>Nur eingeschultes Personal (Schlüssel, Alarm, Hygiene)</span></label>
+        <fieldset class="field wide obj-kinds"><legend>Was machen wir dort?</legend>${Object.entries(KINDS).map(([k, label]) => `<label class="check"><input type="checkbox" name="obj-kind" value="${k}" ${kindsOf(o).includes(k) ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('')}</fieldset>
         <label class="field wide"><span>Sonntagsarbeit erlaubt aufgrund (Ausnahme von der Wochenendruhe)</span><input type="text" id="obj-sundaybasis" value="${esc(o.sundayBasis || '')}" placeholder="z. B. ARG-VO, Krankenanstalt · Betriebsvereinbarung vom … · leer = wie unter „Regeln“"></label>
       </div>
       <section><h3>Objektinfo</h3><div class="form-grid">
         <label class="field wide"><span>Anweisungen für das Personal (erscheint im Einsatz, für Vertretungen und im Plan am Handy)</span><textarea id="obj-instructions" rows="3" style="font-family:inherit;font-size:inherit">${esc(o.instructions || '')}</textarea></label>
         <div class="wide">${translationSection(o)}</div>
-        <label class="field wide"><span>Ansprechperson beim Kunden</span><input type="text" id="obj-contact" value="${esc(o.contact || '')}"></label>
+        ${Array.isArray(o.contacts) && o.contacts.length ? `<p class="field wide note">Ansprechpartner: ${esc(o.contacts.map((p) => [p.name, p.role].filter(Boolean).join(', ')).join(' · '))} (ändern unter Objekte → Ansprechpartner)</p>` : `<label class="field wide"><span>Ansprechperson beim Kunden</span><input type="text" id="obj-contact" value="${esc(o.contact || '')}"></label>`}
         <label class="field wide"><span>E-Mail für den Leistungsnachweis</span><input type="email" id="obj-proofemail" value="${esc(o.proofEmail || '')}" placeholder="z. B. hausverwaltung@beispiel.at"></label>
       </div><p class="note">Keine Alarmcodes oder Passwörter eintragen: diese Daten liegen für alle Disponent:innen lesbar in SharePoint und die Anweisungen am Handy der Mitarbeitenden.</p></section>
       ${bookKeys(o.id)
@@ -408,7 +410,9 @@ registerActions(
         onlyTrained: checked('obj-trained'),
         sundayBasis: val('obj-sundaybasis').trim() || undefined,
         instructions: val('obj-instructions').trim() || undefined,
-        contact: val('obj-contact').trim() || undefined,
+        contact: document.getElementById('obj-contact') ? val('obj-contact').trim() || undefined : existing.contact,
+        // Art des Objekts (core/objekt-arten.js): nichts angekreuzt = Unterhaltsreinigung
+        kinds: document.querySelector('input[name="obj-kind"]') ? [...document.querySelectorAll('input[name="obj-kind"]:checked')].map((x) => x.value).filter(Boolean) : existing.kinds,
         proofEmail: val('obj-proofemail').trim() || undefined,
         keys: bookKeys(existing.id) ? existing.keys || [] : readKeys(),
         winter: readWinter(existing),
@@ -427,6 +431,7 @@ registerActions(
       if (obj.proofEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(obj.proofEmail)) return toast('Die E-Mail-Adresse für den Leistungsnachweis sieht nicht richtig aus.')
       if (val('obj-coords').trim() && !parseCoords(val('obj-coords'))) return toast('Koordinaten bitte als „Breite, Länge“ eintragen, z. B. 47.80950, 13.05500.')
       if (!obj.short) obj.short = obj.name.split(' ')[0]
+      if (Array.isArray(obj.kinds) && !obj.kinds.length) obj.kinds = undefined
       for (const k of Object.keys(obj)) if (obj[k] === undefined) delete obj[k]
       if (id === 'new') app.data.objects.push(obj)
       else app.data.objects = app.data.objects.map((o) => (o.id === id ? obj : o))
