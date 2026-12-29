@@ -17,7 +17,7 @@ import { enterTestMode, guardFetch, testModeOn } from './testbetrieb.js'
 import { portalBlock } from '../core/testbetrieb.js'
 import { applyMandantConfig, mandantPicker, pickMandant, selectMandant } from './mandanten.js'
 import { applyBrand, loadConfig } from './config.js'
-import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, sectionOf, topSection, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
+import { ACTIONS, app, canEdit, clearUndo, closeModal, countsPending, hashKey, hashOfView, labelTables, moduleOf, menuSectionOf, navSections, preloadLazy, render, renderNow, runAction, saveStatusText, sectionLabel, setFrame, toast, undo, viewFromHash, visibleViews } from './context.js'
 import { loadTopics } from '../help/lazy.js'
 import { bellButton, refreshBell, showTodoIfNew } from './modals/todo.js'
 import { flowBar } from './flow.js'
@@ -130,7 +130,7 @@ function moreMenu(plan) {
 
 /** Bereich der Ansicht als Aufklappmenü: springt zu den anderen Ansichten desselben Bereichs. */
 function sectionSwitch(c, view) {
-  const id = topSection(sectionOf(view))
+  const id = menuSectionOf(view.id)
   const label = sectionLabel(id)
   if (!label) return ''
   const section = navSections().find((s) => s.id === id)

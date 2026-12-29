@@ -127,6 +127,8 @@ export const NAV_SECTIONS = [
   ['objekte', 'Objekte'],
   ['personal', 'Mitarbeiter'],
   ['unternehmen', 'Unternehmensdaten'],
+  // „Weitere Funktionen“: alles, was in den Hauptpunkten keinem Unterpunkt zugeordnet ist (in navSections gesammelt)
+  ['weitere', 'Weitere Funktionen'],
   // eingegliedert (Unterpunkte)
   ['facility', 'Facility Service'],
   ['planung', 'Planung'],
@@ -186,6 +188,7 @@ export const NAV_GROUPS = {
   ],
 }
 export const MORE_LABEL = 'Weitere'
+export const MORE_SECTION = 'weitere'
 
 /** Teile eines Bereichs im Menü: [{ id ('' = vorne), label, views, fold (zugeklappt, solange nicht geöffnet) }]. */
 export function sectionParts(sectionId, views) {
@@ -224,7 +227,7 @@ export function navSections(views = visibleViews()) {
     return i < 0 ? 1000 + (v.order ?? 100) : i
   }
   const of = (id) => views.filter((v) => sectionOf(v) === id).sort((a, b) => rank(a) - rank(b))
-  return NAV_SECTIONS.filter(([id]) => !SECTION_MERGE[id])
+  const sections = NAV_SECTIONS.filter(([id]) => !SECTION_MERGE[id])
     .map(([id, label]) => {
       const parts = sectionParts(id, of(id))
       // eingegliederte Bereiche: als eigene, zugeklappte Untergruppe vor „Weitere“; eine einzelne Ansicht nach vorne
@@ -240,7 +243,24 @@ export function navSections(views = visibleViews()) {
       // views: alle Ansichten des Bereichs in der Reihenfolge des Menüs (vorne, Untergruppen, Weitere)
       return { id, label, parts, views: parts.flatMap((p) => p.views) }
     })
-    .filter((s) => s.views.length)
+  // Nicht Zugeordnetes („Weitere“ der Hauptpunkte) steht gesammelt unter „Weitere Funktionen“, je Hauptpunkt ein Unterpunkt
+  const more = sections.find((s) => s.id === MORE_SECTION)
+  if (more) {
+    for (const s of sections) {
+      if (s === more) continue
+      const rest = s.parts.filter((p) => p.id === 'weitere')
+      if (!rest.length) continue
+      s.parts = s.parts.filter((p) => p.id !== 'weitere')
+      s.views = s.parts.flatMap((p) => p.views)
+      more.parts.push({ id: s.id, label: s.label || 'Allgemein', views: rest.flatMap((p) => p.views), fold: false })
+    }
+    more.views = more.parts.flatMap((p) => p.views)
+  }
+  return sections.filter((s) => s.views.length)
+}
+/** Hauptpunkt im Menü, in dem eine Ansicht steht (auch „Weitere Funktionen“); sonst ihr Bereich. */
+export function menuSectionOf(viewId, sections = navSections()) {
+  return sections.find((s) => s.views.some((v) => v.id === viewId))?.id || topSection(sectionOf(VIEWS.find((v) => v.id === viewId)))
 }
 /** Angeheftete Ansichten (Reihenfolge wie angeheftet), nur sichtbare. */
 export function pinnedViews(views = visibleViews()) {

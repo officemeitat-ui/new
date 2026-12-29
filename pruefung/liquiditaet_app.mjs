@@ -32,7 +32,7 @@ try {
   check('Ohne Kontostand: Hinweis', /Noch kein Kontostand/.test(await O.text('main')))
   check('13 Wochen', (await O.page.$$('main .liq-week')).length === 13)
   check('Diagramm „Kontostand je Woche“', !!(await O.page.$('main .kpi-card[data-chart="liq"] svg polyline')))
-  check('Menü: „Liquidität“ unter Unternehmen', await O.page.evaluate(() => !!document.querySelector('.sidebar [data-section="unternehmen"] [data-view="liquiditaet"]')))
+  check('Menü: „Liquidität“ unter Weitere Funktionen → Unternehmensdaten', await O.page.evaluate(() => !!document.querySelector('.sidebar [data-section="weitere"] .sb-sub [data-view="liquiditaet"]')))
 
   // ------------------------------------------------ 2. Kontostand & Annahmen
   await O.page.click('main .section-head [data-action="liq-settings"]')

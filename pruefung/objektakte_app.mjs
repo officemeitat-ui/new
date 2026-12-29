@@ -37,6 +37,13 @@ try {
   const fac = nav.find((p) => p[0] === 'facility')?.[2] || []
   check('Facility: Wasserzähler, Winterdienst nicht mehr dort', fac.includes('zaehler') && !fac.includes('wetter'), JSON.stringify(fac))
   check('Liegenschaft: Wetter & Winterdienst gleich nach Winterdienst', lieg.indexOf('wetter') === lieg.indexOf('lb-winter') + 1, JSON.stringify(lieg))
+  const more = await O.state(async () => {
+    const c = await import('/src/ui/context.js')
+    return c.navSections().find((s) => s.id === 'weitere')?.parts.map((p) => [p.id, p.label, p.views.map((v) => v.id)])
+  })
+  check('Kein „Weitere“ mehr in den Hauptpunkten', !nav.some(([id]) => id === 'weitere'), JSON.stringify(nav.map((p) => p[0])))
+  check('Weitere Funktionen: Objekte, Mitarbeiter, Unternehmensdaten', JSON.stringify((more || []).map((p) => p[1])) === JSON.stringify(['Objekte', 'Mitarbeiter', 'Unternehmensdaten']), JSON.stringify(more))
+  check('Weitere Funktionen: Zeitlinie und Liquidität dort', (more || []).some((p) => p[2].includes('timeline')) && (more || []).some((p) => p[2].includes('liquiditaet')), JSON.stringify(more))
 
   // ------------------------------------------------ 2. Grünflächen: Vorlage Rasenschnitt mit Saison
   await O.page.waitForSelector(`main [data-action="task-edit"][data-service="rasen"][data-obj="${L.id}"]`, { timeout: 30000 })

@@ -5,7 +5,7 @@
 // stattdessen Kopfzeile und Leiste unten (mobile.js).
 
 import { appName } from './config.js'
-import { app, navSections, partOpen, pinnedViews, registerActions, renderNow, sectionOf, topSection, VIEWS, visibleViews } from './context.js'
+import { app, menuSectionOf, navSections, partOpen, pinnedViews, registerActions, renderNow, visibleViews } from './context.js'
 import { esc } from './shared.js'
 
 const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`
@@ -55,7 +55,7 @@ function navItem(c, v, { pinned = false } = {}) {
 
 /** Ist ein Abschnitt aufgeklappt? Der Abschnitt der offenen Ansicht immer. */
 export function sectionOpen(id) {
-  const current = topSection(sectionOf(VIEWS.find((v) => v.id === app.ui.view)))
+  const current = menuSectionOf(app.ui.view)
   return id === 'start' || id === current || (app.ui.navOpen || []).includes(id)
 }
 

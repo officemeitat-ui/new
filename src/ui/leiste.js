@@ -216,7 +216,7 @@ export const SHORT_LABELS = {
 }
 /** Diese behalten ihren kurzen Namen immer (so kennt man die Leiste seit jeher). */
 const ALWAYS_SHORT = new Set(['week', 'coverage', 'sheet'])
-export const SECTION_SHORT = { planung: 'Planung', objekte: 'Objekte', personal: 'Mitarbeiter', facility: 'Facility', unternehmen: 'Unternehmen', matten: 'Matten', winter: 'Winter', betrieb: 'Ausstattung', finanzen: 'Finanzen', verwaltung: 'Einstellung' }
+export const SECTION_SHORT = { planung: 'Planung', objekte: 'Objekte', personal: 'Mitarbeiter', facility: 'Facility', unternehmen: 'Unternehmen', weitere: 'Weitere', matten: 'Matten', winter: 'Winter', betrieb: 'Ausstattung', finanzen: 'Finanzen', verwaltung: 'Einstellung' }
 
 const firstPart = (label) => String(label || '').split(/\s+(?:&|und|–)\s+|\s*\(/)[0]
 const pair = (text, short) => ({ text, short: short && short !== text ? short : null })
