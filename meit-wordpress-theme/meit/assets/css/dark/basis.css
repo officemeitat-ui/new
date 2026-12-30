@@ -2,7 +2,8 @@
 /* Hand-Regeln der dunklen Ansicht (dark_css.py schreibt sie nach assets/css/dark/basis.css). */
 
 /* Das helle Logo bleibt die Regel – auch im Ausdruck. */
-.site-logo__img--dark {
+.site-logo__img--dark,
+.custom-logo-link .site-logo__img--dark {
 	display: none;
 }
 
@@ -94,6 +95,14 @@
 		display: none;
 	}
 	html[data-scheme="dark"] .site-logo__img--dark {
+		display: block;
+	}
+
+	/* Eigenes Logo aus dem Customizer: nachts das Negativ daneben (siehe meit_custom_logo_nacht) */
+	html[data-scheme="dark"] .hat-nachtlogo .custom-logo:not(.site-logo__img--dark) {
+		display: none;
+	}
+	html[data-scheme="dark"] .hat-nachtlogo .site-logo__img--dark {
 		display: block;
 	}
 

@@ -7,14 +7,14 @@
 .meit-lp {
 	--lp-grund: #fafefe;
 	--lp-karte: #fff;
-	--lp-kopf: #545656;
+	--lp-kopf: #0d3b45;
 	--lp-text: #2b3335;
 	--lp-leise: #54676b;
 	--lp-tuerkis: #16c8ce;
 	--lp-symbol: #00757c;
 	--lp-linie: #b9e2e5;
 	--lp-rahmen: #7fd6da;
-	--lp-mist: #eefafb;
+	--lp-mist: #edf7f7;
 	--lp-feld: #62d6da;
 	--lp-feld-kopf: #15302f;
 	--lp-feld-text: #15302f;
@@ -759,4 +759,15 @@ body.meit-lp .lp-duo .wp-block-button__link {
 		grid-row: 2;
 		padding-top: 1.6rem;
 	}
+}
+
+/* Breites Foto unter dem Einstieg (inc/fotos.php) */
+body.meit-lp .lp-foto {
+	margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+}
+body.meit-lp .lp-foto img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 12px;
 }

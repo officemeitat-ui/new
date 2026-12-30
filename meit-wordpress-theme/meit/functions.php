@@ -40,6 +40,7 @@
  * - inc/szene.php        Szene: animierte Grafik je Leistung, Schritt für Schritt (Block)
  * - inc/ringbild.php     Grafiken im offenen Logo-Ring für den Kopf der Leistungsseiten
  * - inc/leistung.php     Leistungsseiten: Inhalt beim Ausgeben im ME-IT-Stil anordnen
+ * - inc/fotos.php        Echte Fotos auf den Karten der Startseite und einzelnen Leistungsseiten
  * - inc/kontakt.php      Kontaktseite: Anruf-Feld, Formular und Kontaktkarte im ME-IT-Stil
  * - inc/geraet.php       Gerät im Detail: zerlegt sich beim Scrollen in seine Bauteile (Block)
  * - inc/anfrage.php      Kontaktformular mit Name, E-Mail und Nachricht (Block, ohne Plugin)
@@ -51,7 +52,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEIT_VERSION', '2.60.4' );
+define( 'MEIT_VERSION', '2.62.0' );
 define( 'MEIT_DIR', get_template_directory() );
 define( 'MEIT_URI', get_template_directory_uri() );
 
@@ -100,6 +101,7 @@ require MEIT_DIR . '/inc/werkzeuge.php';
 require MEIT_DIR . '/inc/szene.php';
 require MEIT_DIR . '/inc/ringbild.php';
 require MEIT_DIR . '/inc/leistung.php';
+require MEIT_DIR . '/inc/fotos.php';
 require MEIT_DIR . '/inc/kontakt.php';
 require MEIT_DIR . '/inc/geraet.php';
 require MEIT_DIR . '/inc/cloudflare.php';

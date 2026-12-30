@@ -312,11 +312,11 @@
 	color: #a2acbe;
 }
 html:where([data-scheme="dark"]).intro .meit-intro {
-	background: radial-gradient(45% 55% at 50% 48%, rgba(var(--tq-rgb, 0, 206, 212), 0.12), transparent 70%),
-		#1b2d34;
+	background: #0d3b45;
+	color: #e9f7f8;
 }
 :where(html[data-scheme="dark"]) .meit-intro__bar {
-	background: rgba(255, 255, 255, 0.088);
+	background: rgba(255, 255, 255, 0.16);
 }
 :where(html[data-scheme="dark"]) .meit-open--small {
 	color: #a2acbe;

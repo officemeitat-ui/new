@@ -331,6 +331,7 @@ function meit_lp_umbau( $content ) {
 	if ( $offen ) {
 		$out[] = $offen;
 	}
+	$out = meit_foto_einsetzen( $out, (string) get_post_field( 'post_name', get_queried_object_id() ) );
 	return implode( "\n\n", array_map( 'serialize_block', $out ) );
 }
 

@@ -3337,7 +3337,7 @@ ul.is-style-todo > li::before {
 	--bb-bg: #62d6da;
 	--bb-fg: #0f2a2c;
 	--bb-line: rgba(15, 42, 44, 0.2);
-	--box-fg: #545656;
+	--box-fg: #0d3b45;
 	width: 100%;
 	max-width: var(--wp--style--global--wide-size, 77.5rem) !important;
 	border: 1px solid #62d6da;

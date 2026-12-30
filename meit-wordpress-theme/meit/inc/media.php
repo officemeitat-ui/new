@@ -354,6 +354,11 @@ add_filter(
 		if ( ! $full ) {
 			return $html;
 		}
+		$foto = meit_foto_karte( (int) $m[1] ); // echtes Foto statt des mitgelieferten Bilds (inc/fotos.php)
+		if ( $foto ) {
+			$full = $foto;
+			$tags->set_attribute( 'alt', $foto[3] );
+		}
 		$tags->set_attribute( 'src', $full[0] );
 		$tags->set_attribute( 'width', (string) $full[1] );
 		$tags->set_attribute( 'height', (string) $full[2] );

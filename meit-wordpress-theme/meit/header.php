@@ -16,13 +16,12 @@ defined( 'ABSPATH' ) || exit;
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link" href="#inhalt"><?php esc_html_e( 'Zum Inhalt springen', 'meit' ); ?></a>
-<?php if ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) : ?>
-<div class="meit-intro" aria-hidden="true">
-	<div class="meit-intro__inner">
-		<span class="meit-intro__logo"><?php echo meit_logo_img( 'intro', '' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-		<span class="meit-intro__bar"></span>
-	</div>
-</div>
+<?php if ( meit_intro_aktiv() ) : ?>
+<button type="button" class="meit-intro" aria-label="<?php esc_attr_e( 'Website öffnen', 'meit' ); ?>">
+	<canvas aria-hidden="true"></canvas>
+	<span class="meit-intro__logo"><?php echo meit_logo_img( 'intro', '' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+	<span class="meit-intro__unten"><span class="meit-intro__bar"><i></i></span><span class="meit-intro__knopf"><?php esc_html_e( 'Hier klicken', 'meit' ); ?></span></span>
+</button>
 <?php endif; ?>
 
 <header class="site-header" data-header>

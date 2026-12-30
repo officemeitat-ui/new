@@ -36,7 +36,7 @@ function meit_content_impressum() {
 		meit_b_p( 'Diese Website enthält Links zu Websites Dritter. Auf deren Inhalte haben wir keinen Einfluss; verantwortlich ist der jeweilige Anbieter. Zum Zeitpunkt der Verlinkung waren keine Rechtsverstöße erkennbar. Werden uns solche bekannt, entfernen wir den Link umgehend.' ),
 		meit_b_dynamic( 'meit/urheberrecht' ),
 		meit_b_h( 'Bildnachweise', 3 ),
-		meit_b_p( 'Eigene Fotos von ' . esc_html( meit_opt( 'founder' ) ) . ', Pixabay, Canva, ColibriWP; Symbolbilder teilweise mit KI-Werkzeugen erstellt. Logos von Referenzkunden: Rechte bei den jeweiligen Unternehmen.' ),
+		meit_b_p( 'Eigene Fotos von ' . esc_html( meit_opt( 'founder' ) ) . ', Unsplash, Pixabay, Canva, ColibriWP; Symbolbilder teilweise mit KI-Werkzeugen erstellt. Logos von Referenzkunden: Rechte bei den jeweiligen Unternehmen.' ),
 		meit_b_h( 'Hinweis zum Einsatz von künstlicher Intelligenz', 3 ),
 		meit_b_p( 'Beim Erstellen von Symbolbildern und Textentwürfen setzen wir teilweise KI-Werkzeuge ein. Alle Inhalte werden vor der Veröffentlichung von ' . esc_html( meit_opt( 'company' ) ) . ' fachlich geprüft, überarbeitet und freigegeben; die Verantwortung liegt bei uns. Als „Symbolbild“ gekennzeichnete Bilder zeigen keine realen Kunden, Mitarbeitenden oder Situationen.' ),
 		meit_b_h( 'Streitbeilegung', 3 ),

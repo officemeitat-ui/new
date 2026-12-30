@@ -202,6 +202,35 @@ add_action(
 );
 
 /**
+ * Startbild (Logo aus Teilchen, Ladebalken) auf dieser Seite ausgeben? Nur auf der Startseite.
+ *
+ * @return bool
+ */
+function meit_intro_aktiv() {
+	return is_front_page() && meit_opt( 'effects' ) && meit_opt( 'intro' );
+}
+
+/**
+ * Eigenes Logo aus dem Customizer: für die dunkle Ansicht das Negativ daneben ausgeben („-IT“ und Slogan hell).
+ * Nur wenn die Datei das ME-IT-Logo ist – ein anderes Logo bleibt unverändert.
+ */
+add_filter(
+	'get_custom_logo',
+	function ( $html ) {
+		if ( ! $html || 'off' === meit_scheme_mode() || ! preg_match( '/src="[^"]*me-it[^"\/]*"/i', $html ) ) {
+			return $html;
+		}
+		$base = MEIT_URI . '/assets/img/me-it-logo-dunkel';
+		$img  = sprintf(
+			'<img class="custom-logo site-logo__img--dark" src="%1$s-400.png" srcset="%1$s-400.png 400w, %1$s-800.png 800w" sizes="100px" width="400" height="293" alt="%2$s" loading="lazy" decoding="async">',
+			esc_url( $base ),
+			esc_attr( meit_opt( 'company' ) )
+		);
+		return str_replace( array( 'custom-logo-link', '</a>' ), array( 'custom-logo-link hat-nachtlogo', $img . '</a>' ), $html );
+	}
+);
+
+/**
  * Früh im <head>: JS-Erkennung (für Einblend-Effekte ohne Flackern), Schriften vorladen.
  */
 add_action(
@@ -210,9 +239,10 @@ add_action(
 		// "fx" = Effekte aktiv. Ohne JavaScript, bei „Bewegung reduzieren“ oder wenn Besucher
 		// die Animationen im Fußbereich ausgeschaltet haben (localStorage meitFx), bleibt alles ruhig.
 		$fx    = meit_opt( 'effects' ) ? 'true' : 'false';
-		$intro = ( meit_opt( 'effects' ) && meit_opt( 'intro' ) ) ? 'true' : 'false';
-		// Intro nur beim ersten Seitenaufruf einer Sitzung (sessionStorage) und nur mit Effekten.
-		echo "<script>(function(e){e.classList.add('js');var o=0;try{o=localStorage.getItem('meitFx')==='off'}catch(x){}if(o){e.classList.add('fx-off')}if(" . $fx . "&&!o&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');if(" . $intro . "){try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');e.classList.add('intro')}}catch(x){}}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+		$intro = meit_intro_aktiv() ? wp_json_encode( meit_dist_src( MEIT_URI . '/assets/js/start.js?ver=' . meit_asset_version( 'assets/js/start.js' ) ) ) : 'false';
+		// Startbild nur, wenn die Startseite der erste Seitenaufruf einer Sitzung ist (sessionStorage), und nur mit Effekten.
+		// Wer über Google auf einer Unterseite landet, sieht es nie. Das Skript dazu lädt nur in diesem Fall.
+		echo "<script>(function(e){e.classList.add('js');var o=0;try{o=localStorage.getItem('meitFx')==='off'}catch(x){}if(o){e.classList.add('fx-off')}if(" . $fx . "&&!o&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){e.classList.add('fx');var u=" . $intro . ";try{if(!sessionStorage.getItem('meitIntro')){sessionStorage.setItem('meitIntro','1');if(u&&!location.hash&&!(navigator.connection&&navigator.connection.saveData)){e.classList.add('intro');var s=document.createElement('script');s.async=true;s.onerror=function(){e.classList.remove('intro')};s.src=u;document.head.appendChild(s)}}}catch(x){}}})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 		// Hell/Dunkel nach Wahl des Besuchers (localStorage meitScheme) bzw. nach Uhrzeit („Tag und Nacht“)
 		// oder Geräte-Einstellung. Hier nur merken; die Klasse am <body> setzt das Skript direkt nach <body> (kein Aufblitzen).
 		if ( 'off' !== meit_scheme_mode() ) {

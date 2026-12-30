@@ -296,7 +296,7 @@ add_action(
 			'effects'      => __( 'Zoom- und Scroll-Effekte (bei „Bewegung reduzieren“ im System immer aus)', 'meit' ),
 			'smooth_scroll' => __( 'Weiches Scrollen am Computer (Maus/Trackpad; am Handy bleibt das normale Scrollen)', 'meit' ),
 			'cursor'       => __( 'Cursor-Begleiter am Computer (Kreis folgt der Maus, Hinweise wie „Ansehen“)', 'meit' ),
-			'intro'        => __( 'Intro-Animation beim ersten Besuch (Logo, ca. 1,5 Sekunden, einmal pro Sitzung)', 'meit' ),
+			'intro'        => __( 'Startbild beim ersten Besuch der Startseite (Logo aus Teilchen, öffnet per Klick oder nach 6 Sekunden, einmal pro Sitzung)', 'meit' ),
 			'lexikon_tips' => __( 'Fachbegriffe im Text erklären: Begriffe aus dem IT-Lexikon beim ersten Vorkommen unterstreichen, Klick zeigt die Kurz-Erklärung', 'meit' ),
 			'lang_at'      => __( 'Sprache als Deutsch (Österreich) kennzeichnen (lang="de-AT", og:locale de_AT)', 'meit' ),
 			'quick_contact' => __( 'Schwebender Kontakt-Button unten rechts (Anrufen, WhatsApp, E-Mail) – ersetzt Plugins wie Chaty', 'meit' ),
