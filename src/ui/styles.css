@@ -3639,7 +3639,9 @@ table.data.wzp-geraete { min-width: 0; }
 .dp-list li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .dp-list li .btn { margin-left: auto; }
 .dp-form { margin-top: 8px; }
-.dp-ki { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.dp-ki { margin: 8px 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius-card, 12px); background: var(--surface-2); }
+.dp-ki-setup p { margin: 0 0 8px; }
+.dp-hand { margin: 12px 0 0; }
 .dp-ki .actions { flex-wrap: wrap; align-items: center; gap: 8px; }
 .dp-tiles .stat { min-width: 6.5rem; flex: 1 1 6.5rem; padding: 10px 12px; }
 .dp-tiles .stat .value { font-size: 1.3rem; }

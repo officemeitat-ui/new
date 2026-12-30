@@ -1,8 +1,8 @@
 // Dienstplan-Assistent (ui/views/dienstplan.js, core/dienstplan.js) im SharePoint-Betrieb (Graph-Attrappe) mit nachgestellter
 // KI (ki.php beantwortet die Statusfrage und schickt feste Vorgaben zurück – kein echter KI-Aufruf):
-//  1. Kopfleiste „Plan-Assistent“ öffnet den Dialog; nächste Woche, 2 Wochen, Ziel „Wenig Überstunden“.
+//  1. Kopfleiste „Plan mit KI“ öffnet den Dialog; nächste Woche, 2 Wochen, Ziel „Wenig Überstunden“.
 //  2. Vorgabe von Hand (Person frei im ganzen Zeitraum); Vorgaben aus Text mit KI: Hinweis vor dem ersten Senden, an die KI
-//     nur Text und Zeitraum (keine Namensliste), erkannte Vorgabe übernommen, unbekannte Person als „nicht übernommen“.
+//     nur Text und Zeitraum (keine Namensliste), erkannte Vorgabe übernommen, unbekannte Person als „nicht übernommen“, Vorschau gleich danach.
 //  3. Vorschau: Bewertung, Besetzt, offene Einsätze; Übernehmen schreibt die Einteilungen (Vorgaben eingehalten), Protokoll,
 //     „Rückgängig“ stellt den Stand davor wieder her.
 //  4. Handy 390 px: im Menü „Mehr“, Dialog ohne Querscrollen.
@@ -68,6 +68,9 @@ try {
   const listText = await O.text('.modal .dp-list')
   check('KI-Vorgabe übernommen (nicht im Objekt)', listText.includes(info.a.name) && listText.includes(info.obj.name) && /\(KI\)/.test(listText), listText.slice(0, 300))
   check('Unbekannte Person: nicht übernommen', /Nicht übernommen:.*Zacharias/.test(await O.text('.modal')))
+  // „Mit KI planen“: nach dem Lesen rechnet die App gleich die Vorschau (übernommen ist noch nichts)
+  await O.page.waitForSelector('.modal .dp-tiles', { timeout: 30000 })
+  check('Mit KI planen: Vorschau kommt von selbst', /Bewertung/.test(await O.text('.modal .dp-tiles')))
   const wire = JSON.stringify(sent[0] || {})
   const others = info.names.filter((n) => wire.includes(n))
   check('An die KI: Text und Zeitraum, keine Namensliste, strukturierte Ausgabe', wire.includes(monday) && !others.length && /json_schema/.test(wire), others.join(', '))

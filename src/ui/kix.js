@@ -49,12 +49,23 @@ export function kixButton(html) {
   return `<span class="kix-wait" hidden>${html}</span>`
 }
 
+/**
+ * Gegenstück zu kixButton: Hinweis (HTML) nur, solange die KI nicht eingerichtet ist (z. B. „KI einrichten“ statt
+ * gar nichts). Ist die KI am Webspace absichtlich ausgeschaltet (config.json assistant: false), gibt es keinen Hinweis.
+ */
+export function kixSetupHint(html) {
+  if (off() || STATUS.ok === true) return ''
+  if (STATUS.ok === false && fresh()) return html
+  return `<span class="kix-nowait" hidden>${html}</span>`
+}
+
 function reveal() {
   if (typeof document === 'undefined') return
   for (const el of document.querySelectorAll('.kix-wait')) STATUS.ok ? el.removeAttribute('hidden') : el.remove()
+  for (const el of document.querySelectorAll('.kix-nowait')) STATUS.ok ? el.remove() : el.removeAttribute('hidden')
 }
 onModalRender(($modal) => {
-  if ($modal.querySelector('.kix-wait')) kixCheck().then(reveal)
+  if ($modal.querySelector('.kix-wait, .kix-nowait')) kixCheck().then(reveal)
 })
 
 /** Nach einem Fehler: nicht eingerichtet → Knöpfe verschwinden beim nächsten Zeichnen. Liefert den Text für die Person. */

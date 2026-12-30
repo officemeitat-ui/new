@@ -8,7 +8,7 @@
 import { addDays, formatDate, formatHours, isoWeek, mondayOf, todayISO } from '../../core/dates.js'
 import { cleanVorgabe, dienstplanErstellen, gruendeText, MAX_WOCHEN, VORGABE_ARTEN, vorgabeText, zeitraum, ZIELE, zusammenfassung } from '../../core/dienstplan.js'
 import { addLog, app, canEdit, closeModal, computeRange, dataStamp, empName, ensureRange, openModal, persist, recordUndo, registerActions, registerModal, renderModal, renderNow, toast } from '../context.js'
-import { kixBox, kixButton, kixConsent, kixFailed, kixSet } from '../kix.js'
+import { kixBox, kixButton, kixConsent, kixFailed, kixSet, kixSetupHint } from '../kix.js'
 import { esc, modalFrame, options, uid, val } from '../shared.js'
 
 const editable = () => canEdit('planung')
@@ -53,9 +53,11 @@ function vorgabenHtml(m) {
       ${VORGABE_ARTEN[art].zeitraum ? `<label class="field"><span>von (leer: ganzer Zeitraum)</span><input type="date" id="dp-from" value="${esc(d.from || '')}" min="${esc(z.from)}" max="${esc(z.to)}"></label><label class="field"><span>bis</span><input type="date" id="dp-to" value="${esc(d.to || '')}" min="${esc(z.from)}" max="${esc(z.to)}"></label>` : ''}
       ${VORGABE_ARTEN[art].stunden ? `<label class="field"><span>Stunden je Woche</span><input type="number" id="dp-hours" min="0" max="60" step="0.5" inputmode="decimal" value="${esc(d.hours || '')}"></label>` : ''}
     </div><div class="actions"><button class="btn" data-action="dp-add">Vorgabe hinzufügen</button></div>`
-  const ki = kixButton(`<div class="dp-ki"><label class="field wide"><span>Vorgaben in eigenen Worten (KI)</span><textarea id="dp-text" rows="3" maxlength="4000" placeholder="z. B. Anna hat Mittwoch bis Freitag frei, Bert nicht in der Halle Wals, Clara höchstens 20 Stunden, möglichst wenig Überstunden">${esc(m.text || '')}</textarea></label>
-      <div class="actions"><button class="btn kix-btn" data-action="dp-ki">Vorgaben erkennen (KI)</button><span class="muted small">Die KI liest nur diesen Text; Namen ordnet die App selbst zu. Keine Krankheitsgründe eintragen.</span></div>${kixBox('dp')}</div>`)
-  return `${list}${form}${ki}`
+  const ki = kixButton(`<div class="dp-ki"><label class="field wide"><span>Was ist zu beachten? In eigenen Worten, die KI macht daraus Vorgaben</span><textarea id="dp-text" rows="3" maxlength="4000" placeholder="z. B. Anna hat Mittwoch bis Freitag frei, Bert nicht in der Halle Wals, Clara höchstens 20 Stunden, möglichst wenig Überstunden">${esc(m.text || '')}</textarea></label>
+      <div class="actions"><button class="btn primary kix-btn" data-action="dp-ki">Mit KI planen</button><span class="muted small">Die KI liest nur diesen Text; Namen ordnet die App selbst zu. Danach rechnet die App gleich die Vorschau. Keine Krankheitsgründe eintragen.</span></div>${kixBox('dp')}</div>`)
+  const setup = kixSetupHint(`<div class="dp-ki dp-ki-setup"><p><strong>Mit KI planen:</strong> Vorgaben einfach hinschreiben („Anna Mittwoch frei, Bert nicht in Wals“), die KI macht daraus Vorgaben. Dafür muss die KI einmal eingerichtet sein (Schlüssel von Anthropic, macht jemand mit Vollzugriff).</p>
+      <div class="actions"><button class="btn" data-action="ai-settings">KI einrichten</button><span class="muted small">Ohne KI plant der Assistent genauso, nur die Vorgaben trägst du unten von Hand ein.</span></div></div>`)
+  return `${ki}${setup}${list}<p class="muted small dp-hand">Vorgabe von Hand:</p>${form}`
 }
 
 function resultHtml(m) {
@@ -215,7 +217,10 @@ registerActions({
       kixSet('dp', { notice: { title: fresh.length ? `${fresh.length} Vorgabe${fresh.length === 1 ? '' : 'n'} von der KI erkannt – bitte prüfen.` : 'Die KI hat keine neuen Vorgaben erkannt.', items } })
     } catch (err) {
       if (app.ui.modal === m) kixSet('dp', { error: kixFailed(err) })
+      return
     }
+    // gleich weiter: Vorschau mit den Vorgaben rechnen (übernommen wird erst mit „Übernehmen“)
+    if (app.ui.modal === m && !app.locked) await preview(m)
   },
   'dp-preview': () => {
     const m = app.ui.modal

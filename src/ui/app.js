@@ -184,7 +184,7 @@ function topbar(c) {
       ${searchButton()}
       ${assistantButton()}
       ${bellButton()}
-      ${plan ? `<button class="btn" data-action="dp-open" title="Dienstplan-Assistent: bis 4 Wochen mit Vorgaben (auch in eigenen Worten mit KI), Vorschau und Bewertung vor dem Übernehmen">Plan-Assistent</button>` : ''}
+      ${plan ? `<button class="btn" data-action="dp-open" title="Dienstplan-Assistent: bis 4 Wochen mit Vorgaben (in eigenen Worten mit KI oder von Hand), Vorschau und Bewertung vor dem Übernehmen">Plan mit KI</button>` : ''}
       ${plan ? `<button class="btn primary" data-action="plan" title="Freie Einsätze besetzen: zuerst Stammkräfte, dann Vertretungen. Bestehende Einteilungen bleiben.">${ICON.bolt} Woche planen</button>` : ''}
       ${moreMenu(plan)}
     </div>
