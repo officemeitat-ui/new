@@ -32,7 +32,8 @@ try {
   const O = await SP.open(browser, APP, { email: 'office@cleanos.at', name: 'Petra Leitner', errors, hash: '#mw-planung' })
   const tourPaths = () => [...SP.drive.items.keys()].filter((p) => p.includes('matten/touren/') && p.endsWith('.json')).map((p) => p.replace(/^.*?matten\/touren\//, 'matten/touren/'))
   const toursOf = () => tourPaths().map((p) => SP.json(p)).filter((t) => t?.date === day)
-  const jobs = () => SP.json(`matten/einsaetze-${day.slice(0, 4)}.json`)?.jobs || []
+  // je Jahr eine Datei; ein Einsatz bleibt im Jahr seines Solltermins (um den Jahreswechsel also auch im Vorjahr)
+  const jobs = () => [Number(day.slice(0, 4)) - 1, Number(day.slice(0, 4))].flatMap((y) => SP.json(`matten/einsaetze-${y}.json`)?.jobs || [])
   const modal = () => O.text('.modal')
   const setDay = async () => {
     await O.page.evaluate(async (d) => { const c = await import('/src/ui/context.js'); c.app.ui.mwTpDate = d; c.renderNow() }, day)

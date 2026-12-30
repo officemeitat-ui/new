@@ -16,7 +16,7 @@ import { commandExamples, parseCommand } from '../core/sprachbefehle.js'
 import { mondayOf, todayISO } from '../core/dates.js'
 import { holidaysInRange } from '../core/holidays.js'
 import { findAbsence } from '../core/rules.js'
-import { ACTIONS, app, canEdit, computeRange, ensureRange, plannedWeeks, registerActions, renderModal, sectionLabel, toast, VIEWS, visibleViews } from './context.js'
+import { ACTIONS, app, canEdit, computeRange, ensureRange, menuPath, plannedWeeks, registerActions, renderModal, toast, VIEWS, visibleViews } from './context.js'
 import { todo } from './modals/todo.js'
 import { seesReasons } from './views/absences.js'
 import { appointmentsOfDay } from './views/appointments.js'
@@ -648,7 +648,7 @@ registerActions({
     const t = topicById(el.dataset.id)
     if (!t) return
     go(t.view)
-    push({ from: 'cleo', mood: 'fliegt', html: `<p>Schwupp, schon da${viewLabel(t.view) ? `: <b>${esc(viewLabel(t.view))}</b>` : ''}${t.view ? ` (${esc(sectionLabel(VIEWS.find((v) => v.id === t.view)?.section || '') || 'Start')})` : ''}. ${t.steps?.[0] ? esc(t.steps[0]) : ''}</p>` })
+    push({ from: 'cleo', mood: 'fliegt', html: `<p>Schwupp, schon da${viewLabel(t.view) ? `: <b>${esc(viewLabel(t.view))}</b>` : ''}${t.view ? ` (${esc(menuPath(t.view) || 'Start')})` : ''}. ${t.steps?.[0] ? esc(t.steps[0]) : ''}</p>` })
     H().scroll = true
     renderHelp()
     spotlight(t)

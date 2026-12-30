@@ -262,6 +262,17 @@ export function navSections(views = visibleViews()) {
 export function menuSectionOf(viewId, sections = navSections()) {
   return sections.find((s) => s.views.some((v) => v.id === viewId))?.id || topSection(sectionOf(VIEWS.find((v) => v.id === viewId)))
 }
+/**
+ * Wo eine Ansicht im Menü steht, als Text: „Objekte → Liegenschaftsbetreuung“, „Weitere Funktionen → Mitarbeiter“
+ * oder nur der Hauptpunkt; für Suche und Cleo („Schwupp, schon da“).
+ */
+export function menuPath(viewId, sections = navSections()) {
+  for (const s of sections) {
+    const part = s.parts.find((p) => p.views.some((v) => v.id === viewId))
+    if (part) return [s.label, part.label !== s.label ? part.label : ''].filter(Boolean).join(' → ')
+  }
+  return sectionLabel(topSection(sectionOf(VIEWS.find((v) => v.id === viewId))))
+}
 /** Angeheftete Ansichten (Reihenfolge wie angeheftet), nur sichtbare. */
 export function pinnedViews(views = visibleViews()) {
   return (app.ui.pinned || []).map((id) => views.find((v) => v.id === id)).filter(Boolean)

@@ -5,7 +5,7 @@
 import { typeOf } from '../core/anlagen.js'
 import { isStoff } from '../core/arbeitsschutz.js'
 import { inScope, scopeObjectIds } from '../core/zufriedenheit.js'
-import { ACTIONS, app, closeModal, openModal, registerActions, registerModal, renderModal, renderNow, sectionLabel, sectionOf, visibleViews } from './context.js'
+import { ACTIONS, app, closeModal, menuPath, navSections, openModal, registerActions, registerModal, renderModal, renderNow, visibleViews } from './context.js'
 import { quickResults } from './quick.js'
 import { esc, ICON, modalFrame } from './shared.js'
 
@@ -65,7 +65,11 @@ function results(q) {
   const out = []
   // Befehle zuerst: „termin“ → Neuer Termin, „urlaub“ → Abwesenheit eintragen
   out.push(...quickResults(hit))
-  for (const v of visibleViews()) if (hit(v.label, v.text, KEYWORDS[v.id], sectionLabel(sectionOf(v)))) out.push({ group: 'Ansicht', label: v.label, sub: sectionLabel(sectionOf(v)), action: 'view', data: { view: v.id } })
+  const sections = navSections()
+  for (const v of visibleViews()) {
+    const where = menuPath(v.id, sections)
+    if (hit(v.label, v.text, KEYWORDS[v.id], where)) out.push({ group: 'Ansicht', label: v.label, sub: where, action: 'view', data: { view: v.id } })
+  }
   if (sees('planung') || sees('stammdaten'))
     for (const e of app.data.employees) if (hit(e.name, e.personnelNo, e.team)) out.push({ group: 'Mitarbeitende', label: e.name, sub: [e.personnelNo, e.team].filter(Boolean).join(' · '), action: sees('planung') ? 'open-person' : 'emp-edit', data: sees('planung') ? { emp: e.id } : { id: e.id } })
   if (sees('verwaltung')) for (const o of app.data.objects) if (hit(o.name, o.short, o.address)) out.push({ group: 'Objekte', label: o.name, sub: o.address || '', action: 'search-goto-sites', data: { id: o.id } })

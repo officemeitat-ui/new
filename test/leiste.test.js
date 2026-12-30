@@ -176,6 +176,12 @@ test('Echte Ansichten: Vorgabe jeder eingebauten Rolle passt zu ihren Rechten, B
     const fits = ({ text, short }) => (short || text).length <= 11
     for (const view of ctx.VIEWS) assert.ok(fits(viewLabels(view)), `${view.id}: „${JSON.stringify(viewLabels(view))}“ zu lang`)
     for (const [id, label] of ctx.NAV_SECTIONS.filter(([id]) => id !== 'start')) assert.ok(fits(sectionLabels(id, label)), id)
+    // Platz im Menü als Text (Suche „Springen zu“, Cleo): Hauptpunkt → Unterpunkt, „Weitere Funktionen“ mit dem Hauptpunkt
+    ctx.app.access = null
+    assert.equal(ctx.menuPath('wetter'), 'Objekte → Liegenschaftsbetreuung')
+    assert.equal(ctx.menuPath('timeline'), 'Weitere Funktionen → Objekte')
+    assert.equal(ctx.menuPath('staff'), 'Mitarbeiter')
+    assert.ok(!ctx.menuPath('assistenz').startsWith(' '), ctx.menuPath('assistenz'))
   } finally {
     Object.assign(globalThis, timers)
   }
