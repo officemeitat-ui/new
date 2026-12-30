@@ -701,6 +701,8 @@ function registerServiceWorker() {
 
 // Unsichtbares Fenster der Microsoft-Anmeldung (Token still erneuern): Die Anmeldung liest nur die
 // Adresse aus, die App muss darin nicht starten (sonst dauert es und läuft in eine Zeitüberschreitung)
+// Der Code läuft: Die Startwache (startwache.js neben index.html) meldet sich dann nicht mit „Dateien fehlen“
+globalThis.cleanosStartet = true
 const inAuthFrame = window.self !== window.top && /(^|[#&?])(code|error|state)=/.test(`${location.hash}&${location.search}`)
 if (!inAuthFrame) boot().catch((err) => {
   // falsches Konto (Gast, anderer Tenant): abmelden und mit dem Firmenkonto neu anmelden

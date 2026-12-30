@@ -47,6 +47,8 @@ const copy = (item, target = item) =>
 await rm(dist, { recursive: true, force: true })
 await mkdir(join(dist, 'vendor'), { recursive: true })
 for (const item of ['themes', 'assets']) await copy(item)
+// Startwache (neben index.html, nicht in app/): sagt, wenn der Ordner app/ beim Hochladen fehlt oder der Start hängt
+await copy('startwache.js')
 // Werkzeuge (Wasserzähler, Objektkontrolle, Objektdoku, Mattenwechsel): unverändert, mit Anmeldebrücke
 const werkzeuge = await werkzeugeBauen(root, dist)
 console.log(`Werkzeuge: ${werkzeuge.length} (${werkzeuge.map((w) => w.split('/')[1]).join(', ')}) mit Anmeldung über die App.`)
@@ -166,7 +168,7 @@ const head = [
 html = html.replace('</head>', `${head.join('\n')}\n</head>`)
 // Ladebildschirm: das Logo der Marke gleich beim ersten Bild, nicht erst wenn config.json gelesen ist
 const bootLogo = brand.logoOnLight || brand.logo
-if (bootLogo) html = html.replace('<div class="boot boot-card loading">', `<div class="boot boot-card loading"><img class="boot-logo" src="${bootLogo.replace(/["<>&]/g, '')}" alt="${String(brand.name || '').replace(/["<>&]/g, '')}">`)
+if (bootLogo) html = html.replace('<div class="boot boot-card loading">', `<div class="boot boot-card loading"><img class="boot-logo" height="48" src="${bootLogo.replace(/["<>&]/g, '')}" alt="${String(brand.name || '').replace(/["<>&]/g, '')}">`)
 await writeFile(join(dist, 'index.html'), html)
 await writeFile(join(dist, 'manifest.webmanifest'), `${JSON.stringify(manifestFor(appConfig), null, 2)}\n`)
 const listFiles = async (dir) => (await readdir(join(dist, dir), { withFileTypes: true }).catch(() => [])).flatMap((d) => (d.isFile() ? [`./${dir}/${d.name}`] : []))

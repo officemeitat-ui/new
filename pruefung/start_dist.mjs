@@ -47,6 +47,18 @@ try {
     check(`Später geladener Bereich öffnet aus dem Bündel: ${hash}`, ok, ok ? '' : (await text()).slice(0, 200))
   }
   check('Keine fehlenden Dateien im Paket (alle Pakete und Bilder gefunden)', !missing.length, missing.slice(0, 6).join(' | '))
+  check('Startwache meldet sich beim normalen Start nicht', (await page.locator('.startwache').count()) === 0)
+  // Ordner app/ beim Hochladen vergessen: statt nur dem Logo sagt die Startwache, was fehlt (und das Logo bleibt klein)
+  const ctx2 = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' })
+  await ctx2.route((url) => !/^(localhost|127\.0\.0\.1)$/.test(url.hostname) && url.protocol.startsWith('http'), (r) => r.abort())
+  await ctx2.route(/\/app\//, (r) => r.fulfill({ status: 404, body: '' }))
+  const p2 = await ctx2.newPage()
+  await p2.goto(`http://localhost:${PORT}/`)
+  const hint = await p2.waitForSelector('.startwache', { timeout: 15000 }).then((el) => el.innerText(), () => '')
+  check('Ordner app/ fehlt: Startwache nennt den Ordner und die fehlenden Dateien', /Die App-Dateien fehlen am Webspace/.test(hint) && /Ordner „app“/.test(hint) && /app\/styles-.*nicht gefunden/.test(hint), hint.slice(0, 300))
+  check('Ordner app/ fehlt: Logo bleibt klein, Knopf „Neu laden“', (await p2.evaluate(() => document.querySelector('.boot-logo')?.getBoundingClientRect().height || 0)) <= 60 && (await p2.getByRole('button', { name: 'Neu laden', exact: true }).count()) === 1)
+  check('Ordner app/ fehlt: ohne Querscrollen am Handy', await p2.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1))
+  await ctx2.close()
 } catch (err) {
   check('Ablauf ohne Ausnahme', false, String(err?.stderr || err?.stack || err).slice(0, 900))
 }
