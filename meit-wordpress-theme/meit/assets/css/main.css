@@ -5865,7 +5865,7 @@ html.vt-back::view-transition-new(root) {
 html.intro .meit-intro {
 	position: fixed;
 	inset: 0;
-	z-index: 10000;
+	z-index: 1000000; /* über dem Hintergrund des Cookie-Banners (999999), das danach aufgeht */
 	display: block;
 	width: 100%;
 	margin: 0;

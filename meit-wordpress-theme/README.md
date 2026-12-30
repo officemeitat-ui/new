@@ -210,6 +210,7 @@ eine klare Erlaubnis in der `robots.txt` und Quellenangaben im Schema. Dazu: Der
 | Bereich | Umsetzung |
 |---|---|
 | Baukasten (wie Elementor/Wix, aber nativ in WordPress) | An jedem Block in der Seitenleiste **„ME-IT: Animation & Sichtbarkeit“**: von unten, Zoom-in, Einblenden, von links/rechts, Zoom beim Scrollen, Parallax, Verzögerung, „nur Desktop“ / „nur Handy“. Karten haben eine **Symbol-Auswahl** mit Vorschau. Eigene Blöcke in der Kategorie **„ME-IT Baukasten“**: Ansprechpartner (Foto + Kontakt), Kontaktkarte, Anfrage-Assistent (Kontaktformular in drei Schritten), Google-Bewertungen, Impressum-Angaben. **14 fertige Vorlagen** (Leistungs-Karten, Zoom-Statement, Kennzahlen, Ablauf, FAQ, Kurz gesagt, Tipp, Referenzen …). **Markenfarben** im Customizer. |
+| Neu in 2.62.1 | **Cookie-Banner erst nach dem Startbild**: Das Banner öffnet sich, sobald das Startlogo fertig ist und die Seite aufgeht (spätestens nach 12 Sekunden), und verdeckt es nicht mehr. Blockierte Dienste bleiben bis zur Entscheidung blockiert. Auf allen anderen Seiten erscheint das Banner wie bisher sofort. |
 | Neu in 2.62.0 | **Startbild auf der Startseite**: Ein Schwarm aus Teilchen formt das Original-Logo, dazu ein Ladebalken und der Knopf „Hier klicken“. Öffnet per Klick, Taste oder Scrollen, sonst nach 6 Sekunden von selbst; einmal pro Sitzung, nur wenn die Startseite die erste Seite ist, hell am Tag und in Tiefsee bei Nacht (`assets/js/start.js`, lädt nur dann). Abschaltbar im Customizer („Startbild“). · **Echte Fotos an einzelnen Plätzen**: die fünf Karten „Für wen wir arbeiten“ auf der Startseite und je ein breites Bild auf Netzwerk, Virtualisierung, Ordinationen, Neugründer und PC-Service (`inc/fotos.php`, `assets/img/fotos/`, Fotos von Unsplash). Selbst gewählte Kartenbilder bleiben. · **Behoben**: Beim Laden erschienen Tag- und Nacht-Logo untereinander; das Logo im Menü war nachts kaum lesbar. |
 | Neu in 2.61.0 | **Farben „Tiefsee“**: Überschriften in dunklem Blaugrün statt Grau, der Abschluss „Reden wir über Ihre IT“ dunkel mit weißer Schrift, helle Flächen etwas ruhiger. Orange als Strich im Seitenkopf, im Abschluss und unter den Überschriften der Startseite. Logo, Knöpfe und der Leistungs-Kasten bleiben türkis, die Nachtansicht bleibt unverändert. |
 | Neu in 2.60.4 | **Rechts unten nur noch der Kontakt-Knopf** mit ausklappendem Menü, die zwei Zettel aus 2.60.1 sind wieder weg. Der Knopf bleibt am Handy nach dem Antippen türkis (bisher schwarz). |
@@ -362,7 +363,7 @@ Inhalte müssen nicht neu eingespielt werden. Wer den dunklen Look behalten will
 Stils stehen gesammelt in `assets/css/light.css` (Variablen `--tq`, `--tq-deep`, `--tint` …). Die Hauptfarbe aus dem
 Customizer (Markenfarben) gilt auch im hellen Stil; die dunkleren Türkis-Töne für gut lesbare Schrift stehen in `light.css`.
 
-**Update auf 2.58.0 bis 2.62.0:** ZIP hochladen, einmal den Admin-Bereich öffnen, dann den Seiten-Cache leeren. **Kein Import nötig.**
+**Update auf 2.58.0 bis 2.62.1:** ZIP hochladen, einmal den Admin-Bereich öffnen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 
 **Update auf 2.57.0:** ZIP hochladen, einmal als Administrator den Admin-Bereich öffnen und die Meldung oben lesen, dann den Seiten-Cache leeren. **Kein Import nötig.**
 
