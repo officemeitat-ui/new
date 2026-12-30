@@ -67,7 +67,16 @@ function guideView() {
 function jump(id) {
   const el = document.getElementById(`hilfe-${id}`)
   if (!el) return
-  el.scrollIntoView({ block: 'start' })
+  // Themen außerhalb des Bildschirms haben nur eine geschätzte Höhe (content-visibility): Beim Sprung werden sie erst
+  // angeordnet und verschieben das Ziel, darum nachziehen, bis es liegen bleibt
+  let last = null
+  const go = (left) => {
+    el.scrollIntoView({ block: 'start' })
+    const top = Math.round(el.getBoundingClientRect().top)
+    if (left && (top !== last || left > 8)) requestAnimationFrame(() => go(left - 1))
+    last = top
+  }
+  go(10)
   el.classList.add('cleo-spot')
   setTimeout(() => el.classList.remove('cleo-spot'), 2600)
 }

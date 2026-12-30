@@ -27,12 +27,27 @@ function isSoftBlocking(issue, rules) {
   return SOFT_BLOCKING.has(issue.code)
 }
 
+/**
+ * Markierungen einer Person mit ihren bisherigen Einsätzen. Bei Vorschlägen für viele Einsätze ist das immer wieder dieselbe
+ * Prüfung: je Berechnung (ctx) und Person das letzte Ergebnis merken, gültig nur für genau dieselben Einsätze.
+ */
+const baseIssues = new WeakMap() // ctx → Map(emp → { own, issues })
+function issuesBefore(ctx, emp, own) {
+  let byEmp = baseIssues.get(ctx)
+  if (!byEmp) baseIssues.set(ctx, (byEmp = new Map()))
+  const hit = byEmp.get(emp)
+  if (hit && hit.own.length === own.length && hit.own.every((i, k) => i === own[k])) return hit.issues
+  const issues = evaluateEmployee(emp, own, ctx)
+  byEmp.set(emp, { own, issues })
+  return issues
+}
+
 /** Was würde passieren, wenn `emp` den Einsatz `inst` zusätzlich übernimmt? */
 export function evaluateCandidate(ctx, state, emp, inst, { asRegular = false } = {}) {
   const own = state.instancesOf(emp.id).filter((i) => i.key !== inst.key)
   // auch Markierungen, die erst durch inst entstehen, ohne inst zu nennen (z. B. Wochenruhe der Nachbarwoche)
   const sig = (i) => `${i.code}|${i.keys.filter((k) => k !== inst.key).sort().join(',')}`
-  const before = new Set(evaluateEmployee(emp, own, ctx).map(sig))
+  const before = new Set(issuesBefore(ctx, emp, own).map(sig))
   const issues = evaluateEmployee(emp, [...own, inst], ctx).filter((i) => i.keys.includes(inst.key) || !before.has(sig(i)))
   const rule = ctx.vorgaben?.block?.(emp, inst, own)
   if (rule) issues.push({ severity: 'error', code: 'VORGABE', scope: 'shift', employeeId: emp.id, keys: [inst.key], date: inst.date, message: rule })
@@ -40,7 +55,9 @@ export function evaluateCandidate(ctx, state, emp, inst, { asRegular = false } =
   return { emp, issues, blocking, allowed: blocking.length === 0 }
 }
 
-const hrs = (min) => (Math.round((min / 60) * 100) / 100).toLocaleString('de-AT')
+// ein Formatierer für alle: toLocaleString legte für jede Zahl einen neuen an
+const HOURS = new Intl.NumberFormat('de-AT')
+const hrs = (min) => HOURS.format(Math.round((min / 60) * 100) / 100)
 
 /** Zeitkonto vor einer Woche: Startsaldo + veröffentlichte Wochen davor (zwischengespeichert). */
 function balanceBefore(ctx, emp, monday) {

@@ -143,8 +143,11 @@ if (esbuild) {
   // (views/lazy.js, Hilfe-Themen, KI) kommt bei Bedarf; der Service Worker hält alles vor.
   const start = startChunks(result.metafile, outputs.find(([, o]) => o.entryPoint === 'src/ui/app.js')[0])
   const startFiles = [...start].map((file) => relative(dist, join(root, file)).replaceAll('\\', '/'))
+  // Betrieb mit SharePoint: die Anmeldung (auth/msal.js mit ihren Teilen und die Bibliothek MSAL) braucht jeder Start
+  const signIn = appConfig.storage === 'sharepoint' ? outputs.find(([, o]) => o.entryPoint === 'src/auth/msal.js')?.[0] : null
+  if (signIn) for (const file of startChunks(result.metafile, signIn)) if (!start.has(file)) startFiles.push(relative(dist, join(root, file)).replaceAll('\\', '/'))
   // Dasselbe Skript fragt schon config.json an (loadConfig nimmt die Antwort), statt erst nach dem ganzen Code.
-  const preload = `// Startteile vorladen, sobald die Stile da sind, und config.json anfragen (erzeugt von scripts/build.js)\nfor (const href of ${JSON.stringify(startFiles.filter((f) => f !== entry('app')))}) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }))\nself.configRequest = fetch('config.json', { cache: 'no-store' }).catch(() => null)\n`
+  const preload = `// Startteile vorladen, sobald die Stile da sind, und config.json anfragen (erzeugt von scripts/build.js)\nfor (const href of ${JSON.stringify(startFiles.filter((f) => f !== entry('app')))}) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href }))\nself.configRequest = fetch('config.json', { cache: 'no-store' }).catch(() => null)\n${signIn ? "document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: 'vendor/msal-browser.min.js' }))\n" : ''}`
   const preloadFile = `app/start-${createHash('sha256').update(preload).digest('hex').slice(0, 8).toUpperCase()}.js`
   await writeFile(join(dist, preloadFile), preload)
   html = html.replace('</head>', `<script src="${preloadFile}"></script>\n</head>`)
@@ -164,6 +167,8 @@ const head = [
   `<meta name="apple-mobile-web-app-title" content="${brand.app && brand.app.length <= 12 ? brand.app : brand.product || 'Dienstplan'}">`,
   brand.appleTouchIcon ? `<link rel="apple-touch-icon" href="${brand.appleTouchIcon}">` : '',
   brand.icon ? `<link rel="icon" href="${brand.icon}">` : '',
+  // Farben der Marke: applyBrand (ui/config.js) hängt die Datei erst nach config.json ein, geladen wird sie schon jetzt
+  /^[\w-]+$/.test(brand.theme || '') ? `<link rel="preload" as="style" href="themes/${brand.theme}.css">` : '',
 ].filter(Boolean)
 html = html.replace('</head>', `${head.join('\n')}\n</head>`)
 // Ladebildschirm: das Logo der Marke gleich beim ersten Bild, nicht erst wenn config.json gelesen ist

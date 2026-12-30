@@ -3,9 +3,12 @@
 
 import { formatDate } from '../../core/dates.js'
 import { rankCandidates } from '../../core/scheduler.js'
-import { app, empName, memo, mutateAssignments, registerActions, registerView, toast, visibleAbsences } from '../context.js'
+import { app, empName, memo, mutateAssignments, registerActions, registerView, renderNow, toast, visibleAbsences } from '../context.js'
 import { planWeek } from '../planning.js'
 import { byStart, esc, ICON, objectOf, reasonsHtml } from '../shared.js'
+
+/** So viele „Weitere offene Einsätze“ stehen gleich da; mehr davon kosten beim Öffnen spürbar Zeit. */
+const OPEN_ROWS = 40
 
 function suggestion(c, inst) {
   // je Berechnung einmal: weitere Zeichnungen ohne Datenänderung kosten nichts
@@ -47,15 +50,25 @@ function coverageView(c) {
     })
     .join('')
   const otherOpen = c.week.filter((i) => i.status !== 'cancelled' && i.date >= c.monday && i.date <= c.sunday && c.state.count(i.key) < i.staff && !handled.has(i.key)).sort(byStart)
+  // Viele offene Einsätze (jeder mit eigenem Vorschlag): zuerst die nächsten, der Rest auf Knopfdruck
+  const shown = app.ui.coverMore === c.monday ? otherOpen : otherOpen.slice(0, OPEN_ROWS)
+  const rest = otherOpen.length - shown.length
   const absentAssigned = c.validation.issues.filter((i) => i.code === 'ABSENT').length
   const openCount = c.week.filter((i) => i.status !== 'cancelled' && i.date >= c.monday && c.state.count(i.key) < i.staff).length + absentAssigned
   return `<div class="section-head"><div><h2>Vertretungen</h2><p>Wer fehlt diese Woche, welche Einsätze sind betroffen und wer kann regelkonform einspringen. Vorschläge berücksichtigen Revier, Einschulung, Wochenstunden, Ruhezeiten und Wege.</p></div>
     <div class="actions"><button class="btn edit-only" data-action="open-absence-new">${ICON.plus} Abwesenheit eintragen</button>${openCount ? `<button class="btn primary edit-only" data-action="cover-all">Alle ${openCount} offenen Einsätze automatisch besetzen</button>` : ''}</div></div>
     ${blocks || '<p class="empty">Keine Abwesenheiten in dieser Woche.</p>'}
-    ${otherOpen.length ? `<section class="cover-block"><h3>Weitere offene Einsätze</h3><div class="table-wrap"><table class="data"><thead><tr><th>Tag</th><th>Zeit</th><th>Objekt</th><th>Grund</th><th>Besetzung</th><th>Vorschlag</th></tr></thead><tbody>${otherOpen.map((i) => row(c, i, i.regulars.length ? 'Stammkraft verhindert' : 'ohne Stammkraft')).join('')}</tbody></table></div></section>` : ''}`
+    ${otherOpen.length ? `<section class="cover-block"><h3>Weitere offene Einsätze</h3><div class="table-wrap"><table class="data"><thead><tr><th>Tag</th><th>Zeit</th><th>Objekt</th><th>Grund</th><th>Besetzung</th><th>Vorschlag</th></tr></thead><tbody>${shown.map((i) => row(c, i, i.regulars.length ? 'Stammkraft verhindert' : 'ohne Stammkraft')).join('')}</tbody></table></div>${rest ? `<p class="muted cover-more">${shown.length} von ${otherOpen.length} angezeigt, nach Datum. <button class="btn small" data-action="cover-more">Alle ${otherOpen.length} anzeigen</button></p>` : ''}</section>` : ''}`
 }
 
 registerView({ id: 'coverage', order: 40, label: 'Vertretungen', group: 'plan', summary: true, render: coverageView, badge: (c) => c.week.filter((i) => i.status !== 'cancelled' && i.date >= c.monday && i.date <= c.sunday && c.state.count(i.key) < i.staff).length })
+
+registerActions({
+  'cover-more': () => {
+    app.ui.coverMore = app.cur.monday
+    renderNow()
+  },
+})
 
 registerActions(
   {

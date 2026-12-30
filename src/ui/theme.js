@@ -49,10 +49,23 @@ export function resolveTheme(prefs = {}, brand = {}) {
 
 const darkNow = (mode) => mode === 'dunkel' || (mode === 'auto' && globalThis.matchMedia?.('(prefers-color-scheme: dark)').matches)
 
+/**
+ * Schrift Barlow (Google Fonts) nur für das Schema, das sie benutzt („Standard“). Die Marken-Schemata haben die Schrift des
+ * Geräts: Für sie wird nichts von außen geladen, der Start wartet auf keinen fremden Server.
+ */
+const WEBFONT = 'https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap'
+function loadWebfont(skin) {
+  if (skin !== 'standard' || document.querySelector('link[data-webfont]')) return
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: WEBFONT })
+  link.dataset.webfont = ''
+  document.head.append(link)
+}
+
 /** Auf die Seite anwenden (data-skin, data-theme, data-scale, Farbe der Statusleiste am Handy). */
 export function applyTheme(prefs, brand, root = document.documentElement) {
   const t = resolveTheme(prefs, brand)
   root.dataset.skin = t.skin
+  loadWebfont(t.skin)
   if (t.mode === 'auto') delete root.dataset.theme
   else root.dataset.theme = t.mode === 'dunkel' ? 'dark' : 'light'
   if (t.scale === 'normal') delete root.dataset.scale

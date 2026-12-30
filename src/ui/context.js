@@ -929,15 +929,24 @@ export function confirmStep(key, rerender = renderNow) {
  * mit der Tastatur erreichbar (tabindex) und für Bildschirmleser benannt.
  */
 export function labelTables(root = document) {
+  // Reihenfolge fürs Tempo: zuerst beschriften, dann alles messen (der Browser ordnet die Seite dafür nur einmal an), zuletzt schreiben
+  for (const table of root.querySelectorAll('table.data:not([data-labelled])')) {
+    // Zeilenumbrüche (<br>) in der Überschrift als Leerzeichen, sonst „Unterweisung§ 14 ASchG“
+    const heads = [...table.querySelectorAll('thead th')].map((th) => [...th.childNodes].map((n) => (n.nodeName === 'BR' ? ' ' : n.textContent)).join('').replace(/\s+/g, ' ').trim())
+    for (const tr of table.querySelectorAll('tbody tr')) [...tr.children].forEach((cell, i) => cell.setAttribute('data-label', heads[i] || ''))
+    table.setAttribute('data-labelled', '')
+  }
   // Tabellen und Raster, die waagrecht scrollen und nichts Fokussierbares enthalten: per Tastatur scrollbar
-  for (const el of root.querySelectorAll('.table-wrap, .grid-wrap, .sheet-wrap, .tl-wrap')) {
-    if (el.hasAttribute('tabindex') || el.scrollWidth <= el.clientWidth + 1 || el.querySelector('a[href], button, input, select, textarea, summary, [tabindex]')) continue
+  const wide = [...root.querySelectorAll('.table-wrap, .grid-wrap, .sheet-wrap, .tl-wrap')]
+    .filter((el) => !el.hasAttribute('tabindex') && !el.querySelector('a[href], button, input, select, textarea, summary, [tabindex]'))
+    .filter((el) => el.scrollWidth > el.clientWidth + 1)
+  const summaries = [...root.querySelectorAll('.summary')].map((el) => [el, el.scrollWidth > el.clientWidth + 1])
+  for (const el of wide) {
     el.setAttribute('tabindex', '0')
     el.setAttribute('role', 'region')
     if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', 'Tabelle (waagrecht scrollbar)')
   }
-  for (const el of root.querySelectorAll('.summary')) {
-    const scrolls = el.scrollWidth > el.clientWidth + 1
+  for (const [el, scrolls] of summaries) {
     if (scrolls && !el.hasAttribute('tabindex')) {
       el.setAttribute('tabindex', '0')
       el.setAttribute('role', 'group')
@@ -945,12 +954,6 @@ export function labelTables(root = document) {
     } else if (!scrolls && el.getAttribute('tabindex') === '0' && el.getAttribute('role') === 'group') {
       el.removeAttribute('tabindex')
     }
-  }
-  for (const table of root.querySelectorAll('table.data:not([data-labelled])')) {
-    // Zeilenumbrüche (<br>) in der Überschrift als Leerzeichen, sonst „Unterweisung§ 14 ASchG“
-    const heads = [...table.querySelectorAll('thead th')].map((th) => [...th.childNodes].map((n) => (n.nodeName === 'BR' ? ' ' : n.textContent)).join('').replace(/\s+/g, ' ').trim())
-    for (const tr of table.querySelectorAll('tbody tr')) [...tr.children].forEach((cell, i) => cell.setAttribute('data-label', heads[i] || ''))
-    table.setAttribute('data-labelled', '')
   }
 }
 

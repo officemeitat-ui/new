@@ -643,7 +643,9 @@ input[type='search'], input[type='email'], input[type='tel'], input[type='url'],
 .changed-pill { margin-top: 4px; }
 .account { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
-.cover-block { display: grid; gap: 8px; }
+/* Blöcke außerhalb des Bildschirms erst beim Hinscrollen anordnen */
+.cover-block { display: grid; gap: 8px; content-visibility: auto; contain-intrinsic-size: auto 420px; }
+@media print { .cover-block { content-visibility: visible; } }
 .cover-block h3 { font-size: 1.1rem; text-transform: none; letter-spacing: 0; color: var(--fg); }
 .cover-block h3 .muted { font-family: var(--font-body); font-weight: 400; font-size: 0.9rem; }
 .data .swatch { margin-right: 6px; }
@@ -2290,7 +2292,7 @@ th.cleo-spot, td.cleo-spot { outline-offset: -3px; border-radius: 0; }
 .guide-toc a:hover { border-color: var(--accent); color: var(--accent); }
 .guide-chapter { display: grid; gap: 10px; scroll-margin-top: 80px; }
 .guide-chapter > h3 { font-size: 1.2rem; padding-bottom: 4px; border-bottom: 2px solid var(--line); }
-.guide-topic { padding: 14px 16px; background: var(--surface); border: 1px solid var(--card-border, var(--line)); border-radius: var(--radius-card); scroll-margin-top: 80px; }
+.guide-topic { padding: 14px 16px; background: var(--surface); border: 1px solid var(--card-border, var(--line)); border-radius: var(--radius-card); scroll-margin-top: 80px; content-visibility: auto; contain-intrinsic-size: auto 240px; }
 .guide-topic h4 { margin: 0 0 4px; font-size: 1.02rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .guide-where { font-size: 0.76rem; font-weight: 600; color: var(--muted); padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; }
 .guide-topic p { margin: 0 0 6px; }
@@ -2306,7 +2308,7 @@ th.cleo-spot, td.cleo-spot { outline-offset: -3px; border-radius: 0; }
   .sidebar, .topbar, .bottom-nav, .guide-search, .guide-toc, .guide-acts, .guide-head .actions { display: none !important; }
   .layout { display: block; }
   .guide { max-width: none; }
-  .guide-topic { break-inside: avoid; border-color: #c9d6df; }
+  .guide-topic { break-inside: avoid; border-color: #c9d6df; content-visibility: visible; }
   .guide-chapter { break-before: page; }
   .guide-chapter:first-of-type { break-before: auto; }
 }
