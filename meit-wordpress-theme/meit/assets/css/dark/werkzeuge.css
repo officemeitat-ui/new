@@ -1,0 +1,129 @@
+/*! ME-IT – Dunkle Ansicht für werkzeuge.css. AUTOMATISCH ERZEUGT mit qa-werkzeuge/dark_css.py –
+ * nicht von Hand ändern, sondern neu erzeugen. Wird direkt hinter werkzeuge.css geladen.
+ * Nur am Bildschirm: Ausdrucke bleiben schwarz auf weiß. */
+@media screen {
+:where(html[data-scheme="dark"]) .meit-tools {
+	--t-bg: #1b2d34;
+	--t-text: #a2acbe;
+	--t-line: rgba(255, 255, 255, 0.108);
+	--t-tint: #1b3e42;
+	--t-tint-2: #1f444b;
+	--t-acc-dark: #5fe4f2;
+	--t-ok-text: #5ff2b8;
+	--t-bad: #e66b70;
+}
+:where(html[data-scheme="dark"]) .meit-tools__demo {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-tools__meta {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .meit-tools__name {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .meit-tools__go {
+	background: #1b2d34;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .td {
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .td-gauge__track {
+	stroke: rgba(95, 228, 242, 0.12);
+}
+:where(html[data-scheme="dark"]) .td-rows li {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td--mail span {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td-url {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td-mail {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td-mail span {
+	background: rgba(255, 255, 255, 0.132);
+}
+:where(html[data-scheme="dark"]) .td-flag {
+	color: #e66b70;
+}
+:where(html[data-scheme="dark"]) .td-chip {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td-stamp {
+	color: #5fe4f2;
+	background: rgba(27, 45, 52, 0.6);
+}
+:where(html[data-scheme="dark"]) .td--backup i {
+	color: rgba(95, 228, 242, 0.35);
+}
+:where(html[data-scheme="dark"]) .td-dots {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td-meter {
+	background: rgba(255, 255, 255, 0.088);
+}
+:where(html[data-scheme="dark"]) .td-line__dot {
+	border: 3px solid #263940;
+}
+:where(html[data-scheme="dark"]) .td-slider {
+	background: rgba(255, 255, 255, 0.11);
+}
+:where(html[data-scheme="dark"]) .td-slider__knob {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td--lex {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td--profil span {
+	background: rgba(255, 255, 255, 0.088);
+}
+:where(html[data-scheme="dark"]) .meit-tools__tile--notfall .meit-tools__meta {
+	color: #e6716a;
+}
+:where(html[data-scheme="dark"]) .meit-tools__tile--notfall .meit-tools__demo {
+	background: radial-gradient(120% 90% at 80% 0%, rgba(224, 72, 78, 0.12), transparent 60%),
+		linear-gradient(180deg, #3d1919, #451d1f);
+}
+:where(html[data-scheme="dark"]) .td-sheet {
+	background: #1b2d34;
+}
+:where(html[data-scheme="dark"]) .td-sheet__head {
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .td-qs li {
+	background: #21373f;
+}
+:where(html[data-scheme="dark"]) .td-qs .is-ok {
+	background: #264e3b;
+	color: #60f1b8;
+}
+:where(html[data-scheme="dark"]) .td-qs .is-warn {
+	background: #584925;
+	color: #f2c45f;
+}
+:where(html[data-scheme="dark"]) .td-qs .is-bad {
+	background: #4b1f21;
+	color: #e07076;
+}
+:where(html[data-scheme="dark"]) .td-tg li {
+	background: #21373f;
+}
+:where(html[data-scheme="dark"]) .td-net__wan {
+	background: rgba(27, 45, 52, 0.72);
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .td-net__fw {
+	background: #1b2d34;
+	color: #dde1e8;
+}
+:where(html[data-scheme="dark"]) .td-net__zones li {
+	background: #1b2d34;
+	color: #5fe4f2;
+}
+:where(html[data-scheme="dark"]) .td-net__zones span {
+	color: #dde1e8;
+}
+}

@@ -1,0 +1,1734 @@
+/*
+ * ME-IT – Farbstil „Hell“ (Standard ab 2.8).
+ * Näher an der bisherigen meit.at: Weiß, zartes Türkis, und echtes ME-IT-Türkis für die großen Momente.
+ * Liegt als eigene Ebene über dem Grund-Design: Ist im Customizer „Dunkel“ gewählt, wird diese Datei nicht geladen.
+ *
+ * Alle Regeln hängen an .meit-light (Klasse am <body>). Im Block-Editor wird .meit-light
+ * durch .editor-styles-wrapper ersetzt, damit die Vorschau genauso aussieht.
+ *
+ * Lesbarkeit: Weiße Schrift auf hellem Türkis (#00bcd4) hätte nur 2,3 : 1 Kontrast.
+ * Darum steht auf Türkis dunkle Schrift (8 : 1), und Türkis als Textfarbe ist dunkler (#00727d):
+ * mindestens 4,5 : 1 auf Weiß und allen hellen Türkis-Flächen (WCAG AA).
+ */
+
+.meit-light {
+	--tq: var(--cyan, #00bcd4);
+	--tq-deep: #00727d;
+	--tq-mid: #0097a7;
+	--tint: #ebf5f7;
+	--tint-soft: #f5fafb;
+	/* Sanftes Türkis (2.25.1): für Flächen, Knöpfe, Leuchtstift und Schimmer – leicht entsättigt,
+	   damit nichts grell wirkt. Das Logo bleibt im Original-Türkis. */
+	--tq-rgb: 98, 194, 211;
+	--on-tq: #0a1220;
+	--on-tq-soft: #072f35;
+	--line-tq: rgba(0, 131, 143, 0.16);
+	--panel-shadow: 0 30px 70px -30px rgba(0, 98, 110, 0.35), 0 2px 6px rgba(10, 18, 32, 0.05);
+}
+
+/* Markenfarbe im hellen Stil sanfter: zu gut zwei Dritteln die Markenfarbe (Customizer oder #00bcd4),
+   der Rest ein kühles Grau – Knöpfe, Chat-Knopf, Fortschrittsbalken und Symbole leuchten nicht mehr grell. */
+@supports (color: color-mix(in oklab, red, blue)) {
+	.meit-light {
+		--cyan: color-mix(in oklab, var(--brand-accent, #00bcd4) 68%, #b9cdd0);
+		--cyan-2: var(--cyan);
+		--wp--preset--color--cyan: var(--cyan);
+	}
+}
+.meit-light .btn:hover {
+	box-shadow: 0 14px 32px -16px rgba(var(--tq-rgb), 0.75);
+}
+.meit-light .wp-block-button__link:hover {
+	box-shadow: 0 12px 28px -14px rgba(var(--tq-rgb), 0.6);
+}
+
+/* ==========================================================================
+   Seitenkopf
+   ========================================================================== */
+
+.meit-light .hero:not(.hero--light) {
+	background:
+		radial-gradient(60% 70% at 85% 10%, rgba(var(--tq-rgb, 0, 188, 212), 0.12), transparent 70%),
+		linear-gradient(180deg, var(--tint-soft) 0%, var(--tint) 100%);
+	color: var(--slate);
+	/* Farben für das Netzwerk im Seitenkopf (motion.js liest sie aus) */
+	--net-line: 0, 151, 167;
+	--net-node: 0, 151, 167;
+}
+.meit-light .hero__title {
+	color: var(--ink);
+}
+.meit-light .hero__title em .wi,
+.meit-light .hero__title .hl {
+	background-image: linear-gradient(100deg, var(--tq-deep) 10%, var(--tq-mid) 50%, var(--tq-deep) 90%);
+}
+/* Hervorhebungen in Überschriften: auf Weiß und Helltürkis kräftiger, damit sie lesbar bleiben */
+.meit-light .hl,
+.meit-light .entry-content h1 em,
+.meit-light .entry-content h2 em {
+	background-image: linear-gradient(100deg, var(--tq-deep), var(--tq-mid) 60%, var(--tq-deep));
+}
+.meit-light .hero__kicker {
+	border-color: rgba(0, 131, 143, 0.28);
+	background: rgba(255, 255, 255, 0.75);
+	color: var(--cyan-dark);
+}
+.meit-light .hero__trust {
+	color: var(--slate);
+}
+.meit-light .hero__trust .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .breadcrumbs li {
+	color: var(--slate);
+}
+.meit-light .breadcrumbs a {
+	color: var(--slate);
+}
+/* Artikelkopf im Ratgeber: Autor, Datum und Lesezeit dunkel auf hellem Grund (vorher weiß) */
+.meit-light .hero__meta {
+	color: var(--slate);
+}
+.meit-light .hero__meta-author {
+	color: var(--ink);
+}
+.meit-light .breadcrumbs a:hover {
+	color: var(--tq-deep);
+}
+.meit-light .hero .btn--ghost {
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.2);
+	background: rgba(255, 255, 255, 0.6);
+}
+.meit-light .hero .btn--ghost:hover {
+	border-color: var(--ink);
+}
+.meit-light .hero__scroll {
+	border-color: rgba(10, 18, 32, 0.25);
+}
+.meit-light .hero::after {
+	background: linear-gradient(90deg, transparent, rgba(0, 151, 167, 0.35), transparent);
+}
+
+/* Hintergrund-Ebenen */
+.meit-light .hero__grid {
+	background-image:
+		linear-gradient(rgba(0, 151, 167, 0.14) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 151, 167, 0.14) 1px, transparent 1px);
+}
+.meit-light .hero__ring,
+.meit-light .hero--home .hero__ring {
+	color: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+}
+.meit-light .hero__ring-svg {
+	filter: none;
+}
+.meit-light .hero__glow {
+	background:
+		radial-gradient(40% 50% at 75% 35%, rgba(var(--tq-rgb, 0, 188, 212), 0.14), transparent 70%),
+		radial-gradient(30% 40% at 15% 85%, rgba(var(--tq-rgb, 0, 206, 212), 0.1), transparent 70%);
+}
+.meit-light .net-lines path {
+	stroke: rgba(0, 151, 167, 0.32);
+}
+.meit-light .net-nodes circle {
+	fill: #fff;
+	stroke: var(--tq);
+}
+.meit-light .net-pulses circle {
+	fill: var(--tq);
+	filter: none;
+}
+
+/* Seitenkopf mit Beitragsbild: Bild rechts sichtbar, links hell für die Schrift */
+/* Viele Symbolbilder tragen eigene Schrift (App-Namen, Etiketten): hinter dem Text deckend genug,
+   dass nichts davon mitgelesen wird – rechts bleibt das Bild sichtbar. */
+.meit-light .hero--default.has-image .hero__glow {
+	background:
+		linear-gradient(90deg, rgba(242, 251, 252, 0.98) 0%, rgba(242, 251, 252, 0.95) 46%, rgba(242, 251, 252, 0.55) 70%, rgba(242, 251, 252, 0.12) 100%);
+}
+@media (max-width: 60em) {
+	.meit-light .hero--default.has-image .hero__glow {
+		background: linear-gradient(180deg, rgba(242, 251, 252, 0.95) 0%, rgba(242, 251, 252, 0.97) 100%);
+	}
+}
+
+/* Ratgeber-Kopf mit Schaubild: Schaubild rechts in voller Stärke, links bleibt die Fläche frei für den Text */
+@media (min-width: 60.0625em) {
+	.meit-light .hero--article.has-graphic .hero__glow {
+		background: none;
+	}
+	.meit-light .hero--article.has-graphic .hero__image img {
+		filter: none;
+	}
+}
+
+/* Foto-Kopf: eigenes Foto rechts frei, links hell für die Schrift */
+.meit-light .hero--default.has-photo .hero__glow {
+	background: linear-gradient(90deg, rgba(242, 251, 252, 0.97) 0%, rgba(242, 251, 252, 0.9) 38%, rgba(242, 251, 252, 0.32) 60%, rgba(242, 251, 252, 0) 80%);
+}
+@media (max-width: 60em) {
+	.meit-light .hero--default.has-photo .hero__glow {
+		background: linear-gradient(180deg, transparent 0, transparent calc(100% - var(--photo-band) - 3px), var(--tint) calc(100% - var(--photo-band) - 2px), transparent calc(100% - var(--photo-band) + 3.5rem));
+	}
+}
+
+/* Symbol-Kachel (Seitenkopf ohne Bild) */
+.meit-light .hero__icon-tile {
+	border-color: rgba(0, 151, 167, 0.22);
+	background: linear-gradient(145deg, #fff, var(--tint));
+	box-shadow: var(--panel-shadow), 0 0 90px -20px rgba(var(--tq-rgb, 0, 188, 212), 0.45);
+	color: var(--tq-deep);
+}
+.meit-light .hero__icon-tile .meit-svg {
+	filter: none;
+}
+.meit-light .hero__icon-orbit {
+	border-color: rgba(0, 151, 167, 0.3);
+}
+
+/* Status-Panel der Startseite */
+.meit-light .status-panel {
+	border-color: rgba(10, 18, 32, 0.07);
+	background: rgba(255, 255, 255, 0.92);
+	box-shadow: var(--panel-shadow);
+}
+.meit-light .status-panel__head,
+.meit-light .status-panel__foot {
+	color: var(--slate);
+}
+.meit-light .status-panel__dots i {
+	background: rgba(10, 18, 32, 0.12);
+}
+.meit-light .hv--web .status-panel__head .meit-svg {
+	color: #08724f;
+}
+.meit-light .hv--lc .status-panel__head .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hv--bk .status-panel__head .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hv-bk__rule li {
+	--c: #08724f;
+	background: #fff;
+}
+.meit-light .hv-bk__rule .is-warn {
+	--c: #8a4b05;
+}
+.meit-light .hv-bk__rule .is-bad {
+	--c: #b4262c;
+}
+.meit-light .hv-bk__rule li::after {
+	color: #fff;
+}
+.meit-light .hv-bk__rule span,
+.meit-light .hv-bk__bars p {
+	color: var(--slate);
+}
+.meit-light .hv-bk__bars {
+	background: var(--tint-soft);
+}
+.meit-light .hv-bk__bar {
+	color: var(--ink);
+}
+.meit-light .hv-bk__bar > i {
+	background: rgba(10, 18, 32, 0.08);
+}
+.meit-light .hv-bk__bar > i > i {
+	background: linear-gradient(90deg, var(--tq-mid), var(--tq));
+}
+.meit-light .hv-bk__bar:first-of-type > i > i {
+	background: linear-gradient(90deg, #10b981, #0f9f6e);
+}
+.meit-light .hv--cw .status-panel__head .meit-svg,
+.meit-light .hv-badge--live {
+	color: #b4262c;
+}
+.meit-light .hv-badge--live {
+	background: rgba(229, 72, 77, 0.1);
+}
+.meit-light .status-panel .bad {
+	background: rgba(229, 72, 77, 0.12);
+	color: #b4262c;
+}
+.meit-light .status-panel__rows li {
+	background: var(--tint-soft);
+	color: var(--ink);
+}
+.meit-light .status-panel__rows .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .status-panel__mark {
+	padding: 0;
+	background: none;
+}
+.meit-light .status-panel .ok,
+.meit-light .soc-feed .ok,
+.meit-light .status-panel__live {
+	background: rgba(16, 185, 129, 0.12);
+	color: #08724f;
+}
+.meit-light .soc-feed .warn {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .soc-feed .info {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+	color: #006a74;
+}
+.meit-light .status-panel__graph .line {
+	stroke: var(--tq);
+}
+.meit-light .float-chip {
+	border-color: rgba(10, 18, 32, 0.07);
+	background: #fff;
+	color: var(--ink);
+	box-shadow: 0 20px 40px -20px rgba(0, 98, 110, 0.45);
+}
+.meit-light .float-chip .meit-svg {
+	color: #0f9f6e;
+}
+
+/* Mini-Check im Startbild */
+.meit-light .hero-check__title,
+.meit-light .hero-check__q legend,
+.meit-light .hero-check__num,
+.meit-light .hero-check__recs {
+	color: var(--ink);
+}
+.meit-light .hero-check__nojs,
+.meit-light .hero-check__result p {
+	color: var(--slate);
+}
+.meit-light .hero-check__nojs a {
+	color: var(--tq-deep);
+}
+.meit-light .hero-check__a span {
+	border-color: rgba(10, 18, 32, 0.16);
+	background: #fff;
+	color: var(--ink);
+}
+.meit-light .hero-check__a:hover span {
+	border-color: var(--tq-mid);
+}
+.meit-light .hero-check__a input:checked + span {
+	border-color: var(--tq-deep);
+	background: var(--tq-deep);
+	color: #fff;
+}
+.meit-light .hero-check__a input:focus-visible + span {
+	outline-color: var(--tq-deep);
+}
+.meit-light .hero-check__bar i {
+	background: rgba(10, 18, 32, 0.09);
+}
+.meit-light .hero-check__bar i.is-cur {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.45);
+}
+.meit-light .hero-check__bar i.is-done {
+	background: var(--tq-mid);
+}
+.meit-light .hero-check__count,
+.meit-light .hero-check__note,
+.meit-light .hero-check__num small {
+	color: var(--slate);
+}
+.meit-light .hero-check__note .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hero-check__next,
+.meit-light .hero-check__back,
+.meit-light .hero-check__again {
+	border-color: rgba(10, 18, 32, 0.18);
+	color: var(--ink);
+}
+.meit-light .hero-check__next:not(:disabled):hover,
+.meit-light .hero-check__back:hover,
+.meit-light .hero-check__again:hover {
+	border-color: var(--tq-deep);
+}
+.meit-light .hero-check__ring .track {
+	stroke: rgba(10, 18, 32, 0.08);
+}
+.meit-light .hero-check__result {
+	--c: #08724f;
+}
+.meit-light .hero-check__result.is-mid {
+	--c: #8a4b05;
+}
+.meit-light .hero-check__result.is-bad {
+	--c: #b4262c;
+}
+.meit-light .hero-check__result .hero-check__ring .value {
+	stroke: var(--c);
+}
+.meit-light .hv-facts__link:hover {
+	background: var(--tint);
+}
+.meit-light .hv-chip--link:hover {
+	border-color: var(--tq);
+	box-shadow: 0 20px 40px -18px rgba(0, 98, 110, 0.55);
+}
+.meit-light .hv-facts__link:focus-visible,
+.meit-light .hv-chip--link:focus-visible {
+	outline-color: var(--tq-deep);
+}
+
+/* Radar und SOC-Protokoll (EDR, MDR & SOC und Sicherheits-Seiten) */
+.meit-light .radar {
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.9), rgba(var(--tq-rgb, 0, 188, 212), 0.08) 70%);
+	box-shadow: 0 0 0 1px rgba(0, 151, 167, 0.2), 0 30px 90px -30px rgba(0, 151, 167, 0.45);
+}
+.meit-light .radar__rings {
+	background:
+		repeating-radial-gradient(circle, transparent 0 calc(16.66% - 1px), rgba(0, 151, 167, 0.2) calc(16.66% - 1px) 16.66%),
+		linear-gradient(rgba(0, 151, 167, 0.16), rgba(0, 151, 167, 0.16)) center / 1px 100% no-repeat,
+		linear-gradient(90deg, rgba(0, 151, 167, 0.16), rgba(0, 151, 167, 0.16)) center / 100% 1px no-repeat;
+}
+.meit-light .radar__core {
+	border-color: rgba(0, 151, 167, 0.35);
+	background: #fff;
+	box-shadow: 0 10px 40px -10px rgba(0, 151, 167, 0.5);
+}
+.meit-light .soc-feed {
+	border-color: rgba(10, 18, 32, 0.07);
+	background: rgba(255, 255, 255, 0.95);
+	box-shadow: var(--panel-shadow);
+}
+.meit-light .soc-feed__head,
+.meit-light .soc-feed time {
+	color: var(--slate);
+}
+.meit-light .soc-feed__list li {
+	background: var(--tint-soft);
+	color: var(--ink);
+}
+
+/* ==========================================================================
+   Menü: Mega-Menü und Handy-Menü hell
+   ========================================================================== */
+
+@media (min-width: 68.75em) {
+	.meit-light .site-nav .menu > li > .sub-menu {
+		border-color: rgba(10, 18, 32, 0.07);
+		background: rgba(255, 255, 255, 0.98);
+		box-shadow: 0 40px 80px -30px rgba(10, 18, 32, 0.3), 0 2px 8px rgba(10, 18, 32, 0.04);
+	}
+	.meit-light .site-nav .menu > li.mega > .sub-menu > li + li {
+		border-left-color: rgba(10, 18, 32, 0.07);
+	}
+}
+.meit-light .site-nav .sub-menu .menu-link {
+	color: var(--ink);
+}
+.meit-light .site-nav .sub-menu .menu-link:hover,
+.meit-light .site-nav .sub-menu .menu-link[aria-current="page"] {
+	background: var(--tint-soft);
+}
+.meit-light .site-nav .sub-menu .menu-icon {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+	color: var(--tq-deep);
+}
+.meit-light .site-nav .sub-menu .menu-link:hover .menu-icon {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.2);
+}
+.meit-light .menu-desc {
+	color: var(--slate);
+}
+.meit-light .menu-heading {
+	color: var(--tq-deep);
+}
+
+@media (max-width: 68.7488em) {
+	.meit-light .site-nav {
+		background: #fff;
+		color: var(--ink);
+	}
+	.meit-light .site-nav .menu > li > .menu-link,
+	.meit-light .submenu-toggle,
+	.meit-light .site-nav__contact a {
+		color: var(--ink);
+	}
+	.meit-light .site-nav .sub-menu .menu-link {
+		color: rgba(10, 18, 32, 0.85);
+	}
+	.meit-light .site-nav .sub-menu .menu-icon,
+	.meit-light .site-nav__contact .meit-svg {
+		color: var(--tq-deep);
+	}
+	.meit-light .site-nav__contact {
+		border-top-color: rgba(10, 18, 32, 0.08);
+	}
+}
+
+/* ==========================================================================
+   „Dunkle“ Sektionen werden zartes Türkis
+   ========================================================================== */
+
+.meit-light .is-style-section-dark {
+	--line: var(--line-tq);
+	background:
+		radial-gradient(60% 80% at 85% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.14), transparent 60%),
+		radial-gradient(50% 60% at 0% 100%, rgba(255, 255, 255, 0.7), transparent 60%),
+		var(--tint);
+	color: var(--slate);
+}
+.meit-light .is-style-section-dark::before {
+	background-image:
+		linear-gradient(rgba(0, 151, 167, 0.07) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 151, 167, 0.07) 1px, transparent 1px);
+}
+/* Bildkarten im Horizontal-Scroll bleiben dunkel: Schrift dort hell lassen */
+.meit-light .is-style-section-dark .meit-spot :where(h1, h2, h3, h4, h5, h6, strong, b) {
+	color: #fff;
+}
+.meit-light .is-style-section-dark .meit-spot .eyebrow {
+	color: #d9f7fa;
+}
+.meit-light .is-style-section-dark .meit-spot a:not(.wp-block-button__link) {
+	color: #fff;
+}
+.meit-light .is-style-section-dark .meit-spot a:not(.wp-block-button__link):hover {
+	color: var(--cyan-2);
+}
+.meit-light .is-style-section-dark .meit-hs__bar {
+	background: rgba(0, 109, 119, 0.14);
+}
+.meit-light .is-style-section-dark .meit-hs__btn {
+	border-color: rgba(0, 109, 119, 0.25);
+	background: #fff;
+	color: var(--ink);
+}
+.meit-light .is-style-section-dark :where(h1, h2, h3, h4, h5, h6, strong, b) {
+	color: var(--ink);
+}
+.meit-light .is-style-section-dark .lead,
+.meit-light .is-style-section-dark .meit-person__quote,
+.meit-light .is-style-section-dark .meit-tabs__tab {
+	color: var(--slate);
+}
+.meit-light .is-style-section-dark .eyebrow,
+.meit-light .is-style-section-dark a:not(.wp-block-button__link),
+.meit-light .is-style-section-dark .is-style-card .card-link a {
+	color: var(--tq-deep);
+}
+.meit-light .is-style-section-dark .is-style-card,
+.meit-light .is-style-card-glass {
+	border-color: rgba(0, 131, 143, 0.12);
+	background: #fff;
+	box-shadow: 0 18px 40px -28px rgba(0, 98, 110, 0.35);
+	color: var(--slate);
+}
+.meit-light .is-style-section-dark .is-style-card:hover,
+.meit-light .is-style-card-glass:hover {
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.55);
+	box-shadow: 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.2), 0 30px 60px -30px rgba(0, 151, 167, 0.45);
+}
+.meit-light .is-style-section-dark .meit-stat__num,
+.meit-light .is-style-section-dark .meit-stat .count-up {
+	color: var(--ink);
+	text-shadow: none;
+}
+.meit-light .is-style-section-dark .meit-steps > .is-style-card::before {
+	background-image: linear-gradient(135deg, var(--tq-deep), var(--tq));
+}
+.meit-light .is-style-section-dark .meit-steps__line {
+	background: rgba(0, 131, 143, 0.18);
+}
+.meit-light .is-style-section-dark .meit-steps__line i {
+	border-color: rgba(0, 131, 143, 0.3);
+	background: #fff;
+}
+.meit-light .is-style-section-dark .meit-steps__line i.is-on {
+	border-color: var(--tq);
+	background: var(--tq);
+}
+.meit-light .is-style-section-dark ul.meit-marquee li,
+.meit-light .is-style-section-dark .meit-faq .wp-block-details,
+.meit-light .is-style-section-dark .meit-tabs__list,
+.meit-light .is-style-section-dark .wp-block-quote.is-style-testimonial {
+	border-color: rgba(0, 131, 143, 0.12) !important;
+	background: #fff;
+	color: var(--ink);
+}
+.meit-light .is-style-section-dark .meit-timeline li strong,
+.meit-light .is-style-section-dark .meit-faq summary,
+.meit-light .is-style-section-dark .meit-tip__label,
+.meit-light .is-style-section-dark .meit-person__name {
+	color: var(--ink);
+}
+.meit-light .is-style-section-dark .meit-note {
+	background: rgba(255, 255, 255, 0.7);
+}
+.meit-light .is-style-section-dark .wp-block-image figcaption,
+.meit-light .is-style-section-dark .meit-cite {
+	color: var(--slate);
+}
+.meit-light .is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: var(--ink);
+}
+.meit-light .is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-light .is-style-section-dark .btn--outline {
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.2);
+}
+.meit-light .is-style-section-dark .is-style-statement-text em {
+	color: var(--tq-deep);
+}
+.meit-light .is-style-section-dark .is-style-ticker,
+.meit-light .is-style-section-dark .meit-ticker {
+	color: var(--ink);
+}
+.meit-light .is-style-section-dark .meit-ticker__item:nth-child(4n + 3) {
+	-webkit-text-stroke-color: var(--tq-deep);
+}
+.meit-light .is-style-section-dark .is-pinned::after,
+.meit-light .is-style-section-dark.is-pinned::after {
+	background: linear-gradient(90deg, var(--tq) calc(var(--hp, 0) * 100%), rgba(0, 131, 143, 0.15) 0);
+}
+.meit-light .is-style-section-dark .meit-biglist,
+.meit-light .is-style-section-dark .meit-biglist__row {
+	border-color: var(--line-tq);
+	color: var(--ink);
+}
+.meit-light .is-style-section-dark .meit-biglist__desc {
+	color: var(--slate);
+}
+.meit-light .is-style-section-dark .meit-biglist__num {
+	color: var(--tq-deep);
+}
+/* Wellen und Schrägen zur Nachbar-Sektion */
+.meit-light :has(+ .is-style-section-dark) > .meit-shape--bottom,
+.meit-light .is-style-section-dark + * > .meit-shape--top {
+	color: var(--tint);
+}
+
+/* ==========================================================================
+   Große Momente in ME-IT-Türkis – seit 2.24 ruhig und gut lesbar:
+   helles Türkis als Fläche, dunkle Schrift, Türkis nur noch als Akzent
+   (Leuchtstift, Ringe, Knöpfe). Vorher: kräftiges #00bcd4 als Vollfläche.
+   ========================================================================== */
+
+.meit-light {
+	/* Fläche für Statements, Zoom-Satz, Laufschrift-Band und Abschluss */
+	--calm-bg:
+		radial-gradient(55% 75% at 92% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.12), transparent 70%),
+		radial-gradient(45% 60% at 0% 100%, rgba(var(--tq-rgb, 0, 188, 212), 0.07), transparent 70%),
+		linear-gradient(165deg, #f7fbfc 0%, #edf6f8 55%, #e1f0f3 100%);
+	--calm-text: #2b3a4a;
+	/* Leuchtstift: türkiser Strich unter der dunklen Schrift */
+	--calm-mark: linear-gradient(transparent 62%, rgba(var(--tq-rgb, 0, 188, 212), 0.34) 62%, rgba(var(--tq-rgb, 0, 188, 212), 0.34) 92%, transparent 92%);
+}
+
+/* Farbwechsel-Sektion / Statement: wird beim Hineinscrollen hell-türkis statt dunkel */
+.meit-light .is-style-switch-dark,
+.meit-light.fx .is-style-switch-dark.has-tone.is-dark,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark {
+	background: var(--calm-bg);
+	color: var(--calm-text);
+}
+.meit-light .is-style-switch-dark::after {
+	display: none;
+}
+.meit-light .is-style-switch-dark :where(h1, h2, h3, h4, strong, b),
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark :where(h1, h2, h3, h4, strong, b) {
+	color: var(--ink);
+}
+.meit-light .is-style-switch-dark .eyebrow,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .eyebrow {
+	color: var(--tq-deep);
+}
+.meit-light .is-style-switch-dark .eyebrow::before {
+	background: currentColor;
+	opacity: 0.55;
+}
+.meit-light .is-style-switch-dark .is-style-statement-text,
+.meit-light .is-style-switch-dark .meit-fill {
+	color: var(--ink);
+}
+.meit-light .is-style-switch-dark .lead,
+.meit-light .is-style-switch-dark .meit-statement-note {
+	color: var(--calm-text);
+}
+.meit-light .is-style-switch-dark .is-style-statement-text em,
+.meit-light .is-style-switch-dark .meit-fill em,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .is-style-statement-text em,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .meit-fill em,
+.meit-light .meit-zoom-statement h2 em,
+.meit-light .cta-band__title em {
+	background: none;
+	background-image: var(--calm-mark);
+	background-repeat: no-repeat;
+	background-size: var(--mark-size, 100%) 100%;
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	transition: background-size 0.7s var(--ease, ease) 0.5s;
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+	color: var(--tq-deep);
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light .is-style-switch-dark .wp-block-button.is-style-outline > .wp-block-button__link,
+.fx .meit-light .is-style-switch-dark.has-tone.is-dark .wp-block-button.is-style-outline > .wp-block-button__link {
+	border-color: rgba(10, 18, 32, 0.3);
+	color: var(--ink);
+}
+
+/* Laufschrift: alle Wörter voll statt dünner Kontur – die war auf Türkis kaum zu lesen */
+.meit-light .meit-ticker__item:nth-child(4n + 3),
+.meit-light .is-style-section-dark .meit-ticker__item:nth-child(4n + 3),
+.meit-light .is-style-switch-dark .meit-ticker__item:nth-child(4n + 3),
+.meit-light .meit-ticker-band--dark .meit-ticker__item:nth-child(4n + 3) {
+	color: var(--tq-deep);
+	-webkit-text-stroke: 0;
+}
+.meit-light .is-style-switch-dark .is-style-ticker,
+.meit-light .meit-ticker-band--dark .is-style-ticker {
+	color: var(--ink);
+}
+.meit-light .meit-ticker-band--dark {
+	border-color: rgba(0, 131, 143, 0.14);
+	background: var(--calm-bg);
+}
+
+/* Zoom-Statement („Angriffe passieren nachts …“) */
+.meit-light .meit-zoom-statement {
+	background: var(--calm-bg);
+	color: var(--ink);
+}
+.meit-light .meit-zoom-statement :where(h2, h3) {
+	color: var(--ink);
+}
+.meit-light .meit-zoom-statement p {
+	color: var(--calm-text);
+}
+.meit-light.fx .meit-zoom-statement .zoom-stage::before,
+.fx .meit-light .meit-zoom-statement .zoom-stage::before {
+	/* Heller Kreis, der sich öffnet – Akzent, kein Hintergrund für Schrift */
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(214, 245, 249, 0.9) 32%, rgba(178, 233, 241, 0.55) 52%, transparent 70%);
+}
+.meit-light.fx .meit-zoom-statement .zoom-stage::after,
+.fx .meit-light .meit-zoom-statement .zoom-stage::after {
+	background-image:
+		linear-gradient(rgba(0, 131, 143, 0.07) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 131, 143, 0.07) 1px, transparent 1px);
+}
+.meit-light .meit-zoom-statement a:not(.wp-block-button__link) {
+	color: var(--tq-deep);
+}
+.meit-light :has(+ .meit-zoom-statement) > .meit-shape--bottom,
+.meit-light .meit-zoom-statement + * > .meit-shape--top {
+	color: #e2f6f9;
+}
+
+/* Großer Abschluss „Reden wir über Ihre IT.“ */
+.meit-light .cta-band {
+	background: var(--calm-bg);
+	color: var(--calm-text);
+}
+.meit-light .cta-band::after {
+	display: none;
+}
+.meit-light .cta-band__glow {
+	background:
+		radial-gradient(45% 60% at 85% 10%, rgba(255, 255, 255, 0.7), transparent 70%),
+		radial-gradient(40% 50% at 0% 100%, rgba(255, 255, 255, 0.45), transparent 70%);
+}
+.meit-light .cta-band__ring {
+	color: rgba(0, 151, 167, 0.18);
+}
+.meit-light .cta-band .eyebrow {
+	color: var(--tq-deep);
+}
+.meit-light .cta-band__title {
+	color: var(--ink);
+}
+.meit-light .cta-band p {
+	color: var(--calm-text);
+}
+.meit-light .cta-band__circle {
+	background: var(--ink);
+	color: #fff;
+	box-shadow: 0 30px 70px -30px rgba(10, 18, 32, 0.55);
+}
+.meit-light .cta-band__circle:hover {
+	background: var(--tq);
+	color: var(--ink);
+}
+.meit-light .cta-band .btn:not(.btn--ghost):not(.btn--ghost-dark) {
+	--btn-bg: var(--ink);
+	--btn-fg: #fff;
+}
+.meit-light .cta-band .btn:not(.btn--ghost):not(.btn--ghost-dark):hover {
+	box-shadow: 0 14px 34px -14px rgba(10, 18, 32, 0.6);
+}
+.meit-light .cta-band .btn--ghost,
+.meit-light .cta-band .btn--ghost-dark {
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.3);
+}
+.meit-light .cta-band .btn--ghost:hover,
+.meit-light .cta-band .btn--ghost-dark:hover {
+	border-color: var(--ink);
+}
+.meit-light .cta-band__facts {
+	border-color: rgba(0, 131, 143, 0.18);
+}
+.meit-light .cta-fact {
+	border-color: rgba(10, 18, 32, 0.1);
+	background: rgba(255, 255, 255, 0.72);
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.04);
+}
+.meit-light .cta-fact--static {
+	background: rgba(255, 255, 255, 0.35);
+}
+.meit-light .cta-fact__icon {
+	background: var(--tint);
+	color: var(--tq-deep);
+}
+.meit-light .cta-fact__label {
+	color: var(--tq-deep);
+}
+.meit-light .cta-fact__value {
+	color: var(--ink);
+}
+.meit-light .cta-fact__go {
+	color: var(--tq-deep);
+}
+.meit-light a.cta-fact:hover,
+.meit-light button.cta-fact:hover {
+	border-color: rgba(0, 151, 167, 0.45);
+	background: #fff;
+	box-shadow: 0 20px 40px -22px rgba(0, 98, 110, 0.45);
+}
+.meit-light .cta-fact:focus-visible {
+	outline-color: var(--tq-deep);
+}
+.meit-light .cta-band__waves i {
+	border-color: rgba(0, 151, 167, 0.4);
+}
+body.meit-light.has-footer-reveal .cta-band {
+	box-shadow: 0 40px 80px -40px rgba(0, 98, 110, 0.35);
+}
+
+/* Stapel-Karten: jede dritte Karte zart türkis (seit 2.24.1 statt kräftigem Türkis) */
+.meit-light .meit-stack-card:nth-child(3n) {
+	background: var(--calm-bg);
+	border-color: rgba(0, 151, 167, 0.35);
+	color: var(--calm-text);
+}
+.meit-light .meit-stack-card:nth-child(3n) :where(h2, h3, h4, strong) {
+	color: var(--ink);
+}
+.meit-light .meit-stack-card:nth-child(3n) .meit-stack-card__num {
+	color: var(--tq-deep);
+}
+
+/* Kontaktkarte: zart türkis mit dunkler Schrift */
+.meit-light .meit-contact-card {
+	background: var(--calm-bg);
+	border: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.3);
+	color: var(--calm-text);
+}
+.meit-light .meit-contact-card h3 {
+	color: var(--ink);
+}
+.meit-light .meit-contact-card .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .meit-contact-card a {
+	color: var(--ink) !important;
+}
+.meit-light .meit-contact-card a:hover {
+	color: var(--tq-deep) !important;
+}
+.meit-light .meit-contact-card .btn--outline,
+.meit-light .meit-contact-card .btn--ghost {
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.3);
+	--btn-bg: rgba(255, 255, 255, 0.55);
+}
+.meit-light .meit-contact-card .btn--ghost:hover {
+	border-color: var(--ink);
+	--btn-bg: #fff;
+}
+
+/* ---------- Cursor-Begleiter: türkiser Ring statt Invertieren ---------- */
+
+.meit-light .meit-cursor {
+	mix-blend-mode: normal;
+}
+.meit-light .meit-cursor__ring {
+	border-color: var(--tq-mid);
+}
+.meit-light .meit-cursor.is-link .meit-cursor__ring {
+	border-color: var(--tq);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.16);
+}
+
+/* Buttons auf Türkis: dunkel statt türkis auf türkis */
+.meit-light .is-style-switch-dark .wp-block-button:not(.is-style-outline) > .wp-block-button__link,
+.meit-light .meit-zoom-statement .wp-block-button:not(.is-style-outline) > .wp-block-button__link {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-light .is-style-switch-dark .wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover,
+.meit-light .meit-zoom-statement .wp-block-button:not(.is-style-outline) > .wp-block-button__link:hover {
+	box-shadow: 0 14px 34px -14px rgba(10, 18, 32, 0.6);
+}
+.meit-light .is-style-switch-dark .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--ink);
+	color: #fff;
+}
+
+/* „Jetzt erreichbar“ im Abschluss */
+.meit-light .meit-open--cta {
+	border-color: rgba(10, 18, 32, 0.14);
+	background: rgba(255, 255, 255, 0.4);
+	color: var(--on-tq);
+}
+
+/* ==========================================================================
+   Ausfallkosten-Rechner: Ergebnis als helle Karte
+   ========================================================================== */
+
+.meit-light .meit-ausfall__result {
+	border: 1px solid var(--line-tq);
+	background:
+		radial-gradient(120% 90% at 85% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.18), transparent 60%),
+		linear-gradient(170deg, #fff 0%, var(--tint-soft) 100%);
+	box-shadow: var(--panel-shadow);
+	color: var(--slate);
+}
+.meit-light .meit-ausfall .meit-ausfall__label {
+	color: var(--tq-deep);
+}
+.meit-light .meit-ausfall .meit-ausfall__total {
+	color: var(--ink);
+}
+.meit-light .meit-ausfall__rows div {
+	border-top-color: var(--line-tq);
+}
+.meit-light .meit-ausfall__rows dt {
+	color: var(--slate);
+}
+.meit-light .meit-ausfall__rows dd {
+	color: var(--ink);
+}
+.meit-light .meit-ausfall .meit-ausfall__note {
+	color: var(--slate);
+}
+@media (max-width: 53.75em) {
+	.meit-light .meit-ausfall__mini {
+		border: 1px solid var(--line-tq);
+		background: #fff;
+		box-shadow: 0 14px 30px -14px rgba(0, 96, 110, 0.45);
+		color: var(--slate);
+	}
+	.meit-light .meit-ausfall__mini strong {
+		color: var(--ink);
+	}
+}
+
+/* ==========================================================================
+   Einzugsgebiet-Karte: hell wie eine Landkarte
+   ========================================================================== */
+
+.meit-light .meit-area {
+	border: 1px solid var(--line-tq);
+	background:
+		radial-gradient(70% 80% at 30% 40%, rgba(var(--tq-rgb, 0, 188, 212), 0.14), transparent 70%),
+		linear-gradient(170deg, #fff 0%, var(--tint-soft) 100%);
+	box-shadow: var(--panel-shadow);
+	color: var(--slate);
+}
+.meit-light .meit-area__grid {
+	stroke: rgba(0, 131, 143, 0.07);
+}
+.meit-light .meit-area__ring {
+	stroke: rgba(0, 131, 143, 0.3);
+}
+.meit-light .meit-area__ring-label {
+	fill: rgba(70, 83, 106, 0.75);
+}
+.meit-light .meit-area__river {
+	stroke: rgba(56, 132, 255, 0.45);
+}
+.meit-light .meit-area__river-label {
+	fill: rgba(37, 99, 200, 0.8);
+}
+.meit-light .meit-area__line {
+	stroke: rgba(0, 151, 167, 0.55);
+}
+.meit-light .meit-area__line.is-active {
+	stroke: var(--tq-deep);
+}
+.meit-light .meit-area__radar circle {
+	stroke: rgba(0, 151, 167, 0.4);
+}
+.meit-light .meit-area__dot {
+	fill: var(--tq-mid);
+	stroke: #fff;
+}
+.meit-light .meit-area__place.is-home .meit-area__dot,
+.meit-light .meit-area__place.is-active .meit-area__dot {
+	fill: var(--tq);
+	stroke: var(--ink);
+}
+.meit-light .meit-area__label {
+	fill: var(--ink);
+	stroke: #fff;
+}
+.meit-light .meit-area__km {
+	fill: var(--tq-deep);
+	stroke: #fff;
+}
+.meit-light .meit-area__title {
+	color: var(--ink);
+}
+.meit-light .meit-area__list li {
+	border-bottom-color: var(--line-tq);
+}
+.meit-light .meit-area__list li span:first-child {
+	color: var(--ink);
+}
+.meit-light .meit-area__list li span:last-child,
+.meit-light .meit-area__note {
+	color: var(--slate);
+}
+.meit-light .meit-area__list li.is-home span:last-child {
+	color: var(--tq-deep);
+}
+.meit-light .meit-area__list li.is-active {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+}
+
+/* Ratgeber: Hilfe-Kasten in der Seitenleiste */
+.meit-light .article__help {
+	border: 1px solid var(--line-tq);
+	background: linear-gradient(170deg, var(--tint-soft) 0%, var(--tint) 100%);
+	color: var(--slate);
+}
+.meit-light .article__help .article__help-title {
+	color: var(--ink);
+}
+.meit-light .article__help-phone {
+	color: var(--tq-deep);
+}
+.meit-light .article__help .meit-open--card {
+	color: var(--slate);
+}
+
+/* Pakete: empfohlenes Paket mit türkisem Rahmen und zartem Verlauf */
+.meit-light .meit-pricing > .is-featured {
+	border: 2px solid rgba(var(--tq-rgb), 0.9);
+	background: linear-gradient(170deg, #ffffff 0%, #f4fafb 55%, #e6f2f4 100%);
+	box-shadow: 0 30px 70px -36px rgba(0, 131, 143, 0.55);
+	color: var(--calm-text);
+}
+.meit-light .meit-pricing > .is-featured :where(h3, h4, strong),
+.meit-light .meit-pricing > .is-featured .price-note {
+	color: var(--ink);
+}
+.meit-light .meit-pricing > .is-featured .badge {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-light .meit-pricing > .is-featured .meit-checklist li::before {
+	background: var(--tq-deep);
+}
+.meit-light .meit-pricing > .is-featured a:not(.wp-block-button__link) {
+	color: var(--tq-deep);
+}
+.meit-light .meit-pricing > .is-featured .wp-block-button:not(.is-style-outline) > .wp-block-button__link {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-light .meit-pricing > .is-featured .wp-block-button.is-style-outline > .wp-block-button__link {
+	border-color: rgba(10, 18, 32, 0.3);
+	color: var(--ink);
+}
+
+/* Vergleichstabelle: Spaltenkopf in dunklem Türkis */
+.meit-light .meit-compare thead th:last-child {
+	background: var(--tq-deep);
+}
+.meit-light .meit-compare--plain thead th:last-child {
+	background: var(--mist);
+	color: var(--ink);
+}
+
+/* ==========================================================================
+   404-Seite
+   ========================================================================== */
+
+.meit-light .e404__code {
+	color: var(--ink);
+}
+.meit-light .e404__code::before,
+.meit-light .e404__code::after {
+	mix-blend-mode: multiply;
+}
+.meit-light .e404__code::after {
+	color: #e8336a;
+}
+.meit-light .hero--404 .search-field {
+	border-color: rgba(0, 131, 143, 0.25);
+	background: #fff;
+	color: var(--ink);
+}
+.meit-light .hero--404 .search-field::placeholder {
+	color: var(--slate);
+}
+.meit-light .e404__guess-title {
+	color: var(--slate);
+}
+.meit-light .e404__guess-list a {
+	border-color: rgba(0, 131, 143, 0.2);
+	background: rgba(255, 255, 255, 0.86);
+	color: var(--ink);
+	box-shadow: 0 6px 20px rgba(10, 18, 32, 0.05);
+}
+.meit-light .e404__guess-list a:hover,
+.meit-light .e404__guess-list a:focus-visible {
+	border-color: var(--tq-deep);
+	background: #fff;
+}
+.meit-light .e404__guess-icon {
+	background: rgba(0, 131, 143, 0.1);
+	color: var(--tq-deep);
+}
+.meit-light .e404__guess-text small {
+	color: var(--slate);
+}
+.meit-light .e404__guess-arrow {
+	color: var(--tq-deep);
+}
+.meit-light .e404__links {
+	border-top-color: var(--line-tq);
+}
+.meit-light .e404__links a {
+	color: var(--ink);
+	border-bottom-color: rgba(0, 131, 143, 0.45);
+}
+.meit-light .e404__links a:hover {
+	color: var(--tq-deep);
+}
+
+/* ==========================================================================
+   Schnellsuche (Strg+K)
+   ========================================================================== */
+
+.meit-light .meit-search {
+	border-color: var(--line-tq);
+	background: #fff;
+	box-shadow: 0 40px 100px -30px rgba(0, 60, 70, 0.45);
+	color: var(--ink);
+}
+.meit-light .meit-search::backdrop {
+	background: rgba(10, 40, 48, 0.35);
+}
+.meit-light .meit-search__form,
+.meit-light .meit-search__foot {
+	border-color: var(--line-tq);
+}
+.meit-light .meit-search__icon .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .meit-search__input {
+	color: var(--ink);
+}
+.meit-light .meit-search__input::placeholder {
+	color: var(--slate);
+}
+.meit-light .meit-search__close {
+	border-color: rgba(10, 18, 32, 0.15);
+	color: var(--slate);
+}
+.meit-light .meit-search__group,
+.meit-light .meit-search__desc,
+.meit-light .meit-search__empty,
+.meit-light .meit-search__foot {
+	color: var(--slate);
+}
+.meit-light .meit-search__item[aria-selected="true"] {
+	background: var(--tint);
+}
+.meit-light .meit-search__ico {
+	background: var(--tint-soft);
+}
+.meit-light .meit-search__item[aria-selected="true"] .meit-search__ico {
+	background: #fff;
+}
+.meit-light .meit-search__ico::after {
+	background: var(--tq-deep);
+}
+.meit-light .meit-search__title {
+	color: var(--ink);
+}
+.meit-light .meit-search mark {
+	color: var(--tq-deep);
+}
+.meit-light .meit-search__kind {
+	background: var(--tint);
+	color: var(--tq-deep);
+}
+.meit-light .meit-search__foot kbd {
+	background: var(--tint);
+	color: var(--ink);
+}
+
+/* Kontakt-Button: Symbole helltürkis statt dunkel */
+.meit-light .quick-contact__icon:not([class*="quick-contact__icon--"]) {
+	background: var(--tint);
+	color: var(--tq-deep);
+}
+
+/* ==========================================================================
+   Grafiken im Security-Seitenkopf (Notfall, Check, Phishing, Passwort, NIS2, Tools)
+   ========================================================================== */
+
+.meit-light .status-panel .warn {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .status-panel .info {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+	color: #006a74;
+}
+.meit-light .hv-badge {
+	background: var(--tint);
+	color: #006d77;
+}
+.meit-light .hv-badge--alert {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .hv-badge--ok {
+	background: rgba(16, 185, 129, 0.12);
+	color: #08724f;
+}
+.meit-light .hv-steps__num {
+	border-color: rgba(0, 131, 143, 0.4);
+	background: #fff;
+	color: var(--tq-deep);
+}
+.meit-light .hv-steps small,
+.meit-light .hv-progress__label,
+.meit-light .hv-score__num span,
+.meit-light .hv-tools span {
+	color: var(--slate);
+}
+.meit-light .hv-steps li.is-current {
+	background: #fff;
+	box-shadow: inset 0 0 0 1.5px rgba(0, 151, 167, 0.55);
+}
+.meit-light .hv-progress {
+	background: var(--tint);
+}
+.meit-light .hv-progress span {
+	background: linear-gradient(90deg, var(--tq-mid), var(--tq));
+}
+.meit-light .hv-score__track {
+	stroke: var(--tint);
+}
+.meit-light .hv-score__bar {
+	stroke: var(--tq);
+}
+.meit-light .hv-score__num strong,
+.meit-light .hv-mail__who strong,
+.meit-light .hv-mail__subject,
+.meit-light .hv-pw__field,
+.meit-light .hv-result strong,
+.meit-light .hv-tools strong {
+	color: var(--ink);
+}
+.meit-light .hv-mail__avatar {
+	background: var(--tint);
+	color: var(--tq-deep);
+}
+.meit-light .hv-mail__who,
+.meit-light .hv-pw__verdict,
+.meit-light .hv-result {
+	color: var(--slate);
+}
+.meit-light .hv-flag {
+	background: rgba(245, 158, 11, 0.16);
+	color: #8a4b05;
+}
+.meit-light .hv-mail__line {
+	background: rgba(10, 18, 32, 0.07);
+}
+.meit-light .hv-mail__url {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .hv-mail__choice {
+	border-top-color: var(--line-tq);
+}
+.meit-light .hv-mail__choice span {
+	border-color: rgba(10, 18, 32, 0.14);
+	color: var(--slate);
+}
+.meit-light .hv-mail__choice .is-picked {
+	border-color: rgba(225, 29, 72, 0.45);
+	background: rgba(244, 63, 94, 0.08);
+	color: #be123c;
+}
+.meit-light .hv-pw,
+.meit-light .hv-tools li {
+	background: var(--tint-soft);
+}
+.meit-light .hv-pw__field .meit-svg,
+.meit-light .hv-tools .meit-svg,
+.meit-light .status-panel__foot > .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hv-pw__meter i {
+	background: rgba(10, 18, 32, 0.08);
+}
+.meit-light .hv-pw__meter[data-level="0"] i:first-child {
+	background: #e11d48;
+}
+.meit-light .hv-pw__meter[data-level="4"] i {
+	background: #0f9f6e;
+}
+.meit-light .hv-result {
+	border-color: rgba(0, 151, 167, 0.35);
+	background: linear-gradient(160deg, var(--tint-soft), var(--tint));
+}
+.meit-light .hv-result__label {
+	color: var(--tq-deep);
+}
+.meit-light .hv-chip--call .meit-svg,
+.meit-light .hv-chip--info .meit-svg {
+	color: var(--tq-deep);
+}
+.meit-light .hv-chip--warn .meit-svg {
+	color: #b45309;
+}
+
+/* Über uns (Visitenkarte) und Kontakt (Wochenplan) */
+.meit-light .hv-profile__avatar {
+	background: linear-gradient(135deg, var(--tq), var(--tq-mid));
+	box-shadow: 0 0 0 4px var(--tint);
+	color: var(--on-tq);
+}
+.meit-light .hv-profile__dot {
+	box-shadow: 0 0 0 3px #fff;
+}
+.meit-light .hv-profile__who strong {
+	color: var(--ink);
+}
+.meit-light .hv-profile__who span,
+.meit-light .hv-facts small,
+.meit-light .hv-week__day,
+.meit-light .hv-week__legend {
+	color: var(--slate);
+}
+.meit-light .hv-quote {
+	border-left-color: var(--tq);
+	color: var(--ink);
+}
+/* Einsatzgebiet: Umkreis ab Hallein */
+.meit-light .hv-geo {
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.95), rgba(var(--tq-rgb, 0, 188, 212), 0.1) 72%);
+	box-shadow: 0 0 0 1px rgba(0, 151, 167, 0.22), 0 24px 60px -30px rgba(0, 151, 167, 0.5);
+}
+.meit-light .hv-geo__rings {
+	background:
+		repeating-radial-gradient(circle closest-side, transparent 0 calc(20% - 1px), rgba(0, 151, 167, 0.2) calc(20% - 1px) 20%),
+		linear-gradient(rgba(0, 151, 167, 0.14), rgba(0, 151, 167, 0.14)) center / 1px 100% no-repeat,
+		linear-gradient(90deg, rgba(0, 151, 167, 0.14), rgba(0, 151, 167, 0.14)) center / 100% 1px no-repeat;
+}
+.meit-light .hv-geo__sweep {
+	background: conic-gradient(from 0deg, transparent 270deg, rgba(0, 151, 167, 0.06) 320deg, rgba(0, 151, 167, 0.32));
+}
+.meit-light .hv-geo__dot {
+	background: var(--tq-deep);
+	box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.16);
+	animation-name: meit-geo-ping-light;
+}
+.meit-light .hv-geo__home {
+	border-color: var(--tq-deep);
+	box-shadow: 0 0 0 5px rgba(0, 151, 167, 0.16), 0 6px 16px -4px rgba(0, 151, 167, 0.6);
+}
+.meit-light .hv-geo__label {
+	color: var(--ink);
+	text-shadow: 0 0 4px #fff, 0 0 2px #fff, 0 0 1px #fff;
+}
+.meit-light .hv-geo__km {
+	color: var(--slate);
+}
+@keyframes meit-geo-ping-light {
+	0% { transform: scale(1.9); box-shadow: 0 0 0 6px rgba(0, 151, 167, 0.26); }
+	16%, 100% { transform: scale(1); box-shadow: 0 0 0 3px rgba(0, 151, 167, 0.16); }
+}
+.meit-light .hv-open {
+	background: rgba(245, 158, 11, 0.14);
+	color: #8a4b05;
+}
+.meit-light .hv-open.is-open {
+	background: rgba(16, 185, 129, 0.12);
+	color: #08724f;
+}
+.meit-light .hv-week__col {
+	background: var(--tint-soft);
+}
+.meit-light .hv-week__bar {
+	background: linear-gradient(180deg, var(--tq), var(--tq-mid));
+}
+.meit-light .hv-week__day.is-today {
+	color: var(--tq-deep);
+}
+.meit-light .hv-week__day.is-today .hv-week__col {
+	background: var(--tint);
+	box-shadow: inset 0 0 0 1.5px rgba(0, 151, 167, 0.55);
+}
+.meit-light .hv-week__now {
+	background: #d97706;
+}
+
+/* ---------- Dezente ME-IT-Akzente (Standard seit 2.40.1, „Farbstärke: Dezent“) ----------
+   Das volle Logo-Türkis #00bcd4 nur in kleinen Abschnitten: „Kurz gesagt“, Hinweisbox, Tipp von Michael.
+   Große Flächen, Überschriften, Fotos und der Abschluss „Reden wir über Ihre IT.“ bleiben ruhig.
+   Der türkise ME-IT-Kasten neben dem Logo-Video steht in content.css und gilt immer.
+   Schrift bleibt dunkel; Türkis nur als Strich, Ring und zarte Tönung. */
+.meit-light .meit-answer,
+.meit-light .meit-note,
+.meit-light .meit-tip {
+	--tq-rgb: 0, 188, 212;
+}
+.meit-light .meit-answer {
+	border-color: rgba(0, 188, 212, 0.4);
+	border-left: 4px solid #00bcd4;
+}
+.meit-light .meit-note {
+	border-left-color: #00bcd4;
+}
+
+/* ---------- ME-IT-Orange als kleiner Akzent (seit 2.48.0, auch bei „Farbstärke: Dezent“) ----------
+   Türkis bleibt die Hauptfarbe. Orange steht nur an kleinen Stellen: Leuchtstift unter hervorgehobenen
+   Wörtern, Dachzeilen, Nummern, „Mein Tipp“ (die persönliche Stimme), NEU-Marken, Anruf-Kreis im Abschluss.
+   Kontrast: kleine Schrift in #a85a00 (5,1 : 1 auf Weiß, 4,7 : 1 auf Hellgrau), dunkle Schrift auf
+   vollem Orange #f79007 (8 : 1). Volles Orange nie als Schriftfarbe. Dunkle Abschnitte bleiben unberührt. */
+.meit-light {
+	--calm-mark: linear-gradient(transparent 62%, rgba(var(--orange-rgb), 0.42) 62%, rgba(var(--orange-rgb), 0.42) 92%, transparent 92%);
+}
+.meit-light .entry-content .eyebrow:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-spot, .cta-band) .eyebrow),
+.meit-light .article .eyebrow,
+.meit-light .meit-person__role {
+	color: var(--orange-deep);
+}
+.meit-light .meit-steps > .is-style-card::before {
+	background: none;
+	color: var(--orange-deep);
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light .meit-steps__line i.is-on {
+	border-color: var(--orange);
+	background: var(--orange);
+	box-shadow: 0 0 0 5px rgba(var(--orange-rgb), 0.18);
+}
+.meit-light .meit-biglist__num {
+	color: var(--orange-deep);
+}
+.meit-light .menu-badge {
+	background: #ffe7c2;
+	color: #7a4300;
+}
+.meit-light .meit-tip,
+.meit-light .is-style-section-dark .meit-tip {
+	border-color: rgba(var(--orange-rgb), 0.28);
+	border-left: 4px solid var(--orange);
+	background: #fffaf1;
+}
+.meit-light .meit-tip::after {
+	color: rgba(var(--orange-rgb), 0.2);
+}
+.meit-light .meit-tip .meit-tip__photo img:not(.meit-face__img),
+.meit-light .meit-tip .meit-tip__photo .meit-face {
+	box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(var(--orange-rgb), 0.55);
+}
+.meit-light .meit-tip__sign {
+	color: var(--orange-deep);
+}
+.meit-light .cta-band__circle {
+	background: var(--orange);
+	color: #0a1220;
+	box-shadow: 0 30px 70px -30px rgba(190, 105, 0, 0.6);
+}
+.meit-light .cta-band__circle:hover {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-light ::selection {
+	background: #ffdca8;
+	color: #0a1220;
+}
+
+/* ---------- Kennzahlen mit Charakter (seit 2.48.1) ----------
+   Oranger Strich statt grauer Linie, Quelle als kleines Etikett.
+   Zwei Zahlenreihen in einem Abschnitt (EDR-Seite): erste Reihe mit großer Leitzahl
+   auf dunkler Fläche und den übrigen Zahlen als Liste, zweite Reihe auf eigener heller Fläche. */
+.meit-light .meit-stat {
+	border-top: 0 !important;
+}
+.meit-light .meit-stat::before {
+	content: "";
+	display: block;
+	width: 2.25rem;
+	height: 4px;
+	margin-bottom: 1.1rem;
+	border-radius: 2px;
+	background: var(--orange);
+}
+.meit-light .meit-stat .meit-cite {
+	display: inline-block;
+	margin-top: 0.9rem !important;
+	padding: 0.2rem 0.6rem;
+	border-radius: 999px;
+	background: rgba(0, 131, 143, 0.08);
+	color: var(--slate);
+	font-size: 0.8rem;
+}
+@media (min-width: 62em) {
+	.meit-light .meit-stats .meit-stat__num {
+		white-space: nowrap;
+	}
+	.meit-light .entry-content .meit-stats.is-layout-grid.wp-block-group.wp-block-group-is-layout-grid:has(~ .meit-stats) {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) !important;
+		grid-template-rows: repeat(3, auto);
+		align-items: start;
+		column-gap: clamp(2.5rem, 5vw, 5rem) !important;
+		row-gap: 0 !important;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:first-child {
+		display: flex !important;
+		flex-direction: column;
+		grid-row: 1 / span 3;
+		align-self: stretch;
+		padding: 2.2rem 2.4rem 2.4rem !important;
+		border-radius: 20px;
+		background: #0d1b2a;
+		color: #c8d3de;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:first-child .meit-stat__num {
+		color: #fff;
+		font-size: clamp(4.5rem, 8vw, 7.5rem) !important;
+		letter-spacing: -0.05em;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:first-child > p:not([class]) {
+		max-width: 22rem;
+		margin-top: auto !important;
+		padding-top: 2rem;
+		color: #e6edf3;
+		font-size: 1.2rem;
+		line-height: 1.5;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:first-child .meit-cite {
+		align-self: flex-start;
+		background: rgba(255, 255, 255, 0.1);
+		color: #c8d3de;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:first-child .meit-cite a {
+		color: #ffb347;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:not(:first-child) {
+		display: grid !important;
+		grid-template-columns: 11.5rem minmax(0, 1fr);
+		column-gap: 1.75rem;
+		padding: 1.5rem 0 !important;
+		border-bottom: 1px solid var(--line);
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:nth-child(2) {
+		padding-top: 0.4rem !important;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:not(:first-child)::before {
+		display: none;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:not(:first-child) .meit-stat__num {
+		grid-row: 1 / span 2;
+		color: var(--orange-deep);
+		font-size: clamp(2.2rem, 3.2vw, 2.9rem) !important;
+	}
+	.meit-light .meit-stats:has(~ .meit-stats) > .meit-stat:not(:first-child) .meit-cite {
+		justify-self: start;
+	}
+	.meit-light .entry-content .meit-stats ~ .meit-stats.is-layout-grid.wp-block-group.wp-block-group-is-layout-grid {
+		padding: 2.2rem 2.4rem !important;
+		border-radius: 20px;
+		background: #fff;
+		box-shadow: 0 24px 50px -36px rgba(0, 60, 70, 0.35);
+		column-gap: 2.5rem !important;
+	}
+	.meit-light .meit-stats ~ .meit-stats .meit-stat + .meit-stat {
+		margin-left: -1.25rem !important;
+		padding-left: 2.5rem !important;
+		border-left: 1px solid var(--line) !important;
+	}
+	.meit-light .meit-stats ~ .meit-stats .meit-stat__num {
+		color: var(--tq-deep);
+		font-size: clamp(2.4rem, 3.6vw, 3.3rem) !important;
+	}
+}
+/* Vier Kennzahlen stehen bis 1100px zu 2 + 2: Die dritte beginnt die zweite Reihe und fluchtet mit der ersten. */
+@media (min-width: 62em) and (max-width: 1099.98px) {
+	.meit-light .meit-stats ~ .meit-stats:not(:has(> :nth-child(3):last-child)) .meit-stat + .meit-stat:nth-child(odd) {
+		margin-left: 0 !important;
+		padding-left: 0 !important;
+		border-left: 0 !important;
+	}
+}
+
+/* ---------- Ablauf-Nummer orange und FAQ ohne Kastenreihe (seit 2.49.0) ----------
+   „body.meit-light“, damit die Regeln auch gegen natur.css (lädt später) greifen.
+   Ablauf: Kästen bleiben (Wunsch seit 2.49.1), nur die kleine Nummer 01–04 wird orange
+   (behebt: in 2.48.0 blieb sie wegen natur.css türkis).
+   FAQ: Fragen als Liste mit Trennlinien und rundem Knopf; am PC steht die Überschrift links daneben. */
+body.meit-light .meit-steps > .is-style-card::before {
+  color: var(--orange-deep);
+}
+
+/* FAQ: Überschrift links, Fragen rechts als Liste */
+body.meit-light .meit-faq { gap: 0; }
+body.meit-light .meit-faq .wp-block-details {
+  border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none !important;
+}
+body.meit-light .meit-faq .wp-block-details:last-child { border-bottom: 1px solid var(--line); }
+body.meit-light .meit-faq summary { padding: 1.45rem 4rem 1.45rem 0; font-size: 1.15rem; transition: color .2s; }
+body.meit-light .meit-faq summary:hover { color: var(--orange-deep); }
+body.meit-light .meit-faq summary::after { right: 0.55rem; width: 1rem; height: 1rem; margin-top: -0.5rem; background: var(--ink); }
+body.meit-light .meit-faq summary::before {
+  content: ""; position: absolute; right: 0; top: 50%; width: 2.1rem; height: 2.1rem; margin-top: -1.05rem;
+  border-radius: 50%; border: 1.5px solid var(--line); transition: background .25s, border-color .25s;
+}
+body.meit-light .meit-faq summary:hover::before { border-color: var(--orange); }
+body.meit-light .meit-faq details[open] summary::before { background: var(--orange); border-color: var(--orange); }
+body.meit-light .meit-faq .wp-block-details > :not(summary) { margin: -0.3rem 4rem 1.5rem 0 !important; }
+
+@media (min-width: 62em) {
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) {
+    display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(2.5rem, 5vw, 5rem);
+    align-items: start;
+    /* bündig mit dem Seitenraster: 100% ist die Breite ohne den Seitenrand (2 × 2rem) */
+    padding-inline: max(2rem, calc((100% + 4rem - 77.5rem) / 2)) !important;
+  }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > * { max-width: none !important; margin: 0 !important; width: auto !important; }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head { position: sticky; top: 7rem; padding: 0 !important; }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head h2 { text-align: left !important; }
+  body.meit-light .entry-content > section:has(> .meit-head + .meit-faq:last-child) > .meit-head h2::after {
+    content: ""; display: block; width: 2.25rem; height: 4px; border-radius: 2px; background: var(--orange); margin-top: 1.2rem;
+  }
+}
+
+/* Stapel-Karten: hintere Karte nur ganz leicht abdunkeln, sonst wirkt sie schmutzig grau.
+   Die Tiefe zeigt schon die Verkleinerung (motion.css). */
+@media screen {
+	.meit-light .is-style-stack > * { filter: brightness(calc(1 - var(--sp, 0) * 0.04)); }
+}
+
+/* ---------- Leistungsseiten: Text wandert neben Foto und Liste mit (seit 2.49.2) ----------
+   Rechts stehen Foto und Leistungsliste, links nur kurzer Text. Ab Desktop bleibt der Text
+   beim Scrollen stehen, statt eine leere Fläche zu hinterlassen. Die Liste bekommt den
+   kleinen Orange-Strich wie Kennzahlen und FAQ. */
+body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) { position: relative; }
+body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist)::before {
+	content: ""; position: absolute; left: 1.6rem; top: -1px;
+	width: 2.25rem; height: 4px; border-radius: 0 0 3px 3px; background: var(--orange);
+}
+body.meit-light .wp-block-column > .is-style-card:has(> .meit-checklist) > h3 {
+	font-size: .8rem; letter-spacing: .09em; text-transform: uppercase; color: var(--orange-deep);
+}
+@media (min-width: 62em) and (min-height: 40em) {
+	.wp-block-columns:has(> .wp-block-column:last-child > .is-style-card > .meit-checklist) > .wp-block-column:first-child {
+		position: sticky; top: 7.5rem; align-self: flex-start;
+	}
+}
+
+/* ---------- Ratgeber- und Lexikon-Kopf (seit 2.49.3) ---------- */
+.meit-light .hv-lese a { background: var(--tint-soft); }
+.meit-light .hv-lese a:hover,
+.meit-light .hv-lese a:focus-visible { background: #fff; box-shadow: inset 0 0 0 1.5px rgba(var(--orange-rgb), 0.55); }
+.meit-light .hv-lese a::before { color: var(--orange-deep); }
+.meit-light .hv-lese strong,
+.meit-light .hv-karte__wort { color: var(--ink); }
+.meit-light .hv-lese__meta,
+.meit-light .hv-karte__text { color: var(--slate); }
+.meit-light .hv-karte__link { color: var(--tq-deep); }
+
+/* ---------- Petrol und Honig (seit 2.55.0, nicht bei „Farbstärke: Kräftig“) ----------
+   Ein dunkler Hauptton statt zweier Türkistöne nebeneinander: Knöpfe, Kasten und Dachzeilen in Petrol,
+   Honig nur an wenigen kleinen Stellen. Das Türkis gehört dem Logo, feinen Linien und Symbolen.
+   Kontrast: Weiß auf #0b5563 8,4 : 1, #0b6c7a auf Weiß 6 : 1, dunkle Schrift auf Honig 9,6 : 1. */
+.meit-light:not(.meit-brand) {
+	--petrol: #0b5563;
+	--tq-deep: #0b6c7a;
+	--cyan-dark: #0b6c7a;
+	--natur-mark: #0b6c7a;
+	--orange-text: #0b5563;
+	--orange-deep: #0b5563;
+	--calm-mark: linear-gradient(transparent 62%, rgba(var(--orange-rgb), 0.45) 62%, rgba(var(--orange-rgb), 0.45) 92%, transparent 92%);
+}
+/* Knöpfe: gelten auch bei den ME-IT-Farben, dort setzt brand.css Ton und Schrift (--petrol, --petrol-fg).
+   .meit-light steht doppelt, damit die Regeln über den Grundregeln der Knöpfe liegen. */
+.meit-light.meit-light :is(.btn--primary, .btn:not([class*="btn--"], .meit-btn-line)) {
+	--btn-bg: var(--petrol);
+	--btn-fg: var(--petrol-fg, #fff);
+}
+.meit-light.meit-light :is(
+	.wp-block-button:not(.is-style-outline) > .wp-block-button__link,
+	.site-nav .menu > .menu-cta > .menu-link,
+	.quick-contact__toggle,
+	.search-form button,
+	.search-submit,
+	input[type="submit"],
+	.skip-link,
+	.meit-assistant__send,
+	.meit-cyb__btn--main,
+	.meit-pw__btn--main,
+	.meit-pricing > .is-featured .badge
+) {
+	background: var(--petrol);
+	color: var(--petrol-fg, #fff);
+}
+.meit-light.meit-light :is(.hero-check__a, .meit-pw__seps) input:checked + span {
+	border-color: var(--petrol);
+	background: var(--petrol);
+	color: var(--petrol-fg, #fff);
+}
+.meit-light.meit-light :is(
+	.btn--primary,
+	.btn:not([class*="btn--"], .meit-btn-line),
+	.wp-block-button:not(.is-style-outline) > .wp-block-button__link,
+	.site-nav .menu > .menu-cta > .menu-link,
+	.search-form button,
+	.search-submit,
+	input[type="submit"],
+	.meit-assistant__send,
+	.meit-cyb__btn--main,
+	.meit-pw__btn--main
+):hover {
+	--btn-bg: var(--ink);
+	--btn-fg: #fff;
+	background: var(--ink);
+	color: #fff;
+}
+/* Kontakt-Knopf: dunkel nur unter einer echten Maus, am Handy bliebe er nach dem Antippen so stehen. */
+@media (hover: hover) and (pointer: fine) {
+	.meit-light.meit-light .quick-contact__toggle:hover {
+		background: var(--ink);
+		color: #fff;
+	}
+}
+.meit-light.meit-light .cta-band .btn--primary {
+	background: var(--petrol);
+	color: var(--petrol-fg, #fff);
+}
+.meit-light.meit-light .cta-band .btn--primary:hover {
+	background: var(--ink);
+}

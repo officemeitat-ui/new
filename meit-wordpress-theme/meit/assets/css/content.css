@@ -1,0 +1,3517 @@
+/*
+ * ME-IT – Inhalts-Komponenten.
+ * Wird auf der Website UND im Block-Editor geladen, damit Seiten im Editor so aussehen wie live.
+ *
+ * Bausteine (CSS-Klassen im Editor unter „Erweitert → Zusätzliche CSS-Klasse(n)“ oder als Block-Stil):
+ *   Gruppe:   is-style-section | is-style-section-mist | is-style-section-dark   (Vollbreite-Sektionen)
+ *             is-style-card (+ meit-icon-<name>)  is-style-card-glass
+ *             meit-zoom-statement   meit-stats   meit-steps   meit-pricing   meit-faq   meit-split
+ *   Absatz:   eyebrow   lead   count-up (in .meit-stat)
+ *   Liste:    meit-checklist   meit-marquee   meit-timeline
+ *   Tabelle:  meit-compare
+ *   Bild:     meit-zoom-image
+ */
+
+:root {
+	--ink: #0a1220;
+	--navy: #10203a;
+	/* Markenfarben aus dem Original-Logo: „ME“ #00bcd4, Ring #00ced4, „IT“ #5a5656, Slogan #767171 */
+	--cyan: #00bcd4;
+	--cyan-2: #00ced4;
+	--brand-grey: #5a5656;
+	--cyan-dark: #007a87;
+	--slate: #46536a;
+	--mist: #f3f7fa;
+	--amber: #f59e0b;
+	/* Honig statt Orange (seit 2.55.0); das ME-IT-Orange #f79007 gibt es weiter bei „Kräftig“ (brand.css). Für Schrift die dunkleren Töne (große Schrift 3,6 : 1, kleine 5 : 1 auf Weiß). */
+	--orange: #e9b04c;
+	--orange-rgb: 233, 176, 76;
+	/* Kasten „Ihr IT-Dienstleister aus Hallein“: Petrol, weiße Schrift 8,4 : 1 */
+	--box-bg: #0b5563;
+	--box-fg: #fff;
+	--box-line: rgba(255, 255, 255, 0.24);
+	--orange-text: #c96f00;
+	--orange-deep: #a85a00;
+	--green: #10b981;
+	--line: rgba(10, 18, 32, 0.09);
+	--line-dark: rgba(255, 255, 255, 0.09);
+	--radius: 20px;
+	--radius-sm: 12px;
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+	--ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+	--shadow-soft: 0 10px 40px -12px rgba(10, 18, 32, 0.18);
+	--shadow-lift: 0 24px 60px -24px rgba(10, 18, 32, 0.35);
+	--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Typografie ---------- */
+
+.eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	margin-bottom: 0.25rem !important;
+	font-family: var(--font-display);
+	font-size: 0.8rem !important;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--cyan-dark);
+}
+.eyebrow::before {
+	/* seit 2.37: kein Strich mehr vor der Dachzeile (wirkte wie eine Baukasten-Vorlage) */
+	content: none;
+}
+.has-text-align-center.eyebrow,
+.has-text-align-center .eyebrow {
+	justify-content: center;
+}
+@media (max-width: 37.5em) {
+	/* lange Dachzeilen am Handy: etwas enger gesetzt, sauber umbrechend statt über den Rand */
+	.eyebrow {
+		align-items: baseline;
+		letter-spacing: 0.1em;
+		overflow-wrap: anywhere;
+	}
+}
+
+
+.lead {
+	font-size: clamp(1.1rem, 1.6vw, 1.3rem) !important;
+	line-height: 1.6;
+	color: var(--slate);
+}
+
+/* Zweiter Sektionskopf im selben Abschnitt (z. B. Hersteller nach der Einzugsgebiet-Karte):
+   so viel Luft wie zwischen zwei Abschnitten, statt direkt anzukleben */
+.is-layout-constrained > :is(.alignwide, .alignfull, [class*="wp-block-meit-"]) + .meit-head {
+	margin-top: clamp(2.75rem, 7vw, 6rem) !important;
+}
+
+/* Sektionskopf: bündig mit breiten Rastern, danach etwas mehr Luft */
+.meit-head > * {
+	margin-top: 0;
+}
+.meit-head > .wp-block-heading {
+	margin-top: 0.35rem !important;
+	text-wrap: balance;
+}
+.meit-head > .lead {
+	margin-top: 1rem !important;
+}
+.meit-head + * {
+	margin-top: clamp(2rem, 4vw, 3.25rem) !important;
+}
+.entry-content .alignwide.wp-block-buttons {
+	margin-top: clamp(1.75rem, 3vw, 2.5rem) !important;
+}
+
+.hl,
+.entry-content h1 em,
+.entry-content h2 em {
+	font-style: normal;
+	background: linear-gradient(100deg, var(--cyan-dark), var(--cyan) 60%, var(--cyan-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+
+.entry-content > * + h2,
+.entry-content .is-style-section > * + h2 {
+	margin-top: 2.5rem;
+}
+
+.entry-content a:not(.wp-block-button__link):not(.wp-element-button) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+/* ---------- Sektionen ---------- */
+
+.is-style-section,
+.is-style-section-mist,
+.is-style-section-dark {
+	position: relative;
+	/* Am Handy 3 rem (statt 4) – spart bei langen Seiten mehr als einen Bildschirm, wirkt aber noch luftig */
+	padding-top: clamp(3rem, 9vw, 7.5rem) !important;
+	padding-bottom: clamp(3rem, 9vw, 7.5rem) !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+.entry-content > .is-style-section + .is-style-section {
+	padding-top: 0 !important;
+}
+.is-style-section-mist {
+	background: var(--mist);
+}
+.is-style-section-dark {
+	--line: var(--line-dark);
+	background:
+		radial-gradient(60% 80% at 85% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 60%),
+		radial-gradient(50% 60% at 0% 100%, rgba(3, 205, 212, 0.08), transparent 60%),
+		var(--ink);
+	color: #c3cddb;
+	overflow: hidden;
+	isolation: isolate;
+}
+.is-style-section-dark::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+	background-size: 56px 56px;
+	mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+	-webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+	pointer-events: none;
+}
+.is-style-section-dark :where(h1, h2, h3, h4, h5, h6, strong, b) {
+	color: #fff;
+}
+.is-style-section-dark .lead {
+	color: #c3cddb;
+}
+.is-style-section-dark .eyebrow {
+	color: var(--cyan-2);
+}
+.is-style-section-dark a:not(.wp-block-button__link) {
+	color: var(--cyan-2);
+}
+
+/* ---------- Raster (Gruppe mit Layout „Raster“) ---------- */
+
+.entry-content .is-layout-grid {
+	gap: clamp(1rem, 2vw, 1.5rem);
+}
+.entry-content .is-layout-grid > * {
+	min-width: 0;
+}
+/* Lange deutsche Wörter (z. B. „Wiederherstellungstests“) sauber trennen */
+.entry-content :where(h2, h3, h4, p, li, td, summary) {
+	overflow-wrap: break-word;
+}
+.entry-content :where(.is-style-card, .is-style-card-glass, .meit-compare) :where(h3, h4, p, li, td) {
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	/* nur lange Wörter trennen (ab 14 Zeichen, je Teil mind. 6) – keine „einh-ält“, „Bet-rieb“ */
+	hyphenate-limit-chars: 14 6 6;
+	-webkit-hyphenate-limit-before: 6;
+	-webkit-hyphenate-limit-after: 6;
+	text-wrap: pretty;
+}
+
+/* ---------- Karten ---------- */
+
+.is-style-card,
+.is-style-card-glass {
+	--mx: 50%;
+	--my: 0%;
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	padding: clamp(1.4rem, 2.4vw, 2rem) !important;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.04);
+	transition:
+		transform 0.5s var(--ease-expo),
+		box-shadow 0.5s var(--ease-expo),
+		border-color 0.3s;
+	isolation: isolate;
+}
+.is-style-card > *,
+.is-style-card-glass > * {
+	margin: 0 !important;
+}
+.is-style-card :where(h3, h4) {
+	font-size: 1.15rem;
+	letter-spacing: -0.01em;
+}
+.is-style-card p {
+	font-size: 0.98rem;
+	line-height: 1.65;
+}
+.is-style-card:hover {
+	transform: translateY(-6px);
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.45);
+	box-shadow: var(--shadow-lift);
+}
+/* Lichtkegel, der dem Mauszeiger folgt */
+.is-style-card::after,
+.is-style-card-glass::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: radial-gradient(400px circle at var(--mx) var(--my), rgba(var(--tq-rgb, 0, 188, 212), 0.12), transparent 45%);
+	opacity: 0;
+	transition: opacity 0.4s;
+	pointer-events: none;
+}
+.is-style-card:hover::after,
+.is-style-card-glass:hover::after {
+	opacity: 1;
+}
+
+.is-style-section-dark .is-style-card,
+.is-style-card-glass {
+	background: rgba(255, 255, 255, 0.035);
+	border-color: rgba(255, 255, 255, 0.09);
+	box-shadow: none;
+	color: #b9c4d3;
+	backdrop-filter: blur(6px);
+}
+.is-style-section-dark .is-style-card:hover,
+.is-style-card-glass:hover {
+	border-color: rgba(3, 205, 212, 0.5);
+	box-shadow: 0 0 0 1px rgba(3, 205, 212, 0.2), 0 30px 60px -30px rgba(var(--tq-rgb, 0, 188, 212), 0.5);
+}
+
+/* Karten-Link: ganze Karte klickbar, wenn der letzte Absatz ein Link ist */
+.is-style-card .card-link {
+	margin-top: auto !important;
+	padding-top: 0.4rem;
+	font-weight: 600;
+	font-size: 0.95rem;
+}
+.is-style-card .card-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	text-decoration: none !important;
+	color: var(--cyan-dark);
+}
+.is-style-card .card-link a::after {
+	content: "→";
+	transition: transform 0.3s var(--ease-expo);
+}
+.is-style-card:hover .card-link a::after {
+	transform: translateX(4px);
+}
+.is-style-card .card-link a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+.is-style-section-dark .is-style-card .card-link a {
+	color: var(--cyan-2);
+}
+
+/* Symbol-Kachel über CSS-Maske: Klasse meit-icon-<name> */
+[class*="meit-icon-"]::before {
+	content: "";
+	display: block;
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	margin-bottom: 0.4rem;
+	border-radius: 14px;
+	background:
+		var(--icon) center / 1.5rem 1.5rem no-repeat,
+		linear-gradient(135deg, rgba(var(--tq-rgb, 0, 188, 212), 0.14), rgba(3, 205, 212, 0.05));
+	box-shadow: inset 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.25);
+	transition: transform 0.6s var(--ease-expo);
+}
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+	[class*="meit-icon-"]::before {
+		background: none;
+		box-shadow: none;
+		/* Kachel = Verlauf, Symbol = ausgestanzt über zweiten Layer */
+		background-image: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+		-webkit-mask: var(--icon) center / 1.55rem 1.55rem no-repeat, linear-gradient(#000 0 0);
+		-webkit-mask-composite: xor;
+		mask: var(--icon) center / 1.55rem 1.55rem no-repeat exclude, linear-gradient(#000 0 0);
+	}
+}
+.is-style-card:hover[class*="meit-icon-"]::before {
+	transform: scale(1.12) rotate(-4deg);
+}
+
+/* ---------- Kontakt-Box „Fragen Sie nach“ (z. B. Cyberversicherung): ruhig und gut lesbar ---------- */
+.meit-ask {
+	position: relative;
+	padding: clamp(1.5rem, 4vw, 3.25rem);
+	border: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.3);
+	border-radius: 28px;
+	background:
+		radial-gradient(120% 140% at 100% 0%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 55%),
+		linear-gradient(160deg, #fff 0%, #effbfd 100%);
+	box-shadow: 0 30px 70px -40px rgba(0, 98, 110, 0.45);
+	color: #2b3647;
+}
+.meit-ask::before {
+	width: 3.5rem;
+	height: 3.5rem;
+	margin: 0 0 1.25rem;
+}
+.meit-ask .eyebrow {
+	margin-top: 0;
+}
+.meit-ask__title {
+	margin: 0.5rem 0 1rem;
+	font-size: clamp(1.9rem, 3.6vw, 3rem);
+	line-height: 1.1;
+	color: var(--ink);
+}
+.meit-ask__lead {
+	max-width: 34rem;
+	font-size: 1.12rem;
+	line-height: 1.6;
+	color: #2b3647;
+}
+.meit-ask .wp-block-buttons {
+	margin-top: 1.5rem;
+}
+.meit-ask__cols {
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	margin: 0;
+}
+.meit-ask__label {
+	margin: 0 0 0.75rem;
+	color: #00606b;
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.meit-ask__steps {
+	display: grid;
+	gap: 0.65rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: ask;
+}
+.meit-ask__steps li {
+	position: relative;
+	margin: 0;
+	padding: 0.85rem 1rem 0.85rem 3.4rem;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px rgba(10, 18, 32, 0.08), 0 10px 24px -20px rgba(0, 98, 110, 0.5);
+	color: #2b3647;
+	line-height: 1.5;
+	counter-increment: ask;
+}
+.meit-ask__steps li::before {
+	content: counter(ask);
+	position: absolute;
+	top: 0.8rem;
+	left: 0.9rem;
+	display: grid;
+	place-items: center;
+	width: 1.8rem;
+	height: 1.8rem;
+	border-radius: 50%;
+	background: var(--cyan);
+	color: #04262b;
+	font-size: 0.9rem;
+	font-weight: 700;
+}
+.meit-ask__steps strong {
+	color: var(--ink);
+}
+.meit-ask__note {
+	margin: 1.75rem 0 0;
+	padding-top: 1.1rem;
+	border-top: 1px solid rgba(10, 18, 32, 0.1);
+	color: #4a5568;
+	font-size: 0.9rem;
+}
+/* Spalten, in denen jede Spalte genau eine Karte enthält: Die Karten sind gleich hoch,
+   auch wenn im Editor „oben ausgerichtet“ gewählt ist (sonst fluchten die Unterkanten nicht). */
+.entry-content .wp-block-columns:not(:has(> .wp-block-column > :not(.is-style-card))) > .wp-block-column {
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+}
+.entry-content .wp-block-columns:not(:has(> .wp-block-column > :not(.is-style-card))) > .wp-block-column > .is-style-card:only-child {
+	flex: 1;
+}
+
+/* ---------- Zahlen ---------- */
+
+.meit-stats {
+	text-align: left;
+}
+/* Drei Kennzahlen nebeneinander statt 2 + 1 (auch in der schmaleren Artikelspalte) */
+@media (min-width: 43.75em) {
+	.entry-content .meit-stats.is-layout-grid:has(> :nth-child(3):last-child) {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+	}
+}
+.meit-stat {
+	padding: 1.4rem 0 0 !important;
+	border-top: 1px solid var(--line);
+}
+.meit-stat > * {
+	margin: 0 !important;
+}
+.meit-stat__num,
+.meit-stat .count-up {
+	font-family: var(--font-display);
+	font-size: clamp(2.4rem, 5vw, 3.6rem) !important;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	color: var(--ink);
+}
+.is-style-section-dark .meit-stat__num,
+.is-style-section-dark .meit-stat .count-up {
+	color: #fff;
+	text-shadow: 0 0 40px rgba(var(--tq-rgb, 0, 188, 212), 0.35);
+}
+.meit-stat p:last-child {
+	margin-top: 0.6rem !important;
+	font-size: 0.95rem;
+}
+@media (max-width: 35em) {
+	/* Handy: Kennzahlen zu zweit nebeneinander statt jede einzeln über die ganze Breite */
+	.entry-content .meit-stats.is-layout-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 1.5rem 1rem !important;
+	}
+	/* Ungerade Anzahl (z. B. drei Kennzahlen): Die letzte läuft über die ganze Breite statt 2 + 1 mit Lücke */
+	.entry-content .meit-stats.is-layout-grid > :last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+	.meit-stat {
+		padding-top: 1rem !important;
+		/* Trennen nur bei langen Wörtern („Datenschutz-verletzungen“), nicht bei „Unter-nehmen“ */
+		hyphens: auto;
+		-webkit-hyphens: auto;
+		hyphenate-limit-chars: 13 5 5;
+		-webkit-hyphenate-limit-before: 5;
+		-webkit-hyphenate-limit-after: 5;
+	}
+	.meit-stat__num,
+	.meit-stat .count-up {
+		font-size: clamp(1.7rem, 8.4vw, 2.1rem) !important;
+		hyphens: manual;
+		-webkit-hyphens: manual;
+	}
+	.meit-stat p:last-child {
+		font-size: 0.88rem;
+		line-height: 1.5;
+	}
+}
+
+/* ---------- Ablauf / Schritte ---------- */
+
+.meit-steps {
+	counter-reset: step;
+}
+.meit-steps > .is-style-card {
+	counter-increment: step;
+	padding-top: 3.6rem !important;
+}
+.meit-steps > .is-style-card::before {
+	content: counter(step, decimal-leading-zero);
+	position: absolute;
+	top: 1.2rem;
+	left: clamp(1.4rem, 2.4vw, 2rem);
+	font-family: var(--font-display);
+	font-size: 1.7rem;
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	background: linear-gradient(135deg, var(--cyan-dark), var(--cyan-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.is-style-section-dark .meit-steps > .is-style-card::before {
+	background: linear-gradient(135deg, var(--cyan), #9ff3f7);
+	-webkit-background-clip: text;
+	background-clip: text;
+}
+
+/* Ablauf-Linie: wird von motion.js eingefügt (nur mit Effekten) */
+.meit-steps.has-steps-line {
+	position: relative;
+}
+.meit-steps.has-line--row {
+	padding-top: 2.6rem !important;
+}
+.meit-steps.has-line--col {
+	padding-left: 1.9rem !important;
+}
+.meit-steps__line {
+	position: absolute;
+	display: none;
+	border-radius: 2px;
+	background: var(--line);
+	pointer-events: none;
+}
+.meit-steps.has-line > .meit-steps__line {
+	display: block;
+}
+.meit-steps__fill {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cyan-dark), var(--cyan-2));
+	transform: scaleX(0);
+	transform-origin: 0 0;
+	box-shadow: 0 0 12px rgba(var(--tq-rgb, 0, 188, 212), 0.45);
+}
+.has-line--col .meit-steps__fill {
+	background: linear-gradient(180deg, var(--cyan-dark), var(--cyan-2));
+	transform: scaleY(0);
+}
+.meit-steps__line i {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	border: 2px solid var(--line);
+	border-radius: 50%;
+	background: #fff;
+	transition:
+		border-color 0.4s,
+		background-color 0.4s,
+		box-shadow 0.4s,
+		transform 0.5s var(--ease-expo);
+}
+.has-line--row .meit-steps__line i {
+	left: auto;
+	margin-left: -7px;
+}
+.has-line--col .meit-steps__line i {
+	top: auto;
+	margin-top: -7px;
+}
+.meit-steps__line i.is-on {
+	border-color: var(--cyan);
+	background: var(--cyan);
+	box-shadow: 0 0 0 5px rgba(var(--tq-rgb, 0, 188, 212), 0.16);
+	transform: scale(1.1);
+}
+.meit-steps > .is-style-card.is-reached {
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.4);
+}
+.is-style-section-dark .meit-steps__line {
+	background: rgba(255, 255, 255, 0.14);
+}
+.is-style-section-dark .meit-steps__line i {
+	border-color: rgba(255, 255, 255, 0.25);
+	background: var(--ink, #0a1220);
+}
+.is-style-section-dark .meit-steps__line i.is-on {
+	border-color: var(--cyan);
+	background: var(--cyan);
+}
+
+/* ---------- Checkliste ---------- */
+
+ul.meit-checklist,
+ul.is-style-checklist {
+	list-style: none;
+	padding-left: 0 !important;
+	display: grid;
+	gap: 0.7rem;
+}
+ul.meit-checklist li,
+ul.is-style-checklist li {
+	position: relative;
+	padding-left: 2.1rem;
+}
+ul.meit-checklist li::before,
+ul.is-style-checklist li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 0.2em;
+	width: 1.35rem;
+	height: 1.35rem;
+	border-radius: 50%;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	-webkit-mask: url("../icons/check-circle.svg") center / contain no-repeat;
+	mask: url("../icons/check-circle.svg") center / contain no-repeat;
+}
+.meit-checklist.is-columns {
+	grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+	column-gap: 2rem;
+}
+
+/* ---------- Laufband (Technologien) ---------- */
+
+ul.meit-marquee {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	list-style: none;
+	padding: 0 !important;
+}
+ul.meit-marquee li {
+	flex: none;
+	padding: 0.65rem 1.2rem;
+	border: 1px solid var(--line);
+	border-radius: 999px;
+	background: #fff;
+	font-family: var(--font-display);
+	font-weight: 600;
+	color: var(--ink);
+	white-space: nowrap;
+}
+.is-style-section-dark ul.meit-marquee li {
+	background: rgba(255, 255, 255, 0.04);
+	color: #fff;
+}
+
+/* ---------- Zeitleiste ---------- */
+
+ol.meit-timeline,
+ul.meit-timeline {
+	list-style: none;
+	padding: 0 !important;
+	position: relative;
+	display: grid;
+	gap: 1.6rem;
+	counter-reset: tl;
+}
+ol.meit-timeline::before,
+ul.meit-timeline::before {
+	content: "";
+	position: absolute;
+	left: 1.05rem;
+	top: 0.5rem;
+	bottom: 0.5rem;
+	width: 2px;
+	background: linear-gradient(var(--amber), var(--cyan) 35%, var(--green));
+	transform-origin: top;
+	transform: scaleY(var(--tl-progress, 1));
+}
+.meit-timeline li {
+	position: relative;
+	padding-left: 3.4rem;
+	counter-increment: tl;
+}
+.meit-timeline li::before {
+	content: counter(tl);
+	position: absolute;
+	left: 0;
+	top: -0.1rem;
+	display: grid;
+	place-items: center;
+	width: 2.2rem;
+	height: 2.2rem;
+	border-radius: 50%;
+	background: var(--ink);
+	border: 2px solid var(--cyan);
+	color: #fff;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 0.95rem;
+	box-shadow: 0 0 0 6px rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+}
+.meit-timeline li strong {
+	display: block;
+	font-family: var(--font-display);
+	font-size: 1.1rem;
+	color: var(--ink);
+}
+.is-style-section-dark .meit-timeline li strong {
+	color: #fff;
+}
+
+/* ---------- Vergleichstabelle ---------- */
+
+.meit-compare {
+	overflow-x: auto;
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+	background: #fff;
+}
+.meit-compare table {
+	width: 100%;
+	min-width: 640px;
+	border-collapse: collapse;
+	font-size: 0.97rem;
+}
+.meit-compare th,
+.meit-compare td {
+	padding: 1rem 1.1rem;
+	border: 0 !important;
+	border-bottom: 1px solid var(--line) !important;
+	text-align: left;
+	vertical-align: top;
+}
+.meit-compare thead {
+	border-bottom: 0 !important;
+}
+.meit-compare thead th {
+	font-family: var(--font-display);
+	font-size: 1rem;
+	color: var(--ink);
+	background: var(--mist);
+}
+.meit-compare tbody tr:last-child td {
+	border-bottom: 0 !important;
+}
+/* Zweispaltige Tabelle (Begriff oder Datum links, Erklärung rechts): Die linke Spalte ist breit genug,
+   damit „Ab 30. September 2030“ in einer Zeile bleibt. Am Handy stehen die Zeilen ohnehin untereinander. */
+@media (min-width: 40.0625em) {
+	.meit-compare tr > :first-child:nth-last-child(2) {
+		min-width: 14.5rem;
+	}
+	/* Namen in Links („Cyberversicherungs-Check“) nicht mitten im Wort trennen: Sie brechen nur am
+	   geschriebenen Bindestrich, und die Spalte wird so breit wie der längste Wortteil. */
+	.entry-content .meit-compare td a {
+		hyphens: manual;
+		-webkit-hyphens: manual;
+	}
+}
+.meit-compare td:first-child {
+	font-weight: 600;
+	color: var(--ink);
+}
+.meit-compare th:last-child,
+.meit-compare td:last-child {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.07);
+}
+.meit-compare thead th:last-child {
+	background: var(--ink);
+	color: #fff;
+}
+.meit-compare figcaption {
+	padding: 0.8rem 1.1rem;
+	font-size: 0.85rem;
+	color: var(--slate);
+}
+/* Schlichte Tabelle (z. B. in Ratgeber-Artikeln): keine hervorgehobene letzte Spalte */
+.meit-compare--plain table {
+	min-width: 560px;
+}
+.meit-compare--plain th:last-child,
+.meit-compare--plain td:last-child {
+	background: transparent;
+}
+.meit-compare--plain thead th:last-child {
+	background: var(--mist);
+	color: var(--ink);
+}
+@media (max-width: 40em) {
+	/* Am Handy: jede Zeile als Karte, Spaltenköpfe als kleine Beschriftung (main.js setzt data-label).
+	   Gilt für alle Vergleichstabellen – breite Tabellen würden sonst rechts abgeschnitten.
+	   Nur mit JavaScript, sonst fehlen die Beschriftungen: Dann bleibt die Tabelle seitlich scrollbar. */
+	:where(html.js) .meit-compare {
+		overflow: visible;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	:where(html.js) .meit-compare table {
+		min-width: 0;
+		font-size: 0.95rem;
+	}
+	:where(html.js) .meit-compare thead {
+		display: none;
+	}
+	:where(html.js) .meit-compare tbody,
+	:where(html.js) .meit-compare tr,
+	:where(html.js) .meit-compare td {
+		display: block;
+	}
+	:where(html.js) .meit-compare tr {
+		margin-bottom: 0.75rem;
+		padding: 0.35rem 0;
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		background: #fff;
+	}
+	:where(html.js) .meit-compare td {
+		padding: 0.4rem 1rem;
+		border-bottom: 0 !important;
+	}
+	:where(html.js) .meit-compare td:first-child {
+		padding-top: 0.75rem;
+		font-family: var(--font-display);
+		font-size: 1.08rem;
+		hyphens: manual;
+	}
+	:where(html.js) .meit-compare td[data-label]:not(:first-child)::before {
+		content: attr(data-label);
+		display: block;
+		margin-bottom: 0.1rem;
+		font-size: 0.76rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--cyan-dark);
+	}
+	:where(html.js) .meit-compare td:last-child {
+		padding-bottom: 0.85rem;
+		background: transparent;
+	}
+	:where(html.js) .meit-compare figcaption {
+		padding: 0.25rem 0 0;
+	}
+	/* Häkchen-Tabellen: Zeilentitel über die ganze Breite, darunter die Werte zu zweit nebeneinander
+	   (Spaltenname links, Wert rechts) – halb so lang wie alle Werte untereinander */
+	:where(html.js) .meit-compare--matrix tr {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 1.25rem;
+		padding: 0.35rem 1rem 0.55rem;
+	}
+	:where(html.js) .meit-compare--matrix td:first-child {
+		grid-column: 1 / -1;
+		padding: 0.5rem 0 0.55rem;
+	}
+	:where(html.js) .meit-compare--matrix td[data-label]:not(:first-child) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.1rem 0.5rem;
+		min-width: 0;
+		padding: 0.45rem 0;
+		border-top: 1px dashed var(--line) !important;
+	}
+	:where(html.js) .meit-compare--matrix td[data-label]:not(:first-child)::before {
+		margin: 0;
+		letter-spacing: 0.04em;
+	}
+	:where(html.js) .meit-compare--matrix td:last-child {
+		padding-bottom: 0.45rem;
+	}
+}
+
+/* ---------- Pakete ---------- */
+
+.meit-pricing > .is-style-card {
+	padding-top: 2.2rem !important;
+}
+.meit-pricing > .is-style-card .price-note {
+	font-family: var(--font-display);
+	font-size: 1.05rem;
+	font-weight: 600;
+	color: var(--ink);
+}
+.meit-pricing > .is-style-card ul {
+	margin-top: 0.4rem !important;
+}
+.meit-pricing > .is-style-card .wp-block-buttons {
+	margin-top: auto !important;
+	padding-top: 0.8rem;
+}
+.meit-pricing > .is-featured {
+	background: var(--ink);
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.6);
+	color: #c3cddb;
+	box-shadow: 0 0 0 1px rgba(var(--tq-rgb, 0, 188, 212), 0.35), 0 30px 80px -30px rgba(var(--tq-rgb, 0, 188, 212), 0.6);
+}
+.meit-pricing > .is-featured :where(h3, h4, strong) {
+	color: #fff;
+}
+.meit-pricing > .is-featured .price-note {
+	color: var(--cyan-2);
+}
+.meit-pricing > .is-style-card h3 {
+	font-size: 1.5rem;
+}
+.meit-pricing > .is-featured .badge {
+	position: absolute;
+	top: -0.85rem;
+	left: 50%;
+	transform: translateX(-50%);
+	padding: 0.3rem 0.9rem;
+	border-radius: 999px;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	color: var(--ink);
+	font-size: 0.75rem !important;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.meit-pricing > .is-featured .meit-checklist li::before {
+	background: var(--cyan-2);
+}
+
+/* ---------- FAQ (Details-Blöcke) ---------- */
+
+.meit-faq {
+	display: grid;
+	/* minmax(0, …): ein langes Wort in Riesenschrift darf die Spalte nicht über den Bildschirm hinaus verbreitern */
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+}
+.meit-faq .wp-block-details {
+	margin: 0 !important;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
+	background: #fff;
+	transition: border-color 0.3s, box-shadow 0.3s;
+}
+.meit-faq .wp-block-details[open] {
+	border-color: rgba(var(--tq-rgb, 0, 188, 212), 0.5);
+	box-shadow: var(--shadow-soft);
+}
+.meit-faq summary {
+	position: relative;
+	padding: 1.15rem 3.4rem 1.15rem 1.3rem;
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.05rem;
+	color: var(--ink);
+	overflow-wrap: break-word;
+	cursor: pointer;
+	list-style: none;
+}
+.meit-faq summary::-webkit-details-marker {
+	display: none;
+}
+.meit-faq summary::after {
+	content: "";
+	position: absolute;
+	right: 1.2rem;
+	top: 50%;
+	width: 1.4rem;
+	height: 1.4rem;
+	margin-top: -0.7rem;
+	background: var(--cyan-dark);
+	-webkit-mask: url("../icons/plus.svg") center / contain no-repeat;
+	mask: url("../icons/plus.svg") center / contain no-repeat;
+	transition: transform 0.4s var(--ease-expo);
+}
+.meit-faq details[open] summary::after {
+	transform: rotate(135deg);
+}
+.meit-faq .wp-block-details > :not(summary) {
+	margin: 0 1.3rem 1.2rem !important;
+}
+.is-style-section-dark .meit-faq .wp-block-details {
+	background: rgba(255, 255, 255, 0.03);
+}
+.is-style-section-dark .meit-faq summary {
+	color: #fff;
+}
+
+/* ---------- Medien ---------- */
+
+.meit-zoom-image,
+.meit-zoom-image img,
+.is-style-zoom,
+.is-style-zoom img {
+	border-radius: var(--radius);
+}
+.meit-zoom-image,
+.is-style-zoom {
+	overflow: hidden;
+}
+.meit-zoom-image img {
+	width: 100%;
+	transform: scale(var(--zoom, 1));
+	transition: transform 0.1s linear;
+}
+
+.meit-split {
+	align-items: center !important;
+	gap: clamp(2rem, 5vw, 5rem) !important;
+}
+/* Text links, nur ein Knopf rechts: als ruhige Hinweis-Karte statt verlorenem Knopf am Rand */
+.meit-split:has(> .wp-block-column > .wp-block-buttons:only-child) {
+	padding: clamp(1.5rem, 4vw, 2.75rem) !important;
+	border: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.28);
+	border-radius: var(--radius);
+	background: linear-gradient(135deg, rgba(var(--tq-rgb, 0, 188, 212), 0.08), rgba(var(--tq-rgb, 0, 188, 212), 0.02));
+}
+.meit-split > .wp-block-column:has(> .wp-block-buttons:only-child) .wp-block-buttons {
+	justify-content: flex-end;
+}
+@media (max-width: 48.8125em) {
+	.meit-split > .wp-block-column:has(> .wp-block-buttons:only-child) .wp-block-buttons {
+		justify-content: flex-start;
+	}
+}
+
+/* Hinweisbox */
+.meit-note {
+	padding: 1.2rem 1.4rem !important;
+	border-left: 3px solid var(--cyan);
+	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.07);
+	font-size: 0.97rem;
+}
+.is-style-section-dark .meit-note {
+	background: rgba(3, 205, 212, 0.08);
+}
+
+/* ---------- Zoom-Statement (großer Satz, der beim Scrollen heranzoomt) ---------- */
+
+.meit-zoom-statement {
+	position: relative;
+	display: grid;
+	place-items: center;
+	min-height: 70vh;
+	padding: 6rem 1.5rem !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	background: var(--ink);
+	color: #fff;
+	text-align: center;
+	overflow: clip;
+}
+.meit-zoom-statement :where(h2, h3, p) {
+	color: #fff;
+}
+.meit-zoom-statement h2 {
+	max-width: 16ch;
+	margin-inline: auto;
+	font-size: clamp(2.4rem, 7vw, 6rem) !important;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+}
+.meit-zoom-statement h2 em {
+	background: linear-gradient(100deg, #5eeaf0 0%, #b8fbfd 55%, #ffffff 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.meit-zoom-statement p {
+	max-width: 40rem;
+	margin-inline: auto;
+	color: #c3cddb;
+	font-size: 1.15rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.wp-block-button__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	transition:
+		transform 0.35s var(--ease-expo),
+		background-color 0.25s,
+		color 0.25s,
+		box-shadow 0.35s;
+}
+.wp-block-button__link:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 30px -12px rgba(var(--tq-rgb, 0, 188, 212), 0.7);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border: 1.5px solid currentColor;
+	background: transparent;
+	color: var(--ink);
+}
+.wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: var(--ink);
+	color: #fff;
+}
+.is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: #fff;
+}
+.is-style-section-dark .wp-block-button.is-style-outline > .wp-block-button__link:hover {
+	background: #fff;
+	color: var(--ink);
+}
+
+/* ---------- Formulare (Contact Form 7 & Co.) ---------- */
+
+.wpcf7 form,
+.meit-form {
+	display: grid;
+	gap: 1rem;
+}
+.wpcf7 label,
+.meit-form label {
+	display: grid;
+	gap: 0.4rem;
+	font-weight: 600;
+	color: var(--ink);
+	font-size: 0.95rem;
+}
+.entry-content input[type="text"],
+.entry-content input[type="email"],
+.entry-content input[type="tel"],
+.entry-content input[type="url"],
+.entry-content input[type="search"],
+.entry-content select,
+.entry-content textarea {
+	width: 100%;
+	padding: 0.85rem 1rem;
+	border: 1px solid rgba(10, 18, 32, 0.18);
+	border-radius: var(--radius-sm);
+	background: #fff;
+	font: inherit;
+	color: var(--ink);
+	transition: border-color 0.2s, box-shadow 0.2s;
+}
+.entry-content input:focus,
+.entry-content select:focus,
+.entry-content textarea:focus {
+	outline: none;
+	border-color: var(--cyan);
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.18);
+}
+.entry-content input[type="submit"],
+.wpcf7-submit {
+	justify-self: start;
+	padding: 0.95rem 1.8rem;
+	border: 0;
+	border-radius: 999px;
+	background: var(--cyan);
+	color: var(--ink);
+	font: 650 1rem/1 var(--font-display);
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ease-expo);
+}
+.entry-content input[type="submit"]:hover,
+.wpcf7-submit:hover {
+	background: var(--ink);
+	color: #fff;
+	transform: translateY(-2px);
+}
+.wpcf7-not-valid-tip {
+	font-size: 0.85rem;
+	color: #b42318;
+}
+.wpcf7 form .wpcf7-response-output {
+	margin: 0;
+	border-radius: var(--radius-sm);
+}
+
+/* Kontaktkarte (Shortcode [meit_kontakt]) */
+.meit-contact-card {
+	display: grid;
+	gap: 1rem;
+	padding: clamp(1.4rem, 3vw, 2rem);
+	border-radius: var(--radius);
+	background: var(--ink);
+	color: #c3cddb;
+}
+.meit-contact-card h3 {
+	color: #fff;
+	margin: 0;
+}
+.meit-contact-card ul {
+	display: grid;
+	gap: 0.9rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.meit-contact-card li {
+	display: flex;
+	gap: 0.8rem;
+	align-items: flex-start;
+}
+.meit-contact-card .meit-svg {
+	flex: none;
+	width: 1.3rem;
+	height: 1.3rem;
+	margin-top: 0.15rem;
+	color: var(--cyan-2);
+}
+.meit-contact-card a {
+	color: #fff !important;
+	text-decoration: none;
+}
+.meit-contact-card a:hover {
+	color: var(--cyan-2) !important;
+}
+
+/* Feiertage und Urlaub in der Kontaktkarte (Kontaktseite) */
+.meit-closed {
+	padding-top: 1rem;
+	border-top: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.3);
+	font-size: 0.95rem;
+}
+.meit-closed h4 {
+	margin: 0 0 0.6rem;
+	color: inherit;
+	font-size: 1rem;
+}
+.meit-closed__list {
+	display: grid;
+	gap: 0.35rem;
+	margin: 0;
+}
+.meit-closed__row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	justify-content: space-between;
+}
+.meit-closed__row[hidden] {
+	display: none;
+}
+.meit-closed__row dt {
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+}
+.meit-closed__row dd {
+	margin: 0;
+}
+.meit-closed__row.is-urlaub dt,
+.meit-closed__row.is-urlaub dd {
+	font-weight: 700;
+}
+.meit-closed summary {
+	padding: 0.6rem 0;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* Hinweis, wenn kein Formular-Plugin aktiv ist */
+.meit-form-fallback {
+	padding: 1.4rem;
+	border: 1px dashed rgba(var(--tq-rgb, 0, 188, 212), 0.5);
+	border-radius: var(--radius);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.05);
+}
+
+/* ---------- Symbol-Klassen (CSS-Maske) ---------- */
+
+.meit-icon-alert { --icon: url("../icons/alert.svg"); }
+.meit-icon-backup { --icon: url("../icons/backup.svg"); }
+.meit-icon-book { --icon: url("../icons/book.svg"); }
+.meit-icon-bug { --icon: url("../icons/bug.svg"); }
+.meit-icon-building { --icon: url("../icons/building.svg"); }
+.meit-icon-calculator { --icon: url("../icons/calculator.svg"); }
+.meit-icon-camera { --icon: url("../icons/camera.svg"); }
+.meit-icon-chart { --icon: url("../icons/chart.svg"); }
+.meit-icon-check-circle { --icon: url("../icons/check-circle.svg"); }
+.meit-icon-clock { --icon: url("../icons/clock.svg"); }
+.meit-icon-cloud { --icon: url("../icons/cloud.svg"); }
+.meit-icon-cpu { --icon: url("../icons/cpu.svg"); }
+.meit-icon-eye { --icon: url("../icons/eye.svg"); }
+.meit-icon-file-check { --icon: url("../icons/file-check.svg"); }
+.meit-icon-fingerprint { --icon: url("../icons/fingerprint.svg"); }
+.meit-icon-globe { --icon: url("../icons/globe.svg"); }
+.meit-icon-graduation { --icon: url("../icons/graduation.svg"); }
+.meit-icon-headset { --icon: url("../icons/headset.svg"); }
+.meit-icon-home { --icon: url("../icons/home.svg"); }
+.meit-icon-hook { --icon: url("../icons/hook.svg"); }
+.meit-icon-isolate { --icon: url("../icons/isolate.svg"); }
+.meit-icon-key { --icon: url("../icons/key.svg"); }
+.meit-icon-laptop { --icon: url("../icons/laptop.svg"); }
+.meit-icon-layers { --icon: url("../icons/layers.svg"); }
+.meit-icon-lock { --icon: url("../icons/lock.svg"); }
+.meit-icon-mail { --icon: url("../icons/mail.svg"); }
+.meit-icon-map-pin { --icon: url("../icons/map-pin.svg"); }
+.meit-icon-message { --icon: url("../icons/message.svg"); }
+.meit-icon-network { --icon: url("../icons/network.svg"); }
+.meit-icon-phone { --icon: url("../icons/phone.svg"); }
+.meit-icon-power { --icon: url("../icons/power.svg"); }
+.meit-icon-printer { --icon: url("../icons/printer.svg"); }
+.meit-icon-pulse { --icon: url("../icons/pulse.svg"); }
+.meit-icon-radar { --icon: url("../icons/radar.svg"); }
+.meit-icon-refresh { --icon: url("../icons/refresh.svg"); }
+.meit-icon-rocket { --icon: url("../icons/rocket.svg"); }
+.meit-icon-search { --icon: url("../icons/search.svg"); }
+.meit-icon-server { --icon: url("../icons/server.svg"); }
+.meit-icon-shield { --icon: url("../icons/shield.svg"); }
+.meit-icon-shield-alert { --icon: url("../icons/shield-alert.svg"); }
+.meit-icon-sparkles { --icon: url("../icons/sparkles.svg"); }
+.meit-icon-stethoscope { --icon: url("../icons/stethoscope.svg"); }
+.meit-icon-target { --icon: url("../icons/target.svg"); }
+.meit-icon-tool { --icon: url("../icons/tool.svg"); }
+.meit-icon-user { --icon: url("../icons/user.svg"); }
+.meit-icon-umbrella { --icon: url("../icons/umbrella.svg"); }
+.meit-icon-users { --icon: url("../icons/users.svg"); }
+.meit-icon-wifi { --icon: url("../icons/wifi.svg"); }
+.meit-icon-zap { --icon: url("../icons/zap.svg"); }
+/* in 2.25.3 ergänzt: diese Symbole wurden verwendet, hatten aber keine Klasse (leere Kachel) */
+.meit-icon-calendar-check { --icon: url("../icons/calendar-check.svg"); }
+.meit-icon-mail-check { --icon: url("../icons/mail-check.svg"); }
+.meit-icon-rotate { --icon: url("../icons/rotate.svg"); }
+.meit-icon-unplug { --icon: url("../icons/unplug.svg"); }
+.meit-icon-web-check { --icon: url("../icons/web-check.svg"); }
+.meit-icon-archive { --icon: url("../icons/archive.svg"); }
+.meit-icon-copy { --icon: url("../icons/copy.svg"); }
+.meit-icon-flame { --icon: url("../icons/flame.svg"); }
+.meit-icon-hard-drive { --icon: url("../icons/hard-drive.svg"); }
+.meit-icon-monitor { --icon: url("../icons/monitor.svg"); }
+.meit-icon-paperclip { --icon: url("../icons/paperclip.svg"); }
+.meit-icon-phone-callback { --icon: url("../icons/phone-callback.svg"); }
+.meit-icon-send { --icon: url("../icons/send.svg"); }
+
+/* ---------- Bilder im Inhalt ---------- */
+
+.entry-content .wp-block-image img {
+	border-radius: var(--radius);
+	height: auto;
+}
+.entry-content .wp-block-image figcaption {
+	margin-top: 0.6rem;
+	font-size: 0.85rem;
+	color: #6b778a;
+	text-align: left;
+}
+.is-style-section-dark .wp-block-image figcaption {
+	color: #93a1b5;
+}
+.entry-content .meit-photo img {
+	box-shadow: var(--shadow-lift);
+}
+.entry-content .meit-diagram img {
+	border: 1px solid var(--line);
+	background: #fff;
+}
+
+/* ---------- „Kurz gesagt“ (direkte Antwort für Leser, Google und KI-Suche) ---------- */
+
+.meit-answer {
+	position: relative;
+	padding: clamp(1.3rem, 3vw, 1.8rem) clamp(1.3rem, 3vw, 2rem) !important;
+	border-radius: var(--radius);
+	background: linear-gradient(135deg, rgba(var(--tq-rgb, 0, 188, 212), 0.09), rgba(var(--tq-rgb, 0, 188, 212), 0.02));
+	border: 1px solid rgba(var(--tq-rgb, 0, 188, 212), 0.28);
+}
+.meit-answer > * {
+	margin: 0 !important;
+}
+.meit-answer > * + * {
+	margin-top: 0.45rem !important;
+}
+.meit-answer p:not(.meit-answer__label) {
+	font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+	line-height: 1.65;
+	color: var(--ink);
+}
+.meit-answer__label {
+	font-family: var(--font-display);
+	font-size: 0.78rem !important;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--cyan-dark);
+}
+
+/* „Kurz gesagt“ so breit wie gut lesbar (rund 75 Zeichen je Zeile), links an der Inhaltskante –
+   statt eines breiten Kastens mit leerem rechten Drittel. */
+.entry-content .is-layout-constrained > .meit-answer.alignwide {
+	max-width: min(var(--wp--style--global--wide-size, 1240px), 60rem);
+	margin-left: max(0px, calc((100% - var(--wp--style--global--wide-size, 1240px)) / 2)) !important;
+	margin-right: auto !important;
+}
+
+/* Schmale Inhalte (FAQ, Absätze, Hinweise, schmale Tabellen) in Abschnitten mit breiter, linksbündiger Überschrift
+   beginnen an derselben linken Kante wie die Überschrift. Bei mittiger Überschrift bleiben sie
+   mittig darunter (Standard des Layouts). */
+.entry-content .is-layout-constrained:has(> .meit-head.alignwide:not(.is-content-justification-center)) > :where(p, .meit-faq, .meit-note, .wp-block-list, .wp-block-details, .wp-block-table, .meit-check-tool):not(.alignwide):not(.alignfull):not(.aligncenter):not(.has-text-align-center) {
+	margin-left: max(0px, calc((100% - var(--wp--style--global--wide-size, 1240px)) / 2)) !important;
+	margin-right: auto !important;
+}
+
+/* Raster-Anordnung ohne einzelne Nachzügler-Karte.
+   Gezählt werden nur echte Karten: die Ablauf-Linie (.meit-steps__line), die motion.js an
+   Schritt-Raster anhängt, ist kein Raster-Element im Sinne der Anordnung.
+   - 4 Karten: am Desktop 4 nebeneinander, dazwischen 2 × 2 – nie 3 + 1.
+   - 5 oder 7 Karten: 3 Spalten, letzte Reihe mittig statt Lücke rechts.
+   - Tablet (2 Spalten): bei ungerader Anzahl (3, 5, 7 …) steht die letzte Karte mittig.
+     Kennzahlen (.meit-stats) ausgenommen: drei stehen dort nebeneinander (siehe oben). */
+@media (min-width: 43.75em) and (max-width: 68.7488em) {
+	.entry-content .is-layout-grid:has(> :nth-child(4 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:where(:not(.meit-stats)):has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:where(:not(.meit-stats)):has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :not(.meit-steps__line) {
+		grid-column: span 2;
+	}
+	.entry-content .is-layout-grid:where(:not(.meit-stats)):has(> :nth-child(2n+3 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-last-child(1 of :not(.meit-steps__line)) {
+		grid-column: 2 / span 2;
+	}
+}
+@media (min-width: 68.75em) {
+	.entry-content .is-layout-grid:has(> :nth-child(4 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) {
+		grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:is(:has(> :nth-child(5 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))), :has(> :nth-child(7 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line)))) {
+		grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+	}
+	.entry-content .is-layout-grid:is(:has(> :nth-child(5 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))), :has(> :nth-child(7 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line)))) > :not(.meit-steps__line) {
+		grid-column: span 2;
+	}
+	.entry-content .is-layout-grid:has(> :nth-child(5 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-child(4 of :not(.meit-steps__line)) {
+		grid-column: 2 / span 2;
+	}
+	.entry-content .is-layout-grid:has(> :nth-child(7 of :not(.meit-steps__line)):nth-last-child(1 of :not(.meit-steps__line))) > :nth-child(7 of :not(.meit-steps__line)) {
+		grid-column: 3 / span 2;
+	}
+}
+
+/* ---------- Tipp von Michael ---------- */
+
+.meit-tip {
+	display: flex !important;
+	gap: clamp(1rem, 3vw, 1.6rem);
+	align-items: flex-start;
+	padding: clamp(1.3rem, 3vw, 1.8rem) !important;
+	border-radius: var(--radius);
+	background: #fff;
+	border: 1px solid var(--line);
+	box-shadow: var(--shadow-soft);
+}
+.meit-tip > * {
+	margin: 0 !important;
+}
+.meit-tip .meit-tip__photo {
+	flex: none;
+	width: 4.5rem;
+}
+.meit-tip .meit-tip__photo img:not(.meit-face__img),
+.meit-tip .meit-tip__photo .meit-face {
+	width: 4.5rem;
+	height: 4.5rem;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 15%;
+	box-shadow: 0 0 0 3px #fff, 0 0 0 5px rgba(var(--tq-rgb, 0, 188, 212), 0.5);
+}
+.meit-tip__body > * {
+	margin: 0 !important;
+}
+.meit-tip__body > * + * {
+	margin-top: 0.4rem !important;
+}
+/* angenehme Zeilenlänge (max. rund 75 Zeichen), auch im breiten Kasten */
+.meit-tip__body > p {
+	max-width: 70ch;
+}
+/* großes, zartes Anführungszeichen füllt die rechte Seite des breiten Kastens */
+.meit-tip {
+	position: relative;
+	overflow: hidden;
+}
+.meit-tip::after {
+	content: "\201C";
+	position: absolute;
+	top: 0.05em;
+	right: clamp(1.2rem, 4vw, 3rem);
+	font-family: var(--font-display);
+	font-size: clamp(7rem, 11vw, 10rem);
+	font-weight: 700;
+	line-height: 0.85;
+	color: rgba(var(--tq-rgb, 0, 188, 212), 0.16);
+	pointer-events: none;
+}
+.is-style-section-dark .meit-tip::after {
+	color: rgba(255, 255, 255, 0.08);
+}
+@media (max-width: 56.25em) {
+	.meit-tip::after {
+		display: none;
+	}
+}
+.meit-tip__label {
+	font-family: var(--font-display);
+	font-weight: 600;
+	font-size: 1.05rem;
+	color: var(--ink);
+}
+.meit-tip__sign {
+	font-size: 0.9rem;
+	color: var(--cyan-dark);
+	font-weight: 600;
+}
+.is-style-section-dark .meit-tip {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.1);
+}
+.is-style-section-dark .meit-tip__label {
+	color: #fff;
+}
+@media (max-width: 35em) {
+	.meit-tip {
+		flex-direction: column;
+	}
+}
+
+/* ---------- Ansprechpartner (Block) ---------- */
+
+.meit-person {
+	display: grid;
+	grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: center;
+}
+.meit-person__media {
+	position: relative;
+}
+.meit-person__media::before {
+	content: "";
+	position: absolute;
+	inset: 8% -6% -6% 8%;
+	z-index: -1;
+	border-radius: 28px;
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	opacity: 0.25;
+}
+.meit-person__photo {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	object-position: 50% 20%;
+	border-radius: 24px;
+	box-shadow: var(--shadow-lift);
+}
+.meit-person__body > * {
+	margin: 0;
+}
+.meit-person__name {
+	margin-top: 0.4rem !important;
+	font-family: var(--font-display);
+	font-size: clamp(1.8rem, 3.5vw, 2.6rem) !important;
+	font-weight: 650;
+	line-height: 1.1;
+	color: var(--ink);
+}
+.meit-person__role {
+	margin-top: 0.35rem !important;
+	color: var(--cyan-dark);
+	font-weight: 600;
+}
+.meit-person__quote {
+	margin: 1.4rem 0 0 !important;
+	padding: 0 0 0 1.2rem;
+	border-left: 3px solid var(--orange);
+	font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+	line-height: 1.6;
+	color: var(--slate);
+}
+.meit-person__quote p {
+	margin: 0;
+}
+.is-style-section-dark .meit-person__name {
+	color: #fff;
+}
+.is-style-section-dark .meit-person__quote {
+	color: #c3cddb;
+}
+@media (max-width: 47.5em) {
+	.meit-person {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.meit-person__media {
+		max-width: 320px;
+	}
+}
+@media (max-width: 22.5em) {
+	/* Bei 320 px füllt das Foto die Breite – die Fläche dahinter ragte sonst 1 px über den Bildschirmrand */
+	.meit-person__media::before {
+		inset: 8% -5% -5% 8%;
+	}
+}
+
+/* ---------- Referenzen (Logos) ---------- */
+
+.meit-logos {
+	align-items: center !important;
+	justify-content: center !important;
+	gap: clamp(2rem, 6vw, 4.5rem) !important;
+}
+.meit-logos .wp-block-image {
+	margin: 0 !important;
+}
+.meit-logos .wp-block-image img {
+	width: auto;
+	max-width: 190px;
+	max-height: 84px;
+	border-radius: 0;
+	object-fit: contain;
+	filter: grayscale(1);
+	opacity: 0.75;
+	transition: filter 0.4s, opacity 0.4s, transform 0.5s var(--ease-expo);
+}
+.meit-logos .wp-block-image img:hover {
+	filter: none;
+	opacity: 1;
+	transform: scale(1.06);
+}
+
+/* ---------- Quellen ---------- */
+
+ol.meit-sources {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.55rem;
+	padding-left: 1.4rem !important;
+	font-size: 0.9rem;
+	line-height: 1.55;
+	color: var(--slate);
+}
+/* Ab zehn Quellen: zweistellige Nummern beginnen sonst links vor der Textkante */
+ol.meit-sources:has(> li:nth-child(10)) {
+	padding-left: 1.65rem !important;
+}
+ol.meit-sources a {
+	word-break: break-word;
+}
+ol.meit-sources li {
+	overflow-wrap: break-word;
+}
+.meit-cite {
+	max-width: 72ch;
+	margin-left: 0 !important;
+	margin-right: auto !important;
+	font-size: 0.86rem;
+	/* dunkel genug auch auf hellgrauen Sektionen (#f3f7fa): Kontrast ≥ 4,5:1 */
+	color: #5f6b7e;
+}
+/* WordPress setzt in Gruppen mit Inhaltsbreite eine stärkere max-width – Quellenzeile trotzdem kurz halten */
+body .entry-content .meit-cite {
+	max-width: 64ch;
+}
+.is-style-section-dark .meit-cite {
+	color: #93a1b5;
+}
+/* „[4]“ bricht nicht mitten in der Klammer um */
+sup.meit-ref a {
+	white-space: nowrap;
+	text-decoration: none !important;
+	font-weight: 700;
+	color: var(--cyan-dark);
+}
+
+/* ---------- Google-Buttons, Rechtsangaben, Autor ---------- */
+
+.btn.btn--outline {
+	--btn-bg: transparent;
+	--btn-fg: var(--ink);
+	border-color: rgba(10, 18, 32, 0.2);
+}
+.btn.btn--outline:hover {
+	border-color: var(--ink);
+	box-shadow: none;
+}
+.is-style-section-dark .btn--outline,
+.meit-contact-card .btn--outline {
+	--btn-fg: #fff;
+	border-color: rgba(255, 255, 255, 0.3);
+}
+.meit-google {
+	margin-top: 0 !important;
+}
+
+dl.meit-legal-data {
+	display: grid;
+	grid-template-columns: minmax(10rem, 0.9fr) minmax(0, 2fr);
+	gap: 0;
+	margin: 0;
+	border: 1px solid var(--line);
+	border-radius: var(--radius-sm);
+	overflow: hidden;
+	font-size: 0.97rem;
+}
+dl.meit-legal-data dt,
+dl.meit-legal-data dd {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--line);
+}
+dl.meit-legal-data dt {
+	background: var(--mist);
+	font-weight: 600;
+	color: var(--ink);
+	/* lange Wörter wie „Unternehmensgegenstand“ trennen statt in die rechte Spalte zu ragen */
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	overflow-wrap: break-word;
+}
+@media (max-width: 37.5em) {
+	dl.meit-legal-data {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	dl.meit-legal-data dt {
+		border-bottom: 0;
+		padding-bottom: 0.2rem;
+	}
+}
+
+/* Bild neben Text: im eigenen Seitenverhältnis (sonst fällt bei Breitbildfotos der Rand mit dem
+   Logo weg), nur sehr hohe Bilder werden begrenzt */
+.meit-split .meit-photo img {
+	width: 100%;
+	max-height: 28rem;
+	object-fit: cover;
+}
+/* Rahmen zum Vergrößern (main.css) so breit wie die Spalte, sonst schrumpft er auf das begrenzte Foto */
+.meit-split .meit-photo .meit-shot__stage {
+	width: 100%;
+}
+.meit-split .wp-block-column > .meit-photo + .is-style-card {
+	margin-top: 1.25rem !important;
+}
+
+/* Nach „Kurz gesagt“ deutlich Luft, damit der Kasten nicht am nächsten Inhalt klebt */
+.meit-answer + * {
+	margin-top: clamp(2.5rem, 6vw, 4.5rem) !important;
+}
+.meit-person {
+	grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+	max-width: 1080px;
+	margin-inline: auto !important;
+}
+@media (max-width: 47.5em) {
+	.meit-person {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Google-Karte (2-Klick) ---------- */
+
+.meit-map__frame {
+	position: relative;
+	height: var(--map-h, 450px);
+	overflow: hidden;
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+	background:
+		radial-gradient(circle at 50% 45%, rgba(var(--tq-rgb, 0, 188, 212), 0.16), transparent 45%),
+		linear-gradient(rgba(10, 18, 32, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+		linear-gradient(90deg, rgba(10, 18, 32, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+		var(--mist);
+}
+.meit-map__frame iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+/* Vor dem Laden wächst der Rahmen mit dem Hinweis mit (große Schrift, schmale Handys).
+   Raster statt fester Höhe: der Hinweis füllt die Mindesthöhe samt Rahmenlinie genau aus. */
+.meit-map:not(.is-loaded) .meit-map__frame {
+	display: grid;
+	height: auto;
+	min-height: var(--map-h, 450px);
+}
+.meit-map__consent {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.8rem;
+	padding: 1.5rem;
+	text-align: center;
+}
+.meit-map__pin {
+	display: grid;
+	place-items: center;
+	width: 3.4rem;
+	height: 3.4rem;
+	border-radius: 50% 50% 50% 0;
+	transform: rotate(-45deg);
+	background: var(--ink);
+	color: var(--cyan-2);
+	box-shadow: 0 12px 30px -10px rgba(10, 18, 32, 0.5);
+	animation: meit-bob 4s ease-in-out infinite;
+}
+.meit-map__pin .meit-svg {
+	transform: rotate(45deg);
+	width: 1.4rem;
+	height: 1.4rem;
+}
+.meit-map__address {
+	margin: 0.3rem 0 0;
+	color: var(--ink);
+}
+.meit-map__remember {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	min-height: 2.5rem;
+	font-size: 0.88rem;
+	cursor: pointer;
+}
+.meit-map__cmp {
+	margin: 0;
+	font-size: 0.88rem;
+}
+.meit-map__note {
+	max-width: 34rem;
+	margin: 0;
+	font-size: 0.86rem;
+	color: #5d6a7e;
+}
+
+/* ---------- Tabs ---------- */
+
+.meit-tabs__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin-bottom: 1.5rem;
+	padding: 0.35rem;
+	border-radius: 999px;
+	background: var(--mist);
+	border: 1px solid var(--line);
+	width: fit-content;
+	max-width: 100%;
+}
+.meit-tabs__tab {
+	padding: 0.65rem 1.25rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--slate);
+	font: 600 0.97rem/1.2 var(--font-display);
+	cursor: pointer;
+	transition: background-color 0.25s, color 0.25s, box-shadow 0.25s;
+}
+.meit-tabs__tab:hover {
+	color: var(--ink);
+}
+.meit-tabs__tab[aria-selected="true"] {
+	background: var(--ink);
+	color: #fff;
+	box-shadow: 0 8px 20px -10px rgba(10, 18, 32, 0.6);
+}
+.meit-tab + .meit-tab {
+	margin-top: 2rem;
+}
+.meit-tabs.is-enhanced .meit-tab + .meit-tab {
+	margin-top: 0;
+}
+.meit-tabs.is-enhanced .meit-tab__title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+}
+.meit-tab__panel > * + * {
+	margin-top: 1rem;
+}
+.meit-tabs.is-enhanced .meit-tab:not([hidden]) {
+	animation: meit-tab-in 0.45s var(--ease-expo);
+}
+.is-style-section-dark .meit-tabs__list {
+	background: rgba(255, 255, 255, 0.05);
+	border-color: rgba(255, 255, 255, 0.1);
+}
+.is-style-section-dark .meit-tabs__tab {
+	color: #c3cddb;
+}
+.is-style-section-dark .meit-tabs__tab[aria-selected="true"] {
+	background: var(--cyan);
+	color: var(--ink);
+}
+@keyframes meit-tab-in {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: none; }
+}
+/* Im Editor */
+.meit-tab__title-input input {
+	font-family: var(--font-display);
+	font-weight: 600;
+}
+
+/* ---------- Kundenstimme (Zitat-Block) ---------- */
+
+.wp-block-quote.is-style-testimonial {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	margin: 0;
+	padding: 2.4rem 1.6rem 1.6rem !important;
+	border: 1px solid var(--line) !important;
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: var(--shadow-soft);
+	font-size: 1.02rem;
+	line-height: 1.65;
+	color: var(--ink);
+}
+.wp-block-quote.is-style-testimonial::before {
+	content: "“";
+	position: absolute;
+	top: -0.2rem;
+	left: 1.3rem;
+	font: 700 4.5rem/1 var(--font-display);
+	background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+}
+.wp-block-quote.is-style-testimonial p {
+	margin: 0;
+}
+.wp-block-quote.is-style-testimonial cite {
+	margin-top: auto;
+	font-style: normal;
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--cyan-dark);
+}
+.is-style-section-dark .wp-block-quote.is-style-testimonial {
+	background: rgba(255, 255, 255, 0.04);
+	border-color: rgba(255, 255, 255, 0.1) !important;
+	color: #e4eaf2;
+}
+
+/* ---------- Form-Übergänge zwischen Sektionen ---------- */
+
+.is-style-section { --section-bg: #fff; }
+.is-style-section-mist { --section-bg: var(--mist); }
+.is-style-section-dark,
+.meit-zoom-statement { --section-bg: var(--ink); }
+.meit-shape {
+	position: absolute;
+	left: 0;
+	right: 0;
+	max-width: none !important;
+	margin: 0 !important;
+	z-index: 1;
+	height: clamp(28px, 5vw, 80px);
+	color: #fff;
+	line-height: 0;
+	pointer-events: none;
+}
+.meit-shape svg {
+	display: block;
+	width: 100%;
+	height: 100%;
+}
+.meit-shape--bottom {
+	bottom: -1px;
+}
+.meit-shape--top {
+	top: -1px;
+	transform: rotate(180deg);
+}
+/* Unten: Farbe der folgenden Sektion */
+:has(+ .is-style-section-mist) > .meit-shape--bottom { color: var(--mist); }
+:has(+ .is-style-section-dark) > .meit-shape--bottom,
+:has(+ .meit-zoom-statement) > .meit-shape--bottom { color: var(--ink); }
+:has(+ .is-style-section) > .meit-shape--bottom { color: #fff; }
+/* Oben: Farbe der vorigen Sektion */
+.is-style-section-mist + * > .meit-shape--top { color: var(--mist); }
+.is-style-section-dark + * > .meit-shape--top,
+.meit-zoom-statement + * > .meit-shape--top { color: var(--ink); }
+.is-style-section + * > .meit-shape--top { color: #fff; }
+/* Erste Sektion direkt unter dem Seitenkopf: dunkel wie der Kopf */
+.entry-content > .has-meit-shape:first-child > .meit-shape--top { color: var(--ink); }
+
+/* ---------- IT-Sicherheits-Check (Block meit/sicherheitscheck) ---------- */
+
+.meit-check-tool {
+	position: relative;
+	max-width: 860px;
+	margin-inline: auto;
+	padding: clamp(1.4rem, 4vw, 2.6rem);
+	border-radius: var(--radius);
+	background: #fff;
+	color: var(--ink);
+	box-shadow: var(--shadow-lift), 0 0 0 1px var(--line);
+	overflow: hidden;
+}
+.meit-check-tool.alignwide {
+	max-width: 1080px;
+}
+.meit-check-tool__head {
+	margin-bottom: 1.2rem;
+}
+.meit-check-tool__eyebrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0 0 0.6rem;
+	color: var(--cyan-dark);
+	font-size: 0.8rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.meit-check-tool__eyebrow .meit-svg {
+	width: 1.1rem;
+	height: 1.1rem;
+}
+.meit-check-tool__title {
+	margin: 0 0 0.4rem;
+	font-family: var(--font-display);
+	font-size: clamp(1.5rem, 3vw, 2rem);
+	line-height: 1.15;
+}
+.meit-check-tool__intro {
+	margin: 0;
+	color: var(--slate);
+}
+.meit-check-tool__bar {
+	height: 6px;
+	margin: 0 0 1.2rem;
+	border-radius: 99px;
+	background: var(--mist);
+	overflow: hidden;
+}
+.meit-check-tool__bar span {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cyan), #7c5cff);
+	transition: width 0.5s var(--ease-expo);
+}
+.meit-check-tool__count {
+	margin: 0 0 0.6rem;
+	color: var(--slate);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+.meit-check-tool__count:empty {
+	display: none;
+}
+.meit-check-q {
+	margin: 0 0 1.4rem;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+.meit-check-q[hidden] {
+	display: none;
+}
+.is-ready .meit-check-q:not([hidden]) {
+	animation: meit-check-in 0.45s var(--ease-expo);
+}
+.meit-check-q legend {
+	display: flex;
+	gap: 0.8rem;
+	align-items: flex-start;
+	padding: 0;
+	font-family: var(--font-display);
+	font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+	font-weight: 600;
+	line-height: 1.35;
+}
+.meit-check-q__num {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2rem;
+	height: 2rem;
+	border-radius: 50%;
+	background: var(--ink);
+	color: var(--cyan-2);
+	font-size: 0.9rem;
+}
+.meit-check-q__hint {
+	margin: 0.5rem 0 1rem 2.8rem;
+	color: var(--slate);
+	font-size: 0.92rem;
+}
+.meit-check-q__answers {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+	gap: 0.6rem;
+	margin-left: 2.8rem;
+}
+.meit-check-a {
+	position: relative;
+	cursor: pointer;
+}
+.meit-check-a input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+.meit-check-a span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3rem;
+	padding: 0.6rem 1rem;
+	border: 1.5px solid rgba(10, 18, 32, 0.14);
+	border-radius: 14px;
+	background: #fff;
+	font-weight: 600;
+	text-align: center;
+	transition: border-color 0.2s, background 0.2s, transform 0.25s var(--ease-expo), box-shadow 0.2s;
+}
+.meit-check-a:hover span {
+	border-color: var(--cyan);
+	transform: translateY(-2px);
+}
+.meit-check-a input:focus-visible + span {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
+.meit-check-a input:checked + span {
+	border-color: var(--cyan-dark);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
+	box-shadow: 0 0 0 1px var(--cyan-dark) inset;
+}
+.meit-check-a--2 input:checked + span { border-color: var(--green); background: rgba(16, 185, 129, 0.1); box-shadow: 0 0 0 1px var(--green) inset; }
+.meit-check-a--0 input:checked + span { border-color: #e5484d; background: rgba(229, 72, 77, 0.08); box-shadow: 0 0 0 1px #e5484d inset; }
+.meit-check-tool__nav {
+	display: none;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-left: 2.8rem;
+}
+.is-ready .meit-check-tool__nav {
+	display: flex;
+}
+.meit-check-tool__back,
+.meit-check-tool__next,
+.meit-check-tool__restart {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.6rem 1.1rem;
+	border: 0;
+	border-radius: 999px;
+	font: inherit;
+	font-weight: 650;
+	cursor: pointer;
+}
+.meit-check-tool__back {
+	background: none;
+	color: var(--slate);
+	padding-left: 0;
+}
+.meit-check-tool__back[hidden] {
+	visibility: hidden;
+	display: inline-flex;
+}
+.meit-check-tool__back .meit-svg {
+	width: 1rem;
+	height: 1rem;
+	transform: rotate(180deg);
+}
+.meit-check-tool__next {
+	margin-left: auto;
+	background: var(--ink);
+	color: #fff;
+}
+/* Noch keine Antwort gewählt: deutlich als „noch nicht aktiv“ erkennbar, aber gut lesbar */
+.meit-check-tool__next:disabled {
+	background: #dfe6ee;
+	color: #56657a;
+	cursor: not-allowed;
+}
+@media (max-width: 37.5em) {
+	/* Antworten am Handy untereinander in voller Breite – gleich groß statt 2 + 1 */
+	.meit-check-q__answers {
+		grid-template-columns: minmax(0, 1fr);
+		margin-left: 0;
+	}
+	.meit-check-q__hint,
+	.meit-check-tool__nav {
+		margin-left: 0;
+	}
+}
+.meit-check-tool__restart {
+	background: none;
+	color: var(--slate);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+.meit-check-tool__note {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	margin: 1.4rem 0 0;
+	color: var(--slate);
+	font-size: 0.86rem;
+}
+.meit-check-tool__note .meit-svg {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+}
+.meit-check-tool__note-js,
+.is-ready .meit-check-tool__note-nojs {
+	display: none;
+}
+.is-ready .meit-check-tool__note-js {
+	display: inline;
+}
+
+/* Ergebnis */
+.meit-check-result {
+	--level: var(--amber);
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: clamp(1.2rem, 4vw, 2.4rem);
+	align-items: start;
+	outline: none;
+	animation: meit-check-in 0.5s var(--ease-expo);
+}
+.meit-check-result[hidden] {
+	display: none;
+}
+.meit-check-result--good { --level: var(--green); }
+.meit-check-result--bad { --level: #e5484d; }
+.meit-check-result__score {
+	position: relative;
+	width: clamp(140px, 22vw, 180px);
+	aspect-ratio: 1;
+}
+.meit-check-result__score svg {
+	width: 100%;
+	height: 100%;
+	transform: rotate(-90deg);
+}
+.meit-check-result__track,
+.meit-check-result__value {
+	fill: none;
+	stroke-width: 10;
+}
+.meit-check-result__track {
+	stroke: var(--mist);
+}
+.meit-check-result__value {
+	stroke: var(--level);
+	stroke-linecap: round;
+	transition: stroke-dashoffset 1.2s var(--ease-expo);
+}
+.meit-check-result__num {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-content: center;
+	text-align: center;
+	line-height: 1;
+}
+.meit-check-result__num strong {
+	font-family: var(--font-display);
+	font-size: clamp(2.4rem, 5vw, 3.2rem);
+}
+.meit-check-result__num small {
+	margin-top: 0.3rem;
+	color: var(--slate);
+	font-size: 0.8rem;
+}
+.meit-check-result__level {
+	display: inline-block;
+	margin: 0 0 0.6rem;
+	padding: 0.25rem 0.8rem;
+	border-radius: 999px;
+	background: color-mix(in srgb, var(--level) 14%, #fff);
+	color: color-mix(in srgb, var(--level) 70%, #000);
+	font-weight: 700;
+}
+.meit-check-result__text > p {
+	margin: 0 0 0.8rem;
+}
+.meit-check-result__sub {
+	font-weight: 650;
+}
+.meit-check-result__recs {
+	display: grid;
+	gap: 0.7rem;
+	margin: 0 0 1.4rem;
+	padding: 0;
+	list-style: none;
+	counter-reset: rec;
+}
+.meit-check-result__recs li {
+	position: relative;
+	padding: 0.8rem 1rem 0.8rem 3rem;
+	border-radius: 14px;
+	background: var(--mist);
+	counter-increment: rec;
+}
+.meit-check-result__recs li::before {
+	content: counter(rec);
+	position: absolute;
+	left: 0.9rem;
+	top: 0.8rem;
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	border-radius: 50%;
+	background: var(--level);
+	color: #fff;
+	font-size: 0.8rem;
+	font-weight: 700;
+}
+.meit-check-result__recs a {
+	display: inline;
+	margin-left: 0.2rem;
+	color: var(--cyan-dark);
+	font-weight: 600;
+}
+.meit-check-result__recs a::after {
+	content: "\00a0→";
+}
+.meit-check-result__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7rem;
+	align-items: center;
+}
+@media (max-width: 40em) {
+	.meit-check-q__hint,
+	.meit-check-q__answers,
+	.meit-check-tool__nav {
+		margin-left: 0;
+	}
+	.meit-check-result {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+	}
+	.meit-check-result__text {
+		justify-self: stretch;
+	}
+}
+@keyframes meit-check-in {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.is-ready .meit-check-q:not([hidden]),
+	.meit-check-result {
+		animation: none;
+	}
+}
+
+/* ---------- Einzugsgebiet-Karte (Block meit/einzugsgebiet) ---------- */
+
+.meit-area {
+	display: grid;
+	grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+	gap: clamp(1.25rem, 3vw, 2.5rem);
+	align-items: stretch;
+	padding: clamp(1rem, 2.5vw, 1.75rem);
+	border-radius: var(--radius);
+	background:
+		radial-gradient(70% 80% at 30% 40%, rgba(var(--tq-rgb, 0, 188, 212), 0.12), transparent 70%),
+		var(--ink);
+	color: #c3cddb;
+	box-shadow: var(--shadow-lift);
+}
+.meit-area__map {
+	position: relative;
+	min-width: 0;
+}
+.meit-area__svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: hidden;
+	border-radius: calc(var(--radius) - 6px);
+}
+.meit-area__grid {
+	stroke: rgba(255, 255, 255, 0.045);
+	stroke-width: 1;
+}
+.meit-area__ring {
+	fill: none;
+	stroke: rgba(3, 205, 212, 0.22);
+	stroke-width: 1;
+	stroke-dasharray: 3 5;
+}
+.meit-area__ring-label {
+	fill: rgba(195, 205, 219, 0.6);
+	font: 600 11.5px var(--font-display);
+	letter-spacing: 0.08em;
+}
+.meit-area__river {
+	fill: none;
+	stroke: rgba(56, 132, 255, 0.55);
+	stroke-width: 3.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.meit-area__river-label {
+	fill: rgba(120, 170, 255, 0.75);
+	font: italic 600 12px var(--font-display);
+	letter-spacing: 0.1em;
+}
+.meit-area__line {
+	fill: none;
+	stroke: rgba(3, 205, 212, 0.55);
+	stroke-width: 1.4;
+	stroke-dasharray: 1;
+	stroke-dashoffset: 0;
+}
+.meit-area__radar circle {
+	fill: none;
+	stroke: rgba(3, 205, 212, 0.35);
+	stroke-width: 1.5;
+	opacity: 0;
+}
+.meit-area__dot {
+	fill: #8ef0f4;
+	stroke: var(--ink);
+	stroke-width: 2;
+	transition: transform 0.4s var(--ease-expo), fill 0.2s;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.meit-area__place.is-home .meit-area__dot {
+	fill: var(--cyan);
+	stroke: #fff;
+	stroke-width: 2.5;
+}
+.meit-area__pulse {
+	fill: var(--cyan);
+	opacity: 0;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.meit-area__label {
+	fill: #fff;
+	font: 600 13px var(--font-display);
+	paint-order: stroke;
+	stroke: var(--ink);
+	stroke-width: 4px;
+	stroke-linejoin: round;
+}
+.meit-area__km {
+	fill: rgba(142, 240, 244, 0.85);
+	font: 500 11px var(--font-display);
+	opacity: 0;
+	transition: opacity 0.25s;
+	paint-order: stroke;
+	stroke: var(--ink);
+	stroke-width: 4px;
+}
+.meit-area__place.is-home .meit-area__km,
+.meit-area__place.is-active .meit-area__km {
+	opacity: 1;
+}
+.meit-area__place.is-active .meit-area__dot {
+	fill: var(--cyan);
+	transform: scale(1.6);
+}
+.meit-area__line.is-active {
+	stroke: #8ef0f4;
+	stroke-width: 2.2;
+}
+.meit-area__panel {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: clamp(0.5rem, 1.5vw, 1rem) 0;
+}
+.meit-area__title {
+	margin: 0 0 1rem !important;
+	color: #fff;
+	font: 600 clamp(1.3rem, 2.2vw, 1.7rem) / 1.15 var(--font-display);
+	letter-spacing: -0.02em;
+}
+.meit-area__list {
+	display: grid;
+	gap: 0;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none;
+}
+.meit-area__list li {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.55rem 0.6rem !important;
+	margin: 0 !important;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+	border-radius: 8px;
+	font-size: 0.95rem;
+	cursor: default;
+	transition: background 0.2s, color 0.2s;
+}
+.meit-area__list li span:first-child {
+	color: #fff;
+	font-weight: 600;
+}
+.meit-area__list li span:last-child {
+	color: rgba(195, 205, 219, 0.75);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.meit-area__list li.is-home span:last-child {
+	color: var(--cyan-2);
+}
+.meit-area__list li.is-active {
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.12);
+}
+.meit-area__note {
+	margin: auto 0 0 !important;
+	padding-top: 1rem;
+	color: rgba(195, 205, 219, 0.7);
+	font-size: 0.86rem;
+	line-height: 1.5;
+}
+/* Animation beim Hineinscrollen (nur mit Effekten) */
+.fx .meit-area[data-reveal]:not(.is-visible) .meit-area__line {
+	stroke-dashoffset: 1;
+}
+.fx .meit-area .meit-area__line {
+	transition: stroke-dashoffset 1.1s var(--ease-expo);
+	transition-delay: calc(0.3s + var(--n, 0) * 0.07s);
+}
+.fx .meit-area[data-reveal]:not(.is-visible) .meit-area__place:not(.is-home) {
+	opacity: 0;
+}
+.fx .meit-area .meit-area__place {
+	transition: opacity 0.6s var(--ease);
+	transition-delay: calc(0.5s + var(--n, 0) * 0.07s);
+}
+.fx .meit-area.is-visible .meit-area__pulse {
+	animation: meit-area-pulse 2.6s ease-out infinite;
+}
+.fx .meit-area.is-visible .meit-area__pulse--2 {
+	animation-delay: 1.3s;
+}
+.fx .meit-area.is-visible .meit-area__radar circle {
+	animation: meit-area-radar 4s ease-out 1.2s infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+@keyframes meit-area-pulse {
+	0% { transform: scale(0.6); opacity: 0.55; }
+	100% { transform: scale(3.2); opacity: 0; }
+}
+@keyframes meit-area-radar {
+	0% { transform: scale(0.05); opacity: 0.8; }
+	70% { opacity: 0.15; }
+	100% { transform: scale(1); opacity: 0; }
+}
+@media (max-width: 53.75em) {
+	.meit-area {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.meit-area__list {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 1rem;
+	}
+	.meit-area__list li {
+		font-size: 0.86rem;
+	}
+}
+@media (max-width: 37.5em) {
+	.meit-area {
+		padding: 0.75rem;
+	}
+	.meit-area__label {
+		font-size: 24px;
+		stroke-width: 6px;
+	}
+	.meit-area__km {
+		font-size: 21px;
+		stroke-width: 6px;
+		/* Größere Schrift am Handy: Zweitzeile („Unser Sitz“, „ca. 5 km“) etwas tiefer, sonst berührt sie den Ortsnamen. */
+		transform: translateY(9px);
+	}
+	.meit-area__ring-label,
+	.meit-area__river-label,
+	.meit-area__place.is-tight text {
+		display: none;
+	}
+	.meit-area__place.is-tight.is-active text {
+		display: block;
+	}
+	.meit-area__dot {
+		r: 7px;
+	}
+	.meit-area__place.is-home .meit-area__dot {
+		r: 10px;
+	}
+}
+@media (max-width: 26.25em) {
+	.meit-area__list {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* ---------- Abhakliste (Listen-Stil „todo“) ---------- */
+
+ul.is-style-todo {
+	display: grid;
+	/* Spalte nie breiter als die Liste – sonst schiebt ein langes Wort („Auftragsverarbeitungsvertrag“) die Karten bei 320 px über den Rand */
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.5rem;
+	margin: 1rem 0 0 !important;
+	padding: 0 !important;
+	list-style: none;
+}
+ul.is-style-todo > li {
+	position: relative;
+	margin: 0 !important;
+	padding: 0.85rem 1rem 0.85rem 3.1rem !important;
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	background: #fff;
+	line-height: 1.5;
+	hyphens: auto;
+	-webkit-hyphens: auto;
+	hyphenate-limit-chars: 14 6 6;
+	-webkit-hyphenate-limit-before: 6;
+	transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+ul.is-style-todo > li::before {
+	content: "";
+	position: absolute;
+	left: 1rem;
+	top: 0.95rem;
+	width: 1.25rem;
+	height: 1.25rem;
+	border: 2px solid rgba(10, 18, 32, 0.25);
+	border-radius: 6px;
+	background: #fff center / 0.85rem no-repeat;
+	transition: background-color 0.2s, border-color 0.2s, transform 0.3s var(--ease-expo);
+}
+.meit-todo > li {
+	user-select: none;
+}
+.meit-todo__box {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	background: none;
+	cursor: pointer;
+}
+.meit-todo__box:focus-visible {
+	outline: 2px solid var(--cyan);
+	outline-offset: 2px;
+}
+.meit-todo__text a {
+	position: relative;
+	z-index: 2;
+}
+.meit-todo > li:hover {
+	border-color: rgba(0, 122, 135, 0.4);
+}
+.meit-todo > li.is-checked {
+	border-color: rgba(16, 185, 129, 0.45);
+	background: rgba(16, 185, 129, 0.07);
+	color: var(--slate);
+}
+.meit-todo > li.is-checked::before {
+	border-color: var(--green);
+	background-color: var(--green);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+	transform: scale(1.08);
+}
+.meit-todo-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.9rem;
+	margin: 1.2rem 0 0.4rem;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--slate);
+}
+.meit-todo-bar__track {
+	flex: 1;
+	height: 6px;
+	border-radius: 99px;
+	background: rgba(10, 18, 32, 0.08);
+	overflow: hidden;
+}
+.meit-todo-bar__fill {
+	display: block;
+	width: 0;
+	height: 100%;
+	border-radius: inherit;
+	background: linear-gradient(90deg, var(--cyan), var(--green));
+	transition: width 0.45s var(--ease-expo);
+}
+.meit-todo-bar.is-done {
+	color: #0b7a55;
+}
+.meit-todo-bar__reset {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--cyan-dark);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+	cursor: pointer;
+}
+.meit-todo-bar__reset[hidden] {
+	display: none;
+}
+
+/* Tabs am Handy/Tablet: eine wischbare Zeile statt mehrerer umbrochener Reihen */
+@media (max-width: 68.75em) {
+	.meit-tabs__list {
+		flex-wrap: nowrap;
+		width: auto;
+		overflow-x: auto;
+		scrollbar-width: none;
+		-webkit-overflow-scrolling: touch;
+		scroll-snap-type: x proximity;
+		/* so viel wie der Innenabstand: Am Anfang rastet die Leiste bei 0 ein (sonst gilt der erste Reiter als „weitergewischt“ und verblasst) */
+		scroll-padding-inline: 0.35rem;
+		-webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+		mask-image: linear-gradient(90deg, #000 85%, transparent);
+	}
+	.meit-tabs__list::-webkit-scrollbar {
+		display: none;
+	}
+	.meit-tabs__tab {
+		flex: none;
+		white-space: nowrap;
+		scroll-snap-align: start;
+	}
+}
+
+/* ---------- Ausfallkosten-Rechner (Block meit/ausfallrechner) ---------- */
+
+.meit-ausfall {
+	max-width: 1080px;
+	margin-inline: auto;
+	color: var(--ink);
+}
+.meit-ausfall__intro {
+	max-width: 46rem;
+	margin-bottom: clamp(1.2rem, 3vw, 2rem);
+}
+.meit-ausfall__eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	margin: 0 0 0.5rem;
+	color: var(--cyan-dark);
+	font-family: var(--font-display);
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.meit-ausfall__eyebrow .meit-svg {
+	width: 1.35em;
+	height: 1.35em;
+}
+.meit-ausfall .meit-ausfall__title {
+	margin: 0 0 0.6rem;
+	font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+.meit-ausfall__lead {
+	margin: 0;
+	color: var(--slate);
+	font-size: clamp(1rem, 1.3vw, 1.1rem);
+	line-height: 1.65;
+}
+.meit-ausfall__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+	gap: clamp(1rem, 3vw, 2rem);
+	align-items: start;
+}
+.meit-ausfall__form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+	margin: 0;
+	padding: clamp(1.2rem, 3vw, 2rem);
+	border-radius: var(--radius);
+	background: #fff;
+	box-shadow: var(--shadow-soft), 0 0 0 1px var(--line);
+}
+.meit-ausfall__field {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.meit-ausfall__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.2rem 1rem;
+}
+.meit-ausfall__row label,
+.meit-ausfall__impact legend {
+	min-width: 0;
+	overflow-wrap: break-word;
+	padding: 0;
+	color: var(--ink);
+	font-size: 0.98rem;
+	font-weight: 600;
+}
+.meit-ausfall__row output {
+	color: var(--cyan-dark);
+	font-family: var(--font-display);
+	font-size: 1rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: right;
+}
+/* Handy: Der Wert steht immer unter der Beschriftung. Sonst stünde er je nach Textlänge einmal rechts, einmal darunter. */
+@media (max-width: 35em) {
+	.meit-ausfall__row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+	.meit-ausfall__row output {
+		text-align: left;
+	}
+}
+.meit-ausfall__hint {
+	margin: 0.3rem 0 0;
+	color: var(--slate);
+	font-size: 0.86rem;
+	line-height: 1.5;
+}
+.meit-ausfall input[type="range"] {
+	--fill: 50%;
+	display: block;
+	width: 100%;
+	height: 28px;
+	margin: 0.45rem 0 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	-webkit-appearance: none;
+	appearance: none;
+}
+.meit-ausfall input[type="range"]::-webkit-slider-runnable-track {
+	height: 6px;
+	border-radius: 999px;
+	background: linear-gradient(90deg, var(--cyan) 0, var(--cyan-2) var(--fill), rgba(10, 18, 32, 0.1) var(--fill));
+}
+.meit-ausfall input[type="range"]::-webkit-slider-thumb {
+	width: 24px;
+	height: 24px;
+	margin-top: -9px;
+	border: 2px solid var(--cyan-dark);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 4px 12px -4px rgba(0, 122, 135, 0.6);
+	transition: transform 0.2s var(--ease);
+	-webkit-appearance: none;
+	appearance: none;
+}
+.meit-ausfall input[type="range"]:active::-webkit-slider-thumb {
+	transform: scale(1.12);
+}
+.meit-ausfall input[type="range"]::-moz-range-track {
+	height: 6px;
+	border-radius: 999px;
+	background: rgba(10, 18, 32, 0.1);
+}
+.meit-ausfall input[type="range"]::-moz-range-progress {
+	height: 6px;
+	border-radius: 999px;
+	background: var(--cyan);
+}
+.meit-ausfall input[type="range"]::-moz-range-thumb {
+	width: 20px;
+	height: 20px;
+	border: 2px solid var(--cyan-dark);
+	border-radius: 50%;
+	background: #fff;
+	box-shadow: 0 4px 12px -4px rgba(0, 122, 135, 0.6);
+}
+.meit-ausfall input[type="range"]:focus {
+	border: 0;
+	outline: none;
+	box-shadow: none;
+}
+.meit-ausfall input[type="range"]:focus-visible::-webkit-slider-thumb {
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.35);
+}
+.meit-ausfall input[type="range"]:focus-visible::-moz-range-thumb {
+	box-shadow: 0 0 0 4px rgba(var(--tq-rgb, 0, 188, 212), 0.35);
+}
+@media (pointer: coarse) {
+	/* Touchscreen: größerer Griff und 40 px hohe Tippfläche, damit sich der Regler mit dem Daumen gut fassen lässt */
+	.meit-ausfall input[type="range"] {
+		height: 40px;
+		margin-top: 0.05rem;
+	}
+	.meit-ausfall input[type="range"]::-webkit-slider-thumb {
+		width: 30px;
+		height: 30px;
+		margin-top: -12px;
+	}
+	.meit-ausfall input[type="range"]::-moz-range-thumb {
+		width: 26px;
+		height: 26px;
+	}
+}
+.meit-ausfall__impact legend {
+	margin-bottom: 0.6rem;
+}
+.meit-ausfall__chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+.meit-ausfall__chip {
+	position: relative;
+	margin: 0;
+	cursor: pointer;
+}
+.meit-ausfall__chip input {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.meit-ausfall__chip span {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.4em;
+	padding: 0.55rem 0.95rem;
+	border: 1.5px solid rgba(10, 18, 32, 0.14);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--slate);
+	font-size: 0.92rem;
+	font-weight: 500;
+	transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+}
+.meit-ausfall__chip small {
+	color: #5f6b7e;
+	font-size: 0.78rem;
+}
+.meit-ausfall__chip:hover span {
+	border-color: rgba(0, 122, 135, 0.5);
+}
+.meit-ausfall__chip input:checked + span {
+	border-color: var(--cyan-dark);
+	background: rgba(var(--tq-rgb, 0, 188, 212), 0.1);
+	color: var(--ink);
+}
+.meit-ausfall__chip input:focus-visible + span {
+	outline: 2px solid var(--cyan-dark);
+	outline-offset: 2px;
+}
+.meit-ausfall__result {
+	position: sticky;
+	top: calc(var(--header-space, 92px) + 1rem);
+	padding: clamp(1.4rem, 3vw, 2.2rem);
+	border-radius: var(--radius);
+	background: var(--ink) radial-gradient(120% 120% at 80% 0%, #10304a 0%, var(--ink) 55%);
+	box-shadow: var(--shadow-lift);
+	color: #fff;
+}
+.meit-ausfall .meit-ausfall__label {
+	margin: 0;
+	color: var(--cyan-2);
+	font-family: var(--font-display);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+}
+.meit-ausfall .meit-ausfall__total {
+	margin: 0.35rem 0 1.1rem;
+	color: #fff;
+	font-family: var(--font-display);
+	font-size: clamp(2.5rem, 5vw, 3.6rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+.meit-ausfall__rows {
+	margin: 0 0 1.1rem;
+}
+.meit-ausfall__rows div {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.6rem 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.1);
+	transition: opacity 0.25s;
+}
+.meit-ausfall__rows dt {
+	color: #b9c6d6;
+	font-size: 0.92rem;
+}
+.meit-ausfall__rows dd {
+	margin: 0;
+	color: #fff;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.meit-ausfall:not(.has-revenue) .meit-ausfall__rows div:nth-child(2) {
+	opacity: 0.6;
+}
+.meit-ausfall .meit-ausfall__note {
+	margin: 0 0 1.3rem;
+	color: #a9b7c8;
+	font-size: 0.86rem;
+	line-height: 1.55;
+}
+.meit-ausfall__cta {
+	width: 100%;
+}
+.meit-ausfall__mini {
+	display: none;
+}
+@media (max-width: 53.75em) {
+	.meit-ausfall__grid {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.meit-ausfall__result {
+		position: static;
+	}
+	/* Am Handy läuft das Ergebnis beim Schieben unten mit. */
+	.meit-ausfall__mini {
+		position: sticky;
+		bottom: 0.75rem;
+		z-index: 2;
+		display: flex;
+		flex-direction: row-reverse;
+		align-items: baseline;
+		justify-content: flex-end;
+		gap: 0.6rem;
+		margin: -0.25rem -0.4rem -0.4rem;
+		/* rechts Platz für den schwebenden Kontakt-Knopf */
+		padding: 0.75rem 4.9rem 0.75rem 1.1rem;
+		border-radius: 14px;
+		background: var(--ink);
+		box-shadow: 0 14px 30px -14px rgba(10, 18, 32, 0.7);
+		color: #b9c6d6;
+		font-size: 0.85rem;
+		text-decoration: none;
+	}
+	.meit-ausfall__mini strong {
+		color: #fff;
+		font-family: var(--font-display);
+		font-size: 1.25rem;
+		font-variant-numeric: tabular-nums;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.meit-ausfall input[type="range"]::-webkit-slider-thumb {
+		transition: none;
+	}
+}
+
+/* ---------- Bildausschnitt für Bilder, die eine Fläche füllen ----------
+   Bild-Block → Erweitert → Zusätzliche CSS-Klasse(n), z. B. „meit-fokus-90“: zeigt den Ausschnitt
+   90 % von links (0 = linker Rand, 50 = Mitte, 100 = rechter Rand). Wirkt, wo ein Bild eine Fläche
+   ausfüllt und beschnitten wird, etwa in den Karten „Für wen wir arbeiten“ auf der Startseite. */
+.meit-fokus-0 img { object-position: 0% 50%; }
+.meit-fokus-10 img { object-position: 10% 50%; }
+.meit-fokus-20 img { object-position: 20% 50%; }
+.meit-fokus-30 img { object-position: 30% 50%; }
+.meit-fokus-40 img { object-position: 40% 50%; }
+.meit-fokus-50 img { object-position: 50% 50%; }
+.meit-fokus-60 img { object-position: 60% 50%; }
+.meit-fokus-70 img { object-position: 70% 50%; }
+.meit-fokus-80 img { object-position: 80% 50%; }
+.meit-fokus-90 img { object-position: 90% 50%; }
+.meit-fokus-100 img { object-position: 100% 50%; }
+
+/* ---------- Logo-Video und ME-IT-Kasten (Startseite, seit 2.40) ----------
+   Wie auf der bisherigen meit.at: links das animierte Logo, rechts ein Kasten in ME-IT-Türkis.
+   Auf Türkis steht dunkle Schrift (8 : 1), weiße Schrift hätte nur 2,3 : 1. */
+
+.meit-brandintro.wp-block-columns {
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: center !important;
+}
+
+.meit-logovideo {
+	position: relative;
+	margin: 0;
+	aspect-ratio: 1112 / 834;
+	border-radius: var(--radius);
+	background: #fbfafd;
+	isolation: isolate;
+}
+.meit-logovideo__still,
+.meit-logovideo__video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	object-fit: contain;
+}
+.meit-logovideo__still {
+	padding: 12% 10%;
+	box-sizing: border-box;
+	background: #fbfafd;
+}
+.meit-logovideo__video {
+	object-fit: cover;
+	opacity: 0;
+	transition: opacity 0.5s var(--ease);
+}
+.meit-logovideo.is-playing .meit-logovideo__video {
+	opacity: 1;
+}
+/* Türkiser, versetzter Rahmen wie bei den Bildern der bisherigen meit.at. */
+.meit-logovideo--frame::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 3px solid var(--cyan);
+	border-radius: var(--radius);
+	transform: translate(14px, 14px);
+	pointer-events: none;
+}
+.meit-logovideo--frame {
+	margin: 0 14px 14px 0;
+	box-shadow: 0 24px 50px -30px rgba(0, 98, 110, 0.45);
+}
+.meit-logovideo__toggle {
+	position: absolute;
+	right: 0.75rem;
+	bottom: 0.75rem;
+	padding: 0.35rem 0.8rem;
+	border: 1px solid rgba(10, 18, 32, 0.18);
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.9);
+	color: #0a1220;
+	font: 600 0.8rem/1.2 var(--font-display);
+	cursor: pointer;
+}
+.meit-logovideo__toggle:focus-visible {
+	outline: 3px solid #007a87;
+	outline-offset: 2px;
+}
+
+.meit-brandbox {
+	position: relative;
+	padding: clamp(1.6rem, 4vw, 2.75rem) !important;
+	border-radius: var(--radius);
+	/* Petrol als Fläche (seit 2.55.0); bei „Farbstärke: Kräftig“ das volle Logo-Türkis (brand.css). */
+	background: var(--box-bg);
+	color: var(--box-fg);
+	overflow: hidden;
+}
+/* Das Power-Zeichen aus dem Logo, groß und hell im Hintergrund. */
+.meit-brandbox::after {
+	content: "";
+	position: absolute;
+	right: -3.5rem;
+	bottom: -3.5rem;
+	width: 13rem;
+	height: 13rem;
+	border: 1.1rem solid rgba(255, 255, 255, 0.14);
+	border-top-color: transparent;
+	border-radius: 50%;
+	transform: rotate(-20deg);
+	pointer-events: none;
+}
+.meit-brandbox > * {
+	position: relative;
+	z-index: 1;
+	margin: 0 !important;
+}
+.meit-brandbox > * + * {
+	margin-top: 0.7rem !important;
+}
+.meit-brandbox h2 {
+	color: var(--box-fg) !important;
+	-webkit-text-fill-color: currentColor;
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	line-height: 1.15;
+}
+.meit-brandbox h2::after {
+	content: none !important;
+}
+.meit-brandbox .meit-answer__label {
+	margin-top: 1.1rem !important;
+	color: var(--box-fg);
+	opacity: 0.8;
+}
+.meit-brandbox p:not(.meit-answer__label):not(.meit-tagline) {
+	font-size: clamp(1.02rem, 1.35vw, 1.15rem);
+	line-height: 1.65;
+	color: var(--box-fg);
+}
+.meit-brandbox a {
+	color: var(--box-fg);
+}
+/* Leistungen: fette Link-Liste wie auf der bisherigen meit.at, am breiten Bildschirm zweispaltig. */
+.meit-brandbox .meit-brandbox__sub {
+	margin-top: 1.4rem !important;
+	padding-top: 1.1rem;
+	border-top: 1px solid var(--box-line);
+	color: var(--box-fg) !important;
+	-webkit-text-fill-color: currentColor;
+	font-size: 0.82rem;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+.meit-brandbox .meit-brandbox__sub::after {
+	content: none !important;
+}
+.meit-brandbox__list.wp-block-list {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.15rem 1.5rem;
+	margin-top: 0.6rem !important;
+	padding: 0;
+	list-style: none;
+}
+.meit-brandbox__list li {
+	margin: 0;
+	padding: 0;
+}
+.meit-brandbox__list li::before,
+.meit-brandbox__list li::marker {
+	content: none;
+}
+.meit-brandbox__list a {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.45rem;
+	padding: 0.28rem 0;
+	color: var(--box-fg);
+	font-family: var(--font-display);
+	font-size: clamp(1rem, 1.25vw, 1.1rem);
+	font-weight: 700;
+	line-height: 1.3;
+	text-decoration: none;
+}
+.meit-brandbox__list a::after {
+	content: "→";
+	font-weight: 600;
+	opacity: 0;
+	transform: translateX(-0.3rem);
+	transition: opacity 0.2s, transform 0.2s;
+}
+.meit-brandbox__list a:hover,
+.meit-brandbox__list a:focus-visible {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.2em;
+}
+.meit-brandbox__list a:hover::after,
+.meit-brandbox__list a:focus-visible::after {
+	opacity: 1;
+	transform: none;
+}
+.meit-brandbox a:focus-visible {
+	outline: 3px solid var(--box-fg);
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+.meit-tagline {
+	margin-top: 1.2rem !important;
+	padding-top: 1rem;
+	border-top: 1px solid var(--box-line);
+	font-family: var(--font-display);
+	font-size: clamp(1rem, 1.6vw, 1.2rem) !important;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--box-fg);
+}
+
+@media (max-width: 35em) {
+	.meit-brandbox__list.wp-block-list {
+		grid-template-columns: 1fr;
+	}
+}
+@media (max-width: 48.8125em) {
+	.meit-logovideo--frame {
+		margin: 0 10px 10px 0;
+	}
+	.meit-logovideo--frame::before {
+		transform: translate(10px, 10px);
+	}
+}
+
+/* Kasten ohne Video daneben: volle Breite, links der Text, rechts „Unsere Leistungen“ auf eigener Farbfläche (seit 2.58.0). */
+.entry-content > section > .meit-brandbox {
+	--bb-pad: clamp(1.6rem, 4vw, 2.75rem);
+	--bb-bg: #62d6da;
+	--bb-fg: #0f2a2c;
+	--bb-line: rgba(15, 42, 44, 0.2);
+	--box-fg: #0d3b45;
+	width: 100%;
+	max-width: var(--wp--style--global--wide-size, 77.5rem) !important;
+	border: 1px solid #62d6da;
+	background: #fff;
+}
+@media screen {
+	html[data-scheme="dark"] .entry-content > section > .meit-brandbox {
+		--bb-bg: #24434a;
+		--bb-fg: #fff;
+		--bb-line: rgba(255, 255, 255, 0.16);
+		--box-fg: #fff;
+		border-color: #3a565d;
+		background: #1c2c32;
+	}
+}
+.entry-content > section > .meit-brandbox::after {
+	content: none;
+}
+/* Kurzer oranger Strich unter der Überschrift (seit 2.58.1) */
+.entry-content > section > .meit-brandbox > h2::after {
+	content: "" !important;
+	position: static;
+	display: block;
+	width: 3.2rem;
+	height: 4px;
+	margin-top: 0.8rem;
+	border-radius: 2px;
+	background: var(--orange);
+	opacity: 1;
+	transform: none;
+}
+.entry-content > section > .meit-brandbox > .meit-brandbox__sub {
+	margin: var(--bb-pad) calc(-1 * var(--bb-pad)) 0 !important;
+	padding: var(--bb-pad) var(--bb-pad) 0.5rem;
+	border: 0;
+	background: var(--bb-bg);
+	color: var(--bb-fg) !important;
+	font-size: clamp(1.6rem, 3vw, 2.2rem) !important;
+	line-height: 1.15;
+}
+.entry-content > section > .meit-brandbox > .meit-brandbox__list {
+	margin: 0 calc(-1 * var(--bb-pad)) calc(-1 * var(--bb-pad)) !important;
+	padding: 0 var(--bb-pad) var(--bb-pad);
+	gap: 0 1.6rem;
+	background: var(--bb-bg);
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list li {
+	border-bottom: 1px solid var(--bb-line);
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list a {
+	display: flex;
+	justify-content: space-between;
+	padding: 0.62rem 0;
+	color: var(--bb-fg);
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list a::after {
+	opacity: 0.55;
+	transform: none;
+}
+.entry-content > section > .meit-brandbox .meit-brandbox__list a:focus-visible {
+	outline-color: var(--bb-fg);
+}
+@media (min-width: 60em) {
+	.entry-content > section > .meit-brandbox {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		grid-template-rows: auto auto 1fr;
+		column-gap: clamp(2.5rem, 6vw, 5.5rem);
+	}
+	.entry-content > section > .meit-brandbox > * {
+		grid-column: 1;
+	}
+	.entry-content > section > .meit-brandbox::before {
+		content: "";
+		position: absolute;
+		grid-column: 2 / auto;
+		inset: 0 0 0 calc(clamp(2.5rem, 6vw, 5.5rem) / -2);
+		background: var(--bb-bg);
+	}
+	.entry-content > section > .meit-brandbox > .meit-brandbox__sub {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: start;
+		margin: 0 !important;
+		padding: 0;
+		background: none;
+	}
+	.entry-content > section > .meit-brandbox > .meit-brandbox__list {
+		grid-column: 2;
+		grid-row: 2 / span 2;
+		margin: 0.9rem 0 0 !important;
+		padding: 0;
+		background: none;
+	}
+}
+
+/* Häufige Fragen auf der Startseite: links Überschrift und Logo-Video, rechts die Fragen. */
+.meit-fragen h2::after {
+	content: "";
+	display: block;
+	width: 3.2rem;
+	height: 4px;
+	margin-top: 0.9rem;
+	border-radius: 2px;
+	background: var(--orange);
+}
+.meit-fragen.wp-block-columns {
+	gap: clamp(1.75rem, 5vw, 4.5rem);
+}
+.meit-fragen .meit-logovideo {
+	margin-top: 1.5rem;
+}
+.meit-fragen .meit-faq {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+/* Der Kurz-Check steht im Seitenkopf: sein leerer Abschnitt weiter unten nimmt keinen Platz ein. */
+.entry-content > section:empty {
+	display: none;
+}
+
+/* ---------- Abschnitt mit Kundenlogos („Was Sie von ME-IT erwarten können“), seit 2.48.0 ----------
+   Am PC stehen Überschrift, Text, Knopf und Logos links, die vier Punkte rechts als 2 × 2 ohne Kästen.
+   So wiederholt sich die Reihe aus vier gleichen Karten nicht mehrmals auf einer Seite.
+   Erkannt wird der Abschnitt an den Kundenlogos (.meit-logos); ohne :has() bleibt alles wie bisher. */
+@media (min-width: 68.75em) {
+	.entry-content > section:has(> .meit-logos) {
+		display: grid !important;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		column-gap: clamp(2.5rem, 5vw, 4.5rem);
+		align-items: start;
+		/* bündig mit dem Seitenraster: 100% ist die Breite ohne den Seitenrand (2 × 2rem) */
+		padding-inline: max(2rem, calc((100% + 4rem - 77.5rem) / 2)) !important;
+	}
+	.entry-content > section:has(> .meit-logos) > * {
+		grid-column: 1;
+		max-width: none !important;
+		margin-inline: 0 !important;
+		padding-inline: 0 !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid.wp-block-group.alignwide.wp-block-group-is-layout-grid.is-layout-grid {
+		grid-column: 2;
+		grid-row: 1 / span 5;
+		grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+		gap: 0 clamp(2rem, 4vw, 3.5rem) !important;
+		margin-top: 0 !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid > .is-style-card {
+		padding: 1.6rem 0 1.9rem !important;
+		border: 0 !important;
+		border-top: 1px solid var(--line) !important;
+		border-radius: 0 !important;
+		background: none !important;
+		box-shadow: none !important;
+		transform: none !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid > .is-style-card::after {
+		display: none !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .is-layout-grid > .is-style-card h3 {
+		font-size: 1.3rem;
+	}
+	.entry-content > section:has(> .meit-logos) > .wp-block-buttons {
+		margin-top: 1.75rem !important;
+	}
+	.entry-content > section:has(> .meit-logos) > p.eyebrow {
+		display: block !important;
+		justify-self: start !important;
+		margin: 3.5rem 0 0 !important;
+		text-align: left !important;
+	}
+	.entry-content > section:has(> .meit-logos) > .meit-logos {
+		justify-content: flex-start !important;
+	}
+}

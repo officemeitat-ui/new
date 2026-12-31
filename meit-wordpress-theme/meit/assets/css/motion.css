@@ -1,0 +1,1246 @@
+/*
+ * ME-IT Theme – Motion 2.0
+ * Grundgestaltung der neuen Elemente (funktioniert auch ohne JavaScript) und die Effekte,
+ * die nur mit <html class="fx"> laufen.
+ */
+
+/* ---------- Körnung (Film-Look) auf dunklen Flächen ---------- */
+
+.hero__bg::after,
+.cta-band::after,
+.is-style-section-dark::after,
+.is-style-switch-dark::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	pointer-events: none;
+	opacity: 0.07;
+	mix-blend-mode: overlay;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.cta-band::after,
+.is-style-section-dark::after,
+.is-style-switch-dark::after {
+	z-index: -1;
+}
+.is-style-switch-dark:not(.is-dark).has-tone::after {
+	opacity: 0;
+}
+
+/* ---------- Überschriften: Wörter aus der Maske ---------- */
+
+[data-split="wi"] .w {
+	display: inline-block;
+	padding: 0.06em 0 0.14em;
+	margin: -0.06em 0 -0.14em;
+	vertical-align: top;
+}
+[data-split="wi"] .wi {
+	display: inline-block;
+}
+html.fx [data-reveal="words"]:not([data-reveal="none"]) {
+	opacity: 1;
+	transform: none;
+	transition: none;
+}
+html.fx [data-reveal="words"] .w {
+	overflow: hidden;
+}
+html.fx [data-reveal="words"] .wi {
+	transform: translate3d(0, 110%, 0) rotate(4deg);
+	transform-origin: 0 100%;
+	transition: transform 1s var(--ease-expo);
+	transition-delay: calc(var(--i, 0) * 45ms);
+}
+html.fx [data-reveal="words"].is-visible .wi {
+	transform: none;
+}
+
+/* ---------- Bilder: Enthüllen mit Maske ---------- */
+
+html.fx [data-reveal="mask"]:not([data-reveal="none"]) {
+	opacity: 1;
+	transform: none;
+	clip-path: inset(18% 8% 18% 8% round 28px);
+	transition: clip-path 1.3s var(--ease-expo);
+	/* clip-path schneidet nur sichtbar ab: ohne overflow ragt das vergrößerte Bild am Handy über den Rand (seitlich wischbar) */
+	overflow: hidden;
+}
+html.fx [data-reveal="mask"] img {
+	transform: scale(1.18);
+	transition: transform 1.6s var(--ease-expo);
+}
+html.fx [data-reveal="mask"].is-visible {
+	clip-path: inset(0 0 0 0 round 0);
+}
+html.fx [data-reveal="mask"].is-visible img {
+	transform: none;
+}
+
+/* ---------- Bild-Bühne: Fotos mit Sucher-Ecken, Lichtlinie, Schweben und Neigung ----------
+   Der Rahmen (.meit-shot__stage > .meit-shot__frame) kommt aus main.js. Aufdecken wie bisher mit Maske,
+   nur sitzt die Maske jetzt am Rahmen, damit die Ecken außen sichtbar bleiben. */
+
+html.fx .meit-shot[data-reveal="mask"]:not([data-reveal="none"]) {
+	clip-path: none;
+	overflow: visible;
+}
+html.fx .meit-shot[data-reveal="mask"] .meit-shot__frame {
+	clip-path: inset(18% 8% 18% 8% round 28px);
+	transition: clip-path 1.3s var(--ease-expo);
+}
+html.fx .meit-shot[data-reveal="mask"].is-visible .meit-shot__frame {
+	clip-path: inset(0 0 0 0 round var(--radius));
+}
+.fx .meit-shot__stage {
+	/* schwebt beim Scrollen ein paar Pixel mit (motion.js setzt --shot-y) */
+	translate: 0 var(--shot-y, 0px);
+	transition: transform 0.7s var(--ease-expo), box-shadow 0.9s ease 0.5s;
+}
+.fx .meit-shot.is-shot-in .meit-shot__stage {
+	box-shadow: 0 30px 60px -30px rgba(10, 18, 32, 0.38);
+}
+/* Lichtlinie läuft einmal von oben nach unten über das Bild */
+.meit-shot__scan {
+	position: absolute;
+	top: 0;
+	right: 0;
+	left: 0;
+	height: 46%;
+	background: linear-gradient(180deg, rgba(95, 228, 242, 0) 0%, rgba(95, 228, 242, 0.2) 86%, rgba(255, 255, 255, 0.95) 98.5%, rgba(255, 255, 255, 0) 100%);
+	opacity: 0;
+	transform: translateY(-100%);
+	pointer-events: none;
+}
+.meit-shot.is-shot-in .meit-shot__scan {
+	animation: meit-shot-scan 1.35s 0.3s cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+@keyframes meit-shot-scan {
+	0% { opacity: 1; transform: translateY(-100%); }
+	96% { opacity: 1; }
+	100% { opacity: 0; transform: translateY(222%); }
+}
+/* Lichtreflex folgt der Maus */
+.meit-shot__glare {
+	position: absolute;
+	inset: 0;
+	background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 46%);
+	opacity: 0;
+	transition: opacity 0.35s ease;
+	pointer-events: none;
+}
+.meit-shot__stage.is-tilt .meit-shot__glare {
+	opacity: 1;
+}
+/* Sucher-Ecken außen um das Bild */
+.meit-shot__corners {
+	position: absolute;
+	inset: -9px;
+	pointer-events: none;
+}
+.meit-shot__corners i {
+	position: absolute;
+	width: 26px;
+	height: 26px;
+	border: 2px solid var(--cyan);
+	opacity: 0;
+	transition: opacity 0.5s ease 0.75s, transform 0.9s var(--ease-expo) 0.75s;
+}
+.meit-shot__corners i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: calc(var(--radius) + 9px); transform: translate(18px, 18px); }
+.meit-shot__corners i:nth-child(2) { top: 0; right: 0; border-bottom: 0; border-left: 0; border-top-right-radius: calc(var(--radius) + 9px); transform: translate(-18px, 18px); }
+.meit-shot__corners i:nth-child(3) { right: 0; bottom: 0; border-top: 0; border-left: 0; border-bottom-right-radius: calc(var(--radius) + 9px); transform: translate(-18px, -18px); }
+.meit-shot__corners i:nth-child(4) { bottom: 0; left: 0; border-top: 0; border-right: 0; border-bottom-left-radius: calc(var(--radius) + 9px); transform: translate(18px, -18px); }
+.meit-shot.is-shot-in .meit-shot__corners i {
+	opacity: 1;
+	transform: none;
+}
+@media (hover: hover) {
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i {
+		transition-delay: 0s;
+		transition-duration: 0.4s;
+	}
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(1) { transform: translate(-5px, -5px); }
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(2) { transform: translate(5px, -5px); }
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(3) { transform: translate(5px, 5px); }
+	.meit-shot.is-shot-in .meit-shot__stage:hover .meit-shot__corners i:nth-child(4) { transform: translate(-5px, 5px); }
+}
+@media (max-width: 35em) {
+	.meit-shot__corners { inset: -6px; }
+	.meit-shot__corners i { width: 20px; height: 20px; }
+}
+.alignfull.meit-shot .meit-shot__corners {
+	display: none;
+}
+/* Artikel-Karten: Lichtkante wischt beim Darüberfahren über das Bild */
+.post-card__media {
+	position: relative;
+}
+.fx .post-card__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(105deg, rgba(255, 255, 255, 0) 36%, rgba(255, 255, 255, 0.36) 50%, rgba(255, 255, 255, 0) 64%);
+	transform: translateX(-120%);
+	pointer-events: none;
+}
+@media (hover: hover) {
+	.fx .post-card:hover .post-card__media::after {
+		transform: translateX(120%);
+		transition: transform 0.95s var(--ease-expo);
+	}
+}
+
+/* ---------- Statement: Text füllt sich beim Scrollen ---------- */
+
+.is-style-statement-text,
+.meit-fill {
+	font-family: var(--font-display);
+	font-size: clamp(1.9rem, 4.6vw, 4.2rem) !important;
+	font-weight: 600;
+	line-height: 1.12;
+	letter-spacing: -0.035em;
+	text-wrap: pretty;
+}
+.is-style-statement-text em,
+.meit-fill em {
+	font-style: normal;
+	color: var(--cyan-dark);
+}
+.is-style-section-dark .is-style-statement-text em,
+.is-style-switch-dark .is-style-statement-text em {
+	color: var(--cyan-2);
+}
+/* Einblenden: Wort für Wort, einmalig beim Hineinscrollen (siehe motion.js) */
+.is-filling .fw {
+	opacity: 0.18;
+	transition: opacity 0.45s ease calc(var(--fi, 0) * 28ms);
+}
+.is-filling .fw.on {
+	opacity: 1;
+}
+/* Leuchtstift unter hervorgehobenen Wörtern zieht erst nach dem Einblenden durch */
+.is-filling:not(.is-filled) {
+	--mark-size: 0%;
+}
+
+/* ---------- Farbwechsel-Sektion (hell → dunkel beim Hineinscrollen) ---------- */
+
+.is-style-switch-dark {
+	position: relative;
+	isolation: isolate;
+	background: var(--ink);
+	color: #c3cddb;
+	padding-top: clamp(3rem, 9vw, 7.5rem) !important;
+	padding-bottom: clamp(3rem, 9vw, 7.5rem) !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+}
+.is-style-switch-dark :where(h1, h2, h3, h4, strong, b) {
+	color: #fff;
+}
+.is-style-switch-dark .eyebrow {
+	color: var(--cyan-2);
+}
+.fx .is-style-switch-dark.has-tone {
+	background: #fff;
+	color: var(--ink);
+	transition: background-color 0.8s var(--ease), color 0.8s var(--ease);
+}
+.fx .is-style-switch-dark.has-tone :where(h1, h2, h3, h4, strong, b) {
+	color: inherit;
+	transition: color 0.8s var(--ease);
+}
+.fx .is-style-switch-dark.has-tone .eyebrow {
+	color: var(--cyan-dark);
+	transition: color 0.8s var(--ease);
+}
+.fx .is-style-switch-dark.has-tone.is-dark {
+	background: var(--ink);
+	color: #fff;
+}
+.fx .is-style-switch-dark.has-tone.is-dark .eyebrow {
+	color: var(--cyan-2);
+}
+.fx .is-style-switch-dark.has-tone.is-dark .is-style-statement-text em,
+.fx .is-style-switch-dark.has-tone.is-dark .meit-fill em {
+	color: var(--cyan-2);
+}
+
+/* ---------- Laufschrift ----------
+   2.28.2: schlanker statt riesig (vorher bis 160 px Schrift, die Wörter waren an beiden Rändern abgeschnitten).
+   Jetzt passt jedes Wort ganz auf den Bildschirm, die Ränder blenden weich aus, getrennt wird mit dem ME-IT-Ring. */
+
+.is-style-ticker,
+.meit-ticker {
+	margin: 0 !important;
+	padding: clamp(1rem, 2.2vw, 1.7rem) 0;
+	font-family: var(--font-display);
+	font-size: clamp(1.6rem, 1rem + 2.4vw, 3.1rem) !important;
+	font-weight: 500;
+	line-height: 1.1;
+	letter-spacing: -0.025em;
+	color: var(--ink);
+	overflow: hidden;
+}
+.is-ticking {
+	white-space: nowrap;
+	/* weiche Ränder: Wörter gleiten herein und hinaus statt hart abgeschnitten zu werden */
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.meit-ticker__track {
+	display: inline-flex;
+	will-change: transform;
+}
+.meit-ticker__group {
+	display: inline-flex;
+	align-items: center;
+	flex: none;
+}
+.meit-ticker__item {
+	padding: 0 0.55em;
+}
+.meit-ticker__item:nth-child(4n + 3) {
+	color: var(--cyan-2, var(--cyan));
+}
+.is-style-section-dark .meit-ticker__item:nth-child(4n + 3),
+.is-style-switch-dark .meit-ticker__item:nth-child(4n + 3) {
+	color: var(--cyan-2, var(--cyan));
+}
+/* Trennzeichen: der Ring aus dem ME-IT-Logo */
+.meit-ticker__sep {
+	display: inline-flex;
+	flex: none;
+	width: 0.54em;
+	height: 0.54em;
+	color: var(--cyan);
+	transform: translateY(0.04em);
+	/* leichter Leuchtschein wie bei einem Einschaltknopf */
+	filter: drop-shadow(0 0 0.14em color-mix(in srgb, currentColor 55%, transparent));
+}
+.meit-ticker__sep svg {
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2.6;
+	stroke-linecap: round;
+}
+.is-style-section-dark .is-style-ticker,
+.is-style-section-dark .meit-ticker,
+.is-style-switch-dark .is-style-ticker {
+	color: #fff;
+}
+.alignfull.is-style-ticker,
+.alignfull.meit-ticker {
+	max-width: none;
+}
+@media (max-width: 35em) {
+	.is-ticking {
+		-webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+		mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+	}
+}
+
+/* ---------- Horizontal-Scroll (Desktop gepinnt, Handy zum Wischen) ---------- */
+
+.is-style-hscroll {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	gap: clamp(1rem, 2vw, 1.75rem);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: clamp(1rem, 4vw, 2rem);
+	scrollbar-width: none;
+	padding-inline: clamp(1rem, 4vw, 2rem) !important;
+	padding-bottom: 1rem;
+	-webkit-overflow-scrolling: touch;
+}
+.is-style-hscroll::-webkit-scrollbar {
+	display: none;
+}
+/* Mit JavaScript: bis main.js die Wischleiste (bzw. motion.js die gepinnte Reihe) gebaut hat, kein eigener
+   Scroll-Bereich. Sonst wertet Chrome den Umbau als große Layout-Verschiebung (CLS um 0,86), obwohl er weit
+   unterhalb des sichtbaren Bereichs passiert. Ohne JavaScript bleibt die Reihe wie oben zum Wischen. */
+.js .is-style-hscroll:not(.has-row):not(.is-pinned) {
+	overflow: clip;
+}
+.is-style-hscroll > *,
+.meit-hs__track > * {
+	flex: 0 0 min(84vw, 430px);
+	max-width: none !important;
+	margin: 0 !important;
+	scroll-snap-align: start;
+}
+.is-style-hscroll > .meit-hs-intro,
+.meit-hs__track > .meit-hs-intro {
+	flex-basis: min(84vw, 520px);
+}
+
+/* Handy und Tablet: Einleitung oben, Karten darunter zum Wischen (main.js) */
+.is-style-hscroll.has-row {
+	display: block !important;
+	overflow: visible;
+	padding-inline: 0 !important;
+	scroll-snap-type: none;
+}
+.is-style-hscroll.has-row > .meit-hs-intro {
+	max-width: 40rem !important;
+	margin: 0 0 clamp(1.5rem, 4vw, 2.25rem) !important;
+	padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.is-style-hscroll.has-row > .meit-hs__row {
+	max-width: none !important;
+	margin: 0 !important;
+}
+.meit-hs__row {
+	display: flex;
+	gap: clamp(1rem, 2vw, 1.75rem);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: clamp(1rem, 4vw, 2rem);
+	scrollbar-width: none;
+	padding: 0 clamp(1rem, 4vw, 2rem) 0.5rem;
+	-webkit-overflow-scrolling: touch;
+}
+.meit-hs__row::-webkit-scrollbar {
+	display: none;
+}
+.meit-hs__row > * {
+	flex: 0 0 min(78vw, 400px);
+	max-width: none !important;
+	margin: 0 !important;
+	scroll-snap-align: start;
+}
+.is-style-hscroll.has-row > .meit-hs__ui {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	max-width: none !important;
+	margin: 1rem 0 0 !important;
+	padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.is-style-hscroll.has-row > .meit-hs__ui[hidden] {
+	display: none;
+}
+.meit-hs__bar {
+	flex: 1;
+	height: 3px;
+	margin-right: 0.6rem;
+	overflow: hidden;
+	border-radius: 3px;
+	background: rgba(10, 18, 32, 0.1);
+}
+.meit-hs__bar i {
+	display: block;
+	width: calc(var(--hw, 0.3) * 100%);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--cyan);
+	transform: translateX(var(--hx, 0%));
+	transition: transform 0.12s linear;
+}
+.meit-hs__btn {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 2.75rem;
+	height: 2.75rem;
+	padding: 0;
+	border: 1px solid rgba(10, 18, 32, 0.16);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--ink);
+	cursor: pointer;
+	transition: background-color 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.meit-hs__btn:hover:not(:disabled) {
+	border-color: var(--cyan);
+	background: var(--cyan);
+	color: var(--ink);
+}
+.meit-hs__btn:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.is-style-section-dark .meit-hs__bar {
+	background: rgba(255, 255, 255, 0.14);
+}
+.is-style-section-dark .meit-hs__btn {
+	border-color: rgba(255, 255, 255, 0.22);
+	background: rgba(255, 255, 255, 0.06);
+	color: #fff;
+}
+.is-style-hscroll.is-pinned {
+	display: block !important;
+	overflow: visible;
+	padding: 0 !important;
+}
+.meit-hs__sticky {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+}
+.meit-hs__track {
+	display: flex;
+	gap: clamp(1.25rem, 2vw, 2rem);
+	align-items: stretch;
+	padding: calc(var(--header-space) + 1.5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
+	will-change: transform;
+}
+.meit-hs__track > * {
+	flex-basis: clamp(340px, 34vw, 520px);
+}
+.meit-hs__track > .meit-hs-intro {
+	flex-basis: clamp(360px, 36vw, 560px);
+}
+.is-pinned::after {
+	content: "";
+	position: absolute;
+	left: clamp(1.5rem, 5vw, 4rem);
+	right: clamp(1.5rem, 5vw, 4rem);
+	bottom: 2.2rem;
+	height: 2px;
+	background: linear-gradient(90deg, var(--cyan) calc(var(--hp, 0) * 100%), rgba(10, 18, 32, 0.1) 0);
+	pointer-events: none;
+}
+.is-style-hscroll.is-pinned {
+	position: relative;
+}
+.is-style-section-dark .is-pinned::after,
+.is-style-section-dark.is-pinned::after {
+	background: linear-gradient(90deg, var(--cyan) calc(var(--hp, 0) * 100%), rgba(255, 255, 255, 0.12) 0);
+}
+
+/* Karte im Horizontal-Scroll („Spotlight“) */
+.meit-spot {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	min-height: clamp(420px, 62vh, 620px);
+	padding: clamp(1.4rem, 3vw, 2.2rem) !important;
+	border-radius: var(--radius);
+	background: var(--ink);
+	color: #c3cddb;
+	overflow: hidden;
+	isolation: isolate;
+}
+.meit-spot > figure.wp-block-image,
+.meit-spot > .wp-block-image {
+	position: absolute !important;
+	inset: 0;
+	z-index: -2;
+	width: 100%;
+	height: 100%;
+	max-width: none !important;
+	margin: 0 !important;
+	border-radius: 0;
+}
+.meit-spot > figure img {
+	display: block;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none;
+	object-fit: cover;
+	border-radius: 0 !important;
+	transition: transform 1.2s var(--ease-expo);
+}
+.meit-spot:hover > figure img {
+	transform: scale(1.06);
+}
+.meit-spot::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, rgba(10, 18, 32, 0.08) 15%, rgba(10, 18, 32, 0.55) 45%, rgba(10, 18, 32, 0.94) 80%);
+}
+.meit-spot > :not(figure) {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	max-width: 32rem;
+}
+.meit-spot > .eyebrow {
+	margin: 0 0 0.4rem !important;
+	/* fast weiß mit Schatten: auf hellen Fotostellen lesbar */
+	color: #d9f7fa;
+	text-shadow: 0 1px 6px rgba(10, 18, 32, 0.7);
+}
+.meit-spot h3 {
+	margin: 0 0 0.6rem !important;
+	color: #fff;
+	font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+	line-height: 1.1;
+}
+.meit-spot p:not(.eyebrow) {
+	margin: 0 0 0.6rem !important;
+	color: #d5deea;
+}
+.meit-spot > :last-child {
+	margin-bottom: 0 !important;
+}
+.meit-spot a {
+	color: #fff;
+	font-weight: 600;
+	text-decoration: none;
+	border-bottom: 1px solid var(--cyan-2);
+}
+.meit-spot a:hover {
+	color: var(--cyan-2);
+}
+.meit-hs-intro {
+	flex-basis: min(84vw, 520px);
+}
+.is-style-hscroll.is-pinned {
+	display: block !important;
+	overflow: visible;
+	padding: 0 !important;
+}
+.meit-hs__sticky {
+	position: sticky;
+	top: 0;
+	height: 100vh;
+	height: 100svh;
+	display: flex;
+	align-items: center;
+	overflow: hidden;
+}
+.meit-hs__track {
+	display: flex;
+	gap: clamp(1.25rem, 2vw, 2rem);
+	align-items: stretch;
+	padding: calc(var(--header-space) + 1.5rem) clamp(1.5rem, 5vw, 4rem) 2rem;
+	will-change: transform;
+}
+.meit-hs__track > * {
+	flex-basis: clamp(340px, 34vw, 520px);
+}
+.meit-hs__track > .meit-hs-intro {
+	flex-basis: clamp(360px, 36vw, 560px);
+}
+.is-pinned::after {
+	content: "";
+	position: absolute;
+	left: clamp(1.5rem, 5vw, 4rem);
+	right: clamp(1.5rem, 5vw, 4rem);
+	bottom: 2.2rem;
+	height: 2px;
+	background: linear-gradient(90deg, var(--cyan) calc(var(--hp, 0) * 100%), rgba(10, 18, 32, 0.1) 0);
+	pointer-events: none;
+}
+.is-style-hscroll.is-pinned {
+	position: relative;
+}
+.is-style-section-dark .is-pinned::after,
+.is-style-section-dark.is-pinned::after {
+	background: linear-gradient(90deg, var(--cyan) calc(var(--hp, 0) * 100%), rgba(255, 255, 255, 0.12) 0);
+}
+
+/* Handy und Tablet hochkant: Einleitung läuft durch, die Karten bleiben stehen und fahren beim Scrollen nach links */
+.is-style-hscroll.is-pinned.is-schmal {
+	padding-top: clamp(3.5rem, 12vw, 5rem) !important;
+}
+.is-schmal.is-pinned::after {
+	display: none;
+}
+.is-schmal > .meit-hs-intro {
+	max-width: 40rem !important;
+	padding-inline: clamp(1rem, 4vw, 2rem);
+}
+.is-schmal > .meit-hs__lane {
+	max-width: none !important;
+	margin: 0 !important;
+}
+.is-schmal .meit-hs__sticky {
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: center;
+	touch-action: pan-y;
+}
+.is-schmal .meit-hs__track {
+	gap: 1rem;
+	padding: calc(var(--header-space) + 0.5rem) clamp(1rem, 4vw, 2rem) 1.25rem;
+}
+.is-schmal .meit-hs__track > * {
+	flex: 0 0 min(80vw, 400px);
+}
+.is-schmal .meit-hs__track > .meit-spot {
+	min-height: clamp(20rem, calc(100svh - var(--header-space) - 5rem), 38rem);
+}
+.is-schmal .meit-hs__sticky::after {
+	content: "";
+	flex: none;
+	width: calc(100% - 2 * clamp(1rem, 4vw, 2rem));
+	height: 3px;
+	margin: 0 clamp(1rem, 4vw, 2rem);
+	border-radius: 3px;
+	background: linear-gradient(90deg, var(--cyan) calc(8% + var(--hp, 0) * 92%), rgba(var(--tq-rgb, 0, 188, 212), 0.22) 0);
+}
+
+/* Karte im Horizontal-Scroll („Spotlight“) */
+.meit-spot {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: clamp(420px, 62vh, 620px);
+	border-radius: var(--radius);
+	background: var(--ink);
+	color: #c3cddb;
+	overflow: hidden;
+	isolation: isolate;
+}
+.meit-spot > .wp-block-image,
+.meit-spot > figure {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+	margin: 0 !important;
+}
+.meit-spot > figure img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 1.2s var(--ease-expo);
+}
+.meit-spot:hover > figure img {
+	transform: scale(1.06);
+}
+.meit-spot::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(180deg, rgba(10, 18, 32, 0.05) 20%, rgba(10, 18, 32, 0.92) 78%);
+}
+.meit-spot > :not(figure) {
+	position: relative;
+	margin-left: clamp(1.4rem, 3vw, 2.2rem) !important;
+	margin-right: clamp(1.4rem, 3vw, 2.2rem) !important;
+}
+.meit-spot > .eyebrow {
+	margin-top: auto !important;
+	/* fast weiß mit Schatten: auf hellen Fotostellen lesbar */
+	color: #d9f7fa;
+	text-shadow: 0 1px 6px rgba(10, 18, 32, 0.7);
+}
+.meit-spot h3 {
+	margin: 0.3rem 0 0.5rem !important;
+	color: #fff;
+	font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+	line-height: 1.1;
+}
+.meit-spot p:not(.eyebrow) {
+	margin-top: 0 !important;
+}
+.meit-spot > :last-child {
+	margin-bottom: clamp(1.4rem, 3vw, 2.2rem) !important;
+}
+.meit-spot a {
+	color: #fff;
+}
+.meit-hs-intro {
+	align-self: center;
+}
+.meit-hs-intro h2 {
+	font-size: clamp(2.2rem, 4.6vw, 4.2rem) !important;
+	line-height: 1;
+	letter-spacing: -0.04em;
+}
+
+/* ---------- Stapel-Karten ---------- */
+
+.is-style-stack {
+	display: grid;
+	gap: clamp(1.5rem, 4vh, 3rem);
+}
+.is-style-stack > * {
+	position: sticky;
+	top: calc(var(--header-space) + 1.5rem + var(--si, 0) * 18px);
+	margin: 0 !important;
+	transform-origin: 50% 0;
+	transform: scale(calc(1 - var(--sp, 0) * 0.06));
+	filter: brightness(calc(1 - var(--sp, 0) * 0.18));
+	will-change: transform;
+}
+.is-style-stack > .is-style-card,
+.is-style-stack > .meit-stack-card {
+	min-height: clamp(260px, 42vh, 420px);
+	box-shadow: 0 -10px 40px -20px rgba(10, 18, 32, 0.25), 0 30px 60px -30px rgba(10, 18, 32, 0.35);
+}
+.meit-stack-card {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-content: center;
+	padding: clamp(1.8rem, 4vw, 3.5rem) !important;
+	border-radius: var(--radius);
+	background: #fff;
+	border: 1px solid var(--line);
+}
+.meit-stack-card:nth-child(3n + 2) {
+	background: var(--mist);
+}
+.meit-stack-card:nth-child(3n) {
+	background: var(--ink);
+	color: #c3cddb;
+	border-color: transparent;
+}
+.meit-stack-card:nth-child(3n) :where(h2, h3, h4, strong) {
+	color: #fff;
+}
+.meit-stack-card__num {
+	margin: 0 0 1rem !important;
+	color: var(--cyan-dark);
+	font: 600 clamp(3rem, 7vw, 5.5rem)/1 var(--font-display);
+	letter-spacing: -0.05em;
+}
+.meit-stack-card:nth-child(3n) .meit-stack-card__num {
+	color: var(--cyan-2);
+}
+.meit-stack-card h3 {
+	margin: 0 0 0.6rem !important;
+	overflow-wrap: break-word;
+	font-size: clamp(1.6rem, 3vw, 2.6rem);
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+}
+.meit-stack-card p:last-child {
+	max-width: 40rem;
+	font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+}
+
+/* ---------- Riesige Kennzahlen ---------- */
+
+.meit-stats--giant .meit-stat__num,
+.meit-stats--giant .meit-stat .count-up {
+	font-size: clamp(3.6rem, 9vw, 8.5rem) !important;
+	font-weight: 600;
+	letter-spacing: -0.06em;
+	line-height: 0.9;
+}
+.meit-stats--giant {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)) !important;
+	row-gap: clamp(2rem, 4vw, 3rem) !important;
+	margin-top: clamp(2.5rem, 5vw, 4rem) !important;
+	margin-bottom: clamp(2.5rem, 5vw, 4rem) !important;
+}
+.meit-stats--giant .meit-stat {
+	padding-top: 1.6rem !important;
+}
+.meit-stats--giant .meit-stat p:last-child {
+	max-width: 18rem;
+}
+
+/* ---------- Leistungsliste groß ---------- */
+
+.meit-biglist {
+	border-top: 1px solid var(--line);
+	counter-reset: big;
+}
+.meit-biglist__row {
+	position: relative;
+	display: grid;
+	grid-template-columns: 4.2rem minmax(0, 1fr) minmax(0, 0.9fr) 3rem;
+	gap: clamp(0.8rem, 2vw, 2rem);
+	align-items: center;
+	padding: clamp(1.2rem, 2.6vw, 2rem) 0;
+	border-bottom: 1px solid var(--line);
+	color: var(--ink);
+	text-decoration: none;
+	transition: opacity 0.35s;
+}
+.meit-biglist__row::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 2px;
+	background: var(--cyan);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+	transition: transform 0.7s var(--ease-expo);
+}
+.meit-biglist__row:hover::before,
+.meit-biglist__row:focus-visible::before {
+	transform: scaleX(1);
+}
+.meit-biglist.is-hovering .meit-biglist__row:not(:hover) {
+	opacity: 0.35;
+}
+.meit-biglist__num {
+	color: var(--cyan-dark);
+	font: 600 0.95rem/1 var(--font-display);
+	letter-spacing: 0.08em;
+}
+.meit-biglist__title {
+	overflow-wrap: break-word;
+	font-family: var(--font-display);
+	font-size: clamp(1.6rem, 3.6vw, 3.2rem);
+	font-weight: 600;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+	transition: transform 0.6s var(--ease-expo), color 0.3s;
+}
+.meit-biglist__row:hover .meit-biglist__title {
+	transform: translateX(0.6rem);
+	color: var(--cyan-dark);
+}
+.meit-biglist__desc {
+	color: var(--slate);
+	font-size: 1rem;
+	line-height: 1.5;
+}
+.meit-biglist__arrow {
+	display: grid;
+	place-items: center;
+	justify-self: end;
+	width: 3rem;
+	height: 3rem;
+	border: 1px solid var(--line);
+	border-radius: 50%;
+	transition: background 0.3s, border-color 0.3s, transform 0.6s var(--ease-expo);
+}
+.meit-biglist__arrow .meit-svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	transform: rotate(-45deg);
+	transition: transform 0.6s var(--ease-expo);
+}
+.meit-biglist__row:hover .meit-biglist__arrow {
+	background: var(--cyan);
+	border-color: var(--cyan);
+}
+.meit-biglist__row:hover .meit-biglist__arrow .meit-svg {
+	transform: none;
+}
+.meit-biglist__thumb {
+	display: none;
+}
+.is-style-section-dark .meit-biglist,
+.is-style-section-dark .meit-biglist__row {
+	border-color: rgba(255, 255, 255, 0.1);
+	color: #fff;
+}
+.is-style-section-dark .meit-biglist__desc {
+	color: #9fb0c6;
+}
+.is-style-section-dark .meit-biglist__num {
+	color: var(--cyan-2);
+}
+.meit-biglist__preview {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 80;
+	width: clamp(240px, 22vw, 340px);
+	aspect-ratio: 4 / 3;
+	border-radius: 18px;
+	overflow: hidden;
+	pointer-events: none;
+	opacity: 0;
+	clip-path: inset(50% 50% 50% 50% round 18px);
+	transition: opacity 0.3s, clip-path 0.6s var(--ease-expo);
+	box-shadow: 0 30px 80px -30px rgba(10, 18, 32, 0.6);
+}
+.meit-biglist__preview.is-on {
+	opacity: 1;
+	clip-path: inset(0 0 0 0 round 18px);
+}
+.meit-biglist__preview img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+@media (max-width: 51.25em), (hover: none) {
+	.meit-biglist__row {
+		grid-template-columns: 4rem minmax(0, 1fr) 2.6rem;
+		grid-template-areas: "thumb title arrow" "thumb desc arrow";
+		row-gap: 0.25rem;
+		align-items: center;
+	}
+	.meit-biglist__num {
+		display: none;
+	}
+	.meit-biglist__thumb {
+		position: relative;
+		display: grid;
+		place-items: center;
+		grid-area: thumb;
+		width: 4rem;
+		aspect-ratio: 1;
+	}
+	.meit-biglist__thumb .meit-svg {
+		width: 1.6rem;
+		height: 1.6rem;
+	}
+	.meit-biglist__ring {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		fill: none;
+		stroke: var(--cyan);
+		stroke-width: 4;
+	}
+	.meit-biglist__title {
+		grid-area: title;
+		font-size: clamp(1.25rem, 5vw, 1.6rem);
+	}
+	.meit-biglist__desc {
+		grid-area: desc;
+		font-size: 0.9rem;
+	}
+	.meit-biglist__arrow {
+		grid-area: arrow;
+		width: 2.6rem;
+		height: 2.6rem;
+	}
+}
+
+/* ---------- Cursor-Begleiter ---------- */
+
+.meit-cursor {
+	position: fixed;
+	left: 0;
+	top: 0;
+	z-index: 9999;
+	pointer-events: none;
+	mix-blend-mode: difference;
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+.meit-cursor.is-on {
+	opacity: 1;
+}
+.meit-cursor.is-text {
+	opacity: 0;
+}
+.meit-cursor__ring {
+	position: absolute;
+	left: -18px;
+	top: -18px;
+	width: 36px;
+	height: 36px;
+	border: 1.5px solid #fff;
+	border-radius: 50%;
+	transition: transform 0.4s var(--ease-expo), background 0.3s, border-color 0.3s;
+}
+.meit-cursor.is-link .meit-cursor__ring {
+	transform: scale(1.6);
+	background: #fff;
+}
+.meit-cursor.is-down .meit-cursor__ring {
+	transform: scale(0.8);
+}
+.meit-cursor__label {
+	position: absolute;
+	left: 0;
+	top: 0;
+	transform: translate(-50%, -50%) scale(0.4);
+	opacity: 0;
+	color: #fff;
+	font: 600 0.78rem/1 var(--font-display);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	transition: transform 0.4s var(--ease-expo), opacity 0.2s;
+}
+.meit-cursor.is-label {
+	mix-blend-mode: normal;
+}
+.meit-cursor.is-label .meit-cursor__ring {
+	transform: scale(2.6);
+	background: var(--cyan);
+	border-color: var(--cyan);
+}
+.meit-cursor.is-label .meit-cursor__label {
+	opacity: 1;
+	color: var(--ink);
+	transform: translate(-50%, -50%) scale(1);
+}
+
+/* ---------- Magnetische Buttons ---------- */
+
+.fx .btn,
+.fx .wp-block-button__link,
+.fx .cta-band__circle,
+.fx [data-magnetic] {
+	transition-property: transform, background, color, border-color, box-shadow;
+	transition-duration: 0.45s;
+	transition-timing-function: var(--ease-expo);
+}
+.is-magnet {
+	transition-duration: 0.15s !important;
+}
+
+/* ---------- Knopf-Beschriftung rollt (zweite Zeile = Textschatten) ---------- */
+
+.fx .roll {
+	display: inline-block;
+	overflow: hidden;
+	height: 1.6em;
+	margin-block: -0.3em;
+	line-height: 1.6em;
+	white-space: nowrap;
+	vertical-align: top;
+}
+.fx .roll__in {
+	display: block;
+	text-shadow: 0 1.6em currentColor;
+	transition: translate 0.55s var(--ease-expo);
+}
+.fx a:hover .roll__in,
+.fx a:focus-visible .roll__in {
+	translate: 0 -1.6em;
+}
+
+/* ---------- Klickbare Karten neigen sich zur Maus ---------- */
+
+.fx .is-tilt {
+	transition-duration: 0.2s !important;
+	will-change: transform;
+}
+
+/* ---------- Leuchtende Karten: Lichtkante folgt der Maus über das Raster ---------- */
+/* --gx/--gy setzt motion.js je Karte (Abstand zum Zeiger); nur am Computer und mit Effekten.
+   Bei Karten wird der vorhandene Lichtkegel (::after aus content.css) zur Lichtkante mit sanfter
+   Füllung: Maske = Rand voll, Innenfläche zu knapp einem Fünftel. ::before bleibt frei (Symbol-Kachel). */
+
+.fx .meit-glow > :is(.is-style-card, .is-style-card-glass)::after,
+.fx .meit-glow > .post-card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	padding: 1.5px;
+	border-radius: inherit;
+	background: radial-gradient(300px circle at var(--gx, -999px) var(--gy, -999px), rgba(0, 151, 167, 0.8), rgba(0, 188, 212, 0.28) 40%, transparent 70%);
+	-webkit-mask: linear-gradient(rgba(0, 0, 0, 0.82) 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask-composite: exclude;
+	opacity: 0;
+	transition: opacity 0.45s;
+	pointer-events: none;
+}
+/* Beitragskarten: Lichtkante über dem Bild, ohne Füllung */
+.fx .meit-glow > .post-card::after {
+	z-index: 3;
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+}
+.fx .meit-glow.is-glowing > :is(.is-style-card, .is-style-card-glass, .post-card)::after {
+	opacity: 1;
+}
+.fx .is-style-section-dark .meit-glow > :is(.is-style-card, .is-style-card-glass, .post-card)::after,
+.fx .meit-glow > .is-style-card-glass::after {
+	background: radial-gradient(300px circle at var(--gx, -999px) var(--gy, -999px), rgba(95, 228, 242, 0.85), rgba(0, 188, 212, 0.3) 40%, transparent 70%);
+}
+
+/* ---------- Fußzeile als Vorhang ---------- */
+
+body.has-footer-reveal .site-main,
+body.has-footer-reveal .cta-band {
+	position: relative;
+	z-index: 1;
+}
+body.has-footer-reveal .site-main {
+	background: #fff;
+}
+body.has-footer-reveal .cta-band {
+	border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+	box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
+}
+/* Seiten ohne Kontaktband (Rechtstexte, Kontakt, Aktionsseiten): der Inhalt hebt sich selbst wie eine Karte ab */
+body.has-footer-reveal:not(:has(.cta-band)) .site-main {
+	overflow: clip;
+	border-radius: 0 0 clamp(24px, 4vw, 48px) clamp(24px, 4vw, 48px);
+	box-shadow: 0 40px 70px -40px rgba(10, 18, 32, 0.38);
+}
+body.has-footer-reveal .site-footer {
+	position: sticky;
+	bottom: 0;
+	z-index: 0;
+}
+
+/* ---------- Keyframes ---------- */
+
+@keyframes meit-word-in {
+	from {
+		transform: translate3d(0, 110%, 0) rotate(5deg);
+	}
+	to {
+		transform: none;
+	}
+}
+
+
+/* ---------- Druck ---------- */
+
+@media print {
+	.meit-cursor,
+	.meit-biglist__preview,
+	.hero__canvas {
+		display: none !important;
+	}
+}
+
+/* ---------- Laufschrift-Band ---------- */
+
+.meit-ticker-band {
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding: 0 !important;
+	border-top: 1px solid var(--line);
+	border-bottom: 1px solid var(--line);
+	background: #fff;
+	overflow: hidden;
+}
+.meit-ticker-band > .is-style-ticker {
+	max-width: none !important;
+}
+.meit-ticker-band--dark {
+	border-color: rgba(255, 255, 255, 0.08);
+	background: var(--ink);
+}
+.meit-ticker-band--dark .is-style-ticker {
+	color: #fff;
+}
+.meit-ticker-band--dark .meit-ticker__item:nth-child(4n + 3) {
+	color: var(--cyan-2, var(--cyan));
+}
+/* Statement-Notiz und Buttons */
+.meit-statement-inner .wp-block-buttons {
+	margin-top: clamp(1.8rem, 4vw, 2.8rem) !important;
+}
+.fx .is-style-switch-dark.has-tone:not(.is-dark) .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: var(--ink);
+	border-color: rgba(10, 18, 32, 0.3);
+}
+.is-style-switch-dark .wp-block-button.is-style-outline > .wp-block-button__link,
+.fx .is-style-switch-dark.has-tone.is-dark .wp-block-button.is-style-outline > .wp-block-button__link {
+	color: #fff;
+	border-color: rgba(255, 255, 255, 0.35);
+}
+/* Statement-Notiz */
+.meit-statement-note {
+	max-width: 40rem;
+	margin-top: 1.6rem !important;
+}
+
+/* ---------- Ohne Bewegung / ohne JavaScript: Laufschrift als ruhige Zeile ---------- */
+
+.is-style-ticker:not(.is-ticking),
+.meit-ticker:not(.is-ticking) {
+	font-size: clamp(1.6rem, 1rem + 2.4vw, 3.1rem) !important; /* gleich groß wie die laufende Fassung: kein Springen beim Start */
+	white-space: nowrap;
+	-webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+	mask-image: linear-gradient(90deg, #000 70%, transparent);
+	padding-inline: clamp(1rem, 4vw, 2rem);
+}

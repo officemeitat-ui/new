@@ -1,0 +1,392 @@
+{
+ "michael": {
+  "file": "michael-esterbauer-it-betreuung-hallein.webp",
+  "alt": "Michael Esterbauer, Gründer und Techniker von ME-IT in Hallein, im Porträt",
+  "title": "Michael Esterbauer – ME-IT Hallein",
+  "symbolbild": false,
+  "width": 900,
+  "height": 1274
+ },
+ "logo-stangl": {
+  "file": "referenz-stangl-logo.webp",
+  "alt": "Logo von Stangl – Referenzkunde von ME-IT",
+  "title": "Referenz: Stangl",
+  "symbolbild": false,
+  "width": 600,
+  "height": 318
+ },
+ "logo-cleanos": {
+  "file": "referenz-cleanos-gebaeudereinigung-logo.webp",
+  "alt": "Logo von Cleanos Gebäudereinigung und Facility Service – Referenzkunde von ME-IT",
+  "title": "Referenz: Cleanos",
+  "symbolbild": false,
+  "width": 600,
+  "height": 414
+ },
+ "hero-services": {
+  "file": "it-dienstleistungen-unternehmen-salzburg.webp",
+  "alt": "Büro mit Serverschränken, Bildschirmen und Netzwerktechnik (Symbolbild)",
+  "title": "IT-Dienstleistungen für Unternehmen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 740
+ },
+ "hero-ordination": {
+  "file": "it-fuer-arztpraxen-ordinationen-salzburg.webp",
+  "alt": "Behandlungsraum einer Arztpraxis mit eingeblendeten IT-Symbolen (Symbolbild)",
+  "title": "IT für Arztpraxen und Ordinationen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 545
+ },
+ "hero-neugruender": {
+  "file": "it-fuer-neugruender-start-ups-salzburg.webp",
+  "alt": "Zwei Gründer besprechen am Laptop die IT für ihr neues Unternehmen (Symbolbild)",
+  "title": "IT für Neugründer",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-server": {
+  "file": "windows-server-microsoft-365-betreuung.webp",
+  "alt": "Server-Hardware mit Symbolen der Microsoft-365-Dienste (Symbolbild)",
+  "title": "Windows Server und Microsoft 365",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "hero-netzwerk": {
+  "file": "netzwerk-wlan-unternehmen-salzburg.webp",
+  "alt": "WLAN-Access-Point an der Decke eines Büros mit Netzwerkschränken (Symbolbild)",
+  "title": "Netzwerk und WLAN für Unternehmen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-virtualisierung": {
+  "file": "servervirtualisierung-hyper-v.webp",
+  "alt": "Server mit symbolisch dargestellten virtuellen Maschinen (Symbolbild)",
+  "title": "Servervirtualisierung",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 900
+ },
+ "hero-drucker": {
+  "file": "drucker-plotter-service-hallein.webp",
+  "alt": "Multifunktionsdrucker und Großformat-Plotter in einem Büro (Symbolbild)",
+  "title": "Drucker- und Plotter-Service",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-firewall-schrank": {
+  "file": "firewall-serverschrank-buero.webp",
+  "alt": "Firewall und Server in einem Serverschrank, daneben ein Büro (Symbolbild)",
+  "title": "Firewall und IT-Sicherheit",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hero-backup": {
+  "file": "cloud-backup-disaster-recovery-unternehmen.webp",
+  "alt": "NAS-Speicher im Serverraum mit symbolischer Cloud-Sicherung (Symbolbild)",
+  "title": "Cloud Backup und Disaster Recovery",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 711
+ },
+ "hero-voip": {
+  "file": "voip-telefonanlage-unternehmen.webp",
+  "alt": "VoIP-Tischtelefone und Netzwerk-Switch auf einem Bürotisch (Symbolbild)",
+  "title": "VoIP und Video-Kommunikation",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "hero-privat": {
+  "file": "pc-hilfe-privatkunden-hallein.webp",
+  "alt": "Ein junger Mann erklärt einer älteren Frau etwas am Laptop",
+  "title": "IT-Hilfe für Privatkunden",
+  "symbolbild": false,
+  "width": 1366,
+  "height": 768
+ },
+ "hero-pc": {
+  "file": "pc-laptop-reparatur-hallein.webp",
+  "alt": "Geöffneter PC und Laptop mit Werkzeug auf einem Arbeitstisch (Symbolbild)",
+  "title": "PC- und Laptop-Service",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 854
+ },
+ "hero-wlan-heim": {
+  "file": "wlan-heimnetzwerk-einrichten.webp",
+  "alt": "WLAN-Router neben Laptop und Smartphone auf einem Schreibtisch zuhause",
+  "title": "WLAN und Heimnetzwerk",
+  "symbolbild": false,
+  "width": 1366,
+  "height": 768
+ },
+ "hero-backup-privat": {
+  "file": "datensicherung-privat-backup.webp",
+  "alt": "Laptop mit externer Festplatte und Schutzschild-Symbol (Symbolbild)",
+  "title": "Backup und Datensicherheit",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "hero-video": {
+  "file": "videoueberwachung-zuhause-hallein.webp",
+  "alt": "Überwachungskamera an einem Wohnhaus in der Abenddämmerung, daneben ein Tablet mit Live-Bild (Symbolbild)",
+  "title": "Videoüberwachung zuhause",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 900
+ },
+ "ordination-schema": {
+  "file": "schema-praxis-it-netzwerk-firewall-backup.webp",
+  "alt": "Schema einer betreuten Praxis-IT: Internet über Firewall, getrenntes Praxisnetz und Patienten-WLAN, e-card/GIN-Zugang, Anmeldung, Behandlungsräume, Röntgen und Geräte, Server sowie Sicherung im Haus und außer Haus",
+  "title": "Schema: sichere Praxis-IT",
+  "symbolbild": false,
+  "width": 1536,
+  "height": 1024
+ },
+ "ordination-entlastung": {
+  "file": "praxis-it-ansprechpartner-aufgaben.webp",
+  "alt": "Übersicht der Aufgaben, die ME-IT für Ordinationen koordiniert: Internet und Provider, Telefonie, e-card- und GIN-Zugang, Software und Wartungsverträge, Hardware, Domains und E-Mail",
+  "title": "Ein Ansprechpartner für die Praxis-IT",
+  "symbolbild": false,
+  "width": 1536,
+  "height": 1024
+ },
+ "firewall-geraet": {
+  "file": "firewall-geraet-buero.webp",
+  "alt": "Schwarze Firewall mit zwei Antennen auf einem Bürotisch (Symbolbild)",
+  "title": "Firewall im Büro",
+  "symbolbild": true,
+  "width": 1254,
+  "height": 1254
+ },
+ "monitoring": {
+  "file": "it-monitoring-dashboard.webp",
+  "alt": "Mehrere Monitore mit Dashboards zur Überwachung von Servern und Netzwerk (Symbolbild)",
+  "title": "IT-Monitoring",
+  "symbolbild": true,
+  "width": 1254,
+  "height": 1254
+ },
+ "hyperv": {
+  "file": "hyper-v-virtuelle-maschinen-uebersicht.webp",
+  "alt": "Schematische Hyper-V-Übersicht mit mehreren virtuellen Maschinen und Auslastungsanzeigen (Symbolbild)",
+  "title": "Hyper-V Übersicht",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "backup-server-nas": {
+  "file": "backup-server-nas-speicher.webp",
+  "alt": "Server im Serverschrank, daneben NAS-Speicher und Festplatten (Symbolbild)",
+  "title": "Backup mit Server und NAS",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "drucker-geraete": {
+  "file": "multifunktionsdrucker-buero.webp",
+  "alt": "Zwei Multifunktionsdrucker in einem Büro, an einem wird gerade gearbeitet",
+  "title": "Multifunktionsdrucker",
+  "symbolbild": false,
+  "width": 1366,
+  "height": 768
+ },
+ "server-techniker": {
+  "file": "techniker-serverschrank.webp",
+  "alt": "Techniker arbeitet an einem Serverschrank (Symbolbild)",
+  "title": "Serverbetreuung",
+  "symbolbild": false,
+  "width": 1500,
+  "height": 1200
+ },
+ "m365-laptop": {
+  "file": "microsoft-365-apps-laptop.webp",
+  "alt": "Laptop mit den Microsoft-365-Apps auf einem Bürotisch (Symbolbild)",
+  "title": "Microsoft 365",
+  "symbolbild": true,
+  "width": 1045,
+  "height": 799
+ },
+ "voip-telefon": {
+  "file": "voip-tischtelefon-waehlen.webp",
+  "alt": "Finger wählt eine Nummer auf einem VoIP-Tischtelefon",
+  "title": "VoIP-Tischtelefon",
+  "symbolbild": false,
+  "width": 1500,
+  "height": 1200
+ },
+ "video-app": {
+  "file": "videoueberwachung-live-bild-smartphone.webp",
+  "alt": "Laptop und Smartphone zeigen Live-Bilder mehrerer Überwachungskameras",
+  "title": "Live-Bild der Kameras am Handy",
+  "symbolbild": false,
+  "width": 1366,
+  "height": 768
+ },
+ "backup-privat-cloud": {
+  "file": "cloud-backup-privat-laptop.webp",
+  "alt": "Laptop auf einem Schreibtisch, darüber ein Cloud-Symbol mit Schloss (Symbolbild)",
+  "title": "Cloud-Backup für zuhause",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "startup-notizbuch": {
+  "file": "it-startpaket-gruender.webp",
+  "alt": "Notizbuch mit der Aufschrift „Startup Business“ und ME-IT-Logo neben Smartphone und Kaffee",
+  "title": "IT-Startpaket für Gründer",
+  "symbolbild": false,
+  "width": 990,
+  "height": 768
+ },
+ "netzwerk-switch": {
+  "file": "wlan-access-points-netzwerk-switch.webp",
+  "alt": "Zwei WLAN-Access-Points vor einem Netzwerk-Switch im Serverraum (Symbolbild)",
+  "title": "Access Points und Switch",
+  "symbolbild": true,
+  "width": 1415,
+  "height": 1024
+ },
+ "hero-hardware": {
+  "file": "hardware-verkauf-pc-laptop-server-hallein.webp",
+  "alt": "Arbeitsplatz-PCs, Laptop, Monitor, Netzwerk-Switch, IP-Telefon und WLAN-Access-Point vor einem Serverraum (Symbolbild)",
+  "title": "Hardware-Verkauf",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 800
+ },
+ "hardware-geraete": {
+  "file": "hardware-monitor-tower-pc-nas-switch.webp",
+  "alt": "Monitor, Tower-PCs, Laptop, NAS-Speicher, Netzwerk-Switch und WLAN-Access-Point auf einem Bürotisch (Symbolbild)",
+  "title": "Hardware für Büro und Homeoffice",
+  "symbolbild": true,
+  "width": 1100,
+  "height": 690
+ },
+ "hero-risikoanalyse": {
+  "file": "it-risikoanalyse-unternehmen-salzburg.webp",
+  "alt": "Laptop und Tablet vor einer eingeblendeten Risikomatrix mit Schutzempfehlungen (Symbolbild)",
+  "title": "IT-Risikoanalyse für Unternehmen",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 835
+ },
+ "risikoanalyse-matrix": {
+  "file": "it-risikoanalyse-risikomatrix.webp",
+  "alt": "Risikomatrix von niedrig bis kritisch mit Symbolen für Netzwerk, Server, Konten und Cloud (Symbolbild)",
+  "title": "Risikomatrix der IT-Risikoanalyse",
+  "symbolbild": true,
+  "width": 1100,
+  "height": 826
+ },
+ "server-storage": {
+  "file": "server-storage-nas-serverschrank.webp",
+  "alt": "Geöffneter Server im Serverschrank, daneben NAS-Speicher und Festplatten (Symbolbild)",
+  "title": "Server und Speicher",
+  "symbolbild": true,
+  "width": 1400,
+  "height": 823
+ },
+ "ratgeber-phishing": {
+  "file": "phishing-e-mails-erkennen.webp",
+  "alt": "Hände tippen auf ein Smartphone, aus dem zahlreiche E-Mail-Symbole strömen (Symbolbild)",
+  "title": "Phishing-E-Mails erkennen",
+  "symbolbild": true,
+  "width": 861,
+  "height": 657
+ },
+ "ratgeber-m365": {
+  "file": "microsoft-365-absichern-laptop-schloss.webp",
+  "alt": "Laptop mit Schloss-Symbol auf dem Bildschirm, daneben ein Vorhängeschloss, im Hintergrund ein Serverraum (Symbolbild)",
+  "title": "Microsoft 365 absichern",
+  "symbolbild": true,
+  "width": 1536,
+  "height": 1024
+ },
+ "ratgeber-2fa": {
+  "alt": "Zwei-Faktor-Anmeldung mit Zahlenabgleich: Die Anmeldeseite zeigt die Zahl 42, das Handy fragt in der Authenticator-App nach genau dieser Zahl; daneben Passkey und FIDO2-Sicherheitsschlüssel (Grafik)",
+  "file": "zwei-faktor-anmeldung-zahlenabgleich.webp",
+  "height": 1000,
+  "symbolbild": false,
+  "title": "Zwei-Faktor-Anmeldung mit Zahlenabgleich",
+  "width": 1600,
+  "grafik": true,
+  "karte": [
+   48,
+   22.3,
+   52
+  ]
+ },
+ "ratgeber-offboarding": {
+  "file": "it-offboarding-zugaenge-sperren.webp",
+  "alt": "Laptop mit Schild-Symbol und Vorhängeschloss auf einem hellen Schreibtisch, links Serverschränke (Symbolbild)",
+  "title": "IT-Offboarding: Zugänge sperren",
+  "symbolbild": true,
+  "width": 1600,
+  "height": 899
+ },
+ "ratgeber-windows10": {
+  "file": "windows-10-support-ende-optionen.webp",
+  "alt": "Windows 10 nach dem Support-Ende: Zeitleiste vom 14. Oktober 2025 bis zum Ende der Zusatz-Updates für Privatgeräte am 12. Oktober 2027, daneben die drei Möglichkeiten Windows 11, ESU und neues Gerät (Grafik)",
+  "title": "Windows 10 nach dem Support-Ende",
+  "symbolbild": false,
+  "width": 1600,
+  "height": 1000,
+  "grafik": true,
+  "karte": [
+   41.5,
+   17,
+   58.5
+  ]
+ },
+ "ratgeber-ceo-fraud": {
+  "file": "ceo-fraud-rechnungsbetrug-rueckruf.webp",
+  "alt": "Gefälschte E-Mail der Geschäftsführung mit Zeitdruck und neuer IBAN, daneben ein Handy mit dem Hinweis „Erst anrufen, dann zahlen“ und das Vier-Augen-Prinzip (Grafik)",
+  "title": "CEO-Fraud und Rechnungsbetrug erkennen",
+  "symbolbild": false,
+  "width": 1600,
+  "height": 1000,
+  "grafik": true,
+  "karte": [
+   41.2,
+   15.7,
+   58
+  ]
+ },
+ "ratgeber-windows-server-2016": {
+  "file": "windows-server-2016-support-ende-optionen.webp",
+  "alt": "Windows Server 2016: Zeitleiste von Oktober 2016 über das Support-Ende am 12. Jänner 2027 bis zum Ende der Zusatz-Updates im Jänner 2030, daneben die vier Möglichkeiten Upgrade, neuer Server, Cloud und ESU (Grafik)",
+  "title": "Windows Server 2016: Support-Ende und Möglichkeiten",
+  "symbolbild": false,
+  "width": 1600,
+  "height": 1000,
+  "grafik": true,
+  "karte": [
+   41.5,
+   16.7,
+   58.5
+  ]
+ },
+ "ratgeber-it-jahrescheck": {
+  "file": "it-jahrescheck-checkliste-10-punkte.webp",
+  "alt": "IT-Jahrescheck: Checkliste mit zehn Punkten von Geräten und Updates über Datensicherung und Benutzerkonten bis zum Wissen im Team, sieben davon abgehakt; daneben vier Aufgaben wie Backup zurückspielen und Notfallblatt ausdrucken (Grafik)",
+  "title": "IT-Jahrescheck: Checkliste in zehn Punkten",
+  "symbolbild": false,
+  "width": 1600,
+  "height": 1000,
+  "grafik": true,
+  "karte": [
+   41.5,
+   18,
+   58.5
+  ]
+ }
+}

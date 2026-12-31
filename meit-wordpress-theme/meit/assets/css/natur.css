@@ -1,0 +1,244 @@
+/*
+ * ME-IT – Optik „Natürlich“ (Standard seit 2.41.0; Customizer → „ME-IT SEO & Effekte“ → „Optik“).
+ *
+ * Nimmt Merkmale heraus, an denen man Baukasten- und KI-Webseiten oft erkennt. Inhalte, Bilder,
+ * Farben und Bewegung bleiben, wie sie sind:
+ * - Überschriften in Libre Franklin statt Space Grotesk (Space Grotesk mit Inter ist bei generierten
+ *   Seiten die häufigste Paarung). Fließtext bleibt Inter.
+ * - Dachzeilen und kleine Beschriftungen in normaler Schreibweise statt gesperrter Großbuchstaben.
+ * - Knöpfe mit kleinen Ecken statt Pillenform, Karten weniger rund.
+ * - Symbole als schlichte Linienzeichnung statt in gefärbten Kacheln.
+ * - Keine Rasterlinien im Hintergrund.
+ * Alle Effekte (Bewegung, Leuchten beim Darüberfahren, Kippen der Symbole) bleiben.
+ *
+ * Alle Regeln hängen an .meit-natur (Klasse am <body>). Im Block-Editor wird .meit-natur durch
+ * .editor-styles-wrapper ersetzt.
+ */
+
+.meit-natur {
+	--font-display: "Libre Franklin", "Inter", system-ui, sans-serif;
+	--wp--preset--font-family--display: "Libre Franklin", "Inter", system-ui, sans-serif;
+	--radius: 10px;
+	--radius-sm: 6px;
+	--natur-mark: #00727d;
+}
+html[data-scheme="dark"] body.meit-natur,
+.meit-natur :is(.is-style-section-dark, .is-style-switch-dark) {
+	--natur-mark: #5fd3df;
+}
+
+/* ---------- Überschriften: ruhiger gesetzt ---------- */
+
+.meit-natur :is(h1, h2, h3, h4, .hero__title, .cta-band__title) {
+	letter-spacing: -0.01em;
+}
+/* Halbfett statt 650: Libre Franklin wirkt sonst schwer. Bewusst schwach gewichtet, damit
+   Überschriften mit eigener Stärke (700 und mehr) so bleiben, wie sie sind. */
+:where(.meit-natur) :is(h1, h2, h3, h4) {
+	font-weight: 600;
+}
+
+/* ---------- Dachzeilen und Beschriftungen: normale Schreibweise ---------- */
+
+.meit-natur :is(
+	.eyebrow,
+	.hero__kicker,
+	.meit-answer__label,
+	.meit-brandbox .meit-brandbox__sub,
+	.meit-ask__label,
+	.meit-check-tool__eyebrow,
+	.meit-ausfall__eyebrow,
+	.meit-phish__eyebrow,
+	.meit-pw__eyebrow,
+	.meit-nis2__eyebrow,
+	.meit-mc__eyebrow,
+	.meit-lc__eyebrow,
+	.meit-cw__eyebrow,
+	.meit-bk__eyebrow,
+	.meit-cyb__eyebrow,
+	.meit-pf__eyebrow
+) {
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font-size: 0.95rem !important;
+	font-weight: 600 !important;
+}
+.meit-natur :is(
+	.cta-fact__label,
+	.meit-tools__meta,
+	.post-card__cat,
+	.article-author .article-author__label,
+	.article__toc summary,
+	.menu-heading,
+	.search-term__kicker,
+	.meit-search__group,
+	.meit-term-pop__kicker,
+	.meit-cyb__plabel,
+	.meit-ausfall .meit-ausfall__label
+) {
+	text-transform: none !important;
+	letter-spacing: 0 !important;
+	font-size: 0.86rem !important;
+	font-weight: 600 !important;
+}
+
+/* Seitenkopf-Dachzeile: kein Abzeichen mit Leuchtpunkt, einfach eine Zeile über dem Titel. */
+.meit-natur .hero__kicker {
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+.meit-natur .hero__kicker .pulse-dot {
+	display: none;
+}
+
+/* ---------- Knöpfe: kleine Ecken statt Pillenform ---------- */
+
+.meit-natur :is(
+	.btn,
+	.wp-block-button__link,
+	.wp-element-button,
+	.entry-content input[type="submit"],
+	.wpcf7-submit,
+	.site-header__phone,
+	.site-nav .menu > li > .menu-link,
+	.site-nav .menu > .menu-cta > .menu-link,
+	.hero-check__a span,
+	.hero-check__next,
+	.hero-check__back,
+	.hero-check__again,
+	.meit-check-tool__back,
+	.meit-check-tool__next,
+	.meit-check-tool__restart,
+	.quick-contact__item,
+	.post-topics a,
+	.nav-links .page-numbers,
+	.meit-tabs__list,
+	.meit-tabs__tab,
+	/* Knöpfe und Auswahl-Felder in den Selbsttests und Abschnitten */
+	.meit-anfrage__urgent-links .meit-anfrage__call,
+	.meit-cyb__btn,
+	.meit-wort__next,
+	.meit-pf-offer__btn,
+	.meit-pf__chip,
+	.meit-phish__next,
+	.meit-pw__btn,
+	.meit-nis2__next,
+	.meit-mc__copy,
+	.meit-lc__opt,
+	.meit-cw__chip,
+	.meit-cw__chip span,
+	.meit-bk__chip span,
+	.meit-ausfall__chip span,
+	.meit-sch__tab
+) {
+	border-radius: 6px;
+}
+.meit-natur .meit-tabs__list {
+	border-radius: 8px;
+}
+
+/* ---------- Symbole: Linienzeichnung ohne Kachel ---------- */
+
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+	.meit-natur [class*="meit-icon-"]::before {
+		width: 2.1rem;
+		height: 2.1rem;
+		border-radius: 0;
+		background-image: linear-gradient(var(--natur-mark), var(--natur-mark));
+		-webkit-mask: var(--icon) center / contain no-repeat;
+		mask: var(--icon) center / contain no-repeat;
+	}
+}
+
+/* ---------- Hintergrund: keine Rasterlinien ---------- */
+
+.meit-natur .hero__grid {
+	display: none;
+}
+.meit-natur .is-style-section-dark::before {
+	background-image: none;
+}
+.fx .meit-natur .meit-zoom-statement .zoom-stage::after {
+	background-image: none;
+}
+
+/* ==========================================================================
+   Charakter (seit 2.45.0): weniger Vorlagen-Glanz, mehr Handschrift
+   ========================================================================== */
+
+.meit-natur {
+	--font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, "Liberation Mono", monospace;
+	/* Karten heben sich beim Darüberfahren mit kürzerem, klarerem Schatten statt weichem Schleier */
+	--shadow-lift: 0 14px 28px -16px rgba(10, 18, 32, 0.28), 0 2px 4px rgba(10, 18, 32, 0.04);
+}
+
+/* ---------- Nummern: ruhige Ziffern statt Farbverlauf ---------- */
+
+/* Ablauf-Schritte (01, 02, …) und Leistungsliste: gleich breite Ziffern wie auf einem Typenschild */
+.meit-natur .meit-steps > .is-style-card::before,
+.meit-natur.meit-light .is-style-section-dark .meit-steps > .is-style-card::before {
+	top: 1.35rem;
+	font-family: var(--font-mono);
+	font-size: 0.95rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+	background: none;
+	color: var(--natur-mark);
+}
+.meit-natur .meit-steps > .is-style-card {
+	padding-top: 3rem !important;
+}
+.meit-natur .meit-biglist__num {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	letter-spacing: 0.04em;
+}
+
+/* ---------- Symbol-Kachel im Seitenkopf: flach statt Glanz-App-Symbol ---------- */
+
+.meit-natur .hero__icon-tile {
+	width: clamp(7rem, 13vw, 10rem);
+	border-radius: 14px;
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.06);
+}
+.meit-natur .hero__icon-tile .meit-svg {
+	width: 46%;
+	height: 46%;
+	stroke-width: 1.3;
+	filter: none;
+}
+.meit-natur .hero__icon-orbit {
+	display: none;
+}
+/* Mit Bild im Seitenkopf erzählt das Bild genug: keine Kachel davor (eigene Fotos haben ohnehin keine). */
+.meit-natur .hero.has-image .hero__icon-tile {
+	display: none;
+}
+.meit-natur.meit-light .hero__icon-tile {
+	border-color: var(--line-tq);
+	background: rgba(255, 255, 255, 0.94);
+	box-shadow: 0 1px 2px rgba(10, 18, 32, 0.06), 0 12px 28px -18px rgba(10, 18, 32, 0.25);
+}
+
+/* ---------- Flächen: ruhiger, ohne Leuchtwolken ---------- */
+
+/* Zarte Töne etwas grauer, damit nicht jede Fläche nach Türkis aussieht. Türkis bleibt für Knöpfe,
+   Linien, Symbole und Hervorhebungen. */
+.meit-natur.meit-light {
+	--tint: #edf3f3;
+	--tint-soft: #f6f9f9;
+}
+/* Seitenkopf und Abschnitte ohne verschwommene Farbwolken: ein schlichter Verlauf reicht. */
+.meit-natur.meit-light .hero:not(.hero--light) {
+	background: linear-gradient(180deg, var(--tint-soft) 0%, var(--tint) 100%);
+}
+/* (Seitenköpfe mit Foto behalten ihren Schleier: der hält den Text lesbar.) */
+.meit-natur.meit-light .hero:not(.has-image, .has-photo) .hero__glow {
+	background: none;
+}
+.meit-natur.meit-light .is-style-section-dark {
+	background: var(--tint);
+}

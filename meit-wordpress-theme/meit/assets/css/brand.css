@@ -1,0 +1,288 @@
+/*
+ * ME-IT – Farben: Logo-Türkis und Tiefsee (seit 2.58.0 Standard; Customizer → „ME-IT SEO & Effekte“ → „Farbstärke“).
+ * Liegt über dem hellen Farbstil: Knöpfe im Logo-Türkis mit dunkler Schrift, „Unsere Leistungen“
+ * in einem weicheren Türkis (#62d6da), Überschriften und Abschluss in Tiefsee (#0d3b45, seit 2.61.0), feine versetzte Rahmen um Fotos (seit 2.58.1).
+ *
+ * Alle Regeln hängen an .meit-light.meit-brand (beides Klassen am <body>). In der dunklen Ansicht
+ * greift nichts davon. Im Block-Editor wird .meit-light.meit-brand durch .editor-styles-wrapper ersetzt.
+ *
+ * Lesbarkeit (WCAG AA):
+ * - Überschriften und kleine Schrift #0d3b45 auf Weiß 12,1 : 1, Weiß auf dem Abschluss ebenso.
+ * - Türkise Schrift nur in #00757c: 5,5 : 1 auf Weiß.
+ * - Auf Türkis steht dunkle Schrift (#0f2527 auf #16c8ce 7,6 : 1, auf #62d6da 9 : 1), nie weiße.
+ */
+
+
+.meit-light.meit-brand {
+	--cyan: var(--brand-accent, #00bcd4);
+	--cyan-2: #00ced4;
+	--wp--preset--color--cyan: var(--cyan);
+	--tq-rgb: 0, 188, 212;
+	/* Tiefsee (seit 2.61.0): Überschriften und Abschluss */
+	--tiefsee: #0d3b45;
+	--ink: #0d3b45;
+	--petrol: #16c8ce;
+	--petrol-fg: #0f2527;
+	/* Hell-Orange für Striche und Leuchtstift, nie als Schriftfarbe */
+	--orange: #f8b765;
+	--orange-rgb: 248, 183, 101;
+	--orange-text: #00757c;
+	--orange-deep: #0d3b45;
+	--box-bg: #62d6da;
+	--box-fg: #0f2a2c;
+	--box-line: rgba(15, 42, 44, 0.2);
+	--brand-head: #0d3b45;
+	--brand-head-small: #0d3b45;
+}
+
+/* ---------- Seitenkopf: Hervorhebung heller, näher am Logo-Türkis ---------- */
+
+.meit-light.meit-brand .hero__title em .wi,
+.meit-light.meit-brand .hero__title .hl {
+	background-image: linear-gradient(100deg, #077c83 10%, #0b8a92 50%, #077c83 90%);
+}
+
+/* Helle Flächen einheitlich mit den Nebel-Abschnitten (doppelte Klasse: vor den Tönen aus natur.css) */
+.meit-light.meit-light.meit-brand {
+	--tint: #edf7f7;
+	--tint-soft: #f8fcfc;
+}
+.meit-light.meit-light.meit-brand .hero--home.hero--linien {
+	--himmel: #fafefe;
+	background: var(--himmel);
+}
+
+/* ---------- Überschriften: Tiefsee ---------- */
+
+.meit-light.meit-brand .hero:not(.has-photo) .hero__title,
+.meit-light.meit-brand.meit-natur .is-style-section-dark h2,
+.meit-light.meit-brand .meit-biglist__title {
+	color: var(--tiefsee);
+}
+
+.meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-spot, .meit-zoom-statement, .cta-band, .meit-l3d, .story, .meit-story, .hero) h2) {
+	color: var(--brand-head);
+}
+/* Diese Überschriften sind am Handy (teils auch am PC) kleiner als 24 px und nicht fett.
+   Dafür reicht #0097a7 nicht; #007c89 schafft 5,0 : 1 auf Weiß und 4,6 : 1 auf Hellgrau. */
+body.meit-light.meit-brand .entry-content :is(h2.meit-weg__title, h2.meit-cw__title),
+body.meit-light.meit-brand .entry--legal .entry-content h2 {
+	color: var(--brand-head-small);
+}
+/* Hervorgehobene Wörter in diesen Überschriften: Türkis, darunter ein oranger Strich. */
+.meit-light.meit-brand .entry-content h2:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-brandbox, .meit-zoom-statement, .cta-band) h2) em {
+	background: linear-gradient(transparent 91%, var(--orange) 91%);
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	color: var(--orange-text);
+	-webkit-text-fill-color: currentColor;
+}
+
+/* ---------- Dachzeilen: Tiefsee ---------- */
+
+.meit-light.meit-brand .entry-content .eyebrow:not(:is(.is-style-section-dark, .is-style-switch-dark, .meit-spot, .cta-band) .eyebrow),
+.meit-light.meit-brand .article .eyebrow {
+	color: var(--orange-deep);
+}
+
+/* ---------- Symbole: runde Kacheln in vollem Türkis ---------- */
+
+.meit-light.meit-brand [class*="meit-icon-"]::before {
+	border-radius: 50%;
+}
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+	.meit-light.meit-brand [class*="meit-icon-"]::before {
+		background-image: linear-gradient(135deg, #16c8ce, #0fb0b6);
+	}
+}
+
+/* ---------- Nummern (Ablauf, Leistungsliste) ---------- */
+
+.meit-light.meit-brand .meit-steps > .is-style-card::before {
+	background: none;
+	color: var(--orange-text);
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light.meit-brand .meit-biglist__num {
+	color: var(--orange-deep);
+}
+
+/* ---------- Fotos: versetzter türkiser Rahmen wie auf der bisherigen meit.at ---------- */
+
+.meit-light.meit-brand .entry-content .meit-photo {
+	position: relative;
+	isolation: isolate;
+}
+.meit-light.meit-brand .entry-content .meit-photo img {
+	position: relative;
+	border-radius: var(--radius);
+}
+.meit-light.meit-brand .entry-content .meit-photo::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 2px solid #7fd6da;
+	border-radius: var(--radius);
+	transform: translate(14px, 14px);
+	pointer-events: none;
+}
+/* Mit Bild-Bühne (Fotos mit Vergrößern-Knopf und Effekten): Der Rahmen sitzt an der Bühne, bewegt sich
+   mit dem Bild und gleitet beim Erscheinen hinter dem Foto hervor. Die Sucher-Ecken entfallen,
+   damit es nicht doppelt wirkt. Ohne Effekte steht der Rahmen gleich da. */
+.meit-light.meit-brand .entry-content .meit-photo.meit-shot::before {
+	content: none;
+}
+.meit-light.meit-brand .meit-photo .meit-shot__corners {
+	display: none;
+}
+.meit-light.meit-brand .meit-photo .meit-shot__stage {
+	isolation: isolate;
+}
+.meit-light.meit-brand .meit-photo .meit-shot__stage::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border: 2px solid #7fd6da;
+	border-radius: var(--radius);
+	opacity: 0;
+	transform: none;
+	transition: opacity 0.4s ease 0.6s, transform 0.9s var(--ease-expo, ease) 0.6s;
+	pointer-events: none;
+}
+.meit-light.meit-brand .meit-photo.is-shot-in .meit-shot__stage::before,
+html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
+	opacity: 1;
+	transform: translate(14px, 14px);
+}
+/* Freigestellte Bilder (PNG): Der Rahmen soll nicht durchscheinen */
+.meit-light.meit-brand .entry-content .meit-photo img {
+	background: #fff;
+}
+.meit-light.meit-brand .meit-person__media::before {
+	inset: 0;
+	background: none;
+	border: 2px solid #7fd6da;
+	opacity: 1;
+	transform: translate(16px, 16px);
+}
+
+/* ---------- Helle Abschnitte: ein Hauch Türkis ---------- */
+
+.meit-light.meit-brand .is-style-section-mist {
+	background-color: #edf7f7;
+}
+.meit-light.meit-brand .meit-answer {
+	border-color: rgba(0, 188, 212, 0.45);
+	border-left: 5px solid var(--cyan);
+}
+.meit-light.meit-brand .meit-answer .meit-answer__label {
+	color: var(--orange-deep);
+}
+
+/* ---------- Abschluss „Reden wir über Ihre IT.“: Tiefsee (seit 2.61.0), helle Schrift, weiße Knöpfe ---------- */
+
+.meit-light.meit-brand .cta-band {
+	--calm-mark: none;
+	background: var(--tiefsee);
+	color: #fff;
+}
+.meit-light.meit-brand .cta-band__glow {
+	background: none;
+}
+.meit-light.meit-brand .cta-band__ring {
+	color: rgba(98, 214, 218, 0.3);
+}
+.meit-light.meit-brand .cta-band .eyebrow,
+.meit-light.meit-brand .cta-band__title,
+.meit-light.meit-brand .cta-band p {
+	color: #fff;
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light.meit-brand .cta-band .cta-band__title em {
+	background: none;
+	color: #62d6da;
+	-webkit-text-fill-color: currentColor;
+}
+.meit-light.meit-brand .cta-band :focus-visible {
+	outline-color: #fff;
+}
+.meit-light.meit-brand.meit-light .cta-band .btn--primary,
+.meit-light.meit-brand .cta-band__circle {
+	--btn-bg: #fff;
+	--btn-fg: #0f2527;
+	background: #fff;
+	color: #0f2527;
+}
+.meit-light.meit-brand.meit-light .cta-band .btn--primary:hover,
+.meit-light.meit-brand .cta-band__circle:hover {
+	--btn-bg: #62d6da;
+	--btn-fg: #0f2527;
+	background: #62d6da;
+	color: #0f2527;
+}
+.meit-light.meit-brand .cta-band .btn--ghost,
+.meit-light.meit-brand .cta-band .btn--ghost-dark {
+	border-color: rgba(255, 255, 255, 0.5);
+	color: #fff;
+}
+.meit-light.meit-brand .cta-band .btn--ghost:hover,
+.meit-light.meit-brand .cta-band .btn--ghost-dark:hover {
+	border-color: #fff;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+}
+.meit-light.meit-brand .cta-band__facts {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+.meit-light.meit-brand .cta-fact {
+	border-color: transparent;
+	background: #fff;
+	box-shadow: none;
+}
+.meit-light.meit-brand .cta-band__waves i {
+	border-color: rgba(98, 214, 218, 0.35);
+}
+.meit-light.meit-brand .meit-open--cta {
+	border-color: rgba(255, 255, 255, 0.28);
+	background: rgba(255, 255, 255, 0.08);
+}
+.meit-light.meit-brand .meit-open--cta,
+.meit-light.meit-brand .meit-open--cta .meit-open__text {
+	color: #fff;
+}
+
+/* ---------- Orange als Akzent (seit 2.61.0): Strich unter dem letzten türkisen Wort oben
+   (bei zwei Zeilen stieße er sonst an die nächste) und unter „Ihre IT.“ im Abschluss,
+   kurzer Strich unter den Überschriften der Startseite wie auf den Leistungsseiten ---------- */
+
+.meit-light.meit-brand .hero__title em .w:last-child,
+.meit-light.meit-brand .cta-band .cta-band__title em {
+	background: linear-gradient(var(--orange), var(--orange)) 0 100% / 100% 0.07em no-repeat;
+}
+.meit-light.meit-brand .cta-band .cta-band__title em {
+	padding-bottom: 0.06em;
+}
+.meit-light.meit-brand.home .entry-content h2:not(:is(.cta-band, .meit-brandbox, .has-text-align-center, .meit-zoom-statement) h2, .meit-weg__title, .has-text-align-center)::after {
+	content: "";
+	display: block;
+	width: 3.2rem;
+	height: 4px;
+	margin-top: 0.9rem;
+	border-radius: 2px;
+	background: var(--orange);
+}
+
+@media (max-width: 48.8125em) {
+	.meit-light.meit-brand .entry-content .meit-photo::before {
+		transform: translate(10px, 10px);
+	}
+	.meit-light.meit-brand .entry-content .meit-photo {
+		margin-right: 10px;
+	}
+	.meit-light.meit-brand .meit-photo.is-shot-in .meit-shot__stage::before,
+	html:not(.fx) .meit-light.meit-brand .meit-photo .meit-shot__stage::before {
+		transform: translate(10px, 10px);
+	}
+}

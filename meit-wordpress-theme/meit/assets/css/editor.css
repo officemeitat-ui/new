@@ -1,0 +1,129 @@
+/* ME-IT – Ergänzungen nur für den Block-Editor (Baukasten). */
+
+body {
+	color: #46536a;
+}
+
+/* Vollbreite-Sektionen im Editor leicht abgesetzt, damit man sie erkennt */
+.is-style-section,
+.is-style-section-mist,
+.is-style-section-dark {
+	outline: 1px dashed rgba(var(--tq-rgb, 0, 188, 212), 0.25);
+	outline-offset: -1px;
+}
+
+/* Zoom-Statement im Editor ohne Scroll-Effekt */
+.meit-zoom-statement {
+	min-height: 0;
+}
+
+/* Markierung für gewählte Animation / Sichtbarkeit (Details stehen in der Seitenleiste) */
+[data-meit-anim]:not([data-meit-anim=""]) {
+	outline: 2px dashed rgba(var(--tq-rgb, 0, 188, 212), 0.65) !important;
+	outline-offset: 4px;
+}
+[data-meit-hide="mobile"],
+[data-meit-hide="desktop"] {
+	outline: 2px dashed rgba(245, 158, 11, 0.8) !important;
+	outline-offset: 4px;
+}
+
+/* Stichtag: Block erscheint auf der Website nur in einem Zeitraum – im Editor mit Etikett markiert */
+[data-meit-zeit] {
+	outline: 2px dashed rgba(124, 58, 237, 0.75) !important;
+	outline-offset: 4px;
+}
+[data-meit-zeit]::after {
+	content: attr(data-meit-zeit);
+	position: absolute;
+	top: -0.85rem;
+	right: 0.5rem;
+	z-index: 5;
+	padding: 0.1rem 0.5rem;
+	border-radius: 999px;
+	background: #6d28d9;
+	color: #fff;
+	font: 600 0.7rem/1.5 system-ui, sans-serif;
+	letter-spacing: 0;
+	text-transform: none;
+	white-space: nowrap;
+	pointer-events: none;
+}
+
+/* Sicherheits-Check: im Editor nur die ersten zwei Fragen als Vorschau */
+.meit-check-tool .meit-check-q:nth-of-type(n+3) {
+	display: none;
+}
+.meit-check-tool .meit-check-tool__form::after {
+	content: "… und 8 weitere Fragen. Auswertung mit Punkten und Empfehlungen auf der Website.";
+	display: block;
+	margin-left: 2.8rem;
+	color: #46536a;
+	font-size: 0.85rem;
+	font-style: italic;
+}
+
+/* Motion-Abschnitte im Editor ruhig zeigen: gleiche Optik wie auf der Website, ohne Kleben und Scroll-Effekt */
+.is-style-stack > * {
+	position: relative;
+	top: auto;
+	transform: none;
+	filter: none;
+}
+.is-style-stack > .is-style-card,
+.is-style-stack > .meit-stack-card {
+	min-height: 0;
+}
+.meit-ticker-band > .is-style-ticker {
+	-webkit-mask-image: none;
+	mask-image: none;
+	white-space: normal;
+	font-size: clamp(1.5rem, 3vw, 2.4rem) !important;
+}
+
+/* Phishing-Test: im Editor nur die ersten zwei Nachrichten als Vorschau */
+.meit-phish .meit-phish__item:nth-child(n+3) {
+	display: none;
+}
+.meit-phish .meit-phish__list::after {
+	content: "… und weitere Nachrichten. Auf der Website erscheint eine nach der anderen mit „Echt“/„Phishing“ und Auswertung.";
+	display: block;
+	margin-top: 1.5rem;
+	color: #46536a;
+	font-size: 0.85rem;
+	font-style: italic;
+}
+
+/* Passwort-Check: im Editor die Bedienelemente zeigen (dort läuft kein Theme-JavaScript) */
+.meit-pw .meit-pw__js {
+	display: block !important;
+}
+.meit-pw .meit-pw__nojs {
+	display: none !important;
+}
+
+/* NIS2-Check: im Editor die erste Frage als Vorschau zeigen */
+.meit-nis2 .meit-nis2__js {
+	display: block !important;
+}
+.meit-nis2 .meit-nis2__nojs {
+	display: none !important;
+}
+.meit-nis2 .meit-nis2__group--a2,
+.meit-nis2 .meit-nis2__group--special,
+.meit-nis2 .meit-nis2__search {
+	display: none;
+}
+.meit-nis2 .meit-nis2__group--a1::after {
+	content: "… und weitere Branchen. Auf der Website folgen Fragen zur Größe und ein Ergebnis mit Fristen und Pflichten.";
+	display: block;
+	margin-top: 1rem;
+	color: #46536a;
+	font-size: 0.85rem;
+	font-style: italic;
+}
+
+/* E-Mail-Check: im Editor nur das Formular als Vorschau (Prüfung läuft auf der Seite) */
+.meit-mc .meit-mc__form {
+	pointer-events: none;
+}
