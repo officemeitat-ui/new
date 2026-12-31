@@ -93,7 +93,6 @@ function trainingsView() {
         items: [
           ed && { label: 'Einzeln eintragen', icon: ICON.plus, action: 'tr-record-open', hint: 'z. B. Kurs oder Nachweis von außen' },
           ed && { label: 'Aufforderungen senden', icon: ICON.chat, action: 'tr-ask-open', hint: 'wer etwas nachholen muss, per WhatsApp' },
-          ed && { label: 'Aus Excel einfügen', icon: ICON.upload, action: 'tr-import-open', hint: 'bisherige Liste: Name und Datum' },
           ed && { label: 'Arten verwalten', icon: ICON.gear, action: 'tr-types-open', hint: 'Unterweisungen, Kurse, Fristen' },
           ed && { label: 'Unterweisung am Handy', icon: ICON.chat, action: 'uo-open', hint: 'lesen, Fragen, Unterschrift; jährlich' },
           { heading: 'Export' },

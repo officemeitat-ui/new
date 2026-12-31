@@ -136,7 +136,6 @@ function headActions(ed) {
       ed && { label: 'Artikel', action: 'mat-article-open' },
       ed && { label: 'Lieferant', action: 'mat-supplier-open' },
       ed && { label: 'Lager', action: 'mat-location-open' },
-      ed && { label: 'Liste aus Excel einfügen', icon: ICON.upload, action: 'mat-import-open' },
     ],
     single: false,
   })}${menu({
@@ -175,8 +174,8 @@ const tile = (label, value, cls = '') => `<div class="stat ${cls}"><div class="l
 
 function welcome() {
   if (!editable()) return '<p class="empty">Noch keine Artikel angelegt.</p>'
-  return `<div class="banner welcome"><p><strong>Noch keine Artikel.</strong> Mit dem Grundsortiment starten (${STARTER_ARTICLES.length} übliche Artikel wie Reiniger, Müllsäcke, Papier, mit Melde- und Sollbestand, ohne Preise), die Liste aus Excel einfügen oder Artikel einzeln anlegen.</p>
-    <div class="actions"><button class="btn primary" data-action="mat-starter">Grundsortiment anlegen</button><button class="btn" data-action="mat-import-open">${ICON.upload} Liste einfügen</button><button class="btn" data-action="mat-article-open">${ICON.plus} Artikel</button></div></div>`
+  return `<div class="banner welcome"><p><strong>Noch keine Artikel.</strong> Mit dem Grundsortiment starten (${STARTER_ARTICLES.length} übliche Artikel wie Reiniger, Müllsäcke, Papier, mit Melde- und Sollbestand, ohne Preise) oder Artikel einzeln anlegen.</p>
+    <div class="actions"><button class="btn primary" data-action="mat-starter">Grundsortiment anlegen</button><button class="btn" data-action="mat-article-open">${ICON.plus} Artikel</button></div></div>`
 }
 
 function stockTab() {
@@ -355,7 +354,7 @@ function masterTab() {
     <div class="section-head small"><h3>Lager</h3>${ed ? `<button class="btn small" data-action="mat-location-open">${ICON.plus} Lager</button>` : ''}</div>
     <p class="note">Zum Beispiel Hauptlager, Außenlager oder je Fahrzeug. Material im Objekt (Putzraum) gilt mit der Ausgabe als verbraucht.</p>
     <div class="table-wrap"><table class="data"><thead><tr><th>Lager</th><th class="num">Artikel mit Bestand</th></tr></thead><tbody>${locRows}</tbody></table></div>
-    <div class="section-head small"><h3>Artikel</h3>${ed ? `<div class="actions"><button class="btn small" data-action="mat-import-open">${ICON.upload} Liste einfügen</button>${d.articles.length ? '' : '<button class="btn small" data-action="mat-starter">Grundsortiment anlegen</button>'}</div>` : ''}</div>
+    <div class="section-head small"><h3>Artikel</h3>${ed ? `<div class="actions">${d.articles.length ? '' : '<button class="btn small" data-action="mat-starter">Grundsortiment anlegen</button>'}</div>` : ''}</div>
     <p class="muted">${plural(d.articles.length - inactive.length, 'Artikel', 'Artikel')} aktiv${inactive.length ? `, nicht mehr geführt: ${inactive.map((a) => `<button class="link-btn" data-action="mat-article-open" data-id="${esc(a.id)}">${esc(a.name)}</button>`).join(', ')}` : ''}.</p>
     <div class="section-head small"><h3>Für Bestellungen</h3></div>
     <div class="form-grid">

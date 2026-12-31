@@ -11,6 +11,7 @@ import { todayISO } from '../../core/dates.js'
 import { mergePurchaseImport } from '../../core/purchase.js'
 import { archivePath, docFileName, emptyInvoicing, formatNumber, KINDS, settingsOf } from '../../core/invoicing.js'
 import { app, canEdit, openModal, persist, registerActions, registerModal, renderModal, renderNow, toast } from '../context.js'
+import { decodeText, fileExt, readSheets } from '../excel-datei.js'
 import { loadScript } from '../load-script.js'
 import { esc, ICON, modalFrame, options } from '../shared.js'
 
@@ -26,55 +27,19 @@ const reset = () => {
 
 // ---------------------------------------------------------------- Dateien lesen
 
-const ext = (name) => String(name).toLowerCase().split('.').pop()
-
-/** Text aus Bytes: UTF-8, sonst Windows-1252 (ältere Exporte aus Windows-Programmen). */
-function decodeText(bytes) {
-  try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
-  } catch {
-    return new TextDecoder('windows-1252').decode(bytes)
-  }
-}
-
 async function inflate(bytes) {
   const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))
   return new Uint8Array(await new Response(stream).arrayBuffer())
 }
 
-/** Zellwert aus ExcelJS: Rich Text, Formeln, Links, Datum. */
-function cellValue(v) {
-  if (v == null) return ''
-  if (v instanceof Date) return v
-  if (typeof v === 'object') {
-    if (Array.isArray(v.richText)) return v.richText.map((x) => x.text).join('')
-    if ('result' in v) return cellValue(v.result)
-    if ('text' in v) return String(v.text)
-    if ('error' in v) return ''
-  }
-  return v
-}
-
 async function readXlsx(bytes, name) {
-  await loadScript('vendor/exceljs.min.js')
-  const wb = new window.ExcelJS.Workbook()
-  await wb.xlsx.load(bytes)
-  const out = []
-  wb.eachSheet((sheet) => {
-    const rows = []
-    sheet.eachRow({ includeEmpty: false }, (row) => {
-      const values = row.values.slice(1).map(cellValue)
-      rows.push(values)
-    })
-    const t = toTable(rows, wb.worksheets.length > 1 ? `${name} · ${sheet.name}` : name)
-    if (t.columns.length && t.rows.length) out.push(t)
-  })
-  return out
+  const sheets = await readSheets(bytes)
+  return sheets.map((x) => toTable(x.rows.map((r) => r.cells), sheets.length > 1 ? `${name} · ${x.name}` : name)).filter((t) => t.columns.length && t.rows.length)
 }
 
 /** Eine Datei auswerten; ZIP rekursiv. */
 async function readFile(name, bytes) {
-  const e = ext(name)
+  const e = fileExt(name)
   const entry = { name, size: bytes.length, found: '' }
   W.files.push(entry)
   try {

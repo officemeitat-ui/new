@@ -224,21 +224,20 @@ function summary(c) {
   </section>`
 }
 
-function welcome() {
+/** Nächster Schritt, solange Mitarbeitende, Objekte oder Einsatzzeiten fehlen: nur auf Übersicht und Wochenplan. */
+function welcome(view) {
+  if (app.readOnly || !['home', 'week'].includes(view)) return ''
   // Mitarbeitende: Stammdaten; Objekte, Leistungen und Beispieldaten: Verwaltung (core/access.js)
   const staffOk = canEdit('stammdaten')
   const objOk = canEdit('verwaltung')
-  if (app.readOnly || (!staffOk && !objOk)) return ''
-  if (app.data.employees.length) {
-    if (!objOk) return ''
-    // Mitarbeitende sind da, aber ohne Objekte und Leistungen bleibt der Plan leer: der nächste Schritt, bis beides da ist
-    const noObjects = !(app.data.objects || []).some((o) => !o.inactive)
-    if (!noObjects && (app.data.tasks || []).length) return ''
-    return `<div class="banner welcome"><div><p><strong>Fast startklar.</strong> Mitarbeitende sind angelegt, es ${noObjects ? 'fehlen noch Objekte und Leistungen' : 'fehlen noch die Leistungen der Objekte'}: Ohne sie bleibt der Dienstplan leer.</p></div>
-    <div class="actions"><button class="btn primary" data-action="import-open" data-kind="tasks">${ICON.upload} Objekte & Leistungen einfügen</button>${!app.access || app.access.all ? '<button class="btn" data-action="system-data">Daten-Startcheck</button>' : ''}</div></div>`
-  }
-  return `<div class="banner welcome"><div><h2>Willkommen</h2><p>Noch keine Daten in der Ablage. Am schnellsten geht es mit den bestehenden Excel-Listen: Mitarbeitende einfügen, dann Objekte und Leistungen mit Stammkraft.</p></div>
-    <div class="actions">${staffOk ? `<button class="btn primary" data-action="import-open" data-kind="employees">${ICON.upload} Mitarbeitende einfügen</button>` : ''}${objOk ? `<button class="btn" data-action="import-open" data-kind="tasks">${ICON.upload} Objekte & Leistungen einfügen</button><button class="btn" data-action="open-data">Beispieldaten laden</button>` : ''}</div></div>`
+  const { employees, objects = [], tasks = [] } = app.data
+  const noObjects = !objects.some((o) => !o.inactive)
+  const staffBtn = staffOk && !employees.length ? `<button class="btn primary" data-action="emp-edit" data-id="new">${ICON.plus} Mitarbeiter anlegen</button>` : ''
+  const objBtn = objOk && noObjects ? `<button class="btn primary" data-action="obj-edit" data-id="new">${ICON.plus} Objekt anlegen</button>` : objOk && !tasks.length ? '<button class="btn primary" data-action="view" data-view="sites">Einsatzzeiten eintragen</button>' : ''
+  if (!staffBtn && !objBtn) return ''
+  if (employees.length) return `<div class="banner welcome"><div><p><strong>Fast startklar.</strong> ${noObjects ? 'Jetzt noch die Objekte anlegen' : 'Bei den Objekten fehlen noch die Einsatzzeiten'}, dann füllt sich der Wochenplan.</p></div><div class="actions">${objBtn}</div></div>`
+  return `<div class="banner welcome"><div><h2>Willkommen</h2><p>Zuerst die Mitarbeitenden und die Objekte anlegen. Daraus entsteht der Wochenplan.</p></div>
+    <div class="actions">${staffBtn}${objBtn}${objOk ? '<button class="btn ghost" data-action="open-data">Beispieldaten laden</button>' : ''}</div></div>`
 }
 
 /** Veröffentlichte Woche, die schon begonnen hat und danach geändert wurde: Korrektur buchen. */
@@ -269,7 +268,7 @@ function frame(c) {
   app.locked = !!missingWeek
   if (missingWeek) app.readOnly = true
   // Willkommen (leere Ablage) nur in Einsatzplanung und Stammdaten, nicht über den Werkzeugen
-  return shell(`${readOnly}${['plan', 'stamm', 'start'].includes(view.group) ? welcome() : ''}${view.group === 'plan' ? correctionBanner(c) : ''}${view.summary ? summary(c) : ''}${view.render(c)}`)
+  return shell(`${readOnly}${welcome(view.id)}${view.group === 'plan' ? correctionBanner(c) : ''}${view.summary ? summary(c) : ''}${view.render(c)}`)
 }
 
 setFrame({
@@ -320,6 +319,8 @@ Object.assign(ACTIONS, {
   },
   view: (el) => {
     app.ui.view = el.dataset.view
+    // Objektblatt (views/objekt-blatt.js): das Menü öffnet die Liste, data-object gleich das Blatt
+    if (app.ui.ob) app.ui.ob.id = el.dataset.object || ''
     app.ui.linked = null
     app.ui.confirm = null
     app.ui.modal = null

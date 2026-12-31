@@ -86,10 +86,10 @@ function wasteView(c) {
   const attached = all.filter((d) => d.attached).length
   return `<div class="section-head"><div><h2>${ICON.trash} Müllplan <span class="muted">(${all.length} Gänge diese Woche)</span></h2><p>Abfuhrtage je Objekt und wer die Tonnen raus- und reinstellt. ${attached} Gänge laufen mit einem Einsatz mit, ${all.length - attached} als eigener Gang.${open.length ? ` <span class="err-text">${open.length} noch offen.</span>` : ''}</p></div>
     <div class="actions"><button class="btn" data-action="waste-sheets-open" ${all.length ? '' : 'disabled'} title="Eine Seite je Person: Tage, Orte, was raus und was zurück kommt – als PDF oder per WhatsApp">${ICON.download || ''} Müllpläne je Person</button><span class="edit-only"><button class="btn" data-action="ap-open" title="Abfuhrplan der Gemeinde (Datei) einlesen und den Objekten zuweisen">Abfuhrplan einlesen</button></span><span class="edit-only"><button class="btn primary" data-action="waste-plan" ${open.length ? '' : 'disabled'}>Müll-Gänge einteilen</button></span></div></div>
-    ${expiring.length ? `<div class="banner warn-banner waste-end-banner"><p><strong>${esc(endTitle(expiring))}:</strong> ${esc(endNames(expiring))}. Den neuen Abfuhrkalender der Gemeinde beim Objekt einlesen („Müllplan bearbeiten“), sonst entstehen nach dem letzten Termin keine Müll-Gänge mehr.</p></div>` : ''}
+    ${expiring.length ? `<div class="banner warn-banner waste-end-banner"><p><strong>${esc(endTitle(expiring))}:</strong> ${esc(endNames(expiring))}. Den neuen Abfuhrkalender der Gemeinde beim Objekt einlesen („Müllplan bearbeiten“ → „Mehr zum Müllplan“), sonst entstehen nach dem letzten Termin keine Müll-Gänge mehr.</p></div>` : ''}
     ${regionFilter()}
     ${plansBlock()}
-    ${withPlan.length ? `<div class="objects">${cards}</div>` : '<p class="note">Noch kein Objekt mit Müllplan. Unter „Objekte & Leistungen“ beim Objekt die Abfuhrtage eintragen oder den Abfuhrkalender einlesen.</p>'}
+    ${withPlan.length ? `<div class="objects">${cards}</div>` : '<p class="note">Noch kein Objekt mit Müllplan. Beim Objekt „Müllplan“ anhaken und die Tonnen wählen.</p>'}
     ${without.length ? `<details class="waste-without-box"><summary>${without.length} ${without.length === 1 ? 'Objekt' : 'Objekte'} ohne Müllplan</summary><div class="waste-without">${without.map((o) => `<button class="btn small" data-action="obj-edit" data-id="${esc(o.id)}" data-focus="waste-form" ${app.readOnly ? 'disabled' : ''}>${esc(o.short || o.name)}</button>`).join('')}</div></details>` : ''}`
 }
 

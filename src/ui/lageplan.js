@@ -6,6 +6,7 @@
 import { AREA_GROUPS, AREA_KINDS, areasOf, bboxOf, cleanArea, m2Text, measure, mText, totals } from '../core/flaechen.js'
 import { hasCoords } from '../core/geo.js'
 import { app, closeModal, mayEdit, openModal, persist, registerActions, registerModal, renderModal, renderNow, toast } from './context.js'
+import { googleMap } from './google-karte.js'
 import { esc, modalFrame, options, uid, val } from './shared.js'
 import { RadarMap } from './weather-map.js'
 
@@ -129,8 +130,9 @@ registerModal('lp-edit', (c, m) => {
     title: `Lageplan: ${o.name}`,
     subtitle: group ? AREA_GROUPS[group] : 'alle Flächen',
     wide: true,
-    body: `${drawBar}
-      <div id="lp-map" class="lp-map" tabindex="0" aria-label="Luftbild des Objekts. Ziehen zum Verschieben, Mausrad oder Plus und Minus zum Zoomen, antippen setzt beim Zeichnen einen Punkt."></div>
+    body: `<div class="lp-views seg" role="group" aria-label="Ansicht">${[['luftbild', 'Flächen einzeichnen'], ['google', 'Google Maps']].map(([id, label]) => `<button type="button" class="btn small${(m.view || 'luftbild') === id ? ' primary' : ''}" data-action="lp-view" data-view="${id}" aria-pressed="${(m.view || 'luftbild') === id}">${label}</button>`).join('')}</div>
+      ${m.view === 'google' ? googleMap(o, { satellite: true, title: o.name, byAddress: true, empty: 'Für Google Maps fehlt beim Objekt die Adresse.' }) : `${drawBar}
+      <div id="lp-map" class="lp-map" tabindex="0" aria-label="Luftbild des Objekts. Ziehen zum Verschieben, Mausrad oder Plus und Minus zum Zoomen, antippen setzt beim Zeichnen einen Punkt."></div>`}
       ${sums ? `<p class="lp-sums">${sums}</p>` : ''}
       ${list.length ? `<div class="table-wrap"><table class="data lp-list"><thead><tr><th></th><th>Fläche</th><th class="num">Größe</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="muted">Noch keine Flächen eingezeichnet.</p>'}
       ${others ? `<p class="note">${others} ${others === 1 ? 'weitere Fläche gehört' : 'weitere Flächen gehören'} zu einem anderen Bereich.</p>` : ''}
@@ -140,6 +142,13 @@ registerModal('lp-edit', (c, m) => {
 })
 
 registerActions({
+  // Google Maps zeigt den Ort, gezeichnet wird auf dem Luftbild; eine angefangene Fläche bleibt
+  'lp-view': (el) => {
+    const m = app.ui.modal
+    if (m?.type !== 'lp-edit') return
+    m.view = el.dataset.view
+    renderModal()
+  },
   'lp-open': (el) => {
     const o = objOf(el.dataset.id)
     if (!o) return

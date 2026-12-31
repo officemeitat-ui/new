@@ -1,7 +1,7 @@
-// Müllplan im Objekt-Dialog: Tonnen mit Rhythmus oder Terminen, Abfuhrkalender
-// einlesen (.ics oder eingefügte Termine) und wie die Gänge eingeplant werden.
+// Müllplan im Detail (Dialog zum Objektblatt): Tonnen mit Rhythmus oder eigenen Terminen, Abfuhrkalender
+// einlesen (.ics oder eingefügte Termine) und wie die Gänge eingeplant werden. Ort, Tonnen, Müllort und wer
+// rausstellt stehen im Objektblatt (views/objekt-blatt.js).
 
-import { applyPicks, emptyStore, suggestVariant, townOfObject, townsOf, townTypes } from '../core/abfuhrplan.js'
 import { copyWaste, datesIn, parseDateList, parseIcs, rhythmOf, streamsFromEntries, WASTE_DEFAULTS, WASTE_RHYTHMS, WASTE_TYPES, wasteRecurrence, wasteSources } from '../core/waste.js'
 import { app, confirmStep, registerActions, renderModalKeepingInput, toast } from './context.js'
 import { checked, esc, ICON, num, options, uid, val } from './shared.js'
@@ -24,39 +24,6 @@ function copyRow(object, have) {
   )}</select></label><button class="btn small ${ask ? 'danger confirm' : ''}" data-action="waste-copy">${ask ? `Die ${have === 1 ? 'eingetragene Abfuhr' : `${have} eingetragenen Abfuhren`} ersetzen?` : 'Müllplan übernehmen'}</button></div>`
 }
 
-const store = () => app.data.abfuhrplaene || emptyStore()
-const typeId = (t) => t.replace(/[^a-z]/gi, '')
-
-/**
- * Abfuhrplan der Gemeinde: Ort wählen, Tonnen anhaken (Restmüll, Bio, Papier, Plastik, Sondermüll …), bei mehreren
- * Terminen im Ort die passende Straße. „Termine übernehmen“ trägt die Abfuhrtage samt abweichender Gänge ein.
- */
-function planBlock(object, w) {
-  const towns = townsOf(store())
-  if (!towns.length) return `<div class="waste-plan"><h4>Abfuhrplan der Gemeinde</h4><p class="muted">Noch kein Abfuhrplan eingelesen. Im Müllplan „Abfuhrplan einlesen“ wählen, dann hier Ort und Tonnen anhaken.</p></div>`
-  const m = app.ui.modal
-  const addr = document.getElementById('obj-address')?.value || object.address || ''
-  const town = m.wasteTown ?? townOfObject({ ...object, address: addr }, towns)
-  const types = town ? townTypes(store(), town) : []
-  const have = new Set((w.streams || []).map((x) => x.type))
-  const fromPlan = new Map((w.streams || []).filter((x) => x.source).map((x) => [x.type, x.source]))
-  const rows = types
-    .map(({ type, variants }) => {
-      const id = typeId(type)
-      const picked = m.wastePick?.[type] ?? (fromPlan.has(type) || (!have.size && ['Restmüll', 'Biomüll', 'Altpapier', 'Leichtverpackung'].includes(type)))
-      const variant = m.wasteVariant?.[type] || fromPlan.get(type) || suggestVariant(variants, { ...object, address: addr })
-      const label = (v) => `${v.addresses.slice(0, 3).join(', ')}${v.addresses.length > 3 ? ` und ${v.addresses.length - 3} weitere` : ''} (${v.count === 1 ? '1 Termin' : `${v.count} Termine`})`
-      return `<div class="waste-pick"><label class="check"><input type="checkbox" id="ws-pt-${id}" ${picked ? 'checked' : ''}><span>${esc(type)}</span></label>${
-        variants.length > 1 ? `<select id="ws-pv-${id}" aria-label="Termine für ${esc(type)}">${options(variants.map((v) => [v.key, label(v)]), variant)}</select>` : `<span class="muted">${esc(label(variants[0]))}</span><input type="hidden" id="ws-pv-${id}" value="${esc(variants[0].key)}">`
-      }</div>`
-    })
-    .join('')
-  return `<div class="waste-plan"><h4>Abfuhrplan der Gemeinde</h4>
-    <div class="form-grid"><label class="field"><span>Ort</span><select id="ws-town" data-change="waste-town">${options(towns.map((t) => [t.town, `${t.town} (${t.count} ${t.count === 1 ? 'Adresse' : 'Adressen'})`]), town, { empty: '– Ort wählen –' })}</select></label></div>
-    ${town ? `<p class="note">Welche Tonnen hat das Objekt? Häkchen setzen, dann „Termine übernehmen“: die Abfuhrtage kommen aus dem Plan, auch abweichende Gänge (z. B. raus schon am Freitag).</p>${rows || '<p class="muted">Für diesen Ort sind keine Tonnen im Plan.</p>'}
-    <div class="inline-row"><button class="btn small primary" data-action="waste-plan-apply">Termine übernehmen</button></div>` : ''}</div>`
-}
-
 export function wasteSection(object) {
   const w = app.ui.modal.waste ?? object.waste ?? {}
   const s = { ...WASTE_DEFAULTS, ...w }
@@ -75,14 +42,8 @@ export function wasteSection(object) {
         <button class="btn small danger" data-action="waste-remove" data-idx="${i}">Entfernen</button></div>`
     })
     .join('')
-  const empOptions = app.data.employees.map((e) => [e.id, e.name])
-  return `<section class="waste-form"><h3>${ICON.trash} Müllplan</h3>
-    ${planBlock(object, w)}
-    <div class="form-grid waste-who">
-      <label class="field" title="Automatisch: Stammkraft im Objekt, die zu der Zeit verfügbar ist"><span>Wer stellt die Tonnen raus und zurück?</span><select id="ws-resp">${options(empOptions, s.responsible || '', { empty: 'automatisch (Stammkraft im Objekt)' })}</select></label>
-      <label class="field"><span>Müllort (wo stehen die Tonnen?)</span><input type="text" id="ws-place" value="${esc(s.place || '')}" maxlength="120" placeholder="z. B. Müllraum im Hof, Tonnen an den Gehsteig"></label>
-    </div>
-    <p class="note">Abfuhrtage der Tonnen eintragen. Die Automatik plant das Raus- und Reinstellen beim Personal mit: Passt ein Einsatz im Objekt zeitlich, erledigt die eingeteilte Person es mit (Minuten werden angerechnet). Sonst entsteht ein kurzer eigener Gang, den „Woche planen“ besetzt.</p>
+  return `<section class="waste-form">
+    <p class="note">Passt ein Einsatz im Objekt zeitlich, stellt die eingeteilte Person die Tonnen mit raus und rein (die Minuten werden angerechnet). Sonst entsteht ein kurzer eigener Gang, den „Woche planen“ besetzt.</p>
     ${rows || '<p class="muted">Noch keine Abfuhrtage.</p>'}
     <div class="inline-row"><button class="btn small" data-action="waste-add">${ICON.plus} Abfuhr</button></div>
     ${copyRow(object, streams.length)}
@@ -130,9 +91,9 @@ export function readWaste() {
     outWhen: val('ws-out'),
     bringBack: checked('ws-back'),
     backWhen: val('ws-backwhen') === 'folgetag' ? 'folgetag' : undefined,
-    place: val('ws-place').trim() || undefined,
+    place: current().place,
     minutes: Math.max(1, Math.round(num('ws-min') || WASTE_DEFAULTS.minutes)),
-    responsible: val('ws-resp') || undefined,
+    responsible: current().responsible,
     note: val('ws-note').trim() || undefined,
   }
   for (const k of Object.keys(waste)) if (waste[k] === undefined) delete waste[k]
@@ -170,35 +131,6 @@ registerActions(
     'waste-redraw': () => {
       app.ui.modal.waste = readWaste()
       renderModalKeepingInput(ROW)
-    },
-    'waste-town': () => {
-      app.ui.modal.waste = readWaste()
-      app.ui.modal.wasteTown = val('ws-town')
-      app.ui.modal.wastePick = {}
-      app.ui.modal.wasteVariant = {}
-      renderModalKeepingInput(/^wsr-|^ws-(pt|pv)-/)
-    },
-    'waste-plan-apply': () => {
-      const town = val('ws-town')
-      const types = town ? townTypes(store(), town) : []
-      const picks = []
-      const m = app.ui.modal
-      m.wastePick = {}
-      m.wasteVariant = {}
-      for (const { type } of types) {
-        const id = typeId(type)
-        const on = document.getElementById(`ws-pt-${id}`)?.checked
-        m.wastePick[type] = !!on
-        m.wasteVariant[type] = val(`ws-pv-${id}`)
-        if (on) picks.push({ key: val(`ws-pv-${id}`), type })
-      }
-      if (!picks.length) return toast('Bitte mindestens eine Tonne anhaken.')
-      const waste = readWaste()
-      const res = applyPicks(waste, store(), picks, { newId: uid })
-      m.waste = { ...res.waste, bringBack: waste.bringBack !== false }
-      m.wasteTown = town
-      renderModalKeepingInput(/^wsr-|^ws-(pt|pv)-|^ws-(town|backwhen|out|back)$/)
-      toast(`${picks.map((p) => p.type).join(', ')}: ${res.dates} Abfuhrtermine aus dem Plan ${town} eingetragen${res.replaced.length ? ` (statt Rhythmus bei ${res.replaced.join(', ')})` : ''}. Mit „Speichern“ sichern.`)
     },
     'waste-copy': () => {
       const from = val('ws-copy-from')

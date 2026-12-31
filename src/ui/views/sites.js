@@ -1,81 +1,25 @@
-// Objekte & Leistungen (Stammplan), Objektinfo, Schlüssel, Budget.
+// Objekte & Leistungen: Ansicht (views/objekt-blatt.js), dazu die Dialoge „Leistung im Detail“ und die seltenen Angaben
+// zum Objekt (Kurzname, Revier, Anweisungen, Schlüssel, Müllplan im Detail).
 // Objektanweisungen mit Übersetzungen für den „Plan am Handy“ (instructionsI18n, core/sprachen.js): von Hand
 // oder „Mit KI übersetzen“ (nur, wenn der KI-Assistent eingerichtet ist; Vorschlag, gespeichert erst mit
 // dem Objekt). Ändert sich der deutsche Text, gelten die Übersetzungen als veraltet.
 // Checkliste am Handy je Leistung (task.checklist): Abschnitt im Dialog der Leistung aus views/checkliste.js.
 
-import { addDays, formatDate, formatHours, mondayOf, todayISO, WEEKDAY_LONG, WEEKDAY_SHORT } from '../../core/dates.js'
-import { holidayCalendar } from '../../core/holidays.js'
+import { formatDate, mondayOf, todayISO, WEEKDAY_LONG, WEEKDAY_SHORT } from '../../core/dates.js'
 import { DEFAULT_HOLIDAY_RULE, HOLIDAY_RULES, NTH_LABEL } from '../../core/plan.js'
 import { coordsText, parseCoords } from '../../core/geo.js'
-import { wasteSummary } from '../../core/waste.js'
 import { objectKeys } from '../../core/keys.js'
-import { KINDS, kindsOf } from '../../core/objekt-arten.js'
+import { INTERVALS, intervalOf } from '../../core/objekt-zeilen.js'
 import { fromTemplate, MONTHS_SHORT, serviceOf, SERVICE_AREAS, SERVICES } from '../../core/leistungsarten.js'
 import { FOREIGN_LANGUAGES, langInfo, staleLanguages, translationRows, updateTranslations } from '../../core/sprachen.js'
 import { locationFor } from '../../core/weather.js'
-import { ACTIONS, app, closeModal, empName, onModalRender, openModal, persist, registerActions, registerModal, registerView, renderModal, renderModalKeepingInput, renderNow, toast } from '../context.js'
-import { importUndoBanner } from '../import-undo.js'
-import { CATEGORY_LABEL, checkboxes, checked, checkedValues, COLOR_NAMES, dayAt, esc, ICON, modalFrame, num, options, rhythmText, uid, val } from '../shared.js'
+import { app, closeModal, confirmStep, empName, onModalRender, openModal, persist, registerActions, registerModal, registerView, renderModal, renderModalKeepingInput, renderNow, toast } from '../context.js'
+import { CATEGORY_LABEL, checkboxes, checked, checkedValues, COLOR_NAMES, dayAt, esc, ICON, modalFrame, num, options, uid, val } from '../shared.js'
 import { geocode } from '../geocode.js'
 import { readWaste, wasteSection } from '../waste-form.js'
-import { areasSummary } from '../lageplan.js'
-import { weatherEnabled, weatherLocations, weatherRules } from '../weather.js'
+import { weatherEnabled, weatherLocations } from '../weather.js'
 import { checklistSection, readChecklist } from './checkliste.js'
-import { regionFilter } from './objects.js'
-
-function sitesView() {
-  const region = app.ui.region
-  const today = todayISO()
-  const holidays = holidayCalendar(today, addDays(today, 70), app.data.extraFreeDays)
-  // Suche: Objekt (Name, Kurzname, Adresse), Leistung oder Stammkraft
-  const q = String(app.ui.sitesSearch || '').trim().toLowerCase()
-  const hit = (o) => {
-    if (!q) return true
-    if ([o.name, o.short, o.address].some((x) => String(x || '').toLowerCase().includes(q))) return true
-    return app.data.tasks.some((t) => t.objectId === o.id && (String(t.label || '').toLowerCase().includes(q) || (t.regulars || []).some((id) => empName(id).toLowerCase().includes(q))))
-  }
-  const shown = app.data.objects.filter((o) => (!region || o.region === region) && hit(o))
-  const cards = shown
-    .map((obj) => {
-      const tasks = app.data.tasks.filter((t) => t.objectId === obj.id)
-      const rows = tasks
-        .map(
-          (t) => `<tr>
-          <td><strong>${esc(t.label)}</strong>${t.category === 'sonder' ? ' <span class="tag special">Sonderleistung</span>' : ''}${t.outdoor ? ' <span class="tag">im Freien</span>' : ''}${t.checklist?.length ? ` <span class="tag" title="Checkliste am Handy">Checkliste: ${t.checklist.length}</span>` : ''}</td>
-          <td>${esc(rhythmText(t))}</td><td class="num">${esc(t.start)}–${esc(t.end)}${Number(t.breakMin) > 0 ? `<br><span class="muted">Pause ${Number(t.breakMin)} min</span>` : ''}${Number.isFinite(t.travelAfterMin) || t.travelNote ? `<br><span class="muted">Fahrt danach ${Number.isFinite(t.travelAfterMin) ? `${t.travelAfterMin} min` : 'automatisch'}${t.travelNote ? `: ${esc(t.travelNote)}` : ''}</span>` : ''}</td><td class="num">${t.staff}</td>
-          <td>${t.regulars.map((id) => esc(empName(id))).join(', ') || '<span class="muted">–</span>'}</td>
-          <td>${esc(HOLIDAY_RULES[t.holidayRule || DEFAULT_HOLIDAY_RULE])}</td>
-          <td>${(t.skills || []).map((s) => `<span class="tag">${esc(s)}</span>`).join(' ') || '<span class="muted">–</span>'}</td>
-          <td class="edit-only"><button class="btn small" data-action="task-edit" data-id="${esc(t.id)}">Bearbeiten</button></td></tr>`,
-        )
-        .join('')
-      const keys = bookKeys(obj.id) || obj.keys || []
-      return `<article class="object-card" style="--obj:var(--o${obj.color})">
-        <header><h3>${esc(obj.name)}</h3><span class="addr">${esc([obj.address, obj.region].filter(Boolean).join(' · '))}${obj.onlyTrained ? ' · nur eingeschultes Personal' : ''}${obj.budgetHoursMonth ? ` · Budget ${formatHours(obj.budgetHoursMonth * 60)} h/Monat` : ''}</span>
-          <span class="edit-only"><button class="btn small" data-action="task-edit" data-id="new" data-obj="${esc(obj.id)}">${ICON.plus} Leistung</button>
-          <button class="btn small" data-action="obj-edit" data-id="${esc(obj.id)}">Objekt bearbeiten</button></span></header>
-        ${obj.waste?.streams?.length ? `<div class="folder-line waste-line">${ICON.trash}<span>${esc(wasteSummary(obj, today, holidays))}</span></div>` : ''}
-        ${obj.winter?.active && weatherEnabled() ? `<div class="folder-line">${ICON.snow}<span>${esc(winterSummary(obj))}</span></div>` : ''}
-        ${obj.instructions || keys.length ? `<div class="folder-line">${obj.instructions ? `<span>${esc(obj.instructions)}</span>${translationTag(obj)}` : ''}${keys.length ? `<span class="keys">${ICON.key} ${keys.map((k) => `${esc(k.label)}: ${k.holderId ? esc(empName(k.holderId)) : 'Büro'}`).join(' · ')}</span>` : ''}</div>` : ''}
-        ${tasks.length ? `<div class="table-wrap"><table class="data"><thead><tr><th>Leistung</th><th>Rhythmus</th><th>Zeit</th><th>Pers.</th><th>Stammkraft</th><th>An Feiertagen</th><th>Qualifikation</th><th class="edit-only"></th></tr></thead><tbody>${rows}</tbody></table></div>` : '<p class="note" style="padding:10px 14px;margin:0">Noch keine Leistungen.</p>'}
-      </article>`
-    })
-    .join('')
-  return `<div class="section-head"><div><h2>Objekte & Leistungen <span class="muted">(${app.data.objects.length} Objekte, ${app.data.tasks.length} Leistungen)</span></h2><p>Der Stammplan: welche Leistung in welchem Rhythmus, zu welcher Zeit, mit wem als Stammkraft, und was an Feiertagen passiert. Dazu Objektinfo, Schlüssel und Budget.</p></div>
-    <div class="actions edit-only"><button class="btn" data-action="import-open" data-kind="tasks">${ICON.upload} Aus Excel einfügen</button><button class="btn primary" data-action="obj-edit" data-id="new">${ICON.plus} Objekt anlegen</button></div></div>
-    ${importUndoBanner('tasks')}${regionFilter()}
-    ${app.data.objects.length > 8 ? `<div class="filters"><label class="field inline"><span>Suche</span><input type="search" id="sites-q" value="${esc(app.ui.sitesSearch || '')}" data-input="sites-search" placeholder="Objekt, Adresse, Leistung oder Stammkraft"></label>${q ? `<span class="muted">${shown.length} von ${app.data.objects.length} Objekten</span>` : ''}</div>` : ''}
-    <div class="objects">${cards || (q ? '<p class="empty">Kein Objekt passt zur Suche.</p>' : '')}</div>`
-}
-
-/** Stand der Übersetzungen auf der Objektkarte: veraltet (Warnung) oder wie viele Sprachen. */
-function translationTag(obj) {
-  const stale = staleLanguages(obj)
-  if (stale.length) return ` <span class="tag warn-tag" title="Deutscher Text geändert: am Handy steht zusätzlich der deutsche Text">Übersetzung veraltet: ${esc(stale.map((id) => langInfo(id).own).join(', '))}</span>`
-  const n = translationRows(obj).filter((r) => r.text).length
-  return n ? ` <span class="tag">übersetzt: ${n} ${n === 1 ? 'Sprache' : 'Sprachen'}</span>` : ''
-}
+import { forgetEdit, newObject, objectsView, openObject, removeTaskEverywhere } from './objekt-blatt.js'
 
 const sprStatus = (r) => (r.stale ? '<span class="pill warning">veraltet</span>' : r.text ? `<span class="pill ok">${r.ki ? 'mit KI, freigegeben' : 'aktuell'}</span>` : '<span class="pill na">fehlt</span>')
 
@@ -135,94 +79,52 @@ function bookKeys(objectId) {
   return objectKeys(book, objectId)
 }
 
-function objectModal(c, { id }) {
-  const o = id === 'new' ? { id: 'new', name: '', short: '', address: '', region: app.ui.region || '', color: (app.data.objects.length % 12) + 1, onlyTrained: false, keys: [] } : app.data.objects.find((x) => x.id === id)
+const PARTS = { info: 'Weitere Angaben', anweisung: 'Anweisungen fürs Personal', schluessel: 'Schlüssel', muell: 'Müllplan im Detail' }
+
+/** Seltene Angaben zum Objekt, je Dialog ein Teil (Knöpfe am Ende des Objektblatts). Alles andere steht im Blatt. */
+function objectModal(c, { id, part = 'info' }) {
+  const o = app.data.objects.find((x) => x.id === id)
   if (!o) return null
-  const regions = [...new Set(app.data.objects.map((x) => x.region).filter(Boolean))]
-  const keys = app.ui.modal.keys ?? o.keys ?? []
-  const empOptions = app.data.employees.map((e) => [e.id, e.name])
-  const confirmDel = app.ui.confirm === 'obj-delete'
+  const body = { info: infoPart, anweisung: instructionPart, schluessel: keysPart, muell: wasteSection }[part](o)
   return modalFrame({
-    title: id === 'new' ? 'Objekt anlegen' : o.name,
+    title: PARTS[part],
+    subtitle: esc(o.name),
     color: o.color,
-    body: `<div class="form-grid">
-        <label class="field wide"><span>Name</span><input type="text" id="obj-name" value="${esc(o.name)}" required></label>
-        <label class="field"><span>Kurzname (für den Plan)</span><input type="text" id="obj-short" value="${esc(o.short)}"></label>
-        <label class="field"><span>Adresse</span><input type="text" id="obj-address" value="${esc(o.address)}"></label>
-        <label class="field"><span>Koordinaten (Breite, Länge) für die Fahrzeit</span><span class="input-btn"><input type="text" id="obj-coords" value="${esc(coordsText(o))}" placeholder="z. B. 47.80950, 13.05500"><button class="btn small" data-action="obj-geocode" title="Über OpenStreetMap aus der Adresse suchen">Suchen</button></span></label>
-        <label class="field"><span>Revier</span><input type="text" id="obj-region" list="region-list" value="${esc(o.region || '')}"><datalist id="region-list">${regions.map((r) => `<option value="${esc(r)}">`).join('')}</datalist></label>
-        <label class="field"><span>Farbe</span><select id="obj-color">${COLOR_NAMES.map((n, i) => `<option value="${i + 1}" ${o.color === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
-        <label class="field"><span>Budget (Sollstunden/Monat)</span><input type="number" id="obj-budget" min="0" step="1" value="${esc(o.budgetHoursMonth ?? '')}" placeholder="laut Kalkulation"></label>
-        <label class="check" style="align-self:end"><input type="checkbox" id="obj-trained" ${o.onlyTrained ? 'checked' : ''}><span>Nur eingeschultes Personal (Schlüssel, Alarm, Hygiene)</span></label>
-        <fieldset class="field wide obj-kinds"><legend>Was machen wir dort?</legend>${Object.entries(KINDS).map(([k, label]) => `<label class="check"><input type="checkbox" name="obj-kind" value="${k}" ${kindsOf(o).includes(k) ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('')}</fieldset>
-        <label class="field wide"><span>Sonntagsarbeit erlaubt aufgrund (Ausnahme von der Wochenendruhe)</span><input type="text" id="obj-sundaybasis" value="${esc(o.sundayBasis || '')}" placeholder="z. B. ARG-VO, Krankenanstalt · Betriebsvereinbarung vom … · leer = wie unter „Regeln“"></label>
-      </div>
-      <section><h3>Objektinfo</h3><div class="form-grid">
-        <label class="field wide"><span>Anweisungen für das Personal (erscheint im Einsatz, für Vertretungen und im Plan am Handy)</span><textarea id="obj-instructions" rows="3" style="font-family:inherit;font-size:inherit">${esc(o.instructions || '')}</textarea></label>
-        <div class="wide">${translationSection(o)}</div>
-        ${Array.isArray(o.contacts) && o.contacts.length ? `<p class="field wide note">Ansprechpartner: ${esc(o.contacts.map((p) => [p.name, p.role].filter(Boolean).join(', ')).join(' · '))} (ändern unter Objekte → Ansprechpartner)</p>` : `<label class="field wide"><span>Ansprechperson beim Kunden</span><input type="text" id="obj-contact" value="${esc(o.contact || '')}"></label>`}
-        <label class="field wide"><span>E-Mail für den Leistungsnachweis</span><input type="email" id="obj-proofemail" value="${esc(o.proofEmail || '')}" placeholder="z. B. hausverwaltung@beispiel.at"></label>
-      </div><p class="note">Keine Alarmcodes oder Passwörter eintragen: diese Daten liegen für alle Disponent:innen lesbar in SharePoint und die Anweisungen am Handy der Mitarbeitenden.</p></section>
-      ${bookKeys(o.id)
-        ? `<section><h3>Schlüssel</h3><p>${bookKeys(o.id).map((k) => `${esc(k.label)}${k.no ? ` (${esc(k.no)})` : ''}: <strong>${k.holderId ? esc(empName(k.holderId)) : 'im Büro'}</strong>`).join(' · ') || 'keine aktiven Schlüssel'}</p>
-        <p class="note">Die Schlüssel dieses Objekts stehen im Schlüsselbuch (Ausgabe, Rückgabe, Quittung). <button class="btn small" data-action="keys-open-object" data-obj="${esc(o.id)}">Im Schlüsselbuch öffnen</button></p></section>`
-        : `<section><h3>Schlüssel</h3>
-        ${keys.map((k, i) => `<div class="inline-row"><input type="text" id="key-label-${i}" value="${esc(k.label)}" aria-label="Schlüssel"><select id="key-holder-${i}" aria-label="Bei">${options(empOptions, k.holderId, { empty: 'im Büro' })}</select><button class="btn small danger" data-action="key-remove" data-idx="${i}">Entfernen</button></div>`).join('')}
-        <button class="btn small" data-action="key-add">${ICON.plus} Schlüssel</button>
-        <p class="note">Ist ein Schlüssel hinterlegt, markiert der Plan jede Vertretung ohne Schlüssel mit „Schlüsselübergabe nötig“.</p></section>`}
-      ${wasteSection(o)}
-      ${weatherEnabled() ? winterSection(o) : ''}`,
-    foot: `${id === 'new' ? '<span></span>' : `<button class="btn ${confirmDel ? 'danger confirm' : 'danger'}" data-action="obj-delete" data-id="${esc(o.id)}">${confirmDel ? 'Objekt samt Leistungen löschen?' : 'Löschen'}</button>`}
-      <div class="actions"><button class="btn" data-action="close-modal">Abbrechen</button><button class="btn primary" data-action="obj-save" data-id="${esc(o.id)}">Speichern</button></div>`,
+    body,
+    foot: `<span></span><div class="actions"><button class="btn" data-action="close-modal">Abbrechen</button><button class="btn primary" data-action="obj-save" data-id="${esc(o.id)}">Speichern</button></div>`,
   })
 }
 
-/** Winterdienst je Objekt: räumen und streuen (§ 93 StVO), angelegt in „Wetter & Winterdienst“. */
-function winterSection(o) {
-  const w = o.winter || {}
-  const cfg = weatherRules()
-  const team = w.team || []
-  const people = app.data.employees.filter((e) => (!e.exitDate || e.exitDate >= todayISO() || team.includes(e.id)) && (!o.region || !e.team || e.team === o.region || team.includes(e.id)))
-  return `<section class="obj-winter"><h3>${ICON.snow} Winterdienst</h3>
-    <label class="check"><input type="checkbox" id="win-active" ${w.active ? 'checked' : ''}><span>Dieses Objekt räumen und streuen (Gehsteig, Zugang, Parkplatz)</span></label>
-    <div class="form-grid">
-      <label class="field"><span>Ort (Wetter, Schnee-Alarm)</span><select id="obj-weatherplace">${options([['', `wie Revier (${locationFor({ region: o.region }, weatherLocations())?.name || '–'})`], ...weatherLocations().map((l) => [l.name, l.name])], o.weatherPlace || '')}</select></label>
-      <label class="field"><span>Fertig bis</span><input type="time" id="win-until" value="${esc(w.until || '')}" placeholder="${esc(cfg.winterUntil)}"><small class="muted">leer = ${esc(cfg.winterUntil)} Uhr (Regeln)</small></label>
-      <label class="field"><span>Dauer (min)</span><input type="number" id="win-minutes" min="5" step="5" value="${esc(w.minutes ?? '')}" placeholder="${esc(cfg.winterMinutes)}"></label>
-      <label class="field"><span>Personen</span><input type="number" id="win-staff" min="1" step="1" value="${esc(w.staff ?? 1)}"></label>
-      <label class="field wide"><span>Hinweis (Flächen, Streugut, Schneeräumer)</span><input type="text" id="win-note" value="${esc(w.note || '')}" placeholder="z. B. Streusplitt im Keller, Gehsteig 40 m, Stiege zum Eingang"></label>
-    </div>
-    ${o.id !== 'new' ? `<p class="note">Flächen: ${esc(areasSummary(o, 'winter') || 'noch kein Lageplan')}. Einzeichnen unter „Liegenschaftsbetreuung“ → „Winterdienst“ → „Lageplan“.</p>` : ''}
-    <p class="note">Winterdienst-Team (wird beim Anlegen eingeteilt, in dieser Reihenfolge nach Personen):</p>
-    <div class="form-grid">${people.map((e) => `<label class="check"><input type="checkbox" name="win-team" id="win-team-${esc(e.id)}" value="${esc(e.id)}" ${team.includes(e.id) ? 'checked' : ''}><span>${esc(e.name)}</span></label>`).join('') || '<p class="muted">Noch keine Mitarbeitenden.</p>'}</div>
-    <p class="note">Bei Schnee oder Glätte zeigt „Wetter & Winterdienst“ die Objekte an; ein Klick legt die Einsätze an. § 93 StVO: Gehsteige von 6 bis 22 Uhr geräumt und bei Glätte gestreut; wer den Winterdienst vertraglich übernimmt, tritt an die Stelle des Eigentümers (Abs. 5).</p>
-  </section>`
+function infoPart(o) {
+  const regions = [...new Set(app.data.objects.map((x) => x.region).filter(Boolean))]
+  return `<div class="form-grid">
+      <label class="field"><span>Kurzname (für den Plan)</span><input type="text" id="obj-short" value="${esc(o.short)}"></label>
+      <label class="field"><span>Revier</span><input type="text" id="obj-region" list="region-list" value="${esc(o.region || '')}"><datalist id="region-list">${regions.map((r) => `<option value="${esc(r)}">`).join('')}</datalist></label>
+      <label class="field"><span>Farbe</span><select id="obj-color">${COLOR_NAMES.map((n, i) => `<option value="${i + 1}" ${o.color === i + 1 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+      <label class="field"><span>Budget (Sollstunden im Monat)</span><input type="number" id="obj-budget" min="0" step="1" value="${esc(o.budgetHoursMonth ?? '')}" placeholder="laut Kalkulation"></label>
+      <label class="field wide"><span>E-Mail für den Leistungsnachweis</span><input type="email" id="obj-proofemail" value="${esc(o.proofEmail || '')}" placeholder="z. B. hausverwaltung@beispiel.at"></label>
+      ${weatherEnabled() ? `<label class="field"><span>Ort für Wetter und Schnee-Alarm</span><select id="obj-weatherplace">${options([['', `wie Revier (${locationFor({ region: o.region }, weatherLocations())?.name || '–'})`], ...weatherLocations().map((l) => [l.name, l.name])], o.weatherPlace || '')}</select></label>` : ''}
+      <label class="field"><span>Punkt auf der Karte (für die Fahrzeit)</span><span class="input-btn"><input type="text" id="obj-coords" value="${esc(coordsText(o))}" placeholder="z. B. 47.80950, 13.05500"><button class="btn small" data-action="obj-geocode" title="Aus der Adresse suchen">Suchen</button></span></label>
+      <label class="field wide"><span>Sonntagsarbeit erlaubt aufgrund (Ausnahme von der Wochenendruhe)</span><input type="text" id="obj-sundaybasis" value="${esc(o.sundayBasis || '')}" placeholder="z. B. Krankenanstalt oder Betriebsvereinbarung vom …, leer = wie unter „Regeln“"></label>
+      <label class="check wide"><input type="checkbox" id="obj-trained" ${o.onlyTrained ? 'checked' : ''}><span>Nur eingeschultes Personal (Schlüssel, Alarm, Hygiene)</span></label>
+    </div>`
 }
 
-function winterSummary(o) {
-  const w = o.winter
-  const cfg = weatherRules()
-  const team = (w.team || []).map(empName).filter(Boolean)
-  return `Winterdienst fertig bis ${w.until || cfg.winterUntil} Uhr · ${w.minutes || cfg.winterMinutes} min · ${w.staff || 1} P. · Team: ${team.length ? team.join(', ') : 'keins (beim Anlegen offen)'}`
-}
+const instructionPart = (o) => `<div class="form-grid">
+    <label class="field wide"><span>Anweisungen (stehen im Einsatz, für Vertretungen und im Plan am Handy)</span><textarea id="obj-instructions" rows="4" style="font-family:inherit;font-size:inherit">${esc(o.instructions || '')}</textarea></label>
+    <div class="wide">${translationSection(o)}</div></div>
+    <p class="note">Keine Alarmcodes oder Passwörter eintragen: Alle im Büro und die Mitarbeitenden am Handy lesen diesen Text.</p>`
 
-function readWinter(existing) {
-  if (!document.getElementById('win-active')) return existing?.winter // Wetter-Modul aus: unverändert lassen
-  const active = checked('win-active')
-  const team = checkedValues('win-team')
-  const until = val('win-until')
-  const w = {
-    active,
-    until: /^\d{2}:\d{2}$/.test(until) ? until : undefined,
-    minutes: num('win-minutes') > 0 ? Math.round(num('win-minutes')) : undefined,
-    staff: Math.max(1, Math.round(num('win-staff') || 1)),
-    team,
-    note: val('win-note').trim() || undefined,
-  }
-  for (const k of Object.keys(w)) if (w[k] === undefined) delete w[k]
-  // ganz ohne Angaben: nichts speichern (alte Objekte bleiben unverändert)
-  if (!active && !team.length && !w.note && !w.until && !w.minutes && !existing?.winter) return undefined
-  return w
+function keysPart(o) {
+  const book = bookKeys(o.id)
+  if (book)
+    return `<p>${book.map((k) => `${esc(k.label)}${k.no ? ` (${esc(k.no)})` : ''}: <strong>${k.holderId ? esc(empName(k.holderId)) : 'im Büro'}</strong>`).join(' · ') || 'Keine aktiven Schlüssel.'}</p>
+      <p class="note">Die Schlüssel dieses Objekts stehen im Schlüsselbuch (Ausgabe, Rückgabe, Quittung). <button class="btn small" data-action="keys-open-object" data-obj="${esc(o.id)}">Im Schlüsselbuch öffnen</button></p>`
+  const keys = app.ui.modal.keys ?? o.keys ?? []
+  const people = app.data.employees.map((e) => [e.id, e.name])
+  return `${keys.map((k, i) => `<div class="inline-row"><input type="text" id="key-label-${i}" value="${esc(k.label)}" aria-label="Schlüssel"><select id="key-holder-${i}" aria-label="Bei">${options(people, k.holderId, { empty: 'im Büro' })}</select><button class="btn small danger" data-action="key-remove" data-idx="${i}">Entfernen</button></div>`).join('') || '<p class="muted">Noch kein Schlüssel eingetragen.</p>'}
+    <button class="btn small" id="key-add" data-action="key-add">${ICON.plus} Schlüssel</button>
+    <p class="note">Ist ein Schlüssel hinterlegt, zeigt der Plan bei jeder Vertretung ohne Schlüssel „Schlüsselübergabe nötig“.</p>`
 }
 
 function readKeys() {
@@ -295,22 +197,6 @@ function taskModal(c, { id, objectId, preset }) {
   })
 }
 
-// Intervall in einer Auswahl: w1 … w4 = alle 1 … 4 Wochen, m1 … m12 = alle 1 … 12 Monate (quartalsweise = m3,
-// halbjährlich = m6, jährlich = m12), once = einmalig
-const INTERVALS = [
-  ['w1', 'wöchentlich'],
-  ['w2', '14-tägig (alle 2 Wochen)'],
-  ['w3', 'alle 3 Wochen'],
-  ['w4', 'alle 4 Wochen'],
-  ['m1', 'monatlich'],
-  ['m2', 'alle 2 Monate'],
-  ['m3', 'quartalsweise (alle 3 Monate)'],
-  ['m6', 'halbjährlich'],
-  ['m12', 'jährlich'],
-  ['once', 'einmalig'],
-]
-const intervalOf = (r) => (r.type === 'once' ? 'once' : r.type === 'monthly' ? `m${[1, 2, 3, 6, 12].includes(Number(r.everyMonths)) ? Number(r.everyMonths) : 1}` : `w${Math.min(4, Math.max(1, Number(r.everyWeeks) || 1))}`)
-
 function readRecurrence() {
   const interval = val('task-interval')
   const type = interval === 'once' ? 'once' : interval.startsWith('m') ? 'monthly' : 'weekly'
@@ -369,48 +255,28 @@ function readTaskForm(existing) {
   }
 }
 
-function removeTaskEverywhere(id) {
-  const { data } = app
-  data.tasks = data.tasks.filter((t) => t.id !== id)
-  for (const key of Object.keys(data.assignments)) if (key.endsWith(`|${id}`)) delete data.assignments[key]
-  for (const key of Object.keys(data.overrides)) if (key.endsWith(`|${id}`)) delete data.overrides[key]
-}
-
-registerView({ id: 'sites', order: 90, label: 'Objekte & Leistungen', group: 'stamm', module: 'verwaltung', render: sitesView })
+registerView({ id: 'sites', order: 90, label: 'Objekte & Leistungen', group: 'stamm', module: 'verwaltung', render: objectsView })
 registerModal('object', objectModal, { module: 'verwaltung' })
 registerModal('task', taskModal, { module: 'verwaltung' })
 
-registerActions({
-  'sites-search': () => {
-    app.ui.sitesSearch = val('sites-q')
-    renderNow()
-    const el = document.getElementById('sites-q')
-    el?.focus()
-    el?.setSelectionRange(el.value.length, el.value.length)
-  },
-})
-
 registerActions(
   {
-    'obj-edit': (el) => {
-      openModal({ type: 'object', id: el.dataset.id })
-      if (el.dataset.focus) document.querySelector(`#modal-root .${el.dataset.focus}`)?.scrollIntoView({ block: 'start' })
-    },
+    // „Objekt anlegen“ und „Objekt bearbeiten“ aus allen Bereichen: das Objektblatt; data-focus: gleich zum Müllplan oder Winterdienst
+    'obj-edit': (el) => (el.dataset.id === 'new' ? newObject() : openObject(el.dataset.id, { 'waste-form': 'ob-muell', winter: 'ob-winter' }[el.dataset.focus])),
+    'obj-more': (el) => openModal({ type: 'object', id: el.dataset.id, part: el.dataset.part || 'info' }),
     'key-add': () => {
       app.ui.modal.keys = [...readKeys(), { label: 'Haupteingang', holderId: '' }]
-      app.ui.modal.waste = readWaste()
-      renderModalKeepingInput(/^key-|^wsr-/)
+      renderModalKeepingInput(/^key-/)
     },
     'key-remove': (el) => {
       const keys = readKeys()
       keys.splice(Number(el.dataset.idx), 1)
       app.ui.modal.keys = keys
-      app.ui.modal.waste = readWaste()
-      renderModalKeepingInput(/^key-|^wsr-/)
+      renderModalKeepingInput(/^key-/)
     },
     'obj-geocode': async (el) => {
-      const address = val('obj-address').trim()
-      if (!address) return toast('Bitte zuerst die Adresse eintragen.')
+      const address = app.data.objects.find((o) => o.id === app.ui.modal?.id)?.address
+      if (!address) return toast('Bitte zuerst im Objektblatt die Adresse eintragen.')
       el.disabled = true
       try {
         const hit = await geocode(address)
@@ -424,52 +290,45 @@ registerActions(
       }
     },
     'obj-save': (el) => {
-      const id = el.dataset.id
-      const existing = id === 'new' ? { id: uid('o') } : app.data.objects.find((o) => o.id === id)
-      const obj = {
-        ...existing,
-        name: val('obj-name').trim(),
-        short: val('obj-short').trim(),
-        address: val('obj-address').trim(),
-        lat: parseCoords(val('obj-coords'))?.lat,
-        lon: parseCoords(val('obj-coords'))?.lon,
-        region: val('obj-region').trim() || undefined,
-        color: Number(val('obj-color')) || 1,
-        budgetHoursMonth: num('obj-budget') || undefined,
-        onlyTrained: checked('obj-trained'),
-        sundayBasis: val('obj-sundaybasis').trim() || undefined,
-        instructions: val('obj-instructions').trim() || undefined,
-        contact: document.getElementById('obj-contact') ? val('obj-contact').trim() || undefined : existing.contact,
-        // Art des Objekts (core/objekt-arten.js): nichts angekreuzt = Unterhaltsreinigung
-        kinds: document.querySelector('input[name="obj-kind"]') ? [...document.querySelectorAll('input[name="obj-kind"]:checked')].map((x) => x.value).filter(Boolean) : existing.kinds,
-        proofEmail: val('obj-proofemail').trim() || undefined,
-        keys: bookKeys(existing.id) ? existing.keys || [] : readKeys(),
-        winter: readWinter(existing),
-        weatherPlace: document.getElementById('obj-weatherplace') ? val('obj-weatherplace') || undefined : existing.weatherPlace,
+      const existing = app.data.objects.find((o) => o.id === el.dataset.id)
+      if (!existing) return closeModal()
+      // je Dialog nur ein Teil: was nicht zu sehen ist, bleibt, wie es war
+      const has = (id) => !!document.getElementById(id)
+      const obj = { ...existing }
+      if (has('obj-short')) {
+        const coords = val('obj-coords').trim()
+        if (coords && !parseCoords(coords)) return toast('Den Punkt bitte als „Breite, Länge“ eintragen, z. B. 47.80950, 13.05500.')
+        Object.assign(obj, {
+          short: val('obj-short').trim() || obj.name.split(' ')[0],
+          region: val('obj-region').trim() || undefined,
+          color: Number(val('obj-color')) || 1,
+          budgetHoursMonth: num('obj-budget') || undefined,
+          proofEmail: val('obj-proofemail').trim() || undefined,
+          lat: parseCoords(coords)?.lat,
+          lon: parseCoords(coords)?.lon,
+          sundayBasis: val('obj-sundaybasis').trim() || undefined,
+          onlyTrained: checked('obj-trained'),
+        })
+        if (obj.proofEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(obj.proofEmail)) return toast('Die E-Mail-Adresse für den Leistungsnachweis sieht nicht richtig aus.')
       }
-      const waste = readWaste()
-      obj.waste = waste.streams?.length ? waste : undefined
-      if (document.getElementById(`spr-${FOREIGN_LANGUAGES[0].id}`)) {
+      if (has('obj-weatherplace')) obj.weatherPlace = val('obj-weatherplace') || undefined
+      if (has('key-add')) obj.keys = readKeys()
+      if (has('ws-out')) obj.waste = readWaste()
+      const texts = has('obj-instructions')
+      if (texts) {
+        obj.instructions = val('obj-instructions').trim() || undefined
         const field = (id) => document.getElementById(`spr-${id}`)
         const inputs = Object.fromEntries(FOREIGN_LANGUAGES.map((l) => [l.id, field(l.id).value]))
         const confirmed = FOREIGN_LANGUAGES.filter((l) => field(l.id).dataset.ok).map((l) => l.id)
         const ki = FOREIGN_LANGUAGES.filter((l) => field(l.id).dataset.ki && field(l.id).value.trim() === field(l.id).dataset.ki.trim()).map((l) => l.id)
         obj.instructionsI18n = updateTranslations(existing, obj.instructions, inputs, { confirmed, ki, by: app.user?.name || '', at: todayISO() })
       }
-      if (!obj.name) return toast('Bitte einen Namen eingeben.')
-      if (obj.proofEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(obj.proofEmail)) return toast('Die E-Mail-Adresse für den Leistungsnachweis sieht nicht richtig aus.')
-      if (val('obj-coords').trim() && !parseCoords(val('obj-coords'))) return toast('Koordinaten bitte als „Breite, Länge“ eintragen, z. B. 47.80950, 13.05500.')
-      if (!obj.short) obj.short = obj.name.split(' ')[0]
-      if (Array.isArray(obj.kinds) && !obj.kinds.length) obj.kinds = undefined
       for (const k of Object.keys(obj)) if (obj[k] === undefined) delete obj[k]
-      if (id === 'new') app.data.objects.push(obj)
-      else app.data.objects = app.data.objects.map((o) => (o.id === id ? obj : o))
+      app.data.objects = app.data.objects.map((o) => (o.id === obj.id ? obj : o))
       persist()
       closeModal()
       renderNow()
-      // neues Objekt (egal welcher Art): gleich weiter mit dem Stammdatenblatt und den Ansprechpartnern
-      if (id === 'new' && ACTIONS['sb-edit']) return ACTIONS['sb-edit']({ dataset: { id: obj.id, fresh: '1' } })
-      const stale = staleLanguages(obj)
+      const stale = texts ? staleLanguages(obj) : []
       if (stale.length) toast(`Gespeichert. Übersetzung veraltet (${stale.map((x) => langInfo(x).label).join(', ')}): am Handy steht dazu der deutsche Text. Bitte unter „Übersetzungen für Mitarbeitende“ anpassen.`)
     },
     'spr-passt': (el) => {
@@ -524,17 +383,13 @@ registerActions(
       if (box) box.innerHTML = ''
     },
     'obj-delete': (el) => {
-      if (app.ui.confirm !== 'obj-delete') {
-        app.ui.confirm = 'obj-delete'
-        return renderModal()
-      }
+      if (!confirmStep('obj-delete')) return
       const id = el.dataset.id
       for (const t of app.data.tasks.filter((x) => x.objectId === id)) removeTaskEverywhere(t.id)
       for (const action of ['out', 'in']) removeTaskEverywhere(`muell-${id}-${action}`)
       app.data.objects = app.data.objects.filter((o) => o.id !== id)
       for (const e of app.data.employees) e.trained = (e.trained || []).filter((x) => x !== id)
       persist()
-      closeModal()
       renderNow()
     },
     'task-edit': (el) => {
@@ -553,6 +408,7 @@ registerActions(
       for (const k of Object.keys(task)) if (task[k] === undefined) delete task[k]
       if (id === 'new') app.data.tasks.push(task)
       else app.data.tasks = app.data.tasks.map((t) => (t.id === id ? task : t))
+      forgetEdit(id)
       for (const empId of task.regulars) {
         const emp = app.data.employees.find((e) => e.id === empId)
         if (emp && !(emp.trained || []).includes(task.objectId)) emp.trained = [...(emp.trained || []), task.objectId]
@@ -568,6 +424,7 @@ registerActions(
         return renderModal()
       }
       removeTaskEverywhere(el.dataset.id)
+      forgetEdit(el.dataset.id)
       persist()
       closeModal()
       renderNow()

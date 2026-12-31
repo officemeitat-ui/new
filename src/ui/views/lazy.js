@@ -167,15 +167,22 @@ lazy(BUERO, {
 // staff.js
 lazy(BUERO, {
   views: [{ id: 'staff', order: 80, label: 'Mitarbeitende', group: 'stamm' }],
-  modals: 'employee import',
-  actions: 'import-template emp-edit emp-save emp-delete import-open import-preview import-run',
+  modals: 'employee',
+  actions: 'emp-edit emp-save emp-delete',
 })
 
-// sites.js
+// excel-import.js: bestehende Listen aus Excel übernehmen (Einstellungen). Kürzel xl-
+lazy(BUERO, {
+  views: [{ id: 'excel-import', order: 129, label: 'Excel-Import', group: 'stamm', noWeek: true, icon: '<path d="M4 4.5h16v15H4z"/><path d="M4 9.5h16M4 14.5h16M10 9.5v10"/>', text: 'Bestehende Listen aus Excel übernehmen' }],
+  modals: 'import',
+  actions: 'xl-file xl-kind xl-drop xl-run xl-other import-open import-preview import-run',
+})
+
+// sites.js mit objekt-blatt.js (Objektliste und Objektblatt, Kürzel ob-) und google-karte.js
 lazy(BUERO, {
   views: [{ id: 'sites', order: 90, label: 'Objekte & Leistungen', group: 'stamm', module: 'verwaltung' }],
   modals: 'object task',
-  actions: 'sites-search waste-add waste-remove waste-redraw waste-copy waste-import waste-file waste-town waste-plan-apply obj-edit key-add key-remove obj-geocode obj-save spr-passt spr-ki spr-ki-ok spr-ki-weg obj-delete task-edit task-save task-delete',
+  actions: 'gm-kind sites-search ob-open ob-close ob-new ob-f ob-hit ob-area ob-add ob-t ob-person ob-del ob-w ob-w-person ob-m waste-add waste-remove waste-redraw waste-copy waste-import waste-file obj-edit obj-more key-add key-remove obj-geocode obj-save spr-passt spr-ki spr-ki-ok spr-ki-weg obj-delete task-edit task-save task-delete',
 })
 
 // checkliste.js: Checkliste am Handy – Abruf mit den Stempelungen, Stand im Einsatz-Dialog, „Zu erledigen“, Punkte im
@@ -363,7 +370,7 @@ lazy(BUERO, {
   ],
   // mit dem Lageplan (ui/lageplan.js)
   modals: 'tech-edit lp-edit',
-  actions: 'tech-del tech-edit tech-photo tech-save lp-open lp-kind lp-start lp-undo lp-cancel lp-finish lp-label lp-del lp-save',
+  actions: 'tech-del tech-edit tech-photo tech-save lp-open lp-view lp-kind lp-start lp-undo lp-cancel lp-finish lp-label lp-del lp-save',
 })
 
 // schaeden.js: Schadensfälle (Hergang, Fotos, Versicherungsfall, Kosten, Schadensmeldung). Kürzel sch-

@@ -737,7 +737,7 @@ tr.row-mine td:first-child { box-shadow: inset 3px 0 0 var(--ok); }
 .wx-winter.need { border-color: var(--info); background: var(--info-soft); }
 .wx-alert { border-color: var(--warn); background: var(--warn-soft); }
 .wx-winter p, .wx-alert p { margin: 4px 0; }
-.wx-winter svg, .obj-winter h3 svg, .tag.winter svg, .btn svg.wx { width: 14px; height: 14px; vertical-align: -2px; }
+.wx-winter svg, .tag.winter svg, .btn svg.wx { width: 14px; height: 14px; vertical-align: -2px; }
 .tag.winter { color: var(--info); border-color: currentColor; background: var(--info-soft); white-space: normal; }
 .pill.wx-gelb { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 1px currentColor; }
 .pill.wx-orange { background: color-mix(in srgb, var(--warn-soft) 50%, var(--err-soft)); color: color-mix(in srgb, var(--warn) 45%, var(--err)); box-shadow: inset 0 0 0 1px currentColor; }
@@ -3847,8 +3847,6 @@ table.data.wzp-geraete { min-width: 0; }
 .ok-person legend { padding: 0 6px; font-weight: 600; font-size: 0.9rem; }
 .ok-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 14px; margin: 8px 0 12px; }
 .ok-kinds td:not(:first-child), .ok-kinds th:not(:first-child) { text-align: center; }
-.obj-kinds { display: flex; flex-wrap: wrap; gap: 6px 18px; border: 0; padding: 0; margin: 0; }
-.obj-kinds legend { font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
 @media (max-width: 640px) { .ok-cards { grid-template-columns: 1fr; } }
 
 /* Wochen-Zeitleiste (views/zeitleiste.js): Tage untereinander, Einsätze als Balken auf der Uhrzeit */
@@ -3960,11 +3958,6 @@ table.data.wzp-geraete { min-width: 0; }
 @media (max-width: 600px) { .akte-hit { grid-template-columns: 1fr; } .akte-hit .akte-badges { grid-column: 1; grid-row: auto; justify-content: flex-start; } }
 
 /* Müllplan: Abfuhrplan der Gemeinde (ui/waste-form.js, views/waste.js) */
-.waste-plan { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: var(--surface-2); }
-.waste-plan h4 { margin: 0 0 8px; }
-.waste-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 4px 0; }
-.waste-pick .check { min-width: 9.5em; }
-.waste-pick select { max-width: 100%; }
 .waste-who-line { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .waste-plans { margin: 0 0 14px; }
 .waste-plan-list { margin: 8px 0; padding-left: 1.2em; }
@@ -3985,3 +3978,132 @@ section.card.akte-check { margin: 12px 0; }
 a[href^='tel:']:not(.btn):not(.pill) { color: var(--accent); font-weight: 600; text-decoration: none; white-space: nowrap; }
 a[href^='tel:']:not(.btn):not(.pill):hover, a[href^='tel:']:not(.btn):not(.pill):focus-visible { text-decoration: underline; }
 .akte-head h3 { margin-top: 0; }
+
+/* Objektliste und Objektblatt (views/objekt-blatt.js): eine Seite zum direkten Ausfüllen */
+.ob-list { display: grid; background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--card-shadow); overflow: hidden; }
+.ob-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 6px 18px; align-items: start; width: 100%; padding: 12px 16px; border: 0; border-left: 4px solid var(--obj); border-bottom: 1px solid var(--line-soft); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.ob-row:last-child { border-bottom: 0; }
+.ob-row:hover { background: var(--accent-soft); }
+.ob-row:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ob-row .muted { font-size: 0.9rem; }
+.ob-who, .ob-times, .ob-contact { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.ob-who strong { font-size: 1.05rem; }
+.ob-areas { display: flex; flex-wrap: wrap; gap: 4px; }
+.ob-start { max-width: 44rem; padding: 32px 28px; background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--card-shadow); }
+.ob-start h3 { margin: 0 0 6px; font-size: 1.3rem; }
+.ob-start p { margin: 0 0 18px; }
+.ob-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; }
+.ob-sheet { display: grid; gap: 14px; }
+.ob-card { min-width: 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--card-shadow); scroll-margin-top: 70px; }
+.ob-card > h3 { margin: 0 0 12px; font-size: 1.15rem; }
+.ob-main { border-top: 4px solid var(--obj); }
+.ob-main h2 { margin: 0 0 12px; overflow-wrap: anywhere; }
+.ob-basis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+.ob-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 12px 14px; align-content: start; }
+.ob-fields.one { grid-template-columns: minmax(0, 1fr); }
+.ob-fields .wide { grid-column: 1 / -1; }
+.ob-sheet input:not([type='checkbox']), .ob-sheet select { min-height: 42px; font-size: 1rem; }
+.ob-hits { display: grid; gap: 6px; }
+.ob-hits .btn { justify-content: flex-start; text-align: left; white-space: normal; }
+.ob-geo { margin: 6px 0 0; color: var(--muted); }
+#ob-geo:empty { display: none; }
+.ob-ticks, .ob-group > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.ob-tick { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 14px 7px 12px; border: 1px solid var(--line-strong); border-radius: 10px; cursor: pointer; }
+.ob-tick:hover { border-color: var(--accent); }
+.ob-tick.on { border-color: var(--accent); background: var(--accent-soft); }
+.ob-tick.ask { border-color: var(--err); background: var(--err-soft); }
+.ob-tick:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ob-tick input { width: 19px; height: 19px; margin: 0; accent-color: var(--accent); }
+.ob-tick span { display: grid; }
+.ob-tick strong { font-weight: 600; }
+.ob-tick small { color: var(--muted); }
+.ob-tick.ask small { color: var(--err); }
+.ob-ticks .ob-tick { flex: 1 1 17rem; padding-block: 11px; }
+.ob-ticks .ob-tick strong { font-size: 1.05rem; }
+.ob-groups { display: grid; gap: 12px; margin-top: 16px; }
+.ob-group { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.ob-group > span { color: var(--muted); }
+.ob-task { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; padding: 14px 0; border-top: 1px solid var(--line-soft); }
+.ob-card > h3 + datalist + .ob-task { border-top: 0; padding-top: 0; }
+.ob-cell { display: grid; gap: 4px; min-width: 0; }
+.ob-cell > span:first-child { color: var(--muted); font-size: 0.85rem; }
+.ob-cell > em { display: flex; align-items: center; min-height: 42px; font-style: normal; }
+.ob-cell select, .ob-cell input:not([type='checkbox']) { width: 100%; }
+.ob-label { flex: 1 1 15rem; }
+.ob-days { display: flex; gap: 4px; }
+.ob-days label { position: relative; }
+.ob-days input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ob-days span { display: grid; place-items: center; width: 40px; height: 42px; border: 1px solid var(--line-strong); border-radius: 8px; font-weight: 600; }
+.ob-days input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.ob-days input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ob-wer { flex: 1 1 18rem; }
+.ob-people { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ob-people select { flex: 0 1 13rem; width: auto; min-width: 9rem; }
+.ob-person { display: inline-flex; align-items: center; gap: 2px; min-height: 42px; padding-left: 12px; border-radius: 10px; background: var(--accent-soft); font-weight: 600; }
+.ob-person:has(> :last-child:not(button)), .ob-person:not(:has(button)) { padding-right: 12px; }
+.ob-person button { min-width: 36px; min-height: 42px; border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.ob-person button:hover { color: var(--err); }
+.ob-task-foot { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.ob-task-btns { display: flex; gap: 6px; margin-left: auto; }
+.ob-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 14px; }
+.ob-law { margin: 10px 0 0; font-size: 0.9rem; max-width: 70ch; }
+.ob-q { margin: 16px 0 8px; font-weight: 600; }
+.ob-bins { display: grid; gap: 8px; }
+.ob-bin { display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: 6px 14px; align-items: center; }
+.ob-bin-when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; min-width: 0; }
+.ob-bin-when select { max-width: 100%; }
+.ob-ref { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--muted); }
+.ob-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.ob-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 20px; background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--card-shadow); }
+.ob-end .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Google Maps (google-karte.js) */
+.gmap { display: grid; grid-template-rows: minmax(260px, 1fr) auto; gap: 8px; min-width: 0; }
+.gmap iframe { width: 100%; height: 100%; min-height: 260px; border: 0; border-radius: 10px; background: var(--surface-2); }
+.gmap-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.gmap-empty { grid-template-rows: 1fr; place-items: center; min-height: 260px; padding: 20px; border-radius: 10px; background: var(--surface-2); color: var(--muted); text-align: center; }
+.gmap-empty p { margin: 0; max-width: 26rem; }
+.lp-views { margin-bottom: 10px; }
+.modal .gmap { grid-template-rows: min(58vh, 520px) auto; }
+
+/* Excel-Import (views/excel-import.js) */
+.xl-main, .xl-item, main > section.card:has(.xl-others) { margin: 12px 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--card-shadow); }
+.xl-main h3, .xl-item h3, section.card:has(.xl-others) h3 { margin: 0 0 10px; }
+.xl-item > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.xl-item .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.xl-drop { position: relative; display: grid; place-items: center; min-height: 42px; border: 1px dashed var(--line-strong); border-radius: 10px; }
+.xl-drop:hover, .xl-drop:focus-within { border-color: var(--accent); background: var(--accent-soft); }
+.xl-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.xl-drop span { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; }
+.xl-drop svg { flex: none; width: 18px; height: 18px; }
+.xl-main > .xl-drop { min-height: 130px; }
+.xl-main > .xl-drop strong { font-size: 1.1rem; }
+.xl-paste { margin: 8px 0 0; }
+.xl-paste .link-btn { font-size: 1em; }
+#xl-result:empty { display: none; }
+#sites-q { width: min(26rem, 100%); }
+.xl-others { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.xl-others li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 12px; }
+.xl-others li > span { display: grid; }
+
+@media (max-width: 1100px) {
+  .ob-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+}
+@media (max-width: 860px) {
+  .ob-basis { grid-template-columns: minmax(0, 1fr); }
+  .ob-group { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .ob-row { grid-template-columns: minmax(0, 1fr); padding: 12px 14px; }
+  .ob-card { padding: 16px 14px; }
+  .ob-start { padding: 24px 18px; }
+  .ob-task { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ob-label, .ob-wer, .ob-task-foot, .ob-task .ob-cell[role='group'] { grid-column: 1 / -1; }
+  .ob-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .ob-days span { width: auto; }
+  .ob-bin { grid-template-columns: minmax(0, 1fr); padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+  .ob-people select { flex: 1 1 100%; }
+  .ob-end .actions, .ob-end .btn { flex: 1 1 100%; justify-content: center; }
+  .xl-others li { grid-template-columns: minmax(0, 1fr) auto; }
+  .xl-others li > span { grid-column: 1 / -1; }
+}

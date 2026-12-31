@@ -134,7 +134,6 @@ function geraeteView() {
         single: false,
         items: [
           ed && { label: 'Gerät anlegen', icon: ICON.plus, action: 'gr-edit-open', hint: 'Inventarnummer, Art, Standort' },
-          ed && { label: 'Aus Excel einfügen', icon: ICON.upload, action: 'gr-import-open', hint: 'Bezeichnung, Hersteller, Seriennummer …' },
           ed && live && { label: 'Prüfung erfassen', icon: ICON.check, action: 'gr-check-open' },
           ed && live && { label: 'Ausgeben oder zurücknehmen', icon: ICON.send, action: 'gr-issue-open' },
           ed && { label: 'Arten und Prüfintervalle', icon: ICON.gear, action: 'gr-types-open', hint: 'Vorschläge anpassen' },

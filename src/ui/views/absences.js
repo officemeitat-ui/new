@@ -116,7 +116,7 @@ function absencesView(c) {
       <td class="edit-only"><button class="btn small ${app.ui.confirm === `abs-${a.id}` ? 'danger confirm' : 'danger'}" data-action="abs-delete" data-id="${esc(a.id)}">${app.ui.confirm === `abs-${a.id}` ? 'Wirklich?' : 'Löschen'}</button></td></tr>`
     })
     .join('')
-  return `<div class="section-head"><div><h2>Abwesenheiten</h2><p>Alle Urlaube, Krankenstände und Zeitausgleiche auf einen Blick. Eintragen geht direkt beim Mitarbeiter (Mitarbeitende → „Abwesend“) oder hier mit dem Knopf. Danach zeigt der Assistent, welche Einsätze eine Vertretung brauchen.</p></div><div class="actions"><span class="edit-only">${reportAbsenceButton({ label: `${ICON.plus} Abwesenheit eintragen`, cls: 'btn primary' })} <button class="btn" data-action="abs-import-open" title="Urlaubsplan oder Liste der Krankenstände auf einmal einfügen">${ICON.upload} Aus Excel einfügen</button></span>${monthPicker(c)}</div></div>
+  return `<div class="section-head"><div><h2>Abwesenheiten</h2><p>Alle Urlaube, Krankenstände und Zeitausgleiche auf einen Blick. Eintragen geht direkt beim Mitarbeiter (Mitarbeitende → „Abwesend“) oder hier mit dem Knopf. Danach zeigt der Assistent, welche Einsätze eine Vertretung brauchen.</p></div><div class="actions"><span class="edit-only">${reportAbsenceButton({ label: `${ICON.plus} Abwesenheit eintragen`, cls: 'btn primary' })}</span>${monthPicker(c)}</div></div>
     ${importUndoBanner('absences')}
     ${filterBar(c, { problems: false })}
     <h3>${MONTH_LONG[m - 1]} ${y}</h3>

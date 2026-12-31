@@ -159,17 +159,20 @@ try {
   check('Foto-Doku beim Objekt im Bereich Grünfläche, 2 Fotos', doc?.area === 'gruen' && doc.photos.length === 2 && /\/doku\//.test(doc.photos[0].path), JSON.stringify(doc))
   check('Akte zeigt Foto-Doku', /Rasen gemäht/.test(await O.text('main .akte-docs')))
 
-  // ------------------------------------------------ 7. Neues Objekt: gleich das Stammdatenblatt
+  // ------------------------------------------------ 7. Neues Objekt: Stammdatenblatt aus dem Objektblatt
   await O.act('obj-edit', { id: 'new' })
-  await O.page.waitForSelector('.modal #obj-name')
-  await O.page.fill('#obj-name', 'Neubau Testgasse')
-  await O.page.click('.modal [data-action="obj-save"]')
+  await O.page.waitForSelector('main #ob-name')
+  await O.page.fill('#ob-name', 'Neubau Testgasse')
+  await O.page.keyboard.press('Tab')
+  await O.page.waitForSelector('main [data-action="sb-edit"]')
+  await O.page.click('main [data-action="sb-edit"]')
   await O.page.waitForSelector('.modal #sb-kunde', { timeout: 8000 })
-  check('Neues Objekt: Stammdatenblatt öffnet sich', /Objekt angelegt/.test(await O.text('.modal')))
+  check('Neues Objekt: Stammdatenblatt öffnet sich', /Neubau Testgasse/.test(await O.text('.modal')))
   await O.page.fill('#sb-kunde', 'Testkunde')
   await O.page.click('.modal [data-action="sb-save"]')
+  await O.page.click('main [data-action="oo-goto"]')
   await O.waitFor(async () => /Neubau Testgasse/.test(await O.text('main .akte-head h3')), 8000)
-  check('Danach die Akte mit „Was fehlt noch“', /Neubau Testgasse/.test(await O.text('main .akte-head')) && /Was fehlt noch/.test(await O.text('main')))
+  check('Aus dem Objektblatt in die Akte, dort steht „Was fehlt noch“', /Neubau Testgasse/.test(await O.text('main .akte-head')) && /Was fehlt noch/.test(await O.text('main')))
 
   // ------------------------------------------------ 8. Handy
   await O.page.setViewportSize({ width: 390, height: 844 })

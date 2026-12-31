@@ -168,7 +168,7 @@ const NAV_ORDER = {
   betrieb: ['material', 'geraete', 'fahrzeuge', 'nachhaltigkeit'],
   vertrieb: ['vertrieb', 'empfehlungen', 'ausschreibungen'],
   ki: ['assistenz', 'automationen', 'chat', 'posteingang', 'anleitung'],
-  verwaltung: ['rules', 'berechtigungen', 'aenderungen', 'datenschutz', 'system', 'sicherung', 'neustart'],
+  verwaltung: ['rules', 'berechtigungen', 'aenderungen', 'datenschutz', 'excel-import', 'system', 'sicherung', 'neustart'],
 }
 // Menü kurz halten: je Hauptpunkt vorne das Wichtigste (NAV_MAIN), dann benannte Unterpunkte (NAV_GROUPS) und
 // eingegliederte Bereiche (zugeklappt), alles Übrige unter „Weitere“ (zugeklappt). Ohne Eintrag in NAV_MAIN steht alles

@@ -5,6 +5,7 @@ import './calculation.js'
 import './proof.js'
 import './staff.js'
 import './sites.js'
+import './excel-import.js'
 // Checkliste am Handy (Einsatz-Dialog, Zu erledigen, Punkte der Leistung)
 import './checkliste.js'
 import './trainings.js'

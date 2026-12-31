@@ -512,6 +512,13 @@ const DYNAMISCH = [
   { file: 'src/ui/views/invoicing-abrechnung.js', kind: 'data-action', expr: '${action}', why: 'Umschalter: seg(name, …)', helper: { fn: 'seg', arg: 0, in: ['src/ui/views/invoicing-abrechnung.js'] } },
   { file: 'src/ui/views/invoicing-laeufe.js', kind: 'data-change', expr: '${action}', why: 'Häkchen im Rechnungslauf: pick(…, name)', helper: { fn: 'pick', arg: 3, in: ['src/ui/views/invoicing-laeufe.js'] } },
   { file: 'src/ui/views/purchase.js', kind: 'data-action', expr: "${tab === 'kassenbuch' ? 'view\" data-view=\"kassenbuch' : `ek-tab\" data-v=\"${tab}`}", why: 'Kacheln im Einkauf: Kassenbuch öffnet die Ansicht, sonst den Reiter', names: ['view', 'ek-tab'] },
+  { file: 'src/ui/views/excel-import.js', kind: 'ACTIONS[…]', expr: 'o.action', why: 'Andere Listen: action: … in OTHERS', props: true },
+  { file: 'src/ui/views/excel-import.js', kind: 'data-action', expr: '${o.action}', why: 'Andere Listen: action: … in OTHERS', props: true },
+  { file: 'src/ui/views/excel-import.js', kind: 'data-of', expr: '${o.action}', why: 'Andere Listen: Datei für den Dialog aus OTHERS', props: true },
+  { file: 'src/ui/views/excel-import.js', kind: 'data-change', expr: '${action}', why: 'Dateifeld: drop(id, Text, name)', helper: { fn: 'drop', arg: 2, in: ['src/ui/views/excel-import.js'] } },
+  { file: 'src/ui/views/objekt-blatt.js', kind: 'data-change', expr: '${action}', why: 'Felder des Objektblatts: input(…, { action }), people(…, { action })', names: ['ob-f', 'ob-t', 'ob-w', 'ob-m', 'ob-person', 'ob-w-person'] },
+  { file: 'src/ui/views/objekt-blatt.js', kind: 'data-action', expr: '${action}', why: 'Person entfernen (people) und „Mehr zu diesem Objekt“ (btn)', names: ['ob-person', 'ob-w-person'] },
+  { file: 'src/ui/views/objekt-blatt.js', kind: 'ACTIONS[…]', expr: 'action', why: '„Mehr zu diesem Objekt“: btn(name, …)', helper: { fn: 'btn', arg: 0, in: ['src/ui/views/objekt-blatt.js'] } },
   // data-change trägt an diesen Knöpfen die Kennung des Wechsels (Knöpfe lösen kein change aus)
   { file: 'src/ui/views/vehicles.js', kind: 'data-change', expr: '${esc(c.id)}', why: 'Kennung des Wechsels am Knopf', keine: true },
   { file: 'src/ui/views/vehicles.js', kind: 'data-change', expr: '${esc(change.id)}', why: 'Kennung des Wechsels am Knopf', keine: true },

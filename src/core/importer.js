@@ -1,6 +1,6 @@
-// Import aus Excel: Zeilen in Excel markieren, kopieren und einfügen
-// (Tabulator-getrennt) oder CSV mit Semikolon. Spalten werden über die
-// Überschriften erkannt, die Reihenfolge ist egal.
+// Import aus Excel: Datei (.xlsx, .csv; ui/excel-datei.js liest die Zellen, tableFromRows findet die Überschrift)
+// oder in Excel markierte Zeilen, kopiert und eingefügt (Tabulator-getrennt, CSV mit Semikolon). Spalten werden
+// über die Überschriften erkannt, die Reihenfolge ist egal. Eine reine Objektliste ohne Tage und Uhrzeiten geht auch.
 
 import { addDays, isoWeek, WEEKDAY_SHORT } from './dates.js'
 import { DEFAULT_HOLIDAY_RULE } from './plan.js'
@@ -9,7 +9,7 @@ import { langInfo, LANGUAGES } from './sprachen.js'
 export const EMPLOYEE_TEMPLATE = ['Name', 'Personalnummer', 'Beschäftigung', 'Wochenstunden', 'E-Mail', 'Team', 'Qualifikationen', 'Tage', 'Von', 'Bis', 'Sprache', 'Handy', 'Resturlaub', 'Zeitkonto']
 export const TASK_TEMPLATE = ['Objekt', 'Adresse', 'Revier', 'Leistung', 'Tage', 'Von', 'Bis', 'Personen', 'Stammkraft', 'Intervall', 'An Feiertagen', 'Art', 'Fahrzeit danach', 'Fahrtnotiz', 'Pause']
 
-const norm = (s) => String(s ?? '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '')
+const norm = (s) => String(s ?? '').trim().toLowerCase().replace(/ß/g, 'ss').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]/g, '')
 
 const ALIASES = {
   name: ['name', 'mitarbeiter', 'mitarbeiterin', 'mitarbeiterinnen'],
@@ -23,8 +23,10 @@ const ALIASES = {
   days: ['tage', 'wochentage'],
   from: ['von', 'beginn', 'start'],
   to: ['bis', 'ende'],
-  object: ['objekt', 'kunde', 'standort'],
-  address: ['adresse', 'anschrift', 'ort'],
+  object: ['objekt', 'objektname', 'kunde', 'standort', 'liegenschaft', 'bezeichnungobjekt', 'name'],
+  address: ['adresse', 'anschrift', 'objektadresse', 'strasse', 'strassehausnummer', 'strassenr', 'strasseundhausnummer'],
+  zip: ['plz', 'postleitzahl'],
+  town: ['ort', 'stadt', 'gemeinde'],
   label: ['leistung', 'tatigkeit', 'taetigkeit', 'bezeichnung'],
   staff: ['personen', 'anzahl', 'kopfe'],
   regulars: ['stammkraft', 'stammkrafte', 'stammpersonal'],
@@ -46,6 +48,64 @@ export function parseTable(text) {
   const rows = lines.map((l) => l.split(sep).map((c) => c.trim().replace(/^"(.*)"$/, '$1')))
   const header = rows[0]
   return rows.slice(1).map((r) => Object.fromEntries(header.map((h, i) => [h, r[i] ?? ''])))
+}
+
+/** Zelle als Text: Uhrzeit „17:30“, Datum „31.12.2026“, Zeilenumbrüche und Tabulatoren als Leerzeichen. */
+export function cellText(v) {
+  if (v === null || v === undefined) return ''
+  if (v instanceof Date) {
+    if (Number.isNaN(v.getTime())) return ''
+    // Excel legt die Wanduhrzeit als UTC ab; reine Uhrzeiten liegen auf dem 30.12.1899. Auf Minuten gerundet (17:29:59,999)
+    const iso = new Date(Math.round(v.getTime() / 60000) * 60000).toISOString()
+    return v.getUTCFullYear() < 1905 ? iso.slice(11, 16) : iso.slice(0, 10).split('-').reverse().join('.')
+  }
+  return String(v).replace(/\s+/g, ' ').trim()
+}
+
+const FIELDS = {
+  employees: ['name', 'personnelNo', 'type', 'weeklyHours', 'email', 'phone', 'team', 'skills', 'days', 'from', 'to', 'lang', 'vacationRest', 'startBalance'],
+  tasks: ['object', 'address', 'zip', 'town', 'team', 'label', 'days', 'from', 'to', 'staff', 'regulars', 'every', 'holiday', 'category', 'travel', 'travelNote', 'pause'],
+}
+const knows = (field, header) => ALIASES[field].includes(norm(header))
+
+/**
+ * Zeilen einer Datei ([{ no, cells }] oder [cells]) → { text, lines, columns, unknown } für importTasks/importEmployees.
+ * Die Überschrift ist die Zeile (der ersten 20) mit den meisten bekannten Spalten samt Name bzw. Objekt; Titelzeilen
+ * darüber zählen nicht. lines: Zeilennummer in der Datei je Datenzeile. Ohne Überschrift: null.
+ */
+export function tableFromRows(rows, kind = 'tasks') {
+  const list = (rows || []).map((r, i) => (Array.isArray(r) ? { no: i + 1, cells: r } : r)).map((r) => ({ no: r.no, cells: Array.from(r.cells || [], cellText) }))
+  const key = kind === 'employees' ? 'name' : 'object'
+  let head = -1
+  let best = 0
+  for (let i = 0; i < Math.min(20, list.length); i++) {
+    const cells = list[i].cells
+    if (!cells.some((c) => knows(key, c))) continue
+    const score = FIELDS[kind].filter((f) => cells.some((c) => knows(f, c))).length
+    if (score > best) {
+      best = score
+      head = i
+    }
+  }
+  if (head < 0) return null
+  const header = list[head].cells
+  const data = list.slice(head + 1).filter((r) => r.cells.some(Boolean))
+  const line = (cells) => header.map((_, i) => cells[i] || '').join('\t')
+  return {
+    text: [line(header), ...data.map((r) => line(r.cells))].join('\n'),
+    lines: data.map((r) => r.no),
+    columns: header.filter((h) => h && FIELDS[kind].some((f) => knows(f, h))),
+    unknown: header.filter((h) => h && !FIELDS[kind].some((f) => knows(f, h))),
+  }
+}
+
+/** Sieht die eingefügte Tabelle nach der anderen Liste aus? (Mitarbeiterliste bei den Objekten und umgekehrt) */
+export function wrongList(text, kind) {
+  const header = Object.keys(parseTable(`${String(text).split('\n')[0]}\n-`)[0] || {})
+  const has = (f) => header.some((h) => knows(f, h))
+  const explicit = header.some((h) => ['objekt', 'objektname', 'kunde', 'standort', 'liegenschaft'].includes(norm(h)))
+  if (kind === 'tasks') return !explicit && (has('personnelNo') || has('weeklyHours') || has('vacationRest'))
+  return explicit && !header.some((h) => ['name', 'mitarbeiter', 'mitarbeiterin', 'mitarbeiterinnen'].includes(norm(h)))
 }
 
 function pick(row, field, exclude = []) {
@@ -178,14 +238,15 @@ const weekdaysOf = (r) => (r.type === 'monthly' ? !!r.weekday : r.weekdays.lengt
  * ('' = Deutsch); leere Zelle oder unbekannter Wert: kein lang (bestehende Personen behalten ihre Sprache), ein
  * unbekannter Wert steht als Hinweis in errors.
  */
-export function importEmployees(text, { today = '' } = {}) {
+export function importEmployees(text, { today = '', lines = null } = {}) {
   const errors = []
   const items = parseTable(text).map((row, i) => {
+    const line = lines?.[i] ?? i + 2
     const name = pick(row, 'name')
-    if (!name) errors.push(`Zeile ${i + 2}: Name fehlt`)
+    if (!name) errors.push(`Zeile ${line}: Name fehlt`)
     const rawLang = pick(row, 'lang')
     const lang = parseLanguage(rawLang)
-    if (lang === null) errors.push(`Zeile ${i + 2}${name ? ` (${name})` : ''}: Sprache „${String(rawLang).trim()}“ nicht erkannt, bleibt unverändert (möglich: ${LANG_HINT})`)
+    if (lang === null) errors.push(`Zeile ${line}${name ? ` (${name})` : ''}: Sprache „${String(rawLang).trim()}“ nicht erkannt, bleibt unverändert (möglich: ${LANG_HINT})`)
     const days = parseWeekdays(pick(row, 'days') || 'Mo-Fr')
     const from = toTime(pick(row, 'from')) || '06:00'
     const to = toTime(pick(row, 'to')) || '20:00'
@@ -262,11 +323,22 @@ export function mergeEmployee(existing, item, { from, changeHours = (e, h) => ({
  * Monatliche Rhythmen ("monatlich", "quartalsweise") werden zum ersten Wochentag
  * aus "Tage" im Monat, ab dem Monat von `anchor`.
  */
-export function importTasks(text, employees, { anchor } = {}) {
+export function importTasks(text, employees, { anchor, lines = null } = {}) {
   const errors = []
+  const objects = []
   const items = parseTable(text).map((row, i) => {
-    const line = i + 2
+    const line = lines?.[i] ?? i + 2
     const object = pick(row, 'object')
+    // Straße, PLZ und Ort in eigenen Spalten werden zu einer Adresse
+    const street = pick(row, 'address')
+    const place = [pick(row, 'zip'), pick(row, 'town')].filter(Boolean).join(' ')
+    const address = place && !street.includes(place) ? [street, place].filter(Boolean).join(', ') : street
+    // Zeile ohne Tage und Uhrzeiten: nur das Objekt anlegen (Liste mit Name und Adresse)
+    if (object && !['days', 'from', 'to'].some((k) => String(pick(row, k) ?? '').trim())) {
+      objects.push({ object, address, region: pick(row, 'team') })
+      if (pick(row, 'label')) errors.push(`Zeile ${line} (${object}): „${pick(row, 'label')}“ ohne Tage und Uhrzeit – nur das Objekt wird angelegt`)
+      return null
+    }
     const weekdays = parseWeekdays(pick(row, 'days'))
     const start = toTime(pick(row, 'from'))
     const end = toTime(pick(row, 'to'))
@@ -294,7 +366,7 @@ export function importTasks(text, employees, { anchor } = {}) {
     return {
       given: ['staff', 'regulars', 'holiday', 'category'].filter(has),
       object,
-      address: pick(row, 'address'),
+      address,
       region: pick(row, 'team'),
       task: {
         label: pick(row, 'label') || 'Unterhaltsreinigung',
@@ -313,7 +385,7 @@ export function importTasks(text, employees, { anchor } = {}) {
       },
     }
   })
-  return { items: items.filter((t) => t.object && weekdaysOf(t.task.recurrence) && t.task.start && t.task.end), errors }
+  return { items: items.filter((t) => t?.object && weekdaysOf(t.task.recurrence) && t.task.start && t.task.end), objects, errors }
 }
 
 // ---------------------------------------------------------------- Übernehmen ohne Doppelte

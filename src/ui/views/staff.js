@@ -1,21 +1,19 @@
-// Mitarbeitende: Liste, Bearbeiten, Import aus Excel. Im Stammblatt auch die Sprache für „Plan am Handy“
+// Mitarbeitende: Liste, Bearbeiten (Übernahme aus Excel: views/excel-import.js in den Einstellungen). Im Stammblatt auch die Sprache für „Plan am Handy“
 // (employees[].lang, leer = Deutsch; core/sprachen.js). Aus einer Bewerbung (views/bewerber.js) öffnet sich das
 // Stammblatt vorbefüllt (prefill); nach dem Speichern meldet onEmployeeCreated die neue Person zurück.
 
 import { changeWeeklyHours, MAX_WEEKLY_HOURS } from '../../core/contract.js'
 import { formatDate, formatHours, mondayOf, todayISO, WEEKDAY_LONG } from '../../core/dates.js'
-import { EMPLOYEE_TEMPLATE, importEmployees, importTasks, languageSummary, mergeEmployee, mergeTask, sameTask, TASK_TEMPLATE, uniqueShort } from '../../core/importer.js'
 import { MEHR_MODES, UE_MODES } from '../../core/overtime.js'
 import { mergeRules, wageGroups } from '../../core/rules.js'
 import { LANGUAGES, langInfo, langLabel, langOf } from '../../core/sprachen.js'
 import { dataRights, DOC } from '../../storage/data-service.js'
-import { app, canEdit, closeModal, openModal, persist, registerActions, registerModal, registerView, renderModal, renderNow, toast } from '../context.js'
-import { clearImportUndo, importUndoBanner, recordImportUndo, setImportUndoLabel } from '../import-undo.js'
+import { app, closeModal, openModal, persist, registerActions, registerModal, registerView, renderModal, renderNow, toast } from '../context.js'
+import { importUndoBanner } from '../import-undo.js'
 import { availabilitySummary, checkboxes, checked, checkedValues, EMPLOYMENT_TYPES, esc, euro, ICON, menu, modalFrame, num, options, uid, val } from '../shared.js'
 import { portalSettings } from '../staffplan.js'
 import { absenceLabel, nextAbsence, restOf } from './absences.js'
 import { reportAbsenceButton } from '../modals/absence.js'
-import { copyText } from './sheet.js'
 import { filterBar, filteredEmployees } from './week.js'
 
 /** Spalte „Urlaub & Abwesend“: laufende oder nächste Abwesenheit, Resturlaub (nur mit Recht auf den Grund). */
@@ -48,7 +46,6 @@ function staffView(c) {
       single: false,
       items: [
         { label: `Plan am Handy${portalSettings().enabled ? ' <span class="tag">ein</span>' : ''}`, icon: ICON.user, action: 'portal-open', hint: 'persönliche Links: Plan, Anträge, Zeiterfassung' },
-        { label: 'Aus Excel einfügen', icon: ICON.upload, action: 'import-open', data: { kind: 'employees' } },
       ],
     })}<button class="btn primary" data-action="emp-edit" data-id="new">${ICON.plus} Mitarbeiter:in anlegen</button></div></div>
     ${importUndoBanner('employees')}${filterBar(c, { problems: false })}
@@ -159,104 +156,11 @@ function removeEmployeeEverywhere(id) {
   }
 }
 
-// ---------------------------------------------------------------- Import
-
-function importModal(c, { kind, text = '', preview = null }) {
-  const isEmp = kind === 'employees'
-  const template = (isEmp ? EMPLOYEE_TEMPLATE : TASK_TEMPLATE).join('\t')
-  const example = isEmp
-    ? 'Ana Muster\t1001\tVollzeit\t40\tana.muster@firma.at\tSalzburg Stadt\tHygienebereich, Glasreinigung\tMo-Fr\t05:30\t17:00\tTürkisch'
-    : 'Kanzlei Muster\tMustergasse 1, 5020 Salzburg\tSalzburg Stadt\tBüroreinigung\tMo, Mi, Fr\t17:30\t19:30\t1\tAna Muster\t1\tverschieben\tReinigung'
-  return modalFrame({
-    title: isEmp ? 'Mitarbeitende aus Excel einfügen' : 'Objekte & Leistungen aus Excel einfügen',
-    wide: true,
-    body: `<p class="note">In Excel die Zeilen <strong>mit Überschrift</strong> markieren, kopieren und unten einfügen. Die Spaltenreihenfolge ist egal, erkannt wird über die Überschrift. Vorhandene Einträge mit gleichem Namen werden aktualisiert.</p>
-      <div class="toolbar"><button class="btn small" data-action="import-template" data-kind="${kind}">${ICON.copy} Vorlage kopieren</button><code class="template">${esc(template.replace(/\t/g, ' | '))}</code></div>
-      <textarea id="import-text" rows="9" placeholder="${esc(`${template}\n${example}`)}">${esc(text)}</textarea>
-      ${preview ? `<div class="import-preview">${preview}</div>` : ''}`,
-    foot: `<span></span><div class="actions"><button class="btn" data-action="import-preview" data-kind="${kind}">Prüfen</button><button class="btn primary" data-action="import-run" data-kind="${kind}">Übernehmen</button></div>`,
-  })
-}
-
-function runImport(kind, text, apply) {
-  const { data } = app
-  if (kind === 'employees') {
-    const { items, errors } = importEmployees(text, { today: todayISO() })
-    if (apply) {
-      for (const item of items) {
-        const existing = data.employees.find((e) => e.name.toLowerCase() === item.name.toLowerCase())
-        const { given, givenTimes, ...fields } = item
-        if (existing) {
-          // nur was in der Zeile stand; Stunden gelten ab dieser Woche, vergangene Wochen bleiben
-          const merged = mergeEmployee(existing, item, { from: mondayOf(todayISO()), changeHours: changeWeeklyHours })
-          data.employees = data.employees.map((e) => (e === existing ? merged : e))
-        } else {
-          // Sprache: leer = Deutsch (kein Feld)
-          const { lang, ...rest } = fields
-          data.employees.push({ id: uid('e'), vacationDaysYear: 25, ...rest, ...(lang ? { lang } : {}) })
-        }
-      }
-    }
-    const known = items.filter((item) => data.employees.some((e) => e.name.toLowerCase() === item.name.toLowerCase())).length
-    const langs = languageSummary(items)
-    return { count: items.length, errors, summary: `${items.length} ${items.length === 1 ? 'Person' : 'Mitarbeitende'} erkannt${!apply && known ? ` – ${items.length - known} neu, ${known} schon vorhanden (nur die eingefügten Angaben werden geändert)` : ''}${langs ? `, Sprache am Handy: ${langs}` : ''}` }
-  }
-  const { items, errors } = importTasks(text, data.employees, { anchor: app.cur.monday })
-  const objectNames = new Set(items.map((i) => i.object))
-  // Schon vorhandene Leistungen (gleiches Objekt, Bezeichnung, Zeit, Rhythmus) werden aktualisiert statt doppelt angelegt
-  const objects = apply ? data.objects : data.objects.map((o) => ({ ...o }))
-  const tasks = apply ? data.tasks : [...data.tasks]
-  let added = 0
-  let updated = 0
-  for (const item of items) {
-    let obj = objects.find((o) => o.name.toLowerCase() === item.object.toLowerCase())
-    if (!obj) {
-      obj = { id: apply ? uid('o') : `neu-${objects.length}`, name: item.object, short: uniqueShort(item.object, objects.map((o) => o.short), [...objects.map((o) => o.name), ...objectNames]), address: item.address, region: item.region || undefined, color: (objects.length % 12) + 1, onlyTrained: false }
-      objects.push(obj)
-    } else if (apply) {
-      if (!obj.address && item.address) obj.address = item.address
-      if (!obj.region && item.region) obj.region = item.region
-    }
-    // Starttermin: die angezeigte Woche; bei „14-tägig gerade/ungerade“ die passende Woche aus der Liste
-    const task = { objectId: obj.id, ...item.task, recurrence: { ...item.task.recurrence, anchor: item.task.recurrence.anchor || app.cur.monday } }
-    const existing = tasks.find((t) => sameTask(t, task))
-    if (existing) {
-      updated++
-      // Rhythmus und Starttermin der bestehenden Leistung bleiben (sonst verschiebt sich z. B. die 14-tägige Woche)
-      if (apply) Object.assign(existing, mergeTask(existing, item))
-    } else {
-      added++
-      tasks.push(apply ? { id: uid('t'), ...task } : task)
-    }
-    if (apply)
-      for (const empId of item.task.regulars) {
-        const emp = data.employees.find((e) => e.id === empId)
-        if (emp && !(emp.trained || []).includes(obj.id)) emp.trained = [...(emp.trained || []), obj.id]
-      }
-  }
-  return { count: items.length, errors, summary: `${items.length} ${items.length === 1 ? 'Leistung' : 'Leistungen'} in ${objectNames.size} ${objectNames.size === 1 ? 'Objekt' : 'Objekten'} erkannt${updated ? ` – ${added} neu, ${updated} schon vorhanden (${apply ? 'aktualisiert' : 'werden aktualisiert, nicht doppelt angelegt'})` : ''}` }
-}
-
-/** Mitarbeitende fügt ein, wer die Stammdaten bearbeitet; Objekte und Leistungen nur mit dem Recht auf „Objekte & Leistungen“. */
-function importAllowed(kind) {
-  if (kind === 'employees' || canEdit('verwaltung')) return true
-  toast('Objekte und Leistungen fügt ein, wer „Objekte & Leistungen“ bearbeitet.')
-  return false
-}
-
 /** Lohngruppe aus der Auswahl: reine Zahl bleibt Zahl (wie bisher gespeichert), ein Name wie „3b“ bleibt Text. */
 const wageGroupValue = (v) => (!v ? undefined : /^\d+$/.test(v) ? Number(v) : v)
 
 registerView({ id: 'staff', order: 80, label: 'Mitarbeitende', group: 'stamm', render: staffView })
 registerModal('employee', employeeModal, { module: 'stammdaten' })
-registerModal('import', importModal, { module: 'stammdaten' })
-
-registerActions({
-  'import-template': (el) => {
-    const header = el.dataset.kind === 'employees' ? EMPLOYEE_TEMPLATE : TASK_TEMPLATE
-    copyText(header.join('\t'))
-  },
-})
 
 registerActions(
   {
@@ -288,30 +192,6 @@ registerActions(
       persist()
       closeModal()
       renderNow()
-    },
-    'import-open': (el) => (importAllowed(el.dataset.kind) ? openModal({ type: 'import', kind: el.dataset.kind }) : undefined),
-    'import-preview': (el) => {
-      if (!importAllowed(el.dataset.kind)) return
-      const text = val('import-text')
-      const res = runImport(el.dataset.kind, text, false)
-      app.ui.modal = { type: 'import', kind: el.dataset.kind, text, preview: `<p><span class="pill ${res.errors.length ? 'warning' : 'ok'}">${esc(res.summary)}</span></p>${res.errors.length ? `<ul class="issue-list">${res.errors.slice(0, 15).map((e) => `<li class="warning">${esc(e)}</li>`).join('')}</ul>` : ''}` }
-      renderModal()
-    },
-    'import-run': (el) => {
-      if (!importAllowed(el.dataset.kind)) return
-      // Stand davor merken: „Einfügen zurücknehmen“ in der Ansicht (30 Minuten, ui/import-undo.js)
-      const employees = el.dataset.kind === 'employees'
-      recordImportUndo(employees ? 'employees' : 'tasks', employees ? ['employees'] : ['objects', 'tasks'])
-      const res = runImport(el.dataset.kind, val('import-text'), true)
-      if (!res.count) {
-        clearImportUndo()
-        return toast('Nichts erkannt. Bitte die Zeilen mit Überschrift einfügen.')
-      }
-      setImportUndoLabel(res.summary.replace(' erkannt', ''))
-      persist()
-      closeModal()
-      renderNow()
-      toast(`Übernommen: ${res.summary}.${res.errors.length ? ` ${res.errors.length} Hinweise beachten.` : ''}`)
     },
   },
   { edit: 'stammdaten' },

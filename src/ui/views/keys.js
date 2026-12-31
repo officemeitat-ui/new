@@ -65,7 +65,7 @@ function keysView() {
   const mode = app.ui.keyMode === 'person' ? 'person' : 'objekt'
   const tile = (label, value, cls = '') => `<div class="stat ${cls}"><div class="label">${label}</div><div class="value">${value}</div></div>`
   const banner = legacy.length && ed ? `<div class="banner welcome"><p><strong>${plural(legacy.length, 'Schlüssel ist', 'Schlüssel sind')} bisher direkt bei den Objekten eingetragen.</strong> Ins Schlüsselbuch übernehmen (mit der Person, die ihn hat): ab dann mit Ausgabe, Rückgabe und Quittung.</p><button class="btn primary" data-action="keys-import">Übernehmen</button></div>` : ''
-  const empty = !d.keys.length && !legacy.length ? `<div class="banner welcome"><p><strong>Noch keine Schlüssel.</strong> Je Objekt die Schlüssel, Transponder und Karten anlegen (auch mehrere gleiche auf einmal), dann ausgeben: mit Unterschrift am Handy oder Tablet und Quittung als PDF.</p>${ed ? `<button class="btn primary" data-action="key-edit-open">${ICON.plus} Schlüssel anlegen</button><button class="btn" data-action="keys-paste-open">${ICON.upload} Liste aus Excel einfügen</button>` : ''}</div>` : ''
+  const empty = !d.keys.length && !legacy.length ? `<div class="banner welcome"><p><strong>Noch keine Schlüssel.</strong> Je Objekt die Schlüssel, Transponder und Karten anlegen (auch mehrere gleiche auf einmal), dann ausgeben: mit Unterschrift am Handy oder Tablet und Quittung als PDF.</p>${ed ? `<button class="btn primary" data-action="key-edit-open">${ICON.plus} Schlüssel anlegen</button>` : ''}</div>` : ''
   const warnHtml = warn.length
     ? `<div class="table-wrap"><table class="data"><thead><tr><th></th><th>Objekt</th><th>Schlüssel</th><th>Hinweis</th><th></th></tr></thead><tbody>${warn
         .map((w) => `<tr><td><span class="flag ${SEV[w.severity]}">${w.severity === 'info' ? 'i' : '!'}</span></td><td>${esc(objName(w.key.objectId))}</td><td>${esc(w.key.label)}${w.key.no ? ` <span class="muted">${esc(w.key.no)}</span>` : ''}</td><td>${esc(w.text)}</td>
@@ -87,7 +87,6 @@ function keysView() {
         single: false,
         items: [
           ed && { label: 'Schlüssel anlegen', icon: ICON.plus, action: 'key-edit-open', hint: 'Bezeichnung, Nummer, Objekt, Schließanlage' },
-          ed && { label: 'Liste aus Excel einfügen', icon: ICON.upload, action: 'keys-paste-open', hint: 'bisherige Schlüsselliste: Nummer, Objekt, Mitarbeiter' },
           { heading: 'Export' },
           { label: 'Schlüsselliste (CSV)', icon: ICON.download, action: 'keys-csv', mail: true },
         ],

@@ -16,6 +16,7 @@ import { loadLogo, pdfBlob } from '../pdf.js'
 import { CATEGORIES, expiring, fileEntry, filesByCategory, folderSummary, NOTE_FIELDS, notesProblem, objectChoices, validity } from '../../core/objektordner.js'
 import { app, canEdit, closeModal, confirmStep, mayEdit, openModal, persist, registerActions, registerModal, registerView, renderNow, toast } from '../context.js'
 import { openFile, removeFile, safeName, storeFile } from '../files.js'
+import { googleMap } from '../google-karte.js'
 import { registerTodo } from '../modals/todo.js'
 import { download, esc, ICON, modalFrame, options, uid, val } from '../shared.js'
 import { techList } from './aussen.js'
@@ -57,7 +58,7 @@ function summaryData() {
 }
 
 /** Daten für Bereiche und Checkliste (nur, was die Rolle sehen darf). */
-const akteData = () => ({
+export const akteData = () => ({
   tasks: sees('planung') || sees('verwaltung') ? app.data.tasks || [] : [],
   guides: app.data.notdienst?.guides || {},
   notdienst: sees('notdienst') ? app.data.notdienst?.entries || [] : [],
@@ -149,6 +150,7 @@ function ordnerView() {
       <div class="actions">${objEditable() ? `<button class="btn small" data-action="obj-edit" data-id="${esc(id)}">Objekt bearbeiten</button>` : ''}${!app.service?.rights || app.service.rights.read('chat/chat.json') ? `<button class="btn small" data-action="cht-for-object" data-object="${esc(id)}">Chat zum Objekt</button>` : ''}</div></div>
     ${objEditable() ? checklistCard(o, data) : ''}
     <div class="oo-grid">
+      <section class="card oo-map">${googleMap(o, { title: o.name, byAddress: true, empty: 'Für die Karte fehlt die Adresse.' })}</section>
       ${sheetCard(o)}
       ${docsCard(o)}
       ${areasCard(o, areas)}
@@ -216,7 +218,7 @@ function sheetModal(c, m) {
   const people = contactsOf(o)
   return modalFrame({
     title: `Stammdatenblatt: ${o.name}`,
-    subtitle: m.fresh ? 'Objekt angelegt – jetzt die Stammdaten (alles freiwillig, später ergänzbar)' : esc(o.address || ''),
+    subtitle: esc(o.address || ''),
     wide: true,
     body: `<section><h3>Ansprechpartner</h3>${people.length ? `<ul class="ok-people">${people.map((p) => `<li><strong>${esc(p.name)}</strong>${p.role ? ` (${esc(p.role)})` : ''}${p.phone ? ` · ${esc(p.phone)}` : ''}${p.email ? ` · ${esc(p.email)}` : ''}</li>`).join('')}</ul><p class="muted">${people.length === 1 ? 'Einen weiteren' : 'Weitere'} hier dazuschreiben; ändern unter „Unterhaltsreinigung“ → „Ansprechpartner“.</p>` : ''}
         <div class="form-grid">
@@ -227,7 +229,7 @@ function sheetModal(c, m) {
         </div></section>
       ${SHEET_GROUPS.map(([group, fields]) => `<section><h3>${esc(group)}</h3><div class="form-grid">${fields.map((f) => sheetField(f, sh[f[0]])).join('')}</div></section>`).join('')}
       <p class="note">Bitte keine Codes, PINs oder Passwörter eintragen – das Blatt sehen alle mit Zugriff auf das Objekt.</p>`,
-    foot: `<button class="btn" data-action="close-modal">${m.fresh ? 'Später' : 'Abbrechen'}</button><div class="actions"><button class="btn primary" data-action="sb-save">Speichern</button></div>`,
+    foot: `<button class="btn" data-action="close-modal">Abbrechen</button><div class="actions"><button class="btn primary" data-action="sb-save">Speichern</button></div>`,
   })
 }
 registerModal('sb-edit', sheetModal, { module: MODULE })
@@ -314,7 +316,7 @@ registerActions({
   'sb-edit': (el) => {
     if (!objEditable()) return toast('Ändern nur mit Recht auf Objekte (Planung oder Verwaltung).')
     if (!objOf(el.dataset.id)) return
-    openModal({ type: 'sb-edit', id: el.dataset.id, fresh: el.dataset.fresh === '1' })
+    openModal({ type: 'sb-edit', id: el.dataset.id })
   },
   'sb-save': () => {
     const m = app.ui.modal
@@ -334,13 +336,8 @@ registerActions({
     app.data.objects = app.data.objects.map((x) => (x.id === o.id ? next : x))
     persist()
     closeModal()
-    if (m.fresh) {
-      // neues Objekt: weiter in der Akte, dort steht, was noch fehlt
-      app.ui.ooObj = o.id
-      app.ui.view = 'objektordner'
-    }
     renderNow()
-    toast(m.fresh ? `Stammdatenblatt gespeichert. In der Objektakte steht, was bei ${o.name} noch fehlt.` : 'Stammdatenblatt gespeichert.')
+    toast('Stammdatenblatt gespeichert.')
   },
   'oo-notes': (el) => {
     if (!editable()) return toast(NO_EDIT)

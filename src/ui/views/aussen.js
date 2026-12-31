@@ -91,7 +91,7 @@ function winterView() {
         <p>${w.active ? `<span class="pill ok">im Winterdienst</span>${w.until ? ` bis ${esc(w.until.split('-').reverse().join('.'))}` : ''}${w.minutes ? ` · ${esc(w.minutes)} Min. je Einsatz` : ''}${w.staff ? ` · ${esc(w.staff)} ${Number(w.staff) === 1 ? 'Person' : 'Personen'}` : ''}${team.length ? ` · ${esc(team.join(', '))}` : ''}` : '<span class="pill">kein Winterdienst</span>'}</p>
         <p class="lb-areas">${sum ? `Flächen: ${esc(sum)}` : '<span class="muted">Noch kein Lageplan: Wege, Stiegen und Parkplätze auf dem Luftbild einzeichnen.</span>'}</p>
         ${w.note ? `<p class="muted">${esc(w.note)}</p>` : ''}
-        ${ed ? `<button class="btn small" data-action="obj-edit" data-id="${esc(o.id)}">Winterdienst einstellen</button>` : ''}</article>`
+        ${ed ? `<button class="btn small" data-action="obj-edit" data-id="${esc(o.id)}" data-focus="winter">Winterdienst einstellen</button>` : ''}</article>`
     },
   })
 }

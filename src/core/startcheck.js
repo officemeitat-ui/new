@@ -34,13 +34,13 @@ export function startCheck(data = {}, { today = '' } = {}) {
   // ---------------------------------------------------------------- Mitarbeitende
   const M = 'Mitarbeitende'
   const emps = (data.employees || []).filter((e) => !e.inactive && !(ISO.test(e.exitDate || '') && today && e.exitDate < today))
-  if (!emps.length) add(M, 'Mitarbeitende angelegt', 'error', 'noch niemand', '„Mitarbeitende“ → „Aus Excel einfügen“ übernimmt die ganze Liste auf einmal.', 'staff')
+  if (!emps.length) add(M, 'Mitarbeitende angelegt', 'error', 'noch niemand', '„Mitarbeiter:in anlegen“. Eine bestehende Liste übernimmt „Einstellungen“ → „Excel-Import“.', 'staff')
   else {
     add(M, 'Mitarbeitende angelegt', 'ok', plural(emps.length, 'Person', 'Personen'), '', 'staff')
     const miss = (test) => emps.filter(test).map((e) => e.name)
     const line = (label, names, status, okText, fix) => add(M, label, names.length ? status : 'ok', names.length ? `fehlt bei ${names.length}: ${nameList(names)}` : okText, fix, 'staff')
     line('Wochenstunden', miss((e) => !(Number(e.weeklyHours) > 0)), 'warn', 'bei allen eingetragen', 'Ohne Wochenstunden rechnet das Zeitkonto mit 0 Stunden Soll. In „Mitarbeitende“ die Person öffnen.')
-    line('Handynummer', miss((e) => !text(e.phone)), 'warn', 'bei allen eingetragen', 'Für WhatsApp und „Plan am Handy“. „Aus Excel einfügen“ mit der Spalte „Handy“ ergänzt nur die fehlenden Nummern.')
+    line('Handynummer', miss((e) => !text(e.phone)), 'warn', 'bei allen eingetragen', 'Für WhatsApp und „Plan am Handy“. Der „Excel-Import“ mit den Spalten „Name“ und „Handy“ ergänzt nur die fehlenden Nummern.')
     line('Eintrittsdatum', miss((e) => !ISO.test(e.entryDate || '')), 'info', 'bei allen eingetragen', 'Für den Urlaubsanspruch im ersten Jahr und für Auswertungen.')
     line('Urlaubsanspruch', miss((e) => !(Number(e.vacationDaysYear) > 0) && !e.vacationBase), 'info', 'bei allen eingetragen', 'Ohne Angabe rechnet die App mit dem Wert aus den Regeln. Der Resturlaub zum Stichtag steht in der Spalte „Resturlaub“.')
     line('Personalnummer', miss((e) => !text(e.personnelNo)), 'info', 'bei allen eingetragen', 'Nur für den Export an die Lohnverrechnung nötig.')
@@ -51,14 +51,14 @@ export function startCheck(data = {}, { today = '' } = {}) {
   const objects = (data.objects || []).filter((o) => !o.inactive)
   // beendete Leistungen (Rhythmus mit „bis“ in der Vergangenheit) zählen nicht
   const tasks = (data.tasks || []).filter((t) => !(t.recurrence?.until && today && t.recurrence.until < today) && objects.some((o) => o.id === t.objectId))
-  if (!objects.length) add(O, 'Objekte angelegt', 'error', 'noch keines', '„Objekte & Leistungen“ → „Aus Excel einfügen“ legt Objekte und Leistungen aus einer Liste an.', 'sites')
+  if (!objects.length) add(O, 'Objekte angelegt', 'error', 'noch keines', '„Neues Objekt“: Name und Adresse eintragen, Häkchen setzen.', 'sites')
   else {
     add(O, 'Objekte angelegt', 'ok', plural(objects.length, 'Objekt', 'Objekte'), '', 'sites')
     const noAddr = objects.filter((o) => !text(o.address)).map((o) => o.name)
     add(O, 'Adresse je Objekt', noAddr.length ? 'warn' : 'ok', noAddr.length ? `fehlt bei ${noAddr.length}: ${nameList(noAddr)}` : 'bei allen eingetragen', 'Die Adresse braucht es für Fahrzeiten, Wetter und die Navigation am Handy.', 'sites')
     const withTask = new Set(tasks.map((t) => t.objectId))
     const noTask = objects.filter((o) => !withTask.has(o.id)).map((o) => o.name)
-    if (!tasks.length) add(O, 'Leistungen angelegt', 'error', 'noch keine', 'Ohne Leistungen bleibt der Dienstplan leer. Je Objekt „+ Leistung“ oder „Aus Excel einfügen“.', 'sites')
+    if (!tasks.length) add(O, 'Leistungen angelegt', 'error', 'noch keine', 'Ohne Leistungen bleibt der Dienstplan leer. Beim Objekt anhaken, was gemacht wird, und Tage und Uhrzeit eintragen.', 'sites')
     else {
       add(O, 'Leistungen angelegt', 'ok', plural(tasks.length, 'Leistung', 'Leistungen'), '', 'sites')
       add(O, 'Leistung je Objekt', noTask.length ? 'warn' : 'ok', noTask.length ? `${noTask.length} ohne Leistung: ${nameList(noTask)}` : 'jedes Objekt hat mindestens eine', 'Objekte ohne Leistung erscheinen in keinem Plan. Nicht mehr betreute Objekte auf „inaktiv“ stellen.', 'sites')
@@ -124,7 +124,7 @@ export function startCheck(data = {}, { today = '' } = {}) {
   const X = 'Unterweisungen, Schlüssel, Fahrzeuge'
   // Arten sind vorgegeben (core/trainings.js); gefragt ist, ob schon Nachweise da sind
   const records = data.unterweisungen?.records || []
-  add(X, 'Unterweisungen', records.length ? 'ok' : 'info', records.length ? plural(records.length, 'Nachweis', 'Nachweise') : 'noch kein Nachweis', 'Vorhandene Nachweise übernimmt „Unterweisungen“ → „Aus Excel einfügen“ auf einmal.', 'unterweisungen')
+  add(X, 'Unterweisungen', records.length ? 'ok' : 'info', records.length ? plural(records.length, 'Nachweis', 'Nachweise') : 'noch kein Nachweis', 'Vorhandene Nachweise übernimmt „Einstellungen“ → „Excel-Import“ auf einmal.', 'unterweisungen')
   const keys = data.schluessel?.keys || []
   add(X, 'Schlüsselbuch', keys.length ? 'ok' : 'info', keys.length ? plural(keys.length, 'Schlüssel', 'Schlüssel') : 'noch leer', '', 'schluessel')
   const vehicles = (data.fahrzeuge?.vehicles || []).filter((v) => !v.inactive)

@@ -2,14 +2,14 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 480 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 498 Themen, 45 Begriffe.*
 
 ## Inhalt
 
 - [Start & Übersicht](#start-uebersicht) (22)
-- [Planung](#planung) (46)
-- [Einsätze & Zeiten](#einsaetze-zeiten) (36)
-- [Objekte & Kunden](#objekte-kunden) (124)
+- [Planung](#planung) (49)
+- [Einsätze & Zeiten](#einsaetze-zeiten) (37)
+- [Objekte & Kunden](#objekte-kunden) (138)
 - [Material & Fuhrpark](#material-fuhrpark) (30)
 - [Finanzen](#finanzen) (91)
 - [Verwaltung](#verwaltung) (86)
@@ -179,16 +179,16 @@ Oben wählst du „4 Wochen · 3 Monate“, „8 Wochen · 6 Monate“ (Vorgabe)
 
 *In der App: Übersicht*
 
-Ist die Ablage noch leer, zeigt die App „Willkommen“. Am schnellsten geht es mit den bestehenden Excel-Listen: zuerst die Mitarbeitenden einfügen, dann Objekte und Leistungen mit Stammkraft, danach die Zuweisung.
+Ist die Ablage noch leer, zeigt die App „Willkommen“. Zuerst die Mitarbeitenden anlegen, dann die Objekte mit Häkchen, Einsatzzeiten und festen Personen. Bestehende Excel-Listen übernimmt der „Excel-Import“ in den Einstellungen.
 
-1. Bei „Willkommen“ auf „Mitarbeitende einfügen“ klicken und die Excel-Liste einfügen.
-2. „Objekte & Leistungen einfügen“ klicken und die zweite Liste einfügen.
+1. Bei „Willkommen“ auf „Mitarbeiter anlegen“ klicken: Name, Wochenstunden, Revier.
+2. „Objekt anlegen“ klicken: Name, Adresse, Häkchen, Tage und Uhrzeiten.
 3. Unter „Zuweisung“ jeder Leistung ohne Stammkraft eine feste Person geben.
 4. Unter „Regeln & Feiertage“ die Werte aus dem Kollektivvertrag prüfen.
 5. Dann die erste Woche mit „Woche planen“ einteilen.
 
 > Tipp: „Beispieldaten laden“ ist nur zum Ausprobieren gedacht.
-> Tipp: Auch per Liste: Handynummern, Resturlaub und Zeitkonto (Spalten bei den Mitarbeitenden), die Unterweisungen und die Schlüsselliste.
+> Tipp: Listen auf einmal übernehmen: „Einstellungen“ → „Excel-Import“, auch Handynummern, Resturlaub, Unterweisungen und Schlüssel.
 
 *Vollzugriff*
 
@@ -716,7 +716,7 @@ Ohne Angabe rechnet die App je Jahr: Anspruch minus verplante Urlaubstage. Träg
 3. „Speichern“ klicken.
 4. Unter „Abwesenheiten“ steht in der Spalte Resturlaub „Rest / Stand“.
 
-> Tipp: Für alle auf einmal: „Aus Excel einfügen“ mit den Spalten „Name“ und „Resturlaub“; der Stichtag ist der Tag des Einfügens.
+> Tipp: Für alle auf einmal: „Excel-Import“ (Einstellungen) mit den Spalten „Name“ und „Resturlaub“; der Stichtag ist der Tag des Einfügens.
 > Tipp: Den Stand der Lohnverrechnung nehmen: die App zahlt nichts aus und rechnet keine Aliquotierung.
 > Tipp: Ein Minus (Vorgriff) wird ins nächste Jahr mitgenommen.
 
@@ -883,7 +883,7 @@ Die Engpass-Vorschau zeigt je Woche der nächsten 8 Wochen den Bedarf an Stunden
 
 Der Dienstplan-Assistent plant eine bis vier Wochen auf einmal – mit Vorgaben (z. B. „Anna Mittwoch frei“, „Bert nicht in Wals“, „Clara höchstens 20 Stunden“) und einem Ziel wie „wenig Überstunden“. Vor dem Übernehmen zeigt eine Vorschau Bewertung, offene Einsätze samt Grund und Änderungen je Person. Die Regeln der App (Arbeitszeitgesetz, Abwesenheiten, Einschulung) gehen jeder Vorgabe vor.
 
-1. In der Woche „Plan-Assistent“ tippen (oder Menü „⋯“ → „Dienstplan-Assistent“).
+1. In der Woche „Plan mit KI“ tippen (oder Menü „⋯“ → „Dienstplan-Assistent“).
 2. Anzahl Wochen und Ziel wählen; „nicht fixierte Einteilungen neu planen“ nur, wenn bestehende Vertretungen neu verteilt werden sollen.
 3. Vorgaben von Hand hinzufügen – oder mit eingerichteter KI in eigenen Worten eintippen und „Vorgaben erkennen (KI)“.
 4. „Vorschau berechnen“, Bewertung und offene Einsätze ansehen, Vorgaben anpassen.
@@ -913,6 +913,44 @@ Mitarbeitende wünschen sich freie Tage, frühe oder späte Dienste oder mehr bz
 > Tipp: Ein Wunsch vom Handy, den du hier löschst, wird auch am Handy gelöscht.
 
 *Planung (eintragen), alle mit Plan (ansehen)*
+
+### Objektplanung: feste Personen und Wochenpläne
+
+*In der App: Objektplanung*
+
+In der Objektplanung wählst du ein Objekt oder eine Person. Je Einsatzzeit nimmst du die feste Person aus der Liste. Mit „Wochenpläne erstellen“ teilt die App dann mehrere Wochen auf einmal ein und sucht bei Urlaub oder Krankenstand eine Vertretung.
+
+1. Im Menü „Objekte“ → „Objektplanung“ öffnen.
+2. Oben „Nach Objekt“ oder „Nach Mitarbeiter:in“ wählen und das Objekt bzw. die Person aussuchen.
+3. Bei „Feste Einsatzzeiten“ die feste Person aus der Liste wählen.
+4. Oben die Anzahl Wochen wählen und „Wochenpläne erstellen“ drücken.
+
+> Tipp: Rot heißt: hier fehlen Stunden, die noch niemand macht.
+> Tipp: Was du selbst geändert hast, bleibt beim Erstellen erhalten.
+
+### Zeitleiste: Personen auf Einsätze ziehen
+
+*In der App: Objektplanung*
+
+In der Objektplanung zeigt die Zeitleiste die Woche von Montag bis Sonntag mit jedem Einsatz als Balken. Zieh eine Person auf einen Balken, dann ist sie eingeteilt. Am Handy tippst du die Person an und dann den Balken. Danach kannst du mit „An allen Tagen“ dieselbe Einteilung für die ganze Woche übernehmen.
+
+1. In der Objektplanung ein Objekt wählen.
+2. Oben eine Person auf einen Balken ziehen, am Handy: Person antippen, dann den Balken antippen.
+3. In der Meldung unten „An allen Tagen“ drücken, wenn die Person die ganze Woche kommt.
+4. Mit dem × an einem Namen trägst du die Person wieder aus.
+
+> Tipp: Rote, gestrichelte Balken sind noch offen.
+> Tipp: Bei einer Person siehst du oben die offenen Einsätze der Woche: antippen heißt übernehmen.
+
+### Vorwoche kopieren
+
+*In der App: Wochenübersicht*
+
+„Vorwoche kopieren“ setzt jede Person wieder in denselben Einsatz wie letzte Woche, also gleiche Aufgabe, gleicher Wochentag, gleiche Zeit. Das passiert nur, wenn der Platz frei ist und die Person darf. Wer Urlaub oder Krankenstand hat, wird übersprungen.
+
+1. In der Wochenübersicht oder der Objektplanung die Woche wählen, die du füllen willst.
+2. „Vorwoche kopieren“ drücken.
+3. Die Meldung sagt, wie viele Einsätze übernommen wurden und was noch offen ist.
 
 ## Einsätze & Zeiten
 
@@ -1155,9 +1193,9 @@ Im Müllplan öffnet „Müllpläne je Person“ die Liste der Personen mit Mül
 
 *In der App: Müllplan*
 
-Abfuhrtage trägst du beim Objekt ein: als Rhythmus (wöchentlich, 14-tägig, alle 3 Wochen, 4-wöchentlich, monatlich) oder als Termine aus dem Abfuhrkalender der Gemeinde, als .ics-Datei oder eingefügte Liste.
+Ist der Abfuhrplan des Orts eingelesen, genügen im Objekt die Häkchen bei den Tonnen. Sonst trägst du die Abfuhrtage selbst ein: als Rhythmus (wöchentlich, 14-tägig, alle 3 Wochen, 4-wöchentlich, monatlich) oder als Termine aus dem Abfuhrkalender der Gemeinde, als .ics-Datei oder eingefügte Liste.
 
-1. Im Müllplan „Müllplan bearbeiten“ klicken (oder Objekte & Leistungen → „Objekt bearbeiten“).
+1. Im Müllplan „Müllplan bearbeiten“ klicken (oder Objekte & Leistungen → Objekt öffnen → „Mehr zum Müllplan“).
 2. „+ Abfuhr“: Tonne, Rhythmus und einen bekannten Termin wählen.
 3. Oder „Abfuhrkalender einlesen“: .ics wählen oder Termine einfügen, dann „Termine übernehmen“.
 4. „Rausstellen“ und „Nach der Abholung wieder reinstellen“ einstellen.
@@ -1169,9 +1207,9 @@ Abfuhrtage trägst du beim Objekt ein: als Rhythmus (wöchentlich, 14-tägig, al
 
 *In der App: Müllplan*
 
-Häuser derselben Straße haben meist dieselben Abfuhrtage. Im Objekt-Dialog wählst du unter den Abfuhren bei „Wie bei“ ein Objekt mit Müllplan und klickst „Müllplan übernehmen“: Tonnen, Rhythmus, Termine, Rausstellen und Minuten kommen herüber. Hinweis und zuständige Person bleiben, wie sie beim Objekt stehen.
+Häuser derselben Straße haben meist dieselben Abfuhrtage. Im Dialog „Müllplan“ wählst du unter den Abfuhren bei „Wie bei“ ein Objekt mit Müllplan und klickst „Müllplan übernehmen“: Tonnen, Rhythmus, Termine, Rausstellen und Minuten kommen herüber. Hinweis und zuständige Person bleiben, wie sie beim Objekt stehen.
 
-1. Im Müllplan „Müllplan bearbeiten“ klicken (oder Objekte & Leistungen → „Objekt bearbeiten“).
+1. Im Müllplan „Müllplan bearbeiten“ klicken (oder Objekte & Leistungen → Objekt öffnen → „Mehr zum Müllplan“).
 2. Bei „Wie bei“ das Objekt wählen, dessen Abfuhrtage gelten.
 3. „Müllplan übernehmen“ klicken; sind schon Abfuhren eingetragen, ersetzt sie der zweite Klick.
 4. Bei Bedarf einzelne Tonnen anpassen, dann „Speichern“.
@@ -1220,10 +1258,10 @@ Der Nowcast sagt für die nächsten 3 Stunden, ob und wann es regnet oder schnei
 
 Beim Objekt schaltest du den Winterdienst ein: fertig bis (Standard 6 Uhr), Dauer, Personen, Ort für Wetter und Schnee-Alarm, ein Hinweis zu Flächen und Streugut und das Winterdienst-Team in der Reihenfolge, in der eingeteilt wird.
 
-1. „Objekte & Leistungen“ öffnen und beim Objekt „Objekt bearbeiten“ klicken.
-2. Unter „Winterdienst“ „Dieses Objekt räumen und streuen“ anhaken.
+1. „Objekte & Leistungen“ öffnen und das Objekt antippen.
+2. „Winterdienst“ anhaken.
 3. Fertig bis, Dauer, Personen und Hinweis eintragen.
-4. Das Team anhaken und „Speichern“ klicken.
+4. Die Personen für den Winterdienst wählen. Gespeichert wird automatisch.
 
 > Tipp: Wer den Winterdienst vertraglich übernimmt, tritt an die Stelle des Eigentümers (§ 93 Abs. 5 StVO).
 
@@ -1413,6 +1451,20 @@ Unter „Regeln & Feiertage“ bei „Wetter & Winterdienst“ stellst du ein: f
 3. Bei „Orte (Wetter und Schnee-Alarm)“ je Zeile einen Ort eintragen.
 4. „Regeln speichern“ klicken.
 
+### Abfuhrplan der Gemeinde einlesen und Objekten zuweisen
+
+*In der App: Müllplan*
+
+Den Abfuhrplan eines Orts liest du einmal ein und weist jede Adresse einem Objekt zu. Die Termine kommen in den Müllplan des Objekts, auch Abweichungen (raus schon am Freitag, zurück am Tag danach). Bei einem neuen Objekt wählst du den Ort und hakst die Tonnen an. Dort legst du auch fest, wer die Tonnen rausstellt.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Müllplan“ öffnen.
+2. „Abfuhrplan einlesen“ drücken und die Datei wählen.
+3. Je Adresse das Objekt prüfen, dann „Übernehmen“.
+4. Beim neuen Objekt im Bereich „Müllplan“ den Ort wählen, Tonnen anhaken und „Termine übernehmen“.
+5. „Wer stellt die Tonnen raus und zurück?“ und den Müllort eintragen, dann speichern.
+
+> Tipp: Kommt der Plan fürs nächste Jahr, einfach wieder einlesen: alle zugewiesenen Objekte bekommen die neuen Termine.
+
 ## Objekte & Kunden
 
 ### Reklamation erfassen
@@ -1490,7 +1542,7 @@ Den Nachweis schickst du je Objekt per E-Mail mit PDF im Anhang oder mit „Alle
 2. Beim Objekt „⋯“ → „Per E-Mail senden“ oder oben „Alle mit E-Mail senden (…)“.
 3. Die Spalte „versendet“ zeigt, wer ihn schon hat.
 
-> Tipp: Die Adresse steht beim Objekt (Objekt bearbeiten → „E-Mail für den Leistungsnachweis“) oder wird beim ersten Versand gemerkt.
+> Tipp: Die Adresse steht beim Objekt (Objekt öffnen → „Weitere Angaben“ → „E-Mail für den Leistungsnachweis“) oder wird beim ersten Versand gemerkt.
 
 ### Namen, Zeiten und Unterschrift im Nachweis
 
@@ -1904,15 +1956,15 @@ Neue Schlüssel legst du je Objekt an: Bezeichnung, Nummer oder Prägung, Art un
 2. Objekt, Bezeichnung, Nummer und Art eintragen.
 3. „Speichern“ klicken.
 
-### Schlüsselliste aus Excel einfügen
+### Schlüsselliste aus Excel übernehmen
 
 *In der App: Schlüsselbuch*
 
-„Mehr“ → „Liste aus Excel einfügen“ übernimmt eure Schlüsselliste: Zeilen samt Überschrift kopieren und einfügen. Spalten wie bisher: Nummerierung, Schlüssel Nummer, Objekt, Mitarbeiter. Mit Mitarbeiter gilt der Schlüssel gleich als ausgegeben, sonst liegt er im Büro. Schon vorhandene Schlüssel bleiben aus.
+„Einstellungen“ → „Excel-Import“ → „Schlüssel“ übernimmt eure Schlüsselliste als Datei oder eingefügt. Spalten wie bisher: Nummerierung, Schlüssel Nummer, Objekt, Mitarbeiter. Mit Mitarbeiter gilt der Schlüssel gleich als ausgegeben, sonst liegt er im Büro. Schon vorhandene Schlüssel bleiben aus.
 
-1. „Schlüsselbuch“ öffnen.
-2. „Mehr“ → „Liste aus Excel einfügen“.
-3. Tabelle einfügen und „Prüfen“.
+1. „Einstellungen“ → „Excel-Import“ öffnen.
+2. Bei „Schlüssel“ die Datei wählen.
+3. „Prüfen“ klicken.
 4. Gelb markierte Namen kontrollieren, dann „Übernehmen (Anzahl)“.
 
 > Tipp: Objekte, die die App nicht findet, zuerst unter „Objekte“ anlegen oder gleich schreiben.
@@ -2512,8 +2564,8 @@ Der Reiter „Übernahme aus dem Werkzeug“ sichert zuerst die Dateien des Werk
 
 „Liegeplätze aus Excel einfügen“ liest eine Liste mit Kunde, Straße, Liegeplatz und Matten und zeigt dieselbe Vorschau wie die Übernahme aus dem Werkzeug: Kunden zuordnen, Objekte je Adresse, Mattentypen. Pflicht sind nur „Kunde“ und „Straße“. Dieselbe Liste noch einmal einzufügen legt nichts doppelt an.
 
-1. In „Matten-Liegeplätze“ „Mehr“ → „Liegeplätze aus Excel einfügen“ öffnen.
-2. In Excel die Liste mit Überschrift kopieren und einfügen („Vorlage kopieren“ zeigt alle Spalten).
+1. „Einstellungen“ → „Excel-Import“ öffnen und bei „Matten-Liegeplätze“ die Datei wählen.
+2. Oder „Einfügen“ klicken und die Liste mit Überschrift einfügen („Vorlage kopieren“ zeigt alle Spalten).
 3. „Prüfen“ klicken, dann „In die Vorschau“.
 4. Kunden, Objekte und Mattentypen prüfen und „Übernehmen“ klicken.
 
@@ -3073,7 +3125,7 @@ Unter Objektservice → „Formulare“ gestaltest du eigene Checklisten, Abnahm
 
 ### Digitaler Objektordner
 
-*In der App: Objektordner*
+*In der App: Objektakte*
 
 Der „Objektordner“ unter Objektservice zeigt alles zu einem Objekt: Angaben für das Team (Zugang, Ansprechperson, Notfallkontakte, Reinigungsraum, Müll), eigene Dokumente nach Kategorie mit „gültig bis“ und was die anderen Bereiche zum Objekt wissen (Leistungen, Verträge, Schlüssel, Anlagen, Reklamationen, Formulare, Geräte).
 
@@ -3169,6 +3221,156 @@ In Formularen (Fotofeld) und Schadensfällen prüft „Foto mit KI prüfen“ ei
 
 *wer Formulare bzw. Schadensfälle bearbeitet; KI muss eingerichtet sein*
 
+### Ansprechpartner beim Kunden
+
+*In der App: Ansprechpartner*
+
+Unter Objekte → Unterhaltsreinigung → Ansprechpartner stehen je Objekt die Personen beim Kunden, zum Beispiel Hausverwaltung, Hausmeister oder Empfang, mit Telefon und E-Mail.
+
+1. Im Menü „Objekte“ → „Unterhaltsreinigung“ → „Ansprechpartner“ öffnen.
+2. Beim Objekt „Eintragen“ oder „Bearbeiten“ drücken.
+3. Name, Aufgabe, Telefon und E-Mail eintragen und „Speichern“.
+
+### Zutrittssysteme je Objekt
+
+*In der App: Zutrittssysteme*
+
+Unter Zutrittssysteme steht je Objekt, wie das Personal hineinkommt: Schlüssel, Chip, Karte, Codeschloss oder Alarmanlage. Schlüssel aus dem Schlüsselbuch zählen automatisch mit. Codes und Passwörter stehen dort nie, nur wer sie hat.
+
+1. Im Menü „Objekte“ → „Unterhaltsreinigung“ → „Zutrittssysteme“ öffnen.
+2. Beim Objekt „Bearbeiten“ drücken, die Systeme ankreuzen und einen Hinweis schreiben.
+
+### Leistungsinhalt je Objekt
+
+*In der App: Leistungsinhalt*
+
+Der Leistungsinhalt zeigt je Objekt alle Leistungen mit ihren Punkten. Das ist dieselbe Checkliste, die das Personal am Handy abhakt.
+
+1. Im Menü „Objekte“ → „Unterhaltsreinigung“ → „Leistungsinhalt“ öffnen.
+2. Bei einer Leistung „ändern“ drücken und unter Checkliste die Punkte eintragen.
+
+### Durchführungsintervall
+
+*In der App: Durchführungsintervall*
+
+Das Durchführungsintervall zeigt je Objekt, wie oft und wann jede Leistung gemacht wird. Dazu kommen die Stunden im Monat und die feste Person.
+
+1. Im Menü „Objekte“ → „Unterhaltsreinigung“ → „Durchführungsintervall“ öffnen.
+2. Mit „Planen“ geht es direkt in die Objektplanung des Objekts.
+
+### Leistungsintervall Liegenschaftsbetreuung
+
+*In der App: Leistungsintervall*
+
+Das Leistungsintervall zeigt für die Liegenschaften alle Leistungen mit ihrem Rhythmus. Dazu kommen die nächsten Prüfungen der Anlagen, der Müllplan und ob Winterdienst gemacht wird.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Leistungsintervall“ öffnen.
+2. Oben ein Objekt wählen oder alle ansehen.
+
+### Notdienstprotokoll
+
+*In der App: Notdienstprotokoll*
+
+Im Notdienstprotokoll nimmst du jeden Notruf auf: wann angerufen wurde, wer angerufen hat und was los ist. Danach trägst du ein, wann ihr vor Ort wart, was gemacht wurde und wann es erledigt war. Die App rechnet die Reaktionszeit, und mit „PDF“ geht das Protokoll an die Hausverwaltung.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Notdienstprotokoll“ öffnen.
+2. „Notdienst erfassen“ drücken, Objekt, Anruf und Meldung eintragen und „Speichern“.
+3. Nach dem Einsatz den Eintrag öffnen, „Vor Ort um“, „Erledigt um“ und „Was wurde gemacht“ ergänzen, „Einsatz abgeschlossen“ ankreuzen.
+4. Mit „PDF“ das Protokoll herunterladen und versenden.
+
+> Tipp: Ein Einsatz, der nach 24 Stunden noch offen ist, steht unter „Zu erledigen“.
+
+### Objekte zuordnen: Unterhaltsreinigung oder Liegenschaftsbetreuung
+
+*In der App: Ansprechpartner*
+
+Jedes Objekt gehört zur Unterhaltsreinigung, zur Liegenschaftsbetreuung oder zu beidem. Das legst du mit „Objekte zuordnen“ fest oder im Objekt unter „Was machen wir dort?“. Ohne Angabe zählt ein Objekt zur Unterhaltsreinigung.
+
+1. Auf einer Seite unter Unterhaltsreinigung oder Liegenschaftsbetreuung „Objekte zuordnen“ drücken.
+2. Je Objekt ankreuzen und „Speichern“.
+
+### Innenreinigung und Fensterreinigung mit Intervall
+
+*In der App: Innenreinigung*
+
+Unter Liegenschaftsbetreuung → Innenreinigung stehen je Objekt die Innenreinigung und die Fensterreinigung mit Intervall, Uhrzeit und fester Person. „Intervall festlegen“ öffnet eine fertige Vorlage, die du nur noch anpasst.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Innenreinigung“ öffnen.
+2. Beim Objekt unter „Innenreinigung“ oder „Fensterreinigung“ auf „Intervall festlegen“ drücken.
+3. Intervall wählen (wöchentlich bis jährlich), Tag, Uhrzeit und feste Person eintragen, „Speichern“.
+
+> Tipp: Das Intervall gibt es in jeder Leistung: wöchentlich, 14-tägig, monatlich, quartalsweise, halbjährlich, jährlich oder einmalig.
+
+### Intervall einer Leistung: wöchentlich bis jährlich, mit Saison
+
+*In der App: Objekte & Leistungen*
+
+Jede Leistung hat ein Intervall: wöchentlich, 14-tägig, alle 3 oder 4 Wochen, monatlich, alle 2 Monate, quartalsweise, halbjährlich, jährlich oder einmalig. Mit „Saison“ hakst du die Monate an, in denen die Leistung stattfindet, z. B. Rasenschnitt April bis Oktober. Nichts angehakt heißt ganzjährig.
+
+1. Eine Leistung öffnen (z. B. unter „Objekte & Leistungen“).
+2. Unter „Intervall“ den Rhythmus wählen.
+3. Bei wöchentlich die Wochentage, bei monatlich den Termin im Monat wählen.
+4. Optional unter „Saison“ die Monate anhaken und „Speichern“.
+
+### Grünflächenbetreuung: Rasenschnitt, Heckenschnitt, Unkraut
+
+*In der App: Grünflächenbetreuung*
+
+Unter Grünflächenbetreuung stehen je Objekt Rasenschnitt, Heckenschnitt und Unkrautentfernung mit Intervall und Saison. Mit „Lageplan“ zeichnest du die Flächen auf dem Luftbild ein, die App rechnet die Quadratmeter.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Grünflächenbetreuung“ öffnen.
+2. Beim Objekt „Lageplan“ drücken, die Art wählen (z. B. Rasen) und „Neue Fläche zeichnen“.
+3. Die Ecken auf dem Luftbild antippen, „Fläche fertig“ und „Lageplan speichern“.
+4. Unter „Rasenschnitt“ auf „Intervall festlegen“ drücken und die Leistung speichern.
+
+> Tipp: Das Luftbild kommt von basemap.at und reicht für Planung und Angebot. Genaue Maße stehen im Plan der Hausverwaltung.
+
+### Außenanlagenbetreuung: Reinigung, Kanal, Rigolen, Regenrinnen, Müllraum
+
+*In der App: Außenanlagenbetreuung*
+
+Die Außenanlagenbetreuung ist die Leistungsübersicht im Außenbereich: Reinigung, Kanal, Rigolen, Regenrinnen sowie Mülltonnen und Müllraum. Je Objekt siehst du, was vereinbart ist, wie oft und wer es macht.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Außenanlagenbetreuung“ öffnen.
+2. Beim Objekt unter der Tätigkeit „Intervall festlegen“ drücken.
+3. Intervall, Termin und feste Person eintragen und „Speichern“.
+
+### Lageplan auf dem Luftbild: Flächen für Winterdienst und Grünflächen
+
+*In der App: Winterdienst*
+
+Im Lageplan zeichnest du die Flächen eines Objekts auf dem Luftbild ein: was im Winterdienst geräumt und gestreut wird, Rasen, Hecken oder Wege. Die App rechnet Quadratmeter und Meter. Den Lageplan öffnest du beim Winterdienst, bei den Grünflächen und bei den Außenanlagen.
+
+1. Unter „Liegenschaftsbetreuung“ → „Winterdienst“ beim Objekt „Lageplan“ drücken.
+2. Die Art wählen (räumen, streuen, Gehsteig …) und „Neue Fläche zeichnen“.
+3. Die Ecken antippen, bei Wegen den Verlauf; dann „Fläche fertig“.
+4. Optional einen Namen geben und „Lageplan speichern“.
+
+> Tipp: Ziehen verschiebt das Luftbild, Plus und Minus zoomen. Eine eingezeichnete Fläche wählst du durch Antippen aus.
+
+### Winterdienst je Objekt mit Lageplan
+
+*In der App: Winterdienst*
+
+Unter Liegenschaftsbetreuung → Winterdienst siehst du, welche Objekte im Winterdienst sind, welche Flächen geräumt und gestreut werden und wer fährt. Wetter, Schnee-Alarm und Einsatz-Protokoll stehen unter „Facility Service“ → „Wetter & Winterdienst“.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Winterdienst“ öffnen.
+2. Mit „Winterdienst einstellen“ festlegen, ob und bis wann, wie lange und wer.
+3. Mit „Lageplan“ die Flächen einzeichnen.
+
+### Technische Anlagen: wo ist sie und wie bedient man sie
+
+*In der App: Technische Anlagen*
+
+Unter Technische Anlagen trägst du selbst ein, wo eine Anlage ist und wie man sie bedient, z. B. die Brandmeldeanlage: Standort der Zentrale, Schritte zum Quittieren, was bei Störung zu tun ist, die zuständige Firma mit Telefon und Fotos. Die Einträge stehen auch im Notdienst und in der Objektakte.
+
+1. Im Menü „Objekte“ → „Liegenschaftsbetreuung“ → „Technische Anlagen“ öffnen.
+2. Beim Objekt „Anlage eintragen“ drücken.
+3. Anlage, Ort, Bedienung (ein Schritt je Zeile), Störung und Firma eintragen.
+4. Fotos von Zentrale oder Schalter dazu wählen und „Speichern“.
+
+> Tipp: Codes, PINs und Passwörter gehören nicht hinein. Die Prüffristen der Anlagen stehen unter „Anlagen & Prüffristen“.
+
 ## Material & Fuhrpark
 
 ### Material & Lager: Bestand
@@ -3189,10 +3391,10 @@ Der Reiter „Bestand“ zeigt je Lager Melde- und Sollbestand, bestellte Mengen
 
 *In der App: Material & Lager*
 
-Am schnellsten startest du mit „Grundsortiment anlegen“ (14 übliche Artikel mit Melde- und Sollbestand, ohne Preise) oder „Liste einfügen“ aus Excel. Danach Lieferanten mit Bestell-E-Mail ergänzen und einmal Inventur machen.
+Am schnellsten startest du mit „Grundsortiment anlegen“ (14 übliche Artikel mit Melde- und Sollbestand, ohne Preise) oder einer Excel-Liste („Einstellungen“ → „Excel-Import“ → „Material“). Danach Lieferanten mit Bestell-E-Mail ergänzen und einmal Inventur machen.
 
 1. „Material & Lager“ öffnen.
-2. „Grundsortiment anlegen“ oder „Liste einfügen“ klicken.
+2. „Grundsortiment anlegen“ klicken oder Artikel einzeln anlegen.
 3. Unter „Anlegen ▾“ → „Lieferant“ und „Lager“ ergänzen.
 4. Inventur machen, damit der Bestand stimmt.
 
@@ -3406,7 +3608,7 @@ Hier führst du die Firmenfahrzeuge mit Fahrer/in, Werkstatt, Reifensätzen (Gr�
 3. Kennzeichen, Fahrzeug, Art, Fahrer/in, Werkstatt und Reifen eintragen.
 4. „Speichern“ klicken.
 
-> Tipp: Viele auf einmal: „Verwalten ▾“ → „Liste aus Excel einfügen“.
+> Tipp: Viele auf einmal: „Einstellungen“ → „Excel-Import“ → „Fahrzeuge“.
 > Tipp: Die Suche findet Kennzeichen auch ohne Bindestrich.
 
 *Fuhrpark, Vollzugriff*
@@ -5039,15 +5241,15 @@ Unter „Mitarbeitende“ pflegst du Name, Personalnummer, Revier/Team, E-Mail (
 
 *Vollzugriff (Stammdaten)*
 
-### Mitarbeitende aus Excel einfügen
+### Mitarbeitende aus Excel übernehmen
 
-*In der App: Mitarbeitende*
+*In der App: Excel-Import*
 
-Eine Excel-Liste mit Überschrift (Name, Beschäftigung, Wochenstunden, Team, Qualifikationen, Tage, Von, Bis, Sprache, Handy, Resturlaub, Zeitkonto) kopierst du einfach in die App. „Vorlage kopieren“ liefert die passenden Überschriften. Die Spalte „Sprache“ setzt die Sprache am Handy, z. B. Türkisch, tr, Rumänisch, Bosnisch/Kroatisch/Serbisch, Ungarisch, Englisch oder Deutsch.
+Unter „Einstellungen“ → „Excel-Import“ wählst du die Excel-Datei. Die App erkennt die Spalten an der Überschrift (Name, Beschäftigung, Wochenstunden, Team, Qualifikationen, Tage, Von, Bis, Sprache, Handy, Resturlaub, Zeitkonto) und zeigt eine Vorschau. Die Spalte „Sprache“ setzt die Sprache am Handy, z. B. Türkisch, tr, Rumänisch, Bosnisch/Kroatisch/Serbisch, Ungarisch, Englisch oder Deutsch.
 
-1. „Mitarbeitende“ → „Mehr ▾“ → „Aus Excel einfügen“.
-2. In Excel die Liste mit Überschrift kopieren und einfügen.
-3. „Prüfen“ klicken und die Vorschau ansehen.
+1. „Einstellungen“ → „Excel-Import“ öffnen.
+2. Die Excel-Datei wählen oder hineinziehen.
+3. Vorschau ansehen.
 4. „Übernehmen“ klicken.
 
 > Tipp: Eine unbekannte Sprache steht in der Vorschau als Hinweis; die Person behält dann ihre bisherige Sprache. Eine leere Zelle ändert nichts.
@@ -5340,14 +5542,15 @@ Mit „Push einrichten“ bekommt die Person ein ntfy-Thema. Dann kommt eine Nac
 
 *In der App: Objekte & Leistungen*
 
-Unter „Objekte & Leistungen“ steht der Stammplan: je Objekt Name, Kurzname, Adresse, Koordinaten, Revier, Farbe, Budget, Objektinfo, Schlüssel, Müllplan und Winterdienst, darunter seine Leistungen.
+Ein Objekt legst du auf einer Seite an: Name und Adresse, daneben erscheint die Karte von Google Maps. Dann hakst du an, was dort gemacht wird, z. B. Unterhaltsreinigung, Fenster, Rasenschnitt, Winterdienst oder Müllplan. Zu jedem Häkchen erscheint, was noch fehlt: Tage, Uhrzeit, Mitarbeiter, Tonnen. Alles steht sofort im Wochenplan, im Müllplan und beim Winterdienst.
 
-1. „Objekte & Leistungen“ unter „Objektservice“ öffnen.
-2. „+ Objekt anlegen“ oder beim Objekt „Objekt bearbeiten“.
-3. Die Angaben eintragen.
-4. „Speichern“ klicken.
+1. „Objekte & Leistungen“ öffnen und „Neues Objekt“ klicken (oder ein Objekt antippen).
+2. Name, Adresse und Ansprechperson eintragen.
+3. Anhaken, was dort gemacht wird.
+4. Tage, Uhrzeiten und Mitarbeiter wählen. Gespeichert wird automatisch.
 
-> Tipp: „Nur eingeschultes Personal“ anhaken, wenn Schlüssel, Alarm oder Hygiene es verlangen.
+> Tipp: Für die Karte geht die Adresse des Objekts an Google Maps, sonst nichts.
+> Tipp: „Nur eingeschultes Personal“ steht unter „Weitere Angaben“: anhaken, wenn Schlüssel, Alarm oder Hygiene es verlangen.
 > Tipp: Bei vielen Objekten hilft die Suche oben: nach Objekt, Adresse, Leistung oder Stammkraft.
 
 *Vollzugriff (Stammdaten)*
@@ -5358,10 +5561,9 @@ Unter „Objekte & Leistungen“ steht der Stammplan: je Objekt Name, Kurzname, 
 
 Eine Leistung legt fest, was in welchem Rhythmus, zu welcher Zeit, mit wie vielen Personen und mit welcher Stammkraft gereinigt wird. Dazu kommen: was an Feiertagen passiert, eine eigene Pause, Fahrzeit danach, Arbeit im Freien und die benötigte Qualifikation.
 
-1. Beim Objekt „+ Leistung“ klicken (oder „+ Neu“ → „Leistung im Reinigungsplan“).
-2. Bezeichnung, Art (Reinigung oder Sonderleistung) und Rhythmus wählen.
-3. Beginn, Ende, Personen und „An Feiertagen“ eintragen.
-4. Stammkraft und Qualifikation anhaken und „Speichern“.
+1. Das Objekt öffnen und anhaken, was gemacht wird: die Zeile dazu steht dann unter „Einsatzzeiten“.
+2. Rhythmus, Tage, Beginn und Ende wählen, dann die Mitarbeiter.
+3. Für Feiertage, Pause, Fahrzeit oder Qualifikation in der Zeile „Mehr“ klicken und „Speichern“.
 
 ### Pause je Leistung (z. B. 1 Stunde Mittag)
 
@@ -5391,18 +5593,18 @@ Bei „Rhythmus“ wählst du „wöchentlich / 14-tägig“ (Wochentage, bis al
 > Tipp: Liegt „Erstmals …“ in der Zukunft, beginnt die Leistung erst dann.
 > Tipp: Bei 14-tägig steht in der Liste, wann sie wieder dran ist („wieder KW 48“). Beim Einfügen aus Excel legt „14-tägig gerade“ oder „14-tägig ungerade“ die Woche fest, z. B. für zwei Einsätze, die sich abwechseln.
 
-### Objekte und Leistungen aus Excel einfügen
+### Objekte und Leistungen aus Excel übernehmen
 
-*In der App: Objekte & Leistungen*
+*In der App: Excel-Import*
 
-Objekte und Leistungen kopierst du aus Excel: Objekt, Adresse, Revier, Leistung, Tage, Von, Bis, Personen, Stammkraft, Intervall, An Feiertagen und optional Fahrzeit danach, Fahrtnotiz und Pause (Minuten).
+Unter „Einstellungen“ → „Excel-Import“ wählst du die Excel-Datei. Es genügt eine Spalte „Objekt“; erkannt werden Adresse, Revier, Leistung, Tage, Von, Bis, Personen, Stammkraft, Intervall, An Feiertagen und optional Fahrzeit danach, Fahrtnotiz und Pause (Minuten).
 
-1. „Objekte & Leistungen“ → „Aus Excel einfügen“.
-2. Die Liste mit Überschrift einfügen (Überschriften über „Vorlage kopieren“).
-3. „Prüfen“ und dann „Übernehmen“.
+1. „Einstellungen“ → „Excel-Import“ öffnen.
+2. Die Excel-Datei wählen oder hineinziehen.
+3. Vorschau ansehen, dann „Übernehmen“.
 
 > Tipp: Fügst du dieselbe Liste noch einmal ein, wird nichts doppelt angelegt: gleiche Leistungen (Objekt, Bezeichnung, Zeit, Rhythmus) werden aktualisiert.
-> Tipp: Neue Objekte bekommen einen Kurznamen, der sich von den anderen unterscheidet; ändern unter „Objekt bearbeiten“.
+> Tipp: Neue Objekte bekommen einen Kurznamen, der sich von den anderen unterscheidet; ändern im Objekt unter „Weitere Angaben“.
 
 ### Objektinfo, Ansprechperson und E-Mail
 
@@ -5410,8 +5612,8 @@ Objekte und Leistungen kopierst du aus Excel: Objekt, Adresse, Revier, Leistung,
 
 In der Objektinfo stehen Anweisungen für das Personal (sie erscheinen im Einsatz und für Vertretungen), die Ansprechperson beim Kunden und die E-Mail für den Leistungsnachweis. Bei „Sonntagsarbeit erlaubt aufgrund“ trägst du die Ausnahme für dieses Objekt ein.
 
-1. Beim Objekt „Objekt bearbeiten“ klicken.
-2. Unter „Objektinfo“ Anweisungen, Ansprechperson und E-Mail eintragen.
+1. Das Objekt öffnen und „Anweisungen fürs Personal“ klicken.
+2. Anweisungen, Ansprechperson und E-Mail eintragen.
 3. „Speichern“ klicken.
 
 > Tipp: Keine Alarmcodes oder Passwörter eintragen: alle Disponent:innen können das lesen.
@@ -5440,7 +5642,7 @@ Im Dialog der Leistung legst du unter „Checkliste am Handy“ die Punkte an, d
 
 Beim Objekt unter „Übersetzungen für Mitarbeitende“ trägst du die Anweisung je Sprache ein, von Hand oder mit „Mit KI übersetzen“, wenn der KI-Assistent eingerichtet ist. Die KI liefert einen Vorschlag, gespeichert wird erst nach Prüfung. Ändert sich der deutsche Text, gilt eine Übersetzung als veraltet: Am Handy steht dann der deutsche Text dabei.
 
-1. Beim Objekt „Objekt bearbeiten“ klicken.
+1. Das Objekt öffnen und „Anweisungen fürs Personal“ klicken.
 2. „Übersetzungen für Mitarbeitende“ aufklappen.
 3. Übersetzungen eintragen oder „Mit KI übersetzen“, den Vorschlag prüfen und „Übernehmen“.
 4. „Speichern“ klicken.
@@ -5457,7 +5659,7 @@ Beim Objekt unter „Übersetzungen für Mitarbeitende“ trägst du die Anweisu
 
 Ohne eingetragene Fahrt schätzt die App die Minuten aus den Koordinaten beider Objekte: Luftlinie × 1,35, Durchschnitt 35 km/h, plus 5 Minuten, auf 5 Minuten gerundet. Feste Strecken unter „Regeln & Feiertage“ haben Vorrang, ohne Koordinaten gilt die Pauschale.
 
-1. Beim Objekt bei „Koordinaten“ auf „Suchen“ klicken (OpenStreetMap) oder „Breite, Länge“ eintragen.
+1. Beim Objekt die Adresse eintragen: die App sucht die Koordinaten dazu (OpenStreetMap).
 2. Für alle Objekte: „Regeln & Feiertage“ → „Fehlende suchen (OpenStreetMap)“.
 3. Feste Strecke: Von, Nach und Minuten wählen, „Schätzen“ oder „Hinzufügen“.
 
@@ -5546,15 +5748,15 @@ Formulare wie die Vereinbarung zum Diensthandy oder die Information zu Arztbesuc
 
 *Wer Unterweisungen & Fristen bearbeiten darf*
 
-### Geräte aus Excel einfügen
+### Geräte aus Excel übernehmen
 
 *In der App: Geräte & Maschinen*
 
-Unter „Geräte & Maschinen“ → „Mehr“ → „Aus Excel einfügen“ legst du viele Geräte auf einmal an: Zeilen samt Überschrift kopieren und einfügen. Pflicht ist die Bezeichnung; die Art erkennt die App am Namen, die Prüfintervalle kommen von der Art.
+Unter „Einstellungen“ → „Excel-Import“ → „Geräte & Maschinen“ legst du viele Geräte auf einmal an: Datei wählen oder Zeilen samt Überschrift einfügen. Pflicht ist die Bezeichnung; die Art erkennt die App am Namen, die Prüfintervalle kommen von der Art.
 
-1. In Excel die Zeilen samt Überschrift markieren und kopieren.
-2. „Geräte & Maschinen“ → „Mehr“ → „Aus Excel einfügen“.
-3. Einfügen, „Prüfen“, Vorschau ansehen, „Geräte anlegen“.
+1. „Einstellungen“ → „Excel-Import“ öffnen.
+2. Bei „Geräte & Maschinen“ die Datei wählen.
+3. „Prüfen“, Vorschau ansehen, „Geräte anlegen“.
 
 *Wer Geräte & Maschinen bearbeiten darf*
 
@@ -5589,15 +5791,15 @@ Je Person sammelt die Akte Vermerke: aus der Qualitätsmessung (bei einem Raum m
 > Tipp: „Nur vermerken“ merkt das Datum ohne WhatsApp, z. B. nach einem Anruf.
 > Tipp: Mit der Handynummer im Stammblatt öffnet WhatsApp gleich beim richtigen Kontakt.
 
-### Bisherige Unterweisungsliste aus Excel einfügen
+### Bisherige Unterweisungsliste aus Excel übernehmen
 
 *In der App: Unterweisungen & Fristen*
 
-„Mehr“ → „Aus Excel einfügen“ übernimmt eure bisherige Liste: Zeilen samt Überschrift kopieren und einfügen. Gebraucht werden Name und Datum (auch „Zertifikat …“). Leicht anders geschriebene Namen ordnet die App zu und zeigt sie gelb. Zeilen ohne Datum bleiben bei „fehlt“, doppelte werden nicht noch einmal eingetragen.
+„Einstellungen“ → „Excel-Import“ → „Unterweisungen“ übernimmt eure bisherige Liste: Datei wählen oder Zeilen samt Überschrift einfügen. Gebraucht werden Name und Datum (auch „Zertifikat …“). Leicht anders geschriebene Namen ordnet die App zu und zeigt sie gelb. Zeilen ohne Datum bleiben bei „fehlt“, doppelte werden nicht noch einmal eingetragen.
 
-1. „Unterweisungen & Fristen“ öffnen.
-2. „Mehr“ → „Aus Excel einfügen“.
-3. Art wählen, die Tabelle einfügen und „Prüfen“.
+1. „Einstellungen“ → „Excel-Import“ öffnen.
+2. Bei „Unterweisungen“ die Datei wählen.
+3. Art wählen und „Prüfen“.
 4. Gelb markierte Namen kontrollieren, dann „Übernehmen (Anzahl)“.
 
 > Tipp: Wer „Nicht gefunden“ ist, zuerst unter „Mitarbeitende“ anlegen und noch einmal einfügen.
@@ -5821,7 +6023,7 @@ Gesetzliche Feiertage rechnet die App selbst (Österreich, § 7 ARG). Betriebsfr
 Sonntagsarbeit braucht eine Ausnahme von der Wochenendruhe (ARG-Verordnung, KV oder Betriebsvereinbarung). Trage sie einmal unter „Regeln & Feiertage“ bei „Sonntagsarbeit erlaubt aufgrund“ ein oder je Objekt. Ohne Grundlage warnt die App bei jedem Sonntagseinsatz.
 
 1. „Regeln & Feiertage“ öffnen und „Sonntagsarbeit erlaubt aufgrund“ ausfüllen.
-2. Oder beim Objekt unter „Objekt bearbeiten“ im gleichnamigen Feld.
+2. Oder im Objekt unter „Weitere Angaben“ im gleichnamigen Feld.
 3. Speichern.
 
 > Tipp: Das ist keine Rechtsberatung: die Grundlage mit Lohnverrechnung oder Wirtschaftskammer abstimmen.
@@ -5933,14 +6135,14 @@ Der Systemcheck prüft vom Browser aus Webspace (HTTPS, Sicherheitsregeln, gespe
 
 *Nur Vollzugriff*
 
-### Abwesenheiten aus Excel einfügen (Urlaubsplan)
+### Abwesenheiten aus Excel übernehmen (Urlaubsplan)
 
 *In der App: Abwesenheiten*
 
-„Aus Excel einfügen“ in den Abwesenheiten liest eine Liste mit Name, Art, Von und Bis (oder einer Spalte „Zeitraum“) und trägt alles auf einmal ein. Ohne Art gilt Urlaub. Namen passen auch als „Nachname Vorname“; Unbekannte werden gemeldet. Was es genau so schon gibt, wird übersprungen.
+„Einstellungen“ → „Excel-Import“ → „Abwesenheiten“ liest eine Liste mit Name, Art, Von und Bis (oder einer Spalte „Zeitraum“) und trägt alles auf einmal ein. Ohne Art gilt Urlaub. Namen passen auch als „Nachname Vorname“; Unbekannte werden gemeldet. Was es genau so schon gibt, wird übersprungen.
 
-1. „Abwesenheiten“ öffnen und „Aus Excel einfügen“ klicken.
-2. Die Liste mit Überschrift aus Excel kopieren und einfügen („Vorlage kopieren“ zeigt die Spalten).
+1. „Einstellungen“ → „Excel-Import“ öffnen.
+2. Bei „Abwesenheiten“ die Datei wählen oder „Einfügen“ klicken („Vorlage kopieren“ zeigt die Spalten).
 3. „Prüfen“ klicken und die Vorschau ansehen.
 4. „Abwesenheiten eintragen“ klicken.
 
@@ -6058,7 +6260,7 @@ Alle Daten liegen in SharePoint mit Versionsverlauf. Die vollständige Sicherung
 
 Einmal mit Vollzugriff den API-Schlüssel von Anthropic eintragen, dann helfen der Assistent, Cleo und die KI-Knöpfe in den Bereichen dauerhaft – auch nach jedem neuen Paket. Solange er fehlt, erinnert „Zu erledigen“ daran. Die Einstellungen zeigen danach Anfragen und Kosten des Monats.
 
-1. Auf console.anthropic.com ein Firmenkonto anlegen, Zahlungsmittel und ein Monatslimit hinterlegen.
+1. Bei Anthropic (Link im Dialog „KI-Assistent einrichten“) ein Firmenkonto anlegen, Zahlungsmittel und ein Monatslimit hinterlegen.
 2. Unter „API Keys“ einen Schlüssel erstellen und kopieren.
 3. „Assistent“ → „Einstellungen“ (oder „KI einrichten“ in „Zu erledigen“): Schlüssel einfügen, Modell und Modell für Cleo wählen.
 4. Speichern und im „Systemcheck“ den Abschnitt „KI-Assistent“ prüfen.

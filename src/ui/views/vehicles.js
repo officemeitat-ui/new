@@ -108,7 +108,6 @@ function sectionHead(total) {
         single: false,
         items: [
           editable() && { label: `Werkstätten (${FZ().workshops.length})`, action: 'veh-ws-open', hint: 'Adresse, E-Mail, Öffnungszeiten' },
-          editable() && { label: 'Liste aus Excel einfügen', icon: ICON.upload, action: 'veh-import-open' },
           total && canDownload() && { heading: 'Export' },
           total && canDownload() && { label: 'Fahrzeugliste (CSV)', icon: ICON.download, action: 'veh-csv', mail: true },
         ],
@@ -167,7 +166,7 @@ function vehiclesView() {
   const issues = list.flatMap(({ v }) => (v.mounted === 'ganzjahr' ? ['ganzjahr'] : ['sommer', 'winter']).flatMap((s) => tireIssues(v, s, today)).map((i) => ({ ...i, v })))
   const rule = campaign.season === 'winter' ? `Frist ${formatDate(campaign.by, { weekday: false, year: true })}: ab 1. November gilt bei winterlichen Verhältnissen die Winterreifenpflicht (bis 15. April). Lkw über 3,5 t: Winterreifen auf der Antriebsachse, mind. 5 mm, Schneeketten mitführen.` : `Sommerreifen erst ab 16. April montieren, Ziel bis ${formatDate(campaign.by, { weekday: false, year: true })}. Bis 15. April verlangt winterliche Fahrbahn noch Winterreifen.`
   const empty = !total
-    ? `<div class="banner welcome"><p><strong>Noch keine Fahrzeuge.</strong> Fahrzeuge einzeln anlegen oder die Liste aus Excel einfügen (Kennzeichen, Fahrzeug, Fahrer/in, Reifengrößen, Lagerort).</p>${editable() ? `<div class="actions"><button class="btn primary" data-action="veh-edit-open">${ICON.plus} Fahrzeug</button><button class="btn" data-action="veh-import-open">${ICON.upload} Liste einfügen</button></div>` : ''}</div>`
+    ? `<div class="banner welcome"><p><strong>Noch keine Fahrzeuge.</strong> Fahrzeuge mit Kennzeichen, Fahrer/in, Reifengrößen und Lagerort anlegen.</p>${editable() ? `<div class="actions"><button class="btn primary" data-action="veh-edit-open">${ICON.plus} Fahrzeug</button></div>` : ''}</div>`
     : ''
   return `${sectionHead(total)}
     ${
