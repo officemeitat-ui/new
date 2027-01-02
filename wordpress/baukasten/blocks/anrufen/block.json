@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/anrufen",
+	"version": "1.0.0",
+	"title": "Anruf-Knopf und Handy-Leiste",
+	"category": "baukasten",
+	"icon": "phone",
+	"description": "Schwebender Anruf-Knopf (erscheint beim Scrollen, ganz ohne JavaScript) und eine Leiste „Anrufen / Anfragen“ unten am Handy. Gehört in den Fußbereich.",
+	"keywords": [ "anrufen", "telefon", "call", "sticky", "handy" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"zeigeSchwebend": { "type": "boolean", "default": true },
+		"zeigeLeiste": { "type": "boolean", "default": true },
+		"anrufenText": { "type": "string", "default": "" },
+		"anfragenText": { "type": "string", "default": "" },
+		"anfragenLink": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

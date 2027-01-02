@@ -1,0 +1,33 @@
+<!-- wp:template-part {"slug":"header","tagName":"header","className":"bk-kopfbereich"} /-->
+
+<!-- wp:group {"tagName":"main","className":"bk-inhalt","layout":{"type":"constrained"}} -->
+<main class="wp-block-group bk-inhalt"><!-- wp:group {"align":"full","className":"bk-seitenkopf","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull bk-seitenkopf"><!-- wp:query-title {"type":"search"} /-->
+
+<!-- wp:pattern {"slug":"baukasten/teil-suchfeld"} /--></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":2,"query":{"inherit":true,"perPage":10},"layout":{"type":"default"}} -->
+<div class="wp-block-query"><!-- wp:post-template -->
+<!-- wp:group {"className":"bk-beitrag-karte","layout":{"type":"default"}} -->
+<div class="wp-block-group bk-beitrag-karte"><!-- wp:post-title {"level":2,"isLink":true,"fontSize":"gross"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":30} /--></div>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:pattern {"slug":"baukasten/teil-keine-treffer"} /-->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"footer","className":"bk-fussbereich"} /-->

@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/ablauf",
+	"version": "1.0.0",
+	"title": "Ablauf in Schritten",
+	"category": "baukasten",
+	"icon": "editor-ol",
+	"description": "Nummerierte Schritte, z. B. „Anfrage – Besichtigung – Start“. Die Nummern entstehen automatisch.",
+	"keywords": [ "ablauf", "schritte", "prozess", "so funktioniert es" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"schritte": {
+			"type": "array",
+			"default": [
+				{ "titel": "", "text": "" },
+				{ "titel": "", "text": "" },
+				{ "titel": "", "text": "" }
+			],
+			"items": {
+				"type": "object",
+				"properties": {
+					"titel": { "type": "string" },
+					"text": { "type": "string" }
+				}
+			}
+		},
+		"anker": { "type": "string", "default": "" },
+		"align": { "type": "string", "default": "wide" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

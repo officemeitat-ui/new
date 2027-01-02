@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/kontakt",
+	"version": "1.0.0",
+	"title": "Kontaktdaten",
+	"category": "baukasten",
+	"icon": "phone",
+	"description": "Telefon (mit Anruf-Link), E-Mail, Adresse und Öffnungszeiten aus den Firmendaten (Design › Baukasten). Als Box, als schmale Leiste für den Kopfbereich, für den Fußbereich oder als Copyright-Zeile.",
+	"keywords": [ "kontakt", "telefon", "adresse", "öffnungszeiten", "impressum" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"ansicht": { "type": "string", "enum": [ "box", "leiste", "fusszeile", "copyright" ], "default": "box" },
+		"ueberschrift": { "type": "string", "default": "" },
+		"zeigeTelefon": { "type": "boolean", "default": true },
+		"zeigeEmail": { "type": "boolean", "default": true },
+		"zeigeAdresse": { "type": "boolean", "default": true },
+		"zeigeZeiten": { "type": "boolean", "default": true },
+		"zeigeBewertung": { "type": "boolean", "default": true },
+		"anker": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"background": true,
+			"text": true,
+			"link": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

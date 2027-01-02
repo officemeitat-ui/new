@@ -1,0 +1,215 @@
+/* Block: Anruf-Knopf und Handy-Leiste. Ganz ohne JavaScript. */
+
+/* Schwebender Knopf (große Bildschirme) */
+.wp-block-baukasten-anrufen__schwebend {
+	position: fixed;
+	right: max(1rem, env(safe-area-inset-right));
+	bottom: max(1rem, env(safe-area-inset-bottom));
+	z-index: 90;
+	display: inline-flex;
+	align-items: center;
+	padding: 0.4rem;
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--accent);
+	border-radius: var(--wp--custom--radius--rund, 999px);
+	box-shadow: var(--wp--preset--shadow--stark);
+	font-weight: 700;
+	line-height: 1.15;
+	text-decoration: none;
+}
+
+.wp-block-baukasten-anrufen__schwebend > .bk-icon {
+	flex: none;
+	box-sizing: border-box;
+	width: 3rem;
+	height: 3rem;
+	padding: 0.75rem;
+	color: var(--wp--preset--color--accent);
+	background-color: var(--wp--preset--color--contrast);
+	border-radius: var(--wp--custom--radius--rund, 999px);
+}
+
+/* Beschriftung klappt bei Hover/Fokus auf, bleibt aber immer vorlesbar. */
+.wp-block-baukasten-anrufen__beschriftung {
+	display: flex;
+	flex-direction: column;
+	max-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.wp-block-baukasten-anrufen__nummer {
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 600;
+}
+
+.wp-block-baukasten-anrufen__schwebend:hover .wp-block-baukasten-anrufen__beschriftung,
+.wp-block-baukasten-anrufen__schwebend:focus-visible .wp-block-baukasten-anrufen__beschriftung {
+	max-width: 16rem;
+	padding-inline: 0.75rem 0.9rem;
+}
+
+.wp-block-baukasten-anrufen__schwebend:hover {
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-baukasten-anrufen__schwebend:focus-visible {
+	outline: 3px solid var(--wp--custom--fokus, #1a73e8);
+	outline-offset: 3px;
+}
+
+/*
+ * Sichtbar erst nach etwas Scrollen – harter Wechsel ohne Bewegung (kein Ein-
+ * blenden, kein Verschieben), daher bewusst außerhalb von prefers-reduced-motion.
+ * bk-ohne-bewegung
+ */
+@supports (animation-timeline: view()) {
+	.wp-block-baukasten-anrufen__schwebend {
+		animation: bk-anrufen-zeigen linear both;
+		animation-timeline: scroll(root block);
+		animation-range: 0px 480px;
+	}
+
+	@keyframes bk-anrufen-zeigen {
+		0%,
+		60% {
+			opacity: 0;
+			visibility: hidden;
+		}
+		61%,
+		100% {
+			opacity: 1;
+			visibility: visible;
+		}
+	}
+}
+
+/* Leiste am Handy */
+.wp-block-baukasten-anrufen__leiste,
+.wp-block-baukasten-anrufen__platzhalter {
+	display: none;
+}
+
+@media (max-width: 781px) {
+	.wp-block-baukasten-anrufen.has-leiste .wp-block-baukasten-anrufen__schwebend {
+		display: none;
+	}
+
+	.wp-block-baukasten-anrufen__leiste {
+		position: fixed;
+		inset: auto 0 0 0;
+		z-index: 90;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.5rem;
+		padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+		background-color: var(--wp--preset--color--base);
+		border-top: 1px solid var(--wp--preset--color--linie);
+		box-shadow: 0 -8px 24px rgb(16 24 32 / 0.1);
+	}
+
+	.wp-block-baukasten-anrufen__leisten-knopf {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		min-height: 3rem;
+		padding: 0.5rem;
+		border-radius: var(--wp--custom--radius--mittel, 12px);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.wp-block-baukasten-anrufen__leisten-knopf .bk-icon {
+		width: 1.35rem;
+		height: 1.35rem;
+	}
+
+	.wp-block-baukasten-anrufen__leisten-knopf.is-anrufen,
+	.wp-block-baukasten-anrufen__leisten-knopf.is-anrufen:hover {
+		color: var(--wp--preset--color--base);
+		background-color: var(--wp--preset--color--primary);
+	}
+
+	.wp-block-baukasten-anrufen__leisten-knopf.is-anfragen,
+	.wp-block-baukasten-anrufen__leisten-knopf.is-anfragen:hover {
+		color: var(--wp--preset--color--contrast);
+		background-color: var(--wp--preset--color--accent);
+	}
+
+	.wp-block-baukasten-anrufen__leisten-knopf:focus-visible {
+		outline: 3px solid var(--wp--custom--fokus, #1a73e8);
+		outline-offset: 2px;
+	}
+
+	/* Platz am Seitenende, damit die Leiste nichts verdeckt. */
+	.wp-block-baukasten-anrufen__platzhalter {
+		display: block;
+		height: calc(4rem + env(safe-area-inset-bottom));
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-baukasten-anrufen__beschriftung {
+		transition: max-width 0.35s var(--wp--custom--uebergang, ease-out), padding 0.35s var(--wp--custom--uebergang, ease-out);
+	}
+
+	/* Zwei sanfte Pulse, dann Ruhe. */
+	.wp-block-baukasten-anrufen__schwebend::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		box-shadow: 0 0 0 0 var(--wp--preset--color--accent);
+		animation: bk-anrufen-puls 2.2s ease-out 1.5s 2;
+		pointer-events: none;
+	}
+
+	@keyframes bk-anrufen-puls {
+		from {
+			box-shadow: 0 0 0 0 var(--wp--preset--color--accent);
+			opacity: 0.7;
+		}
+		to {
+			box-shadow: 0 0 0 18px var(--wp--preset--color--accent);
+			opacity: 0;
+		}
+	}
+
+	@supports (animation-timeline: view()) {
+		.wp-block-baukasten-anrufen__schwebend {
+			animation-name: bk-anrufen-einblenden;
+		}
+
+		@keyframes bk-anrufen-einblenden {
+			0%,
+			40% {
+				opacity: 0;
+				visibility: hidden;
+				translate: 0 1.5rem;
+				scale: 0.8;
+			}
+			100% {
+				opacity: 1;
+				visibility: visible;
+				translate: 0 0;
+				scale: 1;
+			}
+		}
+	}
+
+	@media (max-width: 781px) {
+		.wp-block-baukasten-anrufen__leiste {
+			animation: bk-anrufen-leiste 0.6s var(--wp--custom--uebergang, ease-out) 0.6s both;
+		}
+
+		@keyframes bk-anrufen-leiste {
+			from {
+				transform: translateY(100%);
+			}
+			to {
+				transform: none;
+			}
+		}
+	}
+}

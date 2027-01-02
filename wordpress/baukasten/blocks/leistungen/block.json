@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/leistungen",
+	"version": "1.0.0",
+	"title": "Leistungen – Karten-Raster",
+	"category": "baukasten",
+	"icon": "grid-view",
+	"description": "Raster aus Leistungskarten mit Bild, Titel, Text und Link. Karten lassen sich verschieben, kopieren und löschen.",
+	"keywords": [ "leistungen", "karten", "services", "raster" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"spalten": { "type": "number", "default": 3 },
+		"anker": { "type": "string", "default": "" },
+		"align": { "type": "string", "default": "wide" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"allowedBlocks": [ "baukasten/leistung" ],
+	"variations": [
+		{
+			"name": "drei-karten",
+			"title": "Leistungen – Karten-Raster",
+			"description": "Raster mit drei leeren Leistungskarten.",
+			"isDefault": true,
+			"scope": [ "inserter", "transform" ],
+			"innerBlocks": [ [ "baukasten/leistung" ], [ "baukasten/leistung" ], [ "baukasten/leistung" ] ]
+		}
+	],
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

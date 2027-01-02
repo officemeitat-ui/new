@@ -1,0 +1,96 @@
+/* Block: Häufige Fragen (FAQ) mit details/summary. */
+
+.wp-block-baukasten-fragen {
+	display: grid;
+	gap: 0.75rem;
+}
+
+.wp-block-baukasten-fragen__eintrag {
+	overflow: hidden;
+	background-color: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--linie);
+	border-radius: var(--wp--custom--radius--mittel, 12px);
+}
+
+.wp-block-baukasten-fragen__eintrag[open] {
+	border-color: var(--wp--preset--color--primary);
+	box-shadow: var(--wp--preset--shadow--sanft);
+}
+
+.wp-block-baukasten-fragen__frage {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 3.25rem;
+	padding: 1rem 1.25rem;
+	font-size: var(--wp--preset--font-size--mittel);
+	font-weight: 600;
+	line-height: 1.35;
+	cursor: pointer;
+	list-style: none;
+}
+
+.wp-block-baukasten-fragen__frage::-webkit-details-marker {
+	display: none;
+}
+
+.wp-block-baukasten-fragen__frage:hover {
+	color: var(--wp--preset--color--primary);
+}
+
+.wp-block-baukasten-fragen__frage:focus-visible {
+	outline: 3px solid var(--wp--custom--fokus, #1a73e8);
+	outline-offset: -3px;
+	border-radius: var(--wp--custom--radius--mittel, 12px);
+}
+
+.wp-block-baukasten-fragen__symbol {
+	flex: none;
+	width: 1.75rem;
+	height: 1.75rem;
+	padding: 0.2rem;
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--primary);
+	border-radius: var(--wp--custom--radius--rund, 999px);
+}
+
+.wp-block-baukasten-fragen__eintrag[open] .wp-block-baukasten-fragen__symbol {
+	transform: rotate(45deg);
+}
+
+.wp-block-baukasten-fragen__antwort {
+	padding: 0 1.25rem 1.25rem;
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.wp-block-baukasten-fragen__antwort > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-baukasten-fragen__antwort > :last-child {
+	margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-baukasten-fragen__symbol {
+		transition: transform 0.3s var(--wp--custom--uebergang, ease-out);
+	}
+
+	/* Weiches Auf- und Zuklappen in Browsern, die das können. */
+	@supports (interpolate-size: allow-keywords) {
+		.wp-block-baukasten-fragen {
+			interpolate-size: allow-keywords;
+		}
+
+		.wp-block-baukasten-fragen__eintrag::details-content {
+			height: 0;
+			overflow: clip;
+			transition: height 0.35s var(--wp--custom--uebergang, ease-out), content-visibility 0.35s allow-discrete;
+		}
+
+		.wp-block-baukasten-fragen__eintrag[open]::details-content {
+			height: auto;
+		}
+	}
+}

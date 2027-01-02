@@ -1,0 +1,237 @@
+/* Block: Held – Startbild mit Farbband. Wird nur geladen, wenn der Block auf der Seite ist. */
+
+.wp-block-baukasten-held {
+	--bk-held-keil: var(--wp--custom--keil, clamp(2.5rem, 7vw, 6.5rem));
+	--bk-held-band: var(--wp--preset--color--primary);
+	--bk-held-hoehe: clamp(32rem, 88vh, 54rem);
+	position: relative;
+	isolation: isolate;
+	display: grid;
+	align-items: end;
+	min-height: var(--bk-held-hoehe);
+	overflow: hidden;
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-baukasten-held.is-hoehe-klein {
+	--bk-held-hoehe: clamp(20rem, 46vh, 27rem);
+}
+
+.wp-block-baukasten-held.is-hoehe-mittel {
+	--bk-held-hoehe: clamp(25rem, 62vh, 36rem);
+}
+
+.wp-block-baukasten-held.is-hoehe-voll {
+	--bk-held-hoehe: calc(100vh - 5rem);
+}
+
+@supports (height: 100svh) {
+	.wp-block-baukasten-held.is-hoehe-voll {
+		--bk-held-hoehe: calc(100svh - 5rem);
+	}
+}
+
+.wp-block-baukasten-held.is-band-contrast {
+	--bk-held-band: var(--wp--preset--color--contrast);
+}
+
+.wp-block-baukasten-held.is-ohne-bild {
+	background-image: linear-gradient(135deg, var(--wp--preset--color--primary-2), var(--wp--preset--color--contrast));
+}
+
+/* Foto */
+.wp-block-baukasten-held__bild {
+	position: absolute;
+	inset: 0;
+	z-index: -2;
+}
+
+.wp-block-baukasten-held__foto {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+}
+
+/* Keil: weißes Dreieck oben mit feiner Akzentkante. */
+.wp-block-baukasten-held.has-keil::before,
+.wp-block-baukasten-held.has-keil::after {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	z-index: -1;
+	pointer-events: none;
+	transform-origin: 0 0;
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.wp-block-baukasten-held.has-keil::before {
+	height: calc(var(--bk-held-keil) + 0.5rem);
+	background-color: var(--wp--preset--color--accent);
+}
+
+.wp-block-baukasten-held.has-keil::after {
+	height: var(--bk-held-keil);
+	background-color: var(--wp--preset--color--base);
+}
+
+/* Farbband */
+.wp-block-baukasten-held__band {
+	position: relative;
+	padding-block: calc(var(--wp--preset--spacing--40) + 1.75rem) var(--wp--preset--spacing--40);
+	padding-inline: var(--wp--style--root--padding-left, 1.25rem) var(--wp--style--root--padding-right, 1.25rem);
+	background-color: var(--bk-held-band);
+	background-color: color-mix(in srgb, var(--bk-held-band) var(--wp--custom--band--deckkraft, 92%), transparent);
+	clip-path: polygon(0 1.5rem, 100% 0, 100% 100%, 0 100%);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+	.wp-block-baukasten-held__band {
+		backdrop-filter: blur(8px) saturate(1.15);
+	}
+}
+
+.wp-block-baukasten-held__inhalt {
+	max-width: var(--wp--style--global--wide-size, 76rem);
+	margin-inline: auto;
+}
+
+.wp-block-baukasten-held__titel {
+	max-width: 22ch;
+	margin: 0;
+	color: inherit;
+	font-size: var(--wp--preset--font-size--riesig);
+	line-height: 1.06;
+	text-wrap: balance;
+}
+
+.wp-block-baukasten-held__text {
+	max-width: 58ch;
+	margin: 1rem 0 0;
+	font-size: var(--wp--preset--font-size--mittel);
+	line-height: 1.5;
+	text-wrap: pretty;
+}
+
+.wp-block-baukasten-held__text a {
+	color: inherit;
+}
+
+.wp-block-baukasten-held__knoepfe {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem 1rem;
+	margin-top: var(--wp--preset--spacing--40);
+}
+
+.wp-block-baukasten-held .bk-knopf--hell {
+	color: var(--bk-held-band);
+}
+
+.wp-block-baukasten-held .bk-knopf--rand {
+	color: var(--wp--preset--color--base);
+}
+
+@media (max-width: 600px) {
+	.wp-block-baukasten-held {
+		--bk-held-hoehe: clamp(28rem, 86vh, 40rem);
+	}
+
+	.wp-block-baukasten-held.is-hoehe-klein,
+	.wp-block-baukasten-held.is-hoehe-mittel {
+		--bk-held-hoehe: 22rem;
+	}
+
+	.wp-block-baukasten-held__knoepfe .bk-knopf {
+		flex: 1 1 100%;
+		justify-content: center;
+	}
+}
+
+/* Bewegung nur, wenn niemand reduzierte Bewegung eingestellt hat. */
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-baukasten-held__foto {
+		animation: bk-held-zoom 16s ease-out both;
+	}
+
+	.wp-block-baukasten-held__band {
+		animation: bk-held-band 0.9s var(--wp--custom--uebergang, ease-out) 0.1s both;
+	}
+
+	.wp-block-baukasten-held__inhalt > * {
+		animation: bk-held-auf 0.8s var(--wp--custom--uebergang, ease-out) 0.25s both;
+	}
+
+	.wp-block-baukasten-held__inhalt > :nth-child(2) {
+		animation-delay: 0.4s;
+	}
+
+	.wp-block-baukasten-held__inhalt > :nth-child(3) {
+		animation-delay: 0.55s;
+	}
+
+	.wp-block-baukasten-held.has-keil::before {
+		animation: bk-held-keil 1.1s var(--wp--custom--uebergang, ease-out) both;
+	}
+
+	.wp-block-baukasten-held.has-keil::after {
+		animation: bk-held-keil 0.9s var(--wp--custom--uebergang, ease-out) both;
+	}
+
+	@keyframes bk-held-zoom {
+		from {
+			transform: scale(1.08);
+		}
+		to {
+			transform: scale(1);
+		}
+	}
+
+	@keyframes bk-held-band {
+		from {
+			opacity: 0;
+			transform: translateY(2rem);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes bk-held-auf {
+		from {
+			opacity: 0;
+			transform: translateY(1rem);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes bk-held-keil {
+		from {
+			transform: scaleY(0);
+		}
+		to {
+			transform: scaleY(1);
+		}
+	}
+
+	/* Parallaxe beim Scrollen – nur in Browsern mit Scroll-Animationen. */
+	@supports (animation-timeline: view()) {
+		.wp-block-baukasten-held__bild {
+			animation: bk-held-parallaxe linear both;
+			animation-timeline: view();
+			animation-range: exit 0% exit 100%;
+		}
+
+		@keyframes bk-held-parallaxe {
+			to {
+				transform: translateY(20%);
+			}
+		}
+	}
+}

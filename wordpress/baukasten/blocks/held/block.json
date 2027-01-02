@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/held",
+	"version": "1.0.0",
+	"title": "Held – Startbild mit Farbband",
+	"category": "baukasten",
+	"icon": "cover-image",
+	"description": "Großes Foto über die ganze Breite mit schrägem Keil oben und halbtransparentem Farbband für Überschrift, Text und bis zu zwei Knöpfe (einer davon als Anruf-Knopf).",
+	"keywords": [ "hero", "startbild", "banner", "titelbild" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"ueberschrift": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"ebene": { "type": "number", "default": 1 },
+		"bildId": { "type": "number" },
+		"bildUrl": { "type": "string", "default": "" },
+		"bildAlt": { "type": "string", "default": "" },
+		"bildBreite": { "type": "number" },
+		"bildHoehe": { "type": "number" },
+		"fokus": { "type": "object", "default": { "x": 0.5, "y": 0.5 } },
+		"knopf1Text": { "type": "string", "default": "" },
+		"knopf1Link": { "type": "string", "default": "" },
+		"knopf2Text": { "type": "string", "default": "" },
+		"knopf2Link": { "type": "string", "default": "" },
+		"knopf2Telefon": { "type": "boolean", "default": true },
+		"hoehe": { "type": "string", "enum": [ "klein", "mittel", "gross", "voll" ], "default": "gross" },
+		"band": { "type": "string", "enum": [ "primary", "contrast" ], "default": "primary" },
+		"keil": { "type": "boolean", "default": true },
+		"anker": { "type": "string", "default": "" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"example": {
+		"attributes": {
+			"ueberschrift": "Sauberkeit, auf die Sie sich verlassen können",
+			"text": "Reinigung für Büro, Stiegenhaus und Zuhause.",
+			"knopf1Text": "Angebot anfragen",
+			"knopf2Text": "Jetzt anrufen"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

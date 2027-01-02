@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/zahlen",
+	"version": "1.0.0",
+	"title": "Zahlen und Fakten",
+	"category": "baukasten",
+	"icon": "chart-bar",
+	"description": "Leiste mit 2 bis 4 Vertrauens-Fakten (Wert und Beschriftung), z. B. „15+ Jahre Erfahrung“.",
+	"keywords": [ "zahlen", "fakten", "vertrauen", "statistik" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"eintraege": {
+			"type": "array",
+			"default": [
+				{ "wert": "", "text": "" },
+				{ "wert": "", "text": "" },
+				{ "wert": "", "text": "" }
+			],
+			"items": {
+				"type": "object",
+				"properties": {
+					"wert": { "type": "string" },
+					"text": { "type": "string" }
+				}
+			}
+		},
+		"hintergrund": { "type": "string", "enum": [ "primary", "base-2", "contrast", "keiner" ], "default": "primary" },
+		"anker": { "type": "string", "default": "" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

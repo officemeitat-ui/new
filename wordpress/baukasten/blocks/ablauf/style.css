@@ -1,0 +1,171 @@
+/* Block: Ablauf in Schritten. Nummern per CSS-Zähler, die Liste bleibt ein <ol>. */
+
+.wp-block-baukasten-ablauf {
+	--bk-nummer: 3.25rem;
+	--bk-linie: var(--wp--preset--color--linie);
+}
+
+.wp-block-baukasten-ablauf__liste {
+	position: relative;
+	display: grid;
+	gap: var(--wp--preset--spacing--40);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: bk-schritt;
+}
+
+/* Verbindungslinie hinter den Nummern (senkrecht auf kleinen Bildschirmen). */
+.wp-block-baukasten-ablauf__liste::before {
+	content: "";
+	position: absolute;
+	top: calc(var(--bk-nummer) / 2);
+	bottom: calc(var(--bk-nummer) / 2);
+	left: calc(var(--bk-nummer) / 2 - 1px);
+	width: 2px;
+	background-color: var(--bk-linie);
+	transform-origin: 50% 0;
+}
+
+.wp-block-baukasten-ablauf__schritt {
+	position: relative;
+	min-height: var(--bk-nummer);
+	margin: 0;
+	padding-inline-start: calc(var(--bk-nummer) + 1.25rem);
+	counter-increment: bk-schritt;
+}
+
+.wp-block-baukasten-ablauf__schritt::before {
+	content: counter(bk-schritt);
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: grid;
+	place-items: center;
+	width: var(--bk-nummer);
+	height: var(--bk-nummer);
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--primary);
+	border-radius: var(--wp--custom--radius--rund, 999px);
+	box-shadow: 0 0 0 6px color-mix(in srgb, var(--wp--preset--color--primary) 14%, transparent);
+	font-size: var(--wp--preset--font-size--gross);
+	font-weight: 800;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.wp-block-baukasten-ablauf__titel {
+	margin: 0.6rem 0 0.35rem;
+	font-size: var(--wp--preset--font-size--gross);
+}
+
+.wp-block-baukasten-ablauf__text {
+	margin: 0;
+	color: var(--wp--preset--color--contrast-2);
+}
+
+/* Breite Bildschirme: Schritte nebeneinander, Linie waagrecht. */
+@media (min-width: 900px) {
+	.wp-block-baukasten-ablauf__liste {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--50);
+	}
+
+	.wp-block-baukasten-ablauf.is-anzahl-2 .wp-block-baukasten-ablauf__liste {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-baukasten-ablauf.is-anzahl-4 .wp-block-baukasten-ablauf__liste {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	.wp-block-baukasten-ablauf.is-anzahl-2 .wp-block-baukasten-ablauf__liste::before,
+	.wp-block-baukasten-ablauf.is-anzahl-3 .wp-block-baukasten-ablauf__liste::before,
+	.wp-block-baukasten-ablauf.is-anzahl-4 .wp-block-baukasten-ablauf__liste::before {
+		top: calc(var(--bk-nummer) / 2 - 1px);
+		right: calc(var(--bk-nummer) / 2);
+		bottom: auto;
+		left: calc(var(--bk-nummer) / 2);
+		width: auto;
+		height: 2px;
+		transform-origin: 0 50%;
+	}
+
+	.wp-block-baukasten-ablauf.is-anzahl-5 .wp-block-baukasten-ablauf__liste::before,
+	.wp-block-baukasten-ablauf.is-anzahl-6 .wp-block-baukasten-ablauf__liste::before {
+		display: none;
+	}
+
+	.wp-block-baukasten-ablauf__schritt {
+		padding-inline-start: 0;
+		padding-top: calc(var(--bk-nummer) + 0.75rem);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.wp-block-baukasten-ablauf__liste::before {
+			animation: bk-ablauf-linie-senkrecht linear both;
+			animation-timeline: view();
+			animation-range: entry 30% cover 60%;
+		}
+
+		.wp-block-baukasten-ablauf__schritt::before {
+			animation: bk-ablauf-nummer linear both;
+			animation-timeline: view();
+			animation-range: entry 10% entry 70%;
+		}
+
+		.wp-block-baukasten-ablauf__schritt > * {
+			animation: bk-ablauf-text linear both;
+			animation-timeline: view();
+			animation-range: entry 20% entry 100%;
+		}
+
+		@media (min-width: 900px) {
+			.wp-block-baukasten-ablauf__liste::before {
+				animation-name: bk-ablauf-linie-waagrecht;
+			}
+		}
+
+		@keyframes bk-ablauf-linie-senkrecht {
+			from {
+				transform: scaleY(0);
+			}
+			to {
+				transform: scaleY(1);
+			}
+		}
+
+		@keyframes bk-ablauf-linie-waagrecht {
+			from {
+				transform: scaleX(0);
+			}
+			to {
+				transform: scaleX(1);
+			}
+		}
+
+		@keyframes bk-ablauf-nummer {
+			from {
+				opacity: 0;
+				scale: 0.5;
+			}
+			to {
+				opacity: 1;
+				scale: 1;
+			}
+		}
+
+		@keyframes bk-ablauf-text {
+			from {
+				opacity: 0;
+				translate: 0 1.25rem;
+			}
+			to {
+				opacity: 1;
+				translate: 0 0;
+			}
+		}
+	}
+}

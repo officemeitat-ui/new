@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/aufruf",
+	"version": "1.0.0",
+	"title": "Aufruf mit Hintergrundbild",
+	"category": "baukasten",
+	"icon": "megaphone",
+	"description": "Handlungsaufforderung mit Hintergrundfoto, Überschrift, Knopf und Kontaktzeile (Telefon und Öffnungszeiten aus den Firmendaten).",
+	"keywords": [ "cta", "aufruf", "call to action", "anfrage" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"ueberschrift": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"knopfText": { "type": "string", "default": "" },
+		"knopfLink": { "type": "string", "default": "" },
+		"kontaktZeile": { "type": "boolean", "default": true },
+		"bildId": { "type": "number" },
+		"bildUrl": { "type": "string", "default": "" },
+		"bildAlt": { "type": "string", "default": "" },
+		"bildBreite": { "type": "number" },
+		"bildHoehe": { "type": "number" },
+		"anker": { "type": "string", "default": "" },
+		"align": { "type": "string", "default": "full" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

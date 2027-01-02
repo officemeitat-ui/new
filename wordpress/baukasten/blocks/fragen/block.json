@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/fragen",
+	"version": "1.0.0",
+	"title": "Häufige Fragen (FAQ)",
+	"category": "baukasten",
+	"icon": "editor-help",
+	"description": "Fragen und Antworten zum Aufklappen (details/summary). Gibt für Suchmaschinen FAQ-Strukturdaten aus – nur mit den Fragen, die wirklich auf der Seite stehen.",
+	"keywords": [ "faq", "fragen", "antworten", "akkordeon" ],
+	"textdomain": "baukasten",
+	"usesContext": [ "postId" ],
+	"attributes": {
+		"fragen": {
+			"type": "array",
+			"default": [
+				{ "frage": "", "antwort": "" },
+				{ "frage": "", "antwort": "" }
+			],
+			"items": {
+				"type": "object",
+				"properties": {
+					"frage": { "type": "string" },
+					"antwort": { "type": "string" }
+				}
+			}
+		},
+		"ersteOffen": { "type": "boolean", "default": false },
+		"einzeln": { "type": "boolean", "default": false },
+		"strukturdaten": { "type": "boolean", "default": true },
+		"anker": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
