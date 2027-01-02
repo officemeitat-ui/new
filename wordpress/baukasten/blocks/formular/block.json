@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/formular",
+	"version": "1.0.0",
+	"title": "Kontaktformular",
+	"category": "baukasten",
+	"icon": "email-alt",
+	"description": "Anfrageformular mit Spam-Schutz (Honigtopf, Zeitsperre, Begrenzung pro IP). Die Nachricht geht per E-Mail an den Empfänger aus den Firmendaten – gespeichert wird nichts.",
+	"keywords": [ "formular", "kontakt", "anfrage", "mail" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"knopfText": { "type": "string", "default": "" },
+		"zeigeTelefon": { "type": "boolean", "default": true },
+		"telefonPflicht": { "type": "boolean", "default": false },
+		"auswahl": { "type": "string", "default": "" },
+		"einwilligung": { "type": "boolean", "default": true },
+		"dankeLink": { "type": "string", "default": "" },
+		"anker": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"multiple": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

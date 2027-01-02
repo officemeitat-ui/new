@@ -1,0 +1,463 @@
+/*
+ * Baukasten – globale Gestaltung: Kopf, Fuß, Abschnitte, Knöpfe, Fokus.
+ * Farben, Schriften und Abstände kommen aus theme.json (bzw. der Stilvariante).
+ * Block-eigene Regeln liegen in blocks/<name>/style.css.
+ */
+
+/* ---------- Grundlagen ---------- */
+
+.wp-site-blocks {
+	overflow-x: clip;
+}
+
+/* Kopf, Inhalt und Fuß schließen ohne Lücke aneinander an. */
+.wp-site-blocks > * + * {
+	margin-block-start: 0;
+}
+
+img {
+	height: auto;
+	max-width: 100%;
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	border: 0;
+	white-space: nowrap;
+	word-wrap: normal !important;
+}
+
+/* Gut sichtbarer Tastatur-Fokus überall. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: 3px solid var(--wp--custom--fokus, #1a73e8);
+	outline-offset: 3px;
+}
+
+:where(.has-contrast-background-color, .has-primary-background-color, .has-primary-2-background-color) :where(a, button, summary):focus-visible {
+	outline-color: var(--wp--preset--color--accent);
+}
+
+::selection {
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--accent);
+}
+
+/* ---------- Abschnitte aus den Mustern ---------- */
+
+.bk-abschnitt {
+	padding-block: var(--wp--preset--spacing--70);
+}
+
+/* Vollbreite Abschnitte direkt im Inhalt liegen ohne Abstand aneinander. */
+.wp-block-post-content > .alignfull {
+	margin-block: 0;
+}
+
+.bk-abschnitt-kopf {
+	max-width: 46rem;
+	margin-inline: auto;
+	margin-bottom: var(--wp--preset--spacing--50);
+	text-align: center;
+}
+
+.bk-abschnitt-kopf > * {
+	margin-block: 0;
+}
+
+.bk-abschnitt-kopf > * + * {
+	margin-top: 0.75rem;
+}
+
+.bk-vorzeile {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.6rem;
+	color: var(--wp--preset--color--primary);
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+.bk-vorzeile::before {
+	content: "";
+	width: 1.75rem;
+	height: 3px;
+	border-radius: 3px;
+	background-color: var(--wp--preset--color--accent);
+}
+
+:where(.has-contrast-background-color, .has-primary-background-color) .bk-vorzeile {
+	color: inherit;
+}
+
+.bk-einleitung {
+	color: var(--wp--preset--color--contrast-2);
+	font-size: var(--wp--preset--font-size--mittel);
+}
+
+/* Drei Vorteile als Karten */
+.bk-vorteile > .wp-block-column {
+	position: relative;
+	padding: var(--wp--preset--spacing--40);
+	background-color: var(--wp--preset--color--base-2);
+	border-radius: var(--wp--custom--radius--gross, 20px);
+}
+
+.bk-vorteile > .wp-block-column > :first-child {
+	margin-top: 0;
+}
+
+.bk-vorteile > .wp-block-column > :last-child {
+	margin-bottom: 0;
+}
+
+.bk-vorteile h3::before {
+	content: "";
+	display: block;
+	width: 2.5rem;
+	height: 4px;
+	margin-bottom: 1rem;
+	border-radius: 4px;
+	background-color: var(--wp--preset--color--accent);
+}
+
+.bk-kontakt-raster {
+	gap: var(--wp--preset--spacing--50);
+}
+
+/* Liste mit Häkchen (Blockstil „Häkchen“ für core/list) */
+.is-style-haken {
+	padding-left: 0;
+	list-style: none;
+}
+
+.is-style-haken > li {
+	position: relative;
+	padding-left: 2rem;
+}
+
+.is-style-haken > li + li {
+	margin-top: 0.5rem;
+}
+
+.is-style-haken > li::before {
+	content: "";
+	position: absolute;
+	top: 0.2em;
+	left: 0;
+	width: 1.3em;
+	height: 1.3em;
+	border-radius: var(--wp--custom--radius--rund, 999px);
+	background-color: var(--wp--preset--color--primary);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8.5'/%3E%3C/svg%3E");
+	background-position: center;
+	background-repeat: no-repeat;
+	background-size: 70%;
+}
+
+/* ---------- Knöpfe der Baukasten-Blöcke ---------- */
+
+.bk-knopf {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.6rem;
+	box-sizing: border-box;
+	min-height: 3rem;
+	padding: 0.75rem 1.4rem;
+	border: 2px solid transparent;
+	border-radius: var(--wp--custom--radius--mittel, 12px);
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--normal);
+	font-weight: 700;
+	line-height: 1.2;
+	text-align: left;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.bk-knopf .bk-icon {
+	flex: none;
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.bk-knopf__zeilen {
+	display: flex;
+	flex-direction: column;
+}
+
+.bk-knopf__zusatz {
+	font-size: var(--wp--preset--font-size--klein);
+	font-weight: 600;
+	opacity: 0.95;
+}
+
+.bk-knopf--primaer {
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--primary);
+}
+
+.bk-knopf--primaer:hover {
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--primary-2);
+}
+
+.bk-knopf--hell {
+	color: var(--wp--preset--color--primary);
+	background-color: var(--wp--preset--color--base);
+}
+
+.bk-knopf--hell:hover {
+	background-color: var(--wp--preset--color--base-2);
+}
+
+.bk-knopf--akzent,
+.bk-knopf--akzent:hover {
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--accent);
+}
+
+.bk-knopf--akzent:hover {
+	box-shadow: 0 0 0 4px color-mix(in srgb, var(--wp--preset--color--accent) 35%, transparent);
+}
+
+.bk-knopf--rand {
+	color: currentColor;
+	background-color: transparent;
+	border-color: currentColor;
+}
+
+.bk-knopf--rand:hover {
+	background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+/* Umriss-Knöpfe aus core/button */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	border: 2px solid currentColor;
+}
+
+/* ---------- Kopfbereich ---------- */
+
+.bk-kopfbereich {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background-color: var(--wp--preset--color--base);
+	border-bottom: 1px solid var(--wp--preset--color--linie);
+}
+
+.admin-bar .bk-kopfbereich {
+	top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+@media (max-width: 600px) {
+	.admin-bar .bk-kopfbereich {
+		top: 0;
+	}
+}
+
+.bk-kopf__oben {
+	color: var(--wp--preset--color--base);
+	background-color: var(--wp--preset--color--primary);
+	padding-block: 0.4rem;
+}
+
+.bk-kopf__oben:not(:has(.wp-block-baukasten-kontakt)) {
+	display: none;
+}
+
+.bk-kopf__haupt {
+	gap: var(--wp--preset--spacing--30);
+	padding-block: 0.75rem;
+}
+
+.bk-kopf__marke {
+	gap: 0.75rem;
+	min-width: 0;
+}
+
+.bk-kopf__marke .wp-block-site-title {
+	margin: 0;
+	line-height: 1.2;
+}
+
+.bk-kopf__navigation {
+	gap: var(--wp--preset--spacing--30);
+}
+
+.bk-kopf__navigation .wp-block-navigation__container {
+	gap: 0.25rem 1.5rem;
+}
+
+.bk-kopf__navigation .wp-block-navigation-item__content {
+	padding-block: 0.5rem;
+}
+
+.bk-kopf__anfrage .wp-block-button__link {
+	padding: 0.65em 1.15em;
+	white-space: nowrap;
+}
+
+@media (max-width: 781px) {
+	.bk-kopf__oben,
+	.bk-kopf .bk-kopf__anfrage {
+		display: none;
+	}
+}
+
+/* Leichter Schatten, sobald gescrollt wird (nur mit Scroll-Animationen). */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.bk-kopfbereich {
+			animation: bk-kopf-schatten linear both;
+			animation-timeline: scroll(root block);
+			animation-range: 0px 160px;
+		}
+
+		@keyframes bk-kopf-schatten {
+			from {
+				box-shadow: 0 0 0 rgb(16 24 32 / 0);
+			}
+			to {
+				box-shadow: 0 6px 24px rgb(16 24 32 / 0.1);
+			}
+		}
+	}
+}
+
+/* ---------- Seitenkopf (Seiten und Beiträge mit Titel) ---------- */
+
+.bk-seitenkopf {
+	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+	background-color: var(--wp--preset--color--base-2);
+	background-image: linear-gradient(170deg, transparent 0 70%, color-mix(in srgb, var(--wp--preset--color--primary) 8%, transparent) 70% 100%);
+}
+
+.bk-seitenkopf .wp-block-post-title {
+	margin: 0;
+}
+
+.bk-inhalt {
+	padding-bottom: var(--wp--preset--spacing--70);
+}
+
+.bk-inhalt--ohne-abstand {
+	padding-bottom: 0;
+}
+
+/* Beitragskarten in Übersichten */
+.bk-beitrag-karte {
+	height: 100%;
+	padding-bottom: var(--wp--preset--spacing--30);
+	border-bottom: 1px solid var(--wp--preset--color--linie);
+}
+
+.bk-beitrag-karte .wp-block-post-featured-image {
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius--mittel, 12px);
+}
+
+.bk-beitrag-karte .wp-block-post-title {
+	margin-top: 1rem;
+}
+
+/* ---------- Fußbereich ---------- */
+
+.bk-fuss {
+	padding-block: var(--wp--preset--spacing--60) var(--wp--preset--spacing--40);
+	font-size: var(--wp--preset--font-size--normal);
+}
+
+.bk-fuss a {
+	color: inherit;
+}
+
+.bk-fuss a:hover {
+	color: var(--wp--preset--color--accent);
+}
+
+.bk-fuss .wp-block-heading {
+	margin-bottom: 0.75rem;
+	font-size: var(--wp--preset--font-size--mittel);
+}
+
+.bk-fuss__links {
+	display: grid;
+	gap: 0.4rem;
+}
+
+.bk-fuss__links p {
+	margin: 0;
+}
+
+.bk-fuss__unten {
+	margin-top: var(--wp--preset--spacing--50);
+	padding-top: var(--wp--preset--spacing--30);
+	border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+/* ---------- Bewegung ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	.bk-knopf,
+	.wp-element-button {
+		transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.25s ease, transform 0.25s var(--wp--custom--uebergang, ease-out);
+	}
+
+	.bk-knopf:hover,
+	.wp-element-button:hover {
+		transform: translateY(-2px);
+	}
+
+	.bk-knopf:hover .bk-knopf__pfeil {
+		transform: translateX(3px);
+	}
+
+	.bk-knopf__pfeil {
+		transition: transform 0.25s var(--wp--custom--uebergang, ease-out);
+	}
+
+	@supports (animation-timeline: view()) {
+		.bk-abschnitt-kopf {
+			animation: bk-kopf-auf linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 100%;
+		}
+
+		.bk-vorteile > .wp-block-column {
+			animation: bk-kopf-auf linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 90%;
+		}
+
+		@keyframes bk-kopf-auf {
+			from {
+				opacity: 0;
+				translate: 0 1.5rem;
+			}
+			to {
+				opacity: 1;
+				translate: 0 0;
+			}
+		}
+	}
+}
+
+/* Anker-Sprünge nicht unter dem festen Kopf verstecken. */
+:target {
+	scroll-margin-top: 7rem;
+}

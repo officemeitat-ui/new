@@ -1,0 +1,184 @@
+/* Block: Leistungen – Karten-Raster (inkl. Leistungskarte). */
+
+.wp-block-baukasten-leistungen {
+	--bk-spalten: 3;
+	--bk-luecke: clamp(1rem, 0.6rem + 1.5vw, 2rem);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, calc((100% - (var(--bk-spalten) - 1) * var(--bk-luecke)) / var(--bk-spalten)))), 1fr));
+	gap: var(--bk-luecke);
+	align-items: stretch;
+}
+
+.wp-block-baukasten-leistungen.is-spalten-2 {
+	--bk-spalten: 2;
+}
+
+.wp-block-baukasten-leistungen.is-spalten-4 {
+	--bk-spalten: 4;
+}
+
+/* Karte */
+.wp-block-baukasten-leistung {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	overflow: hidden;
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--linie);
+	border-radius: var(--wp--custom--radius--gross, 20px);
+	box-shadow: var(--wp--preset--shadow--sanft);
+}
+
+/* Akzentleiste oben, wächst beim Überfahren. */
+.wp-block-baukasten-leistung::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	z-index: 2;
+	height: 4px;
+	background-color: var(--wp--preset--color--accent);
+	transform: scaleX(0.15);
+	transform-origin: 0 50%;
+}
+
+.wp-block-baukasten-leistung.has-link:hover,
+.wp-block-baukasten-leistung.has-link:focus-within {
+	box-shadow: var(--wp--preset--shadow--stark);
+}
+
+.wp-block-baukasten-leistung.has-link:hover::before,
+.wp-block-baukasten-leistung.has-link:focus-within::before {
+	transform: scaleX(1);
+}
+
+.wp-block-baukasten-leistung__bild {
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--base-2);
+}
+
+.wp-block-baukasten-leistung__bild.is-leer {
+	display: grid;
+	place-items: center;
+}
+
+.wp-block-baukasten-leistung__foto {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.wp-block-baukasten-leistung__inhalt {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: var(--wp--preset--spacing--40);
+}
+
+.wp-block-baukasten-leistung__titel {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--gross);
+}
+
+.wp-block-baukasten-leistung__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Die ganze Karte ist klickbar; der Fokusrahmen liegt um die Karte. */
+.wp-block-baukasten-leistung__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
+
+.wp-block-baukasten-leistung__link:focus-visible {
+	outline: none;
+}
+
+.wp-block-baukasten-leistung.has-link:has(.wp-block-baukasten-leistung__link:focus-visible) {
+	outline: 3px solid var(--wp--custom--fokus, #1a73e8);
+	outline-offset: 3px;
+}
+
+.wp-block-baukasten-leistung__text {
+	margin: 0;
+	color: var(--wp--preset--color--contrast-2);
+}
+
+.wp-block-baukasten-leistung__mehr {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: auto;
+	padding-top: 0.5rem;
+	color: var(--wp--preset--color--primary);
+	font-weight: 600;
+}
+
+.wp-block-baukasten-leistung__mehr .bk-icon {
+	width: 1.15em;
+	height: 1.15em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-baukasten-leistung {
+		transition: transform 0.35s var(--wp--custom--uebergang, ease-out), box-shadow 0.35s ease;
+	}
+
+	.wp-block-baukasten-leistung::before {
+		transition: transform 0.45s var(--wp--custom--uebergang, ease-out);
+	}
+
+	.wp-block-baukasten-leistung__foto,
+	.wp-block-baukasten-leistung__mehr .bk-icon {
+		transition: transform 0.6s var(--wp--custom--uebergang, ease-out);
+	}
+
+	.wp-block-baukasten-leistung.has-link:hover {
+		transform: translateY(-6px);
+	}
+
+	.wp-block-baukasten-leistung.has-link:hover .wp-block-baukasten-leistung__foto {
+		transform: scale(1.06);
+	}
+
+	.wp-block-baukasten-leistung.has-link:hover .wp-block-baukasten-leistung__mehr .bk-icon {
+		transform: translateX(4px);
+	}
+
+	/* Karten tauchen beim Scrollen auf (eigene Eigenschaften, damit der Hover-Effekt bleibt). */
+	@supports (animation-timeline: view()) {
+		.wp-block-baukasten-leistung {
+			animation: bk-karte-auf linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 80%;
+		}
+
+		.wp-block-baukasten-leistung:nth-child(3n + 2) {
+			animation-range: entry 10% entry 90%;
+		}
+
+		.wp-block-baukasten-leistung:nth-child(3n + 3) {
+			animation-range: entry 20% entry 100%;
+		}
+
+		@keyframes bk-karte-auf {
+			from {
+				opacity: 0;
+				translate: 0 3rem;
+				scale: 0.96;
+			}
+			to {
+				opacity: 1;
+				translate: 0 0;
+				scale: 1;
+			}
+		}
+	}
+}

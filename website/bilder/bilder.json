@@ -1,0 +1,384 @@
+{
+  "held-start": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      3111,
+      1750
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
+  },
+  "held-wischen": {
+    "breiten": [
+      640,
+      1024,
+      1600,
+      1920
+    ],
+    "verhaeltnis": [
+      2560,
+      1600
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1200
+      ],
+      "fokus": 50
+    }
+  },
+  "held-leistungen": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      2000,
+      1125
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 70
+    }
+  },
+  "held-team": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      2000,
+      1125
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
+  },
+  "held-kontakt": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      1999,
+      1124
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 85
+    }
+  },
+  "held-karriere": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      2000,
+      1125
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
+  },
+  "held-glas": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      2250,
+      1266
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
+  },
+  "held-hausbetreuung": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      2000,
+      1125
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 80
+    }
+  },
+  "held-sonder": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      2245,
+      1263
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 50
+    }
+  },
+  "held-matten": {
+    "breiten": [
+      768,
+      1024
+    ],
+    "verhaeltnis": [
+      1024,
+      576
+    ],
+    "hoch": {
+      "breiten": [
+        576
+      ],
+      "fokus": 50
+    }
+  },
+  "held-wasser": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      2500,
+      1406
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 100
+    }
+  },
+  "held-rasen": {
+    "breiten": [
+      768,
+      1280,
+      1600
+    ],
+    "verhaeltnis": [
+      2560,
+      1350
+    ]
+  },
+  "held-winter": {
+    "breiten": [
+      768,
+      1280,
+      1920
+    ],
+    "verhaeltnis": [
+      1920,
+      1080
+    ],
+    "hoch": {
+      "breiten": [
+        720,
+        1080
+      ],
+      "fokus": 57
+    }
+  },
+  "unterhaltsreinigung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "glasreinigung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "hausbetreuung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "gruenflaechen": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2025,
+      1350
+    ]
+  },
+  "sonderreinigung": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "fenster": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2500,
+      1667
+    ]
+  },
+  "matten": {
+    "breiten": [
+      480,
+      800,
+      1000
+    ],
+    "verhaeltnis": [
+      1023,
+      682
+    ]
+  },
+  "team": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      2000,
+      1333
+    ]
+  },
+  "winterdienst": {
+    "breiten": [
+      480,
+      800,
+      1200
+    ],
+    "verhaeltnis": [
+      6000,
+      4000
+    ]
+  },
+  "raphael-wodnar": {
+    "breiten": [
+      240,
+      480,
+      680
+    ],
+    "verhaeltnis": [
+      683,
+      854
+    ]
+  },
+  "eva-sturm": {
+    "breiten": [
+      240,
+      480,
+      680
+    ],
+    "verhaeltnis": [
+      939,
+      1174
+    ]
+  },
+  "meisterbetrieb": {
+    "breiten": [
+      140,
+      280,
+      420,
+      560
+    ],
+    "verhaeltnis": [
+      813,
+      813
+    ]
+  },
+  "innung": {
+    "breiten": [
+      140,
+      280,
+      420,
+      560
+    ],
+    "verhaeltnis": [
+      813,
+      813
+    ]
+  },
+  "logo": {
+    "breiten": [
+      240,
+      480
+    ],
+    "verhaeltnis": [
+      631,
+      395
+    ],
+    "nurPng": true
+  }
+}

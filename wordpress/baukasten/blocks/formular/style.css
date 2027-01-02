@@ -1,0 +1,164 @@
+/* Block: Kontaktformular. */
+
+.wp-block-baukasten-formular__formular {
+	display: grid;
+	gap: 1rem;
+	margin: 0;
+}
+
+.wp-block-baukasten-formular__hinweis {
+	margin: 0;
+	color: var(--wp--preset--color--contrast-2);
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+.wp-block-baukasten-formular__raster {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1rem 1.25rem;
+}
+
+.wp-block-baukasten-formular__feld {
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+	margin: 0;
+}
+
+.wp-block-baukasten-formular__feld.is-breit {
+	grid-column: 1 / -1;
+}
+
+.wp-block-baukasten-formular label {
+	font-weight: 600;
+}
+
+.wp-block-baukasten-formular__optional {
+	color: var(--wp--preset--color--contrast-2);
+	font-weight: 400;
+}
+
+.wp-block-baukasten-formular input[type="text"],
+.wp-block-baukasten-formular input[type="email"],
+.wp-block-baukasten-formular input[type="tel"],
+.wp-block-baukasten-formular select,
+.wp-block-baukasten-formular textarea {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 3rem;
+	padding: 0.7rem 0.9rem;
+	color: var(--wp--preset--color--contrast);
+	background-color: var(--wp--preset--color--base);
+	border: 2px solid var(--wp--preset--color--contrast-2);
+	border-radius: var(--wp--custom--radius--klein, 6px);
+	font: inherit;
+	line-height: 1.4;
+}
+
+.wp-block-baukasten-formular textarea {
+	min-height: 9rem;
+	resize: vertical;
+}
+
+.wp-block-baukasten-formular input:focus-visible,
+.wp-block-baukasten-formular select:focus-visible,
+.wp-block-baukasten-formular textarea:focus-visible {
+	border-color: var(--wp--preset--color--primary);
+	outline: 3px solid var(--wp--custom--fokus, #1a73e8);
+	outline-offset: 2px;
+}
+
+.wp-block-baukasten-formular [aria-invalid="true"] {
+	border-color: #b3261e;
+	box-shadow: 0 0 0 3px rgb(179 38 30 / 0.15);
+}
+
+.wp-block-baukasten-formular__einwilligung {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	margin: 0;
+	font-size: var(--wp--preset--font-size--klein);
+}
+
+.wp-block-baukasten-formular__einwilligung label {
+	font-weight: 400;
+}
+
+.wp-block-baukasten-formular__einwilligung input {
+	flex: none;
+	width: 1.35rem;
+	height: 1.35rem;
+	margin: 0.1rem 0 0;
+	accent-color: var(--wp--preset--color--primary);
+}
+
+.wp-block-baukasten-formular__absenden {
+	margin: 0.25rem 0 0;
+}
+
+/* Honigtopf – aus dem sichtbaren Bereich geschoben, nicht display:none. */
+.wp-block-baukasten-formular__honig {
+	position: absolute;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.wp-block-baukasten-formular__meldung {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	margin: 0 0 1.25rem;
+	padding: 1rem 1.25rem;
+	border-radius: var(--wp--custom--radius--mittel, 12px);
+	border-inline-start: 5px solid currentColor;
+}
+
+.wp-block-baukasten-formular__meldung p {
+	margin: 0;
+	color: var(--wp--preset--color--contrast);
+}
+
+.wp-block-baukasten-formular__meldung .bk-icon {
+	flex: none;
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.wp-block-baukasten-formular__meldung.is-erfolg {
+	color: #1e6b3a;
+	background-color: #e6f4ea;
+}
+
+.wp-block-baukasten-formular__meldung.is-fehler {
+	color: #b3261e;
+	background-color: #fce8e6;
+}
+
+.wp-block-baukasten-formular__meldung.is-fehler .bk-icon {
+	transform: rotate(45deg);
+}
+
+.wp-block-baukasten-formular__meldung:focus {
+	outline: 3px solid var(--wp--custom--fokus, #1a73e8);
+	outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-baukasten-formular__meldung {
+		animation: bk-formular-meldung 0.5s var(--wp--custom--uebergang, ease-out) both;
+	}
+
+	@keyframes bk-formular-meldung {
+		from {
+			opacity: 0;
+			transform: translateY(-0.5rem);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}

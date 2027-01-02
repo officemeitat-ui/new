@@ -1,0 +1,116 @@
+/*
+ * Baukasten – nur im Editor: Hilfselemente der eigenen Blöcke.
+ */
+
+.bk-editor-hilfe {
+	margin: 0.5rem 0 1rem;
+	color: #50575e;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.bk-editor-bildauswahl {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.bk-editor-bildauswahl.is-kompakt {
+	margin: 0;
+}
+
+.bk-editor-linkfeld {
+	margin-bottom: 1rem;
+}
+
+/* Bildplatz im Held-Block, solange kein Foto gewählt ist. */
+.bk-editor-bildplatz {
+	position: absolute;
+	inset: calc(var(--bk-held-keil, 4rem) + 1rem) 0 auto 0;
+	z-index: 1;
+	display: flex;
+	justify-content: center;
+}
+
+.bk-editor-bildplatz.is-inline {
+	position: static;
+	margin-bottom: 1rem;
+}
+
+.bk-editor-bildplatz .bk-editor-bildauswahl {
+	margin: 0;
+}
+
+/* Werkzeuge je Eintrag (Zahlen, Ablauf, Fragen) */
+.bk-editor-eintrag-werkzeuge {
+	display: flex;
+	gap: 2px;
+	margin-top: 0.5rem;
+	opacity: 0.85;
+}
+
+.wp-block-baukasten-fragen .bk-editor-eintrag-werkzeuge {
+	margin-top: 0;
+}
+
+.bk-editor-eintrag-werkzeuge .components-button {
+	color: inherit;
+}
+
+.bk-editor-hinzufuegen {
+	margin-top: 1rem;
+}
+
+.wp-block-baukasten-zahlen .bk-editor-hinzufuegen {
+	display: flex;
+	margin-inline: auto;
+}
+
+/* Fragen: im Editor immer offen */
+.wp-block-baukasten-fragen.is-editor .wp-block-baukasten-fragen__antwort {
+	padding-top: 0;
+}
+
+/* Anruf-Block: ruhige Vorschau statt schwebendem Knopf */
+.bk-editor-anrufen {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.75rem;
+	padding: 1rem 1.25rem;
+	border: 2px dashed currentColor;
+	border-radius: 12px;
+	opacity: 0.85;
+}
+
+.bk-editor-anrufen .bk-icon {
+	flex: none;
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+.bk-editor-anrufen p {
+	margin: 0.25rem 0 0;
+	font-size: 0.875rem;
+}
+
+/*
+ * Im Editor keine Effekte: Alles steht sofort an seinem Platz.
+ * (Scroll-Animationen würden im Editor sonst im Endzustand hängen bleiben.)
+ */
+.editor-styles-wrapper [class*="wp-block-baukasten-"],
+.editor-styles-wrapper [class*="wp-block-baukasten-"]::before,
+.editor-styles-wrapper [class*="wp-block-baukasten-"]::after,
+.editor-styles-wrapper [class*="wp-block-baukasten-"] *,
+.editor-styles-wrapper [class*="wp-block-baukasten-"] *::before,
+.editor-styles-wrapper [class*="wp-block-baukasten-"] *::after,
+.editor-styles-wrapper .bk-abschnitt-kopf,
+.editor-styles-wrapper .bk-vorteile > .wp-block-column,
+.editor-styles-wrapper .bk-kopfbereich {
+	animation: none !important;
+}
+
+.editor-styles-wrapper .bk-kopfbereich {
+	position: relative;
+}

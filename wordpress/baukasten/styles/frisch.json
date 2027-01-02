@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Frisch",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Grund", "color": "#ffffff" },
+				{ "slug": "base-2", "name": "Fläche", "color": "#edf5fb" },
+				{ "slug": "linie", "name": "Linie", "color": "#cbdcea" },
+				{ "slug": "contrast", "name": "Text", "color": "#0f2236" },
+				{ "slug": "contrast-2", "name": "Text gedämpft", "color": "#42576e" },
+				{ "slug": "primary", "name": "Primär", "color": "#1656a3" },
+				{ "slug": "primary-2", "name": "Primär dunkel", "color": "#0e3e78" },
+				{ "slug": "accent", "name": "Akzent", "color": "#3dbf86" }
+			]
+		},
+		"custom": {
+			"radius": {
+				"klein": "10px",
+				"mittel": "18px",
+				"gross": "28px",
+				"rund": "999px"
+			},
+			"keil": "clamp(2rem, 6vw, 5.5rem)"
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|rund",
+					"fontWeight": "700",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"button": {
+				"border": { "radius": "var:custom|radius|rund" }
+			}
+		}
+	}
+}

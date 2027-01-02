@@ -1,0 +1,30 @@
+/* Sicherung – admin page */
+.sicherung-wrap .nav-tab-wrapper { margin-bottom: 16px; }
+.sicherung-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 960px) { .sicherung-grid { grid-template-columns: 1fr; } }
+.sicherung-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; padding: 16px 20px; box-shadow: 0 1px 1px rgba(0,0,0,.04); }
+.sicherung-card h2 { margin-top: 0; }
+.sicherung-buttons .button { margin: 0 8px 8px 0; }
+.sicherung-facts { width: 100%; border-collapse: collapse; }
+.sicherung-facts th { text-align: left; font-weight: 600; padding: 4px 12px 4px 0; vertical-align: top; width: 45%; }
+.sicherung-facts td { padding: 4px 0; }
+.sicherung-progress { margin-bottom: 20px; }
+.sicherung-bar { height: 22px; background: #f0f0f1; border-radius: 11px; overflow: hidden; margin: 8px 0 12px; }
+.sicherung-bar-fill { height: 100%; width: 0; background: #2271b1; transition: width .4s ease; }
+.sicherung-status { font-size: 14px; margin: 0 0 8px; }
+.sicherung-status.is-success { color: #007017; font-weight: 600; }
+.sicherung-status.is-error { color: #b32d2e; font-weight: 600; }
+.sicherung-status.is-warning { color: #996800; font-weight: 600; }
+.sicherung-progress pre { background: #f6f7f7; padding: 10px; max-height: 240px; overflow: auto; white-space: pre-wrap; font-size: 12px; }
+.sicherung-key, .sicherung-inline-key { background: #fcf9e8; border-left: 4px solid #dba617; padding: 10px 12px; margin: 10px 0; }
+.sicherung-key-code { font-size: 16px; letter-spacing: 1px; padding: 4px 8px; user-select: all; }
+.sicherung-list .sicherung-id { color: #646970; }
+.sicherung-row-actions .button { margin: 2px 4px 2px 0; }
+.sicherung-row-actions .button-link { margin: 2px 8px 2px 0; }
+.sicherung-danger { color: #b32d2e; }
+.sicherung-danger-button.button-primary { background: #b32d2e; border-color: #b32d2e; }
+.sicherung-danger-button.button-primary:hover { background: #8a2424; border-color: #8a2424; }
+.sicherung-modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 100000; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.sicherung-modal[hidden] { display: none; }
+.sicherung-modal-box { background: #fff; max-width: 620px; width: 100%; border-radius: 6px; padding: 20px 24px; max-height: 90vh; overflow: auto; }
+.sicherung-modal-box fieldset { margin: 12px 0; }

@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/leistung",
+	"version": "1.0.0",
+	"title": "Leistungskarte",
+	"category": "baukasten",
+	"icon": "id-alt",
+	"description": "Eine Karte im Leistungen-Raster: Bild, Titel, kurzer Text und Link. Die ganze Karte ist anklickbar.",
+	"keywords": [ "leistung", "karte" ],
+	"textdomain": "baukasten",
+	"parent": [ "baukasten/leistungen" ],
+	"attributes": {
+		"titel": { "type": "string", "default": "" },
+		"text": { "type": "string", "default": "" },
+		"linkText": { "type": "string", "default": "" },
+		"linkUrl": { "type": "string", "default": "" },
+		"bildId": { "type": "number" },
+		"bildUrl": { "type": "string", "default": "" },
+		"bildAlt": { "type": "string", "default": "" },
+		"bildBreite": { "type": "number" },
+		"bildHoehe": { "type": "number" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

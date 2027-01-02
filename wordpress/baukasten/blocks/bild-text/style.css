@@ -1,0 +1,142 @@
+/* Block: Bild und Text. */
+
+.wp-block-baukasten-bild-text {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: center;
+	gap: var(--wp--preset--spacing--50);
+}
+
+@media (min-width: 782px) {
+	.wp-block-baukasten-bild-text {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		gap: var(--wp--preset--spacing--60);
+	}
+
+	.wp-block-baukasten-bild-text.is-bild-rechts .wp-block-baukasten-bild-text__bild {
+		order: 2;
+	}
+
+	.wp-block-baukasten-bild-text.is-ohne-bild {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.wp-block-baukasten-bild-text__bild {
+	position: relative;
+	margin: 0;
+	overflow: hidden;
+	background-color: var(--wp--preset--color--base-2);
+	border-radius: var(--wp--custom--radius--gross, 20px);
+	aspect-ratio: 5 / 4;
+}
+
+.wp-block-baukasten-bild-text__bild.is-leer {
+	display: grid;
+	place-items: center;
+}
+
+.wp-block-baukasten-bild-text__foto {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Schräge Kante – greift die Keilform des Startbilds auf. */
+.wp-block-baukasten-bild-text.is-schraeg .wp-block-baukasten-bild-text__bild {
+	clip-path: polygon(0 0, 100% 0, 100% 100%, 0 88%);
+}
+
+.wp-block-baukasten-bild-text.is-schraeg.is-bild-rechts .wp-block-baukasten-bild-text__bild {
+	clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+}
+
+/* Akzentfläche hinter dem Bild */
+.wp-block-baukasten-bild-text__bild::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 6px;
+	background-color: var(--wp--preset--color--accent);
+}
+
+.wp-block-baukasten-bild-text.is-schraeg .wp-block-baukasten-bild-text__bild::after {
+	display: none;
+}
+
+.wp-block-baukasten-bild-text__inhalt > :first-child {
+	margin-top: 0;
+}
+
+.wp-block-baukasten-bild-text__inhalt > :last-child {
+	margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.wp-block-baukasten-bild-text__bild {
+			animation: bk-bild-text-bild linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 70%;
+		}
+
+		.wp-block-baukasten-bild-text__foto {
+			animation: bk-bild-text-foto linear both;
+			animation-timeline: view();
+			animation-range: cover 0% cover 100%;
+		}
+
+		.wp-block-baukasten-bild-text__inhalt {
+			animation: bk-bild-text-inhalt linear both;
+			animation-timeline: view();
+			animation-range: entry 5% entry 80%;
+		}
+
+		@keyframes bk-bild-text-bild {
+			from {
+				opacity: 0;
+				translate: -3rem 0;
+			}
+			to {
+				opacity: 1;
+				translate: 0 0;
+			}
+		}
+
+		@keyframes bk-bild-text-foto {
+			from {
+				scale: 1.12;
+			}
+			to {
+				scale: 1;
+			}
+		}
+
+		@keyframes bk-bild-text-inhalt {
+			from {
+				opacity: 0;
+				translate: 0 2rem;
+			}
+			to {
+				opacity: 1;
+				translate: 0 0;
+			}
+		}
+
+		.wp-block-baukasten-bild-text.is-bild-rechts .wp-block-baukasten-bild-text__bild {
+			animation-name: bk-bild-text-bild-rechts;
+		}
+
+		@keyframes bk-bild-text-bild-rechts {
+			from {
+				opacity: 0;
+				translate: 3rem 0;
+			}
+			to {
+				opacity: 1;
+				translate: 0 0;
+			}
+		}
+	}
+}

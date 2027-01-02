@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+	"version": 3,
+	"title": "Klar",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "base", "name": "Grund", "color": "#ffffff" },
+				{ "slug": "base-2", "name": "Fläche", "color": "#f3f3f1" },
+				{ "slug": "linie", "name": "Linie", "color": "#d4d4cf" },
+				{ "slug": "contrast", "name": "Text", "color": "#121212" },
+				{ "slug": "contrast-2", "name": "Text gedämpft", "color": "#4f4f4f" },
+				{ "slug": "primary", "name": "Primär", "color": "#161616" },
+				{ "slug": "primary-2", "name": "Primär dunkel", "color": "#3a3a3a" },
+				{ "slug": "accent", "name": "Akzent", "color": "#e2f33f" }
+			]
+		},
+		"custom": {
+			"radius": {
+				"klein": "0px",
+				"mittel": "0px",
+				"gross": "0px",
+				"rund": "0px"
+			},
+			"keil": "clamp(3rem, 9vw, 8rem)",
+			"band": {
+				"deckkraft": "94%"
+			}
+		}
+	},
+	"styles": {
+		"typography": {
+			"lineHeight": "1.6"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|sans",
+					"fontWeight": "800",
+					"letterSpacing": "-0.03em",
+					"lineHeight": "1.05"
+				}
+			},
+			"button": {
+				"typography": {
+					"fontWeight": "700",
+					"textTransform": "uppercase",
+					"letterSpacing": "0.06em",
+					"fontSize": "var:preset|font-size|klein"
+				}
+			},
+			"link": {
+				"color": { "text": "var:preset|color|contrast" }
+			}
+		}
+	}
+}

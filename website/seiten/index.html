@@ -1,0 +1,92 @@
+<!--seite {
+  "titel": "Start",
+  "vollerTitel": "Gebäudereinigung Salzburg, Hallein & Tennengau | Cleanos",
+  "beschreibung": "Meisterbetrieb für Gebäudereinigung, Büroreinigung, Hausbetreuung und Winterdienst in Salzburg, Hallein und im Tennengau. Besichtigung kostenlos.",
+  "nav": "start",
+  "firmendaten": true
+} -->
+<section class="held">
+  <bild name="held-start" groessen="(max-width: 760px) 250vw, (max-width: 1100px) and (orientation: portrait) 200vw, 100vw" sofort hoch="100vh">
+  <div class="huelle">
+    <h1>Herzlich willkommen bei Cleanos<span class="h1-zusatz">Ihre Gebäudereinigung in {{firma.einsatzgebiet}}</span></h1>
+    <div class="held-knoepfe">
+      <a class="knopf pille" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a>
+      <a class="knopf pille hell" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
+    </div>
+    <ul class="held-info">
+      <li><a href="mailto:{{firma.email}}">{{symbol:mail}}{{firma.email}}</a></li>
+      <li>{{symbol:uhr}}<span>Büro {{baustein:zeitenKurz}}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="salbei start-leistungen">
+  <div class="huelle">
+    <div class="gruenbox">
+      <h2 class="unsichtbar">Unsere Leistungen</h2>
+      {{baustein:leistungenKarten}}
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt salbei">
+  <div class="huelle">
+    <div class="ueber-karte">
+      <div class="text-karte">
+        <h2>Gebäudereinigung und Facility&nbsp;Service aus {{firma.adresse.ort}}</h2>
+        <p>Die {{firma.name}} ist ein Meisterbetrieb mit Sitz in {{firma.adresse.ort}}. Seit {{firma.gegruendet}} reinigen und betreuen wir Büros, Geschäftslokale, Ordinationen, Wohnhäuser und Betriebe in {{firma.einsatzgebiet}}. Heute sind wir {{firma.mitarbeitende}} Mitarbeiterinnen und Mitarbeiter.</p>
+        <hr class="strich">
+        <p>Bevor wir ein Angebot schreiben, schauen wir uns Ihr Objekt an. Danach wissen Sie genau, was wir wie oft machen und was es kostet.</p>
+        <div class="knoepfe abstand-oben"><a class="knopf zweit" href="/unternehmen/">Mehr über uns</a></div>
+      </div>
+      <bild name="held-wischen" alt="Reinigungskraft wischt den Boden eines hellen Büros, daneben ein Reinigungswagen und ein Warnschild" groessen="(min-width: 1200px) 480px, (min-width: 861px) 40vw, 100vw">
+    </div>
+    <div class="siegel-reihe">
+      <bild name="meisterbetrieb" alt="Siegel: Meisterbetrieb" groessen="(min-width: 1400px) 280px, (min-width: 750px) 20vw, 150px">
+      <bild name="innung" alt="Siegel: Gebäudereiniger und Hausbetreuer Österreich" groessen="(min-width: 1400px) 280px, (min-width: 750px) 20vw, 150px">
+    </div>
+    <div class="abstand-oben">{{baustein:zahlen}}</div>
+  </div>
+</section>
+
+<section class="abschnitt">
+  <div class="huelle">
+    <div class="kopfzeile">
+      <span class="ueber">Einsatzgebiet</span>
+      <h2>Ihr Reinigungsunternehmen für Salzburg, Hallein und den Tennengau</h2>
+      <p class="leise">Unser Sitz ist in Hallein, zwischen der Stadt Salzburg und dem Tennengau. Die Wege zu unseren Kunden sind kurz, ob für die Büroreinigung am Abend oder für den Winterdienst, wenn es in der Nacht geschneit hat.</p>
+    </div>
+    {{baustein:regionenKarten}}
+    {{baustein:orteBand}}
+  </div>
+</section>
+
+{{> warum}}
+<section class="abschnitt">
+  <div class="huelle">
+    <div class="kopfzeile">
+      <span class="ueber">Ratgeber</span>
+      <h2>Was uns Kunden oft fragen</h2>
+      <p class="leise">Wer muss im Winter räumen? Was ist eine Grundreinigung? Was kostet das? Hier schreiben wir es ausführlich auf.</p>
+    </div>
+    {{baustein:ratgeberKarten}}
+  </div>
+</section>
+{{> ablauf}}
+<section class="abschnitt erreichbar">
+  <div class="huelle">
+    <div class="erreichbar-raster">
+      <div>
+        <span class="ueber">Kontakt</span>
+        <h2>So erreichen Sie uns</h2>
+        <p class="leise">Im Büro in {{firma.adresse.ort}} sind wir zu diesen Zeiten für Sie da. Gereinigt wird zu den Zeiten, die zu Ihrem Betrieb passen, auch früh am Morgen oder am Abend. Außerhalb der Bürozeiten schreiben Sie uns eine E-Mail oder schicken das Formular, wir rufen zurück.</p>
+        <div class="knoepfe">
+          <a class="knopf blau" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
+          <a class="knopf zweit" href="mailto:{{firma.email}}">{{symbol:mail}}E-Mail schreiben</a>
+        </div>
+        <p class="notruf">{{symbol:glocke}}<span>Für betreute Häuser gibt es eine Notrufnummer, die rund um die Uhr erreichbar ist.</span></p>
+      </div>
+      {{baustein:woche}}
+    </div>
+  </div>
+</section>

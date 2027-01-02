@@ -1,0 +1,1982 @@
+# Copyright (C) 2027 
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Baukasten 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/baukasten\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2027-01-02T11:34:16+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: baukasten\n"
+
+#. Theme Name of the theme
+#: style.css:2
+#: inc/einrichtung.php:117
+#: inc/einrichtung.php:146
+#: inc/einstellungen.php:40
+msgid "Baukasten"
+msgstr ""
+
+#. Description of the theme
+#: style.css:3
+msgid "Baukasten für Kundenseiten kleiner Betriebe (Reinigung, Handwerk, Dienstleistung). Eigene Blöcke, Muster und Stilvarianten für den Block-Editor – ohne zusätzlichen Seitenbaukasten."
+msgstr ""
+
+#: blocks/anrufen/render.php:31
+#: blocks/anrufen/index.js:67
+msgid "Anrufen"
+msgstr ""
+
+#: blocks/anrufen/render.php:33
+#: blocks/anrufen/index.js:68
+msgid "Anfragen"
+msgstr ""
+
+#: blocks/anrufen/render.php:53
+msgid "Schnellkontakt"
+msgstr ""
+
+#: blocks/aufruf/render.php:43
+msgid "Oder rufen Sie an:"
+msgstr ""
+
+#: blocks/formular/render.php:25
+#: inc/muster.php:410
+#: blocks/formular/index.js:44
+msgid "Anfrage senden"
+msgstr ""
+
+#: blocks/formular/render.php:44
+msgid "Vielen Dank! Ihre Anfrage ist bei uns angekommen. Wir melden uns so bald wie möglich."
+msgstr ""
+
+#: blocks/formular/render.php:45
+msgid "Bitte prüfen Sie die markierten Felder."
+msgstr ""
+
+#: blocks/formular/render.php:46
+msgid "Das Formular war zu lange geöffnet. Bitte laden Sie die Seite neu und senden Sie es noch einmal."
+msgstr ""
+
+#: blocks/formular/render.php:47
+msgid "Es kamen gerade sehr viele Anfragen von Ihrem Anschluss. Bitte versuchen Sie es später noch einmal oder rufen Sie uns an."
+msgstr ""
+
+#: blocks/formular/render.php:48
+msgid "Die Nachricht konnte leider nicht gesendet werden. Bitte rufen Sie uns an oder schreiben Sie uns direkt eine E-Mail."
+msgstr ""
+
+#: blocks/formular/render.php:108
+msgid "Felder mit * sind Pflichtfelder."
+msgstr ""
+
+#: blocks/formular/render.php:112
+#: inc/formular.php:234
+msgid "Name"
+msgstr ""
+
+#: blocks/formular/render.php:117
+#: inc/einstellungen.php:87
+#: inc/formular.php:235
+#: blocks/kontakt/index.js:39
+msgid "E-Mail"
+msgstr ""
+
+#: blocks/formular/render.php:124
+#: inc/einstellungen.php:86
+#: inc/formular.php:237
+#: blocks/kontakt/index.js:36
+msgid "Telefon"
+msgstr ""
+
+#: blocks/formular/render.php:128
+msgid "(optional)"
+msgstr ""
+
+#: blocks/formular/render.php:137
+msgid "Worum geht es?"
+msgstr ""
+
+#: blocks/formular/render.php:139
+msgid "Bitte wählen"
+msgstr ""
+
+#: blocks/formular/render.php:148
+msgid "Ihre Nachricht"
+msgstr ""
+
+#: blocks/formular/render.php:155
+msgid "Bitte dieses Feld leer lassen"
+msgstr ""
+
+#: blocks/formular/render.php:163
+msgid "Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden."
+msgstr ""
+
+#: blocks/formular/render.php:165
+msgid "Zur Datenschutzerklärung"
+msgstr ""
+
+#: blocks/held/render.php:64
+#: inc/muster.php:283
+#: blocks/held/index.js:159
+msgid "Jetzt anrufen"
+msgstr ""
+
+#: blocks/kontakt/render.php:52
+msgid "Telefon:"
+msgstr ""
+
+#: blocks/kontakt/render.php:64
+msgid "E-Mail:"
+msgstr ""
+
+#: blocks/kontakt/render.php:79
+msgid "Öffnungszeiten:"
+msgstr ""
+
+#: blocks/kontakt/render.php:81
+#: inc/einstellungen.php:72
+#: inc/einstellungen.php:93
+#: blocks/kontakt/index.js:37
+msgid "Öffnungszeiten"
+msgstr ""
+
+#: blocks/kontakt/render.php:93
+msgid "Noch keine Firmendaten eingetragen. Bitte unter Design › Baukasten ausfüllen."
+msgstr ""
+
+#: blocks/kontakt/render.php:121
+msgid "Bewerten Sie uns auf Google"
+msgstr ""
+
+#: blocks/kontakt/render.php:122
+msgid "(öffnet in neuem Tab)"
+msgstr ""
+
+#: blocks/leistung/render.php:63
+#: inc/muster.php:337
+#: blocks/leistung/index.js:83
+msgid "Mehr erfahren"
+msgstr ""
+
+#: inc/einrichtung.php:133
+msgid "Häkchen"
+msgstr ""
+
+#: inc/einrichtung.php:147
+msgid "Abschnitte und Seitenvorlagen des Baukasten-Themes."
+msgstr ""
+
+#: inc/einrichtung.php:154
+msgid "Baukasten – Seiten"
+msgstr ""
+
+#: inc/einrichtung.php:155
+msgid "Fertige Seitenaufbauten: Startseite, Leistung, Über uns, Kontakt."
+msgstr ""
+
+#: inc/einstellungen.php:20
+msgid "Lokales Unternehmen (allgemein)"
+msgstr ""
+
+#: inc/einstellungen.php:21
+msgid "Dienstleister"
+msgstr ""
+
+#: inc/einstellungen.php:22
+msgid "Haus- und Baudienstleistung"
+msgstr ""
+
+#: inc/einstellungen.php:23
+msgid "Bauunternehmen / Generalunternehmer"
+msgstr ""
+
+#: inc/einstellungen.php:24
+msgid "Elektriker"
+msgstr ""
+
+#: inc/einstellungen.php:25
+msgid "Installateur"
+msgstr ""
+
+#: inc/einstellungen.php:26
+msgid "Heizung, Lüftung, Klima"
+msgstr ""
+
+#: inc/einstellungen.php:27
+msgid "Maler"
+msgstr ""
+
+#: inc/einstellungen.php:28
+msgid "Dachdecker"
+msgstr ""
+
+#: inc/einstellungen.php:29
+msgid "Schlüsseldienst"
+msgstr ""
+
+#: inc/einstellungen.php:30
+msgid "Umzugsunternehmen"
+msgstr ""
+
+#: inc/einstellungen.php:39
+msgid "Baukasten – Firmendaten"
+msgstr ""
+
+#: inc/einstellungen.php:65
+msgid "Firma und Kontakt"
+msgstr ""
+
+#: inc/einstellungen.php:79
+msgid "Kontaktformular und Bewertungen"
+msgstr ""
+
+#: inc/einstellungen.php:85
+msgid "Firmenname"
+msgstr ""
+
+#: inc/einstellungen.php:85
+msgid "Leer lassen, um den Website-Titel zu verwenden."
+msgstr ""
+
+#: inc/einstellungen.php:86
+msgid "So, wie die Nummer angezeigt werden soll, z. B. +43 1 234 56 78. Der Anruf-Link wird daraus automatisch erstellt."
+msgstr ""
+
+#: inc/einstellungen.php:88
+msgid "Straße und Hausnummer"
+msgstr ""
+
+#: inc/einstellungen.php:89
+msgid "PLZ"
+msgstr ""
+
+#: inc/einstellungen.php:90
+msgid "Ort"
+msgstr ""
+
+#: inc/einstellungen.php:91
+msgid "Land (2 Buchstaben)"
+msgstr ""
+
+#: inc/einstellungen.php:91
+msgid "AT für Österreich, DE für Deutschland."
+msgstr ""
+
+#: inc/einstellungen.php:92
+msgid "Art des Betriebs (für Google)"
+msgstr ""
+
+#: inc/einstellungen.php:92
+msgid "Wird nur in den Strukturdaten der Startseite verwendet."
+msgstr ""
+
+#: inc/einstellungen.php:93
+msgid "Eine Angabe pro Zeile, z. B. „Mo–Fr 07:00–17:00“ oder „Sa 08:00–12:00“. Zeilen wie „Feiertage geschlossen“ werden angezeigt, aber nicht an Google übergeben."
+msgstr ""
+
+#: inc/einstellungen.php:94
+msgid "Empfänger für Anfragen"
+msgstr ""
+
+#: inc/einstellungen.php:94
+msgid "Leer lassen, um die E-Mail-Adresse von oben zu verwenden (sonst die Admin-Adresse)."
+msgstr ""
+
+#: inc/einstellungen.php:95
+#: blocks/kontakt/index.js:43
+msgid "Link zu Google-Bewertungen"
+msgstr ""
+
+#: inc/einstellungen.php:95
+msgid "Optional. Wird im Kontakt-Block als „Bewerten Sie uns“ angezeigt."
+msgstr ""
+
+#: inc/einstellungen.php:120
+msgid "Diese Daten werden einmal eingetragen und erscheinen automatisch in den Blöcken Kontakt, Anrufen, Formular, Aufruf und Held sowie in den Google-Strukturdaten der Startseite."
+msgstr ""
+
+#: inc/einstellungen.php:127
+msgid "Tipp: Die Zeiten aus dem Google-Unternehmensprofil übernehmen, damit überall dasselbe steht."
+msgstr ""
+
+#: inc/einstellungen.php:233
+msgid "Eine E-Mail-Adresse war ungültig und wurde nicht gespeichert."
+msgstr ""
+
+#: inc/einstellungen.php:241
+msgid "Der Bewertungs-Link muss mit https:// beginnen."
+msgstr ""
+
+#: inc/einstellungen.php:266
+msgid "Firmendaten speichern"
+msgstr ""
+
+#: inc/einstellungen.php:285
+msgid "Baukasten ist aktiv. Bitte zuerst die Firmendaten eintragen:"
+msgstr ""
+
+#: inc/einstellungen.php:287
+msgid "Design › Baukasten"
+msgstr ""
+
+#. translators: 1: Firmen- oder Website-Name, 2: Name des Absenders.
+#: inc/formular.php:231
+#, php-format
+msgid "Neue Anfrage über %1$s von %2$s"
+msgstr ""
+
+#: inc/formular.php:240
+msgid "Anliegen"
+msgstr ""
+
+#: inc/formular.php:243
+msgid "Nachricht"
+msgstr ""
+
+#. translators: %s: Adresse der Seite mit dem Formular.
+#: inc/formular.php:248
+#, php-format
+msgid "Gesendet über das Formular auf %s"
+msgstr ""
+
+#: inc/formular.php:250
+msgid "Der Absender hat der Verarbeitung seiner Angaben zur Bearbeitung der Anfrage zugestimmt."
+msgstr ""
+
+#: inc/muster.php:275
+msgid "Sauberkeit, auf die Sie sich verlassen können"
+msgstr ""
+
+#: inc/muster.php:276
+msgid "Reinigung für Büro, Stiegenhaus und Zuhause – pünktlich, gründlich und mit fixen Ansprechpartnern."
+msgstr ""
+
+#: inc/muster.php:281
+#: inc/muster.php:494
+#: patterns/seite-leistung.php:38
+msgid "Angebot anfragen"
+msgstr ""
+
+#: inc/muster.php:303
+#: patterns/teil-fuss.php:21
+msgid "Leistungen"
+msgstr ""
+
+#: inc/muster.php:304
+msgid "Was wir für Sie erledigen"
+msgstr ""
+
+#: inc/muster.php:305
+msgid "Wählen Sie eine Leistung – wir beraten Sie gern persönlich und unverbindlich."
+msgstr ""
+
+#: inc/muster.php:308
+msgid "Büroreinigung"
+msgstr ""
+
+#: inc/muster.php:309
+msgid "Saubere Arbeitsplätze, Küchen und Sanitärräume – regelmäßig oder nach Bedarf."
+msgstr ""
+
+#: inc/muster.php:314
+#: patterns/seite-leistung.php:20
+msgid "Stiegenhausreinigung"
+msgstr ""
+
+#: inc/muster.php:315
+msgid "Gepflegte Stiegenhäuser und Allgemeinflächen für Hausverwaltungen und Eigentümer."
+msgstr ""
+
+#: inc/muster.php:320
+msgid "Fensterreinigung"
+msgstr ""
+
+#: inc/muster.php:321
+msgid "Streifenfreie Fenster, Rahmen und Glasflächen – auch dort, wo es hoch hinaufgeht."
+msgstr ""
+
+#: inc/muster.php:371
+msgid "15+"
+msgstr ""
+
+#: inc/muster.php:372
+msgid "Jahre Erfahrung"
+msgstr ""
+
+#: inc/muster.php:375
+msgid "24 h"
+msgstr ""
+
+#: inc/muster.php:376
+msgid "Rückmeldung auf Anfragen"
+msgstr ""
+
+#: inc/muster.php:379
+msgid "100 %"
+msgstr ""
+
+#: inc/muster.php:380
+msgid "versichert und geschult"
+msgstr ""
+
+#: inc/muster.php:383
+msgid "1"
+msgstr ""
+
+#: inc/muster.php:384
+msgid "fixe Ansprechperson"
+msgstr ""
+
+#: inc/muster.php:405
+msgid "So läuft es ab"
+msgstr ""
+
+#: inc/muster.php:406
+msgid "In drei Schritten zur sauberen Lösung"
+msgstr ""
+
+#: inc/muster.php:411
+msgid "Rufen Sie an oder schreiben Sie uns kurz, worum es geht."
+msgstr ""
+
+#: inc/muster.php:414
+msgid "Besichtigung und Angebot"
+msgstr ""
+
+#: inc/muster.php:415
+msgid "Wir sehen uns die Räume an und schicken Ihnen ein klares Fixpreis-Angebot."
+msgstr ""
+
+#: inc/muster.php:418
+msgid "Loslegen"
+msgstr ""
+
+#: inc/muster.php:419
+msgid "Zum vereinbarten Termin startet Ihr festes Team – Sie lehnen sich zurück."
+msgstr ""
+
+#: inc/muster.php:447
+msgid "Fragen und Antworten"
+msgstr ""
+
+#: inc/muster.php:448
+msgid "Das werden wir oft gefragt"
+msgstr ""
+
+#: inc/muster.php:451
+msgid "Wie schnell bekomme ich ein Angebot?"
+msgstr ""
+
+#: inc/muster.php:452
+msgid "In der Regel innerhalb von zwei Werktagen nach der Besichtigung."
+msgstr ""
+
+#: inc/muster.php:455
+msgid "Bringen Sie Reinigungsmittel und Geräte mit?"
+msgstr ""
+
+#: inc/muster.php:456
+msgid "Ja, wir bringen alles mit, was wir für die Arbeit brauchen. Auf Wunsch verwenden wir besonders umweltschonende Mittel."
+msgstr ""
+
+#: inc/muster.php:459
+msgid "Kann ich die Intervalle später ändern?"
+msgstr ""
+
+#: inc/muster.php:460
+msgid "Ja. Wir passen die Intervalle jederzeit an Ihren Bedarf an – ein kurzer Anruf genügt."
+msgstr ""
+
+#: inc/muster.php:463
+msgid "Sind Sie versichert?"
+msgstr ""
+
+#: inc/muster.php:464
+msgid "Ja, wir haben eine Betriebshaftpflichtversicherung für Schäden, die bei der Arbeit entstehen können."
+msgstr ""
+
+#: inc/muster.php:492
+msgid "Bereit für mehr Sauberkeit?"
+msgstr ""
+
+#: inc/muster.php:493
+msgid "Schicken Sie uns eine kurze Anfrage – wir melden uns rasch mit einem unverbindlichen Angebot."
+msgstr ""
+
+#: inc/muster.php:518
+#: patterns/seite-ueber-uns.php:20
+#: patterns/teil-fuss.php:22
+msgid "Über uns"
+msgstr ""
+
+#: inc/muster.php:519
+msgid "Ein Team aus der Region"
+msgstr ""
+
+#: inc/muster.php:520
+msgid "Wir sind ein Betrieb aus der Umgebung und kennen unsere Kundinnen und Kunden persönlich. Hier steht in zwei, drei Sätzen, was Ihren Betrieb ausmacht."
+msgstr ""
+
+#: inc/muster.php:522
+msgid "Fixe Teams statt ständig neuer Gesichter"
+msgstr ""
+
+#: inc/muster.php:523
+msgid "Klare Preise ohne versteckte Kosten"
+msgstr ""
+
+#: inc/muster.php:524
+msgid "Kurze Wege und rasche Hilfe"
+msgstr ""
+
+#: inc/muster.php:527
+msgid "Mehr über uns"
+msgstr ""
+
+#: inc/muster.php:568
+msgid "Warum wir"
+msgstr ""
+
+#: inc/muster.php:569
+msgid "Darauf können Sie zählen"
+msgstr ""
+
+#: inc/muster.php:572
+msgid "Verlässlich"
+msgstr ""
+
+#: inc/muster.php:573
+msgid "Wir kommen zum vereinbarten Termin. Wenn etwas dazwischenkommt, sagen wir es rechtzeitig."
+msgstr ""
+
+#: inc/muster.php:576
+msgid "Gründlich"
+msgstr ""
+
+#: inc/muster.php:577
+msgid "Checklisten für jeden Auftrag sorgen dafür, dass nichts vergessen wird."
+msgstr ""
+
+#: inc/muster.php:580
+msgid "Persönlich"
+msgstr ""
+
+#: inc/muster.php:581
+msgid "Sie haben eine fixe Ansprechperson, die Ihr Objekt und Ihre Wünsche kennt."
+msgstr ""
+
+#: inc/muster.php:619
+#: patterns/seite-impressum.php:22
+#: patterns/seite-kontakt.php:20
+#: patterns/teil-fuss.php:23
+msgid "Kontakt"
+msgstr ""
+
+#: inc/muster.php:620
+msgid "Wir freuen uns auf Ihre Nachricht"
+msgstr ""
+
+#: inc/muster.php:621
+msgid "Rufen Sie an oder schreiben Sie uns – wir antworten in der Regel am selben Werktag."
+msgstr ""
+
+#: inc/muster.php:632
+msgid "So erreichen Sie uns"
+msgstr ""
+
+#: inc/muster.php:640
+msgid "Schreiben Sie uns"
+msgstr ""
+
+#: patterns/ablauf.php:3
+msgctxt "Pattern title"
+msgid "Ablauf in drei Schritten"
+msgstr ""
+
+#: patterns/ablauf.php:7
+msgctxt "Pattern description"
+msgid "Abschnitt mit nummerierten Schritten von der Anfrage bis zum Start."
+msgstr ""
+
+#: patterns/aufruf.php:3
+msgctxt "Pattern title"
+msgid "Aufruf mit Hintergrundbild"
+msgstr ""
+
+#: patterns/aufruf.php:7
+msgctxt "Pattern description"
+msgid "Handlungsaufforderung mit Foto, Knopf und Kontaktzeile."
+msgstr ""
+
+#: patterns/bild-text.php:3
+msgctxt "Pattern title"
+msgid "Bild und Text – Über uns"
+msgstr ""
+
+#: patterns/bild-text.php:7
+msgctxt "Pattern description"
+msgid "Foto neben Überschrift, Text, Häkchenliste und Knopf."
+msgstr ""
+
+#: patterns/fragen.php:3
+msgctxt "Pattern title"
+msgid "Häufige Fragen"
+msgstr ""
+
+#: patterns/fragen.php:7
+msgctxt "Pattern description"
+msgid "Abschnitt mit aufklappbaren Fragen und Antworten inklusive FAQ-Strukturdaten."
+msgstr ""
+
+#: patterns/held.php:3
+msgctxt "Pattern title"
+msgid "Held – Startbild mit Farbband"
+msgstr ""
+
+#: patterns/held.php:7
+msgctxt "Pattern description"
+msgid "Großes Foto mit schrägem Keil, Farbband, Überschrift und zwei Knöpfen (Anfrage und Anruf)."
+msgstr ""
+
+#: patterns/kontakt.php:3
+msgctxt "Pattern title"
+msgid "Kontaktdaten und Formular"
+msgstr ""
+
+#: patterns/kontakt.php:7
+msgctxt "Pattern description"
+msgid "Kontaktdaten aus den Firmendaten neben dem Anfrageformular."
+msgstr ""
+
+#: patterns/leistungen.php:3
+msgctxt "Pattern title"
+msgid "Leistungen – drei Karten"
+msgstr ""
+
+#: patterns/leistungen.php:7
+msgctxt "Pattern description"
+msgid "Abschnitt mit Überschrift und drei Leistungskarten mit Bild, Text und Link."
+msgstr ""
+
+#: patterns/seite-impressum.php:3
+msgctxt "Pattern title"
+msgid "Seite: Impressum (Gerüst)"
+msgstr ""
+
+#: patterns/seite-impressum.php:7
+msgctxt "Pattern description"
+msgid "Gliederung für ein österreichisches Impressum. Alle Angaben in eckigen Klammern müssen ersetzt und rechtlich geprüft werden."
+msgstr ""
+
+#: patterns/seite-impressum.php:17
+#: patterns/teil-fuss.php:27
+msgid "Impressum"
+msgstr ""
+
+#: patterns/seite-impressum.php:18
+msgid "Informationen und Offenlegung gemäß § 5 ECG, § 14 UGB, § 63 GewO und § 25 MedienG."
+msgstr ""
+
+#: patterns/seite-impressum.php:19
+msgid "Unternehmen"
+msgstr ""
+
+#: patterns/seite-impressum.php:20
+msgid "[Firmenwortlaut] · [Rechtsform] · [Sitz] · [Straße, PLZ Ort]"
+msgstr ""
+
+#: patterns/seite-impressum.php:21
+msgid "Firmenbuchnummer: [FN …] · Firmenbuchgericht: [Gericht] · UID-Nummer: [ATU…]"
+msgstr ""
+
+#: patterns/seite-impressum.php:31
+msgid "Gewerbe und Aufsicht"
+msgstr ""
+
+#: patterns/seite-impressum.php:32
+msgid "Gewerbe: [Gewerbewortlaut] · Mitglied der Wirtschaftskammer [Bundesland] · Gewerbebehörde: [Bezirkshauptmannschaft/Magistrat] · Berufsrecht: Gewerbeordnung (www.ris.bka.gv.at)"
+msgstr ""
+
+#: patterns/seite-impressum.php:33
+msgid "Blattlinie"
+msgstr ""
+
+#: patterns/seite-impressum.php:34
+msgid "Information über die Leistungen des Unternehmens."
+msgstr ""
+
+#: patterns/seite-impressum.php:35
+msgid "Streitschlichtung"
+msgstr ""
+
+#: patterns/seite-impressum.php:36
+msgid "[Hinweis zur Online-Streitbeilegung bzw. Verbraucherschlichtung – bitte aktuell prüfen.]"
+msgstr ""
+
+#: patterns/seite-kontakt.php:3
+msgctxt "Pattern title"
+msgid "Seite: Kontakt"
+msgstr ""
+
+#: patterns/seite-kontakt.php:7
+msgctxt "Pattern description"
+msgid "Kontaktseite: kleines Startbild, Kontaktdaten neben dem Formular und häufige Fragen."
+msgstr ""
+
+#: patterns/seite-kontakt.php:21
+msgid "Schreiben Sie uns oder rufen Sie an – wir freuen uns auf Ihre Anfrage."
+msgstr ""
+
+#: patterns/seite-kontakt.php:32
+msgid "Bevor Sie schreiben"
+msgstr ""
+
+#: patterns/seite-kontakt.php:35
+msgid "Wie schnell antworten Sie?"
+msgstr ""
+
+#: patterns/seite-kontakt.php:36
+msgid "In der Regel am selben oder am nächsten Werktag."
+msgstr ""
+
+#: patterns/seite-kontakt.php:39
+msgid "Was sollte in der Anfrage stehen?"
+msgstr ""
+
+#: patterns/seite-kontakt.php:40
+msgid "Ort, ungefähre Fläche, gewünschte Leistung und wie oft sie gebraucht wird. Fotos können Sie gern später per E-Mail schicken."
+msgstr ""
+
+#: patterns/seite-leistung.php:3
+msgctxt "Pattern title"
+msgid "Seite: Leistung"
+msgstr ""
+
+#: patterns/seite-leistung.php:7
+msgctxt "Pattern description"
+msgid "Unterseite für eine Leistung: kurzes Startbild, Beschreibung mit Leistungsumfang, Ablauf, Fragen und Aufruf."
+msgstr ""
+
+#: patterns/seite-leistung.php:21
+msgid "Saubere Stiegenhäuser, gepflegte Eingänge und klare Intervalle – für Hausverwaltungen, Eigentümergemeinschaften und Betriebe."
+msgstr ""
+
+#: patterns/seite-leistung.php:28
+msgid "Die Leistung"
+msgstr ""
+
+#: patterns/seite-leistung.php:29
+msgid "Das ist bei uns enthalten"
+msgstr ""
+
+#: patterns/seite-leistung.php:30
+msgid "Hier beschreiben Sie in zwei, drei Sätzen, was die Leistung umfasst und für wen sie gedacht ist."
+msgstr ""
+
+#: patterns/seite-leistung.php:32
+msgid "Stufen, Podeste und Geländer reinigen"
+msgstr ""
+
+#: patterns/seite-leistung.php:33
+msgid "Eingangsbereich, Lift und Briefkästen"
+msgstr ""
+
+#: patterns/seite-leistung.php:34
+msgid "Fenster im Stiegenhaus nach Vereinbarung"
+msgstr ""
+
+#: patterns/seite-leistung.php:35
+msgid "Reinigungsplan zum Aushängen"
+msgstr ""
+
+#: patterns/seite-leistung.php:50
+msgid "Fragen zur Stiegenhausreinigung"
+msgstr ""
+
+#: patterns/seite-leistung.php:53
+msgid "Wie oft sollte ein Stiegenhaus gereinigt werden?"
+msgstr ""
+
+#: patterns/seite-leistung.php:54
+msgid "Das hängt von der Nutzung ab. Üblich ist eine Reinigung pro Woche; bei viel Verkehr auch öfter."
+msgstr ""
+
+#: patterns/seite-leistung.php:57
+msgid "Wer bekommt den Reinigungsplan?"
+msgstr ""
+
+#: patterns/seite-leistung.php:58
+msgid "Wir hängen den Plan im Haus aus und schicken ihn auf Wunsch auch an die Hausverwaltung."
+msgstr ""
+
+#: patterns/seite-leistung.php:61
+msgid "Was passiert, wenn ein Termin ausfällt?"
+msgstr ""
+
+#: patterns/seite-leistung.php:62
+msgid "Wir holen den Termin so rasch wie möglich nach und informieren Sie vorab."
+msgstr ""
+
+#: patterns/seite-startseite.php:3
+msgctxt "Pattern title"
+msgid "Seite: Startseite"
+msgstr ""
+
+#: patterns/seite-startseite.php:7
+msgctxt "Pattern description"
+msgid "Komplette Startseite: Startbild, Leistungen, Zahlen, Über uns, Ablauf, Fragen und Aufruf."
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:3
+msgctxt "Pattern title"
+msgid "Seite: Über uns"
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:7
+msgctxt "Pattern description"
+msgid "Über-uns-Seite: Startbild, Geschichte mit Foto, Zahlen, Werte und Aufruf."
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:21
+msgid "Ein Betrieb aus der Region – mit festen Teams, kurzen Wegen und viel Erfahrung."
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:31
+msgid "Unsere Geschichte"
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:32
+msgid "Wie alles begann"
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:33
+msgid "Erzählen Sie hier kurz, seit wann es den Betrieb gibt, wer dahintersteht und was Ihnen bei der Arbeit wichtig ist. Zwei bis vier Sätze reichen."
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:44
+msgid "Unsere Werte"
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:45
+msgid "Wofür wir stehen"
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:51
+msgid "Lernen wir uns kennen"
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:52
+msgid "Wir kommen gern vorbei, sehen uns alles an und beraten Sie unverbindlich."
+msgstr ""
+
+#: patterns/seite-ueber-uns.php:53
+msgid "Termin vereinbaren"
+msgstr ""
+
+#: patterns/teil-404.php:3
+msgctxt "Pattern title"
+msgid "Seite nicht gefunden (404)"
+msgstr ""
+
+#: patterns/teil-404.php:6
+msgctxt "Pattern description"
+msgid "Inhalt der Fehlerseite mit Suche und Link zur Startseite."
+msgstr ""
+
+#: patterns/teil-404.php:14
+msgid "Fehler 404"
+msgstr ""
+
+#: patterns/teil-404.php:15
+msgid "Diese Seite gibt es nicht (mehr)"
+msgstr ""
+
+#: patterns/teil-404.php:16
+msgid "Vielleicht hat sich die Adresse geändert. Suchen Sie hier weiter oder gehen Sie zur Startseite."
+msgstr ""
+
+#: patterns/teil-404.php:20
+#: patterns/teil-keine-treffer.php:18
+#: patterns/teil-suchfeld.php:17
+msgid "Suche"
+msgstr ""
+
+#: patterns/teil-404.php:21
+#: patterns/teil-keine-treffer.php:19
+#: patterns/teil-suchfeld.php:18
+msgid "Suchen"
+msgstr ""
+
+#: patterns/teil-404.php:27
+msgid "Zur Startseite"
+msgstr ""
+
+#: patterns/teil-fuss.php:3
+msgctxt "Pattern title"
+msgid "Fußbereich"
+msgstr ""
+
+#: patterns/teil-fuss.php:7
+msgctxt "Pattern description"
+msgid "Dunkler Fußbereich mit Kontaktdaten, Seitenlinks, Rechtlichem, Copyright und Anruf-Knopf."
+msgstr ""
+
+#: patterns/teil-fuss.php:28
+msgid "Datenschutz"
+msgstr ""
+
+#: patterns/teil-fuss.php:54
+msgid "Seiten"
+msgstr ""
+
+#: patterns/teil-fuss.php:63
+msgid "Rechtliches"
+msgstr ""
+
+#: patterns/teil-fuss.php:74
+msgid "Nach oben"
+msgstr ""
+
+#: patterns/teil-keine-treffer.php:3
+msgctxt "Pattern title"
+msgid "Keine Treffer"
+msgstr ""
+
+#: patterns/teil-keine-treffer.php:6
+msgctxt "Pattern description"
+msgid "Hinweis, wenn eine Suche oder Übersicht nichts findet."
+msgstr ""
+
+#: patterns/teil-keine-treffer.php:14
+msgid "Leider nichts gefunden. Versuchen Sie es mit einem anderen Suchbegriff."
+msgstr ""
+
+#: patterns/teil-kopf.php:3
+msgctxt "Pattern title"
+msgid "Kopfbereich"
+msgstr ""
+
+#: patterns/teil-kopf.php:7
+msgctxt "Pattern description"
+msgid "Kopfleiste mit Telefon und Öffnungszeiten, darunter Logo, Name, Menü und Anfrage-Knopf."
+msgstr ""
+
+#: patterns/teil-kopf.php:34
+msgid "Anfrage"
+msgstr ""
+
+#: patterns/teil-suchfeld.php:3
+msgctxt "Pattern title"
+msgid "Suchfeld"
+msgstr ""
+
+#: patterns/teil-suchfeld.php:6
+msgctxt "Pattern description"
+msgid "Suchfeld mit deutscher Beschriftung."
+msgstr ""
+
+#: patterns/teil-uebersicht-titel.php:3
+msgctxt "Pattern title"
+msgid "Titel der Beitragsübersicht"
+msgstr ""
+
+#: patterns/teil-uebersicht-titel.php:6
+msgctxt "Pattern description"
+msgid "Überschrift für Beitragsseite und Archive."
+msgstr ""
+
+#: patterns/teil-uebersicht-titel.php:16
+msgid "Aktuelles"
+msgstr ""
+
+#: patterns/vorteile.php:3
+msgctxt "Pattern title"
+msgid "Drei Vorteile"
+msgstr ""
+
+#: patterns/vorteile.php:7
+msgctxt "Pattern description"
+msgid "Abschnitt mit drei Karten: Verlässlich, Gründlich, Persönlich."
+msgstr ""
+
+#: patterns/zahlen.php:3
+msgctxt "Pattern title"
+msgid "Zahlen und Fakten"
+msgstr ""
+
+#: patterns/zahlen.php:7
+msgctxt "Pattern description"
+msgid "Farbige Leiste mit vier Vertrauens-Fakten."
+msgstr ""
+
+#: assets/js/editor-helfer.js:107
+msgid "Bild ersetzen"
+msgstr ""
+
+#: assets/js/editor-helfer.js:107
+msgid "Bild wählen"
+msgstr ""
+
+#: assets/js/editor-helfer.js:113
+msgid "Bild entfernen"
+msgstr ""
+
+#: assets/js/editor-helfer.js:130
+msgid "Alternativtext"
+msgstr ""
+
+#: assets/js/editor-helfer.js:131
+msgid "Beschreibt das Bild für Menschen, die es nicht sehen. Leer lassen, wenn das Bild nur Dekoration ist."
+msgstr ""
+
+#: assets/js/editor-helfer.js:173
+msgid "HTML-Anker"
+msgstr ""
+
+#: assets/js/editor-helfer.js:174
+msgid "Für Sprungmarken, z. B. „kontakt“ → Link auf #kontakt."
+msgstr ""
+
+#: assets/js/editor-helfer.js:194
+msgid "Telefon, E-Mail, Adresse und Öffnungszeiten kommen aus den Firmendaten."
+msgstr ""
+
+#: assets/js/editor-helfer.js:199
+msgid "Firmendaten bearbeiten (Design › Baukasten)"
+msgstr ""
+
+#: assets/js/editor-helfer.js:248
+msgid "Nach vorne"
+msgstr ""
+
+#: assets/js/editor-helfer.js:257
+msgid "Nach hinten"
+msgstr ""
+
+#: assets/js/editor-helfer.js:266
+msgid "Entfernen"
+msgstr ""
+
+#: blocks/ablauf/index.js:40
+msgid "Schritt, z. B. „Anfrage senden“"
+msgstr ""
+
+#: blocks/ablauf/index.js:50
+msgid "Kurz erklären, was in diesem Schritt passiert."
+msgstr ""
+
+#: blocks/ablauf/index.js:64
+msgid "Schritt hinzufügen"
+msgstr ""
+
+#: blocks/anrufen/index.js:56
+msgid "Anzeige"
+msgstr ""
+
+#: blocks/anrufen/index.js:59
+msgid "Schwebender Anruf-Knopf"
+msgstr ""
+
+#: blocks/anrufen/index.js:60
+msgid "Unten rechts auf großen Bildschirmen, erscheint beim Scrollen."
+msgstr ""
+
+#: blocks/anrufen/index.js:64
+msgid "Leiste am Handy"
+msgstr ""
+
+#: blocks/anrufen/index.js:65
+msgid "Fest am unteren Rand auf kleinen Bildschirmen."
+msgstr ""
+
+#: blocks/anrufen/index.js:67
+msgid "Text „Anrufen“"
+msgstr ""
+
+#: blocks/anrufen/index.js:68
+msgid "Text „Anfragen“"
+msgstr ""
+
+#: blocks/anrufen/index.js:70
+msgid "Link für „Anfragen“"
+msgstr ""
+
+#: blocks/anrufen/index.js:71
+msgid "Leer lassen für /kontakt/."
+msgstr ""
+
+#: blocks/anrufen/index.js:78
+msgid "Die Telefonnummer kommt aus den Firmendaten. Ohne Nummer wird nichts angezeigt."
+msgstr ""
+
+#: blocks/anrufen/index.js:92
+msgid "Anruf-Knopf und Handy-Leiste"
+msgstr ""
+
+#: blocks/anrufen/index.js:96
+msgid "Erscheint auf der Website unten rechts bzw. am Handy als Leiste am unteren Rand."
+msgstr ""
+
+#: blocks/aufruf/index.js:26
+msgid "Hintergrundbild"
+msgstr ""
+
+#: blocks/aufruf/index.js:32
+msgid "Knopf und Kontakt"
+msgstr ""
+
+#: blocks/aufruf/index.js:34
+msgid "Link des Knopfs"
+msgstr ""
+
+#: blocks/aufruf/index.js:41
+msgid "Telefon und Öffnungszeiten anzeigen"
+msgstr ""
+
+#: blocks/aufruf/index.js:71
+msgid "Überschrift, z. B. „Bereit für mehr Sauberkeit?“"
+msgstr ""
+
+#: blocks/aufruf/index.js:81
+msgid "Ein Satz, warum man sich jetzt melden sollte."
+msgstr ""
+
+#: blocks/aufruf/index.js:96
+msgid "Knopftext"
+msgstr ""
+
+#: blocks/aufruf/index.js:111
+msgid "Telefon und Öffnungszeiten aus den Firmendaten"
+msgstr ""
+
+#: blocks/bild-text/index.js:36
+#: blocks/held/index.js:35
+#: blocks/leistung/index.js:26
+msgid "Bild"
+msgstr ""
+
+#: blocks/bild-text/index.js:40
+msgid "Bild steht"
+msgstr ""
+
+#: blocks/bild-text/index.js:43
+msgid "links"
+msgstr ""
+
+#: blocks/bild-text/index.js:44
+msgid "rechts"
+msgstr ""
+
+#: blocks/bild-text/index.js:53
+msgid "Schräge Bildkante"
+msgstr ""
+
+#: blocks/formular/index.js:41
+msgid "Formular"
+msgstr ""
+
+#: blocks/formular/index.js:43
+msgid "Text auf dem Knopf"
+msgstr ""
+
+#: blocks/formular/index.js:52
+msgid "Feld „Telefon“ anzeigen"
+msgstr ""
+
+#: blocks/formular/index.js:53
+msgid "Telefon ist Pflichtfeld"
+msgstr ""
+
+#: blocks/formular/index.js:55
+msgid "Auswahl „Worum geht es?“"
+msgstr ""
+
+#: blocks/formular/index.js:56
+msgid "Eine Leistung pro Zeile. Leer lassen, um kein Auswahlfeld zu zeigen."
+msgstr ""
+
+#: blocks/formular/index.js:65
+msgid "Einwilligungs-Häkchen anzeigen"
+msgstr ""
+
+#: blocks/formular/index.js:66
+msgid "Verlinkt automatisch die Datenschutzerklärung (Einstellungen › Datenschutz)."
+msgstr ""
+
+#: blocks/formular/index.js:71
+msgid "Nach dem Absenden"
+msgstr ""
+
+#: blocks/formular/index.js:73
+msgid "Eigene Danke-Seite (optional)"
+msgstr ""
+
+#: blocks/formular/index.js:74
+msgid "Leer lassen: Die Bestätigung erscheint direkt über dem Formular."
+msgstr ""
+
+#: blocks/formular/index.js:81
+msgid "Anfragen gehen an den Empfänger aus den Firmendaten."
+msgstr ""
+
+#: blocks/fragen/index.js:46
+msgid "Einstellungen"
+msgstr ""
+
+#: blocks/fragen/index.js:47
+msgid "Erste Antwort geöffnet anzeigen"
+msgstr ""
+
+#: blocks/fragen/index.js:48
+msgid "Immer nur eine Antwort offen"
+msgstr ""
+
+#: blocks/fragen/index.js:51
+msgid "FAQ-Strukturdaten ausgeben"
+msgstr ""
+
+#: blocks/fragen/index.js:52
+msgid "Für Suchmaschinen. Nur einschalten, wenn die Antworten von Ihrem Betrieb stammen."
+msgstr ""
+
+#: blocks/fragen/index.js:71
+msgid "Frage, z. B. „Wie schnell bekomme ich ein Angebot?“"
+msgstr ""
+
+#: blocks/fragen/index.js:83
+msgid "Antwort in ein paar Sätzen."
+msgstr ""
+
+#: blocks/fragen/index.js:95
+msgid "Frage hinzufügen"
+msgstr ""
+
+#: blocks/held/index.js:39
+msgid "Wichtigster Bildbereich"
+msgstr ""
+
+#: blocks/held/index.js:52
+msgid "Knöpfe"
+msgstr ""
+
+#: blocks/held/index.js:54
+msgid "Link für Knopf 1"
+msgstr ""
+
+#: blocks/held/index.js:61
+msgid "Knopf 2 ist der Anruf-Knopf"
+msgstr ""
+
+#: blocks/held/index.js:63
+msgid "Die Nummer kommt aus den Firmendaten."
+msgstr ""
+
+#: blocks/held/index.js:64
+msgid "Knopf 2 ist ein normaler Link."
+msgstr ""
+
+#: blocks/held/index.js:74
+msgid "Link für Knopf 2"
+msgstr ""
+
+#: blocks/held/index.js:80
+msgid "Ein Knopf ohne Text wird nicht angezeigt."
+msgstr ""
+
+#: blocks/held/index.js:84
+#: blocks/zahlen/index.js:34
+msgid "Darstellung"
+msgstr ""
+
+#: blocks/held/index.js:86
+msgid "Höhe"
+msgstr ""
+
+#: blocks/held/index.js:89
+msgid "Klein (Unterseiten)"
+msgstr ""
+
+#: blocks/held/index.js:90
+msgid "Mittel"
+msgstr ""
+
+#: blocks/held/index.js:91
+msgid "Groß"
+msgstr ""
+
+#: blocks/held/index.js:92
+msgid "Ganzer Bildschirm"
+msgstr ""
+
+#: blocks/held/index.js:101
+msgid "Farbe des Bandes"
+msgstr ""
+
+#: blocks/held/index.js:104
+#: blocks/zahlen/index.js:39
+msgid "Primärfarbe"
+msgstr ""
+
+#: blocks/held/index.js:105
+#: blocks/zahlen/index.js:41
+msgid "Dunkel"
+msgstr ""
+
+#: blocks/held/index.js:114
+msgid "Schräger Keil oben"
+msgstr ""
+
+#: blocks/held/index.js:122
+msgid "Überschrift-Ebene"
+msgstr ""
+
+#: blocks/held/index.js:123
+msgid "H1, wenn dies die Hauptüberschrift der Seite ist (empfohlen)."
+msgstr ""
+
+#: blocks/held/index.js:159
+msgid "Knopf 2"
+msgstr ""
+
+#: blocks/held/index.js:186
+msgid "Überschrift, z. B. „Sauberkeit, auf die Sie sich verlassen können“"
+msgstr ""
+
+#: blocks/held/index.js:196
+msgid "Ein bis zwei Sätze, was Sie anbieten und für wen."
+msgstr ""
+
+#: blocks/held/index.js:211
+msgid "Knopf 1, z. B. „Angebot anfragen“"
+msgstr ""
+
+#: blocks/kontakt/index.js:40
+msgid "Adresse"
+msgstr ""
+
+#: blocks/kontakt/index.js:55
+msgid "Kontaktdaten"
+msgstr ""
+
+#: blocks/kontakt/index.js:57
+msgid "Ansicht"
+msgstr ""
+
+#: blocks/kontakt/index.js:60
+msgid "Box (Kontaktseite)"
+msgstr ""
+
+#: blocks/kontakt/index.js:61
+msgid "Leiste (Kopfbereich)"
+msgstr ""
+
+#: blocks/kontakt/index.js:62
+msgid "Fußbereich"
+msgstr ""
+
+#: blocks/kontakt/index.js:63
+msgid "Copyright-Zeile"
+msgstr ""
+
+#: blocks/kontakt/index.js:73
+msgid "Überschrift"
+msgstr ""
+
+#: blocks/leistung/index.js:32
+msgid "Link"
+msgstr ""
+
+#: blocks/leistung/index.js:34
+msgid "Link zur Leistungsseite"
+msgstr ""
+
+#: blocks/leistung/index.js:35
+msgid "Die ganze Karte wird anklickbar."
+msgstr ""
+
+#: blocks/leistung/index.js:61
+msgid "Name der Leistung"
+msgstr ""
+
+#: blocks/leistung/index.js:71
+msgid "Ein, zwei Sätze zur Leistung."
+msgstr ""
+
+#: blocks/leistungen/index.js:34
+msgid "Raster"
+msgstr ""
+
+#: blocks/leistungen/index.js:36
+msgid "Karten pro Reihe (höchstens)"
+msgstr ""
+
+#: blocks/leistungen/index.js:37
+msgid "Auf kleinen Bildschirmen stehen die Karten automatisch untereinander."
+msgstr ""
+
+#: blocks/zahlen/index.js:36
+msgid "Hintergrund"
+msgstr ""
+
+#: blocks/zahlen/index.js:40
+msgid "Helle Fläche"
+msgstr ""
+
+#: blocks/zahlen/index.js:42
+msgid "Keiner"
+msgstr ""
+
+#: blocks/zahlen/index.js:50
+msgid "2 bis 4 Einträge. Nur echte, belegbare Angaben verwenden."
+msgstr ""
+
+#: blocks/zahlen/index.js:69
+msgid "Wert"
+msgstr ""
+
+#: blocks/zahlen/index.js:79
+msgid "Beschriftung"
+msgstr ""
+
+#: blocks/zahlen/index.js:93
+msgid "Eintrag hinzufügen"
+msgstr ""
+
+#: blocks/ablauf/block.json
+msgctxt "block title"
+msgid "Ablauf in Schritten"
+msgstr ""
+
+#: blocks/ablauf/block.json
+msgctxt "block description"
+msgid "Nummerierte Schritte, z. B. „Anfrage – Besichtigung – Start“. Die Nummern entstehen automatisch."
+msgstr ""
+
+#: blocks/ablauf/block.json
+msgctxt "block keyword"
+msgid "ablauf"
+msgstr ""
+
+#: blocks/ablauf/block.json
+msgctxt "block keyword"
+msgid "schritte"
+msgstr ""
+
+#: blocks/ablauf/block.json
+msgctxt "block keyword"
+msgid "prozess"
+msgstr ""
+
+#: blocks/ablauf/block.json
+msgctxt "block keyword"
+msgid "so funktioniert es"
+msgstr ""
+
+#: blocks/anrufen/block.json
+msgctxt "block title"
+msgid "Anruf-Knopf und Handy-Leiste"
+msgstr ""
+
+#: blocks/anrufen/block.json
+msgctxt "block description"
+msgid "Schwebender Anruf-Knopf (erscheint beim Scrollen, ganz ohne JavaScript) und eine Leiste „Anrufen / Anfragen“ unten am Handy. Gehört in den Fußbereich."
+msgstr ""
+
+#: blocks/anrufen/block.json
+msgctxt "block keyword"
+msgid "anrufen"
+msgstr ""
+
+#: blocks/anrufen/block.json
+#: blocks/kontakt/block.json
+msgctxt "block keyword"
+msgid "telefon"
+msgstr ""
+
+#: blocks/anrufen/block.json
+msgctxt "block keyword"
+msgid "call"
+msgstr ""
+
+#: blocks/anrufen/block.json
+msgctxt "block keyword"
+msgid "sticky"
+msgstr ""
+
+#: blocks/anrufen/block.json
+msgctxt "block keyword"
+msgid "handy"
+msgstr ""
+
+#: blocks/aufruf/block.json
+msgctxt "block title"
+msgid "Aufruf mit Hintergrundbild"
+msgstr ""
+
+#: blocks/aufruf/block.json
+msgctxt "block description"
+msgid "Handlungsaufforderung mit Hintergrundfoto, Überschrift, Knopf und Kontaktzeile (Telefon und Öffnungszeiten aus den Firmendaten)."
+msgstr ""
+
+#: blocks/aufruf/block.json
+msgctxt "block keyword"
+msgid "cta"
+msgstr ""
+
+#: blocks/aufruf/block.json
+msgctxt "block keyword"
+msgid "aufruf"
+msgstr ""
+
+#: blocks/aufruf/block.json
+msgctxt "block keyword"
+msgid "call to action"
+msgstr ""
+
+#: blocks/aufruf/block.json
+#: blocks/formular/block.json
+msgctxt "block keyword"
+msgid "anfrage"
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block title"
+msgid "Bild und Text"
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block description"
+msgid "Foto neben beliebigem Inhalt (Überschrift, Text, Liste, Knöpfe). Das Foto kann links oder rechts stehen und eine schräge Kante haben."
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block keyword"
+msgid "bild"
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block keyword"
+msgid "text"
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block keyword"
+msgid "über uns"
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block keyword"
+msgid "medien"
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block variation title"
+msgid "Bild und Text"
+msgstr ""
+
+#: blocks/bild-text/block.json
+msgctxt "block variation description"
+msgid "Foto mit Überschrift und Absatz daneben."
+msgstr ""
+
+#: blocks/formular/block.json
+msgctxt "block title"
+msgid "Kontaktformular"
+msgstr ""
+
+#: blocks/formular/block.json
+msgctxt "block description"
+msgid "Anfrageformular mit Spam-Schutz (Honigtopf, Zeitsperre, Begrenzung pro IP). Die Nachricht geht per E-Mail an den Empfänger aus den Firmendaten – gespeichert wird nichts."
+msgstr ""
+
+#: blocks/formular/block.json
+msgctxt "block keyword"
+msgid "formular"
+msgstr ""
+
+#: blocks/formular/block.json
+#: blocks/kontakt/block.json
+msgctxt "block keyword"
+msgid "kontakt"
+msgstr ""
+
+#: blocks/formular/block.json
+msgctxt "block keyword"
+msgid "mail"
+msgstr ""
+
+#: blocks/fragen/block.json
+msgctxt "block title"
+msgid "Häufige Fragen (FAQ)"
+msgstr ""
+
+#: blocks/fragen/block.json
+msgctxt "block description"
+msgid "Fragen und Antworten zum Aufklappen (details/summary). Gibt für Suchmaschinen FAQ-Strukturdaten aus – nur mit den Fragen, die wirklich auf der Seite stehen."
+msgstr ""
+
+#: blocks/fragen/block.json
+msgctxt "block keyword"
+msgid "faq"
+msgstr ""
+
+#: blocks/fragen/block.json
+msgctxt "block keyword"
+msgid "fragen"
+msgstr ""
+
+#: blocks/fragen/block.json
+msgctxt "block keyword"
+msgid "antworten"
+msgstr ""
+
+#: blocks/fragen/block.json
+msgctxt "block keyword"
+msgid "akkordeon"
+msgstr ""
+
+#: blocks/held/block.json
+msgctxt "block title"
+msgid "Held – Startbild mit Farbband"
+msgstr ""
+
+#: blocks/held/block.json
+msgctxt "block description"
+msgid "Großes Foto über die ganze Breite mit schrägem Keil oben und halbtransparentem Farbband für Überschrift, Text und bis zu zwei Knöpfe (einer davon als Anruf-Knopf)."
+msgstr ""
+
+#: blocks/held/block.json
+msgctxt "block keyword"
+msgid "hero"
+msgstr ""
+
+#: blocks/held/block.json
+msgctxt "block keyword"
+msgid "startbild"
+msgstr ""
+
+#: blocks/held/block.json
+msgctxt "block keyword"
+msgid "banner"
+msgstr ""
+
+#: blocks/held/block.json
+msgctxt "block keyword"
+msgid "titelbild"
+msgstr ""
+
+#: blocks/kontakt/block.json
+msgctxt "block title"
+msgid "Kontaktdaten"
+msgstr ""
+
+#: blocks/kontakt/block.json
+msgctxt "block description"
+msgid "Telefon (mit Anruf-Link), E-Mail, Adresse und Öffnungszeiten aus den Firmendaten (Design › Baukasten). Als Box, als schmale Leiste für den Kopfbereich, für den Fußbereich oder als Copyright-Zeile."
+msgstr ""
+
+#: blocks/kontakt/block.json
+msgctxt "block keyword"
+msgid "adresse"
+msgstr ""
+
+#: blocks/kontakt/block.json
+msgctxt "block keyword"
+msgid "öffnungszeiten"
+msgstr ""
+
+#: blocks/kontakt/block.json
+msgctxt "block keyword"
+msgid "impressum"
+msgstr ""
+
+#: blocks/leistung/block.json
+msgctxt "block title"
+msgid "Leistungskarte"
+msgstr ""
+
+#: blocks/leistung/block.json
+msgctxt "block description"
+msgid "Eine Karte im Leistungen-Raster: Bild, Titel, kurzer Text und Link. Die ganze Karte ist anklickbar."
+msgstr ""
+
+#: blocks/leistung/block.json
+msgctxt "block keyword"
+msgid "leistung"
+msgstr ""
+
+#: blocks/leistung/block.json
+msgctxt "block keyword"
+msgid "karte"
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block title"
+msgid "Leistungen – Karten-Raster"
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block description"
+msgid "Raster aus Leistungskarten mit Bild, Titel, Text und Link. Karten lassen sich verschieben, kopieren und löschen."
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block keyword"
+msgid "leistungen"
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block keyword"
+msgid "karten"
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block keyword"
+msgid "services"
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block keyword"
+msgid "raster"
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block variation title"
+msgid "Leistungen – Karten-Raster"
+msgstr ""
+
+#: blocks/leistungen/block.json
+msgctxt "block variation description"
+msgid "Raster mit drei leeren Leistungskarten."
+msgstr ""
+
+#: blocks/zahlen/block.json
+msgctxt "block title"
+msgid "Zahlen und Fakten"
+msgstr ""
+
+#: blocks/zahlen/block.json
+msgctxt "block description"
+msgid "Leiste mit 2 bis 4 Vertrauens-Fakten (Wert und Beschriftung), z. B. „15+ Jahre Erfahrung“."
+msgstr ""
+
+#: blocks/zahlen/block.json
+msgctxt "block keyword"
+msgid "zahlen"
+msgstr ""
+
+#: blocks/zahlen/block.json
+msgctxt "block keyword"
+msgid "fakten"
+msgstr ""
+
+#: blocks/zahlen/block.json
+msgctxt "block keyword"
+msgid "vertrauen"
+msgstr ""
+
+#: blocks/zahlen/block.json
+msgctxt "block keyword"
+msgid "statistik"
+msgstr ""
+
+#: theme.json
+msgctxt "Style variation name"
+msgid "Basis"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Grund"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Fläche"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Linie"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Text gedämpft"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Primär"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Primär dunkel"
+msgstr ""
+
+#: theme.json
+#: styles/frisch.json
+#: styles/klar.json
+#: styles/warm.json
+msgctxt "Color name"
+msgid "Akzent"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Systemschrift"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Systemschrift rund"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Systemschrift Serif"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Klein"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Mittel"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Groß"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Sehr groß"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Riesig"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1 – winzig"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2 – sehr klein"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3 – klein"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4 – normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5 – mittel"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6 – groß"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "7 – sehr groß"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "8 – riesig"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Sanft"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Stark"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Seite ohne Titel (für Baukasten-Muster)"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Kopfbereich"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Fußbereich"
+msgstr ""
+
+#: styles/frisch.json
+msgctxt "Style variation name"
+msgid "Frisch"
+msgstr ""
+
+#: styles/klar.json
+msgctxt "Style variation name"
+msgid "Klar"
+msgstr ""
+
+#: styles/warm.json
+msgctxt "Style variation name"
+msgid "Warm"
+msgstr ""

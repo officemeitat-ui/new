@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "baukasten/bild-text",
+	"version": "1.0.0",
+	"title": "Bild und Text",
+	"category": "baukasten",
+	"icon": "align-pull-left",
+	"description": "Foto neben beliebigem Inhalt (Überschrift, Text, Liste, Knöpfe). Das Foto kann links oder rechts stehen und eine schräge Kante haben.",
+	"keywords": [ "bild", "text", "über uns", "medien" ],
+	"textdomain": "baukasten",
+	"attributes": {
+		"bildId": { "type": "number" },
+		"bildUrl": { "type": "string", "default": "" },
+		"bildAlt": { "type": "string", "default": "" },
+		"bildBreite": { "type": "number" },
+		"bildHoehe": { "type": "number" },
+		"bildSeite": { "type": "string", "enum": [ "links", "rechts" ], "default": "links" },
+		"schraeg": { "type": "boolean", "default": true },
+		"anker": { "type": "string", "default": "" },
+		"align": { "type": "string", "default": "wide" }
+	},
+	"variations": [
+		{
+			"name": "ueberschrift-text",
+			"title": "Bild und Text",
+			"description": "Foto mit Überschrift und Absatz daneben.",
+			"isDefault": true,
+			"scope": [ "inserter", "transform" ],
+			"innerBlocks": [ [ "core/heading", { "level": 2 } ], [ "core/paragraph" ] ]
+		}
+	],
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}
