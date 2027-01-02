@@ -127,8 +127,8 @@ try {
     ),
   )
   check('Ansicht „Zeiterfassung“: Zeile mit Person, Objekt, Kommen und Vermerk „Tablet“', /\d{2}:\d{2}/.test(row || '') && /Tablet/.test(row || ''), row || '(keine Zeile)')
-  const stored = Object.values(SP.json(`plaene/${today.slice(0, 4)}/${mondayOf(today)}.json`)?.stamps || {})
-  check('Stempelung in der Woche gespeichert (Person zugeordnet, Quelle Tablet)', !!(await O.waitFor(() => Object.values(SP.json(`plaene/${today.slice(0, 4)}/${mondayOf(today)}.json`)?.stamps || {}).some((s) => s.empId === person.emp && s.objectId === object.id && s.via === 'tablet'), 15000)), JSON.stringify(stored).slice(0, 200))
+  const stored = Object.values(SP.json(`plaene/${mondayOf(today).slice(0, 4)}/${mondayOf(today)}.json`)?.stamps || {})
+  check('Stempelung in der Woche gespeichert (Person zugeordnet, Quelle Tablet)', !!(await O.waitFor(() => Object.values(SP.json(`plaene/${mondayOf(today).slice(0, 4)}/${mondayOf(today)}.json`)?.stamps || {}).some((s) => s.empId === person.emp && s.objectId === object.id && s.via === 'tablet'), 15000)), JSON.stringify(stored).slice(0, 200))
   await O.act('portal-open')
   await O.page.waitForSelector('.modal [data-action="portal-page"][data-page="tablets"]')
   await O.page.click('.modal [data-action="portal-page"][data-page="tablets"]')

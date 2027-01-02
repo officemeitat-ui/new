@@ -151,12 +151,14 @@ function whatsapp_senden(array $w, string $an, array $werte, string $knopf): str
 //    den eigenen Tarif und braucht keine Registrierung. Statt des öffentlichen Servers geht ein eigener (server).
 //  - seven: der SMS-Dienst seven.io (Guthaben im Voraus): POST https://gateway.seven.io/api/sms mit dem Schlüssel im Kopf
 //    X-Api-Key und den Feldern to, from, text.
-// Einstellungen: privat/sms.json (Zugangsdaten nur dort, nie in SharePoint), gespeichert über wetter-alarm.php?aktion=sms.
+// Einstellungen: privat/sms.json (Zugangsdaten nur dort, nie in SharePoint), gespeichert über wetter-alarm.php?aktion=sms
+// (Schnee-Alarm) oder dienste.php?aktion=sms-einrichten (Einstellungen → Schnittstellen).
 // Für Tests: SMS_API ersetzt https://gateway.seven.io, SMS_GATE_API die Adresse des SMS-Gateways.
 
 const SMS_ANBIETER = ['handy' => 'eigenes Android-Handy (SMS Gateway)', 'seven' => 'seven.io (SMS-Dienst)'];
 const SMS_GATE_STANDARD = 'https://api.sms-gate.app/3rdparty/v1';
 const SMS_LAENGE = 306; // zwei verkettete SMS zu je 153 Zeichen
+const SMS_TAG = 100;      // höchstens so viele SMS am Tag (bei rund 8 Cent je SMS höchstens rund 8 Euro, eine lange SMS zählt doppelt)
 
 /** Zugangsdaten je Weg prüfen: Benutzername (ohne Doppelpunkt), Passwort, eigener Server (nur https), Schlüssel. */
 function sms_feld_gueltig(string $feld, $wert): bool
@@ -296,6 +298,153 @@ function sms_senden_handy(array $s, string $an, string $text): string
     $text = trim((string) ($antwort['message'] ?? $antwort['error'] ?? ''));
     $text = str_replace([(string) $s['passwort'], base64_encode($s['benutzer'] . ':' . $s['passwort'])], '…', mb_substr((string) preg_replace('/\s+/u', ' ', $text), 0, 160));
     return 'Antwort ' . $status . ($text !== '' ? ': ' . $text : '');
+}
+
+/** SMS mit der gemeinsamen Grenze je Tag (SMS_TAG); merkt sich das Guthaben, das der Dienst meldet. Liefert '' oder den Fehler. */
+function sms_gezaehlt(string $ordner, array $s, string $an, string $text, string $tag, int $jetzt): string
+{
+    $datei = $ordner . '/sms-zaehler.json';
+    $z = json_decode((string) @file_get_contents($datei), true);
+    $z = is_array($z) ? $z : [];
+    $n = ($z['tag'] ?? '') === $tag ? (int) ($z['anzahl'] ?? 0) : 0;
+    if ($n >= SMS_TAG) {
+        return 'Grenze von ' . SMS_TAG . ' SMS am Tag erreicht';
+    }
+    [$f, $guthaben] = sms_senden($s, $an, $text);
+    if ($f === '' || $guthaben !== null) {
+        @file_put_contents($datei, json_encode(['tag' => $tag, 'anzahl' => $n + ($f === '' ? 1 : 0), 'guthaben' => $guthaben ?? ($z['guthaben'] ?? null), 'stand' => $guthaben !== null ? $jetzt : ($z['stand'] ?? null)]), LOCK_EX);
+    }
+    return $f;
+}
+
+/** Stand des SMS-Zugangs für die App (nie Schlüssel oder Passwort): wetter-alarm.php?aktion=sms und dienste.php. */
+function sms_stand(string $ordner): array
+{
+    $s = sms_einstellungen($ordner);
+    if (!$s) {
+        return ['eingerichtet' => false, 'anbieter' => 'handy', 'anbieterName' => SMS_ANBIETER['handy'], 'anbieterListe' => SMS_ANBIETER];
+    }
+    $aus = ['eingerichtet' => true, 'anbieter' => $s['anbieter'], 'anbieterName' => SMS_ANBIETER[$s['anbieter']], 'gespeichert' => (int) ($s['gespeichert'] ?? 0), 'anbieterListe' => SMS_ANBIETER];
+    if ($s['anbieter'] === 'handy') {
+        return $aus + ['benutzer' => $s['benutzer'], 'server' => $s['server']];
+    }
+    $z = json_decode((string) @file_get_contents($ordner . '/sms-zaehler.json'), true);
+    return $aus + ['absender' => $s['absender'], 'schluesselEnde' => substr($s['schluessel'], -4), 'guthaben' => is_array($z) && is_numeric($z['guthaben'] ?? null) ? (float) $z['guthaben'] : null, 'guthabenStand' => is_array($z) ? ($z['stand'] ?? null) : null];
+}
+
+/**
+ * SMS-Zugang speichern oder entfernen ({ anbieter?, schluessel?, absender?, benutzer?, passwort?, server?, entfernen? };
+ * leere Felder bleiben, wie sie sind). Liefert [Status, Fehlertext]; [200, ''] = gespeichert.
+ */
+function sms_speichern(string $ordner, array $neu, int $jetzt): array
+{
+    $datei = $ordner . '/sms.json';
+    if (!empty($neu['entfernen'])) {
+        @unlink($datei);
+        @unlink($ordner . '/sms-zaehler.json');
+        return [200, ''];
+    }
+    $alt = json_decode((string) @file_get_contents($datei), true);
+    $alt = is_array($alt) ? $alt : [];
+    $anbieter = is_string($neu['anbieter'] ?? null) && $neu['anbieter'] !== '' ? $neu['anbieter'] : (string) ($alt['anbieter'] ?? 'handy');
+    if (!isset(SMS_ANBIETER[$anbieter])) {
+        return [400, 'Diesen Weg für SMS kennt die App nicht.'];
+    }
+    // anderer Weg: die Zugangsdaten des alten gelten nicht weiter
+    $s = ($alt['anbieter'] ?? '') === $anbieter ? $alt : [];
+    $s['anbieter'] = $anbieter;
+    $felder = $anbieter === 'seven'
+        ? ['schluessel' => 'Der Schlüssel sieht nicht richtig aus (20 bis 200 Zeichen, ohne Leerzeichen).']
+        : ['benutzer' => 'Der Benutzername steht in der App am Handy unter „Cloud Server“ (ohne Leerzeichen).', 'passwort' => 'Das Passwort steht in der App am Handy unter „Cloud Server“ (ohne Leerzeichen).', 'server' => 'Eigener Server: eine Adresse mit https://, sonst leer lassen.'];
+    foreach ($felder as $k => $text) {
+        if (!isset($neu[$k]) || ($neu[$k] === '' && $k !== 'server')) {
+            continue;
+        }
+        if (!sms_feld_gueltig($k, $neu[$k])) {
+            return [400, $text];
+        }
+        $s[$k] = $neu[$k];
+    }
+    if ($anbieter === 'seven' && isset($neu['absender'])) {
+        if (!is_string($neu['absender']) || mb_strlen($neu['absender']) > 40) {
+            return [400, 'Absender: ein Name mit höchstens 11 Buchstaben und Ziffern oder eine Nummer mit Ländervorwahl.'];
+        }
+        $s['absender'] = sms_absender($neu['absender']);
+    }
+    if ($anbieter === 'seven' && empty($s['schluessel'])) {
+        return [400, 'Den Schlüssel des SMS-Dienstes angeben.'];
+    }
+    if ($anbieter === 'handy' && (empty($s['benutzer']) || empty($s['passwort']))) {
+        return [400, 'Benutzername und Passwort aus der App am Handy angeben.'];
+    }
+    $s['gespeichert'] = $jetzt;
+    $s = array_intersect_key($s, array_flip($anbieter === 'seven' ? ['anbieter', 'schluessel', 'absender', 'gespeichert'] : ['anbieter', 'benutzer', 'passwort', 'server', 'gespeichert']));
+    if ((!is_dir($ordner) && !@mkdir($ordner, 0775, true)) || @file_put_contents($datei . '.neu', json_encode($s, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX) === false || !@rename($datei . '.neu', $datei)) {
+        return [500, 'Ordner privat/ ist am Webspace nicht beschreibbar'];
+    }
+    @chmod($datei, 0600);
+    return [200, ''];
+}
+
+// ---------------------------------------------------------------- Eigene Schnittstelle (api.php)
+//
+// Andere Programme (Homepage-Formular, Zeiterfassung, Buchhaltung …) lesen und schreiben mit einem eigenen Schlüssel über
+// api.php. Schlüssel legt dienste.php an (nur Vollzugriff), gespeichert wird nur ihr Hashwert (privat/api.json). Was gelesen
+// werden darf, überträgt die App als Kopie (privat/api/stand.json, nur Bereiche, die ein Schlüssel lesen darf); was ankommt,
+// wartet in privat/api/eingang/, bis das Büro es in der App übernimmt. Direkten Zugriff auf SharePoint hat api.php nicht.
+
+const API_LESEN = ['objekte', 'mitarbeitende', 'dienstplan', 'aufgaben'];
+const API_SCHREIBEN = ['anfragen', 'objekte', 'aufgaben'];
+const API_MAX_EINGANG = 500;
+
+/** Alle Rechte eines Schlüssels: „lesen.objekte“, „schreiben.anfragen“ … */
+function api_rechte(): array
+{
+    return array_merge(array_map(fn ($b) => 'lesen.' . $b, API_LESEN), array_map(fn ($b) => 'schreiben.' . $b, API_SCHREIBEN));
+}
+
+/** Gespeicherte Schlüssel: [{ id, name, hash, ende, rechte, aktiv, angelegt, von }]. */
+function api_schluessel(string $ordner): array
+{
+    $d = json_decode((string) @file_get_contents($ordner . '/api.json'), true);
+    return array_values(array_filter(is_array($d['schluessel'] ?? null) ? $d['schluessel'] : [], fn ($s) => is_array($s) && is_string($s['id'] ?? null) && is_string($s['hash'] ?? null)));
+}
+
+/** Datei mit Sperre lesen und ändern: $fn bekommt den Inhalt als Referenz. Ohne Schreibrecht: null. */
+function api_sperre(string $datei, callable $fn)
+{
+    if (!is_dir(dirname($datei)) && !@mkdir(dirname($datei), 0775, true) && !is_dir(dirname($datei))) {
+        return null;
+    }
+    $h = @fopen($datei, 'c+');
+    if (!$h) {
+        return null;
+    }
+    flock($h, LOCK_EX);
+    $d = json_decode((string) stream_get_contents($h), true);
+    $d = is_array($d) ? $d : [];
+    $res = $fn($d);
+    ftruncate($h, 0);
+    rewind($h);
+    fwrite($h, json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+    fflush($h);
+    flock($h, LOCK_UN);
+    fclose($h);
+    return $res;
+}
+
+/** Wartende Einträge, älteste zuerst. */
+function api_eingang(string $ordner): array
+{
+    $aus = [];
+    foreach (glob($ordner . '/api/eingang/*.json') ?: [] as $f) {
+        $d = json_decode((string) @file_get_contents($f), true);
+        if (is_array($d) && is_string($d['id'] ?? null)) {
+            $aus[] = $d;
+        }
+    }
+    usort($aus, fn ($a, $b) => strcmp((string) ($a['at'] ?? ''), (string) ($b['at'] ?? '')));
+    return $aus;
 }
 
 /**

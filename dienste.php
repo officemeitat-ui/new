@@ -25,10 +25,24 @@
 //   dienste.php?aktion=push                (POST) { an: [Push-Thema …], klick? } Push „Du wurdest im Chat erwähnt“ (ntfy,
 //                                                ohne Inhalt und ohne Namen) an höchstens 10 Themen; 200 am Tag; Server
 //                                                wie „Plan am Handy“ (privat/mitarbeiter.json → ntfy), sonst ntfy.sh
+// Einstellungen → Schnittstellen (alle nur Vollzugriff; Schlüssel kommen nie zurück, höchstens ihre letzten vier Zeichen):
+//   dienste.php?aktion=verbindungen        (GET)  Stand aller Anbindungen: KI, Google, OpenRouteService, SMS, WhatsApp, Webhooks,
+//                                                eigene Schnittstelle (api.php) mit Schlüsseln und Zahl der wartenden Einträge
+//   dienste.php?aktion=sms-einrichten      (POST) { anbieter?, schluessel?, absender?, benutzer?, passwort?, server?, entfernen? }
+//   dienste.php?aktion=sms-test            (POST) { an } Probe-SMS, höchstens 10 am Tag
+//   dienste.php?aktion=api-schluessel      (POST) { neu: { name, rechte } } → der Schlüssel kommt einmal ganz zurück, oder
+//                                                { aendern: { id, aktiv } } oder { loeschen: id }; höchstens 20 Schlüssel
+//   dienste.php?aktion=api-eingang         (GET)  wartende Einträge, welche Bereiche gelesen werden dürfen, Stand der Kopie
+//   dienste.php?aktion=api-erledigt        (POST) { ids: [{ id, stand: uebernommen|verworfen }] } Einträge am Webspace löschen
+//   dienste.php?aktion=api-stand           (POST) { kennung, daten: { objekte, mitarbeitende, dienstplan, aufgaben } } Kopie zum
+//                                                Lesen; gespeichert werden nur Bereiche, die ein aktiver Schlüssel lesen darf
 // Für Tests: DIENSTE_ORDNER, DIENSTE_CONFIG, DIENSTE_GRAPH_URL, DIENSTE_GRAPH_GRUPPEN_URL, DIENSTE_LOKAL=1 (erlaubt
 // http und 127.0.0.1 als Ziel einer Attrappe).
 
 declare(strict_types=1);
+
+require __DIR__ . '/wetter-lib.php';
+require __DIR__ . '/webspace-lib.php';
 
 // Fehler nie in die Antwort (Serverpfade, Stacktraces), nur ins Fehlerprotokoll des Webspace
 if (PHP_SAPI !== 'cli') {
@@ -46,6 +60,9 @@ const MAX_DATEN = 16384;
 const EREIGNIS_MUSTER = '/^[a-z0-9_.-]{1,60}$/';
 const THEMA_MUSTER = '/^[A-Za-z0-9_-]{6,64}$/';
 const MAX_PUSH_TAG = 200;
+const MAX_SMS_PROBEN_TAG = 10;
+const MAX_API_SCHLUESSEL = 20;
+const MAX_API_STAND = 4194304;
 
 header('Cache-Control: no-store');
 
@@ -386,16 +403,89 @@ function webhook_status(): array
     ];
 }
 
+// ---------------------------------------------------------------- Schnittstellen (Übersicht, eigene Schnittstelle)
+
+/** Stand der eigenen Schnittstelle: Schlüssel ohne Hashwert, zuletzt benutzt, wartende Einträge. */
+function api_status(): array
+{
+    $n = json_lesen(ordner() . '/api-nutzung.json');
+    return [
+        'schluessel' => array_map(fn ($s) => [
+            'id' => $s['id'],
+            'name' => (string) ($s['name'] ?? ''),
+            'ende' => (string) ($s['ende'] ?? ''),
+            'rechte' => array_values((array) ($s['rechte'] ?? [])),
+            'aktiv' => !empty($s['aktiv']),
+            'angelegt' => (string) ($s['angelegt'] ?? ''),
+            'zuletzt' => (string) ($n['zuletzt'][$s['id']] ?? ''),
+        ], api_schluessel(ordner())),
+        'wartend' => count(glob(ordner() . '/api/eingang/*.json') ?: []),
+        'kopie' => (string) (json_lesen(ordner() . '/api/stand.json')['at'] ?? ''),
+    ];
+}
+
+/** Bereiche, die mindestens ein aktiver Schlüssel lesen darf. */
+function api_lesbar(): array
+{
+    $aus = [];
+    foreach (api_schluessel(ordner()) as $s) {
+        foreach (empty($s['aktiv']) ? [] : (array) ($s['rechte'] ?? []) as $r) {
+            if (str_starts_with((string) $r, 'lesen.')) {
+                $aus[substr((string) $r, 6)] = true;
+            }
+        }
+    }
+    return array_values(array_filter(API_LESEN, fn ($b) => isset($aus[$b])));
+}
+
+/** Kopie auf die Bereiche kürzen, die noch gelesen werden dürfen; ohne solche Bereiche ganz löschen. */
+function api_stand_kuerzen(): void
+{
+    $datei = ordner() . '/api/stand.json';
+    $d = json_lesen($datei);
+    if (!$d) {
+        return;
+    }
+    $lesbar = api_lesbar();
+    if (!$lesbar) {
+        @unlink($datei);
+        return;
+    }
+    $d['daten'] = array_intersect_key((array) ($d['daten'] ?? []), array_flip($lesbar));
+    // Kennung leeren: die App überträgt beim nächsten Nachsehen neu
+    $d['kennung'] = '';
+    json_schreiben($datei, $d);
+}
+
+/** Alle Anbindungen auf einen Blick, ohne Schlüssel. */
+function verbindungen(): array
+{
+    $ki = json_lesen(ordner() . '/ki.json');
+    $r = json_lesen(ordner() . '/routing.json');
+    $ende = fn ($k) => is_string($k) && $k !== '' ? substr($k, -4) : '';
+    $w = whatsapp_einstellungen(ordner());
+    return [
+        'ki' => ['eingerichtet' => $ende($ki['schluessel'] ?? '') !== '', 'ende' => $ende($ki['schluessel'] ?? ''), 'aktiv' => ($ki['aktiv'] ?? true) !== false],
+        'google' => ['eingerichtet' => $ende($r['schluessel'] ?? '') !== '', 'ende' => $ende($r['schluessel'] ?? '')],
+        'ors' => ['eingerichtet' => $ende($r['ors']['schluessel'] ?? '') !== '', 'ende' => $ende($r['ors']['schluessel'] ?? '')],
+        'sms' => sms_stand(ordner()),
+        'whatsapp' => ['eingerichtet' => $w !== null, 'ende' => $w ? $ende($w['token']) : ''],
+        'webhooks' => ['ziele' => array_map(fn ($z) => ['id' => $z['id'], 'name' => $z['name'], 'url' => $z['url'], 'aktiv' => $z['aktiv']], webhook_status()['ziele'])],
+        'api' => api_status(),
+        'beschreibbar' => is_dir(ordner()) && is_writable(ordner()),
+    ];
+}
+
 // ---------------------------------------------------------------- Ablauf
 
 $cfg = app_config();
 $aktion = (string) ($_GET['aktion'] ?? '');
 $methode = $_SERVER['REQUEST_METHOD'] ?? 'GET';
-$erlaubt = ['fehler', 'fehler-liste', 'fehler-leeren', 'webhooks', 'webhooks-einrichten', 'webhook-senden', 'webhook-test', 'push'];
+$erlaubt = ['fehler', 'fehler-liste', 'fehler-leeren', 'webhooks', 'webhooks-einrichten', 'webhook-senden', 'webhook-test', 'push', 'verbindungen', 'sms-einrichten', 'sms-test', 'api-schluessel', 'api-eingang', 'api-erledigt', 'api-stand'];
 if (!in_array($aktion, $erlaubt, true)) {
     fehler(404, 'not_found_error', 'Unbekannte Aktion. Erlaubt: ' . implode(', ', $erlaubt) . '.');
 }
-if (!in_array($aktion, ['fehler-liste', 'webhooks'], true) && $methode !== 'POST') {
+if (!in_array($aktion, ['fehler-liste', 'webhooks', 'verbindungen', 'api-eingang'], true) && $methode !== 'POST') {
     fehler(405, 'invalid_request_error', 'POST erwartet.');
 }
 $person = person($cfg);
@@ -406,7 +496,7 @@ if ($person['rolle'] !== true) {
     fehler(403, 'permission_error', 'Nur für Personen mit einer Rolle in der App (Gruppe bzw. E-Mail in config.json → access).');
 }
 $voll = ist_vollzugriff($cfg, $person['upn']);
-if (in_array($aktion, ['fehler-liste', 'fehler-leeren', 'webhooks', 'webhooks-einrichten', 'webhook-test'], true) && !$voll) {
+if (in_array($aktion, ['fehler-liste', 'fehler-leeren', 'webhooks', 'webhooks-einrichten', 'webhook-test', 'verbindungen', 'sms-einrichten', 'sms-test', 'api-schluessel', 'api-eingang', 'api-erledigt', 'api-stand'], true) && !$voll) {
     fehler(403, 'permission_error', 'Nur mit Vollzugriff (Büro, IT).');
 }
 
@@ -507,6 +597,126 @@ if ($aktion === 'webhooks-einrichten') {
     }
     // das Geheimnis ganz nur beim Anlegen bzw. Erneuern (für den Empfänger, der die Signatur prüft)
     antwort(webhook_status() + ($neu ? ['geheimnis' => $geheimnis] : []));
+}
+
+if ($aktion === 'verbindungen') {
+    antwort(verbindungen());
+}
+
+if ($aktion === 'sms-einrichten') {
+    [$status, $text] = sms_speichern(ordner(), inhalt(8192), time());
+    if ($text !== '') {
+        fehler($status, $status >= 500 ? 'api_error' : 'invalid_request_error', $text);
+    }
+    antwort(verbindungen());
+}
+
+if ($aktion === 'sms-test') {
+    $an = (string) preg_replace('/\D/', '', (string) (inhalt(2048)['an'] ?? ''));
+    $s = sms_einstellungen(ordner());
+    if (!$s) {
+        fehler(409, 'invalid_request_error', 'SMS ist noch nicht eingerichtet.');
+    }
+    $frei = nutzung(function (array &$n) {
+        $n['smsProben'] = (int) ($n['smsProben'] ?? 0) + 1;
+        return $n['smsProben'] <= MAX_SMS_PROBEN_TAG;
+    });
+    if (!$frei) {
+        fehler(429, 'rate_limit_error', 'Für heute genug Proben (höchstens ' . MAX_SMS_PROBEN_TAG . ' am Tag).');
+    }
+    $f = sms_gezaehlt(ordner(), $s, $an, sms_text('Probe ' . marke()['app'] . ': SMS funktioniert.'), heute(), time());
+    if ($f !== '') {
+        fehler(502, 'api_error', $f);
+    }
+    antwort(['gesendet' => true] + verbindungen());
+}
+
+if ($aktion === 'api-schluessel') {
+    $d = inhalt(8192);
+    $klartext = '';
+    $problem = '';
+    $ok = api_sperre(ordner() . '/api.json', function (array &$a) use ($d, $person, &$klartext, &$problem) {
+        $liste = array_values(array_filter((array) ($a['schluessel'] ?? []), 'is_array'));
+        if (is_array($d['neu'] ?? null)) {
+            $name = text_kurz($d['neu']['name'] ?? '', 60);
+            $rechte = array_values(array_intersect(api_rechte(), array_map('strval', (array) ($d['neu']['rechte'] ?? []))));
+            if ($name === '') {
+                $problem = 'Bitte einen Namen eintragen, z. B. „Homepage“.';
+            } elseif (!$rechte) {
+                $problem = 'Bitte mindestens ein Recht anhaken.';
+            } elseif (count($liste) >= MAX_API_SCHLUESSEL) {
+                $problem = 'Höchstens ' . MAX_API_SCHLUESSEL . ' Schlüssel. Bitte zuerst einen löschen.';
+            } else {
+                $klartext = 'cln_' . bin2hex(random_bytes(20));
+                $liste[] = ['id' => bin2hex(random_bytes(4)), 'name' => $name, 'hash' => hash('sha256', $klartext), 'ende' => substr($klartext, -4), 'rechte' => $rechte, 'aktiv' => true, 'angelegt' => date('c'), 'von' => $person['upn']];
+            }
+        } elseif (is_array($d['aendern'] ?? null)) {
+            foreach ($liste as &$s) {
+                if (($s['id'] ?? '') === (string) ($d['aendern']['id'] ?? '')) {
+                    $s['aktiv'] = !empty($d['aendern']['aktiv']);
+                }
+            }
+            unset($s);
+        } elseif (is_string($d['loeschen'] ?? null)) {
+            $liste = array_values(array_filter($liste, fn ($s) => ($s['id'] ?? '') !== $d['loeschen']));
+        } else {
+            $problem = 'Nichts zu ändern.';
+        }
+        $a['schluessel'] = $liste;
+        return true;
+    });
+    if ($ok !== true) {
+        fehler(500, 'api_error', 'Ordner privat/ ist am Webspace nicht beschreibbar.');
+    }
+    if ($problem !== '') {
+        fehler(400, 'invalid_request_error', $problem);
+    }
+    @chmod(ordner() . '/api.json', 0600);
+    api_stand_kuerzen();
+    antwort(verbindungen() + ($klartext !== '' ? ['neuerSchluessel' => $klartext] : []));
+}
+
+if ($aktion === 'api-eingang') {
+    antwort(['eintraege' => array_slice(api_eingang(ordner()), 0, 200), 'wartend' => count(glob(ordner() . '/api/eingang/*.json') ?: []), 'lesbar' => api_lesbar(), 'kennung' => (string) (json_lesen(ordner() . '/api/stand.json')['kennung'] ?? '')]);
+}
+
+if ($aktion === 'api-erledigt') {
+    $fertig = [];
+    foreach (array_slice((array) (inhalt(65536)['ids'] ?? []), 0, 200) as $x) {
+        $id = (string) ($x['id'] ?? '');
+        if (preg_match('/^[a-f0-9]{24}$/', $id)) {
+            $fertig[$id] = ($x['stand'] ?? '') === 'verworfen' ? 'verworfen' : 'uebernommen';
+        }
+    }
+    // erst vermerken, dann löschen: schickt das andere Programm denselben Eintrag noch einmal, entsteht kein zweiter
+    $ok = api_sperre(ordner() . '/api/erledigt.json', function (array &$e) use ($fertig) {
+        foreach ($fertig as $id => $stand) {
+            $e[$id] = ['stand' => $stand, 'at' => date('c')];
+        }
+        $e = array_slice($e, -2000, null, true);
+        return true;
+    });
+    if ($ok !== true) {
+        fehler(500, 'api_error', 'Ordner privat/ ist am Webspace nicht beschreibbar.');
+    }
+    foreach (array_keys($fertig) as $id) {
+        @unlink(ordner() . '/api/eingang/' . $id . '.json');
+    }
+    antwort(['erledigt' => count($fertig), 'wartend' => count(glob(ordner() . '/api/eingang/*.json') ?: [])]);
+}
+
+if ($aktion === 'api-stand') {
+    $d = inhalt(MAX_API_STAND);
+    $lesbar = api_lesbar();
+    if (!$lesbar) {
+        @unlink(ordner() . '/api/stand.json');
+        antwort(['gespeichert' => []]);
+    }
+    $daten = array_map(fn ($l) => array_values(array_filter((array) $l, 'is_array')), array_intersect_key((array) ($d['daten'] ?? []), array_flip($lesbar)));
+    if (!json_schreiben(ordner() . '/api/stand.json', ['at' => date('c'), 'kennung' => substr((string) preg_replace('/[^a-z0-9-]/', '', (string) (is_string($d['kennung'] ?? null) ? $d['kennung'] : '')), 0, 60), 'daten' => $daten])) {
+        fehler(500, 'api_error', 'Ordner privat/ ist am Webspace nicht beschreibbar.');
+    }
+    antwort(['gespeichert' => array_keys($daten)]);
 }
 
 if ($aktion === 'push') {

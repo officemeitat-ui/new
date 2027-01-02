@@ -16,8 +16,9 @@ const errors = []
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
 const sent = []
 try {
-  const today = todayVienna()
-  const year = Number(today.slice(0, 4))
+  // feste Uhr im September: hochgerechnet wird erst, wenn 30 % des Jahres durch Ablesungen belegt sind
+  const year = Number(todayVienna().slice(0, 4))
+  const today = `${year}-09-16`
   const { createDemoData } = await import('../src/data/demo.js')
   const { splitData } = await import('../src/storage/data-service.js')
   const data = createDemoData(mondayOf(today))
@@ -27,7 +28,7 @@ try {
   data.material.settings.sustainability = { meters: [{ id: 'mw1', kind: 'water', label: 'Wasser Büro', number: 'W-4711', interval: 30, active: true, readings: [{ id: 'r1', date: `${year - 1}-12-31`, value: 100, by: 'Test' }, { id: 'r2', date: mid, value: 190, by: 'Test' }] }] }
   const SP = sharepoint({ access: { planners: ['office@cleanos.at'] } })
   SP.seed(splitData(data, []))
-  const O = await SP.open(browser, APP, { email: 'office@cleanos.at', name: 'Petra Leitner', errors, hash: '#nachhaltigkeit' })
+  const O = await SP.open(browser, APP, { email: 'office@cleanos.at', name: 'Petra Leitner', errors, hash: '#nachhaltigkeit', clock: `${today}T10:00:00+02:00` })
   await O.ctx.route(/\/ki\.php/, async (route) => {
     const req = route.request()
     if (/aktion=status/.test(req.url())) return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ aktiv: true, php: { postMax: 8e6 } }) })

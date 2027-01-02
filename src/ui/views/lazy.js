@@ -178,6 +178,27 @@ lazy(BUERO, {
   actions: 'xl-file xl-kind xl-drop xl-run xl-other import-open import-preview import-run',
 })
 
+// schnittstellen.js: Anbindungen (KI, Karten, SMS, WhatsApp), eigene Schnittstelle für andere Programme (api.php) mit Eingang. Kürzel ss-
+lazy(BUERO, {
+  views: [
+    {
+      id: 'schnittstellen',
+      order: 128,
+      label: 'Schnittstellen',
+      group: 'stamm',
+      module: 'verwaltung',
+      noWeek: true,
+      available: () => !app.access || !!app.access.all,
+      icon: '<path d="M9 3.5v4M15 3.5v4M6.5 7.5h11v4a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v3.5"/>',
+      text: 'KI, Karten, SMS und andere Programme verbinden',
+    },
+  ],
+  modals: 'ss-provider ss-sms ss-key ss-doc',
+  actions: `ss-goto ss-reload ss-copy ss-test ss-provider ss-provider-save ss-provider-del ss-sms ss-sms-way ss-sms-save ss-sms-test ss-sms-del
+    ss-key-new ss-key-save ss-doc ss-key-toggle ss-key-del ss-take ss-drop`,
+  todo: ['schnittstellen'],
+})
+
 // sites.js mit objekt-blatt.js (Objektliste und Objektblatt, Kürzel ob-) und google-karte.js
 lazy(BUERO, {
   views: [{ id: 'sites', order: 90, label: 'Objekte & Leistungen', group: 'stamm', module: 'verwaltung' }],

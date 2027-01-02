@@ -14,7 +14,7 @@ const hasPhp = (() => {
     return false
   }
 })()
-const SEITEN = ['ki.php', 'routing.php', 'dienste.php', 'kunden.php', 'mattentour.php', 'mein-plan.php', 'wetter.php', 'wetter-alarm.php', 'system.php']
+const SEITEN = ['ki.php', 'routing.php', 'dienste.php', 'api.php', 'kunden.php', 'mattentour.php', 'mein-plan.php', 'wetter.php', 'wetter-alarm.php', 'system.php']
 
 test('ki.php, routing.php und dienste.php: Gastkonten (B2B) laut Graph abgewiesen, außer allowGuests (wie die App)', () => {
   for (const f of ['ki.php', 'routing.php', 'dienste.php']) {

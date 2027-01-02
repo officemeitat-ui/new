@@ -338,6 +338,40 @@ Zwischen zwei Einsätzen am selben Tag rechnet die App eine Fahrt (zählt als Ar
 
 **Excel-Import** (`src/ui/views/excel-import.js`): nur unter *Einstellungen*, für den Umstieg. Datei wählen (.xlsx, .csv), die App findet Blatt, Überschrift und Spalten und zeigt eine Vorschau. Andere Listen (Abwesenheiten, Schlüssel, Geräte …) öffnen mit der Datei den Dialog ihres Bereichs.
 
+**Schnittstellen** (`src/ui/views/schnittstellen.js`, Logik `src/core/schnittstellen.js`): *Einstellungen → Schnittstellen*, nur Vollzugriff. Eine Seite für alles, was verbunden werden kann:
+
+| Verbindung | Wofür | Schlüssel |
+|---|---|---|
+| Microsoft 365 | Anmeldung, Daten, E-Mail, Kalender | bei der Einrichtung (config.json) |
+| KI (Claude) | Cleo, Dienstplan, Belege | `privat/ki.json` |
+| Google Maps, OpenRouteService | Adresse beim Objekt finden, Fahrzeiten | `privat/routing.json` |
+| SMS | Schnee-Alarm, Probe-SMS | `privat/sms.json` |
+| WhatsApp (Meta) | Schnee-Alarm | `privat/whatsapp.json` |
+| Webhooks | die App meldet Ereignisse | `privat/webhooks.json` |
+| Eigene Schnittstelle (`api.php`) | andere Programme lesen und schicken | `privat/api.json` (nur Hashwerte) |
+
+Bank (camt.053, SEPA), Lohnverrechnung (BMD, RZL), Steuerberatung und E-Rechnung (ebInterface) gehen als Datei. Die Seite zeigt je Verbindung den Stand; „Testen“ fragt den Dienst wirklich an. Ist Google oder OpenRouteService eingerichtet, sucht auch das Objektblatt Adressen darüber, sonst über OpenStreetMap.
+
+**Eigene Schnittstelle** (`api.php`, Verwaltung in `dienste.php`): Adresse `https://<App>/api.php/v1/…` (ohne PATH_INFO: `api.php?pfad=…`), Kopf `X-Api-Key` (oder `Authorization: Bearer`).
+
+| Anfrage | Ergebnis |
+|---|---|
+| `GET v1` | Name und Rechte des Schlüssels, Zeit der Kopie |
+| `GET v1/objekte` | Name, Kürzel, Adresse, Region, Koordinaten, Ansprechperson (Name), Leistungen |
+| `GET v1/mitarbeitende` | Name, Personalnummer, Wochenstunden |
+| `GET v1/dienstplan?von=&bis=` | Einsätze der letzten Woche bis fünf Wochen voraus, mit Personen und `veroeffentlicht` |
+| `GET v1/aufgaben` | offene Aufgaben |
+| `POST v1/anfragen` | `name` (Pflicht), `kontakt`, `telefon`, `email`, `strasse`, `plz`, `ort`, `text`, `fremdId` → Vertrieb |
+| `POST v1/objekte` | `name` (Pflicht), `adresse`, `kontakt`, `telefon`, `email`, `anweisungen` (liest auch das Team), `fremdId` → Objektliste |
+| `POST v1/aufgaben` | `titel` (Pflicht), `notiz`, `faellig` (JJJJ-MM-TT), `dringend`, `objektId`, `fremdId` → Aufgaben |
+| `GET v1/eingang/<id>` | `wartet`, `uebernommen` oder `verworfen` |
+
+- **Kein Zugriff auf SharePoint:** `api.php` liest nur die Kopie `privat/api/stand.json`. Die App überträgt sie kurz nach dem Start und alle zehn Minuten, wenn sich etwas geändert hat und jemand mit Vollzugriff sie offen hat. Die Kopie enthält nur Bereiche, die ein aktiver Schlüssel lesen darf; ohne solchen Schlüssel wird sie gelöscht.
+- **Nichts ändert sich von selbst:** Was ankommt, wartet in `privat/api/eingang/` (höchstens 500) und steht in der App im Eingang und in „Zu erledigen“. Übernommen wird mit einem Klick, mit fester Kennung, damit nichts doppelt entsteht. Dieselbe `fremdId` ergibt auch nach dem Übernehmen keinen zweiten Eintrag.
+- **Grenzen:** je Schlüssel 5000 Lese- und 300 Schreibanfragen am Tag, 32 KB je Anfrage; nach 20 falschen Schlüsseln ist die Adresse eine Stunde gesperrt. Kein CORS: Der Aufruf kommt von einem Server, nie aus dem Browser eines Besuchers.
+- **Nie enthalten:** Löhne, Abwesenheiten, Geburtsdaten, Zutrittscodes, Preise, Rechnungen.
+- Im Testbetrieb und für Mandanten in einem anderen Ordner gesperrt (`core/testbetrieb.js`). Prüfung: `pruefung/schnittstellen_app.mjs`.
+
 **Google Maps** (`src/ui/google-karte.js`): eingebettete Karte ohne Schlüssel im Objektblatt, in der Objektakte und im Lageplan. Beim Anzeigen geht die Adresse des Objekts an Google (`frame-src` in `staticwebapp.config.json`, für den Webspace in `.htaccess`). Gezeichnet wird auf dem Luftbild von basemap.at.
 
 **Koordinaten:** Zur Adresse im Objekt sucht die App die Koordinaten bei OpenStreetMap. Unter *Regeln & Feiertage → Fahrzeiten* sucht „Fehlende suchen (OpenStreetMap)“ alle Objekte ohne Koordinaten nacheinander (eine Anfrage je Sekunde, wie OpenStreetMap es verlangt). „Schätzen“ zeigt für zwei Objekte die Kilometer und Minuten; „Hinzufügen“ trägt den Wert fest ein, z. B. wenn er korrigiert werden soll. Geschwindigkeit und Zuschlag sind einstellbar, die Schätzung lässt sich abschalten.

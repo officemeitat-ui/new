@@ -2,7 +2,7 @@
 
 Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselben Texte stehen in der App unter **Anleitung** (Menü ganz oben); Cleo, das Maskottchen unten rechts, beantwortet Fragen dazu direkt – auch ohne Internet. Was eine Rolle nicht sehen darf, zeigt die App ihr nicht an.
 
-*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 498 Themen, 45 Begriffe.*
+*Erzeugt aus `src/help/topics.js` mit `npm run anleitung` · 500 Themen, 45 Begriffe.*
 
 ## Inhalt
 
@@ -12,7 +12,7 @@ Alle Funktionen der Cleanos App, kurz erklärt und Schritt für Schritt. Dieselb
 - [Objekte & Kunden](#objekte-kunden) (138)
 - [Material & Fuhrpark](#material-fuhrpark) (30)
 - [Finanzen](#finanzen) (91)
-- [Verwaltung](#verwaltung) (86)
+- [Verwaltung](#verwaltung) (88)
 - [Bedienung & Allgemeines](#bedienung-allgemeines) (45)
 - [Begriffe](#begriffe)
 
@@ -5162,6 +5162,38 @@ Programmfehler der App merkt sich jedes Gerät und meldet sie jede Minute an den
 
 > Tipp: E-Mail-Adressen und lange Ziffern (IBAN, SV-Nummer) werden unkenntlich gemacht.
 > Tipp: Am Webspace nach 6 Monaten gelöscht.
+
+*Vollzugriff*
+
+### Schnittstellen: Dienste verbinden und testen
+
+*In der App: Schnittstellen*
+
+Unter „Einstellungen“ → „Schnittstellen“ steht, was verbunden ist: KI, Google Maps, OpenRouteService, SMS und WhatsApp. „Verbinden“ öffnet eine kurze Anleitung mit dem Feld für den Schlüssel, „Testen“ prüft ihn sofort. Schlüssel liegen nur am Webspace und werden nie wieder angezeigt.
+
+1. „Einstellungen“ → „Schnittstellen“ öffnen.
+2. Beim Dienst „Verbinden“ klicken.
+3. Den Schlüssel einfügen und speichern.
+4. Mit „Testen“ prüfen.
+
+> Tipp: Die Google-Karte beim Objekt geht ohne Schlüssel. Mit Schlüssel findet die App Adressen genauer und rechnet echte Fahrzeiten.
+> Tipp: Bank, Lohnverrechnung, Steuerberatung und E-Rechnung gehen als Datei, ohne Schlüssel.
+
+*Vollzugriff*
+
+### Anderes Programm verbinden (eigene API)
+
+*In der App: Schnittstellen*
+
+Jedes Programm bekommt einen eigenen Schlüssel und darf nur, was du anhakst: Objekte, Mitarbeitende, Dienstplan und Aufgaben lesen, Anfragen, Objekte und Aufgaben schicken. Was ankommt, wartet im Eingang und in „Zu erledigen“, bis du „Übernehmen“ klickst.
+
+1. „Einstellungen“ → „Schnittstellen“ → „Programm verbinden“.
+2. Namen eintragen und anhaken, was es darf.
+3. Den Schlüssel kopieren und im anderen Programm eintragen.
+
+> Tipp: Der Schlüssel ist nur einmal sichtbar. Verloren? Neuen anlegen, alten löschen.
+> Tipp: Löhne, Krankenstände, Zutrittscodes und Rechnungen gibt die Schnittstelle nie heraus.
+> Tipp: Nie in den sichtbaren Teil einer Homepage schreiben.
 
 *Vollzugriff*
 

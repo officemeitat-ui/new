@@ -484,6 +484,8 @@ const DYNAMISCH = [
   { file: 'src/ui/app.js', kind: 'ACTIONS[…]', expr: 'e.target.dataset.input', why: 'Tippen: Name aus data-input', props: true },
   { file: 'src/ui/context.js', kind: 'ACTIONS[…]', expr: 'name', why: 'Registrierung (registerActions, registerLazy)', props: true },
   { file: 'src/ui/views/objektordner.js', kind: 'data-action', expr: '${esc(i.action)}', why: 'Objektakte „Was fehlt noch?“: action aus akteChecklist (core/objekt-akte.js)', names: ['obj-edit', 'ok-contacts', 'ok-access', 'task-edit', 'nf-guide', 'lp-open', 'sb-edit'] },
+  { file: 'src/ui/views/schnittstellen.js', kind: 'data-action', expr: '${action}', why: 'Schnittstellen: btn(name, …)', helper: { fn: 'btn', arg: 0, in: ['src/ui/views/schnittstellen.js'], props: ['action', 'f.action'] } },
+  { file: 'src/ui/views/schnittstellen.js', kind: 'data-action', expr: '${action}', why: 'Schnittstellen: connect(stand, name, …)', helper: { fn: 'connect', arg: 1, in: ['src/ui/views/schnittstellen.js'] } },
   { file: 'src/ui/context.js', kind: 'data-action', expr: '${esc(button.action)}', why: 'Zusatzknopf der Meldung (toast): Name vom Aufrufer', names: ['tlw-all'] },
   { file: 'src/ui/context.js', kind: 'ACTIONS[…]', expr: 'name', why: 'ensureAction(name): Modul laden, dann aufrufen', helper: { fn: 'ensureAction', arg: 0, in: ALL, props: ['name', 'a.action', 'ref.action'] } },
   { file: 'src/ui/context.js', kind: 'ACTIONS[…]', expr: 'name', why: 'Posteingang: run(name, …) über ensureAction', helper: { fn: 'run', arg: 0, in: ['src/ui/views/posteingang.js'] } },

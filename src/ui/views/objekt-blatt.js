@@ -21,6 +21,7 @@ import { geocodeChoices } from '../geocode.js'
 import { googleMap } from '../google-karte.js'
 import { importUndoBanner } from '../import-undo.js'
 import { areasSummary, lageplanButton } from '../lageplan.js'
+import { webGeocode } from '../matten-routing.js'
 import { esc, ICON, options, rhythmText, uid } from '../shared.js'
 import { weatherEnabled, weatherRules } from '../weather.js'
 import { regionFilter } from './objects.js'
@@ -423,7 +424,8 @@ async function setAddress(id, raw) {
   if (!text) return
   let hits = []
   try {
-    hits = await geocodeChoices(text)
+    // Google bzw. OpenRouteService, wenn unter „Schnittstellen“ eingerichtet, sonst OpenStreetMap
+    hits = (await webGeocode(text)) || (await geocodeChoices(text))
     if (!hits.length) st.geo[id] = 'Diese Adresse kennt die Kartensuche nicht. Bitte Straße, Hausnummer und Ort prüfen.'
   } catch {
     // ohne Netz oder Suchdienst: Google Maps zeigt die Adresse trotzdem, nur die Fahrzeit bleibt geschätzt

@@ -35,9 +35,10 @@ export function testRule(url, method = 'GET', origin = 'https://app.example') {
   const portal = portalBlock(url, m, origin, TEST_TEXT)
   if (portal) return portal
   if (/(^|\/)dienste\.php$/.test(u.pathname)) {
+    if (aktion === 'sms-test') return { art: 'sms', status: 503, body: { type: 'error', error: { type: 'testbetrieb', message: 'SMS nicht gesendet (Testbetrieb).' } }, text: 'SMS nicht gesendet (Testbetrieb).' }
     if (aktion === 'webhook-senden') return { art: 'webhook', status: 200, body: { gesendet: 0, ziele: 0, testbetrieb: true }, text: 'Webhook nicht gesendet (Testbetrieb).' }
     if (aktion === 'push') return { art: 'push', status: 200, body: { gesendet: 0, testbetrieb: true }, text: 'Push nicht gesendet (Testbetrieb).' }
-    if (['webhooks-einrichten', 'webhook-test', 'fehler-leeren'].includes(aktion)) return { art: 'webspace', status: 503, body: { type: 'error', error: { type: 'testbetrieb', message: TEST_TEXT } }, text: TEST_TEXT }
+    if (['webhooks-einrichten', 'webhook-test', 'fehler-leeren', 'sms-einrichten'].includes(aktion)) return { art: 'webspace', status: 503, body: { type: 'error', error: { type: 'testbetrieb', message: TEST_TEXT } }, text: TEST_TEXT }
   }
   return null
 }
@@ -54,8 +55,11 @@ export function portalBlock(url, method = 'GET', origin = 'https://app.example',
   } catch {
     return null
   }
-  if (u.origin !== new URL(origin).origin || !PORTALE.test(u.pathname)) return null
-  if ((u.searchParams.get('aktion') || '') === 'status' && String(method || 'GET').toUpperCase() === 'GET') return null
+  const aktion = u.searchParams.get('aktion') || ''
+  // die eigene Schnittstelle (api.php) gibt es je Installation einmal: Schlüssel, Eingang und Kopie nur im echten Betrieb
+  const api = /(^|\/)dienste\.php$/.test(u.pathname) && aktion.startsWith('api-')
+  if (u.origin !== new URL(origin).origin || (!api && !PORTALE.test(u.pathname))) return null
+  if (aktion === 'status' && String(method || 'GET').toUpperCase() === 'GET') return null
   return { art: 'webspace', status: 503, body: { type: 'error', error: { type: 'gesperrt', message: text }, fehler: text, message: text }, text }
 }
 

@@ -45,12 +45,15 @@ test('Server: Schlüssel nur im Kopf der Anfrage an den Dienst, nie in einer Ant
   assert.deepEqual(Object.keys(SMS_PROVIDERS), [...lib.match(/const SMS_ANBIETER = \[([^\]]+)\]/)[1].matchAll(/'(\w+)' =>/g)].map((m) => m[1]), 'App und Webspace kennen dieselben Dienste')
   assert.match(lib, /\['X-Api-Key: ' \. \$s\['schluessel'\], 'Content-Type: application\/x-www-form-urlencoded'\]/)
   assert.match(lib, /str_replace\(\(string\) \$s\['schluessel'\], '…', \$text\)/)
-  const stand = alarm.slice(alarm.indexOf('$stand_sms = function'), alarm.indexOf("if ($aktion === 'sms-test')"))
+  const stand = lib.slice(lib.indexOf('function sms_stand('), lib.indexOf('function sms_speichern('))
   assert.ok(stand.includes("'schluesselEnde' => substr($s['schluessel'], -4)") && !/'schluessel' =>/.test(stand), 'der Stand nennt nur die letzten vier Zeichen')
   assert.ok(alarm.indexOf("ausgabe(403, ['fehler' => 'Schlüssel fehlt oder falsch'])") < alarm.indexOf("if ($aktion === 'sms' || $aktion === 'sms-test')"), 'erst nach der Schlüssel-Prüfung erreichbar')
-  assert.equal(Number(alarm.match(/const SMS_TAG = (\d+);/)[1]), 100)
+  assert.equal(Number(lib.match(/const SMS_TAG = (\d+);/)[1]), 100)
   assert.match(alarm, /count\(\$stand\['smsProben'\]\) >= 10/)
   assert.equal(Number(lib.match(/const SMS_LAENGE = (\d+);/)[1]), 306, 'höchstens zwei verkettete SMS')
+  // Schnee-Alarm und Einstellungen → Schnittstellen: dieselben Funktionen, dieselbe Grenze je Tag
+  const dienste = read('dienste.php')
+  for (const s of [alarm, dienste]) assert.ok(s.includes('sms_speichern(ordner()') && s.includes('sms_stand(ordner())') && s.includes('sms_gezaehlt(ordner()'))
   // zuerst bekommen alle ihren Push (und die E-Mail), dann SMS, dann WhatsApp
   const senden = alarm.slice(alarm.indexOf('function alarm_senden('), alarm.indexOf('// ---------------------------------------------------------------- Prüfen (Cronjob)'))
   const pos = ['benachrichtigen($e, $p, $titel, $text, $token, false)', 'sms_person($e, $p, $titel, $text, $codes[$i])', 'whatsapp_person($p, $titel, $text, $codes[$i])'].map((x) => senden.indexOf(x))

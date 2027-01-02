@@ -347,6 +347,14 @@ function newCase() {
   return { id: uid('vf'), no: nextCaseNo(D().cases, t.slice(0, 4)), stage: 'anfrage', requestDate: t, source: 'telefon', customerId: '', lead: {}, site: {}, title: '', monthly: '', next: { text: 'Besichtigung vereinbaren', date: workdayAfter(t, 1) }, owner: app.user?.name || '', visit: { rooms: [], photos: [] }, history: [] }
 }
 
+/** Anfrage von einem anderen Programm (views/schnittstellen.js) als Fall anlegen; gibt es die Kennung schon, bleibt der Fall. */
+export function addLead(fields) {
+  const have = D().cases.find((c) => c.id === fields.id)
+  if (have) return have
+  const at = nowIso()
+  return putCase({ ...newCase(), ...fields, createdAt: at, createdBy: user(), history: [{ at, by: user(), stage: 'anfrage', text: `Anfrage angelegt (${sourceLabel(fields.source) || 'Schnittstelle'})` }] })
+}
+
 const ownerList = () => [...new Set([app.user?.name, ...D().cases.map((c) => c.owner)].filter(Boolean))]
 const datalist = (id, values) => `<datalist id="${id}">${values.map((v) => `<option value="${esc(v)}"></option>`).join('')}</datalist>`
 const problemList = (list) => (list.length ? `<ul class="fak-problems" role="alert">${list.map((p) => `<li class="${p.level === 'error' ? 'err-text' : p.level === 'warn' || p.level === 'warning' ? 'warn-text' : 'muted'}">${esc(p.text)}</li>`).join('')}</ul>` : '')

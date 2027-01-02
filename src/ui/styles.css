@@ -4085,6 +4085,34 @@ a[href^='tel:']:not(.btn):not(.pill):hover, a[href^='tel:']:not(.btn):not(.pill)
 .xl-others { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .xl-others li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 12px; }
 .xl-others li > span { display: grid; }
+/* Schnittstellen: je Zeile Name und Zweck, Stand, Knöpfe */
+.ss-list { margin: 0; padding: 0; list-style: none; }
+.ss-list > li + li, .ss-list + .ss-list { border-top: 1px solid var(--line); }
+.ss-row { display: grid; grid-template-columns: minmax(0, 1fr) 11rem 18rem; align-items: center; gap: 8px 16px; padding: 12px 0; }
+.ss-inbox .ss-row { grid-template-columns: minmax(0, 1fr) auto; }
+.ss-what { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.ss-text { white-space: pre-line; padding-left: 10px; border-left: 3px solid var(--line-strong); }
+.ss-do { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+.ss-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+main > section.card:has(.ss-list) { margin: 12px 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--card-shadow); }
+section.card:has(.ss-list) h3 { margin: 0 0 4px; }
+main > section.card.ss-inbox { border-color: var(--accent); }
+.ss-steps { margin: 0 0 14px; padding-left: 1.3em; }
+.ss-steps li { margin: 4px 0; }
+.ss-rights { margin: 14px 0 0; padding: 0; border: 0; display: grid; gap: 8px; }
+.ss-rights legend { padding: 0; margin-bottom: 6px; font-weight: 600; }
+.ss-copy { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 10px 0 16px; padding: 12px 14px; background: var(--accent-soft); border-radius: 10px; }
+.ss-copy code { flex: 1 1 16rem; min-width: 0; overflow-wrap: anywhere; font-size: 1rem; }
+.ss-how { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; margin: 8px 0 14px; }
+.ss-how dt { color: var(--muted); }
+.ss-how dd { margin: 0; overflow-wrap: anywhere; }
+.ss-ex { margin: 12px 0; }
+.ss-ex pre { margin: 6px 0 0; padding: 10px 12px; max-width: 100%; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 0.85rem; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+.ss-probe { display: flex; flex-wrap: wrap; align-items: end; gap: 8px 12px; margin-top: 12px; }
+@media (max-width: 760px) {
+  .ss-row, .ss-inbox .ss-row { grid-template-columns: auto minmax(0, 1fr); }
+  .ss-what, .ss-inbox .ss-do { grid-column: 1 / -1; }
+}
 
 @media (max-width: 1100px) {
   .ob-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }

@@ -470,7 +470,7 @@ function google_fehler(int $code, ?array $j, string $err, string $api, string $s
     $gruende = gruende($j);
     $hat = fn (string $g) => in_array($g, $gruende, true);
     if ($hat('API_KEY_INVALID') || $hat('API_KEY_EXPIRED') || $status === 'REQUEST_DENIED' && preg_match('/key/i', (string) ($j['error_message'] ?? ''))) {
-        $text = 'Google lehnt den API-Schlüssel ab (ungültig oder gelöscht): im Google-Cloud-Konto einen gültigen Schlüssel erstellen und im Dialog „Routing“ eintragen.';
+        $text = 'Google lehnt den API-Schlüssel ab (ungültig oder gelöscht): im Google-Cloud-Konto einen gültigen Schlüssel erstellen und in der App eintragen (Einstellungen → Schnittstellen).';
     } elseif ($hat('SERVICE_DISABLED') || $hat('API_DISABLED')) {
         $text = "Google: Die $api ist im Google-Cloud-Projekt nicht aktiviert (APIs und Dienste → Bibliothek).";
     } elseif ($hat('BILLING_DISABLED')) {

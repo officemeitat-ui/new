@@ -44,7 +44,8 @@ try {
   await O.page.waitForSelector('.modal [data-action="sch-file-open"]', { timeout: 15000 })
   check('Eingaben bleiben nach dem Foto', (await O.page.inputValue('#sch-title')) === 'Parkett verfärbt')
   await O.page.click('.modal [data-action="sch-save"]')
-  const year = today.slice(0, 4)
+  // Nummer und Auswertung gehören zum Jahr des Schadens (Anfang Jänner das Vorjahr)
+  const year = addDays(today, -5).slice(0, 4)
   check('Gespeichert mit Nummer', !!(await O.toastWait(new RegExp(`Schadensfall SCH-${year}-001 gespeichert`))))
   const c1 = await O.waitFor(() => cases()[0], 15000)
   check('In schaeden.json: Angaben, Foto, Stand gemeldet', !!c1 && c1.objectId === obj && c1.estimate === 1800 && c1.photos.length === 1 && c1.status === 'gemeldet' && c1.insurance.deductible === 300, JSON.stringify(c1).slice(0, 400))
@@ -83,6 +84,11 @@ try {
   await O.closeModals()
 
   // ------------------------------------------------ 4. Auswertung, Handy, Buchhaltung
+  const pickYear = async (X) => {
+    await X.page.selectOption('#sch-year', year)
+    await wait(300)
+  }
+  await pickYear(O)
   await O.page.click('main [data-action="sch-status"][data-v="alle"]')
   await wait(300)
   check('Auswertung: Kosten und eigener Anteil', /eigener Anteil\s*€\s*300/.test((await O.text('main .impact-stats')).replace(/\s/g, ' ')), await O.text('main .impact-stats'))
@@ -92,6 +98,7 @@ try {
   const B = await SP.open(browser, APP, { email: 'bh@cleanos.at', name: 'Berta Buch', errors, hash: '#schaeden' })
   await B.page.waitForSelector('main .impact-stats', { timeout: 30000 })
   await B.page.click('main [data-action="sch-status"][data-v="alle"]')
+  await pickYear(B)
   await wait(300)
   check('Buchhaltung: liest, ohne Erfassen', /Parkett verfärbt/.test(await B.text('main')) && !(await B.page.$('main .section-head [data-action="sch-open"]')))
 } catch (err) {

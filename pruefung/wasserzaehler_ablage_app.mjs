@@ -15,9 +15,10 @@ await wait(800)
 const browser = await chromium.launch()
 const errors = []
 const BASIS = 'Wasserzähler - Ablesung'
-const liste = () => ({ id: 'L-musterort-2026', art: 'wasserablesung', schema: 1, version: '1.15', ort: 'Musterort', auftragsnummer: '', jahr: '2026', verteiler: '', stellen: [{ id: 'S-1', objektNr: '900001', anschrift: 'Musterweg 1', zaehlerNr: 'X1000' }], runden: { Q1: { datum: '', ableser: '', bemerkung: '', status: 'offen', werte: {} }, Q2: { datum: '', ableser: '', bemerkung: '', status: 'offen', werte: {} }, Q3: { datum: '', ableser: '', bemerkung: '', status: 'offen', werte: {} }, Q4: { datum: '2026-12-10', ableser: 'Test', bemerkung: '', status: 'offen', werte: { 'S-1': { stand: '123', grund: '', bem: '', fotos: [], tausch: null, zeit: '2026-12-10T08:00:00.000Z' } } } }, aktiv: 'Q4', geaendert: new Date().toISOString() })
+const JAHR = new Date().getFullYear()
+const liste = (jahr = JAHR) => ({ id: `L-musterort-${jahr}`, art: 'wasserablesung', schema: 1, version: '1.15', ort: 'Musterort', auftragsnummer: '', jahr: String(jahr), verteiler: '', stellen: [{ id: 'S-1', objektNr: '900001', anschrift: 'Musterweg 1', zaehlerNr: 'X1000' }], runden: { Q1: { datum: '', ableser: '', bemerkung: '', status: 'offen', werte: {} }, Q2: { datum: '', ableser: '', bemerkung: '', status: 'offen', werte: {} }, Q3: { datum: '', ableser: '', bemerkung: '', status: 'offen', werte: {} }, Q4: { datum: `${jahr}-12-10`, ableser: 'Test', bemerkung: '', status: 'offen', werte: { 'S-1': { stand: '123', grund: '', bem: '', fotos: [], tausch: null, zeit: `${jahr}-12-10T08:00:00.000Z` } } } }, aktiv: 'Q4', geaendert: new Date().toISOString() })
 
-async function open({ deny, revier }) {
+async function open({ deny, revier, jahr }) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
   const state = { deny, puts: [] }
   await ctx.route(/login\.microsoftonline\.com\/.*\/token/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ access_token: 'AT', refresh_token: 'RT', expires_in: 3600, token_type: 'Bearer' }) }))
@@ -52,7 +53,7 @@ async function open({ deny, revier }) {
     localStorage.setItem('cleanos.wasser.graph.tok', JSON.stringify({ refresh: 'R0' }))
     localStorage.setItem('cleanos.wasserablesung.v1', JSON.stringify({ listen: [l], version: '1.15' }))
     if (seit) localStorage.setItem('cleanos.wasser.wartetseit', seit)
-  }, [liste(), revier ? '' : new Date(Date.now() - 20 * 60000).toISOString()])
+  }, [liste(jahr), revier ? '' : new Date(Date.now() - 20 * 60000).toISOString()])
   const page = await ctx.newPage()
   page.on('pageerror', (e) => errors.push(`Ausnahme: ${e.message}`))
   page.on('dialog', (d) => d.dismiss().catch(() => {}))
@@ -86,7 +87,7 @@ try {
     Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true })
     document.dispatchEvent(new Event('visibilitychange'))
   })
-  const hoch = await until(async () => A.state.puts.slice(vorher).some((x) => /Ablesung_Musterort_2026\.json$/.test(x.path)), 15000)
+  const hoch = await until(async () => A.state.puts.slice(vorher).some((x) => x.path.endsWith(`Ablesung_Musterort_${JAHR}.json`)), 15000)
   check('App verlassen: Liste sofort hochgeladen', hoch, JSON.stringify(A.state.puts.slice(vorher).map((x) => x.path)))
   await A.page.evaluate(() => {
     Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true })
@@ -112,6 +113,18 @@ try {
   await wait(1500)
   check('neue leere Liste nicht im Speicher abgelegt', await B.page.evaluate(() => JSON.parse(localStorage.getItem('cleanos.wasserablesung.v1')).listen.length === 1))
   await B.ctx.close()
+
+  // ------------------------------------------------ 4. Jahreswechsel: Vorjahr bleibt, neues Jahr beginnt mit dem letzten Stand
+  const C = await open({ deny: false, jahr: JAHR - 1 })
+  const listen = () => C.page.evaluate(() => JSON.parse(localStorage.getItem('cleanos.wasserablesung.v1')).listen)
+  await until(async () => (await listen()).length === 2, 15000)
+  const alt = (await listen()).find((l) => l.jahr === String(JAHR - 1))
+  const frisch = (await listen()).find((l) => l.jahr === String(JAHR))
+  check('Jahreswechsel: Ablesung des Vorjahres unverändert', alt?.runden.Q4.werte['S-1']?.stand === '123' && alt.runden.Q4.datum === `${JAHR - 1}-12-10`, JSON.stringify(alt?.runden?.Q4))
+  check('Jahreswechsel: neues Jahr mit Anfangsstand aus Q4, ohne Ablesungen', frisch?.stellen[0]?.startstand === '123' && frisch.stellen[0].startQuelle === `Q4 ${JAHR - 1}` && Object.values(frisch.runden).every((r) => !Object.keys(r.werte).length), JSON.stringify(frisch?.stellen))
+  const altHoch = await until(async () => C.state.puts.some((x) => x.path.endsWith(`Ablesung_Musterort_${JAHR - 1}.json`)), 45000)
+  check('Jahreswechsel: Vorjahr mit Stand in SharePoint', altHoch && C.state.puts.filter((x) => x.path.endsWith(`Ablesung_Musterort_${JAHR - 1}.json`)).every((x) => JSON.stringify(x.body).includes('"stand":"123"')), JSON.stringify(C.state.puts.map((x) => x.path)))
+  await C.ctx.close()
 } catch (err) {
   check('Ablauf ohne Ausnahme', false, String(err?.stack || err).slice(0, 900))
 }

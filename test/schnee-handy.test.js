@@ -89,8 +89,7 @@ test('SMS über das eigene Handy: Weg „handy“ als Vorgabe, Basic, Nummer mit
   assert.ok(fn.includes("'phoneNumbers' => ['+' . $an]") && fn.includes("'textMessage' => ['text' => $text]"))
   assert.ok(fn.includes("str_replace([(string) $s['passwort'], base64_encode("), 'Passwort und Basic-Wert aus Fehlertexten entfernt')
   assert.match(lib, /const SMS_GATE_STANDARD = 'https:\/\/api\.sms-gate\.app\/3rdparty\/v1';/)
-  const alarm = read('wetter-alarm.php')
-  const stand = alarm.slice(alarm.indexOf('$stand_sms = function'), alarm.indexOf("if ($aktion === 'sms-test')"))
+  const stand = lib.slice(lib.indexOf('function sms_stand('), lib.indexOf('function sms_speichern('))
   assert.ok(stand.includes("['benutzer' => $s['benutzer'], 'server' => $s['server']]") && !/'passwort' =>/.test(stand))
 })
 

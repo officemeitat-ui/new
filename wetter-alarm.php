@@ -83,7 +83,6 @@ function arten_ort(array $ort): array
 }
 const STUFE_TEXT = [1 => 'gelb', 2 => 'orange', 3 => 'rot'];
 const WHATSAPP_TAG = 150; // höchstens so viele WhatsApp-Nachrichten am Tag (Schutz vor Kosten, falls etwas schiefläuft)
-const SMS_TAG = 100;      // höchstens so viele SMS am Tag (bei rund 8 Cent je SMS höchstens rund 8 Euro, eine lange SMS zählt doppelt)
 
 $cli = PHP_SAPI === 'cli';
 
@@ -601,22 +600,10 @@ function sms(): ?array
     return $s;
 }
 
-/** SMS an eine Nummer, mit der Grenze je Tag (SMS_TAG); merkt sich das Guthaben, das der Dienst meldet. Liefert '' oder den Fehler. */
+/** SMS an eine Nummer, mit der Grenze je Tag (SMS_TAG, webspace-lib.php). Liefert '' oder den Fehler. */
 function sms_an(array $s, string $an, string $text): string
 {
-    $datei = ordner() . '/sms-zaehler.json';
-    $tag = uhrzeit(jetzt(), 'Y-m-d');
-    $z = json_decode((string) @file_get_contents($datei), true);
-    $z = is_array($z) ? $z : [];
-    $n = ($z['tag'] ?? '') === $tag ? (int) ($z['anzahl'] ?? 0) : 0;
-    if ($n >= SMS_TAG) {
-        return 'Grenze von ' . SMS_TAG . ' SMS am Tag erreicht';
-    }
-    [$f, $guthaben] = sms_senden($s, $an, $text);
-    if ($f === '' || $guthaben !== null) {
-        @file_put_contents($datei, json_encode(['tag' => $tag, 'anzahl' => $n + ($f === '' ? 1 : 0), 'guthaben' => $guthaben ?? ($z['guthaben'] ?? null), 'stand' => $guthaben !== null ? jetzt() : ($z['stand'] ?? null)]), LOCK_EX);
-    }
-    return $f;
+    return sms_gezaehlt(ordner(), $s, $an, $text, uhrzeit(jetzt(), 'Y-m-d'), jetzt());
 }
 
 /**
@@ -1319,19 +1306,7 @@ if ($aktion === 'probe' && $methode === 'POST') {
 }
 // SMS: Zugang zum SMS-Dienst (nur am Webspace, der Schlüssel kommt nie zurück)
 if ($aktion === 'sms' || $aktion === 'sms-test') {
-    $datei = ordner() . '/sms.json';
-    $stand_sms = function () use ($datei): array {
-        $s = sms_einstellungen(ordner());
-        if (!$s) {
-            return ['eingerichtet' => false, 'anbieter' => 'handy', 'anbieterName' => SMS_ANBIETER['handy'], 'anbieterListe' => SMS_ANBIETER];
-        }
-        $aus = ['eingerichtet' => true, 'anbieter' => $s['anbieter'], 'anbieterName' => SMS_ANBIETER[$s['anbieter']], 'gespeichert' => (int) ($s['gespeichert'] ?? 0), 'anbieterListe' => SMS_ANBIETER];
-        if ($s['anbieter'] === 'handy') {
-            return $aus + ['benutzer' => $s['benutzer'], 'server' => $s['server']];
-        }
-        $z = json_decode((string) @file_get_contents(ordner() . '/sms-zaehler.json'), true);
-        return $aus + ['absender' => $s['absender'], 'schluesselEnde' => substr($s['schluessel'], -4), 'guthaben' => is_array($z) && is_numeric($z['guthaben'] ?? null) ? (float) $z['guthaben'] : null, 'guthabenStand' => is_array($z) ? ($z['stand'] ?? null) : null];
-    };
+    $stand_sms = fn (): array => sms_stand(ordner());
     if ($aktion === 'sms-test') {
         if ($methode !== 'POST') {
             ausgabe(405, ['fehler' => 'POST erwartet']);
@@ -1361,50 +1336,10 @@ if ($aktion === 'sms' || $aktion === 'sms-test') {
         if (!is_array($neu)) {
             ausgabe(400, ['fehler' => 'POST mit JSON erwartet']);
         }
-        if (!empty($neu['entfernen'])) {
-            @unlink($datei);
-            @unlink(ordner() . '/sms-zaehler.json');
-            ausgabe(200, $stand_sms());
+        [$status, $text] = sms_speichern(ordner(), $neu, jetzt());
+        if ($text !== '') {
+            ausgabe($status, ['fehler' => $text]);
         }
-        $alt = json_decode((string) @file_get_contents($datei), true);
-        $alt = is_array($alt) ? $alt : [];
-        $anbieter = is_string($neu['anbieter'] ?? null) && $neu['anbieter'] !== '' ? $neu['anbieter'] : (string) ($alt['anbieter'] ?? 'handy');
-        if (!isset(SMS_ANBIETER[$anbieter])) {
-            ausgabe(400, ['fehler' => 'Diesen Weg für SMS kennt die App nicht.']);
-        }
-        // anderer Weg: die Zugangsdaten des alten gelten nicht weiter
-        $s = ($alt['anbieter'] ?? '') === $anbieter ? $alt : [];
-        $s['anbieter'] = $anbieter;
-        $felder = $anbieter === 'seven'
-            ? ['schluessel' => 'Der Schlüssel sieht nicht richtig aus (20 bis 200 Zeichen, ohne Leerzeichen).']
-            : ['benutzer' => 'Der Benutzername steht in der App am Handy unter „Cloud Server“ (ohne Leerzeichen).', 'passwort' => 'Das Passwort steht in der App am Handy unter „Cloud Server“ (ohne Leerzeichen).', 'server' => 'Eigener Server: eine Adresse mit https://, sonst leer lassen.'];
-        foreach ($felder as $k => $text) {
-            if (!isset($neu[$k]) || ($neu[$k] === '' && $k !== 'server')) {
-                continue;
-            }
-            if (!sms_feld_gueltig($k, $neu[$k])) {
-                ausgabe(400, ['fehler' => $text]);
-            }
-            $s[$k] = $neu[$k];
-        }
-        if ($anbieter === 'seven' && isset($neu['absender'])) {
-            if (!is_string($neu['absender']) || mb_strlen($neu['absender']) > 40) {
-                ausgabe(400, ['fehler' => 'Absender: ein Name mit höchstens 11 Buchstaben und Ziffern oder eine Nummer mit Ländervorwahl.']);
-            }
-            $s['absender'] = sms_absender($neu['absender']);
-        }
-        if ($anbieter === 'seven' && empty($s['schluessel'])) {
-            ausgabe(400, ['fehler' => 'Den Schlüssel des SMS-Dienstes angeben.']);
-        }
-        if ($anbieter === 'handy' && (empty($s['benutzer']) || empty($s['passwort']))) {
-            ausgabe(400, ['fehler' => 'Benutzername und Passwort aus der App am Handy angeben.']);
-        }
-        $s['gespeichert'] = jetzt();
-        $s = array_intersect_key($s, array_flip($anbieter === 'seven' ? ['anbieter', 'schluessel', 'absender', 'gespeichert'] : ['anbieter', 'benutzer', 'passwort', 'server', 'gespeichert']));
-        if (@file_put_contents($datei . '.neu', json_encode($s, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES), LOCK_EX) === false || !@rename($datei . '.neu', $datei)) {
-            ausgabe(500, ['fehler' => 'Ordner privat/ ist am Webspace nicht beschreibbar']);
-        }
-        @chmod($datei, 0600);
     }
     ausgabe(200, $stand_sms());
 }

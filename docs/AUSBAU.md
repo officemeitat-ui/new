@@ -69,6 +69,7 @@ Was als Nächstes gebaut wird, in dieser Reihenfolge. Wird bei jeder Runde nachg
 - Wochenbriefing als Bericht in „Berichte automatisch“, auf Wunsch mit KI-Zusammenfassung ohne Namen (Idee 5, Rechtsprüfung Punkt 48).
 - KI-Fotoprüfung bei der Qualitätsmessung: Vorschlag je Prüfobjekt aus einem Foto, Übernahme nur per Klick, im Bericht gekennzeichnet (Idee 8, Rechtsprüfung Punkt 51).
 - Paket für die Steuerberatung: Zeitraum als ZIP mit CSV-Dateien, Rechnungs-PDFs, Belegen, Kassenbuch, Zahlungen, offenen Posten und Umsatzsteuer-Übersicht, Prüfliste, Übergabe-Vermerk und Nachreichung (Idee 4, Rechtsprüfung Punkt 47).
+- Schnittstellen auf einer Seite (KI, Google Maps, OpenRouteService, SMS, WhatsApp, Webhooks) mit Test und eigener API für andere Programme (Rechtsprüfung Punkt 65).
 
 ## Ideen für die nächsten Runden (Reihenfolge = Vorschlag)
 

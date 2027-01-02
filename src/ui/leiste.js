@@ -152,6 +152,7 @@ export function storeChoice(store, key, list, defaults) {
 export const SHORT_LABELS = {
   objektplanung: 'Planung',
   'excel-import': 'Excel',
+  schnittstellen: 'Anbindung',
   nachhaltigkeit: 'Umwelt',
   'wz-pruefen': 'WZ prüfen',
   empfehlungen: 'Empfehlung',

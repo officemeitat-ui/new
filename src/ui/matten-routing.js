@@ -119,6 +119,25 @@ export async function findCoords(address) {
   return hit ? { ...hit, quality: 'adresse', source: 'OpenStreetMap', ...(notice ? { notice } : {}) } : null
 }
 
+/**
+ * Treffer zu einer Adresse über Google bzw. OpenRouteService, sobald ein Schlüssel eingerichtet ist (Einstellungen →
+ * Schnittstellen), unabhängig vom Anbieter der Matten-Touren: [{ lat, lon, label }]; null = kein Schlüssel oder gestört.
+ */
+export async function webGeocode(address) {
+  if (app.store?.kind !== 'sharepoint') return null
+  for (const p of [google, ors]) {
+    await providerStatus(p, { maxAge: 10 * 60_000 })
+    if (!p.ready()) continue
+    try {
+      const hit = await p.geocode(address)
+      if (hit) return [{ lat: hit.lat, lon: hit.lon, label: hit.label || address }]
+    } catch {
+      /* Grenze erreicht oder gestört: nächster Anbieter, sonst OpenStreetMap */
+    }
+  }
+  return null
+}
+
 // ---------------------------------------------------------------- Dialog „Routing“
 
 function draft(m) {

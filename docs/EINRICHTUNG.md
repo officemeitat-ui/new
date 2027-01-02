@@ -416,6 +416,11 @@ Beide Anbieter lassen sich einrichten; es rechnet der im Dialog gewählte. Aussc
   6 Monaten gelöscht), Adressen und Geheimnis der Webhooks in `privat/webhooks.json`. Der Ordner `privat/` muss
   beschreibbar und von außen gesperrt sein (prüft der Systemcheck). Webhook-Ziele legt der Vollzugriff unter
   Automatisierungen → Webhooks an; Empfänger prüfen den Kopf `X-Cleanos-Signatur` (HMAC-SHA256 des Inhalts).
+- **Schnittstellen:** `api.php` liegt im Paket. Unter Einstellungen → Schnittstellen verbindet der Vollzugriff KI, Google
+  Maps, OpenRouteService und SMS und legt je Programm (z. B. Homepage) einen Schlüssel mit Rechten an. Gespeichert wird nur
+  der Hashwert (`privat/api.json`), Kopie und Eingang liegen in `privat/api/`. Anleitung für die andere Seite: Knopf
+  „Anleitung“ beim Programm oder PLATTFORM.md. Ein Programm, das Mitarbeitende oder den Dienstplan liest, bekommt
+  personenbezogene Daten: vorher Rechtsprüfung Punkt 65 klären.
 - **Testbetrieb:** Systemcheck → „Testbetrieb starten“ oder die Adresse mit `?testbetrieb=1` öffnen. Die App arbeitet
   dann im Ordner `Plattform-Test` (beim ersten Mal mit Beispieldaten), E-Mails und Termine werden nur simuliert, die
   Seiten am Webspace und Webhooks sind gesperrt. In SharePoint brauchen die Testpersonen Bearbeiten-Rechte auf diesen

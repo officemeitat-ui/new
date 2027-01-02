@@ -100,6 +100,8 @@ const webspace = [
   // Zentrales Fehlerprotokoll aller Geräte und Webhooks der Automatisierungen (dienste.php): Adressen und Geheimnis der
   // Webhooks nur in privat/webhooks.json, Fehler je Monat in privat/fehler/
   'dienste.php',
+  // Eigene Schnittstelle für andere Programme (api.php): Schlüssel nur als Hashwert in privat/api.json, Kopie und Eingang in privat/api/
+  'api.php',
 ]
 if (webspace.length) {
   for (const file of ['wetter-lib.php', 'webspace-lib.php', 'mein-plan-texte.php', 'system.php', ...(appConfig.assistant !== false ? ['ki.php'] : []), ...webspace]) await copy(file)
