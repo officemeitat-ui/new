@@ -53,6 +53,7 @@
         <p>{{firma.slogan}}{{baustein:meisterZeile}}</p>
         <address>{{firma.adresse.strasse}}<br>{{firma.adresse.plz}} {{firma.adresse.ort}}</address>
         <p><a href="tel:{{firma.telefonLink}}">{{firma.telefon}}</a><br><a href="mailto:{{firma.email}}">{{firma.email}}</a></p>
+        {{baustein:fussZeiten}}
         {{baustein:fussProfile}}
       </div>
       <nav aria-label="Leistungen">
@@ -80,9 +81,17 @@
     </div>
   </div>
 </footer>
-<div class="schnell">
-  <a class="knopf zweit" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}Anrufen</a>
-  <a class="knopf" href="/kontakt/#anfrage">Anfragen</a>
+<div class="direkt">
+  <button class="direkt-knopf" type="button" popovertarget="direkt-menue" aria-label="Kontakt: anrufen, E-Mail schreiben, anfragen">{{symbol:telefon}}<span class="d-mail">{{symbol:mail}}</span></button>
+  <div class="direkt-menue" id="direkt-menue" popover>
+    <div class="direkt-karte">
+      <a href="tel:{{firma.telefonLink}}">{{symbol:telefon}}<span>Anrufen<small>{{firma.telefon}}</small></span></a>
+      <a href="mailto:{{firma.email}}">{{symbol:mail}}<span>E-Mail schreiben<small>{{firma.email}}</small></span></a>
+      <a class="knopf" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a>
+      <p>{{symbol:uhr}}<span>Büro {{baustein:zeitenKurz}}</span></p>
+    </div>
+    <button class="direkt-knopf direkt-zu" type="button" popovertarget="direkt-menue" popovertargetaction="hide" aria-label="Schließen">{{symbol:schliessen}}</button>
+  </div>
 </div>
 </body>
 </html>

@@ -72,6 +72,39 @@ export function leseSeite(text, datei = '') {
   return { meta, html: text.slice(m[0].length) }
 }
 
+// ---------- Bürozeiten ----------
+const WOCHE = [['Mo', 'Montag', 'Monday'], ['Di', 'Dienstag', 'Tuesday'], ['Mi', 'Mittwoch', 'Wednesday'], ['Do', 'Donnerstag', 'Thursday'], ['Fr', 'Freitag', 'Friday'], ['Sa', 'Samstag', 'Saturday'], ['So', 'Sonntag', 'Sunday']]
+
+/** firma.json → oeffnungszeiten { "Mo": "08:00-17:00", … }: alle sieben Tage (ohne Eintrag geschlossen) und
+ *  die Gruppen aufeinanderfolgender Tage mit gleichen Zeiten (Mo–Do 8–17 Uhr, Fr 8–14 Uhr) */
+export function buerozeiten(eintrag) {
+  if (!eintrag || typeof eintrag !== 'object' || Array.isArray(eintrag)) return { tage: [], gruppen: [] }
+  for (const k of Object.keys(eintrag)) if (!WOCHE.some(([w]) => w === k)) throw new Error(`firma.json → oeffnungszeiten: unbekannter Tag „${k}“ (Mo Di Mi Do Fr Sa So)`)
+  const tage = WOCHE.map(([k, name, en], nr) => {
+    const z = eintrag[k]
+    if (z == null || z === '') return { k, name, en, nr }
+    const m = String(z).match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/)
+    if (!m || +m[1] > 23 || +m[3] > 24 || +m[2] > 59 || +m[4] > 59 || +m[1] * 60 + +m[2] >= +m[3] * 60 + +m[4]) throw new Error(`firma.json → oeffnungszeiten.${k}: „${z}“ ist keine Zeit wie „08:00-17:00“`)
+    return { k, name, en, nr, von: `${m[1].padStart(2, '0')}:${m[2]}`, bis: `${m[3].padStart(2, '0')}:${m[4]}` }
+  })
+  const gruppen = []
+  for (const t of tage) {
+    if (!t.von) continue
+    const g = gruppen.at(-1)
+    if (g && g.von === t.von && g.bis === t.bis && g.tage.at(-1).nr + 1 === t.nr) g.tage.push(t)
+    else gruppen.push({ von: t.von, bis: t.bis, tage: [t] })
+  }
+  return { tage, gruppen }
+}
+const stunden = (z) => { const [h, m] = z.split(':'); return +h + +m / 60 }
+// 08:00 → 8, 08:30 → 8.30 (so schreibt man Uhrzeiten in Österreich)
+const uhr = (z) => { const [h, m] = z.split(':'); return `${+h}${m === '00' ? '' : `.${m}`}` }
+const spanne = (g) => `${uhr(g.von)}–${uhr(g.bis)}${NB}Uhr`
+const tageKurz = (g) => (g.tage.length > 1 ? `${g.tage[0].k}–${g.tage.at(-1).k}` : g.tage[0].k)
+const tageLang = (g) => (g.tage.length > 1 ? `${g.tage[0].name} bis ${g.tage.at(-1).name}` : g.tage[0].name)
+/** „Mo–Do 8–17 Uhr, Fr 8–14 Uhr“ */
+export const zeitenKurz = (zeiten) => zeiten.gruppen.map((g) => `${tageKurz(g)}${NB}${spanne(g)}`).join(', ')
+
 export function ladeQuellen(quelle = QUELLE) {
   const json = (p) => JSON.parse(readFileSync(join(quelle, p), 'utf8'))
   const firma = json('firma.json')
@@ -348,6 +381,7 @@ function bausteine(ctx, seite) {
     return [['Start', '/'], ...seite.meta.pfad, [seite.meta.pfadTitel ?? seite.meta.titel, seite.url]]
   }
   const regionen = firma.regionen || []
+  const zeiten = buerozeiten(firma.oeffnungszeiten)
   const orte = firma.einsatzorte || {}
   // Einsatzgebiet für Suchmaschinen: der Bezirk Tennengau und jeder Ort einzeln
   const gebiet = [
@@ -383,6 +417,7 @@ function bausteine(ctx, seite) {
       founder: firma.gruender ? { '@type': 'Person', name: firma.gruender } : undefined,
       vatID: firma.recht?.uid,
       hasMap: a.karte,
+      openingHoursSpecification: zeiten.gruppen.length ? zeiten.gruppen.map((g) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: g.tage.map((d) => `https://schema.org/${d.en}`), opens: g.von, closes: g.bis })) : undefined,
       makesOffer: leistungen.map((l) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: l.titel, url: `${firma.domain}${l.pfad}` } })),
     }
     // leere und noch offene Angaben (⟨…⟩) nicht an Suchmaschinen geben
@@ -589,7 +624,27 @@ function bausteine(ctx, seite) {
     // von welcher Seite die Anfrage kommt (steht in der Mail)
     herkunft: () => `<input type="hidden" name="seite" value="${esc(seite.url)}">`,
     adresseZeile: () => esc(`${firma.adresse.strasse}, ${firma.adresse.plz} ${firma.adresse.ort}`),
-    oeffnungszeiten: () => (firma.oeffnungszeiten ? `<p>${symbol('uhr')}<span>${esc(firma.oeffnungszeiten)}</span></p>` : ''),
+    // Bürozeiten neben Telefon und E-Mail (Kontakt, Leistungsseiten, Knopf unten rechts)
+    oeffnungszeiten: () => (zeiten.gruppen.length ? `<p>${symbol('uhr')}<span>${zeiten.gruppen.map((g) => `${tageLang(g)} ${spanne(g)}`).join('<br>')}<br><span class="leise">Bürozeiten</span></span></p>` : ''),
+    zeitenKurz: () => zeitenKurz(zeiten),
+    fussZeiten: () => (zeiten.gruppen.length ? `<p>Bürozeiten<br>${zeiten.gruppen.map((g) => `${tageKurz(g)}${NB}${spanne(g)}`).join('<br>')}</p>` : ''),
+    // Woche als Tabelle mit Balken: wann das Büro besetzt ist (Achse 6 bis 18 Uhr, bei längeren Zeiten breiter)
+    woche: () => {
+      if (!zeiten.gruppen.length) return ''
+      const offen = zeiten.tage.filter((d) => d.von)
+      const start = Math.min(6, Math.floor(Math.min(...offen.map((d) => stunden(d.von)))))
+      const ende = start + 3 * Math.ceil((Math.max(18, Math.ceil(Math.max(...offen.map((d) => stunden(d.bis))))) - start) / 3)
+      const breite = ende - start
+      const zeile = (d) =>
+        `<tr${d.von ? '' : ' class="zu"'}><th scope="row">${d.name}</th><td class="balken"><svg viewBox="0 0 ${breite} 1" preserveAspectRatio="none" aria-hidden="true">${d.von ? `<rect x="${+(stunden(d.von) - start).toFixed(3)}" width="${+(stunden(d.bis) - stunden(d.von)).toFixed(3)}" height="1"/>` : ''}</svg></td><td>${d.von ? spanne(d) : 'geschlossen'}</td></tr>`
+      const skala = Array.from({ length: breite / 3 + 1 }, (_, i) => `<span>${start + 3 * i}</span>`).join('')
+      return `<div class="woche-karte"><table class="woche"><caption>Bürozeiten</caption><tbody>${zeiten.tage.map(zeile).join('')}</tbody></table><div class="skala" aria-hidden="true">${skala}<span>Uhr</span></div></div>`
+    },
+    // alle Einsatzorte in einer Reihe (Startseite): zieht beim Scrollen seitlich vorbei
+    orteBand: () => {
+      const liste = [...(orte.tennengau || []), ...(orte.salzburg || [])].map((o) => o.replace(/^Stadt /, ''))
+      return liste.length ? `<div class="orte-band"><ul aria-label="Unsere Einsatzorte">${liste.map((o) => `<li>${esc(o)}</li>`).join('')}</ul></div>` : ''
+    },
     flooros: () => (firma.partner?.matten ? `<a href="${esc(firma.partner.matten.url)}" rel="noopener">${esc(firma.partner.matten.url.replace(/^https?:\/\//, ''))}</a>` : ''),
   }
 }

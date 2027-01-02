@@ -32,7 +32,8 @@
   },
   "telefon": "+43 6245 21 901",
   "email": "office@cleanos.at",
-  "oeffnungszeiten": "",
+  "_oeffnungszeiten": "Bürozeiten wie im Google-Unternehmensprofil (Stand 2. Jänner 2027). Tage: Mo Di Mi Do Fr Sa So, Zeit als „08:00-17:00“. Tage ohne Eintrag sind geschlossen. Bitte bei Änderungen auch im Google-Profil ändern, beide Angaben sollen gleich sein.",
+  "oeffnungszeiten": { "Mo": "08:00-17:00", "Di": "08:00-17:00", "Mi": "08:00-17:00", "Do": "08:00-17:00", "Fr": "08:00-14:00" },
   "recht": {
     "geschaeftsfuehrung": "Raphael Wodnar",
     "uid": "ATU81157427",

@@ -261,7 +261,7 @@ zitieren, was klar und belegt dasteht. Dafür:
    - eine passende Hauptkategorie aus der Liste (nach „Gebäudereinigung“ bzw. „Reinigung“ suchen) und
      Zusatzkategorien für Hausbetreuung, Fensterreinigung und Winterdienst;
    - als Einzugsgebiet die Stadt Salzburg, Hallein und die Tennengau-Gemeinden;
-   - die Leistungen, die Öffnungs- bzw. Bürozeiten (auch in `firma.json` → `oeffnungszeiten`) und als
+   - die Leistungen, die Öffnungs- bzw. Bürozeiten (gleich wie in `firma.json` → `oeffnungszeiten`) und als
      Website `https://www.cleanos.at/`.
    Danach regelmäßig echte Fotos (Team, Fahrzeuge, Objekte) und ab und zu einen Beitrag veröffentlichen.
    **Alle Texte dafür (Beschreibung, Kategorien, Leistungen, Beiträge) stehen fertig in `google-profil.md`.**
@@ -331,13 +331,21 @@ schaden, Weiterleitungen nur für `cleanos.at`), sauberer ist trotzdem der eigen
 - **Barrierefreiheit:** echte Überschriften-Reihenfolge, „Zum Inhalt springen“, sichtbarer Fokus,
   Formularfelder mit Beschriftung, Kontrast mindestens 4,5:1 (große Überschriften 3:1), Menü ohne JavaScript (`<details>`,
   ein Tipp neben die Menüleiste schließt sie), „Bewegung reduzieren“ wird beachtet.
+- **Kontakt-Knopf** unten rechts auf jeder Seite, im Stil des Menüs (grüner runder Knopf mit kleinem
+  E-Mail-Zeichen): klappt nach oben auf mit Anrufen, E-Mail, „Kontaktieren Sie uns!“ und den Bürozeiten.
+  Ohne JavaScript (Popover); daneben tippen, das × oder Esc schließt. Am PC erscheint er erst nach dem ersten
+  Scrollen, ganz oben steht der Kontakt-Knopf im Kopf.
+- **Bürozeiten** stehen einmal in `firma.json` → `oeffnungszeiten` (z. B. `"Mo": "08:00-17:00"`, Tage ohne
+  Eintrag sind geschlossen) und erscheinen von dort im Kopfbild der Startseite, in der Wochenübersicht
+  („So erreichen Sie uns“), im Kontakt-Knopf, auf der Kontaktseite, in der Fußzeile und für Google in den
+  strukturierten Daten (`openingHoursSpecification`). Ändern sich die Zeiten, auch im Google-Profil ändern.
 - **Bewegung** (nur CSS): Beim Laden jeder Seite zoomt das Kopffoto langsam zurück, das blaue Band wischt mit
   schräger Kante (wie die Schräge oben) herein, danach heben sich Titel und Knopf ins Bild; das Foto bleibt dabei
   immer sichtbar, die Ladezeit ändert sich nicht. Beim Scrollen bleibt das Kopffoto hinter dem Band zurück, Fotos
   im Inhalt decken sich mit schräger Kante auf, danach zieht ein Glanz wie auf frisch geputztem Glas darüber
   (am PC auch über einen Knopf, wenn man mit der Maus darauf zeigt). Im grünen Abschluss jeder Seite zieht das
   Foto langsamer vorbei, Überschrift und Kontaktzeile heben sich herein; Ablauf-Schritte und die Zahlen auf der
-  Startseite kommen der Reihe nach. Beim Seitenwechsel bleiben Kopf, Logo und am Handy die Leiste
-  unten stehen. Fragen und Menügruppen gleiten auf, das Menü fährt von rechts herein. In Ratgeber-Artikeln zeigt
+  Startseite kommen der Reihe nach, die Einsatzorte ziehen beim Scrollen seitlich vorbei, die Balken der
+  Bürozeiten wachsen herein. Beim Seitenwechsel bleiben Kopf, Logo und der Kontakt-Knopf stehen. Fragen und Menügruppen gleiten auf, das Menü fährt von rechts herein. In Ratgeber-Artikeln zeigt
   eine dünne grüne Leiste oben, wie weit man gelesen hat. Browser, die das nicht können, zeigen alles wie bisher;
   bei „Bewegung reduzieren“ gibt es keine Bewegung.

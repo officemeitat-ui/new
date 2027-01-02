@@ -9,7 +9,14 @@
   <bild name="held-start" groessen="(max-width: 760px) 250vw, (max-width: 1100px) and (orientation: portrait) 200vw, 100vw" sofort hoch="100vh">
   <div class="huelle">
     <h1>Herzlich willkommen bei Cleanos<span class="h1-zusatz">Ihre Gebäudereinigung in {{firma.einsatzgebiet}}</span></h1>
-    <a class="knopf pille" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a>
+    <div class="held-knoepfe">
+      <a class="knopf pille" href="/kontakt/#anfrage">Kontaktieren Sie uns!</a>
+      <a class="knopf pille hell" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
+    </div>
+    <ul class="held-info">
+      <li><a href="mailto:{{firma.email}}">{{symbol:mail}}{{firma.email}}</a></li>
+      <li>{{symbol:uhr}}<span>Büro {{baustein:zeitenKurz}}</span></li>
+    </ul>
   </div>
 </section>
 
@@ -50,6 +57,7 @@
       <p class="leise">Unser Sitz ist in Hallein, zwischen der Stadt Salzburg und dem Tennengau. Die Wege zu unseren Kunden sind kurz, ob für die Büroreinigung am Abend oder für den Winterdienst, wenn es in der Nacht geschneit hat.</p>
     </div>
     {{baustein:regionenKarten}}
+    {{baustein:orteBand}}
   </div>
 </section>
 
@@ -65,3 +73,20 @@
   </div>
 </section>
 {{> ablauf}}
+<section class="abschnitt erreichbar">
+  <div class="huelle">
+    <div class="erreichbar-raster">
+      <div>
+        <span class="ueber">Kontakt</span>
+        <h2>So erreichen Sie uns</h2>
+        <p class="leise">Im Büro in {{firma.adresse.ort}} sind wir zu diesen Zeiten für Sie da. Gereinigt wird zu den Zeiten, die zu Ihrem Betrieb passen, auch früh am Morgen oder am Abend. Außerhalb der Bürozeiten schreiben Sie uns eine E-Mail oder schicken das Formular, wir rufen zurück.</p>
+        <div class="knoepfe">
+          <a class="knopf blau" href="tel:{{firma.telefonLink}}">{{symbol:telefon}}{{firma.telefon}}</a>
+          <a class="knopf zweit" href="mailto:{{firma.email}}">{{symbol:mail}}E-Mail schreiben</a>
+        </div>
+        <p class="notruf">{{symbol:glocke}}<span>Für betreute Häuser gibt es eine Notrufnummer, die rund um die Uhr erreichbar ist.</span></p>
+      </div>
+      {{baustein:woche}}
+    </div>
+  </div>
+</section>

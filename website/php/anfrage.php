@@ -139,7 +139,9 @@ function cleanos_mail(array $p, array $cfg, string $host, string $zeit): array
             $nachricht = $wert;
             continue;
         }
-        $zeilen[] = str_pad($beschriftung . ':', 26) . $wert;
+        // nach Buchstaben auffüllen, nicht nach Bytes (str_pad zählt „ä“ doppelt, dann verrutscht die Spalte)
+        $titel = $beschriftung . ':';
+        $zeilen[] = $titel . str_repeat(' ', max(1, 26 - preg_match_all('/./us', $titel))) . $wert;
     }
     $text = ($bewerbung ? 'Neue Bewerbung' : 'Neue Anfrage') . " über das Formular auf {$host}\n\n" . implode("\n", $zeilen);
     if ($nachricht !== null) {
